@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newcommand{\rk}{r_k}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\sect}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\setlength{\parindent}{1em}
+\begin{document}
+\begin{center}
+  {\LARGE When the block bound is exact}\\[4pt]
+  {\large Finite values in Erd\H{o}s problem 142}\\[5pt]
+  {\small \texttt{@bigdog69-lab} with Codex \quad $\cdot$ \quad 28 November 2026}
+\end{center}
+\noindent Write $\rk(N)$ for the largest size of a subset of $[N]=\{1,\ldots,N\}$ containing no arithmetic progression of length $k$ and positive step. Each consecutive block of $k$ integers needs an omitted point. Disjoint blocks give $\rk(N)\le B_k(N):=N-\fl{N/k}$. We determine the first failure of equality for every $k\ge2$ and all cases of equality for prime $k$.
+
+\sect{Exact threshold.} Let $p$ be the least prime divisor of $k$ and $L=p(k-1)+1$. Then
+\[
+ \rk(N)=B_k(N)\quad(0\le N<L),\qquad \rk(L)=\rk(L-1)=B_k(L)-1.
+\]
+For $N<L$, omit the multiples of $k$. A $k$-term progression in $[N]$ has step $d<p$, so $\gcd(d,k)=1$. Its terms visit every residue modulo $k$ and one of them was omitted. This construction attains $B_k(N)$.
+
+At $N=L$, the progression $1,1+p,\ldots,1+(k-1)p$ must lose a point $x=1+ip$. The intervals on either side of $x$ contain, in total,
+\[
+ \fl{\frac{ip}{k}}+\fl{\frac{(k-1-i)p}{k}}=p-1
+\]
+disjoint length-$k$ blocks. To see the identity, write $k=ps$ and $i=as+b$ with $0\le b<s$. Each block needs another omission, so at least $p$ points are missing. Keeping an optimal set from $[L-1]$ attains the resulting upper bound.
+
+\sect{Prime lengths.} For every prime $p$ and every $N\ge0$,
+\[
+  r_p(N)=N-\fl{N/p}\quad\Longleftrightarrow\quad N\le p(p-1).
+\]
+Here is a proof of permanent failure for every $k\ge3$ once $N>k(k-1)$. For $k(k-1)<N<k^2$, write $N=k(k-1)+t$, $1\le t<k$. An omitted point $1+ik$ in the step-$k$ progression separates $i$ full blocks on its left from $k-1-i$ on its right. Together with the point itself, these give $k$ omissions.
+
+For $N=k^2$, put the integers in a square with $k$ consecutive entries per row. If there were only $k$ omissions, each row and column would contain exactly one, since the columns are step-$k$ progressions. Write $c_i$ for the column of the omission in row $i$. If $c_{i+1}>c_i$, the two omissions are more than $k$ apart, leaving $k$ consecutive entries. Hence the $c_i$ decrease, and distinctness forces $c_i=k+1-i$. The omitted entries now all equal $1$ modulo $k-1$, leaving the entire progression $2,2+(k-1),\ldots,2+(k-1)^2$ in the set. This contradiction forces at least $k+1$ omissions. For $k=2$, a progression-free set has at most one point, which gives the same square bound directly.
+
+Partition any longer interval into squares of length $k^2$ and a remainder. Counting gives
+\[
+ \rk(N)+\fl{N/k}+\fl{N/k^2}\le N.
+\]
+Combining the square and short-interval arguments with the exact threshold proves the prime classification.
+
+\newpage
+\noindent{\Large\bfseries Equality can return for even lengths}
+
+\medskip\noindent For even $k\ge4$, equality first fails at $N=2k-1$. At $N=2k$ it returns. The next transition depends on $k$ modulo $3$.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Interval length $N$ & Minimum number of omissions, $N-\rk(N)$\\
+\midrule
+$2k-1$ & $2$\\
+$2k\le N\le 3k-3$ & $2$\\
+$3k-2$ & $2$ if $k\equiv1\pmod3$, and $3$ otherwise\\
+$3k-1$ & $3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $2k\le N\le3k-3$, omit $k$ and $2k-1$. This cuts all consecutive runs below length $k$. Every feasible step-two progression of even numbers meets $k$, and every odd one meets $2k-1$. Larger steps cannot fit.
+
+At $N=3k-2$, any two omissions cutting all consecutive runs must have their first point in $\{k-1,k\}$ and their second in $\{2k-1,2k\}$. The pair $k-1,2k$ leaves a gap too long. Steps of size two demand both parities, leaving only $k,2k-1$. There is exactly one step-three progression, starting at $1$. It meets the pair precisely when $k\equiv1\pmod3$. In the other cases retaining an optimal set from $[3k-3]$ proves three omissions suffice.
+
+At $N=3k-1$ the consecutive runs would force two omissions to be exactly $k,2k$, leaving all odd numbers. Three do suffice. Omit $k,2k-1$ and, additionally, $3k-1$ if $k\equiv1\pmod3$, or $3k-2$ otherwise. The third omission cuts the last consecutive run and meets the step-three progression missed by the first two. The even and odd progressions of step two are already hit.
+
+\sect{A check on the published example.} For $k=4$ and $N=10$, omitting $4$ and $7$ leaves $\{1,2,3,5,6,8,9,10\}$ with no four-term progression. At $N=11$ three omissions are needed. Equivalently $w_2(4;3)=11$, where $w_2(k;r)$ is the first length where $r-1$ omissions cannot hit every $k$-term progression. Section 3 of Landman, Robertson and Culver gives this value in the theorem itself. The worked example in their concluding remarks on p.\ 10 assigns $10$ to this case. Knuth gives the correct table in the \href{https://www.oreilly.com/library/view/the-art-of/9780134394572/app01.html}{answer to exercise 7.2.2.2--9} of \emph{The Art of Computer Programming}, Vol.\ 4, Fascicle 6. For $k\ge3$ the first length requiring three omissions is $3k-c$, where the six values of $c$ for $k\bmod6=0,1,2,3,4,5$ are respectively $2,0,2,2,1,0$. For the odd cases, if $3\mid k$ then the least prime divisor is $3$ and the first failure occurs at $3k-2$. If $\gcd(k,6)=1$, deleting multiples of $k$ still suffices at $3k-1$, while three disjoint blocks require three omissions at $3k$.
+
+\sect{Prior work and verification.} The thresholds above follow from results on mixed van der Waerden numbers. See Landman, Robertson and Culver, \href{https://math.colgate.edu/~integers/a10int2003/a10int2003.pdf}{\emph{Some New Exact van der Waerden Numbers}}, Section 3 (2005), and Maran, Reddy, Sharma and Tripathi, \href{https://doi.org/10.1216/RMJ-2018-48-3-885}{\emph{Some Results on a Class of Mixed van der Waerden Numbers}}, Theorem 2.3 and Corollary 2.6 (2018). Left to Solve notes \#185727 and \#186173 investigated optimal finite covers. The companion Lean file gives direct proofs for the extremal function in the pinned formal-conjectures library. The asymptotic size of $r_k(N)$ for fixed $k\ge3$ remains open.
+\end{document}
