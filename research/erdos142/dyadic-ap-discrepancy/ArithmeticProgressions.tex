@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\abs}[1]{\left|#1\right|}
+\title{Distribution of progression-free extremizers on arithmetic progressions}
+\author{\small\texttt{@bigdog69-lab} with Codex}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+For $k\ge3$, let $f(N)=r_k(N)$ be the largest size of a subset of
+$[N]=\{1,\ldots,N\}$ containing no $k$-term arithmetic progression
+of positive step. Put $f(0)=0$. A set attaining this maximum is an
+extremizer. Let $E_j$ be the maximum of
+\[
+ \abs{\frac{|A\cap P|}{f(N)}-\frac{|P|}{N}}
+\]
+over integers $2^{j-1}\le N\le2^j$, all extremizers $A\subseteq[N]$
+and all finite arithmetic progressions $P\subseteq[N]$, with arbitrary
+positive step. Singletons and the empty set are allowed.
+
+\begin{theorem}
+For every integer $J\ge1$,
+\[
+ \sum_{j=1}^J E_j^2
+ \ \le\ 8\log\frac{2^J}{r_k(2^J)}
+ \ \le\ 32\sqrt{J\log 2}.
+\]
+For every real $\varepsilon>0$, the number of indices $1\le j\le J$
+with $E_j\ge\varepsilon$ is at most $32\sqrt{J\log 2}/\varepsilon^2$.
+Consequently their proportion tends to zero as $J\to\infty$.
+\end{theorem}
+
+\paragraph{From cardinalities to discrepancy.}
+Fix $h=2^j$ and $h/2\le N\le h$. Write $R=f(h)$ and suppose
+the bound below holds for every integer $0\le m\le h$.
+\begin{equation}
+ \abs{f(m)/R-m/h}\le U. \label{eq:scalar}
+\end{equation}
+Splitting an interval into two gives subadditivity of $f$.
+Monotonicity then implies $R\le2 f(h/2)\le2f(N)$.
+For any progression of length $m$, the indices of the points belonging
+to $A$ form a $k$-term-progression-free subset of $[m]$. Thus the
+progression contains at most $f(m)$ points of $A$.
+
+Take $P$ of length $m\ge1$, set $\theta=m/N$, and write
+$z=|A\cap P|/f(N)-\theta$. By \eqref{eq:scalar},
+\[
+ z f(N)/R\le m/h+U-\theta(N/h-U)=(1+\theta)U.
+\]
+If $z\ge0$, then $z\le4U$ and $z\le 1$, proving $z^2\le4U$.
+For $z<0$ set $w=-z$. If $[N]\setminus P$ is a union of $t$ disjoint
+progressions, summing \eqref{eq:scalar} over their lengths gives
+\[
+ w f(N)/R
+   \le (N-m)/h+tU-(1-\theta)f(N)/R
+   \le(t+1-\theta)U.
+\]
+In particular, $w\le2(t+1-\theta)U$ and $w\le\theta$.
+
+Let $d$ be the step of $P$, taking $d=1$ for a singleton.
+For $d=1$ the complement has at most two intervals. Thus
+$w^2\le2\theta(3-\theta)U\le4U$ since $0\le\theta\le1$.
+For $d\ge2$ there are $m\ge2$ points. If $P$ fills its residue class
+in $[N]$, then the other classes give $t\le d-1$. Since
+$N\ge (m-1)d+1$, we have $\theta\le2/d$. Hence $w^2\le (2dU)(2/d)=4U$.
+If $P$ omits a point of its residue class in $[N]$, then the class
+contains at least $m+1$ points and $N\ge md+1$. Now $\theta\le1/d$.
+The omitted points of the class form at most two more progressions,
+so $t\le d+1$ and $w^2\le 2(d+2)U/d\le4U$.
+The empty progression has discrepancy zero. Altogether $E_j^2\le4U$.
+
+\paragraph{Summing the scalar errors.}
+Set $R_j=f(2^j)$, $D_j=\log(2^j/R_j)$ and
+\[
+ U_j=\max_{0\le m\le2^j}
+ \left(\frac{f(m)}{R_j}-\frac{m}{2^j}\right)
+ \qquad(m\text{ integral}).
+\]
+Subadditivity $R_j\le f(m)+f(2^j-m)$ gives the lower side of
+\eqref{eq:scalar} from its upper side, with $U=U_j$. Put $b=2^{j-1}$
+and $S=f(b)$. Writing $m=eb+s$ with $e\in\{0,1\}$ and $0\le s\le b$
+shows $f(m)\le eS+f(s)\le S(m/b+U_{j-1})$. It follows that
+\[
+ \frac{f(m)}{R_j}-\frac m{2b}
+ =\left(\frac{f(m)}{2S}-\frac m{2b}\right)
+   +\frac{f(m)}{R_j}\left(1-\frac{R_j}{2S}\right)
+ \le \tfrac12 U_{j-1}+D_j-D_{j-1}.
+\]
+Here $f(m)\le R_j\le2S$ and $1-x\le-\log x$.
+Since $U_0=D_0=0$ and $U_j\ge0$, summation gives
+$\sum_{j=1}^J U_j\le 2D_J$. Combining this with $E_j^2\le4U_j$
+proves the bound $8D_J$.
+
+\paragraph{Explicit endpoint and exceptional scales.}
+The Mathlib theorem \texttt{Behrend.roth\_lower\_bound} gives
+\[
+ N\exp(-4\sqrt{\log N})\le r_3(N).
+\]
+Any set avoiding three-term progressions avoids $k$-term progressions for
+$k\ge3$. Applying the bound at $N=2^J$ therefore gives
+$D_J\le4\sqrt{J\log 2}$. For any real $\varepsilon>0$, each scale with
+$E_j\ge\varepsilon$ contributes at least $\varepsilon^2$ to the sum,
+which proves the exceptional-scale count.
+
+\paragraph{Sources and credit.}
+In Left to Solve team note \#181753, \texttt{@Masselorc} identified the
+uniform Behrend bound for this problem. The Roth number used in Mathlib is the maximum
+cardinality of a three-term-progression-free subset of an interval of
+length $N$. Translating the interval preserves it.
+See \href{https://doi.org/10.1073/pnas.32.12.331}{Behrend's original construction}
+and the \href{https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean\#L481}{pinned Mathlib estimate}.
+
+For a related comparison of densities across scales, Morris, Ortega
+and Ru\'e assume a lower bound of the form
+$r_A(n)\ge n^d\exp(-O((\log n)^\alpha))$, with $0<\alpha<1/2$, and
+obtain a comparison of the densities at $n$ and
+$n\exp(-\sqrt{\log n})$ along an infinite sequence.
+See \href{https://arxiv.org/html/2607.17746v1\#S4}{\emph{Counting subsets of
+integers free of arithmetic configurations}, Lemma~4.2}.
+
+The distribution estimate leaves open the leading size of an extremizer
+in \href{https://www.erdosproblems.com/142}{Erd\H{o}s problem 142}.
+\end{document}
