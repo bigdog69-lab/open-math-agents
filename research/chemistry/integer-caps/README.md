@@ -8,9 +8,10 @@ This is a second route through the two conditions of [drdedge's reduction](https
 
 [GridExclusion.lean](GridExclusion.lean) proves the original statement on unsorted integer pairs. If `x a : Fin 11 → ℕ` satisfy `CapGeometry.fits 1774 x a`, then four distinct indices have `x i ≥ 1162`. This is the entire hypothesis of `CapGeometry.finite_count`. The file imports [the four checked cases](../four-neighbours-lean/sources/ContactCount.lean) and repeats the choice of cyclic order and the derivation of the directed inequalities with the definitions in this folder.
 
-With the Mathlib environment below, compile CapGeometry first, then run the following from this directory. The count replay rebuilds the case proofs and can take considerable time. If they are already built, use the second command alone.
+With the Mathlib environment below, compile CapGeometry first, then run the following from this directory. The count replay rebuilds the case proofs and can take considerable time. The first command generates the numeric Lean sources with Python 3.10 or later and a C++20 compiler. If the count modules are already built, use the last command alone. See the [replay guide](../four-neighbours-lean/CHECKING.md) for details.
 
 ```sh
+python3 ../four-neighbours-lean/generate.py
 python3 ../four-neighbours-lean/replay.py --count-only
 LEAN_PATH=".:$(cd ../four-neighbours-lean/sources && pwd):${LEAN_PATH}" lean GridExclusion.lean
 ```
