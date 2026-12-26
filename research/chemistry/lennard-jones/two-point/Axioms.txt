@@ -1,0 +1,7 @@
+'LJCertificate.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJCertificate.forceScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJCertificate.closestCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJCertificate.transverseDot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJCertificate.planeHarmonics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJCertificate.chargeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJCertificate.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]

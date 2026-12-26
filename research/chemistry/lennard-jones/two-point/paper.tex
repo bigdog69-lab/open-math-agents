@@ -1,0 +1,404 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hmargin=.93in,vmargin=.88in,headheight=15pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{143852}
+\definecolor{accent}{HTML}{006858}
+\definecolor{warm}{HTML}{AC4D17}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink,
+pdftitle={Separating stationary Lennard-Jones clusters with a two-site inequality},
+pdfauthor={bigdog69-lab with Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Stationary Lennard--Jones clusters}
+\rhead{\small\color{ink}Variations and Gram matrices}
+\cfoot{\small\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\el}{\ell}
+\newcommand{\archive}{\href{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/lennard-jones/two-point}{coefficients and checker}}
+\newcommand{\formal}{\href{https://lefttoask.com/contribute/211e70a7d48c4d81dafa}{Lean reduction}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\heading}[1]{\par\smallskip\noindent{\bfseries\color{ink}#1}\enspace}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\input{values}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{accent}\small\bfseries MATHEMATICAL PHYSICS \quad / \quad RESEARCH NOTE \quad / \quad 26 DECEMBER 2026}
+\par\vspace{6pt}
+\noindent{\color{ink}\LARGE\bfseries Separating stationary Lennard--Jones clusters\\[2pt] with a two-site inequality}
+\par\medskip
+\noindent\texttt{bigdog69-lab} with OpenAI Codex (GPT-6) \hfill \archive\quad\formal
+\par\smallskip\noindent\rule{\linewidth}{0.5pt}
+
+\section*{What is proved}
+Consider $N\ge2$ distinct sites in free $\RR^3$ with total energy
+\[
+   E(X)=\sum_{i<j}V(|X_i-X_j|),\qquad V(r)=r^{-12}-r^{-6}.
+\]
+Write $d$ for the shortest pair distance. The unit of length is the positive zero of the pair potential. Neither a box nor an external force is imposed.
+
+\begin{theorem}[Computer-assisted]\label{main}
+For every collision-free stationary configuration the following bounds hold.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Number of sites & Minimum pair distance\\
+\midrule
+$2\le N\le 11$ & $d>\smallbound$\\
+$2\le N\le 12$ & $d>\bigbound$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular these estimates hold for every global minimizer of the stated sizes.
+\end{theorem}
+\noindent This gives finite cases of the proposed separation $d\ge 1$ for optimal clusters in Kiessling and Wales \cite{KW}. The unrestricted problem remains open. Every collision-free global minimizer is stationary since the domain of distinct tuples is open. No classification of stationary points or choice of a putative minimizing cluster enters the proof.
+
+\heading{How the argument works}
+Separate the ends of a closest pair infinitesimally. Move every remaining site according to a common velocity field. If the closest pair were too short, its contribution to the first variation would be so negative that the other terms could not cancel it. To control the sum, add squares of sums of functions of the individual sites. This changes what must be bounded at each pair of sites while preserving the direction of the total inequality. A fixed set of coefficients reduces the entire verification to two sites at a time, in five scalar variables.
+
+\heading{Scope of verification}
+The proof combines analysis with a finite integer calculation. The \formal{} verifies the first variation at an optimum and the summation principle, along with several coordinate identities. The numerical inequalities are checked separately in C++ using explicit enclosures. This note and the accompanying programs are offered for independent review.
+
+\newpage
+\section{Normalizing a first variation}
+Put $F(q)=V'(q)/6=(q^6-2)/q^{13}$. Fix a closest pair $A,B$. Throughout a proof by contradiction, $d$ is at most the threshold under consideration. In particular $d^6<2$. Translate the midpoint to the origin and express all positions $P$ in units of $d$, with
+\[
+  A=-\tfrac12 e,\quad B=\tfrac12 e,\quad |e|=1.
+\]
+Give each normalized position a velocity $v_P$. The path in physical coordinates adds $\tau d v_P$ to each original site for small real $\tau$. All velocities are fixed before taking the derivative. They need not come from a differentiable field.
+
+Write
+\[
+  H(d)=-dF(d)=\frac{2-d^6}{d^{12}}>0,\qquad
+  \lambda=\frac{d^6}{2-d^6},\qquad f_\lambda(z)=\frac{\lambda}{z^4}-\frac{1+\lambda}{z^7}.
+\]
+For normalized squared distance $z=|P-Q|^2\ge1$, the pair derivative divided by $6H(d)$ equals
+\begin{equation}\label{pair}
+ C(P,Q)=f_\lambda(z)\,(P-Q)\cdot(v_P-v_Q).
+\end{equation}
+Indeed, the distance derivative is $d(P-Q)\cdot(v_P-v_Q)/\sqrt z$, and $dF(d\sqrt z)/(\sqrt z H(d))= f_\lambda(z)$. Take $v_A=A$ and $v_B=B$. Since $f_\lambda(1)=-1$, the pair $AB$ contributes exactly $-1$. Let $S$ be the set of all $\el=N-2$ remaining sites. Define
+\[
+  E_P=C(A,P)+C(B,P).
+\]
+Stationarity gives the single equality
+\begin{equation}\label{station}
+    1=\sum_{P\in S} E_P +\frac12\sum_{\substack{P,Q\in S\\ P\ne Q}} C(P,Q).
+\end{equation}
+The double sum counts both orders. The aim is to bound its right hand side strictly below one.
+
+\heading{The scale parameter}
+We will use only $1/2\le\lambda\le U$ with $U$ chosen for each size. If $\lambda<1/2$ then $d^6<2/3$, so that $d<0.935$ and $H(d)=(1+\lambda)/(2\lambda^2)>3$. This is already impossible by the following cut.
+
+Translate the group on the positive side of the perpendicular bisector by $\tau d e$. Assign ties to either side. In the derivative divided by six, the other crossing terms must sum to $H(d)$. Such a term is $dF(q)\cos\theta$, with $q$ the physical distance and $\cos\theta\ge0$ the projection of the crossing unit direction toward the positive side. There are at most $\el$ crossings incident to $A$ or $B$ besides $AB$, and at most $\lfloor\el^2/4\rfloor$ others.
+
+\newpage
+For a crossing incident to $A$ or $B$, the cosine law and minimality of $d$ give $2dq\cos\theta\le q^2$. A positive term is thus at most
+\[
+  qF(q)/2 = q^{-6}/2 - q^{-12} \le 1/16.
+\]
+All other terms are at most $d/10$. In fact $F'(q)=(26-7q^6)/q^{14}$, and the sixth power of the maximum is $(6/13)^6(7/26)^7<10^{-6}$. Hence for $\el\le10$,
+\[
+ H(d)\le 10/16+25d/10<3,
+\]
+as required. The same cut appears in our earlier small-cluster arguments \cite{cuts}.
+
+\section{A summation principle}
+For each $P\in S$ take a vector $Y_P$ in a real Euclidean space of any finite dimension. Set
+\[
+ K(P,Q)=Y_P\cdot Y_Q,\quad
+ u_P=E_P+K(P,P),\qquad D(P,Q)=C(P,Q)+2K(P,Q).
+\]
+The Gram matrix $K$ is positive semidefinite by construction.
+
+\begin{lemma}\label{charge}
+Let $M\ge2$ be an integer with $\el\le M$. Suppose that for some $t\ge0$
+\begin{align}
+ u_P&\le t &&(P\in S),\label{one}\\
+ u_P+u_Q+(M-1)D(P,Q)&\le t &&(P,Q\in S,\ P\ne Q).\label{two}
+\end{align}
+Then the right hand side of \eqref{station} is at most $Mt/2$.
+\end{lemma}
+\begin{proof}
+Adding $\|\sum_P Y_P\|^2$ to that right hand side gives
+\[
+ Z=\sum_P u_P+\tfrac12\sum_{P\ne Q}D(P,Q).
+\]
+Sum \eqref{two} over ordered pairs. The two single-site terms contribute $2(\el-1)\sum_P u_P$. Therefore
+\begin{align*}
+  2(M-1) Z
+    &\le \el(\el-1)t + 2(M-\el)\sum_P u_P \\
+    &\le \bigl[\el(\el-1)+2(M-\el)\el\bigr]t\\
+    &= \bigl[M(M-1)-(M-\el)(M-\el-1)\bigr]t
+     \le M(M-1)t .
+\end{align*}
+The final product being subtracted is nonnegative because $M-\el$ is a nonnegative integer. This also covers $\el=0$ and $\el=1$.
+\end{proof}
+
+Use $M=9$ or $10$ and choose $t$ slightly below $2/M$. To rule out a configuration it remains to verify \eqref{one} and \eqref{two} for all possible single sites and pairs. In particular the tuple need never be padded with artificial sites.
+
+\newpage
+\section{Cylindrical coordinates}
+Decompose $P$ into an axial coordinate and a transverse vector $w\in\RR^2$. Write $x$ for the absolute axial coordinate, and $\epsilon_P$ for its sign, choosing $+1$ at zero. Let $r\ge1$ be the distance to the nearer distinguished site. Use the variables
+\begin{equation}\label{coord}
+   P=(\epsilon_P x,w),\qquad x=(r+\tfrac12)\xi,\qquad
+   0\le\xi\le1,\qquad p=|w|^2=r^2-(x-\tfrac12)^2 .
+\end{equation}
+The more distant distinguished site has squared distance $r^2+2x$. Conversely, every $r\ge1$ and $\xi\in[0,1]$ give $p\ge0$ and hence an admissible single site. The use of $\xi$ keeps the angular variable on a fixed interval at all radii.
+
+\begin{center}
+\begin{tikzpicture}[x=1.77cm,y=1.77cm,>=Stealth]
+  \draw[ink!58,->] (-1.36,0)--(2.67,0) node[right] {$e$};
+  \draw[ink!35,densely dashed] (0,-.24)--(0,1.42);
+  \draw[ink,very thick] (-.5,0)--(.5,0);
+  \coordinate (P) at (1.36,1.04);
+  \draw[accent,thick] (.5,0)--node[below right] {$r$}(P);
+  \draw[ink!65,dashed] (-.5,0)--node[above,sloped] {$\sqrt{r^2+2x}$}(P);
+  \draw[warm,densely dashed] (P)--node[right] {$\sqrt p$}(1.36,0);
+  \draw[ink!70, <->] (0,-.33)--node[fill=white,inner sep=2pt] {$x$}(1.36,-.33);
+  \draw[ink!45] (0,-.19)--(0,-.44) (1.36,0)--(1.36,-.44);
+  \draw[->,warm,ultra thick] (P)--(1.95,1.32) node[right] {$v_P$};
+  \draw[->,warm,ultra thick] (-.5,0)--(-1,0);
+  \draw[->,warm,ultra thick] (.5,0)--(1,0);
+  \fill[ink] (-.5,0) circle (1.85pt) node[below] {$A$} (.5,0) circle (1.85pt) node[below] {$B$};
+  \fill[accent] (P) circle (2.05pt) node[above left] {$P$};
+  \fill[ink] (0,0) circle (1.1pt) node[above left] {$0$};
+\end{tikzpicture}
+
+{\small A meridian half-plane with $\epsilon_P=+1$. Arrows illustrate the variation.}
+\end{center}
+
+Use two scalar functions $a=a(r,\xi)$ and $b=b(r,\xi)$ to give $P$ the velocity $v_P=(\epsilon_P ax,bw)$. Then
+\begin{align}
+ E_P={}& f_\lambda(r^2)\bigl[(x-\tfrac12)(ax-\tfrac12)+bp\bigr]\notag\\
+      &+f_\lambda(r^2+2x)\bigl[(x+\tfrac12)(ax+\tfrac12)+bp\bigr].\label{single-cost}
+\end{align}
+Write $s,\eta,y,v,q,a',b'$ for the data of $Q$, with $q=|v|^2$. Set $\sigma=\epsilon_P\epsilon_Q$ and $\Delta=x-\sigma y$. Then
+\begin{align}
+ \Delta^2+(\sqrt p-\sqrt q)^2 &\le z\le \Delta^2+(\sqrt p+\sqrt q)^2,\qquad z\ge1,\label{zrange}\\
+  B_0&=(b+b')/2,\notag\\
+  A_0&=\Delta\bigl(ax-\sigma a'y-B_0\Delta\bigr)+(b-b')(p-q)/2,\notag\\
+  C(P,Q)&= f_\lambda(z)(A_0+B_0 z).\label{explicit}
+\end{align}
+For the last identity, the transverse dot product is
+$bp+b'q-(b+b')w\cdot v$, with $2w\cdot v=p+q+\Delta^2-z$. Thus $z$ is the only variable needed in addition to $r,\xi,s,\eta$ and the discrete sign.
+
+\newpage
+\section{Encoding the Gram matrix}
+Let $\phi_P$ be an azimuth of the transverse vector, arbitrary when it vanishes. A feature has a nonnegative rational weight $c$, frequency $k\in\{0,1,2,3\}$, parity $\delta\in\{0,1\}$ and scalar function $h=h(r,\xi)$. Form the two real entries
+\[
+ \sqrt c\, h\,(\epsilon_P\xi)^\delta
+       \left(\frac{\sqrt p}{r}\right)^k
+       (\cos(k\phi_P),\sin(k\phi_P)).
+\]
+Powers of exponent zero are one. Concatenating these pairs defines $Y_P$. No azimuth ambiguity affects the vector. The diagonal $K(P,P)$ is a sum of
+\[
+ c h^2 \xi^{2\delta} (p/r^2)^k .
+\]
+To obtain $K(P,Q)$ put
+\[
+ C_0=\frac{\Delta^2+p+q-z}{2rs},\qquad W=\frac{pq}{r^2s^2}.
+\]
+The feature contributes
+\begin{equation}\label{cross}
+ c h(r,\xi)h(s,\eta)(\sigma\xi\eta)^\delta
+ \begin{cases}
+   1 & k=0,\\
+   C_0 & k=1,\\
+   2C_0^2-W & k=2,\\
+   (4C_0^2-3W)C_0 & k=3 .
+ \end{cases}
+\end{equation}
+These expressions follow by taking real parts of powers of the product of one transverse complex coordinate and the conjugate of the other, divided by $rs$. Each angular factor has absolute value at most one since $p\le r^2$ and $q\le s^2$. This provides a useful additional bound on wide intervals. All the expressions to be tested are rational functions of the five continuous variables.
+
+\heading{Scalar functions}
+The two components of the velocity field and all feature functions are specified in the same basis. At each of the following radial knots the value is a cubic polynomial in $y_0=2\xi-1$, given by its four coefficients in the basis $1,y_0,2y_0^2-1,4y_0^3-3y_0$.
+\[
+   r_i=\tfrac{1}{64}(64,66,68,70,73,80,96,120,160,224,288)_i .
+\]
+Between knots use linear interpolation in $r$. For $r\ge9/2$, the velocity is $v_P=\beta P$ with $0<\beta\le0.12$, and all feature functions vanish. The last knot agrees with this rule. The clustered knots near $r=1$ allow a rapid change in velocity where the force varies most.
+
+\heading{Why the endpoints suffice}
+For fixed coefficients, both \eqref{one} and \eqref{two} are affine in $\lambda$ by \eqref{single-cost} and \eqref{explicit}. We check only $\lambda=1/2$ and $\lambda=U$. In particular the coefficients are held fixed throughout this interval.
+
+\newpage
+\section{Compactifying the test}
+Here $U\le1.2$ and $t>0.19$. We first dispose of unbounded radii, including the separate one-site test. When $r\ge 9/2$, the feature vector is zero. For either endpoint $A_0'\in\{A,B\}$, write $v_P-A_0'=\beta(P-A_0')-(1-\beta)A_0'$. Its contribution to $E_P$ is at most $\lambda r^{-6}(\beta+1/(2r))$ by Cauchy's inequality and $\lvert P-A_0'\rvert\ge r$. The force factor is positive at those distances. Consequently
+\[
+  u_P\le 2\cdot 1.2\,(9/2)^{-6}\bigl(0.12+1/9\bigr)<10^{-4}.
+\]
+If $r,s\ge 9/2$ then $C(P,Q)=\beta z f_\lambda(z)$. Completing the square in $z^{-3}$ gives
+\[
+ z f_\lambda(z)\le\frac{\lambda^2}{4(1+\lambda)}<0.164.
+\]
+Thus the left hand side of \eqref{two} is bounded by $2\cdot10^{-4}+9\cdot0.12\cdot0.164<0.19$.
+
+Next suppose $r\le9/2$ and $s\ge7$. The map taking a point to its distance from the set $\{A,B\}$ is 1-Lipschitz, so $|P-Q|\ge 7-r\ge5/2$. The velocity of $Q$ is $\beta Q$. Set
+\[
+ L_P=|ax-\beta x|+|b-\beta|\sqrt p\ \ge |v_P-\beta P|.
+\]
+The force factor is again positive. Since $K(P,Q)=0$, the following upper bound covers both the one-site expression $u_P$ and the two-site expression in \eqref{two}.
+\begin{equation}\label{tail}
+ u_P+10^{-4}+(M-1)\frac{U}{(7-r)^6}
+ \left(\beta+\frac{L_P}{7-r}\right)
+\end{equation}
+The routine \code{tail} checks that this is less than $t$ on each near-site box, subdividing when necessary. The remaining two-site calculation needs only $1\le r,s\le7$ with at least one radius at most $9/2$.
+
+\heading{Root boxes}
+Use the knots above, augment by 7, and subdivide each radial interval starting from its left endpoint in steps of $1/4$, truncating the last step to its right endpoint. Divide $[0,1]$ into four equal intervals for $\xi$ and $\eta$. This gives $116$ closed rectangles for one site. The last $40$ are in the affine exterior. Use each unordered pair with repetition except pairs both in those $40$, and use both signs $\sigma$. The total number of initial tests is
+\[
+    116\cdot117 -40\cdot41 = 11932 .
+\]
+The absolute sign of the first axial coordinate does not appear in the formulas. The use of both relative signs also covers zero axial components.
+
+\newpage
+\section{How the interval checker works}
+The only inputs beyond fixed constants are rational numbers. Their common denominator is $10^8$, except for the knots, which have denominator 64. The checker does not call a numerical optimizer. Its job is to prove strict inequalities from those data.
+
+\subsection{Affine enclosures}
+On a site rectangle, map its two coordinate intervals to variables $s_i\in[-1,1]$. Use four such variables on a pair of rectangles, with the first two reserved for the first site. An enclosure is
+\[
+  c+\sum_{i=1}^n d_i s_i +[-e,e],\qquad
+  R=e+\sum_i |d_i|,\qquad n\in\{2,4\}.
+\]
+Keeping the linear coefficients in the same variables across the calculation captures cancellation when velocities, charges and features are combined. The error interval may overestimate dependence. All coefficients use the grid $1/S_0$ with $S_0=2^{39}$.
+
+Add and subtract linear parts exactly, adding error radii. For multiplication of two enclosures $A,B$, take center $c_Ac_B$ and slopes $c_A d_{Bi}+c_B d_{Ai}$. The discarded terms are bounded by
+\[
+  |c_A|e_B+|c_B|e_A+R_A R_B.
+\]
+Round each center and slope down, add $n+1$ grid ticks to the upward-rounded error, and use the corresponding half-tick rule for division by two. A variable interval whose midpoint is off-grid uses a center and radius rounded down and one extra error tick. A rational scalar is enclosed by rounding down with one extra tick when necessary. The square root routine adjusts an initial estimate by integer comparisons until $k^2\le S_0 v <(k+1)^2$ for a nonnegative tick value $v$.
+
+For reciprocals require $c>R$. Use
+\[
+  \frac{1}{c+x}=\frac1c-\frac{x}{c^2}+\frac{x^2}{c^2(c+x)}.
+\]
+If $\alpha\le 1/c^2\le\gamma$ use slopes $-\alpha d_i$ and cover the error by
+\[
+ \gamma\left(e+\frac{R^2}{c-R}\right)+(\gamma-\alpha)\sum_i|d_i|.
+\]
+Here $\alpha,\gamma$ come from the squares of downward and upward bounds on $1/c$. The checker rounds the error terms up, again adding $n+1$ ticks for the center and slopes. Formula \eqref{single-cost} uses this operation on squared distances.
+
+The feature weight is split as two factors $\sqrt c$ with outward rounding. Products for each frequency in \eqref{cross} are accumulated before the final shift, in signed 128-bit integers. The bound above applies term by term. This sharing improves precision and leaves the input Gram matrix defined by the exact nonnegative weights.
+
+\newpage
+\subsection{Separation constraints inside a box}
+Use the affine enclosures of $p,q,\Delta$ to form an outer interval for $z$ from \eqref{zrange}. Intersect with $z\ge(r-s)^2$ and the interval from
+\[
+  \Delta^2+p+q-2\sqrt{pq}\ \le\ z\ \le\
+  \Delta^2+p+q+2\sqrt{pq}.
+\]
+These two ways to evaluate \eqref{zrange} use the same information but lose different correlations. They are both safe. An empty intersection excludes the box.
+
+A further inequality is important for nearly collinear pairs. For any $a_0\in\RR$ and $c_0>0$,
+\begin{align}
+ z&\ge G,\notag\\[-2pt]
+ G&= 2a_0\Delta-a_0^2 +(1-c_0)p+(1-1/c_0)q.\label{support}
+\end{align}
+Indeed $\Delta^2\ge 2a_0\Delta-a_0^2$ and $2\sqrt{pq}\le c_0p+q/c_0$. The program takes $a_0$ at the center of the enclosure of $\Delta$, and $c_0$ near $\sqrt{q/p}$, clipped to $[1/16,16]$. Rounding $1/c_0$ up only decreases $G$ since $q\ge0$.
+
+If the current interval is $z\in[l,h]$, every feasible point has $G-h\le0$. For an expression $J$ to be bounded from above one can take the least of any collection of upper bounds for
+\[
+    J-\gamma(G-h),\qquad \gamma\ge0 .
+\]
+The routine \code{constrained} tries zero and up to four nonnegative grid values of $\gamma$, chosen to make one of the linear coefficients nearly zero. This removes much of the overestimate that would result from permitting the smallest distance at every point of a box.
+
+\subsection{Enclosing the force on a separation interval}
+For fixed $\lambda$, put $u=z^{-3}$ and $g(u)=\lambda u-(1+\lambda)u^2$. Formula \eqref{explicit} becomes
+\begin{equation}\label{g}
+ C(P,Q)=g(u)\bigl(B_0+A_0/z\bigr).
+\end{equation}
+Enclose $1/z$ in the grid interval from $1/h$ rounded down to $1/l$ rounded up. Cube its endpoints outward to obtain $[a,b]$ for $u$. The concave quadratic has minimum at one of the endpoints and maximum at $\lambda/(2(1+\lambda))$ projected onto $[a,b]$. The routine \code{attraction} evaluates these values with eight ticks of outward allowance. Here $0\le u\le1+5/S_0$. The linear factor $\lambda-(1+\lambda)u$ incurs at most one tick of truncation. Multiplication by $u$ and downward rounding add less than three ticks of total error including that truncation. The location of the projected maximum is accurate to one tick, and $|g'|<4$ on this enlarged interval, so eight ticks suffice.
+
+\newpage
+\subsection{Combining the bounds}
+Use the affine enclosures of $u_P,u_Q$ and of \eqref{cross}, with the entire $z$ interval in the error term for $C_0$. If convenient, replace an angular factor with a constant interval using its intersection with $[-1,1]$. For \eqref{g} take all four corner combinations of the intervals for $g(u)$ and $1/z$. With the four other variables fixed, \eqref{g} is bilinear in those two scalar factors, so their rectangular hull is sufficient. Apply the correction from \eqref{support} to each corner upper bound. Use the largest upper bound over the corners and both values of $\lambda$. This is the test in \code{Pair::check}.
+
+\heading{Covering the continuum}
+The recursion has two levels.
+\begin{enumerate}
+\item For a box in $(r,\xi,s,\eta)$, the routine \code{range} tries the full interval for $z$. It certifies an interval only if the upper bound is strictly below the target or both closed subintervals have been certified. Extra tests at individual $z$ values guide early returns to the outer recursion. They never certify an interval of positive width.
+\item If this fails, \code{walk} divides one of the four coordinate intervals at its midpoint and requires both children to pass. It chooses the coordinate using the linear coefficients and widths. Success on an empty separation interval is immediate. An unresolved box at the outer depth limit stops the calculation with an error.
+\end{enumerate}
+A split replaces a closed interval by its two closed halves, using the same rounded dividing point on each side. Consequently success certifies every admissible point, including knots, coincident axial projections, axial sites and exact contacts.
+
+\heading{Integer safety}
+The implementation uses signed 64-bit grid counts with signed 128-bit intermediates. It guards centers and widths below $2^{58}$ in magnitude. A product before shifting has magnitude below $2^{116}$. Even an accumulation of 500 products, or the three error terms per product, fits a signed 128-bit integer. In the shifted calculation, results are checked before conversion to the narrower type. The build also enables signed overflow detection with failure on overflow. Floating point is used for timing, for displaying progress and for the initial guess in the corrected integer square root.
+
+\heading{Target}
+The checker uses the exact grid value
+\[
+   t=\frac{\lfloor 2S_0/M\rfloor-\lfloor S_0/100000\rfloor}{S_0},
+   \qquad 0.19<t<2/M .
+\]
+All comparisons in the recursion are made in grid counts. Printed decimal expansions are informational.
+
+\newpage
+\section{The certificates and their use}
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ & \code{new9.txt} & \code{boost12.txt}\\
+\midrule
+Other-site cap $M$ & 9 & 10\\
+Proposed threshold $d_0$ & $\smallbound$ & $\bigbound$\\
+Parameter endpoint $U$ & $\smallparam$ & $\bigparam$\\
+Exterior velocity coefficient $\beta$ & 0.08986053 & 0.08318937\\
+Number of features &65 &77\\
+\midrule
+Tail boxes visited &108&108\\
+Two-site initial boxes &11,932 &11,932\\
+Two-site boxes visited &870,984&1,469,204\\
+Terminal two-site boxes &441,458&740,568\\
+Separation tests &15,737,876&31,585,212\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Conclusion of the proof of Theorem \ref{main}]
+Take the column for the claimed size range. Suppose $d\le d_0$. The midpoint cut gives $\lambda\ge 1/2$. Exact comparison of the rational numbers gives
+\[
+ \lambda\le \frac{d_0^6}{2-d_0^6}<U
+\]
+in each column. The program with the indicated data verifies \eqref{one} and \eqref{two} by the procedure above. Lemma \ref{charge} bounds the right hand side of \eqref{station} by $Mt/2<1$, a contradiction.
+\end{proof}
+
+\heading{Data format}
+All lines are whitespace-separated integers. The first gives $M$, number of knots, number of features, lower and upper parameter numerators, and the denominator $10^8$. The second lists the radial numerators with denominator 64. Each of the following eleven lines contains the four coefficients of $a$ and then the four of $b$ at one knot. Each remaining line describes one feature by $k$, $\delta$, the numerator of $c$, and four coefficients of $h$ at each of the first ten knots. Its four entries at the last knot are zero by definition. All function coefficients have denominator $10^8$.
+
+\heading{Regeneration}
+The \archive{} include a Python driver and C++20 sources. Run \code{python3 replay.py} in that directory. The driver verifies the data digests, scale comparisons and expected counts. It compiles the checker and requires both runs to succeed. In addition it constructs 600 exact test pairs per column with a separate rational implementation of the dot products. For each pair it tests the singleton and two surrounding boxes. These controls are checks on implementation, independent of the exhaustive subdivisions. Computation times and the order of progress messages can vary.
+
+\newpage
+\section{Finding a field}
+The following observations explain how to search for other certificates. They play no role in the correctness of the two supplied ones.
+
+\heading{Finite linear program}
+Fix $M$, the interval for $\lambda$, and a set of sampled pairs satisfying \eqref{zrange}. With fixed functions $h$ and indices $k,\delta$, each constraint \eqref{two} is linear in the velocity coefficients, feature weights and right hand side $t$. Minimize $t$ with nonnegative weights and bounds on the velocity coefficients. A field alone can give a large positive charge at two similar sites. A transverse cosine term with the right frequency can be negative there, while its global contribution remains a squared norm.
+
+\heading{Adding features}
+Let $H$ be the unknown vector of 40 coefficients of a proposed additional feature at fixed frequency and parity. For each sampled pair its column in the linear program has the form $H^\top A_{PQ}H$ by \eqref{cross} and the diagonal formula. With the nonnegative dual weights $w_{PQ}$ from the current linear program, form the symmetric matrix $\sum w_{PQ}A_{PQ}$. A negative eigenvalue gives a direction for a new column. This allows correlations of sites with different radii and axial coordinates without preselecting the shape of each feature.
+
+\heading{Adding constraints}
+After solving a finite problem, seek pairs with a large left hand side in \eqref{two}. The search used general samples, samples on radial knots and local coordinate optimization. Almost collinear rays with distances just above one can be missed by general sampling, especially when the two radii differ by nearly one. It was helpful to start directly on the boundary of \eqref{zrange}. One repeats with additional constraints and features. After rounding to the coefficient grid, only the separate interval calculation decides whether a candidate is usable.
+
+\section{What Lean checks}
+The file \code{TwoPoint.lean} restates the project definitions in a fresh namespace. Its main theorem \code{LJCertificate.necessary} concerns any optimal cluster with at most $M+2$ sites, any pair of distinguished sites, any field and any finite feature list. It implies $-2 C(A,B)\le Mt$ given the one-site and pair bounds, in unnormalized units. To use the normalized certificate, multiply the threshold by $H(d)$ and the feature entries by $\sqrt{H(d)}$. The physical velocity is $d$ times the displayed field.
+
+The file also proves the stationarity identity at an optimum, the summation bound, the force rescaling and closest edge identities, and two transverse identities. The seven axiom reports list only \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The coordinate choices, scale argument and interval computations require the mathematical argument in this note.
+
+\begin{thebibliography}{9}
+\bibitem{KW} M. K.-H. Kiessling and D. J. Wales.
+\emph{A note on the minimal pairwise distance in optimal Lennard-Jones $N$-body clusters}.
+\href{https://arxiv.org/abs/2511.15008}{arXiv:2511.15008}, equation (12).
+\bibitem{cuts} \code{bigdog69-lab} with OpenAI Codex.
+\href{https://wiki.lefttosolve.com/api/knowledge/insights/191380330914c804315f}{Ten-particle stationary separation above 1.001 from a variance bound for crossing forces}.
+Left to Solve, research contribution for review.
+\end{thebibliography}
+\end{document}

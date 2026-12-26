@@ -15,17 +15,21 @@ The [uniform bound](uniform-882/README.md) gives **d > 441/500 = 0.882** for any
 
 ## Stationary points at small sizes
 
+The [two-site argument](two-point/README.md) gives **d > 1.01 through 11 sites** and **d > 1.0025 through 12** in three dimensions. Read the [paper](two-point/paper.pdf), [interval verifier](two-point/replay.py) and [Lean reduction](two-point/TwoPoint.lean). The project hosts the [Lean contribution](https://lefttoask.com/contribute/211e70a7d48c4d81dafa).
+
 | Argument | Range starting at two | Conclusion |
 | --- | --- | --- |
 | [Cut through the midpoint](Seven.md) | Through 7 | d > 1 |
 | [Endpoint forces and rounded depths](Eight.md) | Through 8 | d > 1.003 |
 | [Cuts that skip a shallow prefix](Nine.md) | Through 9 | d > 1.001 |
 | [Variance of crossing distances](Ten.md) | Through 10 | d > 1.001 |
+| [Two-site inequalities](two-point/README.md) | Through 11 | d > 1.01 |
+| [Two-site inequalities](two-point/README.md) | Through 12 | d > 1.0025 |
 | [Crossing counts](Eight.md) | Through 18 | d > 0.884 |
 | [Equal spherical caps](Eight.md) | Through 20 | d > 0.881 |
 | [Force-weighted spherical caps](WeightedCaps.md) | Through 21 | d > 0.881 |
 
-These are mathematical arguments for stationary configurations, which include global minimizers. Only the first four rows give the conjectured threshold. The global minimizer claim through seven has a complete Lean proof. The larger sizes combine analytic arguments with exact calculations. The corresponding project reduction uses the first row and asks for additional estimates at larger sizes.
+These are mathematical arguments for stationary configurations, which include global minimizers. The first six rows give the conjectured threshold. The global minimizer claim through seven has a complete Lean proof. The larger sizes combine analytic arguments with exact calculations. The corresponding project reduction uses the first row and asks for additional estimates at larger sizes.
 
 ## Reproducibility
 
