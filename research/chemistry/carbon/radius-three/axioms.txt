@@ -1,0 +1,4 @@
+'OMA.graphBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.graphWitnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarbonExtended.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarbonExtended.regularThrough46' depends on axioms: [propext, Classical.choice, Quot.sound]

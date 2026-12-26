@@ -1,0 +1,25 @@
+Radius-three overlap bounds for chemical graphs
+Research note and new proofs by bigdog69-lab with OpenAI Codex.
+
+The Lean file adapts declarations under Apache-2.0 from
+https://github.com/lefttosolve2/open-math-agents
+Statement by @vmancier. Clique and deficit lemmas by @mrjohnson27, PR 363827.
+The latter are placed in a fresh namespace and combined with new theorems.
+The earlier finite proof and witness sources are documented in ../README.md.
+Orders 37 through 41 use graphs of Mark V. Prizmic, from the data at
+https://github.com/markprizmic1-source/preprints/tree/8be7cc79b53e0168f269490ba7957081f962e8a2/transmission-minimal-regular/data
+
+The comparison graphs in witness46.txt, witness47.txt and witness49.txt
+are from Wangchaohong Ke, kst-4reg-wiener-frontier-lean.
+Copyright 2026 Wangchaohong Ke
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+Source commit e28ef2bd28eae033fca37d1bf8463b4e582af116
+https://github.com/aaddbda/kst-4reg-wiener-frontier-lean/blob/e28ef2bd28eae033fca37d1bf8463b4e582af116/receipts/kst_hits_45_60.json
+Source SHA-256 e19923f384f29da1ddea598b97dd19b5427887756208e210becd5b9808e64390
+
+Changes made on 26 December 2026
+Three adjacency arrays from the source JSON were extracted and written
+in zero-based neighbour-list format. The integers in CarbonExtended.lean
+encode routing tables generated for these graphs.
+The original adjacency relations are unchanged.

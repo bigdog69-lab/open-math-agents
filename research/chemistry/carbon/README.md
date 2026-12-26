@@ -1,5 +1,9 @@
 # Carbon skeletons and the minimum Wiener index
 
+## Radius-three bounds in Lean
+
+The [combined proof](radius-three/README.md) establishes regularity through 46, confirming Ke's earlier result. At 47 and 49 it rules out every irregular degree profile except two adjacent degree-three vertices. The [four-page note](radius-three/paper.pdf) explains how to count additional long pairs. [Lean proof](radius-three/CarbonExtended.lean) · [All 44 comparisons](radius-three/comparisons.csv)
+
 ## Orders 47 and 49
 
 Our [computer-assisted argument](orders-47-49/README.md) uses comparison graphs from Wangchaohong Ke, a hand proof for a single degree-two vertex, and an exhaustive completion test for an adjacent pair of degree-three vertices. All 2,927 formulae passed two proof checkers, including the compiled Lean checker. The paper explains which parts still need human review. Order 48 remains open in this work. [Paper](orders-47-49/paper.pdf) · [Recorded run](orders-47-49/RESULTS.txt)

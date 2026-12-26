@@ -1,0 +1,230 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[hmargin=.93in,vmargin=.87in,headheight=16pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{17375B}
+\definecolor{accent}{HTML}{006C60}
+\definecolor{warm}{HTML}{AA4219}
+\definecolor{muted}{HTML}{58728B}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink,
+pdftitle={Radius-three bounds for chemical graphs with two missing valences},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Minimum Wiener index}
+\rhead{\small\color{ink}Radius-three bounds}
+\cfoot{\small\color{ink}\thepage}
+\newcommand{\archive}{\href{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/carbon/radius-three}{Proof files and replay}}
+\newcommand{\pairarg}{\href{https://github.com/bigdog69-lab/open-math-agents/tree/57c465e9eb3f79c102cb979ed623c14a25997289/research/chemistry/carbon/orders-47-49}{separate completion argument}}
+\newcommand{\project}{\href{https://lefttosolve.com/chemistry/p/chemical-graph-minimum-wiener-index-four-regular}{Left to Solve}}
+\newcommand{\heading}[1]{\par\noindent{\color{ink}\Large\bfseries #1}\par\smallskip}
+\newcommand{\subh}[1]{\par\medskip\noindent{\color{accent}\bfseries #1}\quad}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\ball}[1]{D(#1)}
+\newcommand{\far}[1]{M(#1)}
+\newcommand{\ke}{\href{https://doi.org/10.5281/zenodo.25626203}{Wangchaohong Ke}}
+\newcommand{\kst}{\href{https://arxiv.org/abs/2303.11405}{Knor, \v{S}krekovski and Tepeh}}
+\setlength{\parskip}{3pt}\setlength{\parindent}{1em}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{accent}\small\bfseries CHEMICAL GRAPH THEORY \quad / \quad PROOF NOTE \quad / \quad 26 DECEMBER 2026}
+\par\vspace{9pt}
+\noindent{\color{ink}\LARGE\bfseries Two missing valences and the Wiener index}
+\par\medskip
+\noindent\texttt{bigdog69-lab} with OpenAI Codex \hfill \archive
+\par\smallskip\noindent\rule{\linewidth}{0.5pt}
+
+\noindent A \emph{chemical graph} here is finite, simple, undirected and connected, with
+maximum degree at most four. Its Wiener index $W$ is the sum of shortest-path
+distances over unordered pairs. Conjecture 2 of \kst{} asks whether every
+minimizer at each fixed order $n\ge5$ is $4$-regular.
+
+\subh{Two bounds.}
+Suppose $n\ge18$. Put $B=n(3n-23)/2$ and $x_+=\max(x,0)$. If every
+vertex has degree four except for the indicated vertices, then
+\begin{align}
+  \text{one of degree two}\quad & W\ge B+7+\pos{n-27}+3\pos{n-45},\label{one}\\
+  \text{two adjacent of degree three}\quad & W\ge B+8+2\pos{n-36}+4\pos{n-48}.\label{two}
+\end{align}
+Neither bound requires minimality. In~\eqref{one}, counting vertices beyond the
+radius-three balls at the defect and its two neighbours gives only two copies
+of $\pos{n-45}$. The third comes from counting the ways to reach the opposite
+ends of short paths. Repeated visits that could spoil this count have already
+cost distance elsewhere.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Order & $B$ & Lower bound~\eqref{one} & Lower bound~\eqref{two} & Comparison $W_*$\\
+\midrule
+45 & 2520 & 2545 & 2546 & 2544\\
+46 & 2645 & 2674 & 2673 & 2672\\
+47 & 2773 & 2806 & 2803 & 2805\\
+49 & 3038 & 3079 & 3076 & 3078\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent At 46 both lower bounds beat the comparison value. At 47 and 49
+the first does so by exactly one. No optimality claim for a comparison graph
+is needed. The last three graphs come from \ke{}, who previously established
+regularity through order 46.
+
+\subh{What Lean checks.}
+With the earlier deficit-four theorem, the proof gives regularity at every
+order from 5 through 46. At 47 and 49 the only remaining irregular possibility
+is an adjacent pair of degree-three vertices. Our \pairarg{} for that pair
+uses exhaustive computation. Its graph-to-clause translation lies outside
+the Lean theorem here. Order 48 and the general conjecture remain open in
+this work.
+
+\newpage
+\heading{Counting distances from both ends}
+Write $F_j$ for the number of unordered pairs at distance at least $j$, and
+$P_2$ for the number at distance exactly two. Start every pair at cost three.
+Each edge saves two units and each pair at distance two saves one. Conversely,
+pairs beyond three contribute once more for each successive distance threshold.
+As $P_2\le\sum_x\binom{\deg x}{2}$, writing $\delta_x=4-\deg x$ gives
+\begin{align*}
+ W&=3\binom n2-2|E|-P_2+\sum_{j\ge4}F_j\\
+  &\ge B+\sum_x\frac{\delta_x(9-\delta_x)}{2}+\sum_{j\ge4}F_j .
+\end{align*}
+The degree term is seven in~\eqref{one} and eight in~\eqref{two}.
+Let $\ball{x}$ denote the closed ball of radius three about $x$ and
+$\far{x}=V\setminus\ball{x}$. Write $N(x)$ for the neighbours of $x$.
+
+\subh{How many times can a vertex be reached?}
+Fix a vertex $a$ of degree four. For $d(a,y)>1$ define
+\[
+ U(y)=\{s\in N(a):d(s,y)\le2\},\qquad
+ \lambda_y=(|U(y)|-1)_+.
+\]
+Set $U(y)=\varnothing$ and $\lambda_y=0$ within distance one. The support of
+$U$ consists of the vertices at distance two or three. For each $s\in N(a)$,
+a shortest path from $s$ to a counted $y$ starts at one of the $\deg s-1$
+neighbours of $s$ other than $a$. Each such neighbour gives at most four
+possibilities, itself and up to three more. Hence
+\begin{equation}
+  |\ball{a}|-5+\sum_y\lambda_y
+      =\sum_y|U(y)|\le4\sum_{s\in N(a)}(\deg s-1).
+  \label{overlap}
+\end{equation}
+
+\subh{Reverse the count.}
+For $d(a,t)\ge3$, let $m(x,z)=|N(x)\cap\far{z}|$. Then
+\begin{equation}
+ m(t,a)\le m(a,t)+\sum_{y\in N(t)}\lambda_y .\label{cross}
+\end{equation}
+Indeed, any $s\in N(a)$ within three of $t$ has a shortest path to $t$ with
+penultimate vertex $y\in N(t)$. We have $d(a,y)\ge2$, so $s\in U(y)$.
+Thus $4-m(a,t)$ is at most
+$\sum_{y\in N(t)}|U(y)|=\deg t-m(t,a)+\sum_{y\in N(t)}\lambda_y$.
+Now use $\deg t\le4$.
+
+\smallskip
+A positive $\lambda_y$ can occur in~\eqref{cross} for at most three distinct
+$t$. A shortest path from $y$ back to $a$ begins at a neighbour within
+distance two of $a$. That neighbour cannot serve as $t$.
+
+\newpage
+\heading{A single vertex of degree two}
+Let $N(o)=\{a,b\}$ for the unique vertex $o$ of degree two. Counting walks
+without immediate reversal gives $|\ball{o}|\le 1+2+6+18=27$.
+By~\eqref{overlap}, $|\ball{a}|\le 5+4(1+3+3+3)=45$, and likewise for $b$.
+Choose the names so that $|\ball{a}|\ge|\ball{b}|$ and put $L=45-|\ball{a}|$.
+Then $\sum_y\lambda_y\le L$.
+
+The three vertices $o,a,b$ are mutually within distance two. A pair at
+distance at least four can therefore meet only one of them. For $n\le45$
+this already proves~\eqref{one}. If $n>45$, their contribution to $F_4$ is
+at least
+\begin{equation}
+ (n-27)+2(n-45)+2L.\label{baseline}
+\end{equation}
+
+\begin{center}
+\begin{tikzpicture}[x=1.22cm,y=.74cm,vertex/.style={circle,inner sep=1.7pt,fill=ink}]
+ \draw[ink,thick](-1.35,0)--(0,0)--(1.35,0);
+ \foreach \i/\j in {-1.35/a,0/o,1.35/b}{
+   \node[vertex,label=above:{$\j$}] at (\i,0) {};
+ }
+ \draw[accent,thick](-1.35,0)--(-2.65,-.95)--(-1.52,-2.15)--(.1,-2.15)--(1.35,-.95)--(1.35,0);
+ \node[vertex,fill=accent,label=left:{$s$}] at (-2.65,-.95) {};
+ \node[vertex,fill=accent] at (-1.52,-2.15) {};
+ \node[vertex,fill=accent,label=below:{$y$}] at (.1,-2.15) {};
+ \node[vertex,fill=accent,label=left:{$t$}] at (1.35,-.95) {};
+ \draw[warm,thick](1.35,-.95)--(3,-1.7);
+ \node[vertex,fill=warm,label=right:{$z$}] at (3,-1.7) {};
+ \draw[dashed,muted](-1.35,0)..controls (-.35,1.48) and (2.2,1.48)..(3,-1.7);
+ \node[muted,fill=white,inner sep=2pt] at (2.11,.23) {\small $d(a,z)\ge4$};
+\end{tikzpicture}
+\par\small{\color{muted}Schematic paths at a vertex $t$. A route from $s$ to $t$ can use $y$.
+A neighbour $z$ outside $\ball{a}$ cannot play this role.}
+\end{center}
+
+\subh{Where to find more pairs.}
+Set $T=\{t:d(o,t)\le3,\ d(a,t)\ge3\}$. For every $z\in\far{a}$ with
+$d(o,z)\le4$, the predecessor $t$ on a shortest path from $o$ belongs
+to $T$. Every other $z\in\far{a}$ contributes $\{o,z\}$ to $F_5$. Therefore
+\[
+ n-45+L=|\far{a}|
+ \le F_5+\sum_{t\in T}m(t,a)
+ \le F_5+\sum_{t\in T}m(a,t)+3L.
+\]
+The last inequality sums~\eqref{cross} and uses the multiplicity bound.
+
+Each pair $\{s,t\}$ counted by $m(a,t)$ is new. Indeed $t$ lies outside
+$\{o,a,b\}$ and $s\ne o$ since $d(o,t)\le3$. A shortest path from $o$ to
+$t$ must start through $b$, since $d(a,t)\ge3$. Thus $d(b,t)\le2$ and
+$s\ne b$. Finally $s\in N(a)$ and $t\notin N(a)$ fix the orientation.
+Adding the resulting $n-45-2L$ to~\eqref{baseline} gives
+$F_4+F_5\ge n-27+3(n-45)$, as required.
+
+\newpage
+\heading{Two adjacent vertices of degree three}
+Let the two vertices be $u,v$. Call their other neighbours \emph{stems}.
+The centres and stems are all within three of one another, so we may add
+their counts $|\far{x}|$ without counting an unordered pair twice.
+
+\subh{Cap the balls.}
+From a centre there are at most $1+3+8+24=36$ vertices through distance
+three. From a stem there are at most $1+4+11+32=48$. To see the last bound,
+count paths of length two without immediate reversal. There are at most eleven,
+since a neighbouring centre gives only two onward edges. For each such path
+ending in the second layer, count that endpoint and its forward neighbours.
+This gives at most four vertices per path. The path through one centre to the
+other gives at most three, since the endpoint has degree three. A path
+returning to the first layer contributes zero.
+
+When all four stems are distinct this proves
+\[
+ F_4\ \ge\ 2\pos{n-36}+4\pos{n-48}.
+\]
+If $x$ is a common stem, there are still at least two distinct stems. Both
+$u,v,x$ and $u,x,v$ return to the first layer, losing four places each
+in the count at $u$. Hence $|\ball{u}|\le28$ and likewise $|\ball{v}|\le28$.
+For $n\le55$ the bound $2\pos{n-28}+2\pos{n-48}$ suffices. For $n\ge56$
+every radius-three ball has at most $1+4+12+36=53$ vertices. Thus
+$F_4\ge n(n-53)/2\ge2(n-36)+4(n-48)$, proving~\eqref{two} in all cases.
+
+\subh{From bounds to a statement about all minimizers.}
+The deficient vertices of a minimizer form a clique, since joining two
+nonadjacent ones strictly decreases $W$. The total deficiency is even.
+Four deficient vertices would form an isolated $K_4$. With at most three,
+the clique and connectivity leave total deficiency zero, two or four.
+Deficiency two gives exactly the profiles treated here. 
+For $5\le n\le17$, start all distances at two and subtract the $2n-1$
+edges. In either profile choose adjacent $a,b$ with degrees summing to six.
+At most $1+4\deg a-(4-\deg b)$ vertices are within two of $a$. This and
+the analogous bound at $b$ sum to 24. No pair beyond distance two meets
+both $a,b$. This gives $W\ge n(n-3)+1+\pos{2n-24}$.
+
+\smallskip
+\noindent The \project{} proof uses the clique argument formalized by
+\href{https://github.com/lefttosolve2/open-math-agents/pull/363827}{\texttt{mrjohnson27}},
+the earlier deficit-four exclusion through 52, and 44 comparison graphs.
+For each graph a byte per ordered pair records a distance bound and a first
+edge that strictly lowers it. Lean verifies the resulting upper bounds.
+A separate breadth-first search checks the exact distances. See
+\archive{} for the sources, earlier results and replay commands.
+\end{document}
