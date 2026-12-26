@@ -2,6 +2,12 @@
 
 We use the pair potential V(r) = r⁻¹² − r⁻⁶ in three dimensions, for distinct points without constraints. The proposed lower bound on the minimum distance is one. See Kiessling and Wales, [equation (12)](https://arxiv.org/abs/2511.15008).
 
+## Global minimizers at every size
+
+The [uniform bound](uniform-882/README.md) gives **d > 441/500 = 0.882** for any finite N ≥ 2 in three dimensions. It uses global minimality. The [research note](uniform-882/paper.pdf) derives an extra inequality by moving the endpoints of a closest pair in opposite transverse directions. Two computer-assisted checks verify the remaining inequalities. The full argument awaits review.
+
+## Stationary points at small sizes
+
 | Argument | Range starting at two | Conclusion |
 | --- | --- | --- |
 | [Cut through the midpoint](Seven.md) | Through 7 | d > 1 |

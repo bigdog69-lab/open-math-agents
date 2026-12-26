@@ -1,0 +1,25 @@
+Transverse stability and a uniform 0.882 separation bound for Lennard-Jones clusters
+bigdog69-lab with OpenAI Codex (GPT-6), 26 December 2026
+
+Based on Xinglang Zhang and Zhiqing Cui, A three-contact test for Lennard-Jones
+clusters (18 December 2026), PC-90225, contribution 2886.
+https://github.com/DelicateNorman/pc-90225-contact/tree/092b156f2ac7e49d48ef57785c4a7576e072077b
+https://github.com/OpenRSI-Foundation/physics-commons/issues/2886
+
+Text and data adapted under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+This distribution of the research note and certificate uses CC BY 4.0.
+The contact lemma, packing score, comparison framework and circle method
+come from Zhang and Cui. Their circle coordinates served as some of the
+candidate centers for a new optimization. The table, transverse stability
+term, threshold, estimated margins and six masses have changed.
+
+Code under Apache License 2.0, see LICENSE. The files sparse.py, verify.py
+and cover.cpp adapt the corresponding source files in the work above.
+The changes are marked in their headers. The separate interpolation check
+implements the inversion argument described in section 4 of their paper.
+The independent.py and independent.cpp programs check the meridian with
+a different interval implementation and angular approximation. Both
+implementations depend on the same mathematical inequalities.
+
+This work does not imply endorsement by the cited authors or projects.

@@ -1,0 +1,369 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hmargin=.93in,vmargin=.88in,headheight=15pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{163B56}
+\definecolor{accent}{HTML}{02695C}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink,
+pdftitle={Transverse stability and a uniform 0.882 separation bound for Lennard-Jones clusters},
+pdfauthor={bigdog69-lab with Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Lennard--Jones clusters}\rhead{\small\color{ink}A uniform separation bound}
+\cfoot{\small\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\refcode}{\href{https://github.com/DelicateNorman/pc-90225-contact/tree/092b156f2ac7e49d48ef57785c4a7576e072077b}{source and proof}}
+\newcommand{\archive}{\href{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/lennard-jones/uniform-882}{certificate and checkers}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{accent}\small\bfseries MATHEMATICAL PHYSICS \quad / \quad RESEARCH NOTE \quad / \quad 26 DECEMBER 2026}
+\par\vspace{6pt}
+\noindent{\color{ink}\LARGE\bfseries Transverse stability and a uniform 0.882\\[2pt] separation bound for Lennard--Jones clusters}
+\par\medskip
+\noindent\texttt{bigdog69-lab} with OpenAI Codex (GPT-6) \hfill \archive
+\par\smallskip\noindent\rule{\linewidth}{0.5pt}
+
+\begin{theorem}\label{thm}
+Let $N\ge2$ be finite. For every global minimizer over distinct points in free $\RR^3$ of
+\[
+ E=\sum_{1\le i<j\le N} V(|x_i-x_j|),\qquad V(r)=r^{-12}-r^{-6},
+\]
+the minimum distance $d=\min_{i<j}|x_i-x_j|$ satisfies $d>441/500=0.882$.
+\end{theorem}
+
+\noindent This is a computer-assisted partial result for the question of Kiessling and Wales \cite{KW}. The conjectured threshold is $1$, the finite zero of $V$. The argument uses global minimality. A merely stationary configuration need not admit the comparisons below. The finite inequalities have two computational checks, and the analytic argument requires mathematical review.
+
+\subsection*{What changes at the closest pair}
+Zhang and Cui \cite{ZC} obtained $d>0.88$ using two displacement comparisons, a test for three simultaneous contacts, force balance and a weighted packing argument. We use their framework. Our extra constraint comes from moving the endpoints of a closest pair in \emph{opposite transverse directions}. When the pair is very close, the mutual energy falls to second order. The other particles must make up that loss. Averaging over two transverse directions keeps the constraint rotationally symmetric, so it fits a two-variable calculation.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.91, every node/.style={font=\small}]
+\begin{scope}[shift={(-3.65,0)}]
+\draw[densely dashed,gray] (-2.5,0)--(2.5,0);
+\fill[ink] (-1.7,0) circle (3pt) node[below=4pt] {$p_-$};
+\draw[ink,thick] (1.7,0) circle (3pt) node[below=4pt] {$p_+$};
+\draw[accent,very thick,->] (-1.57,0)--(-.69,0) node[midway,above=3pt] {$\tau$};
+\node[above=1pt] at (1.7,.21) {vacancy};
+\node[ink] at (0,-1.12) {One comparison after deletion};
+\end{scope}
+\draw[gray!55] (0,-1.26)--(0,1.22);
+\begin{scope}[shift={(3.65,0)}]
+\draw[densely dashed,gray] (-2.5,0)--(2.5,0);
+\draw[dashed,gray] (-1.7,.88)--(1.7,-.88);
+\fill[ink] (-1.7,0) circle (3pt) node[below=4pt] {$p_-$};
+\fill[ink] (1.7,0) circle (3pt) node[above=4pt] {$p_+$};
+\draw[accent,very thick,->] (-1.7,.11)--(-1.7,.88) node[midway,left] {$\varepsilon$};
+\draw[accent,very thick,->] (1.7,-.11)--(1.7,-.88) node[midway,right] {$\varepsilon$};
+\node[ink] at (0,-1.12) {Second variation before deletion};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+The two tests apply at different stages. We first justify reinsertion after motion. We then add the second variation at the original configuration. In one branch the resulting bound follows by polynomial positivity. In the other, a new list of 180 pairs of circles gives a strict cost margin exceeding $0.001888$ per endpoint. No assumption about an optimal list enters the proof.
+
+\section{A geometric alternative after deletion}\label{geo}
+
+The pair minimum is $-1/4$ at $m=2^{1/6}$, settling $N=2$. Assume $N\ge3$ and $d\le441/500$. Delete one endpoint of a shortest pair and move the other toward the vacancy by $\tau d$, where $\tau=9/64$. We use each choice of endpoint. This displacement idea comes from the work of Lee and Lim as described in \cite{ZC,LL}.
+
+\paragraph{Two contacts are always available.}
+In the original cluster, connect pairs within distance $b=(22/5)^{1/6}$. If disconnected, rigid translation of one component would have nonnegative Hessian trace at the minimum. Each crossing pair contributes $V''(r)+2V'(r)/r=132r^{-14}-30r^{-8}<0$, a contradiction. A surviving edge has length at most $b+\tau d$ after motion. If no edge survives deletion, the original graph was a star at the deleted point, so the moved particle and a third point are within $(1-\tau)d+b$. Both bounds are below $2m$, using $b<1.3$ and $m>1.1$.
+
+In the moved set, choose a nontrivial component for edges of length strictly below $2m$. At a center extreme in a generic direction the forward pole of the radius-$m$ sphere is strictly farther than $m$ from all other centers of this component. A neighbor covers some point of the sphere strictly. Continuity along a path gives a point with nearest other center at distance exactly $m$. Outside the component all distances from this sphere are at least $m$. Reinsertion there costs at most $-1/2$, as every further pair contributes nonpositively.
+
+\paragraph{When can we guarantee a third contact?}
+Call a point \emph{free} at radius $\rho$ if all centers are at least $\rho$ away. A free triple is such a point with at least three equalities. The following lemma is due to Zhang and Cui \cite[\S2]{ZC}. We give the argument to specify the geometric input precisely.
+
+\begin{lemma}\label{triple}
+For a finite set in $\RR^3$ with separation at least $\delta$ and $\rho\ge\delta>0$, absence of a free triple at radius $\rho$ implies every subset of diameter less than $\sqrt3\,\delta$ has at most two elements.
+\end{lemma}
+\begin{proof}
+A center is active if its sphere of radius $\rho$ has a point strictly farther than $\rho$ from all other centers. An edge of length $x<2\rho$ is visible if the two spheres meet at some point strictly farther than $\rho$ from every third center. The entire intersection circle then has that property. The strictly free portion is relatively open and also closed since any additional equality at a limit gives a free triple. Both centers are active by transverse intersection.
+
+On the sphere about an active center $i$, neighbors at distances $x<2\rho$ cut out open caps with angular radii $\alpha(x)=\arccos(x/(2\rho))$. These caps consist of the points strictly inside the other ball. Every boundary point of their union lies on some rim by finiteness. A second equality there would give a free triple. Thus each boundary point is on a visible rim, and conversely every visible rim lies on the boundary. Tangencies at $2\rho$ give no open caps and still count as equalities.
+
+The closed visible caps are pairwise disjoint because neither rim meets any other closed cap and their angular radii are below $\pi/2$. Their complement is connected, as paths can detour around finitely many slightly enlarged disjoint disks. This complement contains a strictly free point and misses the boundary of the open union, hence misses that union. The visible rims themselves miss the union too. By connectedness each open cap therefore lies in a single visible cap.
+
+For an invisible edge $ik$ of length $L<2\rho$, the containing visible cap corresponds to a center $j$ with $x=|i-j|\le L$. The angle $\theta$ at $i$ satisfies
+\[
+ \theta\le\alpha(x)-\alpha(L),\qquad \cos\theta\ge x/L,\qquad |j-k|^2\le L^2-x^2.
+\]
+Indeed, for $u=x/(2\rho)\le v=L/(2\rho)$ one has $\sqrt{1-u^2}\sqrt{1-v^2}\ge u(1-v^2)/v$. Expand the cosine and use the cosine rule.
+
+Every component for edges below $2\rho$ contains an active center by the forward-pole argument, avoiding finitely many tangency directions. If any center were inactive, the closest active--inactive pair would have distance below $2\rho$. Its edge is invisible. The preceding inequality supplies a strictly closer active center to the inactive one, a contradiction.
+
+It follows that every edge shorter than $\sqrt2\,\delta$ is visible. For an invisible edge $ik$ with $L<\sqrt3\,\delta$, put $y=|j-k|$. Then $x^2+y^2\le L^2$, so $x,y<\sqrt2\,\delta$ and both edges at $j$ are visible. Disjointness makes their angle at least $\alpha(x)+\alpha(y)$. By the cosine rule,
+\[
+ L\ge 2\rho\sin\left(\arcsin\frac{x}{2\rho}+\arcsin\frac{y}{2\rho}\right)
+ \ge 2\delta\sqrt{1-\frac{\delta^2}{4\rho^2}}\ge\sqrt3\,\delta.
+\]
+The two arcsines are each below $\pi/4$, which justifies the middle inequality. All edges below $\sqrt3\,\delta$ are therefore visible. A triple of this diameter would have all three angles greater than $\pi/3$, since every cap radius exceeds $\pi/6$. This is impossible.
+\end{proof}
+
+\section{A second variation at the original pair}\label{variation}
+Divide lengths by $d$ and multiply energies by $d^{12}$. Put
+\[
+ q=d^6,\qquad Q=(441/500)^6,\qquad u_q(r)=r^{-12}-q r^{-6}.
+\]
+Place the endpoints at $p_e=(0,0,e/2)$ for $e=\pm1$. For an external point $x=(x_1,x_2,z)$ write $s^2=x_1^2+x_2^2$ and set
+\begin{align*}
+ \xi_e &= ez-1/2, & r_e^2 &= s^2+\xi_e^2\ge1,\\
+ t_e^2 &= s^2+(\xi_e+\tau)^2
+   &&=(1-\tau)r_e^2+\tau r_{-e}^2-\tau(1-\tau)\ge1-\tau+\tau^2 .
+\end{align*}
+Thus $t_e$ is the new distance when endpoint $e$ survives. Apply Lemma~\ref{triple} in each moved set with $\rho=m/d$ and $\delta=\sqrt{1-\tau+\tau^2}$. There are two cases.
+\begin{itemize}
+ \item If both sets admit a free triple, each reinsertion costs at most $-3/4$ in original units. Set $\gamma=3/4$.
+ \item Otherwise take $\gamma=1/2$ for both. In the set lacking a free triple, any ball of radius $a=81/100$ contains at most two centers since $4a^2<3\delta^2$. In particular this holds for the external points common to both comparisons. We call this the sparse case.
+\end{itemize}
+Minimality and the reinsertion cost imply, for each $e$,
+\begin{equation}\label{comparison}
+ \sum_x\bigl(u_q(t_e)-u_q(r_e)-u_q(r_{-e})\bigr)\ \ge\ 1-q+\gamma q^2 .
+\end{equation}
+Here and below $\sum_x$ is over external points only. The factor $q^2=d^{12}$ converts the original reinsertion cost to scaled units.
+
+Moving just $p_e$ outward at unit speed in the original scaled configuration gives the first variation
+\begin{equation}\label{force}
+ D_e=\xi_e(12r_e^{-14}-6q r_e^{-8}),\qquad \sum_x D_e=12-6q .
+\end{equation}
+For a unit vector $v$ perpendicular to the pair axis, now move \emph{both} endpoints to $p_e+e\varepsilon v$. The mutual distance is $\sqrt{1+4\varepsilon^2}$, giving second derivative $4u'_q(1)=-4(12-6q)$. An external interaction contributes
+\[
+ \frac{u'_q(r_e)}{r_e}+
+ \left(u''_q(r_e)-\frac{u'_q(r_e)}{r_e}\right)
+       \frac{((x-p_e)\cdot v)^2}{r_e^2}.
+\]
+Average over two orthogonal transverse unit vectors. The average of the squared projections is $s^2/2$. Nonnegative second derivatives at the minimum therefore imply
+\begin{equation}\label{hess}
+ H_e=6q r_e^{-8}-12r_e^{-14}
+       +s^2(84r_e^{-16}-24q r_e^{-10}),\qquad
+ \sum_{x,e}H_e\ge4(12-6q).
+\end{equation}
+Summing \eqref{comparison} and adding \eqref{force} with multiplier $\ell$ and \eqref{hess} with multiplier $J\ge0$ gives the necessary inequality
+\begin{align}
+ \sum_{x,e} F_e(x;q)&\ge 2 B(q),\label{need}\\
+ F_e(x;q)&=u_q(t_e)-2u_q(r_e)+\ell D_e+JH_e,\nonumber\\
+ B(q)&=1-q+\gamma q^2+(\ell+2J)(12-6q).\nonumber
+\end{align}
+Use $(\ell,J)=(1/8,0)$ in the sparse case. For the two free triples use
+\begin{equation}\label{mult}
+ (\ell,J)=2^{-36}(9423304479,\ 125023217).
+\end{equation}
+
+\paragraph{One value of $q$ suffices.}
+With the scaled points fixed, suppress the endpoint subscript. Then
+\[
+ r^6\partial_q F=2-(r/t)^6-6\ell\xi/r^2+J(6/r^2-24s^2/r^4).
+\]
+For $\xi\ge0$ this is at least $1-6\ell-18J>0$. For $\xi<0$ use $t^2\ge(1-\tau)r^2$ to get at least $2-(1-\tau)^{-3}-18J>0$. Also $B'(q)<0$ for $0\le q\le Q<12/25$. Consequently \eqref{need} implies the same inequality at $Q$ with unchanged coordinates. From now on all functions use $Q$.
+
+\section{Two analytic bounds for large radii}\label{tail}
+For $r\ge 2+a=2.81$ the inward segment stays at distance $w\ge r-\tau$ from the external point. The radial Hessian eigenvalue $156w^{-14}-42Qw^{-8}$ is negative, and the transverse one is at most $6Q(r-\tau)^{-8}$. Taylor's inequality gives
+\[
+ u_Q(t)-u_Q(r)\le-\tau D+3Q\tau^2(r-\tau)^{-8}.
+\]
+Since $Qr^6>2$, we have $|D|\le6Qr^{-7}$ and $H\le6Qr^{-8}$. The latter follows either from the two eigenvalues at $r$ or from the signs in \eqref{hess}. Thus
+\begin{equation}\label{tails}
+ F\le Qr^{-6}+6Qr^{-7}
+ \left(|\ell-\tau|+\frac{\tau^2}{2r}(1-\tau/r)^{-8}+\frac{J}{r}\right).
+\end{equation}
+The parentheses decrease with $r$. In the sparse case evaluation at $2+a$ gives $F\le \mu r^{-6}$ for $\mu=23Q/20$. For the multipliers \eqref{mult}, evaluation at $13/4$ gives a parenthesis below $0.0084<\eta=1/64$. Hence
+\begin{equation}\label{exterior}
+ F\le Q(r^{-6}+6\eta r^{-7})\qquad(r\ge13/4).
+\end{equation}
+
+\section{Certificate when a free triple is absent}\label{sparse}
+Use each endpoint in turn as origin. Put uniform masses $w$ on spheres of radius $h$ as follows, increasing the six masses of \cite{ZC} by three percent.
+\[
+\begin{array}{c|rrrrrr}
+ h&0.85&1&1.2&1.4&1.6&1.8\\
+ 100000w/103&330&128&110&74&74&5
+\end{array}
+\]
+Add volume density $3\mu b^{-6}/(4\pi a^3)$ at distances $b\ge2$. Let $S(r)$ be the mass of a radius-$a$ ball centered a distance $r$ away. Multiplicity at most two among these balls gives
+\[
+ \sum_x S(r_e)\le2\left(\sum w+\frac{\mu}{8a^3}\right)< B(Q).
+\]
+The exact gap is greater than $0.047$. We show $S(r_e)\ge F_e$ for every external point, contradicting \eqref{need} after adding the two endpoint bounds.
+
+At $r\ge1$ the fraction of a sphere of radius $b$ in the test ball is $\pos{a^2-(b-r)^2}/(4br)$. Set
+\[
+ I_r(b)=\frac{r^2-a^2}{4b^4}-\frac{2r}{3b^3}+\frac1{2b^2}.
+\]
+Its derivative is $(a^2-(b-r)^2)/b^5$. For $1\le r\le 2+a$,
+\[
+ S(r)=\sum_{(h,w)}w\frac{\pos{a^2-(h-r)^2}}{4hr}
+ +\frac{3\mu}{4a^3r}\,\mathbf 1_{\{r+a\ge2\}}\bigl(I_r(r+a)-I_r(2)\bigr).
+\]
+For $r\ge2+a$ the lower integration limit is $r-a$ and the volume term alone gives $\mu/(r^2-a^2)^3\ge\mu r^{-6}$. Section~\ref{tail} settles that region.
+
+In the remaining range write $\xi=b_0+(r-b_0)u$ with $b_0=\max(-r,-r^2/2)$ and $0\le u\le1$. This covers all choices since $r_{-e}^2=r^2+2\xi+1\ge1$. With $y=r^2+2\tau\xi+\tau^2$, the expression
+\begin{equation}\label{poly}
+ r^{14} y^6(r+a)^4(S(r)-F_e)
+\end{equation}
+is a polynomial on intervals cut at $1,2-a,2,2+a$ and the interior $h\pm a$. All factors used for clearing are positive. The degree is at most 31 in $r$ and 7 in $u$ since $r(r+a)^4 S(r)$ has degree at most six, $y$ has bidegree at most $(2,1)$ and $D_e$ is linear in $\xi$. The expressions agree at the cuts.
+
+Bisecting each such interval gives 18 rectangles. In \texttt{sparse.py}, for a radial subinterval $[l,b]$ substitute $r=(l+bX)/(1+X)$, $u=Y/(1+Y)$, multiplying by powers of $1+X,1+Y$ at the respective degrees. All coefficients are strictly positive by exact rational computation. Leading coefficients give the same conclusion on the upper edges.
+
+The separate check in \texttt{interpolation.py} uses inversion in the unit sphere. The exterior density becomes constant on the ball of radius $1/2$ and the test ball maps to a ball of radius $a/(r^2-a^2)$ at distance $r/(r^2-a^2)$. For a partial overlap of radii $b,c$ and center distance $l$, adding two spherical cap volumes gives
+\[
+ \frac{\pi(b+c-l)^2}{12l}\left(l^2+2l(b+c)-3(b-c)^2\right).
+\]
+The image test ball cannot contain the whole radius-$1/2$ ball since it misses the origin. Using the lens or the entire smaller ball as appropriate, exact evaluation on a $32\times8$ grid determines the Bernstein coefficients of \eqref{poly}. All are positive.
+
+\section{Certificate when both free triples exist}\label{dense}
+We use the local packing estimate of \cite{ZC}. Define $[b]_+=\max(b,0)$ and
+\[
+ f(v)=2\pos{1/2-v}+2\pos{1/6-v}-4\pos{1/12-v}.
+\]
+This is the nonincreasing function $\max(0,1-2v,\min(1,4/3-4v))$.
+\begin{lemma}\label{packing}
+If distinct points are at least one apart, then $\sum_x f(|x-y|^2)\le1$ at every $y$.
+\end{lemma}
+\begin{proof}
+Translate $y$ to the origin. Retain only points of squared norm below $1/2$. For $n$ such points the sum of squared norms is at least $(n-1)/2$ by the pairwise variance identity. This proves the assertion with weights $1-2v$.
+
+Only one point $x_0$ can have norm $t<1/\sqrt6$ and hence a larger weight. If there are $k\ge1$ other points, let $c$ be their mean and $V$ their mean squared deviation. Then $(k-1)/(2k)\le V<1/2$ and $V+|c-x_0|^2\ge1$. Their mean squared norm is at least
+\[
+ V+(\sqrt{1-V}-t)^2
+ \ge \frac{k-1}{2k}+\left(\sqrt{\frac{k+1}{2k}}-t\right)^2,
+\]
+since the left side increases with $V$. Their total weight is at most
+$1-2(\sqrt{(k+1)/2}-\sqrt{k}\,t)^2\le1-2(1-t)^2$.
+For the last step, the parenthesis increases with real $k\ge1$ because $t<1/2$. Finally $f(t^2)\le4/3-4t^2\le2(1-t)^2$ by completing the square. A single point trivially has weight at most one.
+\end{proof}
+
+\paragraph{A finite family of rings.}
+Apply Lemma~\ref{packing} to the original scaled set, including both endpoints. Write $K_{h,b}(x)$ for the average of $f(|x-y|^2)$ with $y$ uniform on the circle of radius $h$ at height $b$ about the pair axis. A row $(h,b,w)$ contributes $w(K_{h,b}+K_{h,-b})$, including both terms when $b=0$. Subtracting endpoint weights, the cost per endpoint is
+\begin{equation}\label{price}
+ w\left(1-\sum_{e=\pm1} f(h^2+(b-e/2)^2)\right).
+\end{equation}
+In particular the sum of all these contributions over external points is at most twice the sum of the costs.
+
+\paragraph{A continuous exterior measure.}
+Let $(a_i,c_i)$ range over $(1,1/2),(1,1/6),(-2,1/12)$. Put
+\begin{align*}
+ H(t)&=\int_{t^2}^\infty f(v)\dd v=\sum_i a_i\pos{c_i-t^2}^2,\\
+ M&=\int_\RR H(t)\dd t=\frac{16}{15}\sum_i a_i c_i^{5/2}.
+\end{align*}
+Here $H(t)$ is a slice integral and $H_e$ in \eqref{hess} is the curvature. The spatial integral of $f(|y|^2)$ is $\pi M$. For each endpoint integrate Lemma~\ref{packing} at centers with radius $b\ge R=5/2$ about it against the density
+\[
+ g(b)=\frac{Q}{\pi M}\bigl(b^{-6}+6\eta b^{-7}\bigr).
+\]
+Discarding the endpoint deductions for this part, its cost per endpoint is
+\[
+ P_{\rm out}=\frac{4Q}{3MR^3}+\frac{6\eta Q}{MR^4}.
+\]
+The contribution at a particle a distance $r\ge1$ from that endpoint is
+\[
+ C(r)=\frac{\pi}{r}\int_R^\infty b\, g(b)H(b-r)\dd b.
+\]
+Indeed the angular integral changes variable to squared distance to the particle, and the upper endpoint $(b+r)^2$ exceeds $1/2$.
+
+For $1\le r_0\le r\le r_1$ put
+\[
+ A=\int_{R-r_0}^\infty H(t)\dd t,\quad D=\int_{R-r_0}^\infty t H(t)\dd t,\quad
+ T=(r_1+D/A)^{-1}.
+\]
+When $A=0$ use zero as the lower bound. Otherwise
+\begin{equation}\label{jensen}
+ C(r)\ \ge\ \frac{QA}{M r_1} T^5(1+6\eta T).
+\end{equation}
+Set $t=b-r$, discard the portion $t<R-r_0$, increase $r$ to $r_1$ in the denominators, and apply Jensen's inequality to powers $-5$ and $-6$ with probability density $H/A$ on the retained interval. Evenness of $H$ gives $D\ge0$. At $r\ge13/4>R+1/\sqrt2$, take $r_0=r_1=r$. Then $A=M,D=0$, so \eqref{exterior} gives $C(r)\ge F_e$.
+
+\paragraph{The finite inequality.}
+Write $P_{\rm ring}$ for the sum of \eqref{price}. The attached list has
+\begin{equation}\label{budget}
+ B(Q)-P_{\rm ring}-P_{\rm out}>0.001888 .
+\end{equation}
+The other required check is pointwise, for every $x$ with $r_+,r_-\ge1$,
+\begin{equation}\label{target}
+ \sum_{e=\pm1}\bigl(F_e(x;Q)-C(r_e)\bigr)
+ \le\sum_{(h,b,w)}w\bigl(K_{h,b}(x)+K_{h,-b}(x)\bigr).
+\end{equation}
+If both distances are at least $13/4$, the left side is nonpositive. When only one is that large, the programs retain its \emph{signed} contribution. Replacing it by zero would give away useful slack. Summing \eqref{target} and applying the packing bounds yields at most $2(P_{\rm ring}+P_{\rm out})$ for the left side of \eqref{need}, contradicting \eqref{budget}. This completes the argument subject to the finite checks.
+
+\section{How to audit the finite cover}\label{check}
+\paragraph{Input and budget.}
+Let $U=2^{20}$ and $P=2^{36}$. The first row of \texttt{rings.txt} gives $10^4(441/500)$, $10^4R$, $P\ell$ and $PJ$. Each subsequent row gives $Uh,Ub,Pw$. Both drivers check the parameters, nonnegative radii and heights at most four, weights in $(0,1]$ and at most 384 rows. They use exact fractions for \eqref{price} and Arb enclosures for $M$ and the slack. The displayed slack exceeds the bound in \eqref{budget} by direct reading of either enclosure. A positive lower bound alone suffices for Theorem~\ref{thm}.
+
+\paragraph{Covering the meridian.}
+Rotate and reflect to $x=(s,0,z)$ for $s,z\ge0$. If either coordinate exceeds four, both endpoints are exterior. Quarter the closed square $[0,4]^2$ recursively. If the upper bound for $r_+^2$ is below one or its lower bound at least $(13/4)^2$, discard the box. The endpoint at positive height is the closer one. For other boxes use the exact coordinatewise extrema of squares and clamp the lower bounds for $r_e^2,t_e^2$ to $1,1-\tau+\tau^2$ respectively. Every remaining square must satisfy \eqref{target} with an upper bound on the left and a lower bound on the right, or be split into four. Reaching the smallest step unresolved fails the run.
+
+\paragraph{Left side.}
+For $X=1/r_e^2$, $Z=1/t_e^2$, the required site polynomial before the tail subtraction is
+\begin{align*}
+ &Z^6-QZ^3+2(QX^3-X^6)+\ell\xi_e(12X^7-6QX^4)\\
+ &\qquad+J\left(6QX^4-12X^7+s^2(84X^8-24QX^5)\right).
+\end{align*}
+In \texttt{cover.cpp} all positive powers are bounded by outward products at scale $P$. The force term takes the largest of the four signed endpoint products. For the $s^2$ term take the upper bound on its coefficient and multiply by the upper or lower bound on $s^2$ according to its sign. In \texttt{independent.cpp}, signed intervals at scale $2^{42}$ instead use the factorization $Z^3(Z^3-Q)-2X^3(X^3-Q)$ and
+\[
+ D_e=6\xi_e X^4(2X^3-Q),\qquad H_e=12s^2 X^5(7X^3-2Q)-6X^4(2X^3-Q).
+\]
+Each program brackets $Q$ by adjacent grid points. At scale $P$ the lower integer is $32351271522$.
+
+For \eqref{jensen}, clamp $R-r_0$ to $[-\sqrt{c_i},\sqrt{c_i}]$ and call it $v$. Each term contributes to $A,D$ respectively
+\[
+ a_i\left(\tfrac8{15}c_i^{5/2}-c_i^2v+\tfrac23c_i v^3-\tfrac15v^5\right),
+ \qquad \tfrac16 a_i(c_i-v^2)^3 .
+\]
+The first driver uses 144-bit Arb to enclose $A/M$ below and $D/A$ above for lower radii rounded down to multiples of $1/8192$ and capped at four. The upper radius is rounded strictly upward in units $1/U$. The other driver uses 168-bit Arb to bound \eqref{jensen} on full cells of width $1/16384$ within $[1,5]$, then takes a minimum over cells met by a box. For wide intervals or insufficiently resolved caps one may always use zero.
+
+\paragraph{Right side.}
+For a circle at height $b$, the squared distance to a point on it is $v+B(1-\cos\theta)$, where $v=(s-h)^2+(z-b)^2$ and $B=2sh$. Separate maxima for $v,B$ give a lower bound for the average of the nonincreasing $f$. Any circle with minimum $v\ge1/2$ vanishes on that box and all descendants. All circles contribute nonnegatively, so accumulation may stop as soon as the required upper bound is covered.
+
+For a hinge at $c$ put $m=c-v$. Its mean is
+\begin{equation}\label{hinge}
+ \frac1\pi\int_0^\pi\pos{m-B+B\cos\theta}\dd\theta
+ =\max_{0\le y\le1}\left((m-B)y+\frac{B}{\pi}\sin(\pi y)\right)
+\end{equation}
+by monotonicity of the integrand before truncation. This is zero if $m\le0$ and $m-B$ if $m\ge2B$. In between we use two methods.
+\begin{itemize}
+\item \texttt{verify.py} certifies floors of $P\sin(\pi j/n)/\pi$ for $n=4096$ and $0\le j\le n$. Nonincreasing successive differences are checked, so binary search finds the maximum of the rounded samples. This is a lower bound. For an upper bound add $B(1/P+1/(2n^2))$ accounting for flooring and interpolation. The latter error is at most $\pi B/(8n^2)$ by the second derivative bound.
+\item \texttt{independent.py} uses the closed form $B\,L(m/B)$, where for $0\le x\le2$
+\[
+ L(x)=\frac{(x-1)\arccos(1-x)+\sqrt{x(2-x)}}{\pi},\qquad
+ L'(x)=\frac{\arccos(1-x)}{\pi}.
+\]
+At knots spaced $1/8192$ apart, Arb brackets each value and derivative within three units of $2^{-42}$. From the left value, use the left derivative for a lower bound and the right derivative for an upper bound, by convexity.
+\end{itemize}
+Both programs subtract an \emph{upper} bound for the negative hinge while using lower bounds for the positive hinges. They then clamp the combined lower bound at zero.
+
+\paragraph{Integer rounding and reproducibility.}
+In the first cover, signed divisions toward zero used in upper bounds add a unit. Nonnegative products use floors or ceilings. The second cover uses C++20 signed right shifts for floor division by powers of two and negation for ceilings. Floating square root estimates are corrected by integer comparisons in both programs. The coordinate units are $2^{-20}$ and $2^{-21}$ respectively. Coordinate differences have magnitude at most eight. In the first cover the signed force product before the wide multiplication is bounded by $4.5\,U\cdot13P<2^{63}$. In the second cover even $8192\cdot6\cdot2^{42}<2^{63}$ for the angular index numerator. Reciprocal squared distances are bounded by $1$ and $1/(1-\tau+\tau^2)<1.14$ before rounding. Scaled products that can exceed signed 64-bit range use signed 128-bit intermediates. Both builds trap signed arithmetic overflow.
+
+Run the Python entry points in the accompanying folder with Python 3.12, python-flint 0.9.0 and GNU C++ with 128-bit integer support. The C++ programs consume generated tables and cannot verify those tables alone. On the supplied data both programs terminate with the following counts.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Driver & Boxes visited & Verified leaves & Outside & Max.\ depth\\
+\midrule
+\texttt{verify.py} & 27,217,945 & 20,407,504 & 5,955 & 17\\
+\texttt{independent.py} & 14,379,381 & 10,779,800 & 4,736 & 17\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each complete quadtree with $b$ visited boxes has $(3b+1)/4$ leaves including discards, checked in both programs. Both report the same margin to 40 decimal places. The two implementations share the circle list, mathematical reduction, compiler family and Arb library. They provide cross-checks against programming mistakes. Full formal verification is open.
+
+\subsection*{Credits and reuse}
+This note and certificate adapt the three-contact argument, packing estimate, data and computation of Zhang and Cui \cite{ZC} under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. New elements here include \eqref{hess}, its use in \eqref{need}, the $441/500$ certificate and a separate integer cover. The accompanying \texttt{NOTICE} records code provenance and changes. Codex assisted with research, derivation, implementation, testing and writing. The results are submitted for review.
+
+\begin{thebibliography}{9}
+\bibitem{KW} M. K.-H. Kiessling and D. J. Wales.
+\emph{A note on the minimal pairwise distance in optimal Lennard-Jones $N$-body clusters}.
+\href{https://arxiv.org/abs/2511.15008}{arXiv:2511.15008}, equation (12).
+\bibitem{ZC} Xinglang Zhang and Zhiqing Cui.
+\emph{A three-contact test for Lennard--Jones clusters}, 18 December 2026.
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/2886}{PC-90225, contribution 2886}.
+\refcode, commit \texttt{092b156f2ac7}.
+\bibitem{LL} S. H. Lee and J. Lim.
+\emph{Moving both ends of a closest pair: a uniform 0.8467 $\sigma$ separation bound for finite Lennard--Jones ground states}.
+\href{https://doi.org/10.26434/chemrxiv.15014042/v1}{doi:10.26434/chemrxiv.15014042/v1}. Background attribution via \cite{ZC}.
+\end{thebibliography}
+\end{document}
