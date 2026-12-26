@@ -1,0 +1,5 @@
+'OpenMarking.equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenMarking.size_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTriples.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourTriples.unique_sites' depends on axioms: [propext]
+'FourTriples.matching_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
