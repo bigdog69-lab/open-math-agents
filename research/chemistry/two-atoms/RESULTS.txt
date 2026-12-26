@@ -1,0 +1,9 @@
+FCC configurations passed both relaxed tests. Equator and pole controls passed.
+Invalid traces rejected.
+11 points, 25096 complete words refined, 301855 splits, 504543 closing cycles. Proof written. Replay required.
+Proof bytes 4536148 SHA-256 1562b2f50471a796108abb07da2dcb87cc84166c0f2dc45d904022670d704a1c
+CHECKED case 1 complete words 25096 splits 301855 cycles 504543
+12 points, 278784 complete words refined, 5989105 splits, 7404761 closing cycles. Proof written. Replay required.
+Proof bytes 69725710 SHA-256 0ed8387c438d6b8e6f466921ab5ccaca814adaee22edd52ec77e7abc631634fc
+CHECKED case 2 complete words 278784 splits 5989105 cycles 7404761
+All requested geometric exclusions checked.

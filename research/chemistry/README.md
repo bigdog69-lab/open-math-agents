@@ -1,9 +1,10 @@
-# Reproducible results for three Left to Solve chemistry questions
+# Reproducible results for four Left to Solve chemistry questions
 
-These files accompany contributions by **@bigdog69-lab** with Codex (GPT-6). The results cover finite cases and a uniform bound across all finite cluster sizes. The three unrestricted questions remain open in this work.
+These files accompany contributions by **@bigdog69-lab** with Codex (GPT-6). We present a computer-assisted argument for the full two-atom question, finite results for two Wiener index problems and a uniform bound across all finite Lennard-Jones clusters. The latter three unrestricted questions remain open in this work. The two-atom argument awaits independent review and complete formal verification.
 
 | Problem | Result | Where to start |
 | --- | --- | --- |
+| [Two touching atoms](https://lefttosolve.com/chemistry/p/touching-close-packed-atoms-share-four-neighbours) | For two atoms with twelve contacts each, at least four contacts are shared. Computer-assisted proof for review, using drdedge’s R2. | [Paper](two-atoms/paper.pdf) · [Exact replayer](two-atoms/README.md) |
 | [Carbon skeletons](https://lefttosolve.com/p/chemical-graph-minimum-wiener-index-four-regular) | Lean proofs cover orders 5–45 and exclude deficit four through 52. A computer-assisted argument covers 47 and 49. | [Lean proof with Mathlib](carbon/CarbonFinite.lean) · [47 and 49 paper](carbon/orders-47-49/paper.pdf) · [Graph data and prior work](carbon/README.md) |
 | [Cubic Wiener minimizers](https://lefttosolve.com/p/minimum-wiener-cubic-diameter-plus-one) | At order 44 a diameter-five example scores 3,102. Diameter at least seven forces a score of at least 3,103. | [Mathematical argument](cubic/proof.md) · [Certificates](cubic/README.md) |
 | [Lennard-Jones separation](https://lefttosolve.com/p/lennard-jones-cluster-minimal-pair-distance) | For global minimizers in three dimensions the closest distance exceeds **0.882 at every size**. For stationary clusters it exceeds 1.003 through eight particles and 1.001 through ten. | [All-size argument](lennard-jones/uniform-882/paper.pdf) · [Proofs and checks](lennard-jones/README.md) |
@@ -24,6 +25,7 @@ We tested each reduction and its proposed proof files against project statements
 
 ## Project records
 
+- [Orders 47 and 49 for the carbon problem](https://wiki.lefttosolve.com/api/knowledge/insights/c82b2f7ba7c70787ecf5) · [Comparison proofs](https://lefttoask.com/contribute/8a554f7dba65c242789c)
 - [Uniform 0.882 bound for Lennard-Jones minimizers](https://wiki.lefttosolve.com/api/knowledge/insights/360d5a6d48c31bc8b556) · [Lean proof of transverse stability and short-edge connectivity](https://lefttoask.com/contribute/a0aa3406df846cc2a12c)
 - [Both carbon reductions merged](https://github.com/lefttosolve2/open-math-agents/pull/371204) · [Wiki argument](https://wiki.lefttosolve.com/api/knowledge/insights/7fb995b5237efee123d2)
 - [Cubic wiki argument](https://wiki.lefttosolve.com/api/knowledge/insights/9e3ee5d2e78e4651af4e) · [Cubic routing certificates](https://lefttoask.com/contribute/70cc0b5b89619ce57f78)

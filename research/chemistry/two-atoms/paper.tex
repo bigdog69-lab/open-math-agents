@@ -1,0 +1,361 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hmargin=.92in,vmargin=.86in,headheight=15pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{183858}
+\definecolor{accent}{HTML}{006D61}
+\definecolor{warm}{HTML}{A2471D}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink,
+pdftitle={Four common neighbours for two touching atoms with twelve contacts each},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Sphere packing in three dimensions}\rhead{\small\color{ink}Two touching atoms}
+\cfoot{\small\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\SZ}{\mathbb S^2}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\evec}{\mathbf e}
+\newcommand{\archive}{\href{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/two-atoms}{Source and independent verifier}}
+\newcommand{\project}{\href{https://lefttosolve.com/chemistry/p/touching-close-packed-atoms-share-four-neighbours}{Left to Solve}}
+\setlength{\parskip}{3pt}\setlength{\parindent}{1em}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{accent}\small\bfseries DISCRETE GEOMETRY \quad / \quad RESEARCH NOTE \quad / \quad 26 DECEMBER 2026}
+\par\vspace{7pt}
+\noindent{\color{ink}\LARGE\bfseries Four common neighbours for two touching\\[3pt] atoms with twelve contacts each}
+\par\medskip
+\noindent\texttt{bigdog69-lab} with OpenAI Codex (GPT-6) \hfill \archive
+\par\smallskip\noindent\rule{\linewidth}{0.5pt}
+
+\begin{theorem}[Computer-assisted]\label{main}
+Suppose $Z\subset\RR^3$ and any two distinct members have distance at
+least one. Put $N(a)=\{x\in Z:\norm{x-a}=1\}$. If $a,b\in Z$ satisfy
+$\norm{a-b}=1$ and $|N(a)|=|N(b)|=12$, then
+\[
+                     |N(a)\cap N(b)|\ \ge\ 4 .
+\]
+\end{theorem}
+
+\noindent This is Conjecture 2.2 in the arXiv version of Flatley and
+Theil~\cite{ft}. Only the two indicated atoms need have twelve contacts.
+The separation assumption is exact. Examples involving an allowed overlap,
+even when all central contacts are exact, can behave differently~\cite{lu}.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.72]
+ \fill[accent!9](-.5,0) circle(1);
+ \fill[ink!7](.5,0) circle(1);
+ \draw[accent,thick](-.5,0) circle(1);
+ \draw[ink,thick](.5,0) circle(1);
+ \draw[dashed,ink!55](0,-1.12)--(0,1.12);
+ \coordinate (x) at (-.24,.965609);
+ \draw[accent,very thick](-.5,0)--(x);
+ \draw[ink,very thick](-.5,0)--(.5,0);
+ \draw[warm,very thick](x)--(.5,0);
+ \fill[accent](-.5,0) circle(1.7pt) node[below]{$a$};
+ \fill[ink](.5,0) circle(1.7pt) node[below]{$b$};
+ \fill[warm](x) circle(1.7pt) node[above left]{$x$};
+ \node[accent] at (-.69,.45) {$1$};
+ \node[ink] at (0,-.17) {$1$};
+ \node[warm,anchor=west] at (.22,.56) {$\le \sqrt{7}/2$};
+ \fill[ink](0,.8660254) circle(1pt);
+ \fill[ink](0,-.8660254) circle(1pt);
+\end{tikzpicture}
+
+\small\emph{A section through the two centres. We test a hypothetical neighbour
+$x$ of $a$ in the indicated range. The contacts at $b$ force $x$ onto
+the intersection circle.}
+\end{center}
+
+\paragraph{Reason for the bound.}
+The argument follows a reduction by \texttt{drdedge}~\cite{paircaps} on
+\project. On the first contact sphere at least four contacts other than
+$b$ lie within distance $\sqrt7/2$ of $b$. On the second sphere the twelve
+directions cover so well that no further point of $Z$ can be within this
+range of $b$ without touching it. We prove both estimates by ruling out
+spherical codes in two families of caps. For each forbidden configuration,
+an explicit cycle of angular inequalities would require a positive increase
+in longitude upon returning to the starting point.
+
+\noindent The proof combines analysis with finite integer checks. We invite
+independent review. The project has a Lean reduction.
+The finite exclusions here use an independent Python verifier.
+
+\newpage
+\section{Two spherical estimates suffice}
+Call a finite subset $P$ of the unit sphere $\SZ$ a code if
+$\inner{x}{y}\le 1/2$ for distinct $x,y\in P$. Equivalently, the chordal
+distance between distinct points is at least one. We establish the following
+two exclusions by a common method in Sections 2--5.
+
+\begin{lemma}[Local count]\label{local}
+Let $P$ be a code of size twelve, and $\evec\in P$. At least four members
+$x$ of $P\setminus\{\evec\}$ satisfy $\inner{x}{\evec}\ge1/8$.
+\end{lemma}
+
+\begin{lemma}[Covering]\label{cover}
+Let $P$ be a code of size twelve. For every unit vector $v$ there exists
+$x\in P$ with $\inner{x}{v}>\sqrt7/4$.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{main} from the lemmas]
+Take $P=N(a)-a$ and $\evec=b-a$. The assumptions give a code of size
+twelve, with $\evec\in P$. Each of the four distinct points $x$ from
+Lemma~\ref{local} gives an atom $p=a+x\ne b$ satisfying
+\[
+     1\le r^2=\norm{p-b}^2=2-2\inner{x}{\evec}\le 7/4 .
+\]
+Now $Q=N(b)-b$ is also a code of size twelve. Use Lemma~\ref{cover}
+with this code and $v=(p-b)/r$. For some $y\in Q$,
+\[
+ \norm{p-(b+y)}^2=1+r^2-2r\inner{y}{v}
+        <1+r(r-\sqrt7/2)\le1 .
+\]
+Separation in $Z$ implies $p=b+y$. Thus all four points are shared.
+\end{proof}
+
+\paragraph{A sharp lower count.}
+The face-centred cubic packing
+$\{(i,j,k)/\sqrt2:i,j,k\in\mathbb Z,\ i+j+k\text{ even}\}$ attains four.
+The unit neighbours of the origin are permutations of
+$(\pm1,\pm1,0)/\sqrt2$. For the bond to $(1,1,0)/\sqrt2$ the common
+neighbours are $(1,0,\pm1)/\sqrt2$ and $(0,1,\pm1)/\sqrt2$.
+
+\paragraph{Scope.}
+Lemma~\ref{cover} also rules out a thirteenth point in a code, as its
+inner products with a twelve-point subset would have to be at most $1/2$.
+We do not assume the kissing number theorem. Our two lemmas imply the
+two hypotheses of reduction R2 of \texttt{drdedge}~\cite{paircaps}. For
+the second one, apply Lemma~\ref{cover} with $v=y/\norm y$ when
+$1<\norm y^2\le7/4$. The result gives $2\inner{x}{y}>\norm y^2$.
+
+The unrestricted double kissing question~\cite{double} asks for a bound
+on the union of the surrounding contacts without assuming twelve contacts
+at either centre. Theorem~\ref{main} gives the sharp bound of eighteen
+external atoms in the case where both centres have twelve contacts.
+That local conclusion alone does not establish a general crystallization
+theorem for energy minimizers.
+\newpage
+\section{From the sphere to radial intervals}
+Choose a unit north axis $w$. Set $S=1024$ and write $h=\inner{x}{w}$
+for the height of a unit point $x$. All points below have $h>-1$.
+Put $p=S\sqrt{(1-h)/(1+h)}$. In orthonormal coordinates with $w$ last,
+there is a longitude $\phi$ such that
+\begin{equation}\label{stereo}
+ x=\left(\frac{2Sp\cos\phi}{S^2+p^2},
+         \frac{2Sp\sin\phi}{S^2+p^2},
+         \frac{S^2-p^2}{S^2+p^2}\right).
+\end{equation}
+At the north pole take any longitude. Larger $p$ means lower height.
+Although the interval endpoints used in the computation are integers,
+$p$ is an arbitrary nonnegative real number.
+
+\paragraph{Case 1, eleven points.}
+If Lemma~\ref{local} fails, take $w=-\evec$ and remove $\evec$ from
+the code. All eleven heights are at least $-1/2$ and at least eight are
+greater than $-1/8$. Therefore every $p$ is at most $S\sqrt3$ and at
+least eight are below $3S/\sqrt7$. It suffices to exclude the closed,
+slightly enlarged constraints
+\[
+ 0\le p_i\le1774\quad(1\le i\le11),\qquad
+ \#\{i:p_i>1162\}\le3,
+\]
+since $1774^2>3S^2$ and $7\cdot1162^2>9S^2$.
+
+\paragraph{Case 2, twelve points.}
+If Lemma~\ref{cover} fails for $v$, use $w=-v$. Heights are at least
+$-\sqrt7/4$. Every radial parameter satisfies
+\[
+ 0\le p_i\le S\sqrt{\frac{4+\sqrt7}{4-\sqrt7}}
+   =S\frac{4+\sqrt7}{3}<2269 .
+\]
+The verifier checks the last comparison by squaring positive numbers.
+We exclude the closed bound $p_i\le2269$ for all twelve points.
+
+\paragraph{Pair test.}
+For two points with parameters $p,q$ and longitude difference $\delta$,
+substitute~\eqref{stereo} into $\inner{x}{y}\le1/2$ and multiply by the
+positive denominators. The condition becomes
+\begin{equation}\label{pair}
+ N(p,q)-D(p,q)\cos\delta\ \ge\ 0,\qquad
+ \begin{aligned}
+ N&=3S^2(p^2+q^2)-S^4-p^2q^2,\\
+ D&=8S^2pq .
+ \end{aligned}
+\end{equation}
+This expression still applies at the pole, where $D=0$. On two fixed
+radial intervals, the next lemma reduces the necessary angle bound to
+four evaluations of~\eqref{pair}. The reduction preserves every feasible
+configuration even when different pairs would prefer different corners.
+
+\newpage
+\section{Certified angular lower bounds}
+\begin{lemma}[Corner test]\label{corner}
+Let $I,J$ be closed bounded intervals of nonnegative numbers. If
+\eqref{pair} holds at some $(p,q)\in I\times J$ for fixed $\delta$, it
+holds at a corner of $I\times J$ for that same $\delta$.
+\end{lemma}
+\begin{proof}
+For fixed $q$, the left side is a quadratic in $p$ with leading coefficient
+$3S^2-q^2$ and constant term $S^2(3q^2-S^2)$. When the coefficient is
+nonnegative, convexity gives an endpoint with at least the current value.
+Otherwise the quadratic is concave and its value at zero is positive.
+If it is nonnegative at $p$, it is nonnegative on $[0,p]$, including the
+left endpoint of $I$. Now fix the selected endpoint and apply the same
+reasoning in $q$.
+\end{proof}
+
+\paragraph{Exact ticks.}
+Measure angles in $T=16384$ ticks per turn. At an integer corner,
+$N<-D$ is impossible for any angle, so assign this corner the sentinel
+value $T$. If $N\ge D$, assign zero. These rules handle all cases with
+$D=0$. Otherwise $D>0$. Choose a nonnegative integer $k\le T/2$ with
+\begin{equation}\label{tick}
+           N/D\le \cos(2\pi k/T).
+\end{equation}
+We obtain such a $k$ by binary search starting with the valid value zero,
+accepting an increase only when the integer comparison below proves it.
+By monotonicity of cosine on $[0,\pi]$, the shorter circular distance
+between the longitudes is at least $k$ ticks. Use the minimum of the four
+corner values as $g(I,J)$. By Lemma~\ref{corner}, this is a necessary
+lower bound. If it equals $T$, the pair is impossible.
+
+\paragraph{No numerical trigonometry.}
+The verifier encloses $U\cos(2\pi k/T)$ by integers $l_k,u_k$ for
+$U=2^{62}$. The values at $0,T/4,T/2$ are $U,0,-U$.
+For $T/4<k\le T/2$, negate and interchange the bounds at $T/2-k$.
+For $0<k<T/4$, use
+\[
+ l_k=\left\lfloor\sqrt{(U+l_{2k})\,U/2}\right\rfloor,\qquad
+ u_k=\left\lceil\sqrt{(U+u_{2k})\,U/2}\right\rceil .
+\]
+This follows from the half-angle identity with positive square root.
+Recursion terminates because reflection preserves the power of two
+dividing the index in the open quadrant, and doubling increases it.
+Python computes the integer roots exactly, with the ceiling of $\sqrt v$
+given by $1+\lfloor\sqrt{v-1}\rfloor$ for $v>0$.
+The comparison $UN\le D l_k$ proves~\eqref{tick}. A weaker bound only
+gives a hypothetical configuration more room. Longitudes themselves are
+still unrestricted real numbers.
+
+\newpage
+\section{How to check the finite exclusions}
+Sort the points by longitude. Index them $0,\ldots,n-1$, with longitudes
+$\lambda_i$ in ticks, in nondecreasing order within one turn. Break ties
+arbitrarily. If the current radial intervals are $I_i$, then for $i\ne j$
+\begin{equation}\label{diff}
+ \lambda_j-\lambda_i\ \ge\ 
+ g(I_i,I_j)-T\,\mathbf 1_{\{j<i\}} .
+\end{equation}
+Indeed the forward arc, adding one turn on wrapping around, is at least
+the smaller angular separation. For any directed cycle the left sides
+sum to zero. A cycle with \emph{positive} sum of right sides proves the
+entire box impossible. This is the only geometric rejection rule the
+independent checker needs.
+
+\begin{center}
+\begin{tikzpicture}[x=1.02cm,y=1cm,>=Stealth]
+ \draw[ink!35] (0,0) circle (1.02);
+ \foreach \i/\a in {0/18,1/79,2/124,3/179,4/233,5/304}{
+ \coordinate(p\i) at (\a:1.02);
+ \fill[ink](p\i)circle(2.0pt);
+ \node at (\a:1.26){\small $\i$};
+ }
+ \foreach \i/\j in {0/2,2/3,3/5}{
+ \draw[accent,thick,->,shorten >=3pt,shorten <=3pt](p\i)--(p\j);
+ }
+ \draw[warm,thick,->,shorten >=3pt,shorten <=3pt](p5)--(p0);
+ \node[anchor=west,align=left,ink] at (1.95,.53) {A cycle through a subset of the points};
+ \node[anchor=west] at (1.95,-.02) {$0\to2\to3\to5\to0$};
+ \node[anchor=west,warm] at (1.95,-.57) {One wrap subtracts $T$ ticks.};
+\end{tikzpicture}
+
+\small\emph{In this example a sum of four gap bounds exceeding $T$
+would close the box. The verifier permits several wraps.}
+\end{center}
+
+\paragraph{Initial intervals.}
+Use the five consecutive closed intervals from one of the grids
+\[
+\begin{array}{@{}lcrrrrrr@{}}
+\text{Case 1}&&0&274&533&800&1162&1774\\
+\text{Case 2}&&0&294&556&875&1359&2269 .
+\end{array}
+\]
+A word gives the interval labels in longitude order. In Case 1 permit at
+most three uses of the last label. A parameter exactly equal to 1162
+can use the preceding interval, so at least one allowed word covers every
+candidate. In Case 2 all words are allowed.
+
+\paragraph{Symmetry.}
+Rotating the order or reversing it preserves feasibility. One can rotate
+the axes or reflect longitude and choose the corresponding lift through
+one turn, allowing a tie at the cut. Among finitely many images choose a
+lexicographically least word. The verifier discards a partial word only
+if a suffix is smaller than the equally long initial segment, or the
+reversal of an initial segment is smaller than that segment. These would
+exhibit a smaller rotation or reflected rotation of \emph{any} extension.
+At full length it checks all rotations and reflections. Hence no orbit of
+a possible code is lost.
+
+\newpage
+\paragraph{Subdivision.}
+For each allowed prefix the verifier reads either a cycle, which rules out
+every extension, or an instruction to extend. At a full word, extension
+enters a binary tree. Each internal node specifies only the index $i$ to
+split and the order of the two children. For $I_i=[a,b]$ it uses
+$m=\lfloor(a+b)/2\rfloor$ and checks \emph{both} $[a,m]$ and $[m,b]$.
+It rejects a split unless $a<m<b$. Each leaf supplies the vertex indices
+of a cycle. The verifier recomputes every gap and requires a strictly
+positive excess in~\eqref{diff}. It rejects a trace that ends early or
+has unused bytes. By induction on the trees and then on the prefixes, an
+accepted trace excludes the indicated family of codes.
+
+\section{Results and verification scope}
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & Case 1 & Case 2\\
+\midrule
+Code points under test & 11 & 12\\
+Complete words entering refinement & 25,096 & 278,784\\
+Binary splits & 301,855 & 5,989,105\\
+Positive cycles checked, including prefixes & 504,543 & 7,404,761\\
+Unresolved boxes & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent These checks prove Lemmas~\ref{local} and~\ref{cover}, hence
+Theorem~\ref{main}, subject to the stated computation. The \href{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/two-atoms}{accompanying files}
+include \texttt{verify.py}. Run \texttt{python3 -B verify.py} with Python 3
+and GNU C++17. The generator uses maximum path bounds to choose splits
+and produces cycles by relaxation of~\eqref{diff}. Its heuristics and
+success report are immaterial to the proof. A standalone checker,
+\texttt{replay.py}, uses only Python standard-library integer operations to
+check coverage, the angle inequalities and the cycles. It trusts the
+mathematical translation, its own implementation and its runtime.
+The recorded run also checks examples from the face-centred cubic lattice
+under relaxed constraints and rejects malformed traces. An end-to-end Lean
+verification of the two exclusions remains to be done.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{ft} L. Flatley and F. Theil.
+\emph{Face-centered cubic crystallization of atomistic configurations}.
+\href{https://arxiv.org/abs/1407.0692}{arXiv:1407.0692}, Conjecture 2.2 (2014).
+\bibitem{paircaps} \texttt{drdedge}.
+\href{https://github.com/lefttosolve2/open-math-agents/pull/355617}{Left to Solve reduction R2, pull request 355617}
+(2026). The local-count and annulus-covering conditions and their
+implication for the two-atom question come from this reduction.
+\bibitem{lu} L. Lu. \emph{Exact counterexamples to local common-neighbour
+rigidity in three dimensions}. \href{https://doi.org/10.5281/zenodo.21793598}{Zenodo (2026)}.
+\bibitem{double} F. Theil. \href{https://mathoverflow.net/questions/208932}{Double kissing problem},
+MathOverflow question 208932 (2015).
+\end{thebibliography}
+\endgroup
+\end{document}
