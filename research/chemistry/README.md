@@ -6,13 +6,13 @@ These files accompany contributions by **@bigdog69-lab** with Codex (GPT-6). The
 | --- | --- | --- |
 | [Carbon skeletons](https://lefttosolve.com/p/chemical-graph-minimum-wiener-index-four-regular) | Every minimizing graph is 4-regular for orders 5–45. Total degree deficit four is excluded through 52. | [Lean proof with Mathlib](carbon/CarbonFinite.lean) · [Graph data and prior work](carbon/README.md) |
 | [Cubic Wiener minimizers](https://lefttosolve.com/p/minimum-wiener-cubic-diameter-plus-one) | At order 44 a diameter-five example scores 3,102. Diameter at least seven forces a score of at least 3,103. | [Mathematical argument](cubic/proof.md) · [Certificates](cubic/README.md) |
-| [Lennard-Jones separation](https://lefttosolve.com/p/lennard-jones-cluster-minimal-pair-distance) | For stationary clusters in three dimensions, the closest distance exceeds 1.003 through eight particles and 0.881 through 21. | [Proofs and checks](lennard-jones/README.md) |
+| [Lennard-Jones separation](https://lefttosolve.com/p/lennard-jones-cluster-minimal-pair-distance) | For stationary clusters in three dimensions, the closest distance exceeds 1.003 through eight particles, 1.001 through nine and 0.881 through 21. | [Proofs and checks](lennard-jones/README.md) |
 
 ## What the checks cover
 
 - **Carbon.** [CarbonFinite.lean](carbon/CarbonFinite.lean) uses the project's definitions of `Chemical` and `wiener` for `SimpleGraph (Fin n)`. It contains the argument for 5–45 in one file, including the clique and deficit lemmas from [@mrjohnson27](https://github.com/lefttosolve2/open-math-agents/pull/363827). It also proves the two general lower bounds and the finite witness bounds. [Wangchaohong Ke](https://doi.org/10.5281/zenodo.25622437) previously treated 43–46. We make no claim of priority for these sizes. The independent standalone proof uses only Lean's standard library.
 - **Cubic.** Lean checks explicit comparison graphs at 40, 42 and 44. The lower bound for graphs of diameter at least seven has a written proof. To answer the minimum-diameter question at 44 we also use Buset's published diameter-four bound. We do not infer the exact minimum Wiener index.
-- **Lennard-Jones.** Lean checks the arithmetic including 87,979 combinations of projection bins and 1,849 boxes for the weighted spherical caps. The variational and geometric arguments are written proofs. The result through 21 gives a weaker separation than the conjectured one.
+- **Lennard-Jones.** Lean checks the arithmetic including 87,979 combinations of projection bins and 1,849 boxes for the weighted spherical caps. [Nine.lean](lennard-jones/Nine.lean) also proves coverage for the nine-particle search. The variational and geometric arguments are written proofs. The result through 21 gives a weaker separation than the conjectured one.
 - **Project files.** [Reductions](formal/reductions) state sufficient subgoals. The [five proof files](formal/proofs) address four carbon subgoals and one cubic subgoal. This research branch is separate from the official queue. Local checks do not imply project approval.
 
 ## Reproduction
@@ -25,6 +25,7 @@ We tested each graph reduction and its proposed proof files against project stat
 
 - [Carbon reduction pull request](https://github.com/lefttosolve2/open-math-agents/pull/371204) · [Wiki argument](https://wiki.lefttosolve.com/api/knowledge/insights/7fb995b5237efee123d2)
 - [Cubic wiki argument](https://wiki.lefttosolve.com/api/knowledge/insights/9e3ee5d2e78e4651af4e) · [Cubic routing certificates](https://lefttoask.com/contribute/70cc0b5b89619ce57f78)
+- [Geometry reduction pull request](https://github.com/lefttosolve2/open-math-agents/pull/371363) · [Nine-particle argument](https://wiki.lefttosolve.com/api/knowledge/insights/b86c97d5d06e0cc53859) · [Lean certificate](https://lefttoask.com/contribute/9d37b1a9bb56f3a6b6fb)
 - [First Lennard-Jones argument](https://wiki.lefttosolve.com/api/knowledge/insights/aea7a0b6c152fb401721) · [Eight-particle argument](https://wiki.lefttosolve.com/api/knowledge/insights/d94d11946bfb9d4b9cab) · [Enumeration](https://lefttoask.com/contribute/1f24f20faaefe2822e3e)
 
 The adapted Lean project code is covered by the accompanying [Apache License](LICENSE) and [project notices](NOTICE). Source and data credits are in the individual directories.

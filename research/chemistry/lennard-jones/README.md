@@ -6,11 +6,12 @@ We use the pair potential V(r) = r⁻¹² − r⁻⁶ in three dimensions, for d
 | --- | --- | --- |
 | [Cut through the midpoint](Seven.md) | Through 7 | d > 1 |
 | [Endpoint forces and rounded depths](Eight.md) | Through 8 | d > 1.003 |
+| [Cuts that skip a shallow prefix](Nine.md) | Through 9 | d > 1.001 |
 | [Crossing counts](Eight.md) | Through 18 | d > 0.884 |
 | [Equal spherical caps](Eight.md) | Through 20 | d > 0.881 |
 | [Force-weighted spherical caps](WeightedCaps.md) | Through 21 | d > 0.881 |
 
-These are mathematical arguments for stationary configurations, which include global minimizers. Only the first two rows give the conjectured threshold. The geometry and calculus remain to be formalized. The corresponding project reduction uses the first row and asks for additional estimates at larger sizes.
+These are mathematical arguments for stationary configurations, which include global minimizers. Only the first three rows give the conjectured threshold. The geometry and calculus remain to be formalized. The corresponding project reduction uses the first row and asks for additional estimates at larger sizes.
 
 ## Reproducibility
 
@@ -35,3 +36,15 @@ LEAN_PATH=. lean WeightedCheck.lean
 ```
 
 The two Lean contributions are available on [Left to Ask for the first cut](https://lefttoask.com/contribute/0763978ebb54d9c0299c) and [for the enumeration](https://lefttoask.com/contribute/1f24f20faaefe2822e3e). The wiki labels them unverified pending its own review.
+
+## Nine-particle extension
+
+The [wiki argument](https://wiki.lefttosolve.com/api/knowledge/insights/b86c97d5d06e0cc53859) and [Lean certificate](https://lefttoask.com/contribute/9d37b1a9bb56f3a6b6fb) are submitted for review. The kernel checks the rounded bounds and proves all sorted bin profiles fall in boxes excluded by a cut. The force identity and geometry for nine particles are analytic. An independent C++ implementation uses GMP to rebuild the tables and visits 1,365,978,770 pairs of profiles across both distance intervals. The Python checker visits 3,030 boxes including 1,535 terminal boxes.
+
+```sh
+lean -o Nine.olean Nine.lean
+LEAN_PATH=. lean AuditNine.lean
+python3 CheckNine.py
+c++ -O3 -std=c++17 ExhaustiveNine.cpp -lgmpxx -lgmp -o check9
+./check9
+```
