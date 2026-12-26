@@ -1,0 +1,1084 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hmargin=1.0in,vmargin=.95in,headheight=16pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{17375C}
+\definecolor{teal}{HTML}{006E61}
+\definecolor{rust}{HTML}{A4491A}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=ink,citecolor=ink,
+pdftitle={Sharp bond counts in a kissing shell},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Sharp bond counts in a kissing shell}
+\rhead{\small\color{ink}Local stability in three dimensions}
+\cfoot{\small\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\SSS}{\mathbb S^2}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\CO}{\mathrm{FCC}}
+\newcommand{\TCO}{\mathrm{HCP}}
+\newcommand{\archive}{\href{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/twenty-four}{Source and verification}}
+\setlength{\parskip}{3pt}\setlength{\parindent}{1em}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{teal}\small\bfseries DISCRETE GEOMETRY \quad / \quad RESEARCH NOTE \quad / \quad 26 DECEMBER 2026}
+\par\vspace{7pt}
+\noindent{\color{ink}\LARGE\bfseries Sharp bond counts in a kissing shell}
+\par\medskip
+\noindent\texttt{bigdog69-lab} with OpenAI Codex (GPT-6)\hfill \archive
+\par\smallskip\noindent\rule{\linewidth}{0.5pt}
+
+\noindent How many pairs of neighbours of one atom can themselves be
+neighbours? Model the atoms by points in $\RR^3$ at mutual distances
+at least one. Join two distinct points by a \emph{bond} at distance
+at most $1.001$. The \emph{shell} at a site consists of its neighbours
+and the bonds among them. We count only these internal bonds.
+
+\begin{theorem}\label{main}
+A shell has at most twelve vertices. For each size $n$ the greatest
+number $M_n$ of internal bonds is given below. Every value can already
+be attained with unit distances on all bonds.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+$n$&1&2&3&4&5&6&7&8&9&10&11&12\\
+\midrule
+$M_n$&0&1&3&5&7&9&11&13&15&18&20&24\\
+\bottomrule
+\end{tabular}
+\end{center}
+With 24 bonds the graph is face-centred cubic (FCC) or hexagonal
+close-packed (HCP). After centring, a matching and one rotation, the
+maximum distance to the corresponding ideal unit positions is below
+$0.05$ for FCC and $0.07$ for HCP.
+\end{theorem}
+\begin{center}
+\begin{tikzpicture}[scale=1.55]
+\foreach \shift/\name/\n in {0/FCC/1,6/HCP/0}{
+  \begin{scope}[xshift=\shift cm]
+    \foreach \i in {0,...,5} {
+      \coordinate (e\i) at ({60*\i}:1.45);
+    }
+    \draw[ink,thick] (e0)--(e1)--(e2)--(e3)--(e4)--(e5)--cycle;
+    \draw[teal,thick,fill=teal!7] (30:.837)--(150:.837)--(270:.837)--cycle;
+    \draw[rust,dashed,thick] ({30+60*\n}:.837)--({150+60*\n}:.837)--({270+60*\n}:.837)--cycle;
+    \foreach \i in {0,...,5} {\fill[ink] (e\i) circle(2.3pt);}
+    \foreach \a in {30,150,270}{
+      \fill[teal] (\a:.837) circle(2.6pt);
+      \draw[rust,line width=1.1pt] ({\a+60*\n}:.837) circle(4.5pt);
+    }
+    \fill[ink!45] (0,0) circle(1.6pt);
+    \node[below,text=ink] at (0,-1.51) {\bfseries \name};
+  \end{scope}
+}
+\end{tikzpicture}
+
+\small Plan view of the ideal shells. The six dark points lie in the
+equatorial plane. The {\color{teal}upper triangle} and the
+{\color{rust}lower triangle} use alternating gaps in FCC and the same
+gaps in HCP.
+\end{center}
+
+\noindent This is a computer-assisted proof for review. We make no assumption
+about the number of other bonds at each neighbour. The estimates are
+local and allow different stacking patterns in the same cluster.
+
+\newpage
+\section{Examples attaining every bound}
+For $n\le10$, use the first $n$ entries of the list below, starting
+at index zero. Each is at unit distance from the origin. Write
+$\alpha=\arccos(1/3)$ and take
+\[
+  x_0=(0,0,1),\qquad
+  x_{j+1}=\tfrac12\big(\sqrt3\cos(j\alpha),\sqrt3\sin(j\alpha),1\big),
+  \quad 0\le j\le4 .
+\]
+These six vertices make a fan of four equilateral triangles on
+the unit sphere. Reflect $x_0,x_2,x_3,x_4$ in the plane through the
+origin, $x_1$ and $x_5$, obtaining $x_6,x_7,x_8,x_9$ in that order.
+The two fans share their endpoints.
+
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=1.04cm,every node/.style={font=\small\bfseries}]
+\coordinate (v1) at (-2.5,0);
+\coordinate (v5) at (2.5,0);
+\foreach \s/\a/\b/\c/\d/\col in {1/0/2/3/4/teal,-1/6/7/8/9/rust}{
+  \coordinate (v\a) at (0,.45*\s);
+  \coordinate (v\b) at (-1.46,1.38*\s);
+  \coordinate (v\c) at (0,1.74*\s);
+  \coordinate (v\d) at (1.46,1.38*\s);
+  \draw[\col,thick,fill=\col!6] (v1)--(v\b)--(v\c)--(v\d)--(v5)--(v\a)--cycle;
+  \foreach \z in {\b,\c,\d} {\draw[\col,thick] (v\a)--(v\z);}
+  \foreach \z in {\a,\b,\c,\d} {\node[circle,fill=\col,text=white,inner sep=3pt] at (v\z) {\z};}
+}
+\foreach \z in {1,5} {\node[circle,fill=ink,text=white,inner sep=3pt] at (v\z) {\z};}
+\end{tikzpicture}
+
+\small Bond graph of the ten-point example. The central atom is omitted.
+\end{center}
+
+To check the construction over the rationals, write each point as
+$(\sqrt3 a,\sqrt6 b,c)/2$. The rim starts at $(a,b,c)=(1,0,1)$ and
+advances by $(a,b)\mapsto (a-4b,2a+b)/3$. The endpoints have dot
+product $11/27$. Orthogonal projection onto their span uses the inverse
+of their two-by-two Gram matrix. Double that projection and subtract
+the original vector to reflect. Direct evaluation gives dot product
+$1/2$ on every depicted edge and at most $11/27$ on all other pairs.
+See \texttt{examples.py}.
+
+The ideal equator consists of six points at radius one, with angles
+$0,60,\ldots,300$ degrees. Label them $0,\ldots,5$. At height
+$\sqrt{2/3}$ take points $6,7,8$ at radius $1/\sqrt3$ and angles
+$30,150,270$ degrees. At height $-\sqrt{2/3}$ take points $9,10,11$
+at that same radius, using the upper angles for HCP or adding $60$
+degrees for FCC. Their unit edges consist of the equatorial cycle,
+the edges of both triangles, and two edges from each triangle vertex
+to the endpoints of the equatorial gap below or above it.
+
+Either ideal shell has 24 unit edges. Removing one vertex leaves 20.
+
+\newpage
+\section{A statement on unit vectors}
+Put $L=0.4989$ and $H=0.5011$. We will use $H$ for convenience,
+retaining a slightly tighter hypothesis for the polar calculation.
+\begin{theorem}\label{sphere}
+Let $x_1,\ldots,x_n\in\SSS$ have off-diagonal dot products
+$g_{ij}=x_i\cdot x_j\le0.501$. Choose any set of edges from pairs
+with $g_{ij}\ge L$. Then $n\le12$, and there are at most $M_n$ edges.
+If there are 24, the graph is FCC or HCP. After a matching and
+rotation, the unit positions are within $0.049$ or $0.069$ of the
+corresponding ideal positions, respectively.
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{main}]
+Put $R=1.001$. Normalizing vectors to neighbours produces unit vectors
+with $g_{ij}\le0.501$. Indeed, if their original lengths are $r,s$,
+and their endpoints are at distance $d$, then
+\[
+         g_{ij}=1-\frac{d^2-(r-s)^2}{2rs}
+            \le 1-\frac{1-(R-1)^2}{2R^2}<0.501.
+\]
+For a bond we also have $g_{ij}\ge 1-R^2/2>0.4989$.
+
+Apply Theorem~\ref{sphere} to the actual bonds among neighbours.
+Restoring the radii moves each point by at most $0.001$. The examples
+on the preceding page give the lower bounds.
+\end{proof}
+
+\paragraph{Counting triangles in a cluster.}
+Let a finite cluster have $N$ sites, $e$ bonds and $\tau$ triangles of
+bonds. Write $d_z$ for the degree of a site and $N_j$ for the number
+of sites of degree $j$. Set $M_0=0$. Every triangle contributes once
+at each corner. Thus
+\[
+    3\tau\le\sum_z M_{d_z}
+      =4e-\sum_{j=0}^{12}(2j-M_j)N_j .
+\]
+In particular the correction subtracts three for every site of degree
+two through nine, and two for each site of degree one, ten or eleven. If all degrees are at least
+nine, the same table gives $\tau\le 2e-4N-N_{11}/3$.
+
+\paragraph{Scope.}
+The bond window can be rescaled. For minimum distance $1-\eta$ and
+bond threshold $1+\eta$, the same results apply after division by
+$1-\eta$ when $0\le\eta\le1/2001$. We make no assertion about the
+energy or optimality of entire clusters.
+
+\newpage
+\section{Local restrictions on any selected graph}
+For $n\ge6$, look for a graph with exactly $m=M_n+1$ selected
+edges if $n<12$, or exactly $m=24$ if $n=12$. For $n=12$ we classify
+all such graphs. A 25th edge would allow a selection of 24 with
+a vertex of degree at least five, which will be ruled out.
+
+\paragraph{Angles at a vertex.}
+For two neighbours of $i$, put $x=g_{ij},y=g_{ik},z=g_{jk}$.
+The angle between the projected rays in $x_i^\perp$ has cosine
+\begin{equation}\label{ray}
+                 \frac{z-xy}{\sqrt{(1-x^2)(1-y^2)}} .
+\end{equation}
+It increases in $z$ and decreases in $x,y$ since $xz-y$ and $yz-x$
+are negative. Thus all such angles exceed $70^\circ$ and those in
+a triangle are below $71^\circ$. Numerical bounds here and below
+are checked in \texttt{checks.py} and \texttt{metric.py}.
+
+Every degree is at most five. Two neighbours joined by an edge must
+be consecutive in this circular order. A four-clique is impossible,
+since three rays cannot all have pairwise angles in $(70^\circ,71^\circ)$.
+At a vertex of degree four the graph on its neighbours has at most
+three edges. Indeed four would require each gap to be below
+$71^\circ$, as every gap is below $150^\circ$.
+\paragraph{Two common neighbours.}
+For any two vertices with unit vectors $x,y$, every common neighbour
+$w$ satisfies
+\[
+     \frac{2L}{\norm{x+y}}\le w\cdot e_+\le
+     \frac{2H}{\norm{x+y}},\qquad
+     |w\cdot e_-|\le\frac{H-L}{\norm{x-y}},
+     \qquad e_\pm=\frac{x\pm y}{\norm{x\pm y}} .
+\]
+Here $\norm{x+y}\ge2L$ whenever such a $w$ exists, and
+$\norm{x-y}>0.998$. For two common neighbours the first coordinates
+differ by less than $0.005$ and the second by less than $0.006$.
+If both are on the same closed side of the plane of $x,y$, the squared
+difference of the remaining coordinates is at most $2(0.005+0.006)$
+by $|\sqrt a-\sqrt b|^2\le |a-b|$. This gives squared distance below
+$0.03$, impossible. Thus there are at most two, on opposite sides
+if both exist.
+
+\paragraph{The first five values.}
+For $n\le3$ the complete graph gives the bound. Four points allow at
+most five edges by the four-clique exclusion. For five points and
+eight edges, two missing pairs either meet, leaving a four-clique,
+or are disjoint, giving three common neighbours to one missing pair.
+
+\newpage
+\section{Triangles, quadrilaterals and empty angles}
+Draw edges by shorter great-circle arcs. Disjoint edges cannot cross.
+Indeed any point of an arc is the normalization of a convex combination
+of its endpoints whose squared norm is at least $(1+L)/2$. The dot
+product between two such combinations from disjoint edges is at most
+$H<(1+L)/2$. An arc cannot pass through another vertex, by the same
+argument. Incident edges have distinct projected rays.
+
+\paragraph{Quadrilaterals.}
+For any four-cycle $x,y,z,w$ in cyclic order let $t=x\cdot z$
+and $s=y\cdot w$. Then $(x+z)\cdot(y+w)\ge4L$, so
+\[
+        (1+t)(1+s)\ge4L^2,\qquad
+        t,s\ge Z=\frac{4L^2}{1+H}-1>-0.337 .
+\]
+The sum of all four corners has positive dot product with each,
+so central projection to a plane in this hemisphere turns the arcs
+into segments. Each diagonal line separates the two remaining vertices
+by the common-neighbour argument. The polygon is convex.
+
+A convex combination of the corners with total weights $a,b$ on the
+two opposite pairs has squared norm at least
+\[
+      \tfrac12(1+Z)(a^2+b^2)+2Lab\ge(1+Z)/2>H^2 .
+\]
+Its normalization has dot product greater than $H$ with at least
+one corner. The normalized convex hull therefore contains no further
+vertex. The same holds for triangles since a convex combination has
+squared norm at least $L$. Thus the small sides of all triangles and
+all chordless four-cycles are faces. We call the latter cycles squares,
+without requiring right angles.
+
+\paragraph{Angles filled by small faces.}
+At a square corner, \eqref{ray} and the lower bound $Z$ give an angle
+below $142^\circ$. Every triangle and square at a vertex uses one gap
+between consecutive rays. These gaps are distinct. Indeed the endpoints
+of the two rays are either joined in a triangle, or can have at most
+one further common neighbour to complete a square.
+
+For a vertex of degree $d\ge2$ let $t_i,q_i$ be its numbers of incident
+triangles and squares. We use
+\[
+   t_i+q_i\le d,\qquad
+   t_i+q_i=d\ \Longrightarrow\ 71t_i+142q_i>360 .
+\]
+These necessary conditions make sense even before testing planarity
+or connectedness in the graph enumeration.
+
+\newpage
+\section{Reflections and the case of degree five}
+\paragraph{Two triangles sharing an edge.}
+When $x,y$ are adjacent and $u,v$ are their common neighbours, the
+bounds for $e_\pm$ sharpen. We have
+$1.7314<\norm{x+y}<1.7327$. The coordinates of either $u,v$ in
+the earlier frame are respectively in $[0.5758,0.5789]$, at most
+$0.00221$ in absolute value, and between $0.8153$ and $0.8177$ in
+absolute value with opposite signs for the last coordinates. Hence
+\begin{equation}\label{reflect}
+    \norm{u+v-\tfrac23(x+y)}<0.007,\qquad
+    \left|u\cdot v+\tfrac13\right|<0.006 ,
+\end{equation}
+using $u\cdot v=\norm{u+v}^2/2-1$. Dotting the first estimate
+with any $x_a$ gives
+\[
+           |3(g_{au}+g_{av})-2(g_{ax}+g_{ay})|\le0.021 .
+\]
+In \texttt{shells.py} initialize Gram intervals by $[L,H]$ on edges,
+$[-1,H]$ on other pairs and $1$ on the diagonal. For nonedges incident
+to a degree-five vertex use the stronger upper bound $-0.26$ below.
+Isolate each variable in turn, intersect with the interval implied
+by the others, and reject an empty intersection. Round outwards to
+multiples of $10^{-4}$ and stop after at most 50 passes.
+
+\paragraph{The rim around a marked point.}
+Suppose a vertex $x$ has five neighbours. Their rays around $x$ have
+gaps between $70^\circ$ and $80^\circ$. At most four pairs on this
+rim can be selected, since only consecutive pairs can be edges and
+five gaps below $71^\circ$ cannot make a full turn.
+
+Every other point $y$ has $h=x\cdot y<-0.26$. Otherwise there is a
+rim point of height $a\in[L,H]$ at longitude difference at most
+$40^\circ$. Its dot product with $y$ is bounded below by
+\[
+                ah+\sqrt{(1-H^2)(1-h^2)}\cos40^\circ .
+\]
+This exceeds $H$ at both ends of $[-0.26,H]$ for all $a\in[L,H]$
+and is concave in $h$. At $h<-0.26$, a bond to a
+rim vertex needs a longitude difference below $60^\circ$, since
+$L+0.26L>\sqrt{(1-0.26^2)(1-L^2)}/2$. At the pole no such bond
+is possible. Thus it has at most two rim bonds. For six or seven
+vertices this gives at most nine or eleven edges respectively.
+
+\newpage
+\section{Two polar calculations}
+Fix a north pole $u$. A unit vector of longitude $\phi$ and height
+$h$ in this frame has radial parameter $p=S\sqrt{(1-h)/(1+h)}$,
+with $S=1024$. In all the cases to be checked, $h>-1$. Define
+\[
+  A_p=S^2+p^2,\qquad B_p=S^2-p^2,\qquad Z_p=2Sp.
+\]
+The axial and transverse coordinates are $B_p/A_p$ and
+$(Z_p/A_p)(\cos\phi,\sin\phi)$. At the north pole any longitude works.
+
+\paragraph{Covering and cardinality.}
+If twelve directions obey the upper bound $0.501$, then for each
+unit vector $v$ some one of the twelve has dot product with $v$ above
+\[
+        C=\frac{2240^2-1024^2}{2240^2+1024^2}=\frac{969}{1481}.
+\]
+Indeed a violation would place all twelve parameters for the choice
+$u=-v$ in $[0,2240]$. This will be excluded below. Applying the
+claim to a proposed thirteenth point gives $n\le12$.
+
+\paragraph{Degree five.}
+For $8\le n\le12$ with such a marked point $x$ take $u=-x$.
+The other $n-1$ parameters are in the following two bands.
+\[
+ \underbrace{[0,792]}_{\text{points off the rim}}
+ \qquad\text{or}\qquad
+ \underbrace{[1768,1776]}_{\text{the five rim points}}.
+\]
+Indeed the respective heights along $u$ are above $0.26$ or in
+$[-0.501,-0.4989]$.
+
+\paragraph{Testing two radial intervals.}
+Put $c=0.501$. For longitudes differing by $\theta$, the condition
+on each pair is
+\begin{equation}\label{eq:gap}
+     c A_p A_q - B_p B_q - Z_p Z_q \cos\theta \ \ge\ 0.
+\end{equation}
+If this condition holds somewhere on a rectangle of nonnegative
+parameters, it holds at a corner at the same angle. With $q$ fixed,
+the coefficient of $p^2$ is $c A_q+B_q$. When it is nonnegative,
+convexity permits moving $p$ to one of its endpoints. Otherwise
+$B_q<0$ and the expression is positive at $p=0$. Concavity then
+permits moving $p$ to the lower endpoint. Apply the same argument
+to $q$ at the new value of $p$.
+
+We only use this observation for a single pair at a time. The corner
+that works may be different for every pair. All radial intervals
+remain closed, so no point is lost at a common endpoint.
+
+\newpage
+\section{Integer lower bounds on longitude differences}
+Set $T=262144$ and label each longitude by
+$\lfloor T\phi/(2\pi)\rfloor$ modulo $T$. Let $k$ be the shorter
+circular distance between two labels. The true smaller angular
+separation is at most $(k+1)2\pi/T$ and at least $(k-1)2\pi/T$.
+These inequalities include pairs straddling the choice of origin.
+
+\paragraph{Table for the negative cosine.}
+Use the scale $U=2^{50}$. For $0\le k<T/2-1$ put
+\[
+ x=\frac{2(k+1)}T\,3.1415927,\qquad
+ N_k=\min\left\{U,\ -\left\lfloor U
+     \sum_{j=0}^{11}\frac{(-1)^j x^{2j}}{(2j)!}\right\rfloor\right\}.
+\]
+For $k=T/2-1,T/2$ put $N_k=U$.
+The argument $x$ is below $\pi$ for the indicated range, and the
+alternating tail after degree 22 is nonnegative. Hence
+\[
+                 -\cos\theta\le N_k/U .
+\]
+The program \texttt{grid.py} checks the monotonicity of $N_k$.
+It bounds $\pi$ between $3.1415926$ and $3.1415927$ by applying
+alternating series to Machin's formula
+$16\arctan(1/5)-4\arctan(1/239)$. It uses integer numerators with a
+common denominator for the Taylor table.
+
+\paragraph{Grid of angular gaps.}
+For each pair $p,q$ of grid points, write
+\[
+     n=501 A_p A_q-1000 B_p B_q,\qquad d=1000 Z_p Z_q.
+\]
+The gap at the corner is the least $k\in[0,T/2]$ with
+$nU+dN_k\ge0$, using $T/2+1$ when there is none. In particular $d=0$
+requires only a sign check. Take the minimum over the four corners
+for the gap of the two intervals.
+
+\paragraph{Ordered points.}
+Choose a cyclic ordering by label, breaking ties arbitrarily.
+Lift the labels $t_i$ to a nondecreasing list of integers spanning
+at most $T$. Any cyclic shift is allowed, since the labels can be
+lifted again. Reflection is allowed as well, by negating the labels
+and reversing their order. All subsequent tests use only circular
+label distances and these ordered differences. For $i<j$ and a
+necessary gap $g$, we have
+\[
+                       g\le t_j-t_i\le T-g .
+\]
+Consequently the existence of the original points always implies
+a solution of the discrete constraints, even if two labels coincide.
+
+\newpage
+\section{Enumerating and contracting the radial bands}
+The checker uses a word of length $b$ on four letters to assign one
+band to each point in cyclic order.
+\begin{center}\small
+\begin{tabular}{@{}ccllll@{}}
+\toprule
+Test & $b$ & Band 0 & Band 1 & Band 2 & Band 3\\
+\midrule
+Covering &12&$[0,272]$&$[272,740]$&$[740,1360]$&$[1360,2240]$\\
+Degree five &$7$--$11$&$[0,296]$&$[296,544]$&$[544,792]$&$[1768,1776]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The code in \texttt{caps.cpp} enumerates words with first letter
+minimal and retains the lexicographically least representative
+under rotations and reflections. In the degree-five case we require
+exactly five copies of letter 3.
+
+\paragraph{Difference inequalities.}
+An entry $D_{ij}$ means $t_j-t_i\ge D_{ij}$. Use the preceding
+two-sided gap bounds to initialize both directions. Replace
+$D_{ij}$ by $\max(D_{ij},D_{ik}+D_{kj})$ for all intermediate
+points $k$ and endpoints $i,j$. Opposite entries adding to a
+positive number or a positive diagonal entry give a contradiction.
+
+\paragraph{Conditioning on radial subintervals.}
+Split each band into up to $K$ subintervals with nearly equal numbers
+of grid cells. Associate $u$ with a choice of subinterval for one
+point $i$ and $v$ with a choice for $j$. Maintain an entry $M_{uv}$
+giving a lower bound for $t_j-t_i$ conditional on both choices.
+Initialize it by the maximum of $D_{ij}$ and the new gap bound.
+The same choice paired with itself starts at zero. Different choices
+for the same point are incompatible. At shared endpoints an actual
+configuration can consistently select one of the available choices.
+
+For each intermediate point $k$, strengthen the entry by
+\[
+      M_{uv}\ \gets\ \max\left(M_{uv},
+              \min_{w\text{ a choice for }k}(M_{uw}+M_{wv})\right).
+\]
+The actual choice at $k$ proves the validity of this bound. If
+$M_{uv}+M_{vu}>0$ the two choices are incompatible. A choice with
+a positive diagonal, or without a compatible choice for some point,
+can be discarded. If a point runs out of choices the word is
+impossible. These rules only strengthen bounds and remove
+inconsistent choices. They need not find every inconsistency.
+
+\paragraph{Returning to one interval.}
+Retain the hull of the surviving subintervals for each point.
+Strengthen each $D_{ij}$ by the minimum of all remaining corresponding
+$M_{uv}$, then apply the difference inequalities again. See
+\texttt{conditional.hpp} for these operations.
+
+
+\newpage
+\section{Testing a marked vertex}
+Use $K=8$ and up to six sweeps, then up to four passes at $K=12$
+with up to eight sweeps per pass. Covering adds a final pass with
+$K=16$ and at most ten sweeps. Counts are shown for words of length
+$b$ before any filters, after imposing the rim count when applicable
+and closing ordinary differences, and after the conditional tests.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$b$&7&8&9&10&11&12\\
+\midrule
+Dihedral orbits &1,300&4,435&15,084&53,764&192,700&704,370\\
+Initial tests &16&70&223&496&615&57,235\\
+Contracted &16&64&147&154&38&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The final zero proves the covering bound. Now consider the first
+five columns. Every box gives a list of possible edges in addition
+to the five fixed ones.
+
+\paragraph{Bounding an inner product from above.}
+For $i<j$, put $k_0=\min(D_{ij},D_{ji}+T)$. The circular label
+distance $k$ is at least $k_0$. Therefore
+\[
+       \cos\theta=-\cos(\pi-\theta)\le N_{T/2-k}/U\le N_{T/2-k_0}/U .
+\]
+Bound the product of heights in $[l,r]$, and the product of transverse
+radii in $[a,c]$. Heights decrease with $p$ and transverse radii
+increase up to $S$ and then decrease. Enclose each factor by rounding
+outwards to multiples of $10^{-9}$ before multiplying. An edge requires
+\[
+             zN_{T/2-k}\ge (L-r)U,\qquad
+         z=\begin{cases}c&L>r,\\ a&L\le r.\end{cases}
+\]
+Indeed $c$ gives the weakest requirement when a positive cosine is
+necessary. For $L\le r$ the choice $a$ gives the weakest requirement
+for a negative cosine and the inequality is automatic otherwise.
+
+\paragraph{Making the graph list.}
+Keep all pairs passing this test with $k$ replaced by $k_0$. Choose
+every subset of $m-5$ such pairs and adjoin the five rim bonds to
+the marked vertex. The checks use twelve labels with unused ones
+isolated. The polar tests are still on the $b$ actual points only.
+
+\newpage
+\section{Eliminating degree five}
+First reject any degree above five, pair with over two common
+neighbours, or four-clique. Then apply the incident-angle test at every
+vertex, followed by the reflection bounds on Gram entries. The counts
+in \texttt{count.py} include repeated graphs arising from different boxes.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$&$m$&Boxes with enough pairs&Graphs&Local tests&Angles&Gram\\
+\midrule
+8&14&2&20&20&1&0\\
+9&16&15&565&565&57&0\\
+10&19&37&3,964&2,969&83&0\\
+11&21&69&119,677&90,783&3,743&88\\
+12&24&38&197,391&197,391&1,871&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The 88 remaining cases.}
+Apply the same upper bound on the edge dot product in reverse.
+Binary search for the largest circular label distance $k_*$ for
+which the necessary inequality on the preceding page holds. If
+there is none, the box is impossible. If $z=0$ just check the sign
+of the right hand side. The ordered difference now satisfies
+\[
+        t_j-t_i\le k_* \qquad\text{or}\qquad
+        t_j-t_i\ge T-k_* .
+\]
+When $D_{ij}>k_*$, strengthen $D_{ij}$ to at least $T-k_*$.
+When $D_{ji}+T>k_*$, strengthen $D_{ji}$ to at least $-k_*$.
+If both tests hold, reject the box. Use difference closure and the
+new constraints for up to 30 passes.
+
+If these tests have not ruled out a box, split a widest radial
+interval into two closed intervals at a grid point as close to the
+middle as possible. Update ordinary lower bounds by the four-corner
+rule in each child, then repeat. Reaching single cells without a
+contradiction would be reported as a failure. The 88 cases take
+144 nodes in total, including the roots. All are excluded.
+
+This proves that no selected graph at our test counts can have a
+degree-five vertex. In particular the 24-edge test on twelve
+vertices will also suffice to exclude every higher count.
+
+\newpage
+\section{Enumerating graphs of degree at most four}
+Proceed by induction on $n$ from the five known values. If a test
+graph were disconnected, splitting off a component of size $k$
+would give $m\le M_k+M_{n-k}$. If it had a leaf, $m\le M_{n-1}+1$.
+Both inequalities fail at every test count. Thus the graph is
+connected with minimum degree at least two.
+
+\paragraph{Faces and the root.}
+Write $f=2-n+m$ for the number of faces, $t$ for the number of
+triangles and $q$ for the number of chordless four-cycles.
+A facial walk of length at most five is simple. Otherwise a repeated
+vertex would give a subwalk of length at most two returning to its
+start, impossible in a simple graph without immediate reversal.
+A four-cycle with a diagonal has its small side split by the diagonal,
+and there are vertices on its other side. Thus the length-three and
+length-four faces are counted exactly by $t$ and $q$. Counting the
+$2m$ edge occurrences relative to lengths four and five gives
+\[
+            t\ge 4f-2m,\qquad 2t+q\ge5f-2m.
+\]
+At every test count, $3(4f-2m)>n$. Some vertex therefore meets two
+or more triangles. It has either degree three with the path of
+length two among its neighbours, or degree four with two disjoint
+edges, a two-edge path and an isolate, or a three-edge path. These
+lists follow from the cyclic order and the four-clique exclusion.
+
+\paragraph{Enumeration.}
+Call this vertex 0, of degree $r$. Label its neighbours $1,\ldots,r$
+using one fixed labelling of each listed graph. Process the introduced
+vertices in order. At each vertex choose a final degree from two to
+four, maintaining the remaining budget from the total
+$\sum_i(4-d_i)=4n-2m$. Fill the degree using an arbitrary subset of
+eligible higher labels and then fresh labels in order. Require the
+prescribed graph among $1,\ldots,r$ to stay unchanged.
+
+This reaches a labelling of every graph in question, since new labels
+can be assigned when the neighbours first occur, and connectedness
+prevents early exhaustion of the introduced vertices. Reject excess
+degree, excess common neighbours, four-cliques and four neighbours
+with more than three edges, as these cannot be undone by extension.
+
+\newpage
+\section{What remains after the graph checks}
+The table gives the number of completions produced, then the
+counts after the two face inequalities, the incident-angle test and
+the Gram test, in order. Repeated isomorphic graphs are included.
+For the last row, try every bijection consistent with adjacencies
+already matched. Exactly eight graphs match the FCC template and
+eighteen the HCP template. The two templates are not isomorphic.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$&$m$&Completions&Faces&Angles&Gram\\
+\midrule
+6&10&0&0&0&0\\
+7&12&8&8&0&0\\
+8&14&209&209&24&0\\
+9&16&2,476&2,303&359&50\\
+10&19&4,088&1,655&98&0\\
+11&21&51,693&10,498&452&57\\
+12&24&16,321&383&29&26\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Face areas for the exceptional rows.}
+The remaining graphs for nine and eleven vertices all satisfy
+$2t+q=5f-2m$, so the remaining $p=f-t-q$ faces are pentagons.
+The table gives the implied upper bounds using the area estimates
+proved on the following pages.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$&Multiplicity&$t$&$q$&$p$&$0.553t+1.364q+2.68p$\\
+\midrule
+9&6 &5&3&1&9.537\\
+9&44&6&1&2&10.042\\
+11&10&6&6&0&11.502\\
+11&47&8&2&2&12.512\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each total is below the area $4\pi$ of the unit sphere. The face
+argument applies within each induction step, so eliminating the two
+exceptional rows suffices to establish the entire table. It also
+establishes the graph conclusion at twelve vertices.
+
+The area bound for pentagons needs some care. A face may be
+nonconvex and its shorter side edges alone do not specify which
+side of the boundary contains the face. We give a signed calculation
+that allows either possibility.
+
+\newpage
+\section{Area bounds for short faces}
+For a triangle on the sphere bounded by minor arcs, with pairwise
+dot products $x,y,t$ and $1+x+y+t>0$, the unsigned area on its
+small side is given by the solid-angle formula~\cite{solid}
+\begin{equation}\label{area}
+    E(x,y,t)=2\arctan\frac{\sqrt{\Delta(x,y,t)}}{1+x+y+t},
+    \qquad \Delta=1+2xyt-x^2-y^2-t^2 .
+\end{equation}
+A degenerate triangle is allowed by continuity. The derivative in
+$x$ has the sign of $y+t-1-x$ in the interior.
+
+\paragraph{Triangles with two short sides.}
+If $L\le x,y\le H$ then $2L^2-1\le t\le H$, since the sum of
+the two endpoints on the third side has length at least $2L$.
+Decreasing $x,y$ to $L$ preserves feasibility and increases area.
+Indeed $yt<x$ and $xt<y$ so the determinant increases, and the
+denominator decreases. For $E(L,L,t)$ the maximum occurs at
+$t=2L-1$. Thus the area of a triangular face lies between
+$E(H,H,H)>0.54$ and $E(L,L,L)<0.553$. Each square can be split along
+either diagonal and has area at most $2E(L,L,2L-1)<1.364$.
+
+\paragraph{A pentagon fan.}
+Call the corners $A,B,C,D,F$ in order and put $u=A\cdot C$ and
+$v=A\cdot D$. Draw the minor arcs $AC,AD$. Both dot products are in
+$[2L^2-1,H]\subset[-0.5022,H]$. The three unsigned triangle areas
+are bounded in sum by
+\begin{equation}\label{fan}
+       E(L,L,u)+E(u,v,L)+E(L,L,v).
+\end{equation}
+For the middle triangle, replacing $C\cdot D$ by $L$ is valid since
+$uv\le0.5022^2<L$ and $1+u+v+L>0$.
+
+Orient the three triangles so their boundaries sum to the face boundary.
+Their signed areas sum to the face area modulo $4\pi$, since the
+difference of the two oriented fillings has constant integral
+multiplicity on the sphere. Equivalently, the multiplicity has
+zero jump across every arc after cancellation. This argument also
+handles intersecting diagonals. Hence the smaller of the face area
+and its complement is bounded by~\eqref{fan}.
+
+\newpage
+\section{Certifying the pentagon bound}
+Here are the details of the short check in \texttt{pentagon.py}.
+Cover the square $[-0.5022,H]^2$ for $(u,v)$, bisecting at multiples
+of $10^{-4}$ only when an upper bound is insufficient. Every box is
+closed. Write $I,J$ for the two intervals of a box.
+
+For either outside triangle use the value of $t$ nearest to $2L-1$
+in the corresponding interval. Bound the tangent of half its area
+by~\eqref{area}. For the middle triangle use
+\[
+ \frac{\sqrt{\max(0,1+2L\max(IJ)-L^2-\min(I^2)-\min(J^2))}}
+      {1+L+\min I+\min J}.
+\]
+Here $I^2$ denotes the set of squares, so its minimum is zero if
+$I$ contains zero. Negative upper bounds on a determinant can be
+replaced by zero, as then no feasible triangle is lost. Upper bounds
+on the tangents use integer square roots rounded up to multiples of
+$10^{-10}$.
+
+Let $a,b,c$ be the resulting three tangent bounds. Accept the box
+when
+\[
+        R=1-ab-bc-ca>0,\qquad 5(a+b+c-abc)<21R .
+\]
+Indeed these expressions come from the real and imaginary parts
+of $(1+ia)(1+ib)(1+ic)$. The sum of the three arctangents belongs
+to $[0,3\pi/2)$, so $R>0$ puts it below $\pi/2$. The second inequality
+therefore puts the sum below
+$\arctan(21/5)=\pi/2-\arctan(5/21)<1.34$.
+The checker examines 705 boxes including the initial box and all
+internal nodes. In every leaf the bound holds. This proves that
+\eqref{fan} is below $2.68$ on all feasible data.
+
+Every pentagon in the exceptional rows has at least five disjoint
+triangular face interiors on its other side. The complement thus
+has area above $5\cdot0.54>2.68$. It is the face itself that has
+area below $2.68$, completing the area exclusions.
+
+\paragraph{A further use of area.}
+The same triangle and square bounds come close to equality for twelve
+vertices with 24 bonds. Their small slack will control how much a
+square can deform before the faces cease to cover the sphere.
+
+\newpage
+\section{How much can the squares change?}
+It remains to control positions. The templates both have $t=8,q=6$,
+so equality holds in the face count. All eight triangles and six induced
+squares are faces. Exactly two triangles and two squares meet at each
+vertex, as is readily checked on the two graphs.
+
+\paragraph{A first diagonal bound.}
+If one diagonal dot product were outside $(-0.18,0.18)$, choose
+$w=0.18$ or $w=-0.18$ on the same side. In its square each of the
+two triangle areas along this diagonal is bounded by $E(L,L,w)$
+by the derivative test. For either choice the entire sphere would
+have area at most
+\[
+     8E(L,L,L)+10E(L,L,2L-1)+2E(L,L,w)<4\pi .
+\]
+Thus all diagonal dot products lie in $[-0.18,0.18]$.
+
+\paragraph{Opposite diagonals.}
+Let $x,y,z,w$ be the four unit vectors of a square face in cyclic
+order. The word square refers to the template. We allow different
+edge lengths in the actual face. Put
+\[
+  t=x\cdot z,\quad s=y\cdot w,\qquad
+  u=x+z,\quad v=x-z,\quad p=y+w,\quad q=y-w.
+\]
+Since $4L\le u\cdot p\le 4H$, Cauchy gives
+$(1+t)(1+s)\ge4L^2$. The initial bound means
+that all four sums and differences have lengths between $1.28$
+and $1.54$.
+
+Use the orthonormal basis along $u,v,u\times v$. Each of
+$u\cdot q,v\cdot q,v\cdot p$ has magnitude at most $2(H-L)$.
+Hence the first two coordinates of $q$ and the second of $p$
+have magnitude at most $m=0.0035$. The third coordinate of $q$
+has magnitude at least $1.27$. Since $p\cdot q=0$ the third of $p$
+has magnitude at most $(1.54m+m^2)/1.27<0.0043$. Substituting these
+estimates in $s=\norm p^2/2-1$ gives
+\begin{equation}\label{opp}
+       \frac{4L^2}{1+t}-1 \le s\le
+       \frac{4H^2}{1+t}-1+0.000020 .
+\end{equation}
+
+Indeed the first component of $p$ is $(u\cdot p)/\norm u$.
+The other two components contribute at most
+$(m^2+0.0043^2)/2<0.000020$ to $\norm p^2/2$.
+\newpage
+\section{Angle and area bounds}
+For $r=L,H$ define
+\[
+ f_r(t)=\frac{t-r^2}{1-r^2},\qquad
+ \alpha_r=\arccos f_r(1-r),\qquad
+ \beta_r(t)=\arccos f_r(t).
+\]
+The angle at a vertex of a triangle is between $\alpha_L$ and
+$\alpha_H$ by the projection formula and $L+H=1$.
+At a corner of a square, use $\beta_L(t),\beta_H(t)$, with $t$
+the dot product of the two rays' endpoints.
+
+\paragraph{Two squares at one vertex.}
+Let $t,s$ now be the inner products subtending the two square angles
+at the vertex. Its four face angles sum to a full turn. The sum of
+the two triangle angles and the square angle for $t$ is between
+$\pi$ and $2\pi$, even at the endpoints of our estimates.
+Cosine is increasing there and equals the cosine of the remaining
+angle. In particular
+\begin{equation}\label{adj}
+       J_L(t)\le s\le J_H(t),\qquad
+       J_r(t)=r^2+(1-r^2)\cos(2\alpha_r+\beta_r(t)).
+\end{equation}
+Both bounding functions decrease with $t$. The functions can be
+evaluated with rational operations and square roots using
+$\cos(2a+b)=(2\cos^2a-1)\cos b-2\cos a\sin a\sin b$.
+
+\paragraph{Inverting the projected angle.}
+For clarity, if $a,b\in[L,H]$ are the two incident dot products
+and $c$ is the cosine of their angle, the recovered dot product
+is $ab+c\sqrt{(1-a^2)(1-b^2)}$. This increases in each of $a,b$
+throughout the range here, since $c\le\cos70^\circ$ and the derivative in $a$ is at least
+$L-H\cos(70^\circ)/\sqrt{1-H^2}>0$, and likewise for $b$. This justifies using $r=L,H$ also in the inversion.
+
+\paragraph{Total area.}
+A square with a diagonal in a dot product interval $I$ has area at most
+\[
+                 2E(L,L,t_*),\qquad
+       t_*=\text{the nearest point of }I\text{ to }2L-1 .
+\]
+Use the smaller of the bounds from its two diagonals. If the sum
+of all fourteen face area upper bounds is below $4\pi$, discard
+the intervals.
+\newpage
+\section{Enclosing the full Gram matrix}
+For each of the twelve diagonals separately, choose consecutive
+subintervals of width $0.001$ in $[-0.18,0.18]$ that lie outside
+$(-0.078,0.078)$. Starting with the full range for the other diagonals,
+intersect with the bounds~\eqref{opp} and~\eqref{adj} in both directions,
+for up to 20 passes. Both right and left endpoints are obtained by
+monotonicity, rounded outwards to multiples of $10^{-6}$. Then apply
+the area test. The 2,448 exterior intervals per graph are all excluded.
+Thus every diagonal dot product has magnitude below $0.078$.
+
+\paragraph{One common neighbour.}
+For any nonedge with exactly one common neighbour, the two rays there
+are separated by a triangle angle and a square angle added together,
+possibly taking the longer arc. The code checks the intervening ray
+in each template. The cosine of the sum is at least $-1$ and at most
+the larger of the two endpoint values given by
+$\alpha_L+\beta_L(0.078)$ and $\alpha_H+\beta_H(-0.078)$.
+Inverting the projection formula gives
+\[
+                        -0.5022\le g_{ij}\le-0.4925 .
+\]
+
+\paragraph{Two common neighbours joined by an edge.}
+For a nonedge $u,v$ across an edge $x,y$, we have already established
+both estimates in~\eqref{reflect}. In particular the inner product
+differs from $-1/3$ by less than $0.006$. The vector estimate is
+also useful for pairs without a common neighbour.
+\paragraph{Opposite layers in HCP.}
+Let $u$ be an upper vertex, $v$ the lower one across its equatorial
+edge $x,y$, and $w$ a different lower vertex. Dot the vector
+estimate in~\eqref{reflect} with $w$. One of $x\cdot w,y\cdot w$ is a diagonal $t$,
+the other is in the one-common-neighbour range.
+Also $|v\cdot w-1/2|\le0.0011$. Consequently
+\[
+                     |u\cdot w+5/6-2t/3|<0.014 .
+\]
+
+\newpage
+\section{Alignment by one rotation}
+For every antipodal pair in the ideal shell, denote its actual unit
+vectors by $u,v$. Choose three neighbours of $u$ each having exactly
+one common neighbour with $v$, with at least one square diagonal among
+the three. The program checks such a triple exists in each case.
+The three off-diagonal Gram entries have magnitudes bounded, in
+some order, by $0.503,0.503,0.078$. The Gram matrix exceeds $0.2I$
+by the principal minor test. Each of the three vectors has dot product
+with $u+v$ of magnitude at most $0.0086$. It follows that
+\[
+             1+u\cdot v=\norm{u+v}^2/2\le
+             \frac{3(0.0086)^2}{2(0.2)}<0.001 .
+\]
+This completes the list of Gram bounds.
+
+\paragraph{Polar decomposition.}
+Let $X,Y$ be the $12\times3$ matrices of ideal and actual unit vectors
+as rows. We have $X^{\mathsf T}X=4I$. Put
+\[
+ \begin{aligned}
+ D&=YY^{\mathsf T}-XX^{\mathsf T},&
+ E&=DX/4,& S&=X^{\mathsf T}E/4, &
+ C&=X^{\mathsf T}Y/4.
+ \end{aligned}
+\]
+Then $CC^{\mathsf T}=I+S$ and $YC^{\mathsf T}=X+E$. For
+$\norm S_{\mathrm F}\le s<1$, the matrix
+$Q=C^{\mathsf T}(I+S)^{-1/2}$ is orthogonal. Hence
+\[
+         YQ-X=(X+E)(I+S)^{-1/2}-X.
+\]
+Let $e,b$ bound the maximum Euclidean row norms of $E$ and
+$E-XS/2=(I-XX^{\mathsf T}/8)E$ respectively. The spectral theorem
+and the binomial series bound the maximum row norm of $YQ-X$ by
+\begin{equation}\label{err}
+        b+es/2+(1+e)\left((1-s)^{-1/2}-1-s/2\right).
+\end{equation}
+Indeed the terms of order two and higher in the matrix expansion
+are bounded in operator norm by the scalar tail in parentheses.
+If the alignment reverses orientation, compose it with reflection in
+the vertical plane through the $30^\circ$ radius. This permutes the
+ideal shell in either template and gives a rotation.
+
+\newpage
+\section{Checking the position estimates}
+In each graph, split the range of one diagonal, $g_{0,8}$, into
+intervals of width $0.001$. Start all other diagonals in
+$[-0.078,0.078]$ and refine as before with both angle and area tests.
+For each surviving box the preceding Gram bounds and the antipodal
+estimate give a matrix of intervals for $D$.
+
+If a matrix lies between $M-R$ and $M+R$ entry by entry,
+then for fixed $A,B$ its product on the left by $A$ and on the
+right by $B$ has entrywise magnitude at most
+\[
+                       |AMB|+|A|R|B|.
+\]
+All absolute values in this formula are taken entrywise. Apply it
+separately to $E$, $S$ and $(I-XX^{\mathsf T}/8)E$ as linear
+functions of $D$. The columns of $X$ are integer vectors scaled
+respectively by $1/6,\sqrt3/6,\sqrt6/6$. Thus all the squared norm
+bounds are rational. The code in \texttt{metric.py} works with
+integer matrices, taking square roots only after summing the squares.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Graph & Boxes retained & $e$ & $s$ & $b$ & Bound~\eqref{err}\\
+\midrule
+FCC &150& 42,985 &23,914 &46,952 &47,609\\
+HCP &151& 59,470 &37,296 &64,799 &66,300\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\emph{The last four columns are in millionths. Each column gives its own
+maximum over the retained boxes.}
+\end{center}
+
+These bounds prove the position conclusion in Theorem~\ref{sphere}, and
+complete the proof of Theorem~\ref{main}.
+
+\paragraph{Rounding details.}
+The metric calculation uses rational numbers and square-root bounds
+at multiples of $10^{-12}$, verified by integer square roots.
+For an area upper bound use the upper square root in the argument
+of the arctangent. The resulting argument is positive and below $0.4$.
+Use the 13-term alternating series ending in $+x^{25}/25$ and
+round the area upwards to the next multiple of $10^{-12}$.
+Compare to four times the lower bound $3.1415926$ for $\pi$.
+
+
+\newpage
+\section{Reproducing the computation}
+Obtain the files listed in \archive. In a fresh directory with
+Python 3.10 or newer and a C++20 compiler, run
+\begin{center}
+ \texttt{python3 replay.py}
+\end{center}
+The driver compiles the checker, generates the grid from rational
+arithmetic and checks each of the following stages. No external
+geometry package or list of graphs is used.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.34\linewidth}p{.57\linewidth}@{}}
+\toprule
+Files & What they check\\
+\midrule
+\texttt{grid.py} & Bounds on negative cosines and 157,641 pairs
+of grid points.\\[3pt]
+\raggedright\texttt{caps.cpp}, \texttt{bounds.hpp}, \texttt{conditional.hpp} &
+Radial words, difference inequalities and conditional contractions.\\[3pt]
+\texttt{checks.py} & Angle constants, degrees and radial bands.\\[3pt]
+\texttt{count.py} & Graphs for degree five and the angular and radial
+exclusion of 88 remaining cases.\\[3pt]
+\texttt{shells.py} & Graph enumeration for degrees up to four, incident
+angles, Gram bounds and matching to ideal graphs.\\[3pt]
+\texttt{pentagon.py} & Face areas and exceptional graph counts.\\[3pt]
+\texttt{examples.py} & The constructions for all sizes.\\[3pt]
+\texttt{metric.py} & Diagonal constraints, Gram entries, ideal frames
+and the rotation estimate.\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the C++ comparisons a conditional value above $3T$ can be marked
+impossible since genuine labels span at most $T$. The sentinel is $24T$.
+Values start at least $-T$ and only increase. In a difference closure
+a pair of opposite bounds with positive sum is rejected before using
+that path. A finite candidate larger than $T$ already rules out
+feasibility, as the reverse entry is at least $-T$. Thus an entry used
+as the incoming bound at an intermediate vertex is at most $T$.
+The row of that vertex does not increase when processed. Each of
+at most twelve intermediate vertices can raise the overall maximum
+by at most $T$, starting from at most $3T$. Sums including sentinels
+are also well within signed 32-bit range. All subsequent bounds in the
+Python checks use arbitrary-precision integers or rational numbers.
+
+The supplied output includes file digests and intermediate counts.
+The optional \texttt{--sanitize} mode runs the C++ part under an
+undefined-behaviour sanitizer. Agreement of the replays checks
+reproducibility. The argument also requires mathematical review.
+
+\newpage
+\section{Scope and related results}
+Exact tangencies at angular diameter $60^\circ$ and the
+classification at 24 edges for twelve points were studied by
+Flatley, Tarasov, Taylor and Theil~\cite{caps}. Flatley and
+Theil~\cite{ft} give a qualitative small-distortion result in
+Proposition~3.3. Here one pair can be longer than another, and
+the table and position estimates apply throughout a specified
+window. The different problem of maximizing contacts over variable
+common angular diameters is discussed, for example, in~\cite{variable}.
+
+This note extends the calculations of~\cite{shell}. That argument
+uses high coordination at neighbouring sites to force a gap in the
+allowed distances. The present proof allows every nonedge up to
+the common upper bound on its dot product. It uses a separate
+degree-five calculation and a face area estimate for smaller shells.
+The exact and nearly exact double kissing problem~\cite{pair} asks
+about the combined neighbourhood of two centres. Its joint search
+is not used here.
+
+\paragraph{Why the error can exceed the bond tolerance.}
+The shell graph alone permits a small distortion. For $R=1.001$, take
+$a>b>0$ with $a^2+b^2=1$ and $2ab=2-R^2$. Use all cyclic permutations
+of $(\pm a,\pm b,0)$ around the origin. Distinct cyclic types have dot
+products $\pm ab$. Within a type the off-diagonal dot products are $-1$
+and $\pm(a^2-b^2)$. Thus the short shell edges have length $R$, all
+other shell distances exceed $1.306$, and the graph is FCC.
+An ideal FCC shell has off-diagonal dot products in
+$\{-1,-1/2,0,1/2\}$. A diagonal with dot product
+$\sqrt{1-(2-R^2)^2}>0.063$ forces the maximum displacement under
+\emph{any} matching to be at least half that difference from zero.
+This example concerns the shell geometry alone.
+
+\begin{thebibliography}{9}\small
+\bibitem{caps} L. Flatley, A. Tarasov, M. Taylor and F. Theil.
+\href{https://doi.org/10.1016/j.cam.2013.03.036}{Packing twelve spherical
+caps to maximize tangencies}. J. Comput. Appl. Math. 254 (2013), 220--225.
+\bibitem{ft} L. Flatley and F. Theil.
+\emph{Face-centered cubic crystallization of atomistic configurations}.
+\href{https://arxiv.org/abs/1407.0692}{arXiv:1407.0692}.
+\bibitem{solid} A. Van Oosterom and J. Strackee.
+\href{https://doi.org/10.1109/TBME.1983.325207}{The solid angle of a
+plane triangle}. IEEE Trans. Biomed. Eng. BME-30 (1983), 125--126.
+\bibitem{variable} F. G. A. van den Berg. \emph{Thirteen equal circles
+on the sphere have at most 26 touching pairs}.
+\href{https://doi.org/10.5281/zenodo.24855499}{Zenodo (2026)}.
+\bibitem{shell} \texttt{bigdog69-lab} with OpenAI Codex.
+\href{https://github.com/bigdog69-lab/open-math-agents/tree/14f2064c501bc7d65bce8cd0738e10d67b33bd23/research/chemistry/crystal-shells}{When twelve neighbours force a crystal shell}.
+Research note and verification programs (2026).
+\bibitem{pair} \texttt{bigdog69-lab} with OpenAI Codex.
+\href{https://github.com/bigdog69-lab/open-math-agents/tree/92d43036349cf0226cbc804c24772fc8a8cf7a15/research/chemistry/double-kissing}{The double kissing number in three dimensions}.
+Research note and verification programs (2026).
+\end{thebibliography}
+\end{document}
