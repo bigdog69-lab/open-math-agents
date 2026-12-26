@@ -1,0 +1,16 @@
+SHA-256 grid.txt b79f0d2f3085b95c6983611073e523ecefdc2bca4ab79e31ab7c9e9788bafcdb
+FCC and HCP controls 440 and a polar collision passed
+size 12 bracelets 704370 coarse 57235 kept 0 cells 0
+size 11 bracelets 192700 coarse 22326 kept 4 cells 833
+SHA-256 11.txt ec598c1186c7f9141f74867d9a0618b2b3bc38e347f9e834f17abd63cb41b981
+Final boxes excluded. Nodes in each tree [47, 1, 45, 1]
+Graph completions 836
+After the face bound [((8, 6), 26), ((10, 2), 138), ((12, 0), 3)]
+After the inner product bounds [('FCC', 8), ('HCP', 18)]
+All surviving graphs are classified.
+Outer diagonal intervals excluded 1608
+FCC boxes checked 150 bounds on E, S, linear term and position error in millionths (42985, 23914, 46952, 47609)
+Outer diagonal intervals excluded 1608
+HCP boxes checked 151 bounds on E, S, linear term and position error in millionths (59470, 37296, 64799, 66300)
+Metric enclosures passed.
+All cap, marked-point, graph and position checks passed.
