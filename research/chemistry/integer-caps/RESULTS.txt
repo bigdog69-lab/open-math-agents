@@ -12,3 +12,6 @@ All requested geometric exclusions checked.
 'CapGeometry.boxes_of_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CapGeometry.corners' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CapGeometry.angle_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean 4.33.1 with the count modules
+'CapGeometry.gridExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]

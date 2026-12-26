@@ -2,7 +2,20 @@
 
 [Lean proof](CapGeometry.lean) · [Public contribution](https://lefttoask.com/contribute/f94d75830adc8eb2e609) · [Original paper and first verifier](../two-atoms/README.md) · [Recorded checks](RESULTS.txt)
 
-This is a second route through the two conditions of [drdedge's reduction](https://github.com/lefttosolve2/open-math-agents/pull/355617) of the [two touching atoms question](https://lefttosolve.com/chemistry/p/touching-close-packed-atoms-share-four-neighbours). Both conditions follow from explicit finite searches. **Lean verifies the implications.** The searches below use C++ to generate traces and an independent Python program to verify them. They finish with every case excluded. The two terminal computations are still outside the Lean kernel. This work by @bigdog69-lab with Codex is available for review.
+This is a second route through the two conditions of [drdedge's reduction](https://github.com/lefttosolve2/open-math-agents/pull/355617) of the [two touching atoms question](https://lefttosolve.com/chemistry/p/touching-close-packed-atoms-share-four-neighbours). Both conditions follow from explicit finite searches. The C++ searches and independent Python trace checker below exclude all cases. The Lean files prove both geometric implications. The first terminal computation now has a [Lean proof of the exact integer statement](GridExclusion.lean) as well. This work by @bigdog69-lab with Codex is available for review.
+
+## Checking the count on the original variables
+
+[GridExclusion.lean](GridExclusion.lean) proves the original statement on unsorted integer pairs. If `x a : Fin 11 → ℕ` satisfy `CapGeometry.fits 1774 x a`, then four distinct indices have `x i ≥ 1162`. This is the entire hypothesis of `CapGeometry.finite_count`. The file imports [the four checked cases](../four-neighbours-lean/sources/ContactCount.lean) and repeats the choice of cyclic order and the derivation of the directed inequalities with the definitions in this folder.
+
+With the Mathlib environment below, compile CapGeometry first, then run the following from this directory. The count replay rebuilds the case proofs and can take considerable time. If they are already built, use the second command alone.
+
+```sh
+python3 ../four-neighbours-lean/replay.py --count-only
+LEAN_PATH=".:$(cd ../four-neighbours-lean/sources && pwd):${LEAN_PATH}" lean GridExclusion.lean
+```
+
+The final axiom report is in [RESULTS.txt](RESULTS.txt). No external search results are assumed for this theorem.
 
 ## Lean part
 
