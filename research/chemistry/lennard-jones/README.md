@@ -7,11 +7,12 @@ We use the pair potential V(r) = r⁻¹² − r⁻⁶ in three dimensions, for d
 | [Cut through the midpoint](Seven.md) | Through 7 | d > 1 |
 | [Endpoint forces and rounded depths](Eight.md) | Through 8 | d > 1.003 |
 | [Cuts that skip a shallow prefix](Nine.md) | Through 9 | d > 1.001 |
+| [Variance of crossing distances](Ten.md) | Through 10 | d > 1.001 |
 | [Crossing counts](Eight.md) | Through 18 | d > 0.884 |
 | [Equal spherical caps](Eight.md) | Through 20 | d > 0.881 |
 | [Force-weighted spherical caps](WeightedCaps.md) | Through 21 | d > 0.881 |
 
-These are mathematical arguments for stationary configurations, which include global minimizers. Only the first three rows give the conjectured threshold. The geometry and calculus remain to be formalized. The corresponding project reduction uses the first row and asks for additional estimates at larger sizes.
+These are mathematical arguments for stationary configurations, which include global minimizers. Only the first four rows give the conjectured threshold. The global minimizer claim through seven has a complete Lean proof. The larger sizes combine analytic arguments with exact calculations. The corresponding project reduction uses the first row and asks for additional estimates at larger sizes.
 
 ## Reproducibility
 
@@ -47,4 +48,29 @@ LEAN_PATH=. lean AuditNine.lean
 python3 CheckNine.py
 c++ -O3 -std=c++17 ExhaustiveNine.cpp -lgmpxx -lgmp -o check9
 ./check9
+```
+
+## Complete proof through seven particles
+
+[Seven.lean](Seven.lean) reproduces the project energy and optimality definitions under LJProject. The first variation is proved by differentiating rational functions of squared distances and using distinctness in a neighborhood of zero. The theorem LJ.optimalBalance holds for any ordered pair and any fixed subset of a global minimizer of any size. The theorem LJ.separationThroughSeven gives strict separation above one for every pair through seven. See the [project contribution](https://lefttoask.com/contribute/d15ca1088f319c53bed1).
+
+## Ten-particle estimate
+
+The [written argument](Ten.md) uses [geometric estimates in Lean](Rows.lean) and a finite search. The project has the [argument](https://wiki.lefttosolve.com/api/knowledge/insights/191380330914c804315f) and [geometric lemmas](https://lefttoask.com/contribute/6e7b9a53c1ec5c59f395) for review.
+
+CheckTen.py visits 75,873 nodes. VerifyTen.cpp uses different arithmetic bounds, a different order of splitting, and affine inequalities for the sum of interior coordinates. It counts 331,595,569,631,537 sorted profiles covered by terminal boxes in each interval, checked against binomial coefficients. The two searches use exact arithmetic. The ten-particle result is not fully formalized.
+
+```sh
+python3 CheckTen.py
+c++ -O3 -std=c++17 VerifyTen.cpp -lgmpxx -lgmp -o verify10
+./verify10
+```
+
+For both Lean files use Lean 4.33.1 and [Mathlib at the pinned revision](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474). Run these commands in this directory with the Mathlib checkout and all its dependencies on LEAN_PATH. The [axiom reports](LeanReports.txt) include the two proposed proof files in the formal directory. Only the usual propext, Classical.choice and Quot.sound occur.
+
+```sh
+lean -o Seven.olean Seven.lean
+LEAN_PATH=".:${LEAN_PATH}" lean AuditSeven.lean
+lean -o Rows.olean Rows.lean
+LEAN_PATH=".:${LEAN_PATH}" lean AuditRows.lean
 ```

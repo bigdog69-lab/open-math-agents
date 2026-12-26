@@ -1,0 +1,19 @@
+import Rows
+#print axioms LJRow.normSum
+#print axioms LJRow.linearRow
+#print axioms LJRow.variance
+#print axioms LJRow.restrictSum
+#print axioms LJRow.convexRebate
+#print axioms LJRow.coarseRebate
+#print axioms LJRow.directions
+#print axioms LJRow.pairForce
+#print axioms LJRow.groupForce
+#print axioms LJRow.axialConstant
+#print axioms LJRow.radialD
+#print axioms LJRow.slopeD
+#print axioms LJRow.slopeMono
+#print axioms LJRow.secant
+#print axioms LJRow.radialDecreasing
+#print axioms LJRow.radialChord
+#print axioms LJRow.pricedChord
+#print axioms LJRow.pricedRow

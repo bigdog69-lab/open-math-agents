@@ -1,0 +1,32 @@
+AuditSeven
+'LJ.optimalBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJ.separationThroughSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AuditRows
+'LJRow.normSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJRow.linearRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJRow.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJRow.restrictSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJRow.convexRebate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJRow.coarseRebate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJRow.directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJRow.pairForce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJRow.groupForce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJRow.axialConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJRow.radialD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJRow.slopeD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJRow.slopeMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJRow.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJRow.radialDecreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJRow.radialChord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJRow.pricedChord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJRow.pricedRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+fulltest/Audit1
+'OMA.R_lennard_jones_cluster_minimal_pair_distance_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+fulltest/Audit2
+'OMA.R_lennard_jones_cluster_minimal_pair_distance_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
