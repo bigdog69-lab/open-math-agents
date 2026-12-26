@@ -1,0 +1,14 @@
+FCC configurations passed both relaxed tests. Equator and pole controls passed.
+Invalid traces rejected.
+11 points, 25090 complete words refined, 299433 splits, 502103 closing cycles. Proof written. Replay required.
+Proof bytes 4514199 SHA-256 615870f4638b73456cd9c0151b9d393937742fdda32b64bc93be38dc653000e1
+CHECKED case 1 complete words 25090 splits 299433 cycles 502103
+12 points, 277855 complete words refined, 5940528 splits, 7355152 closing cycles. Proof written. Replay required.
+Proof bytes 69251410 SHA-256 3884aeda4819f5e9a491ec0a91ac101307f6017aab1be6191933c39570bd9280
+CHECKED case 2 complete words 277855 splits 5940528 cycles 7355152
+All requested geometric exclusions checked.
+'CapGeometry.finite_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapGeometry.finite_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapGeometry.boxes_of_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapGeometry.corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapGeometry.angle_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
