@@ -53,6 +53,7 @@ Number of sites & Minimum pair distance\\
 \midrule
 $2\le N\le 11$ & $d>\smallbound$\\
 $2\le N\le 12$ & $d>\bigbound$\\
+$2\le N\le 13$ & $d>1.00164$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -94,7 +95,7 @@ Stationarity gives the single equality
 The double sum counts both orders. The aim is to bound its right hand side strictly below one.
 
 \heading{The scale parameter}
-We will use only $1/2\le\lambda\le U$ with $U$ chosen for each size. If $\lambda<1/2$ then $d^6<2/3$, so that $d<0.935$ and $H(d)=(1+\lambda)/(2\lambda^2)>3$. This is already impossible by the following cut.
+We need only $L\le\lambda\le U$. For $N\le12$ use $L=0.5$ and for $N=13$ use $L=0.45$. If $\lambda<L$, then $d^6<2L/(1+L)$ and $H(d)=(1+\lambda)/(2\lambda^2)>(1+L)/(2L^2)$. The following cut rules this out.
 
 Translate the group on the positive side of the perpendicular bisector by $\tau d e$. Assign ties to either side. In the derivative divided by six, the other crossing terms must sum to $H(d)$. Such a term is $dF(q)\cos\theta$, with $q$ the physical distance and $\cos\theta\ge0$ the projection of the crossing unit direction toward the positive side. There are at most $\el$ crossings incident to $A$ or $B$ besides $AB$, and at most $\lfloor\el^2/4\rfloor$ others.
 
@@ -103,11 +104,14 @@ For a crossing incident to $A$ or $B$, the cosine law and minimality of $d$ give
 \[
   qF(q)/2 = q^{-6}/2 - q^{-12} \le 1/16.
 \]
-All other terms are at most $d/10$. In fact $F'(q)=(26-7q^6)/q^{14}$, and the sixth power of the maximum is $(6/13)^6(7/26)^7<10^{-6}$. Hence for $\el\le10$,
+All other terms are at most $d/10$. In fact $F'(q)=(26-7q^6)/q^{14}$, and the sixth power of the maximum is $(6/13)^6(7/26)^7<10^{-6}$. If $\lambda<L$, these estimates give
 \[
- H(d)\le 10/16+25d/10<3,
+ H(d)\le\begin{cases}
+ 10/16+25d/10<3 & (N\le12,\ d<0.935),\\
+ 11/16+30d/10<3.51 & (N=13,\ d<0.94).
+ \end{cases}
 \]
-as required. The same cut appears in our earlier small-cluster arguments \cite{cuts}.
+Both cases contradict $H(d)>(1+L)/(2L^2)$. See also \cite{cuts}.
 
 \section{A summation principle}
 For each $P\in S$ take a vector $Y_P$ in a real Euclidean space of any finite dimension. Set
@@ -141,7 +145,7 @@ Sum \eqref{two} over ordered pairs. The two single-site terms contribute $2(\el-
 The final product being subtracted is nonnegative because $M-\el$ is a nonnegative integer. This also covers $\el=0$ and $\el=1$.
 \end{proof}
 
-Use $M=9$ or $10$ and choose $t$ slightly below $2/M$. To rule out a configuration it remains to verify \eqref{one} and \eqref{two} for all possible single sites and pairs. In particular the tuple need never be padded with artificial sites.
+Use $M=9$, $10$ or $11$ and choose $t$ slightly below $2/M$. To rule out a configuration it remains to verify \eqref{one} and \eqref{two} for all possible single sites and pairs. In particular the tuple need never be padded with artificial sites.
 
 \newpage
 \section{Cylindrical coordinates}
@@ -225,11 +229,11 @@ The two components of the velocity field and all feature functions are specified
 Between knots use linear interpolation in $r$. For $r\ge9/2$, the velocity is $v_P=\beta P$ with $0<\beta\le0.12$, and all feature functions vanish. The last knot agrees with this rule. The clustered knots near $r=1$ allow a rapid change in velocity where the force varies most.
 
 \heading{Why the endpoints suffice}
-For fixed coefficients, both \eqref{one} and \eqref{two} are affine in $\lambda$ by \eqref{single-cost} and \eqref{explicit}. We check only $\lambda=1/2$ and $\lambda=U$. In particular the coefficients are held fixed throughout this interval.
+For fixed coefficients, both \eqref{one} and \eqref{two} are affine in $\lambda$ by \eqref{single-cost} and \eqref{explicit}. We check only $\lambda=L$ and $\lambda=U$. In particular the coefficients are held fixed throughout this interval.
 
 \newpage
 \section{Compactifying the test}
-Here $U\le1.2$ and $t>0.19$. We first dispose of unbounded radii, including the separate one-site test. When $r\ge 9/2$, the feature vector is zero. For either endpoint $A_0'\in\{A,B\}$, write $v_P-A_0'=\beta(P-A_0')-(1-\beta)A_0'$. Its contribution to $E_P$ is at most $\lambda r^{-6}(\beta+1/(2r))$ by Cauchy's inequality and $\lvert P-A_0'\rvert\ge r$. The force factor is positive at those distances. Consequently
+Here $U\le1.2$ and $t>0.181$. We first dispose of unbounded radii, including the separate one-site test. When $r\ge 9/2$, the feature vector is zero. For either endpoint $A_0'\in\{A,B\}$, write $v_P-A_0'=\beta(P-A_0')-(1-\beta)A_0'$. Its contribution to $E_P$ is at most $\lambda r^{-6}(\beta+1/(2r))$ by Cauchy's inequality and $\lvert P-A_0'\rvert\ge r$. The force factor is positive at those distances. Consequently
 \[
   u_P\le 2\cdot 1.2\,(9/2)^{-6}\bigl(0.12+1/9\bigr)<10^{-4}.
 \]
@@ -237,7 +241,7 @@ If $r,s\ge 9/2$ then $C(P,Q)=\beta z f_\lambda(z)$. Completing the square in $z^
 \[
  z f_\lambda(z)\le\frac{\lambda^2}{4(1+\lambda)}<0.164.
 \]
-Thus the left hand side of \eqref{two} is bounded by $2\cdot10^{-4}+9\cdot0.12\cdot0.164<0.19$.
+The three data tables satisfy $(M-1)\beta\le1.1$. For $M=11$ the checker enforces $\beta\le0.11$. Hence \eqref{two} has left hand side at most $2\cdot10^{-4}+1.1\cdot0.164<0.181$.
 
 Next suppose $r\le9/2$ and $s\ge7$. The map taking a point to its distance from the set $\{A,B\}$ is 1-Lipschitz, so $|P-Q|\ge 7-r\ge5/2$. The velocity of $Q$ is $\beta Q$. Set
 \[
@@ -335,34 +339,34 @@ The implementation uses signed 64-bit grid counts with signed 128-bit intermedia
 The checker uses the exact grid value
 \[
    t=\frac{\lfloor 2S_0/M\rfloor-\lfloor S_0/100000\rfloor}{S_0},
-   \qquad 0.19<t<2/M .
+   \qquad 0.181<t<2/M .
 \]
 All comparisons in the recursion are made in grid counts. Printed decimal expansions are informational.
 
 \newpage
 \section{The certificates and their use}
 \begin{center}
-\begin{tabular}{lrr}
+\begin{tabular}{lrrr}
 \toprule
- & \code{new9.txt} & \code{boost12.txt}\\
+ & \code{new9.txt} & \code{boost12.txt} & \code{cross13.txt}\\
 \midrule
-Other-site cap $M$ & 9 & 10\\
-Proposed threshold $d_0$ & $\smallbound$ & $\bigbound$\\
-Parameter endpoint $U$ & $\smallparam$ & $\bigparam$\\
-Exterior velocity coefficient $\beta$ & 0.08986053 & 0.08318937\\
-Number of features &65 &77\\
+Other-site cap $M$ & 9 & 10 & 11\\
+Proposed threshold $d_0$ & $\smallbound$ & $\bigbound$ & 1.00164\\
+Parameter interval $[L,U]$ & $[0.5,\smallparam]$ & $[0.5,\bigparam]$ & $[0.45,1.02]$\\
+Exterior velocity $\beta$ & 0.08986053 & 0.08318937 & 0.08174471\\
+Number of features &65 &77 &148\\
 \midrule
-Tail boxes visited &108&108\\
-Two-site initial boxes &11,932 &11,932\\
-Two-site boxes visited &870,984&1,469,204\\
-Terminal two-site boxes &441,458&740,568\\
-Separation tests &15,737,876&31,585,212\\
+Tail boxes visited &108&108&118\\
+Two-site initial boxes &11,932 &11,932 &11,932\\
+Two-site boxes visited &870,984&1,469,204&6,129,678\\
+Terminal two-site boxes &441,458&740,568&3,070,805\\
+Separation tests &15,737,876&31,585,212&198,476,008\\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \begin{proof}[Conclusion of the proof of Theorem \ref{main}]
-Take the column for the claimed size range. Suppose $d\le d_0$. The midpoint cut gives $\lambda\ge 1/2$. Exact comparison of the rational numbers gives
+Take the column for the claimed size range. Suppose $d\le d_0$. The midpoint cut gives $\lambda\ge L$. Exact comparison of the rational numbers gives
 \[
  \lambda\le \frac{d_0^6}{2-d_0^6}<U
 \]
@@ -373,11 +377,11 @@ in each column. The program with the indicated data verifies \eqref{one} and \eq
 All lines are whitespace-separated integers. The first gives $M$, number of knots, number of features, lower and upper parameter numerators, and the denominator $10^8$. The second lists the radial numerators with denominator 64. Each of the following eleven lines contains the four coefficients of $a$ and then the four of $b$ at one knot. Each remaining line describes one feature by $k$, $\delta$, the numerator of $c$, and four coefficients of $h$ at each of the first ten knots. Its four entries at the last knot are zero by definition. All function coefficients have denominator $10^8$.
 
 \heading{Regeneration}
-The \archive{} include a Python driver and C++20 sources. Run \code{python3 replay.py} in that directory. The driver verifies the data digests, scale comparisons and expected counts. It compiles the checker and requires both runs to succeed. In addition it constructs 600 exact test pairs per column with a separate rational implementation of the dot products. For each pair it tests the singleton and two surrounding boxes. These controls are checks on implementation, independent of the exhaustive subdivisions. Computation times and the order of progress messages can vary.
+The \archive{} include a Python driver and C++20 sources. Run \code{python3 replay.py} in that directory. The driver verifies the data digests, scale comparisons and expected counts. It compiles the checker and requires all three runs to succeed. In addition it constructs 600 exact test pairs per column with a separate rational implementation of the dot products. For each pair it tests the singleton and two surrounding boxes. These controls are checks on implementation, independent of the exhaustive subdivisions. Computation times and the order of progress messages can vary.
 
 \newpage
 \section{Finding a field}
-The following observations explain how to search for other certificates. They play no role in the correctness of the two supplied ones.
+The following observations explain how to search for other certificates. They play no role in the correctness of the three supplied ones.
 
 \heading{Finite linear program}
 Fix $M$, the interval for $\lambda$, and a set of sampled pairs satisfying \eqref{zrange}. With fixed functions $h$ and indices $k,\delta$, each constraint \eqref{two} is linear in the velocity coefficients, feature weights and right hand side $t$. Minimize $t$ with nonnegative weights and bounds on the velocity coefficients. A field alone can give a large positive charge at two similar sites. A transverse cosine term with the right frequency can be negative there, while its global contribution remains a squared norm.
@@ -386,7 +390,7 @@ Fix $M$, the interval for $\lambda$, and a set of sampled pairs satisfying \eqre
 Let $H$ be the unknown vector of 40 coefficients of a proposed additional feature at fixed frequency and parity. For each sampled pair its column in the linear program has the form $H^\top A_{PQ}H$ by \eqref{cross} and the diagonal formula. With the nonnegative dual weights $w_{PQ}$ from the current linear program, form the symmetric matrix $\sum w_{PQ}A_{PQ}$. A negative eigenvalue gives a direction for a new column. This allows correlations of sites with different radii and axial coordinates without preselecting the shape of each feature.
 
 \heading{Adding constraints}
-After solving a finite problem, seek pairs with a large left hand side in \eqref{two}. The search used general samples, samples on radial knots and local coordinate optimization. Almost collinear rays with distances just above one can be missed by general sampling, especially when the two radii differ by nearly one. It was helpful to start directly on the boundary of \eqref{zrange}. One repeats with additional constraints and features. After rounding to the coefficient grid, only the separate interval calculation decides whether a candidate is usable.
+After solving a finite problem, seek pairs with a large left hand side in \eqref{two}. The search used general samples, samples on radial knots and local coordinate optimization. Almost collinear rays with distances just above one can be missed by general sampling, especially when the two radii differ by nearly one. It was helpful to start directly on the boundary of \eqref{zrange}. For the third table we also tested $r=s$ with opposite axial signs, $x=y=1/2$, and $z=1$. This exposed failures near $r=3.5$ in preliminary fits. One repeats with additional constraints and features. After rounding to the coefficient grid, only the separate interval calculation decides whether a candidate is usable.
 
 \section{What Lean checks}
 The file \code{TwoPoint.lean} restates the project definitions in a fresh namespace. Its main theorem \code{LJCertificate.necessary} concerns any optimal cluster with at most $M+2$ sites, any pair of distinguished sites, any field and any finite feature list. It implies $-2 C(A,B)\le Mt$ given the one-site and pair bounds, in unnormalized units. To use the normalized certificate, multiply the threshold by $H(d)$ and the feature entries by $\sqrt{H(d)}$. The physical velocity is $d$ times the displayed field.

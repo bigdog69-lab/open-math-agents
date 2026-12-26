@@ -265,8 +265,14 @@ int main(int argc, char **argv) {
     }
     printf("tiles %zu n %d cap %.10f\n", arr.size(), D.m + 2, show(limit));
     fflush(stdout);
-    need(D.m <= 10 && D.beta.hi() <= 120 * S / 1000);
-    need(D.L == DEN / 2 && D.U <= DEN * 120 / 100 && D.R.back() == S * 9 / 2);
+    need(D.R.back() == S * 9 / 2);
+    if (D.m == 11) {
+        need(D.L == DEN * 45 / 100 && D.U <= DEN * 102 / 100);
+        need(D.beta.hi() <= 110 * S / 1000);
+    } else {
+        need(D.m <= 10 && D.beta.hi() <= 120 * S / 1000);
+        need(D.L == DEN / 2 && D.U <= DEN * 120 / 100);
+    }
     for (auto box : arr)
         if (box.band + 1 < D.n)
             tail(box);

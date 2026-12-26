@@ -1,9 +1,13 @@
 Input new9.txt verified, M 9 distance 101/100 U 283/250 features 65
 Input boost12.txt verified, M 10 distance 401/400 U 259/250 features 77
+Input cross13.txt verified, M 11 distance 25041/25000 U 51/50 features 148
 new9.txt 600 exact comparisons, maximum excess on a singleton 6438 ticks
 tail nodes 108
 total 11932 nodes 870984 z 15737876 sites 202626 leaf 441458
 boost12.txt 600 exact comparisons, maximum excess on a singleton 7232 ticks
 tail nodes 108
 total 11932 nodes 1469204 z 31585212 sites 269294 leaf 740568
+cross13.txt 600 exact comparisons, maximum excess on a singleton 8717 ticks
+tail nodes 118
+total 11932 nodes 6129678 z 198476008 sites 575956 leaf 3070805
 Both uniform pair inequalities and all regression controls passed.
