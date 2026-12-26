@@ -1,0 +1,256 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hmargin=1.0in,vmargin=.95in,headheight=16pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{17375C}
+\definecolor{teal}{HTML}{006E61}
+\definecolor{rust}{HTML}{A4491A}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=ink,citecolor=ink,
+pdftitle={CIX conduction requires degree at least six},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Molecular conduction at zero energy}
+\rhead{\small\color{ink}An obstruction to CIX}
+\cfoot{\small\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\cm}[1]{\texttt{#1}}
+\newcommand{\code}[1]{\textsf{#1}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\pp}[2]{\href{https://lefttosolve.com/chemistry/p/conduction-class-#1}{\code{#2}}}
+\renewcommand{\arraystretch}{1.13}\setlength{\parskip}{3pt}\setlength{\parindent}{1em}\raggedbottom
+\newcommand{\neigh}{\mathrm{N}}
+\newcommand{\wt}{\mathrm{w}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{teal}\small\bfseries MATHEMATICAL CHEMISTRY \quad / \quad RESEARCH NOTE \quad / \quad 26 DEC 2026}
+\par\vspace{9pt}
+\noindent{\color{ink}\LARGE\bfseries CIX conduction requires degree at least six\par}
+\par\medskip
+\noindent\cm{bigdog69-lab} with OpenAI Codex (GPT-6)\hfill
+\pp{cix-nonsingular}{Left to Solve question}
+\par\smallskip\noindent\rule{\linewidth}{.5pt}
+
+\noindent The nonsingular \code{CIX} case is one of the four open entries
+in Table~6 of Fowler, Borg, Pickup and Sciriha~\cite{fowler}.
+This note gives an obstruction valid at all orders, covering in
+particular the entire class of chemical graphs of maximum degree three.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a finite connected simple graph with nonsingular adjacency
+matrix. Suppose all devices at distance one conduct, all devices at
+distance two insulate, and the ipso devices have mixed behaviour.
+Then $G$ has a vertex of degree at least six.
+\end{theorem}
+\noindent Thus \code{CIX} is impossible at maximum degree five. In this
+code all odd-distance pairs conduct, all distinct even-distance pairs
+insulate and both types of pair exist. An ipso device uses a single
+vertex twice. The general existence question at unrestricted degree
+remains open in this note.
+
+\section*{1 \quad Boundary of the two ipso types}
+Write $A$ for the adjacency matrix, $B=A^{-1}$, $d_i=B_{ii}$, and $N(i)$
+for the open neighbourhood of $i$. For a nonsingular graph, the
+polynomial device test reduces to nonvanishing of $B_{ij}$, including
+when $i=j$~\cite{fowler,graphs}. Indeed $s=\det(XI-A)$ has order zero,
+and $\adj(-A)=-s(0)B$. On the diagonal the cofactor is the value at
+zero of the characteristic polynomial of the vertex-deleted graph.
+So on edges $B_{ij}\ne0$, and for distinct nonadjacent vertices with
+a common neighbour $B_{ij}=0$.
+
+For any $i$, set $w_j=B_{ji}$ on $N(i)$. Reading column $i$ of $AB=I$
+at $i$ and at each neighbour gives
+\begin{equation}\label{eq:sum}
+ \sum_{j\in N(i)}w_j=1,\qquad
+ \sum_{j\in N(i)\cap N(k)} w_j=-d_i \quad (k\in N(i)).
+\end{equation}
+In the second equation the remaining neighbours of $k$ other than $i$
+are all at distance two from $i$ and contribute zero. Each $w_j$ is
+nonzero. Connectivity and the mixed ipso hypothesis give an edge $ij$
+with $d_i=0$ and $d_j\ne0$. The two ends have a common neighbour by
+\eqref{eq:sum} at $j$.
+
+\newpage
+\section*{2 \quad Four neighbours on a cycle}
+Let $H$ be the graph induced by $N(i)$ at this boundary edge. It has
+an edge, its weights total one, and the sum of the weights around each
+vertex of $H$ is zero. Assume henceforth that degrees in $G$ are at
+most five.
+
+\begin{lemma}\label{lem:ring}
+The graph $H$ consists of a four-cycle and an isolated vertex. The
+cycle has adjacent vertices of negative weight.
+\end{lemma}
+\begin{proof}
+Every non-isolated vertex has at least one positive and one negative
+neighbour. In particular there are adjacent negatives $c,d$ and
+adjacent positives $a,b$. Suppose there is no isolated vertex.
+If $c,d$ are the only negatives, summing their neighbour totals counts
+each negative once and every positive at least once, contrary to the
+strictly positive total. Otherwise $a,b$ are the only positives.
+No negative can be adjacent to both, since the sum around that negative
+would then be at least one. Now summing the two positive neighbour
+totals counts each positive once and each negative at most once,
+again a contradiction.
+
+There must therefore be an isolated vertex and exactly four
+non-isolated ones. On the latter four, both same-sign edges are present.
+Each vertex has at least one opposite-sign neighbour. If it has two,
+it is universal among the four. One of its opposite-sign neighbours
+must also be universal, since the other member of its own sign pair
+has to meet an opposite sign. But the weight of a universal vertex
+equals the sum of all four weights. Two universal vertices of opposite
+sign are impossible. The cross edges therefore form a matching.
+\end{proof}
+
+\noindent\begin{minipage}{.39\linewidth}
+\centering
+\begin{tikzpicture}[scale=.92]
+ \draw[ink,very thick] (-1,1)--(1,1)--(1,-1)--(-1,-1)--cycle;
+ \draw[teal] (-1,1)--(1,-1) (1,1)--(-1,-1) (0,0)--(2,0);
+ \foreach \x/\y/\name/\col/\pos in {-1/1/a/teal/above,1/1/b/teal/above,
+  -1/-1/c/rust/below,1/-1/d/rust/below,2/0/e/ink/above,0/0/i/ink/above} {
+   \fill[\col] (\x,\y) circle (3.8pt);
+   \node[\pos=3pt] at (\x,\y) {$\name$};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.57\linewidth}\small
+The setting of Lemma~\ref{lem:ring}. Removing $i$ leaves the square
+and the isolated vertex $e$ in this neighbourhood. Opposite weights on
+the cycle add to zero. The negatives at $c,d$ will force an additional
+vertex adjacent to all four corners.
+\end{minipage}
+
+\paragraph{A second local restriction.}
+Two distinct vertices cannot have identical neighbourhoods because
+$A$ is nonsingular. Their neighbourhoods cannot differ by a single
+addition either. Indeed if $N(y)=N(x)\cup\{z\}$ with $z\notin N(x)$,
+subtract the corresponding rows of $AB=I$. Row $z$ of $B$ is
+$e_y^{\mathsf T}-e_x^{\mathsf T}$. By edge conduction $z$ is a leaf at
+$y$. Row $z$ of $AB=I$ now makes row $y$ of $B$ zero away from $z$,
+contradicting the edges from $y$ to $N(x)$.
+\newpage
+\section*{3 \quad Completing an octahedron}
+Label the cycle $a,b,d,c$ in cyclic order with $c,d$ negative, so
+that $B_{ic}=B_{ci}<0$ and $B_{id}=B_{di}<0$.
+\begin{lemma}\label{lem:corner}
+In the graph on $N(c)$ the vertices $a,d$ have identical neighbourhoods,
+and share a neighbour other than $i$.
+\end{lemma}
+\begin{proof}
+Now use~\eqref{eq:sum} at $c$, with weights $B_{xc}$.
+The vertex $i$ is adjacent just to $a,d$ within $N(c)$. Write
+$p=B_{ic}<0$, $u=B_{ac}$, $v=B_{dc}$, and $t=-d_c$. Thus $u+v=t$.
+There are at most two further vertices in $N(c)$, called extras.
+Let $S,T$ be the extras adjacent to $a,d$, respectively.
+Both sets have weight sum $t-p$.
+
+If $S$ and $T$ intersect, they must coincide because there are at
+most two extras of nonzero weight. Suppose instead that they are
+disjoint. If just one is nonempty it has total zero, so must use both
+extras. This gives $t=p$ and the total $2p<0$. If both sets are
+empty, then $t=p<0$. Any extras must be joined to each other with
+weights $t$, giving a negative total again.
+
+It remains to consider disjoint singletons. Each extra has weight
+$t-p$. If they are nonadjacent, their neighbour equations give
+$u=v=t$, forcing $u=0$. If adjacent, those equations give
+$u=v=p$, hence $t=2p$ and the total becomes $5p<0$.
+Every case contradicts~\eqref{eq:sum} or edge conduction.
+\end{proof}
+
+The same lemma at $d$ applies to the pair $b,c$. Let $z\ne i$ be
+the common neighbour of $a,d$ in $N(c)$ from Lemma~\ref{lem:corner}.
+It belongs to $N(d)$ and is adjacent to $c$, so it is also adjacent
+to $b$. It cannot be adjacent to $i$, since adjacent corners have
+no common neighbour inside $H$.
+
+The six vertices therefore induce $K_{2,2,2}$, the graph of an
+octahedron. Its three opposite pairs are $\{i,z\}$, $\{a,d\}$ and
+$\{b,c\}$. The original boundary vertex $j$ must be one of the four
+corners because it has a neighbour in $H$.
+
+\medskip
+\noindent\begin{minipage}{.46\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.03]
+ \coordinate (i) at (90:2.35);
+ \coordinate (a) at (210:2.35);
+ \coordinate (b) at (330:2.35);
+ \coordinate (z) at (270:.82);
+ \coordinate (d) at (30:.82);
+ \coordinate (c) at (150:.82);
+ \draw[ink,line width=.9pt] (a)--(b)--(i)--cycle (i)--(c)--(a)--(z)--(b)--(d)--cycle;
+ \draw[ink,line width=.9pt] (c)--(z)--(d)--cycle;
+ \foreach \k/\col/\pos in {a/teal/left,b/rust/right,i/ink/above,z/ink/below,
+ c/rust/below right,d/teal/below left}{
+   \fill[\col] (\k) circle (4pt);
+   }
+ \foreach \k/\dx/\dy in {a/-.29/0,b/.29/0,i/0/.29,c/-.32/.06,d/.32/.06,z/0/-.29}
+    \node[font=\small] at ($(\k)+(\dx,\dy)$) {$\k$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}\small
+In the forced octahedron, a pair of the same colour has the same four
+neighbours inside the drawing. Each vertex has room for just one
+neighbour outside. The positions in the drawing carry no geometric
+assumption.
+\end{minipage}
+
+\newpage
+\section*{4 \quad Why the octahedron is impossible}
+\begin{lemma}\label{lem:oct}
+Under the degree bound, every vertex $x$ of an induced octahedron
+satisfies $d_x=0$.
+\end{lemma}
+\begin{proof}
+Opposite vertices have the same four neighbours in the octahedron.
+The restriction at the end of Section~2 forces each vertex to have
+a fifth neighbour outside, and forces these fifth neighbours to
+differ for opposite vertices.
+
+Fix $x$ and call its fifth neighbour $q$. The four octahedral
+neighbours of $x$ induce a square. For two opposite vertices of
+that square, the sums in~\eqref{eq:sum} at $x$ have identical
+contributions from the square. Since $B_{qx}\ne0$, either both or
+neither are adjacent to $q$. They cannot both be, as they are
+opposite in the octahedron. Thus $q$ is isolated inside $N(x)$.
+Its neighbour equation gives $d_x=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The octahedron of Section~3 contains $j$, contradicting $d_j\ne0$
+by Lemma~\ref{lem:oct}.
+\end{proof}
+
+\paragraph{Formal verification.}
+The accompanying Lean development starts from the polynomial test and
+ordinary graph distances. Theorem \cm{Conduct.no\_CIX\_of\_degree\_le\_five}
+excludes \code{CIX} at nullity zero, and \cm{Conduct.CIX0.six}
+states the degree obstruction. Only edge conduction and distance-two
+insulation are used after passing to the inverse. The local four-cycle
+and corner calculations use finite case splits and linear arithmetic
+in Lean. No search over graphs enters the proof. The accompanying axiom
+reports use only \cm{propext}, \cm{Classical.choice} and
+\cm{Quot.sound}.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{fowler} P.~W. Fowler, M. Borg, B.~T. Pickup and I. Sciriha,
+\href{https://doi.org/10.1039/C9CP05792G}{Molecular graphs and molecular
+conduction: the $d$-omni-conductors}, \emph{Phys.\ Chem.\ Chem.\ Phys.}
+\textbf{22} (2020), 1349--1358. See Table~6 and Appendix~A.
+\bibitem{graphs} A. Birkinshaw, P.~W. Fowler, J. Goedgebeur and J. Jooken,
+\href{https://doi.org/10.46793/match.93-2.379B}{On graphs isomorphic with
+their conduction graph}, \emph{MATCH Commun.\ Math.\ Comput.\ Chem.}
+\textbf{93}, 379--413. \href{https://arxiv.org/abs/2409.13518}{arXiv:2409.13518}.
+\end{thebibliography}
+\endgroup
+\end{document}

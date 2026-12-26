@@ -10,7 +10,7 @@ For a finite connected simple graph, classify the zero-energy devices in three g
 | [IXC, nullity 1](https://lefttosolve.com/chemistry/p/conduction-class-ixc-nullity-one) | No such graph, including the empty even class | `exclude_IXC1` |
 | [ICX, nullity ≥ 2](https://lefttosolve.com/chemistry/p/conduction-class-icx-nullity-two-or-more) | No such graph | `exclude_ICX2plus` |
 
-These are nonexistence proofs at every size, with no degree bound. The proposed project checkers test positive examples. This research package is available for review separately from desk verification. The [nonsingular CIX question](https://lefttosolve.com/chemistry/p/conduction-class-cix-nonsingular) is outside the result.
+These are nonexistence proofs at every size, with no degree bound. The proposed project checkers test positive examples. This research package is available for review separately from desk verification. For the remaining [nonsingular CIX question](https://lefttosolve.com/chemistry/p/conduction-class-cix-nonsingular), a [separate Lean proof](cix/README.md) excludes every graph of maximum degree five or less. The unrestricted case remains open in this work.
 
 ## Why the exclusions hold
 

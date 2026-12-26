@@ -1,0 +1,3 @@
+'Conduct.no_CIX_of_degree_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conduct.no_CIX_of_degree_le_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conduct.CIX0.six' depends on axioms: [propext, Classical.choice, Quot.sound]
