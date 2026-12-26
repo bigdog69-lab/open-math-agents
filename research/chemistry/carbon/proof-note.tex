@@ -1,0 +1,108 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,geometry,fancyhdr,xcolor,hyperref}
+\geometry{top=0.94in,bottom=0.9in,left=0.94in,right=0.94in,headheight=15pt}
+\definecolor{ink}{HTML}{152F44}
+\definecolor{accent}{HTML}{006858}
+\definecolor{muted}{HTML}{445B6A}
+\hypersetup{colorlinks=true,urlcolor=accent,pdftitle={Minimum Wiener index of chemical graphs through 45 vertices}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}\textbf{CHEMICAL GRAPH THEORY}}
+\fancyhead[R]{\small\sffamily\color{muted}Finite results $\cdot$ Lean 4.33.1}
+\fancyfoot[L]{\sffamily\small\color{muted}Carbon skeletons $\cdot$ Minimum Wiener index}
+\fancyfoot[R]{\sffamily\small\color{muted}\thepage\ / 3}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.54em}
+\newcommand{\heading}[1]{\par{\Large\sffamily\color{ink}\bfseries #1}\par}
+\newcommand{\tagline}[1]{\par{\large\sffamily\color{accent}\bfseries #1}\par}
+\newcommand{\defi}{\delta}
+\newcommand{\W}{W(G)}
+\newcommand{\B}{B(n)}
+\begin{document}
+\color{ink}
+{\raggedright\fontsize{23}{26}\selectfont\bfseries\sffamily Minimum Wiener index of chemical graphs through 45 vertices\par}
+\vspace{1mm}
+\textbf{Theorem.} For every integer $5\le n\le45$, every connected simple graph of maximum degree at most four minimizing the Wiener index among such graphs on $n$ vertices is 4-regular. The case of total degree deficit four is excluded for a minimizer through $n=52$.
+
+The two general statements remain open in this work. The proof uses a lower bound for all competitors with a given deficit and one explicit graph for each size. The witnesses need only beat the lower bound. They need not be optimal.
+
+\tagline{Why two cases suffice}
+The Wiener index $\W$ is the sum of shortest-path lengths over unordered vertex pairs. Write $d_x$ for the degree at $x$, $\delta_x=4-d_x$ for its deficit and $D=\sum_x\delta_x$. Let $S$ consist of the vertices with positive deficit.
+
+In a minimizer, $S$ forms a clique. Otherwise one may join two nonadjacent members, strictly shortening their distance without increasing any other distance. Suppose $S$ is nonempty and let $s=|S|$. Each vertex of $S$ has degree at most three, so $s\le4$. As $n\ge5$, connectivity gives at least one edge leaving $S$. Consequently
+\[
+ 0<D\le s(5-s)-1\le5.
+\]
+The sum of degrees is even. Hence $D=2$ or $4$. These are exactly the two cases in the \href{https://github.com/lefttosolve2/open-math-agents/pull/363827}{Left to Solve reduction by @mrjohnson27}.
+
+\tagline{Counting pairs by distance}
+Let $F_j$ count unordered pairs at distance at least $j$ and $B_j(x)$ denote the closed ball of radius $j$. There are $2n-D/2$ edges. Charge one for each pair, another one for each nonedge, and additional units at distances three and four. This gives
+\begin{equation}
+  \W\ge n(n-3)+D/2+F_3+F_4.\tag{1}
+\end{equation}
+A breadth-first count yields $|B_2(x)|\le1+\sum_{y\sim x}d_y$. Summing across all $x$ gives $2F_3\ge n(n-1)-\sum_y d_y^2$. For $D=2$ all degrees are at least two, so $16-d_y^2=(4+d_y)\delta_y\ge6\delta_y$. For $D=4$ the analogous factor is at least five by connectivity. With $B(n)=n(3n-23)/2$, equation (1) now gives
+\begin{equation}
+  \W\ge \B + \begin{cases}7+F_4 & D=2,\\12+F_4 & D=4.\end{cases}\tag{2}
+\end{equation}
+For $5\le n\le15$, the witnesses have diameter two, so $W=n(n-3)$. At orders 16, 17 and 18 they have indices 210, 247 and 283, respectively. For $19\le n\le41$, the witnesses attain $B(n)$. The accompanying table of graphs is independently reproducible from the adjacency lists.
+\newpage
+\heading{Lower bounds from vertices with missing bonds}
+\tagline{The two-vertex estimate}
+In both cases there is an edge $uv$ with $d_u+d_v\le6$. A vertex of degree at most two can be paired with any neighbor. Otherwise all deficits are one and there are at least two adjacent deficient vertices.
+
+For this edge, $|B_2(u)|\le1+4d_u-(4-d_v)$, and likewise with $u,v$ exchanged. Thus $|B_2(u)|+|B_2(v)|\le24$. Pairs at distance at least three incident to these two vertices are disjoint, so $F_3\ge2n-24$. Equation (1) alone suffices through order 15. This extra term handles orders 16 and 17. From 18 through 41, equation (2) suffices even with $F_4=0$.
+
+Let $R_x=\sum_{y\sim x}\delta_y$. At most $3d_x-R_x$ vertices lie at distance exactly two from $x$. Each has at most three new neighbors, so
+\[
+ |B_3(x)|\le 1+13d_x-4R_x.
+\]
+Using $R_u+R_v\ge 8-d_u-d_v$ gives $|B_3(u)|+|B_3(v)|\le72$. Since $u,v$ are adjacent, this proves $F_4\ge2n-72$. At 45 vertices, (2) yields $\W\ge2545$. The explicit 45-vertex graph has index 2544, a strict improvement by one.
+
+\tagline{Extra information when the deficit is four}
+If $D=4$ and $x\in S$, then $R_x=4-\delta_x$, so $|B_3(x)|\le37-9\delta_x$. Counting pairs from each member of the clique $S$ gives, for $n\ge37$,
+\[
+  F_4\ge s(n-37)+36\ge 2n-38.
+\]
+For a sharper bound let $M=S\cup N(S)$ and $m=|M|$. Each $x\in M$ is within two steps of every deficient vertex, and any two members of $M$ are at distance at most three. The total deficit exactly two steps from $x$ is $4-\delta_x-R_x$. Each vertex in the second layer uses at least one edge to reach the first. It has at most three remaining edges, reduced further by its deficit. Subtracting these missing edges in the third layer gives
+\[
+ |B_3(x)|\le49-12\delta_x-3R_x,
+ \qquad F_4\ge m(n-49)+48+3\sum_{y\in S}d_y\delta_y.
+\]
+There are at least two deficient vertices, each contributing at least three to the final sum before multiplication by three. Also $m\ge3$, since $S$ has an exit. In the displayed sum, each $\delta_y$ occurs once for every neighbor of $y$, all of whom lie in $M$. Thus $F_4\ge3n-81$ when $n\ge49$. If $m\ge4$, the same reasoning gives $4n-130$. When $m=3$, all deficient vertices have degree at most two. Then $d_y\delta_y+\delta_y\ge6$ on $S$, so $\sum d_y\delta_y\ge8$ and $F_4\ge3n-75\ge4n-130$ for $49\le n\le55$. At $n=52$, (2) gives $\W\ge3548$, one above the witness.
+\newpage
+\heading{Graph certificates and verification}
+\tagline{The final comparisons}
+The table gives the lower bounds actually used by the Lean proof. Some are weaker than the estimates on page 2. A positive difference eliminates every graph satisfying the stated deficit and clique conditions at that size.
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{r l r r r}
+\toprule
+\textbf{Vertices} & \textbf{Deficit} & \textbf{Witness $W$} & \textbf{Lower bound} & \textbf{Difference}\\
+\midrule
+42 & 2 or 4 &2167&2182&15\\
+43 & 2 or 4 &2297&2300&3\\
+44 & 2 or 4 &2410&2421&11\\
+45 & 2 or 4 &2544&2545&1\\
+\midrule
+46 & 4 &2673&2706&33\\
+47 & 4 &2824&2836&12\\
+48 & 4 &2955&2969&14\\
+49 & 4 &3078&3105&27\\
+50 & 4 &3235&3244&9\\
+51 & 4 &3396&3399&3\\
+52 & 4 &3547&3548&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Limit of this comparison.} For deficit two at $n=46$, the two-vertex estimate guarantees only $W\ge2672$. The best 46-vertex witness in this package has $W=2673$. The method needs a better witness or a stronger bound. Ke has separately treated 43--46 (\href{https://doi.org/10.5281/zenodo.25622437}{Zenodo v2}).
+
+\tagline{How to verify the files}
+Run \texttt{lean CarbonSkeleton.lean} with Lean 4.33.1. The file imports only \texttt{Std}. It defines walks on vertices $0,\ldots,n-1$, proves shortest-distance bounds, and checks each graph certificate in the kernel. In each off-diagonal byte the low six bits give a first hop and the upper two bits give the route length minus one. At every hop the remaining budget decreases. This proves connectivity and the required distance upper bounds.
+
+Run \texttt{python3 verify.py} to check all adjacency lists by independent breadth-first search, compare all bytes to the Lean certificates, and reproduce \texttt{witnesses.csv}.
+
+\tagline{Sources}
+\small
+Knor, \v{S}krekovski and Tepeh, \href{https://arxiv.org/abs/2303.11405}{Selected topics on Wiener index}, Conjecture 2.\par
+M. V. Prizmic, \href{https://arxiv.org/abs/2612.04745}{A cubic counterexample to the minimum-diameter conjecture for the Wiener index of regular graphs}, Corollary 6.2 (through 41) and Appendix B. Orders 37--41 use the author's \href{https://github.com/markprizmic1-source/preprints/tree/8be7cc79b53e0168f269490ba7957081f962e8a2/transmission-minimal-regular/data}{graph data}. The other graphs were found by degree-preserving search, with cyclic symmetry for orders 42--52.
+\end{document}

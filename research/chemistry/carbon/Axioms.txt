@@ -1,0 +1,5 @@
+'OMA.R_chemical_graph_minimum_wiener_index_four_regular_R1.regularThrough45' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+'CarbonFinite.lowerFour' depends on axioms: [propext, choice, Quot.sound]
+'CarbonFinite.witnessFour' depends on axioms: [propext, choice, Quot.sound]
