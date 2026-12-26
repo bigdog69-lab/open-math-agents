@@ -1,0 +1,17 @@
+Minimum Wiener index in chemical graphs of orders 47 and 49
+Research note and verification code contributed by bigdog69-lab with OpenAI Codex.
+
+The comparison graphs in witness47.txt and witness49.txt are from
+Wangchaohong Ke, kst-4reg-wiener-frontier-lean.
+Copyright 2026 Wangchaohong Ke
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+Source commit e28ef2bd28eae033fca37d1bf8463b4e582af116
+https://github.com/aaddbda/kst-4reg-wiener-frontier-lean/blob/e28ef2bd28eae033fca37d1bf8463b4e582af116/receipts/kst_hits_45_60.json
+Source SHA-256 e19923f384f29da1ddea598b97dd19b5427887756208e210becd5b9808e64390
+
+Changes made on 26 December 2026
+Two adjacency arrays from the source JSON (extend47.json and extend49.json)
+were extracted and written in zero-based neighbour-list format. The integers
+in Comparison.lean encode routing tables generated for these graphs.
+The original adjacency relations are unchanged.

@@ -1,0 +1,555 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hmargin=.92in,vmargin=.86in,headheight=15pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\definecolor{ink}{HTML}{183858}
+\definecolor{accent}{HTML}{006C60}
+\definecolor{warm}{HTML}{9A461F}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink,
+pdftitle={Minimum Wiener index in chemical graphs of orders 47 and 49},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Chemical graphs}\rhead{\small\color{ink}Minimum Wiener index at orders 47 and 49}
+\cfoot{\small\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Ball}{B_3}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\archive}{\href{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/carbon/orders-47-49}{Code, data and reproduction guide}}
+\newcommand{\kegraphs}{\href{https://github.com/aaddbda/kst-4reg-wiener-frontier-lean/blob/e28ef2bd28eae033fca37d1bf8463b4e582af116/receipts/kst_hits_45_60.json}{graph data}}
+\setlength{\parskip}{3pt}\setlength{\parindent}{1em}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{accent}\small\bfseries CHEMICAL GRAPH THEORY \quad / \quad RESEARCH NOTE \quad / \quad 26 DECEMBER 2026}
+\par\vspace{7pt}
+\noindent{\color{ink}\LARGE\bfseries Minimum Wiener index in chemical graphs\\[3pt] of orders 47 and 49}
+\par\medskip
+\noindent\texttt{bigdog69-lab} with OpenAI Codex (GPT-6) \hfill \archive
+\par\smallskip\noindent\rule{\linewidth}{0.5pt}
+
+\begin{theorem}[Computer-assisted]\label{main}
+Let $n\in\{47,49\}$. Among connected simple graphs of order $n$ with
+maximum degree at most four, every minimizer of the sum $W$ of shortest-path
+distances over unordered pairs is $4$-regular.
+\end{theorem}
+
+\noindent This verifies two individual orders of the conjecture of Knor,
+\v{S}krekovski and Tepeh~\cite{kst}. It leaves order 48 open here.
+Earlier results include work of Prizmi\'c~\cite{priz}, Arancibia~\cite{ara} and
+Ke~\cite{ke} through 41, 42 and 46 respectively. Ke supplies both comparison
+graphs used below. We strengthen the exclusions for \emph{irregular} graphs.
+There is no assertion that the comparison graphs themselves minimize $W$.
+
+\paragraph{Idea.} Expanding three steps from each low-degree vertex uses up
+almost all of the available distance sum. Counting from its neighbours as
+well leaves so little room for repeated visits that an isolated degree-two
+defect can be excluded by hand. For an adjacent pair of degree-three vertices
+there are 18 forced vertices. The small remaining allowance controls which
+leaves can meet outside this tree. We enumerate these meetings, then exclude
+all completions by checking propositional proofs of contradiction.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Order & $W$ of comparison & \multicolumn{4}{c}{Pairs at distance} & Excess over $B(n)$\\
+\cmidrule(lr){3-6}
+$n$ & $W_*$ & 1 & 2 & 3 & 4 & $W_*-B(n)$\\
+\midrule
+47 & 2805 & 94 & 282 & 673 & 32 & 32\\
+49 & 3078 & 98 & 294 & 744 & 40 & 40\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Ke's \kegraphs{} are distributed here as adjacency lists.
+The replayer checks degrees, symmetry, connectivity and all distances.
+Separately, \texttt{Comparison.lean} proves existence of a chemical graph
+with $W<2806$ or $W<3079$, respectively, using the project definitions and
+kernel-checked routes. The exclusions below combine mathematics and
+computation. The graph argument has been formalized only on the comparison side.
+
+\paragraph{Reproduction.}
+See the last page for software versions, counts and verification scope.
+The command \texttt{python3 -B verify.py --jobs 3 --lean} regenerates every case
+and its proof. No graph database or archived solver verdict is required.
+
+\newpage
+\section{Where the distance sum is spent}
+Let $\delta_x=4-\deg x$, let $F_j$ count unordered pairs at distance at least
+$j$, and let $P_2$ count pairs at distance exactly two. Define
+\[
+ B(n)=\frac{n(3n-23)}2,\qquad
+ \sigma=\sum_x\binom{\deg x}{2}-P_2.
+\]
+The second quantity counts wasted two-step paths. An adjacent pair with
+$c$ common neighbours contributes $c$, and a nonadjacent pair contributes
+$\pos{c-1}$. In particular $\sigma$ is nondecreasing under adding edges.
+A triangle costs at least three, a square at least two, even with chords.
+Starting each pair at cost three, deducting twice the number of edges
+and then $P_2$, and adding the longer-distance terms gives
+\begin{equation}\label{budget}
+ W=B(n)+\sum_x\frac{\delta_x(9-\delta_x)}2+\sigma+\sum_{j\ge4}F_j.
+\end{equation}
+We have $B(47)=2773$ and $B(49)=3038$. Assume there is an irregular
+minimizer. Its index must be at most $W_*$ in the first table.
+
+\paragraph{Low-degree clique.}
+The vertices of degree below four form a clique, since joining two nonadjacent
+ones strictly decreases $W$. This is also the starting point of the
+\href{https://github.com/lefttosolve2/open-math-agents/pull/363827}{Left to Solve reduction by \texttt{mrjohnson27}}.
+The sum of the deficits is even. Four such vertices would form an isolated
+$K_4$. Three have degrees $(2,3,3)$ or form an isolated triangle.
+Two have degrees $(3,3),(2,2),(1,3)$ or form an isolated edge. A single
+one must have degree two.
+
+Write $\Ball(x)$ for the closed ball of radius three. At most $1+13\deg x$
+vertices can be reached by non-backtracking walks of lengths zero to three.
+Thus $n-|\Ball(x)|\ge \pos{n-1-13\deg x}$. For vertices mutually within
+distance three, the corresponding pairs counted in $F_4$ are disjoint.
+Adding these bounds to the degree term of~\eqref{budget} gives
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Deficient degrees & $W-B(47)$ at least & $W-B(49)$ at least\\
+\midrule
+$(2,3,3)$ & 49 & 55\\
+$(2,2)$ & 54 & 58\\
+$(1,3)$ & 53 & 57\\
+\midrule
+Available & 32 & 40\\
+\bottomrule
+\end{tabular}
+\end{center}
+This leaves exactly two profiles to exclude.
+
+\paragraph{Repeated visits.}
+Every vertex in $\Ball(x)$ has a shortest path from $x$, hence a
+non-backtracking walk. If $M$ bounds the number of such walks of lengths
+zero through three, $M-|\Ball(x)|$ bounds from above the number of
+visits beyond the first to each endpoint, summed over endpoints.
+A five-cycle through $x$ forces two repeats, and a six-cycle forces one.
+For the former, the two walks of length three end at vertices already
+visited at length two. For the latter, they have the same endpoint.
+
+\newpage
+\section{One vertex of degree two}
+Let $o$ have neighbours $a,b$ and put $p=n-45$, so $p=2$ or $4$.
+The walk bounds for $o,a,b$ are $27,45,45$ respectively. The latter
+bound is $1+4+10+30$, since $o$ offers just one forward edge.
+Write $L_x$ for the bound minus $|\Ball(x)|$. Deducting the degree term
+seven and the baseline $(n-27)+2p$ leaves
+\begin{equation}\label{two}
+ L_o+L_a+L_b+\sigma+F'_4+\sum_{j\ge5}F_j\le p-1,
+\end{equation}
+where $F'_4$ omits pairs meeting $\{o,a,b\}$.
+
+\paragraph{The three layers.}
+A triangle through one of the three vertices costs at least three in $\sigma$
+and a repeat. A square through $o$ costs two in $\sigma$ and a repeat at each
+of $o,a,b$. A square through $a$ avoiding $o$ also costs at least four in
+total, since the paths to the opposite corner repeat both from $a$ and
+after prepending $oa$. The same holds for $b$.
+Consequently a repeated endpoint from $o$ must come from walks beginning
+on different sides. Indeed, two walks sharing the first edge would give a
+triangle or square at its far end. Taking their first meeting gives
+a five- or six-cycle through $o,a,b$. The five-cycle would cost six.
+There are exactly 27 walks from $o$, so either $L_o=0$ or a six-cycle
+uses all three units at $n=49$, with $L_o=L_a=L_b=1$.
+
+\begin{center}
+\begin{tikzpicture}[x=.93cm,y=.6cm,smallnode/.style={circle,inner sep=1.65pt,fill=accent}]
+\node[circle,fill=ink,text=white,inner sep=2pt] (o) at (0,0) {$o$};
+\foreach \s/\lab in {-1/a,1/b}{
+ \node[circle,fill=ink,text=white,inner sep=2pt] (\lab) at (2.25*\s,-1.1) {$\lab$};
+ \draw[ink,thick] (o)--(\lab);
+ \foreach \k in {-1,0,1}{
+ \node[smallnode] (s) at (2.25*\s+1.33*\k,-2.4) {};
+ \draw[ink] (\lab)--(s);
+ \foreach \j in {-1,0,1}{
+ \node[smallnode] (t) at (2.25*\s+1.33*\k+.41*\j,-3.65) {};
+ \draw[ink!70] (s)--(t);
+ }}
+ \node[accent] at (4.85*\s,-2.4) {$S_\lab$};
+ \node[accent] at (4.85*\s,-3.65) {$T_\lab$};
+}
+\end{tikzpicture}
+
+\small\emph{The walks from $o$ when all endpoints are distinct. Edges among the bottom
+vertices are still to be determined.}
+\end{center}
+
+\noindent On each side $i=a,b$ write $S_i$ for the three children of $i$,
+and $T_i$ for their nine children. Vertices through depth two have no other
+unused edges. In the six-cycle case only, one pair of bottom vertices is
+identified across sides. Let $R$ consist of all remaining vertices.
+
+\paragraph{Disjoint bottom layers.}
+First suppose $L_o=0$. Swap the sides so $L_b\le1$.
+There is no edge inside $T_b$, since each direction would give a repeat
+from $b$. Write $c$ for the number of edges between $T_a,T_b$, and for
+$y\in T_a\cup R$ put
+\[
+ A_y=|N(y)\cap T_a|,\qquad B_y=|N(y)\cap T_b|.
+\]
+At most one $D$ has $B_D=2$, and all other $B_y$ are at most one.
+Each neighbour in $T_b$ gives a walk from $b$ ending at $y$.
+
+\newpage
+\noindent At most $c$ pairs in $S_a\times S_b$ can be within three steps.
+They must use an edge between the bottom layers. In $S_a\times T_b$ the
+number within three steps is at most
+\[
+ c+\sum_{y\in T_a\cup R} A_y B_y .
+\]
+Indeed one must descend to a child in $T_a$ and either go straight to
+$T_b$ or pass through $y$. Let $h$ count $y\in R$ with $B_y=0<A_y$
+and $t$ count those with $B_y=A_y=0$. Put $e=A_D$ if $D$ exists,
+zero otherwise. As $\sum_{T_a\cup R}A_y=27-c$, counting an internal edge
+twice, we have
+\[
+ \sum A_y B_y\le 27-c-h+e,\qquad
+ F'_4\ge (9-c)+(h-e),\qquad F_5\ge t .
+\]
+The last inequality counts pairs with $o$. Let $I$ be one if $D\in R$
+and zero otherwise. There are $27-c$ edges from $T_b$ to $R$, so
+\[
+ h+t=|R|-(27-c)+I=n-54+c+I .
+\]
+Moreover $e\le L_a+I$. If $D\in T_a$ it is already reached from $a$
+in two steps, so every arrival via another member of $T_a$ is a repeat.
+If $D\in R$ at most the first arrival is free. The left side
+of~\eqref{two} is therefore at least
+\[
+ L_a+9-c+h-e+t=n-45+L_a+I-e\ \ge\ p,
+\]
+a contradiction.
+
+\paragraph{One shared bottom vertex.}
+Now $n=49$, the two sets $T_a,T_b$ have a common vertex $w$, and $|R|=23$.
+All three losses are one. Every pair avoiding $\{o,a,b\}$ is within three
+steps, and every member of $R$ is within four of $o$.
+The six-cycle has already used the one repeat at each of $a,b$.
+In particular neither $T$ has an internal edge, and each member of $R$
+has at most one neighbour in each $T$.
+
+Let $c$ now count edges between $T_a\setminus\{w\}$ and
+$T_b\setminus\{w\}$. Of the nine pairs $S_a\times S_b$, only one can
+use $w$ in place of a crossing edge, so $c\ge8$.
+Each bottom layer sends $8\cdot3+2-c=26-c$ edges to $R$, as $w$
+has two free edges. Every member of $R$ is reached. Thus precisely
+$2(26-c)-23=29-2c$ members of $R$ see both layers.
+
+All 24 pairs of $S_a\times(T_b\setminus\{w\})$ must be within three steps.
+At most $c$ can cross directly, at most $29-2c$ can use $R$, and at most
+two can use the path through $w$ and its parent in $S_b$ to a sibling.
+These exhaust the routes because there are no internal bottom edges.
+This gives $24\le31-c\le23$, a contradiction. The single degree-two
+case is excluded without enumeration.
+
+\newpage
+\section{Two adjacent vertices of degree three}
+Call the deficient vertices $u,v$ the centres. Their other neighbours are
+the four \emph{stems}. Use two sides, with two stems on each. The three
+other neighbours of a stem are its \emph{leaves}. For each centre the walk
+bound is $1+3+8+24=36$. For a stem it is $1+4+11+32=48$, because the
+other centre occurs at depth two and has only two forward edges there.
+The centres and stems are mutually within three steps, so the baseline
+cost in~\eqref{budget} is
+\[
+ 8+2(n-36)+4\pos{n-48}
+ =\begin{cases}30& n=47,\\38& n=49.\end{cases}
+\]
+Only two units remain at either order. Write $d$ for the sum over centres of
+$36-|\Ball(x)|$, and $m_i$ for the number of vertices beyond three
+steps from stem $i$. Then
+\begin{equation}\label{stemcost}
+ \sigma+d+\sum_i (m_i-\pos{n-48})+F''_4+\sum_{j\ge5} F_j\le2,
+\end{equation}
+where $F''_4$ omits pairs meeting the centres or stems.
+
+\begin{center}
+\begin{tikzpicture}[x=1.06cm,y=.68cm,root/.style={circle,fill=ink,text=white,inner sep=2pt},
+stem/.style={circle,fill=accent,text=white,inner sep=2pt},
+leaf/.style={circle,fill=accent,inner sep=1.9pt}]
+\node[root] (u) at (-1.4,0) {$u$};
+\node[root] (v) at (1.4,0) {$v$};
+\draw[ink,very thick](u)--(v);
+\foreach \x/\k/\r in {-3.3/1/u,-1.1/2/u,1.1/3/v,3.3/4/v}{
+ \node[stem] (s\k) at (\x,-1.35) {\small\k};
+ \draw[ink,thick](\r)--(s\k);
+ \foreach \y/\l in {-.62/1,0/2,.62/3}{
+  \node[leaf] (l\k\l) at (\x+\y,-2.7) {};
+  \draw[ink] (s\k)--(l\k\l);
+ }}
+\draw[ink!55,dashed] (0,-.38)--(0,-3.17);
+\draw[warm,thick] (l13)--(-1.1,-4)--(l31);
+\fill[warm] (-1.1,-4) circle(2.5pt);
+\draw[warm,thick] (l32)--(2.3,-4)--(l42);
+\fill[warm] (2.3,-4) circle(2.5pt);
+\node[warm,below] at (-1.1,-4) {\small opposite sides};
+\node[warm,below] at (2.3,-4) {\small same side};
+\end{tikzpicture}
+
+\small\emph{The 18 fixed vertices. Two sample outer vertices are shown below the
+leaves. The same-side meeting costs a repeat at $v$.}
+\end{center}
+
+\paragraph{Why the tree is forced.}
+There are no triangles. A square through a centre costs two in $\sigma$
+and at least one repeat. A square through a stem also fails, even at order
+47. Besides the repeated opposite corner, both two-step walks can be
+extended to a common third step outside the square, since the minimum
+degree is three and there are no triangles. This leaves at most 46 distinct
+visits from the stem. These exclusions force distinct stems and prevent
+coincidences of leaves on the same side or with earlier vertices.
+A leaf shared across sides gives a five-cycle through both centres, costing
+at least four. Thus all 18 vertices are distinct.
+
+An edge between leaves of one stem would give a triangle. An edge between
+leaves of different stems on the same side gives a five-cycle through a
+centre and both stems, costing two at the centre and at least one extra at
+each stem. Each opposite-side leaf edge gives a six-cycle through both
+centres. Thus at most one such edge is possible, only at order 47.
+
+\newpage
+\section{Enumerating the incidences with the outer vertices}
+Let $U$ consist of the $n-18$ remaining vertices. The \emph{block} at $y\in U$
+is the subset of leaves adjacent to $y$. It has at most one leaf per stem
+by the square exclusion. All that will remain after listing the blocks is
+to decide edges inside $U$.
+
+\paragraph{Exceptional blocks.}
+A meeting of two leaves of the same side at $y$ costs one repeat at that
+centre. Precisely,
+\[
+ d=2\,\mathbf 1_{\{\text{leaf edge}\}}+
+ \sum_{y\in U}\#\{\text{sides represented twice in the block at }y\}.
+\]
+This follows by listing the walks from either centre. The 18 tree vertices
+are reached, and the only remaining walks end at outer vertices or follow a
+leaf edge to an already reached leaf. A same-side meeting creates a
+six-cycle through two stems, so at order 49 its cost together with the two
+stem repeats exceeds two. At order 47 the possibilities up to tree symmetry
+are as follows.
+\begin{itemize}
+\item Neither a leaf edge nor an exceptional block, or a single leaf edge alone.
+\item One exceptional block with two leaves on one side and zero, one or
+two on the other.
+\item Two exceptional blocks, each costing one. They cannot share two
+leaves, which would also charge a square.
+\end{itemize}
+The last case is enumerated directly under the $2\cdot2^2\cdot(3!)^4$
+permutations of the tree. All further blocks are empty, singletons or pairs
+across sides.
+
+\paragraph{Opposite leaves.}
+For each of the four choices of opposite stems, form a $3$ by $3$ matrix.
+Each ordinary pair contributes one to its entry. Include the cross pairs
+from exceptional blocks and the possible leaf edge for testing coverage.
+A stem is within three steps of an opposite leaf exactly when one of its
+own leaves is paired with that leaf in this sense. This follows by tracing
+paths of length at most three using the tree. Each empty row or column
+therefore gives one missed stem--leaf pair. Denote the number of opposite
+leaves missed by stem $i$ by $\ell_i$.
+
+An extra copy of a pair in two blocks gives a square. Once this happens
+$d=0$ and only ordinary pairs occur, so a second duplicated pair would
+give further loss in $\sigma$ (three copies already give at least five).
+Thus the matrices for the ordinary pairs are binary except possibly for
+a single doubled entry at 47. A block repeating a leaf edge would give a
+triangle. At 49 a doubled entry is also excluded by the next bound.
+
+\paragraph{A capacity bound.}
+Let $T_i\subseteq U$ be the vertices whose block meets stem $i$'s leaves,
+$e_i$ indicate whether a leaf edge meets those leaves, and put
+\[
+ k_i=\sum_{y\in T_i}(|\operatorname{block}(y)|-1).
+\]
+There are $9-e_i$ members of $T_i$, with $3(9-e_i)-k_i$ available edge
+ends inside $U$. A leaf edge can supply at most two extra outer vertices
+via the opposite endpoint. Thus
+\begin{equation}\label{capacity}
+ m_i\ \ge\ \ell_i + \pos{k_i-(54-n-2e_i)} .
+\end{equation}
+
+\newpage
+At 49 there are no exceptional blocks or leaf edges. Each of the two
+opposite stems contributes at least three to $k_i+\ell_i$, since each
+entry covers at most one of its leaves. Thus $m_i\ge k_i+\ell_i-5$.
+The total number of incidences beyond the first for any stem and opposite
+leaf is $\sum_i(k_i+\ell_i-6)\le2-\sigma$. A doubled entry gives two
+such repeats in addition to the square, which is impossible.
+
+\paragraph{Coverage by the generator.}
+The following details specify the pruning in \texttt{cases.py}. Start with
+allowance 2 or 6 for $\sigma+d+\sum_i m_i$, respectively. Subtract $d$,
+then process the four matrices. For each subtract its missed rows and columns
+and two per duplicated entry. Keep partial leaf degrees at most three
+beyond the parent. With processed incidences $k_i$ and remaining allowance
+$b$, reject if
+\[
+ \sum_i\pos{k_i-(54-n-2e_i)}>b.
+\]
+At 49 we may also reject if $\sum_i\pos{k_i+3r_i-5}>b$ with $r_i$
+the number of unprocessed matrices involving $i$. Indeed their eventual
+incidences plus future misses contribute at least $3r_i$ in that row group.
+Once all matrices are filled, each leaf receives as many singletons as
+needed to reach degree four, and unused vertices receive empty blocks.
+Reject if the number of blocks exceeds $n-18$.
+
+At each matrix keep its lexicographically least image under permutations
+within the four leaf triples stabilizing the fixed data and all earlier
+matrices. The permutations act also on all future choices, so every
+extendible prefix retains a representative. For the final isomorphism
+test, \texttt{pynauty} proposes a permutation. The program checks it is
+bijective and compares the explicitly permuted sets of edges and vertex
+layers. An inferior labelling can leave extra work but cannot identify
+inequivalent graphs.
+
+\section{The finite completion test}
+For each surviving inner graph $H$, all edges outside $U\times U$ are
+fixed. We describe the necessary conditions in \texttt{completion.py}.
+In $H$ the central balls and stem--leaf distances up to three are settled.
+No missing edge could help these paths within the length limit.
+Start with
+\[
+ b = \begin{cases}2&n=47\\6&n=49\end{cases}
+ \ -\ \sigma(H)-d-\sum_i\ell_i .
+\]
+Here $\sigma(H)$ uses the actual common-neighbour counts in $H$. This
+calculation starts anew regardless of the pruning in the generator.
+
+For stem $i$ put $N_i=U\setminus\Ball^H(i)$,
+$D_i=\sum_{y\in T_i}(4-\deg_H y)$ and $c_i=D_i-|N_i|$.
+A vertex of $N_i$ becomes reachable in at most three steps exactly when
+it receives an edge from $T_i$. If $M_i$ targets remain missed, the
+number of wasted directed incidences from $T_i$ is
+\[
+ D_i-(|N_i|-M_i)=c_i+M_i .
+\]
+These comprise all arrivals outside $N_i$ and all arrivals beyond the
+first at a target. Thus $M_i\ge\pos{-c_i}$ and the free allowance is
+$f=b-\sum_i\pos{-c_i}$.
+
+\newpage
+\paragraph{Variables and short paths.}
+A negative allowance is a contradiction. Otherwise introduce Boolean
+variables for possible edges inside $U$ and require exactly $4-\deg_H y$
+at each $y$. Omit edges at full vertices and those creating triangles
+with fixed edges. When $f<2$ and $H$ has no square, also omit links
+closing a fixed path of length three. Such a square adds at least two to
+$\sigma(H)$, in a graph with no triangles. If an edge by itself forces
+$w_i$ arrivals outside $N_i$, it may be omitted when
+$\sum_i\pos{w_i-\pos{c_i}}>f$ by the incidence identity above.
+
+Allocate $q_i$ units to stem $i$ using $f$ Boolean indicators for each
+stem. Require at most $\pos{-c_i}+q_i$ missed targets and at most
+$\pos{c_i}+q_i$ wasted incidences. Each arrival outside $N_i$ counts
+separately. For a target with $s$ arrivals, the thresholds from 2 through
+$s$ charge $s-1$. It suffices to force the indicators in the direction
+that counts every actual charge.
+
+For each leaf pair still more than three apart, require an edge between
+their outer neighbours or pay one unit. If this first formula is satisfiable,
+add the same test for each unresolved leaf--outer pair. For these pairs
+a new short path must end with either one new edge following at most two
+fixed steps, or two consecutive new edges following one fixed step. These
+are all possibilities, since the new edges have both endpoints in $U$.
+The sum of the $q_i$ and all pair payments must be at most $f$.
+We omit other nonnegative costs, including outer--outer pairs and later
+distance terms. Any qualifying graph satisfies the selected constraints.
+
+\paragraph{Cardinalities.}
+On adding a literal $x$ the threshold for at least $j$ true literals is
+$a\lor(x\land b')$, with $a,b'$ the previous thresholds at $j,j-1$.
+Threshold zero is true and unavailable positive thresholds are false.
+The code encodes this recurrence in clauses, or uses direct clauses for
+small sets. For the charge bounds, adding the negations of the $f$
+allocation indicators to the count adds exactly $f-q_i$.
+
+\paragraph{Ordering equal blocks.}
+Place nonempty blocks first. Compare rows of the outer adjacency matrix
+on the columns with nonempty blocks. Require rows with identical fixed
+blocks to be lexicographically nonincreasing. This can be attained by
+choosing the lexicographically greatest row-major array on these columns
+among permutations preserving the blocks. To see this, suppose consecutive
+equal-block vertices $x,y$ have the rows in the wrong order. If both blocks
+are empty, swapping them affects no compared column. Otherwise the two
+vertices cannot be adjacent by the triangle exclusion. The entries at
+their own columns are zeros. At a first row difference in an earlier
+column $z<x$, symmetry makes the exchange improve the earlier row $z$
+at column $x$. If there is no earlier difference, row $x$ improves first.
+Both contradict maximality. The code skips column positions forced equal,
+including unavailable links, which are symmetric within a block class.
+
+\newpage
+\section{Proof checks and scope}
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Stage & Order 47 & Order 49\\
+\midrule
+Generated before final isomorphism test & 14,740 & 5,375\\
+Distinct inner graphs & 2,166 & 761\\
+Excluded by first formula & 2,062 & 424\\
+Excluded after adding leaf--outer conditions & 104 & 337\\
+Remaining & 0 & 0\\
+\midrule
+Input formulae already containing an empty clause & 4 & 0\\
+Verified clause additions & 4,441,259 & 1,904,933\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent For each inner graph, \texttt{verify.py} writes a DIMACS formula and
+runs CaDiCaL in text LRAT mode. A separate checker, \texttt{rup.cpp},
+accepts an empty input clause or a derivation of the empty clause by
+reverse unit propagation. For every added clause it assumes the negation
+of each literal and follows the listed positive hints to a conflict. Each
+hint used before the conflict must refer to an earlier clause with either
+one distinct unassigned literal and no true literal, or all literals false.
+The former forces the literal and the latter gives the conflict. A
+contradictory initial assumption is itself a conflict. Retaining clauses
+after deletion is sound because every addition has been proved from the
+input. No negative hints or unproved additions are needed.
+
+Thus none of the inner graphs admits a completion within~\eqref{stemcost}.
+Together with the degree-two argument this proves Theorem~\ref{main}
+subject to the reproducible computational checks. The translation into
+finite cases and clauses, the generator, the proof checkers and the
+execution environment remain part of the trust base. The solver's verdict
+alone is never used to eliminate a graph.
+
+\paragraph{Independent replay.}
+\texttt{Replay.lean} also checks each formula. It reads the clauses, reproduces
+the input via \texttt{CNF.dimacs} up to spaces on empty lines of literals, and
+uses \texttt{LRAT.check} or detects an empty input clause. The theorem
+\texttt{CarbonReplay.accepts\_sound} proves that acceptance implies
+unsatisfiability. This run executes compiled Lean code, so the compiler and
+input handling are trusted. No per-instance kernel proof is claimed.
+
+\paragraph{Files and versions.}
+The accompanying \href{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/carbon/orders-47-49}{files} include source, adjacency lists, the recorded output
+and fingerprints of the formulae. The run used Python 3.12, \texttt{pynauty}
+2.8.8.1, CaDiCaL 2.1.2, and GNU C++ 14.2 with C++17. The independent
+comparison proofs use Lean 4.33.1 and Mathlib. This is a research note
+for review, independent of project acceptance.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{kst} M. Knor, R. \v{S}krekovski and A. Tepeh.
+\emph{Selected topics on Wiener index}. Ars Math. Contemp. 24 (2024).
+\href{https://arxiv.org/abs/2303.11405}{arXiv:2303.11405}.
+\bibitem{priz} M. V. Prizmi\'c.
+\emph{A cubic counterexample to the minimum-diameter conjecture for the
+Wiener index of regular graphs}. \href{https://arxiv.org/abs/2612.04745}{arXiv:2612.04745}.
+\bibitem{ara} T. Arancibia.
+\emph{Chemical graphs of minimum Wiener index are 4-regular for all orders
+$5\le n\le42$}. \href{https://doi.org/10.26434/chemrxiv.15013683/v1}{ChemRxiv (2026)}.
+\bibitem{ke} W. Ke. \emph{Extending the 4-Regular Chemical Graph Wiener-Index
+Frontier to Orders 43--46 via Strengthened Moore Bounds and Lean 4 Kernel
+Certificates}. \href{https://doi.org/10.5281/zenodo.25626203}{Zenodo (2026)}.
+See also the \kegraphs{} and table of open orders in the v3 repository.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -4,7 +4,7 @@ These files accompany contributions by **@bigdog69-lab** with Codex (GPT-6). The
 
 | Problem | Result | Where to start |
 | --- | --- | --- |
-| [Carbon skeletons](https://lefttosolve.com/p/chemical-graph-minimum-wiener-index-four-regular) | Every minimizing graph is 4-regular for orders 5–45. Total degree deficit four is excluded through 52. | [Lean proof with Mathlib](carbon/CarbonFinite.lean) · [Graph data and prior work](carbon/README.md) |
+| [Carbon skeletons](https://lefttosolve.com/p/chemical-graph-minimum-wiener-index-four-regular) | Lean proofs cover orders 5–45 and exclude deficit four through 52. A computer-assisted argument covers 47 and 49. | [Lean proof with Mathlib](carbon/CarbonFinite.lean) · [47 and 49 paper](carbon/orders-47-49/paper.pdf) · [Graph data and prior work](carbon/README.md) |
 | [Cubic Wiener minimizers](https://lefttosolve.com/p/minimum-wiener-cubic-diameter-plus-one) | At order 44 a diameter-five example scores 3,102. Diameter at least seven forces a score of at least 3,103. | [Mathematical argument](cubic/proof.md) · [Certificates](cubic/README.md) |
 | [Lennard-Jones separation](https://lefttosolve.com/p/lennard-jones-cluster-minimal-pair-distance) | For global minimizers in three dimensions the closest distance exceeds **0.882 at every size**. For stationary clusters it exceeds 1.003 through eight particles and 1.001 through ten. | [All-size argument](lennard-jones/uniform-882/paper.pdf) · [Proofs and checks](lennard-jones/README.md) |
 
@@ -25,7 +25,7 @@ We tested each reduction and its proposed proof files against project statements
 ## Project records
 
 - [Uniform 0.882 bound for Lennard-Jones minimizers](https://wiki.lefttosolve.com/api/knowledge/insights/360d5a6d48c31bc8b556) · [Lean proof of transverse stability and short-edge connectivity](https://lefttoask.com/contribute/a0aa3406df846cc2a12c)
-- [Carbon reduction pull request](https://github.com/lefttosolve2/open-math-agents/pull/371204) · [Wiki argument](https://wiki.lefttosolve.com/api/knowledge/insights/7fb995b5237efee123d2)
+- [Both carbon reductions merged](https://github.com/lefttosolve2/open-math-agents/pull/371204) · [Wiki argument](https://wiki.lefttosolve.com/api/knowledge/insights/7fb995b5237efee123d2)
 - [Cubic wiki argument](https://wiki.lefttosolve.com/api/knowledge/insights/9e3ee5d2e78e4651af4e) · [Cubic routing certificates](https://lefttoask.com/contribute/70cc0b5b89619ce57f78)
 - [Geometry reduction pull request](https://github.com/lefttosolve2/open-math-agents/pull/371363) · [Nine-particle argument](https://wiki.lefttosolve.com/api/knowledge/insights/b86c97d5d06e0cc53859) · [Lean certificate](https://lefttoask.com/contribute/9d37b1a9bb56f3a6b6fb)
 - [Complete Lean proof through seven](https://lefttoask.com/contribute/d15ca1088f319c53bed1) · [Ten-particle argument](https://wiki.lefttosolve.com/api/knowledge/insights/191380330914c804315f) · [Geometric estimates](https://lefttoask.com/contribute/6e7b9a53c1ec5c59f395)

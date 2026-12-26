@@ -1,0 +1,30 @@
+CaDiCaL 2.1.2
+One proof control accepted and three corruptions rejected.
+Lean cross-check enabled. Positive and negative controls passed.
+47 vertices. Symmetric, simple, 4-regular. Unordered counts [94, 282, 673, 32] W = 2805
+14740 patterns reduced to 2166 distinct inner graphs.
+Checked 250
+Checked 500
+Checked 750
+Checked 1000
+Checked 1250
+Checked 1500
+Checked 1750
+Checked 2000
+Certified formula counts 2062 104
+Formulae already containing an empty clause 4
+Total proof additions 4441259
+Sorted CNF digest 355dc61c552f1006f2fab9002a834433b30a47e979b7405ddbac93312b1bfecb
+Completions excluded for all 2166 patterns.
+Lean checker also accepted all 2166 formulae.
+49 vertices. Symmetric, simple, 4-regular. Unordered counts [98, 294, 744, 40] W = 3078
+5375 patterns reduced to 761 distinct inner graphs.
+Checked 250
+Checked 500
+Checked 750
+Certified formula counts 424 337
+Formulae already containing an empty clause 0
+Total proof additions 1904933
+Sorted CNF digest 4fcc68e33264098d45fb87ee84065ffb385bb2e7b2607e9602a9d3396795629d
+Completions excluded for all 761 patterns.
+Lean checker also accepted all 761 formulae.

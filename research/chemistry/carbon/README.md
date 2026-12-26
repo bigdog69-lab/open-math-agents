@@ -1,10 +1,14 @@
 # Carbon skeletons and the minimum Wiener index
 
-## What the files prove
+## Orders 47 and 49
+
+Our [computer-assisted argument](orders-47-49/README.md) uses comparison graphs from Wangchaohong Ke, a hand proof for a single degree-two vertex, and an exhaustive completion test for an adjacent pair of degree-three vertices. All 2,927 formulae passed two proof checkers, including the compiled Lean checker. The paper explains which parts still need human review. Order 48 remains open in this work. [Paper](orders-47-49/paper.pdf) · [Recorded run](orders-47-49/RESULTS.txt)
+
+## What the standalone Lean files prove
 
 The [conjecture of Knor, Škrekovski and Tepeh](https://arxiv.org/abs/2303.11405) says every connected chemical graph minimizing the sum of shortest-path distances at a fixed order of at least five is 4-regular. In any minimizer the vertices of degree below four must be pairwise adjacent. Otherwise adding an edge between two of them decreases the index. The [project reduction by @mrjohnson27](https://github.com/lefttosolve2/open-math-agents/pull/363827) leaves two possible total degree deficits, where the deficit is the sum of 4 minus the degree over all vertices.
 
-| Project case | Standalone Lean proof | Remaining sizes in this package |
+| Project case | Standalone Lean proof | Beyond the standalone Lean proof |
 |---|---|---|
 | [H1, deficit two](https://lefttosolve.com/p/chemical-graph-minimum-wiener-index-four-regular.R1.H1) | `Carbon.deficitTwo` for 5–45 | 46 and above |
 | [H2, deficit four](https://lefttosolve.com/p/chemical-graph-minimum-wiener-index-four-regular.R1.H2) | `Carbon.deficitFour` for 5–52 | 53 and above |
@@ -22,7 +26,7 @@ The [conjecture of Knor, Škrekovski and Tepeh](https://arxiv.org/abs/2303.11405
 
 - [Mark V. Prizmic, Corollary 6.2](https://arxiv.org/abs/2612.04745) covers through 41. [Tomás Arancibia](https://doi.org/10.26434/chemrxiv.15013683/v1) covers through 42.
 - [Wangchaohong Ke, v2](https://doi.org/10.5281/zenodo.25622437) made results for 43–46 public before this run. See the Lean proofs for [45](https://github.com/aaddbda/kst-4reg-wiener-frontier-lean/blob/e28ef2bd28eae033fca37d1bf8463b4e582af116/KSTFrontier/KSTCert45.lean#L392-L396) and [46](https://github.com/aaddbda/kst-4reg-wiener-frontier-lean/blob/e28ef2bd28eae033fca37d1bf8463b4e582af116/KSTFrontier/KSTCert46.lean#L399-L403). Ke's code is external to this package. We inspected the source and [CI](https://github.com/aaddbda/kst-4reg-wiener-frontier-lean/actions/runs/51740718997).
-- [Ke's v3 table](https://github.com/aaddbda/kst-4reg-wiener-frontier-lean/blob/e28ef2bd28eae033fca37d1bf8463b4e582af116/paper/kst_4reg_frontier.tex#L268-L289) lists 47 as open, with a graph at 2805 and a sufficient threshold of 2802. These figures use Ke's stronger minimizer bound. With that work taken into account, the outstanding case for 47–52 is deficit two. From 53 onward we have no general exclusion of either case.
+- [Ke's v3 table](https://github.com/aaddbda/kst-4reg-wiener-frontier-lean/blob/e28ef2bd28eae033fca37d1bf8463b4e582af116/paper/kst_4reg_frontier.tex#L268-L289) lists 47 as open, with a graph at 2805 and a sufficient threshold of 2802. These figures use Ke's stronger minimizer bound. With that work and the separate computer-assisted cases above, the remaining orders in 47–52 here are 48 and 50–52, each at deficit two. From 53 onward we have no general exclusion of either case.
 - [Related numerical bounds](https://github.com/vmoney12/math-conjecture-hunts/blob/951b339f8ed1de7762f0ec15cd6d4ce139039f8d/chemical-indices/chemical-min-wiener-4-regular/results/nonregular_bounds_5_48.txt) overlap some of our deficit-four range. We found no prior proof of that entire special case through 52. This is a search finding, with no claim of priority.
 - The witnesses for 37–41 come from [Prizmic's data](https://github.com/markprizmic1-source/preprints/tree/8be7cc79b53e0168f269490ba7957081f962e8a2/transmission-minimal-regular/data), files ideal_r4_n37.g6 through ideal_r4_n40.g6 and allwright_r4_n41.g6. The other witnesses in this package came from search.
 
