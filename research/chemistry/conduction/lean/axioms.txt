@@ -1,0 +1,7 @@
+'Conduct.exclude_ICC1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conduct.exclude_IXC1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conduct.exclude_ICX2plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conduct.no_ICC_or_IXC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conduct.no_ICX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conduct.rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conduct.fail_ipso' depends on axioms: [propext, Classical.choice, Quot.sound]

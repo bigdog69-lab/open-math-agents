@@ -1,0 +1,11 @@
+python3 small.py
+n 1 connected 1 pairs 0 code/nullity classes 1
+n 2 connected 1 pairs 1 code/nullity classes 1
+n 3 connected 4 pairs 12 code/nullity classes 2
+n 4 connected 38 pairs 228 code/nullity classes 6
+n 5 connected 728 pairs 7280 code/nullity classes 13
+n 6 connected 26704 pairs 400560 code/nullity classes 25
+All checks passed.
+
+Separate CoreAudit.lean check
+'Conduct.vanish_when_independent' depends on axioms: [propext, Classical.choice, Quot.sound]

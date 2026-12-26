@@ -1,0 +1,340 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hmargin=1.0in,vmargin=.95in,headheight=16pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{17375C}
+\definecolor{teal}{HTML}{006E61}
+\definecolor{rust}{HTML}{A4491A}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=ink,citecolor=ink,
+pdftitle={Three exclusions for molecular conduction at zero energy},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Molecular conduction at zero energy}
+\rhead{\small\color{ink}Three exclusions}
+\cfoot{\small\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\cm}[1]{\texttt{#1}}
+\newcommand{\code}[1]{\textsf{#1}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\pp}[2]{\href{https://lefttosolve.com/chemistry/p/conduction-class-#1}{\code{#2}}}
+\renewcommand{\arraystretch}{1.13}\setlength{\parskip}{3pt}\setlength{\parindent}{1em}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{teal}\small\bfseries MATHEMATICAL CHEMISTRY \quad / \quad RESEARCH NOTE \quad / \quad 26 DEC 2026}
+\par\vspace{9pt}
+\noindent{\color{ink}\LARGE\bfseries Three exclusions for molecular conduction\\[4pt] at zero energy\par}
+\par\medskip
+\noindent\cm{bigdog69-lab} with OpenAI Codex (GPT-6)\hfill
+\href{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/conduction}{Proof files}
+\par\smallskip\noindent\rule{\linewidth}{.5pt}
+
+\noindent Fowler, Borg, Pickup and Sciriha~\cite{fowler} classified graphs by
+the conduction of pairs of sites at odd distance, distinct sites at even
+distance, and a single site used twice. This last device is called
+\emph{ipso}. A letter C or I means all devices of the given kind conduct or
+all insulate, respectively, and the kind is nonempty. X means mixed behaviour
+or the absence of devices of that kind. There are three nullity ranges,
+giving $3^4=81$ cases. Of the four cases marked open in their Table~6, we
+exclude all three with singular adjacency matrix. This would bring
+the 42 exclusions counted in~\cite{graphs} to 45.
+
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Code & Nullity & Conclusion for connected simple graphs \\
+\midrule
+\pp{icc-nullity-one}{ICC} & $1$ & Impossible by Theorem~\ref{thm:one} \\
+\pp{ixc-nullity-one}{IXC} & $1$ & Impossible by Theorem~\ref{thm:one} \\
+\pp{icx-nullity-two-or-more}{ICX} & $\ge 2$ & Impossible by Theorem~\ref{thm:many} \\
+\pp{cix-nonsingular}{CIX} & $0$ & Outside the scope of this proof \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Throughout, $G$ is a finite connected simple graph with
+adjacency matrix $A$. Its nullity $h$ is the multiplicity of zero as a
+root of $s(X)=\det(XI-A)$. Our results have no size or valence limit.
+
+\begin{theorem}\label{thm:one}
+If $h=1$, $G$ has an edge and every edge device insulates, some ipso
+device insulates.
+\end{theorem}
+\begin{theorem}\label{thm:many}
+If $h\ge2$, every edge device insulates and all pairs at distance two
+conduct, then every ipso device conducts.
+\end{theorem}
+\noindent Only distances one and two enter the arguments. Theorem~\ref{thm:one}
+uses distance one alone, so the convention on empty even classes in
+\code{IXC} causes no exception. We give proofs using matrix coefficients,
+a trace argument and a partition into proportionality classes.
+The accompanying Lean proof begins with the polynomial test itself.
+\newpage
+\section*{1 \quad Which devices conduct?}
+Write $J(X)=\adj(XI-A)$. For distinct vertices $i,j$ let $t,u,v$
+be the characteristic polynomials after deleting $i$, $j$, or both,
+respectively. The empty determinant is $1$. Write $b=J_{ij}$. We use
+\begin{equation}\label{eq:det}
+ J_{ii}=t,\qquad J_{jj}=u,\qquad s v=t u-b^2.
+\end{equation}
+These are the cofactor formula and Jacobi's complementary minor identity,
+using symmetry. Write $\ord$ for the order at zero, including
+$\ord(0)=\infty$. In the zero-energy model of~\cite{fowler}, the test
+for distinct terminals is
+\begin{equation}\label{eq:test}
+  \ord(b)=\min\{\ord(s),\ord(t),\ord(u),\ord(v)\}.
+\end{equation}
+The ipso test at $i$ is $\ord(t)\le h$. The question concerns this
+idealized model of conduction in molecular graphs.
+
+\subsection*{Two coefficients}
+Suppose $h\ge1$. Set $a=[X^h]s\ne0$, $P=[X^{h-1}]J$ and $Q=[X^h]J$.
+As $A$ is real symmetric, its resolvent is a sum of spectral projectors
+divided by $X-\lambda$. In particular $J=s(XI-A)^{-1}$ has no terms
+below degree $h-1$, and $P/a$ is the orthogonal projection onto $\ker A$.
+Comparing coefficients in $(XI-A)J=sI$ gives
+\begin{equation}\label{eq:pq}
+  AP=PA=0,\qquad AQ=QA=P-aI,\qquad P^2=aP.
+\end{equation}
+Both $P$ and $Q$ are symmetric. These identities also admit a proof
+over $\QQ$ without diagonalization, as in the formal verification.
+
+The \emph{core} $\CC$ consists of the vertices with $P_{ii}\ne0$.
+They are exactly the vertices at which some kernel vector is nonzero.
+Indeed $\|P_{\cdot i}\|^2=aP_{ii}$, so a zero diagonal entry of $P$
+means its entire column and row vanish. The other vertices form $\NN$.
+Call two core vertices \emph{linked} if their columns of $P$ are
+proportional. This is an equivalence relation.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Device & Necessary and sufficient for conduction\\
+\midrule
+Distinct $i,j\in\CC$ & $i,j$ linked \\
+One in $\CC$, one in $\NN$ & Never conducts \\
+Distinct $i,j\in\NN$ & $Q_{ij}\ne0$ \\
+Ipso at $i$ & $i\in\CC$ or $Q_{ii}\ne0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\section*{2 \quad Selection rules and nullity one}
+\paragraph{Proof of the table.}
+The ipso assertion follows from $J_{ii}=t$. For a mixed pair,
+$\ord(b)\ge h$ while the core terminal has deletion order $h-1$,
+so~\eqref{eq:test} fails. For two noncore vertices $b,t,u$ all have
+order at least $h$. Equation~\eqref{eq:det} forces $\ord(v)\ge h$,
+so the minimum in~\eqref{eq:test} is $h$. This gives the test on $Q$.
+
+For two core vertices $t,u$ have order $h-1$ and $b$ has order at least
+$h-1$. Equality in~\eqref{eq:test} requires $\ord(v)\ge h-1$.
+By~\eqref{eq:det} this is equivalent to cancellation in degree $2h-2$,
+\[
+   P_{ii}P_{jj}=P_{ij}^2.
+\]
+The equality also forces $P_{ij}\ne0$, giving sufficiency. As
+$P^{\mathsf T}P=aP$, this is equality in Cauchy--Schwarz for two nonzero
+columns, exactly linkage. This proves the table. \hfill$\square$
+
+\begin{lemma}\label{lem:trace}
+Suppose $h>0$, the core is independent and every edge within $\NN$
+insulates. Then $Q_{\NN,\NN}=0$.
+\end{lemma}
+\begin{proof}
+With the core first, write
+\[
+ A=\begin{pmatrix}0&M\\M^{\mathsf T}&D\end{pmatrix},\qquad
+ Q=\begin{pmatrix}R&S\\S^{\mathsf T}&W\end{pmatrix}.
+\]
+The last block column of $AQ=P-aI$ gives $MW=0$ and
+$M^{\mathsf T}S+DW=-aI$. Hence $WDW=-aW$, since
+$WM^{\mathsf T}=0$. Thus $B=-DW/a$ is idempotent. On every edge of
+$D$ the corresponding entry of $W$ vanishes by the table. Since $D$
+is loopless, $\tr(DW)=0$. An idempotent over $\QQ$ has trace equal
+to its rank, so $B=0$. Now $DW=0$ and $WDW=-aW$ give $W=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one}]
+At nullity one all nonzero columns of $P$ lie on a single line, so
+every pair of distinct core vertices conducts. No such pair can be
+an edge. Since an edge exists, at least one vertex is noncore.
+By Lemma~\ref{lem:trace} \emph{every} noncore ipso device insulates.
+\end{proof}
+\medskip
+\noindent\begin{minipage}{.32\linewidth}
+\centering
+\begin{tikzpicture}[x=.95cm]
+ \draw[ink,thick] (0,0)--(2,0);
+ \foreach \x/\y in {0/1,1/0,2/{-1}} {
+   \node[fill=white,draw=teal,very thick,circle,inner sep=2pt] at (\x,0) {};
+   \node[above=4pt,text=ink,scale=.85] at (\x,0) {$\y$};}
+ \fill[rust] (1,0) circle (3.1pt);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.65\linewidth}\small
+\textbf{The three-vertex path.}
+The labels give a kernel vector. The two ends form the core and
+conduct as a pair. The centre insulates as an ipso device.
+This is \code{ICX} at nullity one.
+\end{minipage}
+\newpage
+\section*{3 \quad The structure forced at larger nullity}
+Under the assumptions of Theorem~\ref{thm:many}, suppose that $\NN$
+is nonempty. The rules for paths of length one and two have three
+immediate consequences.
+\begin{enumerate}
+\item Adjacent core vertices cannot be linked.
+\item A core vertex and a noncore vertex with a common neighbour must
+be adjacent, since otherwise they would conduct at distance two.
+\item Two core vertices with a common neighbour are adjacent if and
+only if they are unlinked. Indeed nonadjacent distinct vertices in this
+configuration have distance two. The assertion holds also for equal
+vertices by reflexivity of linkage.
+\end{enumerate}
+\begin{lemma}\label{lem:join}
+The graph induced by the core is complete multipartite with at least
+two parts, given by the linkage classes. Every core vertex is adjacent
+to every noncore vertex.
+\end{lemma}
+\begin{proof}
+There are at least two linkage classes, since $\operatorname{rank}P=h\ge2$.
+If the core were independent, consider two successive core vertices on
+a simple path. Every internal vertex of this segment is noncore. By
+repeated use of rule 2 the first core vertex is adjacent to the last
+internal vertex. Rule 3 links the two core vertices. Connectivity and
+transitivity now put all core vertices in a single class, a contradiction.
+
+Fix a core edge $cd$. Some noncore vertex $b$ is adjacent to $c$.
+Indeed, take a shortest path from $c$ to $\NN$. If it has length at
+least two, rule 2 supplies a shortcut in the last two steps.
+Then $b$ is also adjacent to $d$. Any core vertex sharing a neighbour
+with both $c$ and $d$ is adjacent to at least one of them, since it
+cannot be linked to both.
+
+Consider the set of core vertices adjacent to $c$ or $d$, together
+with the noncore vertices adjacent to both. Each core vertex $x$ in
+this set is adjacent to $b$ by rule 2. Every core neighbour of $x$
+is therefore also adjacent to $b$, so belongs to the set. Each noncore
+neighbour of $x$ is adjacent first to one endpoint of $cd$ and then
+to both by rule 2. For a noncore vertex in the set, its core neighbours
+share it with $c,d$, and its noncore neighbours are adjacent to both
+by rule 2. The set is closed under taking neighbours and contains $c$,
+so is the whole graph. Each core and noncore pair now shares $c$ or
+$d$ as a neighbour. This gives the claimed join by rule 2, and applying
+rule 3 with common neighbour $b$ describes the core.
+\end{proof}
+\newpage
+\section*{4 \quad A strict inequality for column sums}
+\begin{proof}[Proof of Theorem~\ref{thm:many}]
+If $\NN$ is empty, every ipso device conducts by the table. Otherwise
+use Lemma~\ref{lem:join}. Put $U=Q/a$. For $n\in\NN$ let
+$T_n=\sum_{x\in\NN}U_{xn}$. From~\eqref{eq:pq}, the column of $AU$
+at $n$ is $-e_n$. The diagonal entry gives
+\begin{equation}\label{eq:core}
+ \sum_{x\in\CC}U_{xn}=-1.
+\end{equation}
+Indeed every core vertex is a neighbour, and each noncore neighbour
+contributes zero by edge insulation.
+
+For a linkage class $L$, take $i\in L$. Its neighbours are exactly
+$\CC\setminus L$ and $\NN$. Reading row $i$ of the same column and
+using~\eqref{eq:core} gives
+\[
+  0=-1-\sum_{x\in L} U_{xn}+T_n.
+\]
+Thus each of the $r\ge2$ classes contributes $T_n-1$. Adding over
+the partition and using~\eqref{eq:core} once more gives
+\begin{equation}\label{eq:strict}
+ r(T_n-1)=-1,\qquad 0<T_n=1-\frac1r<1.
+\end{equation}
+
+Fix $m\in\NN$. In row $m$ and any column $n\in\NN$, the core contributes
+$-1$, again by the join. Consequently
+\[
+ \sum_{x\in\NN} A_{mx}U_{xn}=1-\delta_{mn}.
+\]
+Sum over $n\in\NN$. Since $U$ is symmetric, this yields
+\[
+   \sum_{x\in\NN} A_{mx}T_x=|\NN|-1.
+\]
+The term at $m$ is zero. Every other term is strictly less than one
+by~\eqref{eq:strict}, which is impossible unless $\NN=\{m\}$. In that
+case $U_{mm}=T_m>0$, so $Q_{mm}\ne0$. The sole noncore ipso device
+conducts, as do all the core ipso devices.
+\end{proof}
+
+\noindent The proof also specifies the only possible shape when a noncore
+vertex occurs. It is a single vertex joined to the complete multipartite
+core. The contradiction with \code{ICX} uses the ipso test at that
+last vertex.\par
+\medskip
+\noindent\begin{minipage}{.32\linewidth}
+\centering
+\begin{tikzpicture}[scale=.75]
+ \draw[ink,thick] (-1,-1) rectangle (1,1);
+ \draw[ink,thick] (-1,-1)--(1,1) (-1,1)--(1,-1);
+ \foreach \x/\y/\c in {-1/-1/teal,1/1/teal,-1/1/ink,1/-1/ink}
+    \fill[\c] (\x,\y) circle (4pt);
+ \draw[rust,fill=rust,thick] (0,0) circle (4pt);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.65\linewidth}\small
+\textbf{The graph $K_{2,2,1}$.} Opposite corners form the two
+core classes. The differences of their unit vectors span the kernel, so $h=2$.
+The centre is the sole noncore vertex, with $U_{mm}=1/2$.
+The code is \code{ICC}, illustrating the nullity distinction.
+\end{minipage}
+\newpage
+\section*{5 \quad Verification and scope}
+\paragraph{Formalization.}
+The Lean development uses a finite type of vertices, a simple graph,
+ordinary graph distance and the adjacency matrix over $\QQ$. The
+nullity is the lowest nonzero degree of its characteristic polynomial.
+The matrix after deletion is the principal submatrix on the complement.
+The test for distinct terminals requires a finite leading degree of $b$
+and verifies that all four other polynomials vanish below that degree
+and at least one has a nonzero coefficient there. This handles
+$b=0$ directly. Equation~\eqref{eq:det} is proved from determinants.
+
+The formal proof obtains the zero layers without the spectral theorem.
+Write $J_k=[X^k]J$. We have $A J_0=0$ and
+$A J_{k+1}=J_k-([X^{k+1}]s)I$. If $A J_k=0$ and $k<h-1$,
+then $J_k A=0$ by symmetry and $J_k=A J_{k+1}$. Thus $J_k^2=0$,
+which forces the symmetric matrix $J_k$ to vanish. This gives
+\eqref{eq:pq} by induction. To see two kernel directions when $h\ge2$,
+delete any core vertex $i$. The minor is singular as $J_{ii}(0)=0$.
+Extend a null vector of the minor by zero at $i$. Its image under $A$
+is supported at $i$ and annihilated by $P$, hence zero since $P_{ii}\ne0$.
+This kernel vector cannot be generated by the column $P_{\cdot i}$ alone.
+
+The three exact conclusions in \cm{DCon/Cases.lean} are
+\cm{exclude\_ICC1}, \cm{exclude\_IXC1} and \cm{exclude\_ICX2plus} in
+namespace \cm{Conduct}. All were rebuilt with Lean 4.33.1 and Mathlib
+\cm{0df444a}. Their only axioms are \cm{propext}, \cm{Classical.choice}
+and \cm{Quot.sound}. A separate integer regression test compared
+the table with characteristic polynomials of deleted graphs on 27,476
+connected labelled graphs through order six, covering 408,081 unordered
+distinct pairs and all ipso devices. No enumeration is needed in the proofs.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{fowler} P.~W. Fowler, M. Borg, B.~T. Pickup and I. Sciriha,
+\href{https://doi.org/10.1039/C9CP05792G}{Molecular graphs and molecular
+conduction: the $d$-omni-conductors}, \emph{Phys.\ Chem.\ Chem.\ Phys.}
+\textbf{22} (2020), 1349--1358. See especially Table~6.
+\bibitem{graphs} A. Birkinshaw, P.~W. Fowler, J. Goedgebeur and J. Jooken,
+\href{https://doi.org/10.46793/match.93-2.379B}{On graphs isomorphic with
+their conduction graph}, \emph{MATCH Commun.\ Math.\ Comput.\ Chem.}
+\textbf{93}, 379--413. See \href{https://arxiv.org/abs/2409.13518}{arXiv:2409.13518},
+\S3.1 for the count of classes.
+\end{thebibliography}
+\endgroup
+\end{document}
