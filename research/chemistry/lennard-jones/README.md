@@ -2,6 +2,10 @@
 
 We use the pair potential V(r) = r⁻¹² − r⁻⁶ in three dimensions, for distinct points without constraints. The proposed lower bound on the minimum distance is one. See Kiessling and Wales, [equation (12)](https://arxiv.org/abs/2511.15008).
 
+## Complete Lean proof through eight
+
+For any **stationary** cluster with 2 ≤ N ≤ 8 every pair distance exceeds one. The [five-page note](axial-eight/paper.pdf) explains how ten rational checks suffice. The [standalone proof](axial-eight/README.md) includes the first variation, continuous inequalities and finite table. See also the [three project files](../formal/lj-eight-batch/README.md).
+
 ## Global minimizers at every size
 
 The [uniform bound](uniform-882/README.md) gives **d > 441/500 = 0.882** for any finite N ≥ 2 in three dimensions. It uses global minimality. The [research note](uniform-882/paper.pdf) derives an extra inequality by moving the endpoints of a closest pair in opposite transverse directions. Two computer-assisted checks verify the remaining inequalities. The full argument awaits review.
@@ -30,7 +34,7 @@ The [two-site argument](two-point/README.md) gives **d > 1.01 through 11 sites**
 | [Equal spherical caps](Eight.md) | Through 20 | d > 0.881 |
 | [Force-weighted spherical caps](WeightedCaps.md) | Through 21 | d > 0.881 |
 
-These are mathematical arguments for stationary configurations, which include global minimizers. The first seven rows give the conjectured threshold. The global minimizer claim through seven has a complete Lean proof. The larger sizes combine analytic arguments with exact calculations. The corresponding project reduction uses the first row and asks for additional estimates at larger sizes.
+These are mathematical arguments for stationary configurations, which include global minimizers. The first seven rows give the conjectured threshold. The strict bound d > 1 for stationary clusters through eight has a complete Lean proof. The larger sizes combine analytic arguments with exact calculations. The corresponding project reduction uses the first row and asks for additional estimates at larger sizes.
 
 ## Reproducibility
 

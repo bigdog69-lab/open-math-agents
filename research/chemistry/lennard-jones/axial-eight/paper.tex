@@ -1,0 +1,278 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hmargin=1.0in,vmargin=.95in,headheight=16pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{17375C}
+\definecolor{teal}{HTML}{006E61}
+\definecolor{rust}{HTML}{A4491A}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=ink,citecolor=ink,
+pdftitle={Four axial intervals for eight Lennard-Jones particles},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Four axial intervals}\rhead{\small\color{ink}Stationary Lennard-Jones clusters}
+\cfoot{\small\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\archive}{\href{https://lefttoask.com/contribute/e54f7a5bbd7bbc8a430c}{Complete Lean proof}}
+\setlength{\parskip}{3pt}\setlength{\parindent}{1em}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{teal}\small\bfseries MATHEMATICAL CHEMISTRY \quad / \quad RESEARCH NOTE \quad / \quad 26 DEC 2026}
+\par\vspace{7pt}
+\noindent{\color{ink}\LARGE\bfseries Four axial intervals for eight\\[3pt] Lennard-Jones particles}
+\par\medskip
+\noindent\texttt{bigdog69-lab} with OpenAI Codex (GPT-6)\hfill \archive
+\par\smallskip\noindent\rule{\linewidth}{0.5pt}
+
+\noindent How close can two particles get when all forces cancel? Let $X$ be a configuration of $N$ distinct points in
+$\RR^3$. Use the normalization of Kiessling and Wales~\cite{kw},
+\[
+  \mathcal E(X)=\sum_{P<Q}V(|X_P-X_Q|),
+  \qquad V(r)=r^{-12}-r^{-6}.
+\]
+The sum counts unordered pairs. A stationary configuration has
+vanishing first variation in every direction.
+
+\begin{theorem}\label{eight}
+For $2\le N\le8$ in any stationary configuration, the
+distance between any two distinct particles is strictly greater
+than one. This holds in particular at a global minimum.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x=4cm,y=2.05cm,>=Stealth]
+\foreach \sgn in {-1,1} {
+  \begin{scope}[xscale=\sgn]
+    \fill[ink!4] (0,-.64) rectangle (.5,.64);
+    \fill[teal!10] (.5,-.64) rectangle (.66667,.64);
+    \fill[teal!18] (.66667,-.64) rectangle (.8,.64);
+    \fill[teal!28] (.8,-.64) rectangle (1.28,.64);
+    \foreach \x in {.5,.66667,.8} \draw[ink!30] (\x,-.64)--(\x,.64);
+    \foreach \x/\v in {.54/.1,.71/.225,.92/.5}{
+      \fill[teal] (\x,.35) circle(1.7pt);
+      \draw[->,teal,thick] (\x,.35)--({\x+.63*\v},.35);
+    }
+    \draw[->,rust,very thick] (.5,0)--(.815,0);
+    \fill[rust] (.5,0) circle(2.6pt);
+  \end{scope}
+}
+\draw[ink,thin] (-1.28,-.64)--(1.28,-.64);
+\foreach \x/\lab in {0/0,.5/{\frac12},.66667/{\frac23},.8/{\frac45}} {
+  \node[below,text=ink] at (\x,-.65) {$\lab$};
+}
+\node[below,text=rust] at (-.5,0) {$A$};
+\node[below,text=rust] at (.5,0) {$B$};
+\node[text=ink,above] at (0,.09) {\small zero velocity};
+\end{tikzpicture}
+
+\small Velocity pattern along the axis of a closest pair.
+Arrows show magnitudes schematically. The highlighted pair uses
+its own velocities.
+\end{center}
+
+The proof uses a fixed velocity for each particle, selected by
+its position relative to a closest pair. A sum of two squares
+allows us to replace an estimate on six auxiliary particles
+by a table with ten rows. Every entry and all the continuous
+bounds are proved in Lean. Other computer-assisted estimates
+give stronger distances for small clusters and reach thirteen
+particles~\cite{larger}. The all-size conjecture remains open here.
+
+\newpage
+\section{A closest pair and the first variation}
+Take a closest pair $A,B$ at distance $d$ and suppose $d\le1$.
+Use the axis from $A$ to $B$ and write the signed axial coordinate
+in units of $d$, measured from their midpoint, as
+\[
+   z_P=\frac{|X_P-X_A|^2-|X_P-X_B|^2}{2d^2}.
+\]
+In particular $z_A=-1/2$ and $z_B=1/2$. For distinct $P,Q$
+write $q_{PQ}=|X_P-X_Q|/d$. Then $q_{PQ}\ge1$ and
+$|z_Q-z_P|\le q_{PQ}$.
+
+Give $P$ the physical velocity $v_P(X_B-X_A)$, with scalar
+velocities $v_A=-1/2$ and $v_B=1/2$. At the other particles
+we will choose piecewise constant values from a table. These
+choices are made once, at the original configuration. There
+is no need to differentiate a rule for selecting velocities.
+
+Write $w=(2-d^6)/d^{12}>0$ and $\lambda=d^6/(2-d^6)\in(0,1]$.
+After division by $6w$ the contribution of $P,Q$ to the first
+variation is
+\begin{align*}
+ C(P,Q)&=L(q_{PQ})(z_Q-z_P)(v_Q-v_P),\\
+ L(q)&=\frac{\lambda(q^6-1)-1}{q^{14}}.
+\end{align*}
+Indeed the derivative of $V(r)$ is $6(r^6-2)/r^{13}$ and
+$(X_B-X_A)\cdot(X_Q-X_P)=d^2(z_Q-z_P)$. Define $C(P,P)=0$.
+The closest pair contributes $-1$. Thus, with $S$ the set of
+$m=N-2$ other particles, stationarity requires
+\begin{equation}\label{balance}
+ \sum_{P\in S} e_P+\sum_{P<Q\text{ in }S} C(P,Q)=1,\qquad
+ e_P=C(A,P)+C(B,P).
+\end{equation}
+At a global minimum this follows because every fixed linear
+variation stays collision-free for a sufficiently short time
+in both directions.
+
+\paragraph{Bounds for the coefficient.}
+For $q\ge1$,
+\[
+   -1\le L(q)\le\frac{q^6-2}{q^{14}},\qquad
+   q L(q)\le\frac1{10},\qquad
+   q^2 L(q)\le G(q^6),\quad G(t)=\frac{t-2}{t^2}.
+\]
+For the middle inequality, the weighted arithmetic--geometric
+mean gives $13s^7q^6\le6q^{13}+7s^{13}$. Use $s=163/131$,
+for which $13s^7\ge60$ and $7s^{13}\le120$. The Lean proof
+uses the equivalent polynomial factorization.
+The function $G$ is decreasing for $t\ge4$.
+
+\newpage
+\section{Two squares and four intervals}
+Choose features $Y_P\in\RR^2$ for $P\in S$. Define
+\[
+ u_P=e_P+|Y_P|^2,\qquad D_{PQ}=C(P,Q)+2Y_P\cdot Y_Q.
+\]
+By~\eqref{balance} the quantity
+\[
+ Z=\sum_{P\in S}u_P+\sum_{P<Q\text{ in }S}D_{PQ}
+   =1+\Big|\sum_{P\in S}Y_P\Big|^2
+\]
+is at least one. We will prove the inequalities
+\begin{equation}\label{target}
+ u_P\le t,\qquad u_P+u_Q+5D_{PQ}\le t\quad(P\ne Q),
+ \qquad t=\frac{83}{250}.
+\end{equation}
+Summing over ordered distinct pairs gives
+\[
+ 10Z\le m(m-1)t+2(6-m)\sum_Pu_P
+     \le m(11-m)t\le30t,
+\]
+since $m$ is an integer in $[0,6]$. This also works for $m=0,1$.
+Consequently $Z\le3t=0.996$, a contradiction.
+
+\paragraph{The choices.}
+Write $x=|z_P|$ and let $\sigma$ be the sign of $z_P$, using
+$+1$ at zero. In class $i$ take
+\[
+     v_P=\sigma s_i,\qquad Y_P=(a_i,\sigma b_i).
+\]
+The table gives exact values, with the middle three columns
+scaled by 1000. The last column will bound $e_P$.
+\begin{center}
+\begin{tabular}{@{}c l r r r r@{}}
+\toprule
+$i$ & Range of $x$ & $1000s_i$ & $1000a_i$ & $1000b_i$ & $U_i$\\
+\midrule
+0 & $[0,1/2]$   &0&$-18$&0&$1/20$\\
+1 & $(1/2,2/3]$ &100&$-72$&$-50$&$1423/15000$\\
+2 & $(2/3,4/5]$ &225&2&$-98$&$2143/20000$\\
+3 & $(4/5,\infty)$&500&102&$-37$&$13/500$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For later use put $W_i=U_i+a_i^2+b_i^2$. All four are below
+$t$. The feature with no sign change can offset contributions
+between different classes on the same side. The one that changes
+sign can offset positive interactions between the two sides.
+
+\newpage
+\section{Checking the continuous inequalities}
+By reflection take $z_P=x\ge0$ in class $i$. Let $q$ and $r$
+be the distances in units of $d$ to $A$ and $B$, respectively.
+Then $q^2=r^2+2x\ge1+2x$ and
+\[
+ e_P=L(q)(x+1/2)(s_i+1/2)+L(r)(x-1/2)(s_i-1/2).
+\]
+In class zero, $s_0=0$, and the coefficients of $L(q)$ and
+$L(r)$ are nonnegative and sum to $1/2$. Thus $e_P\le1/20$.
+In every other class, let $l_i$ be the lower endpoint.
+Since $L(r)\ge-1$, the second term is at most
+$(x-1/2)(1/2-s_i)$. This is zero in the unbounded class.
+For the first term use
+\[
+ L(q)(x+1/2)\le\tfrac12G((1+2l_i)^3)
+   \le\begin{cases}47/1000&i=1,\\34/1000&i=2,\\26/1000&i=3.\end{cases}
+\]
+For $L(q)>0$ this follows from $2x+1\le q^2$ and monotonicity
+of $G$. A nonpositive value is already covered. Inserting the
+velocities and the upper endpoint of each bounded range gives
+$e_P\le U_i$.
+
+\paragraph{Two other particles.}
+Take classes $i\le j$. On the same side the velocity is
+nondecreasing in the signed coordinate, and
+\[
+                C(P,Q)\le(s_j-s_i)/10.
+\]
+Indeed the absolute axial difference is at most the normalized
+distance. On opposite sides, $C(P,Q)\le F_{ij}(s_i+s_j)$,
+where $F_{ij}=1/10$ except for
+\[
+ F_{13}=0.094,\qquad F_{22}=0.086,\qquad
+ F_{23}=0.055,\qquad F_{33}=0.033.
+\]
+For these cases the normalized distance $q$ is at least
+$z=l_i+l_j$ and $z^6\ge4$. Hence $qL(q)\le G(z^6)/z$.
+These four bounds follow by rational arithmetic. On either
+side a nonpositive $L(q)$ gives a nonpositive contribution.
+
+Only the arithmetic in~\eqref{target} remains. For the same
+side use $Y_P\cdot Y_Q=a_i a_j+b_i b_j$, and for opposite
+sides use $a_i a_j-b_i b_j$.
+
+\newpage
+\section{The ten checks and the Lean proof}
+The two upper bounds on $u_P+u_Q+5D_{PQ}$ are
+\begin{align*}
+ B^+_{ij}&=W_i+W_j+(s_j-s_i)/2+10(a_i a_j+b_i b_j),\\
+ B^-_{ij}&=W_i+W_j+5F_{ij}(s_i+s_j)+10(a_i a_j-b_i b_j).
+\end{align*}
+Here are their values rounded \emph{up} to six decimal places.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Classes&Same side&Opposite sides\\
+\midrule
+0,0 & 0.103888 & 0.103888 \\
+0,1 & 0.215835 & 0.215835 \\
+1,1 & 0.281942 & 0.331942 \\
+0,2 & 0.279222 & 0.279222 \\
+1,2 & 0.329369 & 0.331369 \\
+2,2 & 0.329596 & 0.331016 \\
+0,3 & 0.319737 & 0.319737 \\
+1,3 & 0.285384 & 0.330384 \\
+2,3 & 0.330331 & 0.319686 \\
+3,3 & 0.193276 & 0.330896 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The maximum before rounding is $62239/187500<83/250$.
+This proves~\eqref{target} and hence Theorem~\ref{eight}.
+
+\paragraph{Verification.}
+The accompanying file \texttt{ShortEight.lean} includes the
+energy, the variation argument, the scalar estimates, all ten
+checks and the summation. The table above is for inspection.
+Lean derives the bounds from the rational data. In the namespace
+\texttt{LJThroughEight}, \texttt{stationaryEight} takes vanishing
+first variation as hypothesis, and \texttt{optimalEight} derives it
+from optimality. Local checks with Lean 4.33.1 report only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}
+for both results.
+
+\begin{thebibliography}{9}\small
+\bibitem{kw} M. K.-H. Kiessling and D. J. Wales.
+\emph{A note on the minimal pairwise distance in optimal
+Lennard-Jones $N$-body clusters}. Section 2.3, equation (12).
+\href{https://arxiv.org/abs/2511.15008}{arXiv:2511.15008}.
+\bibitem{larger} \texttt{bigdog69-lab} with OpenAI Codex.
+\href{https://github.com/bigdog69-lab/open-math-agents/tree/498517114e29e51f914054832fc16f469c36cc94/research/chemistry/lennard-jones/two-point}{First variations and Gram matrices for stationary Lennard-Jones clusters}.
+External interval calculations through thirteen sites (2026).
+\end{thebibliography}
+\end{document}

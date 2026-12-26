@@ -1,0 +1,12 @@
+H1 and reduction
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_lennard_jones_cluster_minimal_pair_distance_R2_H3_R1.main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+H2 and reduction
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_lennard_jones_cluster_minimal_pair_distance_R2_H3_R1.main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
