@@ -1,0 +1,289 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hmargin=.93in,vmargin=.87in,headheight=15pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{17375B}
+\definecolor{accent}{HTML}{006C60}
+\definecolor{warm}{HTML}{AA4219}
+\definecolor{muted}{HTML}{58728B}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink,
+pdftitle={One witness rules out three shared contacts},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Flatley and Theil, Conjecture 2.2}
+\rhead{\small\color{ink}A one-witness argument}
+\cfoot{\small\color{ink}\thepage}
+\newcommand{\archive}{\href{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/one-witness}{Proof files and replay}}
+\newcommand{\project}{\href{https://lefttosolve.com/chemistry/p/touching-close-packed-atoms-share-four-neighbours}{Left to Solve}}
+\newcommand{\up}[2]{\href{https://github.com/lefttosolve2/open-math-agents/pull/#1}{#2}}
+\newcommand{\heading}[1]{\par\noindent{\color{ink}\Large\bfseries #1}\par\smallskip}
+\newcommand{\subh}[1]{\par\medskip\noindent{\color{accent}\bfseries #1}\quad}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\source}{\href{https://arxiv.org/abs/1407.0692}{Flatley and Theil}}
+\setlength{\parskip}{3pt}\setlength{\parindent}{1em}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{accent}\small\bfseries SPHERE PACKING \quad / \quad PROOF NOTE \quad / \quad 26 DECEMBER 2026}
+\par\vspace{8pt}
+\noindent{\color{ink}\LARGE\bfseries One witness rules out three shared contacts}
+\par\medskip
+\noindent\texttt{bigdog69-lab} with OpenAI Codex \hfill \archive
+\par\smallskip\noindent\rule{\linewidth}{0.5pt}
+
+\noindent\textbf{Claim.} Let $Z\subset\rr^3$ have mutual distances at least one. Suppose two
+members touch at distance one and each has exactly twelve neighbours at distance
+one. They cannot have exactly three neighbours in common.
+
+\smallskip
+This is the final case in one route to Conjecture 2.2 of \source. The earlier cases
+with zero, one or two shared contacts have signed polynomial proofs on \project.
+Together these results give \textbf{at least four shared neighbours}. No density,
+periodicity or finiteness assumption on $Z$ enters the argument.
+
+\subh{Choose a single point on the other shell.}
+Translate the centres to $0$ and $u$ with $\|u\|=1$. Each shell has eleven further
+sites. A site common to both shells lies on the circle in the bisector plane.
+Call a site belonging to just one shell \emph{private}. Assuming exactly three
+common sites, there are eight private sites on each side. Choose a private site
+nearest the bisector among all sixteen. Exchange the centres if needed so that this
+witness is $u+v$ with $\|v\|=1$. Write $t=-v\cdot u$. The other ten sites on
+that shell can now be discarded as constraints from that side.
+
+\begin{center}
+\begin{tikzpicture}[scale=2.01,>=Stealth]
+ \fill[accent!7](-.5,0) circle(1);
+ \fill[ink!6](.5,0) circle(1);
+ \draw[accent,thick](-.5,0) circle(1);
+ \draw[ink,thick](.5,0) circle(1);
+ \draw[dashed,muted](0,-1.09)--(0,1.12);
+ \draw[ink,very thick,->](-.5,0)--(.5,0);
+ \draw[warm,very thick,->](.5,0)--(.25,.968246) node[midway,right]{$v$};
+ \draw[dotted,muted](.25,0)--(.25,.968246);
+ \draw[warm,<->](.25,-.16)--(.5,-.16) node[midway,below left=-1pt]{$t$};
+ \fill[ink](-.5,0) circle(1.4pt) node[below left]{$0$};
+ \fill[ink](.5,0) circle(1.4pt) node[right]{$u$};
+ \fill[warm](.25,.968246) circle(1.5pt) node[above right]{$u+v$};
+ \foreach \y in {-.8660254,.8660254} \fill[accent](0,\y) circle(1.45pt);
+ \draw[muted](-.03,-.8660254)--(-1.46,-.9) node[left,ink,font=\small]{common circle};
+ \draw[muted](.02,-.55)--(1.58,-.73) node[right,ink,font=\small]{bisector};
+\end{tikzpicture}
+\par\small{\color{muted}A section through the axis and the witness. The circle cuts the page at two points.}
+\end{center}
+
+\noindent Let $x$ run over the eleven sites of the first shell other than $u$, and set
+$r=x\cdot u$. Distinct sites $x,y$ satisfy $x\cdot y\le 1/2$. Also $r\le 1/2$, with
+equality at the three common sites, and $t<1/2$. On a private site $r\le t$ by the
+choice of witness. The last constraint comes from $\|x-(u+v)\|\ge1$. With $\perp$
+denoting projection off the axis, expansion gives
+\[
+                     x_\perp\cdot v_\perp\ \le\ (1-r)(1-t).
+\tag{1}
+\]
+These are precisely the two cases $t\le0$ and $0<t<1/2$ isolated by
+\up{377712}{\texttt{yizhizhangxiu}}. We give finite exclusion proofs for both.
+
+\subh{The bound is sharp.}
+In the face-centred cubic lattice, take the integer triples with even coordinate sum
+and divide by $\sqrt2$. The twelve nearest neighbours of the origin have unscaled
+coordinates given by permutations of $(\pm1,\pm1,0)$. The four that also touch
+$(1,1,0)$ are $(1,0,\pm1)$ and $(0,1,\pm1)$ in these coordinates.
+
+\newpage
+\heading{Turn the witness into a line}
+\noindent Take $S=1024$ and identify the transverse plane with $\rr^2$. Use the
+stereographic coordinate $X=Sx_\perp/(1-r)$, writing $X=p(\cos a,\sin a)$. In
+particular,
+\[
+    p=S\sqrt{\frac{1+r}{1-r}}\le S\sqrt3,\qquad
+    p=S\sqrt3\quad\text{exactly on the common circle}.
+\]
+An angle at $p=0$ can be chosen arbitrarily. For $t\le0$, all eight private points
+have $p\le S$. This case needs only pairwise separation. For $0<t<1/2$ let $s$
+be the direction of $v_\perp$ and set $w=S\sqrt{(1-t)/(1+t)}$. Equation (1)
+and the private-site bound $r\le t$ give
+\[
+       \boxed{\ p\cos(a-s)\le w\ \text{for every point},\qquad
+             qw\le S^2\ \text{for every private radius }q.\ }
+\tag{2}
+\]
+Thus \emph{one} large private radius creates an angular exclusion around $s$ for
+\emph{every} distant point, even a point on the common circle. Indeed $\|v_\perp\|=\sqrt{1-t^2}$
+and division of (1) by $(1-r)\|v_\perp\|/S$ gives the first inequality.
+The second follows from $q\le S\sqrt{(1+t)/(1-t)}$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.32,>=Stealth]
+ \begin{scope}
+ \clip (0,0) circle(1.95);
+ \fill[accent!9](-2,-2) rectangle (.872,2);
+ \fill[warm!11](.872,-2) rectangle (2,2);
+ \end{scope}
+ \draw[thick,ink](0,0) circle(1.95);
+ \draw[accent,dashed](0,0) circle(1.453);
+ \draw[warm,thick](.872,-1.97)--(.872,1.97);
+ \draw[muted,->](0,0)--(2.35,0) node[right]{$s$};
+ \draw[ink,thick,->](0,0)--(-.8,1.04) node[above left]{$X$};
+ \draw[ink,thick,->](0,0)--(.872,1.744);
+ \draw[ink,->](.67,0) arc (0:63.43:.67);
+ \node[ink] at (.4,.27){\small$\alpha$};
+ \draw[ink,<->](0,-.18)--(.872,-.18) node[midway,below]{$w$};
+ \fill[ink](0,0) circle(1.25pt);
+ \fill[warm](.872,1.744) circle(1.4pt);
+ \draw[accent,thick](-1.36,-.51)--(-2,-.85) node[left,font=\small]{private radius limit};
+ \draw[ink](-1.56,1.17)--(-2.1,1.38) node[left,font=\small]{common circle};
+ \draw[warm](1.29,-.65)--(2.23,-1.10) node[right,font=\small]{forbidden};
+\end{tikzpicture}
+\par\small{\color{muted}An illustration at $t=1/4$ with the marker pointing right.
+The common circle needs clearance $\alpha=\arccos(w/(S\sqrt3))$.}
+\end{center}
+
+\subh{The pair test.}
+Inverting the chart, $r=(p^2-S^2)/(p^2+S^2)$ and $x_\perp=2SX/(p^2+S^2)$.
+Substitute in $x\cdot y\le1/2$. With $c$ the cosine of the angle between radii
+$p,q$, a necessary condition is
+\[
+ F(p,q,c)=3S^2(p^2+q^2)-S^4-p^2q^2-8S^2pq\,c\ \ge\ 0 .
+\tag{3}
+\]
+\noindent To rule out a radial rectangle it suffices to test all four corners at a
+lower bound on $c$. Indeed $F$ decreases weakly in $c$. For fixed $q,c$ the
+quadratic in $p$ is convex when $q^2\le3S^2$. Otherwise it is concave with
+positive constant term, so any feasible $p$ makes the left endpoint feasible
+by concavity from zero. Apply the same argument in $q$. This handles rectangles
+extending slightly beyond the exact outer radius.
+\newpage
+\heading{From continuous angles to exact integers}
+\noindent Divide a turn into $T=131072$ equal parts of size $\delta=2\pi/T$. The cell
+of an angle $a\in(-\pi,\pi]$ is $\lfloor(\pi-a)/\delta\rfloor$. Order the eleven
+sites by cell number with ties allowed. Two angles with circular cell difference $d$
+have cosine at least $\cos(d\delta)-\delta$, since the difference of the two rounding
+errors has magnitude at most one tick. After a cyclic reordering, the angular origin
+can be shifted to restore this order. A reflected order works too.
+
+\subh{A lower bound without floating point.}
+Put $U=2^{48}$ and $[z]_+=\max(0,z)$. To evaluate the bound at a nonnegative
+integer $d$, start at
+\[
+ A_0=\left[U-1-\left\lfloor\frac{986961d^2}{6400000}\right\rfloor\right]_+,
+ \qquad
+ A_{i+1}=\left\lfloor\frac{[2A_i-U]_+^2}{U}\right\rfloor .
+\]
+The inequalities $\pi^2\le9.86961$ and $\cos x\ge1-x^2/2$ show that
+$A_0/U\le(1+\cos(d\delta/1024))/2$. Each iteration doubles the angle by
+$(1+\cos 2x)/2=\cos^2x$. Clipping a negative lower bound before squaring is
+safe. After ten iterations use
+\[
+ C(d)= 2[A_{10}-2^{33}]_+/U-1 .
+\]
+The subtraction allows for rounding, since $2^{34}/U=8/T>\delta$.
+Consequently $C(d)$ is a lower bound on the true cosine. This expression
+decreases weakly as $d$ increases.
+
+\subh{Two small tables.}
+Ordinary radial labels are $\lfloor p\rfloor$. The common circle lies in
+cell $1773$ and is distinguished by a separate tag $1774$ in the positive
+case. Replace the tag by $1773$ when testing a radius. A box restricts
+each of the eleven labels to an integer interval. The corresponding real
+radii are enclosed using the lower endpoint and the exclusive upper endpoint
+of the cell range.
+
+\begin{itemize}\setlength{\itemsep}{3pt}
+ \item A gap $g>0$ is certified for two intervals if all four corners fail (3)
+ at $c=C(g-1)$. Every directed gap between those sites must then be at least $g$ ticks.
+ \item For marker clearance take a lower radius bound $\ell$ for the first site.
+ Take $z=S$ or a larger lower bound for a definitely private radius, available
+ from any selected site $j$. By (2), $wz\le S^2$. If
+ $\ell z C(h-1)>S^2$ for $h>0$, the angular distance from the first site to
+ the marker must be at least $h$ ticks.
+\end{itemize}
+A zero entry is always valid. Lean proves the table rules and checks each entry.
+
+\subh{Why the search is exhaustive.}
+In the nonpositive case, the only possible labels are $0$ through $1024$
+and the common label $1773$. In the positive case all labels are possible.
+Choose the least cyclic word of common-site indicators over rotations and
+reversals. In the positive case break ties by the radial labels. This is a finite
+minimum, even if several sites have the same angular cell. There are ten possible
+indicator words up to these symmetries. The Lean proof works with interval
+comparisons directly, so the count of ten is unnecessary as a premise.
+
+To balance the file sizes, encode the indicators as base-four digits in cyclic order.
+The positive proof splits before values $1029,4113,4161$. Three of the resulting
+ranges split further using coarse radius bands. This gives nine positive files.
+One file handles the entire nonpositive case.
+
+\newpage
+\heading{How a box is eliminated}
+\noindent Each tree node subdivides one radial interval or gives an exclusion.
+An interval may span the impossible middle band in the nonpositive case, which
+can be skipped. Counts and bounds can rule out a box when the prescribed number of
+common sites, the symmetry convention or the assigned range cannot be met. Two further tests handle the geometry.
+
+\subh{Cycles.}
+Follow any subsequence of the sites in cyclic order, including its last step
+back to the start. Its directed angular increments sum to exactly $T$. If their
+gap bounds total more than $T$, the entire box fails.
+
+\subh{Paths.}
+Number a marker slot by the preceding site, taking the last site in a tie and
+wrapping around at the origin. For a forward path $i\leadsto k$ of length bound
+$L$, suppose the marker is on the complementary arc. Its clearances from $i$
+and $k$ must fit on that arc, so $L+h_i+h_k\le T$. Any strict violation forces
+the marker into a slot on the forward arc from $i$ to $k$, including slot $i$
+and excluding slot $k$. Intersect these slot sets. If none remain, the box fails.
+
+\subh{A worked exclusion.}
+In the first positive file, subproof \texttt{p36} contains a box with common
+sites $7,9,10$. Site $3$ has private label in $[1540,1774)$, so take $z=1540$.
+Every row below exceeds $131072$ ticks after adding its two clearances.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Path & $L$ & $h_i$ & $h_k$ & Total & Slots still possible\\
+\midrule
+$3,5,6,7,9,10$ & 84\,128&23\,213&24\,545&131\,886& $3$ through $9$\\
+$7,9,10,1,2,3$ & 94\,578&24\,545&23\,213&142\,336& $7,8,9$\\
+$9,10,1,2,5,6,7$ &102\,169&24\,545&24\,545&151\,259& $9$\\
+$10,1,2,5,6,7,9$ &102\,169&24\,545&24\,545&151\,259& $\varnothing$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\begin{minipage}[c]{.47\linewidth}\centering
+\begin{tikzpicture}[scale=.50]
+\foreach \i in {0,...,10}
+ \node[font=\small,text=muted] at (\i,1.05) {\i};
+\foreach \j in {0,1,2,3} {
+ \pgfmathtruncatemacro{\num}{\j+1}
+ \node[left,ink,font=\small] at (-.55,-\j) {\num};
+ \foreach \i in {0,...,10}\fill[muted!13,rounded corners=1pt] (\i-.41,-\j-.34) rectangle (\i+.41,-\j+.34);
+}
+\foreach \i in {3,...,9}\fill[accent,rounded corners=1pt](\i-.41,-.34) rectangle (\i+.41,.34);
+\foreach \i in {7,8,9}\fill[accent,rounded corners=1pt](\i-.41,-1.34) rectangle (\i+.41,-.66);
+\fill[accent,rounded corners=1pt](9-.41,-2.34)rectangle(9+.41,-1.66);
+\draw[very thick,warm](8.77,-3.23)--(9.23,-2.77) (8.77,-2.77)--(9.23,-3.23);
+\end{tikzpicture}
+\end{minipage}\hfill\begin{minipage}[c]{.50\linewidth}
+\small\color{muted}Each row keeps the green slots. The final path goes from site
+$10$ around to site $9$, ruling out exactly the last remaining slot. The replay
+prints this example directly from the data.
+\end{minipage}
+
+\subh{The complete count.}
+The certificates use 39,816 binary splits for $t\le0$ and 388,797 for $t>0$.
+Over the ten trees there are 361,960 cycle exclusions, 61,967 marker exclusions
+using 305,814 paths, and 4,696 exclusions by discrete bounds. This accounts for
+$428613+10$ leaves. Thus neither witness case is possible. \hfill$\square$
+
+\smallskip\noindent\small
+\textbf{Sources and checks.} The \archive\ include an integer audit in Python and
+a Lean assembly. It joins the \up{353457}{finite reduction by \texttt{nlhoahiep}},
+the first three cases by \texttt{mk1over137-source}, the
+\up{377712}{witness reduction by \texttt{yizhizhangxiu}} and the two exclusions
+here. We thank those contributors and \texttt{drdedge}, whose cap approach
+inspired the angular tests. The linked documentation records all dependencies.
+
+\end{document}

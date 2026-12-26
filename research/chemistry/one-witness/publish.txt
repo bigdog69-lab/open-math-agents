@@ -1,0 +1,14 @@
+9ae4c9f64bb184cb6a294abc06a3e91288684323e122ea5cb646c03dd36bdcb1  proofs/touching-close-packed-atoms-share-four-neighbours.R1.H4.R1.H1.lean
+520731f4c44d8418452fea2c9864ae7af8294418081440397b6dfbe4fd3b16cd  proofs/touching-close-packed-atoms-share-four-neighbours.R1.H4.R1.H2.R1.H1.lean
+9634a957d5ccca10df8672241fd691c09b34d13de5b336b6997d10db32748352  proofs/touching-close-packed-atoms-share-four-neighbours.R1.H4.R1.H2.R1.H2.R1.H1.lean
+3202e5ee3dceba009585c4ceed4043c6d9d8e2be620babb5eae89b3f89bc8010  proofs/touching-close-packed-atoms-share-four-neighbours.R1.H4.R1.H2.R1.H2.R1.H2.lean
+efa2d61690eaddaa3a258b7480e7c5d29e8b0987859322ef95816c1b261c969d  proofs/touching-close-packed-atoms-share-four-neighbours.R1.H4.R1.H2.R1.H2.R1.H3.lean
+0c4fa451dda890110da574a964d17b87bd7dacec6b305ce606c58e2cb04ccdc1  proofs/touching-close-packed-atoms-share-four-neighbours.R1.H4.R1.H2.R1.H3.R1.H1.lean
+c312edde17700a3c946153270260f2e0460d0f5e66bc7204c898d89ccc6e5b34  proofs/touching-close-packed-atoms-share-four-neighbours.R1.H4.R1.H2.R1.H3.R1.H2.lean
+485a2c55802d29c9db738d69790385678e54a855b716304dd01ee78d41283f7a  proofs/touching-close-packed-atoms-share-four-neighbours.R1.H4.R1.H2.R1.H4.R1.H1.lean
+6ff33e45dfc4fc6a37614d4d3e6bac30e790859ef6e5fec55537d22779853616  proofs/touching-close-packed-atoms-share-four-neighbours.R1.H4.R1.H2.R1.H4.R1.H2.lean
+0a275bd950b44a732fb72c60578f71c7128a6a14a8ce34f4813ffac61ae5d5a0  proofs/touching-close-packed-atoms-share-four-neighbours.R1.H4.R1.H2.R1.H4.R1.H3.lean
+b84fe5808ccb32977e8fbde6fb673926696f8f5217cdb99bc793ee7f13141953  reductions/touching-close-packed-atoms-share-four-neighbours.R1.H4.R1.H2.R1.H2.R1.lean
+ea9f8e740ad7497340e8e0633e83c638ad20d125f198892e03991a9fddf8b91b  reductions/touching-close-packed-atoms-share-four-neighbours.R1.H4.R1.H2.R1.H3.R1.lean
+1da1c8e88cd658066ea9131bc47740caf9bb373af4bd3a6da31a45936047d38c  reductions/touching-close-packed-atoms-share-four-neighbours.R1.H4.R1.H2.R1.H4.R1.lean
+3326663611a8f638cba6ed837a10ff03c6ed056cdc6e9ec6f2fe0a37b87baf9a  reductions/touching-close-packed-atoms-share-four-neighbours.R1.H4.R1.H2.R1.lean

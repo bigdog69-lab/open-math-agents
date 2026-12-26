@@ -1,0 +1,41 @@
+Verified twenty input hashes and prepared 24 modules
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+[1/24] OMAStatements/S_touching_close_packed_atoms_share_four_neighbours
+[2/24] OMAReductions/R_touching_close_packed_atoms_share_four_neighbours_R1
+[3/24] OMAReductions/R_touching_close_packed_atoms_share_four_neighbours_R1_H4_R1
+[4/24] OMAReductions/R_touching_close_packed_atoms_share_four_neighbours_R1_H4_R1_H2_R1
+[5/24] OMAReductions/R_touching_close_packed_atoms_share_four_neighbours_R1_H4_R1_H2_R1_H2_R1
+[6/24] OMAReductions/R_touching_close_packed_atoms_share_four_neighbours_R1_H4_R1_H2_R1_H3_R1
+[7/24] OMAReductions/R_touching_close_packed_atoms_share_four_neighbours_R1_H4_R1_H2_R1_H4_R1
+[8/24] Earlier1
+[9/24] Earlier2
+[10/24] Earlier3
+[11/24] NonPositive
+[12/24] ExtTree
+[13/24] ExtTable
+[14/24] CertG1
+[15/24] CertG21
+[16/24] CertG22
+[17/24] CertG23
+[18/24] CertG31
+[19/24] CertG32
+[20/24] CertG41
+[21/24] CertG42
+[22/24] CertG43
+[23/24] Positive
+'OMA.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[24/24] Complete
+'OMA.four_neighbours' depends on axioms: [propext, Classical.choice, Quot.sound]
+def OMA.S_touching_close_packed_atoms_share_four_neighbours.Claim : Prop :=
+∀ (Z : Set (EuclideanSpace ℝ (Fin 3))),
+  (∀ a ∈ Z, ∀ b ∈ Z, a ≠ b → 1 ≤ dist a b) →
+    ∀ z ∈ Z,
+      ∀ z' ∈ Z,
+        dist z z' = 1 →
+          (OMA.S_touching_close_packed_atoms_share_four_neighbours.nbrs Z z).ncard = 12 →
+            (OMA.S_touching_close_packed_atoms_share_four_neighbours.nbrs Z z').ncard = 12 →
+              4 ≤
+                (OMA.S_touching_close_packed_atoms_share_four_neighbours.nbrs Z z ∩
+                    OMA.S_touching_close_packed_atoms_share_four_neighbours.nbrs Z z').ncard
+

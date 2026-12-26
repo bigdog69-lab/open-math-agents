@@ -1,0 +1,18 @@
+H1                  splits=39816 cycles=39656 marker=0 paths=0 rank/count=161
+Worked example, half-open radial labels [(168, 380), (756, 900), (630, 900), (1540, 1774), (168, 380), (756, 900), (380, 630), (1774, 1775), (0, 1774), (1774, 1775), (1774, 1775)]
+   [3, 5, 6, 7, 9, 10] 84128 23213 24545 [3, 4, 5, 6, 7, 8, 9]
+   [7, 9, 10, 1, 2, 3] 94578 24545 23213 [7, 8, 9]
+   [9, 10, 1, 2, 5, 6, 7] 102169 24545 24545 [9]
+   [10, 1, 2, 5, 6, 7, 9] 102169 24545 24545 []
+H2.R1.H1            splits=44328 cycles=36673 marker=6932 paths=35000 rank/count=724
+H2.R1.H2.R1.H1      splits=46849 cycles=40270 marker=6515 paths=32070 rank/count=65
+H2.R1.H2.R1.H2      splits=35006 cycles=25518 marker=9404 paths=46667 rank/count=85
+H2.R1.H2.R1.H3      splits=43652 cycles=35778 marker=7256 paths=36004 rank/count=619
+H2.R1.H3.R1.H1      splits=39456 cycles=33981 marker=5456 paths=26416 rank/count=20
+H2.R1.H3.R1.H2      splits=37014 cycles=31016 marker=5978 paths=29767 rank/count=21
+H2.R1.H4.R1.H1      splits=47463 cycles=39704 marker=6823 paths=32706 rank/count=937
+H2.R1.H4.R1.H2      splits=48814 cycles=41643 marker=6492 paths=31862 rank/count=680
+H2.R1.H4.R1.H3      splits=46215 cycles=37721 marker=7111 paths=35322 rank/count=1384
+Positive case {'rank/count': 4535, 'splits': 388797, 'cycles': 322304, 'paths': 305814, 'marker': 61967}
+Both cases {'rank/count': 4696, 'splits': 428613, 'cycles': 361960, 'paths': 305814, 'marker': 61967}
+All integer certificates passed.

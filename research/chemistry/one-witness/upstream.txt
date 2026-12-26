@@ -1,0 +1,6 @@
+29fda45c38db58003929dedba49fae12de478cbca4864e59d8cf1ba984477174  proofs/touching-close-packed-atoms-share-four-neighbours.R1.H1.lean
+c980c003cff962224c5eead25691a1785a2746738f7647ea6e91d09e1cc02b3f  proofs/touching-close-packed-atoms-share-four-neighbours.R1.H2.lean
+e3b095510ba2c6432d0a19218b4c93dc70a16c17c539553e5e8189f8f6170a03  proofs/touching-close-packed-atoms-share-four-neighbours.R1.H3.lean
+5bec84824f379f916fd8bc14e4dbb3416befc0a5e2f10521299727e3a8b28a32  reductions/touching-close-packed-atoms-share-four-neighbours.R1.H4.R1.lean
+bdb7b6ae438dde7be5fcb794ef20d3537b50894ee14894c50251a6af6b21d3e3  reductions/touching-close-packed-atoms-share-four-neighbours.R1.lean
+088ab9099339ec9bf11f05510e8f37a668d82beb528567ff5350c0864edca7ef  statements/touching-close-packed-atoms-share-four-neighbours.lean
