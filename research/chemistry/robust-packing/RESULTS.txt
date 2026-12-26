@@ -1,0 +1,34 @@
+Local exclusions from the release driver, native 64-bit build
+Geometry and incidence inequalities verified.
+Positive checks on eleven directions 432
+test 3 words 333990 coarse 59704 kept 255 widths 98030
+test 6 words 651240 coarse 92145 kept 130 widths 39763
+test 9 words 492160 coarse 53962 kept 178 widths 55215
+partners 2099200 coarse 509851 remain 0
+masks 3 boxes 255 assignments 1461 nodes 3071 peak 75
+masks 6 boxes 130 assignments 6776 nodes 8602 peak 73
+masks 9 boxes 178 assignments 17436 nodes 79796 peak 1803
+rings words 1032192 coarse 10158 kept 1608 assignments 16080 nodes 16080 peak 1
+All local direction and missing bond checks passed.
+
+Two-centre controls and one-side covers from the clean build
+FCC and HCP controls passed: 384 feasible boxes and 384 collisions
+Verified one side 10 53764 17839 1483 2b25c54caf509879095bd6b0b4c99bca9fcca2fe96a039193edb1a2e1a22e1dc
+Verified one side 11 192700 35535 196 fc67bca40b203d8bb519faf0c0b21868cc47d7eab888d92035efbeb10bcf64f0
+Verified one side 12 704370 55462 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+Verified one side 8 4435 2814 1852 583bf33e36e90ef9e97c209aceaff818e0e0666b193b9658ac6d700d132fafa2
+Verified one side 9 15084 7423 2816 9bb3fa8851518d3da9727192292cc91163834efc1078b3858281146378a9a139
+mesh 4 ticks 262144 maximum bond 1001 unit 1000 radial point pairs 99235
+
+Two-centre search, final counters from the exhaustive runs
+The first split ran in one part and the second in three parts.
+The replay driver checks totals independently of job count.
+side 11 from 0 through 195 stride 1 offset 0 count 725984 angular 55405 nodes 384258 worst 1063 unresolved 0
+Split 11 + 8 totals 725984 55405 384258 1063
+side 10 from 0 through 1482 stride 3 offset 0 count 2784086 angular 748613 nodes 4608062 worst 644 unresolved 0
+side 10 from 0 through 1482 stride 3 offset 1 count 2784085 angular 748966 nodes 4608361 worst 490 unresolved 0
+side 10 from 0 through 1482 stride 3 offset 2 count 2784085 angular 748460 nodes 4606560 worst 508 unresolved 0
+Split 10 + 9 totals 8352256 2246039 13822983 644
+
+Periodic example, integer minimum-image distances
+500 sites, 2999 bonds, 2 deficient, 4 irregular full.

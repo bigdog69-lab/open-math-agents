@@ -1,0 +1,896 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hmargin=1.0in,vmargin=.95in,headheight=16pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{17375C}
+\definecolor{teal}{HTML}{006E61}
+\definecolor{rust}{HTML}{A4491A}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=ink,citecolor=ink,
+pdftitle={Robust double kissing and the number of irregular sites},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Robust double kissing}
+\rhead{\small\color{ink}The number of irregular sites}
+\cfoot{\small\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\archive}{\href{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/robust-packing}{Source and verification}}
+\setlength{\parskip}{3pt}\setlength{\parindent}{1em}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{teal}\small\bfseries DISCRETE GEOMETRY \quad / \quad RESEARCH NOTE \quad / \quad 26 DECEMBER 2026}
+\par\vspace{7pt}
+\noindent{\color{ink}\LARGE\bfseries Robust double kissing and the number\\[3pt] of irregular sites}
+\par\medskip
+\noindent\texttt{bigdog69-lab} with OpenAI Codex (GPT-6)\hfill \archive
+\par\smallskip\noindent\rule{\linewidth}{0.5pt}
+
+\noindent Place $n$ points in $\RR^3$ at mutual distances at least one.
+Count a \emph{bond} for every pair at distance at most $R=1.001$.
+Write $N(p)$ for the neighbours of $p$. Its \emph{shell} is the
+graph induced on $N(p)$. The count $e$ of bonds in the whole cluster
+gives the deficit $D=6n-e$.
+
+\begin{theorem}[Two centres]\label{two}
+For every bond $pq$,
+\[
+  \big|(N(p)\cup N(q))\setminus\{p,q\}\big|\le 18.
+\]
+The constant is sharp, even for unit bonds.
+\end{theorem}
+
+\begin{theorem}[Irregular sites]\label{irreg}
+All but at most $7D$ sites have twelve neighbours with exactly
+24 bonds among them. At each such regular site the shell is
+face-centred cubic (FCC) or hexagonal close-packed (HCP).
+After centring, one rotation and a matching, the maximum distance
+from the ideal unit positions is below $0.05$ for FCC and $0.07$
+for HCP. The coefficient $7$ in this counting result cannot be
+lowered below $6$.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x=1.06cm,y=1cm]
+\draw[ink!25,line width=2pt] (0,0)--(10,0);
+\draw[teal,line width=4pt] (1,0)--(2.25,0);
+\foreach \x/\q in {1/6,2.25/7,9.75/13}{
+  \fill[ink] (\x,0) circle (2.8pt);
+  \node[above=2pt,text=ink] at (\x,0) {\bfseries \q};
+}
+\node[below=4pt,anchor=north east,text=ink,font=\footnotesize] at (1.47,0) {Examples};
+\node[below=4pt,anchor=north west,text=teal,font=\footnotesize] at (1.95,0) {New upper bound};
+\node[below=4pt,anchor=north east,text=ink,font=\footnotesize] at (10.42,0) {Earlier bound};
+\end{tikzpicture}
+
+\small Range of the best universal coefficient for the irregular sites.
+\end{center}
+
+Theorem~\ref{two} extends the double kissing problem of
+Theil~\cite{theil} to a band of bond lengths, increasing the tolerance in~\cite{earlier} from $10^{-7}$ to $10^{-3}$. It implies the
+four-common-neighbours assertion of Flatley and Theil~\cite{ft}
+when both sites have twelve neighbours. Theorem~\ref{irreg}
+counts exceptions to a \emph{local} statement. Shells can differ
+in orientation and stacking across the cluster.
+
+This note gives computer-assisted proofs for independent review.
+Sections~\ref{grid}--\ref{last} describe the finite calculations.
+The geometry uses two earlier bounds stated on the next page.
+
+\newpage
+\section{Counting from a pair of centres}
+Write $d_p=12-|N(p)|$. A site with $d_p=0$ is \emph{full}, and
+one with $d_p>0$ is \emph{deficient}. We use the following inputs
+from companion notes. They have the same minimum separation and $R$.
+
+\begin{itemize}
+\item \emph{Covering}~\cite{local}. Twelve neighbours leave no room
+for another site at distance at most $1.306$ from the centre.
+In particular, $d_p\ge0$. Equivalently, any site distinct from a
+full site and unbonded to it is at distance greater than $1.306$.
+\item \emph{Shell bounds}~\cite{shell}. Among any eleven neighbours
+there are at most twenty bonds. Among twelve there are at most 24.
+At 24 the graph and position conclusions of Theorem~\ref{irreg}
+hold. This applies regardless of the degrees outside the shell.
+\end{itemize}
+
+For clarity, the ideal shells consist of a unit equatorial hexagon
+at multiples of $60^\circ$ and two horizontal triangles at heights
+$\pm\sqrt{2/3}$ and radius $1/\sqrt3$. The top triangle has azimuths
+$30^\circ,150^\circ,270^\circ$. Use the same angles below for HCP,
+or add $60^\circ$ for FCC.
+
+\paragraph{Degrees inside a shell.}
+Theorem~\ref{two} follows from the two-centre calculation in
+Section~\ref{joint}, independently of the count of irregular
+sites. Inclusion--exclusion at any bond gives
+\begin{equation}\label{common}
+ |N(p)\cap N(q)|\ge |N(p)|+|N(q)|-20=4-d_p-d_q.
+\end{equation}
+In particular a neighbour $q$ of a full site $p$ has degree at
+least $4-d_q$ in the shell at $p$. If that shell has at most 23
+bonds, it has at least two deficient vertices. Indeed, if eleven
+vertices were full, their degree sum in the shell would be at
+least 44. The sum counts at most 23 edges once and at most
+twenty a second time.
+
+\paragraph{Equality in Theorem~\ref{two}.}
+Take the lattice of integer triples with even coordinate sum,
+divided by $\sqrt2$. Its shortest vectors are the twelve signed
+permutations of $(1,1,0)/\sqrt2$. The bond in direction $(1,1,0)$
+has as common neighbours the four vectors proportional to
+$(1,0,\pm1)$ and $(0,1,\pm1)$ in these units. Thus the two centres
+have exactly eighteen other neighbours in their union. The finite
+set of those points and the centres suffices.
+
+\paragraph{Plan for the second theorem.}
+There are $2D=\sum_p d_p$ missing incidences. To count irregular
+full sites efficiently, we look for a pair in their shell that is
+just too long to be a bond. Such pairs have very restricted overlap.
+
+\newpage
+\section{Short gaps and a ring of five}\label{ring}
+Call $pq$ a \emph{short gap} if $R<|p-q|\le1.12$. Both endpoints
+are deficient by covering. The next two facts control how often a
+site of deficit one can occur in these gaps.
+
+\begin{lemma}\label{one}
+A site of deficit one has at most one short-gap partner.
+\end{lemma}
+\begin{proof}
+Use the eleven bond directions and two proposed additional directions.
+The exclusion on these thirteen unit vectors is in Section~\ref{extra}.
+\end{proof}
+
+\begin{lemma}\label{five}
+A short gap has at most five full common neighbours. If it has
+five, its length lies strictly between $1.048$ and $1.056$.
+An endpoint of deficit one then has at most eight full neighbours
+in total.
+\end{lemma}
+\begin{proof}
+Write $d=|p-q|$ and use the line $pq$ as axis. For a common neighbour
+at distances $a,b$ from $p,q$, the absolute height above the
+midplane is bounded by $(R^2-1)/(2d)<\epsilon=0.001001$. Its
+squared distance to the axis is
+\[
+ \rho^2=a^2-\frac{(d^2+a^2-b^2)^2}{4d^2}.
+\]
+This expression increases in each of $a^2,b^2$, since
+$|a^2-b^2|<d^2$. Hence $1-d^2/4\le\rho^2\le R^2-d^2/4$ and
+$0.827<\rho<0.868$. At angular separation $\alpha$, the squared
+distance of two neighbours is at most
+\[
+ (2\epsilon)^2+(0.868-0.827)^2+2(0.868)^2(1-\cos\alpha).
+\]
+This is less than one at $70^\circ$, and less than $1.306^2$ at
+$80^\circ$. Thus successive gaps exceed $70^\circ$. If there
+are five full common neighbours, all gaps are below $80^\circ$
+and consecutive sites are bonded by covering. Nonconsecutive
+sites are more than $R$ apart since the smaller angle exceeds
+$140^\circ$.
+
+Some gap is at least $72^\circ$ and some at most $72^\circ$.
+The radii differ by at most $(R^2-1)/(2\cdot0.827)<0.002$.
+The two gaps therefore give respectively
+\begin{align*}
+ R^2 &\ge 2(1-d^2/4)(1-\cos72^\circ),\\
+ 1 &\le (2\epsilon)^2+0.002^2+2(R^2-d^2/4)(1-\cos72^\circ).
+\end{align*}
+Using $0.309<\cos72^\circ<0.3091$ gives the claimed range.
+The exclusion of four further full neighbours at a deficit-one
+endpoint is given in Section~\ref{extra}.
+\end{proof}
+
+\newpage
+\section{Finding a gap in an irregular shell}\label{finding}
+Fix a full site $x$ with $m\le23$ bonds in its shell. We know that
+at least two neighbours are deficient. Let $k$ be their number.
+
+\begin{lemma}\label{find}
+Suppose all deficient neighbours have deficit one.
+If $k\le9$ there is a short gap in the shell.
+If $k\le3$ there is one of length at most $1.042$.
+There is also a short gap if one neighbour has deficit two,
+the other deficient neighbours have deficit one and $k\le6$.
+\end{lemma}
+
+\begin{proof}
+Normalize the vectors from $x$ to its neighbours. At radii $a,b$
+and mutual distance $s$, their dot product is
+\[
+       1-\frac{s^2-(a-b)^2}{2ab}.
+\]
+On bonds it lies between $l=0.4989$ and $h=0.501$. The upper
+bound $h$ holds for every pair. On nonbonds one endpoint of
+which is full it is below $0.149$. In the absence of short gaps
+it is below $0.375$ on every nonbond.
+
+The shell degree is at most five. Indeed, project the neighbours
+of a shell vertex around its direction. If their dot products
+with this direction are $a',b'$ and with one another $g$, the
+cosine of the azimuthal separation is
+\[
+   \frac{g-a'b'}{\sqrt{1-(a')^2}\sqrt{1-(b')^2}}
+    \le \frac{h-l^2}{1-h^2}<0.342<\cos70^\circ.
+\]
+Five neighbours require successive gaps below $80^\circ$.
+This gives $g>l^2+(1-h^2)\cos80^\circ>0.375$ for consecutive
+ones. If there is no short gap these are bonds, giving cosine
+at least $(l-h^2)/(1-l^2)>\cos71^\circ$. Five angles below
+$71^\circ$ cannot give a full turn. Thus in that case the
+maximum degree is four.
+
+For the sharper assertion with $k\le3$, suppose every nonbond
+is longer than $1.042$. Every shell vertex has degree at least
+three by~\eqref{common}, and every full vertex at least four.
+Hence $2m\ge48-k$, so $m=23$. Some vertex $p$ has degree three
+and is deficient. Removing $p$ leaves twenty edges.
+
+For the other assertions suppose there is no short gap. If
+there is a degree-two vertex, take it as $p$. It must have
+deficit two, and $2m\ge47-k\ge41$. Otherwise there is a vertex
+$p$ of degree three, necessarily deficient, and
+$2m\ge48-k\ge39$.
+
+\newpage
+These alternatives give the following three tests. The label
+bounds the number of deficient vertices, including $p$.
+The edge counts refer to the eleven remaining vertices.
+\begin{center}
+\begin{tabular}{@{}crrrl@{}}
+\toprule
+Label & Degree of $p$ & Edges left & Max.\ degree & Assumed absent \\
+\midrule
+3 &3&20&5& Gap up to $1.042$\\
+6 &2&19--20&4& Gap up to $1.12$\\
+9 &3&17--20&4& Gap up to $1.12$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All other vertices have degree at least three in the original
+shell. The upper bound of twenty edges follows from~\cite{shell}.
+Each test gives an empty set by the finite exclusions detailed
+in Section~\ref{last}. This proves the lemma.
+\end{proof}
+
+\section{Paying for the irregular sites}\label{cost}
+We now prove Theorem~\ref{irreg}. Assign one unit of cost for
+each irregular full site $x$ to its deficient neighbours. The
+budget for a site $p$ of deficit $d_p>0$ is $7d_p/2-1$. The
+additional unit for $p$ itself will be counted at the end.
+
+\paragraph{Base amounts.}
+If a neighbour has deficit at least three, assign the entire unit
+to one such neighbour. Otherwise assign a base amount $3/5$ to
+each neighbour of deficit two. For a neighbour $p$ of deficit
+one, let $t$ count its own deficient neighbours in the whole
+configuration. Give it the base amount
+\[
+ b(t)=\max\left\{\frac{1}{14},\frac{4+\min(t,4)}{60}\right\}.
+\]
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$t$ & 0 & 1 & 2 & 3 & 4 or more\\
+\midrule
+Base amount & $1/14$ & $1/12$ & $1/10$ & $7/60$ & $2/15$\\
+\bottomrule
+\end{tabular}
+\end{center}
+If the amounts cover the unit, we can reduce them to total one.
+If they do not, either all $k$ deficient neighbours have deficit
+one or there is one neighbour of deficit two and at most five
+others of deficit one. In the latter case
+Lemma~\ref{find} gives a short gap.
+
+If all have deficit one and $k\ge10$, absence of a short gap
+would imply maximum degree four inside the shell. At least $3k$
+edge incidences start at deficient neighbours, and at most
+$4(12-k)$ run to full ones. Hence
+\[
+ \sum_{\text{deficient }p\in N(x)} \min(t_p,4)\ \ge\ 7k-48 .
+\]
+The base total is then at least $(11k-48)/60>1$. Thus insufficient
+base amounts always give a short gap, using Lemma~\ref{find}
+for the remaining cases.
+
+\newpage
+\paragraph{Final charges.}
+Choose one short gap. If all deficient neighbours have deficit
+one and $k\le3$, choose a gap of length at most $1.042$.
+Keep the base amounts for all sites except the deficit-one
+endpoints of the chosen gap. Divide what remains equally among
+those endpoints, replacing their base amounts.
+\begin{center}
+\begin{tikzpicture}[x=1.06cm,y=1cm,>=Stealth]
+\foreach \x/\v/\w/\c in {0/1/1/teal,6/1/2/rust}{
+\begin{scope}[xshift=\x cm]
+  \draw[thick,\c,dashed] (-1.5,0)--(1.5,0);
+  \draw[->,thick,ink] (-.12,1.62)--(-1.37,.18);
+  \draw[->,thick,ink] (.12,1.62)--(1.37,.18);
+  \node[circle,fill=ink,text=white,inner sep=3pt] at (0,1.72) {$x$};
+  \node[circle,fill=teal,text=white,inner sep=3pt] at (-1.5,0) {$\v$};
+  \node[circle,fill=\c,text=white,inner sep=3pt] at (1.5,0) {$\w$};
+  \node[below,text=ink,font=\small] at (-1.5,-.23) {\ifnum\w=1 $\le 1/2$\else $\le 2/5$\fi};
+  \node[below,text=ink,font=\small] at (1.5,-.23) {\ifnum\w=1 $\le 1/2$\else $3/5$\fi};
+\end{scope}}
+\end{tikzpicture}
+
+\small The dashed segment is the chosen gap. Circles show deficits.
+Numbers below them give the charges from $x$.
+\end{center}
+
+Each chosen endpoint of deficit one pays at most $1/2$. For a
+gap longer than $1.042$ its charge is at most $3/7$. Indeed,
+with a deficit-two endpoint it pays at most $2/5$. With two
+deficit-one endpoints, either a deficit-two neighbour receives
+$3/5$ or at least two other neighbours each receive at least
+$1/14$. This gives the bound $(1-2/14)/2$.
+
+\paragraph{Budget verification.}
+A site of deficit one can be charged as a chosen endpoint only
+with the same partner, by Lemma~\ref{one}. Let $c$ be the number
+of these charges. There are at most $11-t$ full neighbours.
+For $c\le4$ the cost is at most
+\[
+ (11-t-c)b(t)+c/2\ \le\ 5/2.
+\]
+To see this, for $t=0,1,2,3$ substitute $c=4$. For $t\ge4$ use
+$11-t\le7$ and $b(t)=2/15$. The only remaining possibility is
+$c=5$. Lemma~\ref{five} gives $t\ge3$ and the stronger per-charge
+bound applies. This gives
+\[
+ (11-t-5)b(t)+15/7\ \le\ 3\cdot7/60+15/7<5/2,
+\]
+where $t\ge4$ gives an even smaller first term.
+
+A site of deficit two pays at most $10\cdot3/5=6$. A site of
+deficit $d\ge3$ pays at most $12-d\le7d/2-1$. This verifies
+every budget. Adding one for each deficient site gives at most
+$\sum_p 7d_p/2=7D$ irregular sites.
+
+\newpage
+\section{Why the coefficient is at least six}
+This example completes the other direction of Theorem~\ref{irreg}.
+Use the FCC lattice of page 2, dilated to nearest distance
+$1.0005$. Take a cube of side $L$ and retain the lattice sites
+inside it. Only sites within a fixed distance of the boundary
+can have incomplete shells, so the original deficit is $O(L^2)$.
+
+Choose a periodic family of bonds parallel to $(1,1,0)$,
+well inside the cube and far enough apart to have disjoint
+two-step neighbourhoods. For example, before scaling and division
+by $\sqrt2$, take starting triples in $10\mathbb Z^3$ at distance
+at least ten from the boundary in those coordinates. There are
+$k=\Theta(L^3)$ chosen bonds. Move both endpoints of each away
+from one another along their line by $0.0003$ in physical units.
+
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=1.05cm,>=Stealth]
+\coordinate (a) at (-1.32,0);
+\coordinate (b) at (1.32,0);
+\foreach \angle/\dash in {20/solid,110/solid,200/dashed,290/solid} {
+  \coordinate (v) at ({.43*cos(\angle)},{1.95*sin(\angle)});
+  \draw[teal!80,\dash] (a)--(v)--(b);
+  \fill[teal] (v) circle(3pt);
+}
+\draw[thick,rust,dashed] (a)--(b);
+\draw[->,rust,very thick] (a)--(-2.2,0);
+\draw[->,rust,very thick] (b)--(2.2,0);
+\foreach \p in {a,b} \fill[ink] (\p) circle(4pt);
+\node[text=ink,above] at (-1.45,.2) {$p$};
+\node[text=ink,above] at (1.45,.2) {$q$};
+\node[text=teal,align=left,font=\small] at (2.94,1.25) {Four common\\neighbours};
+\draw[teal!60] (.51,.72)--(1.9,1.3);
+\end{tikzpicture}
+
+\small One removed bond affects both endpoints and the shells
+of the four common neighbours. Only the incidences used in the
+count are shown. Displacements are exaggerated.
+\end{center}
+
+The chosen distance becomes $1.0011$. Every other original
+bond has at most one moved endpoint, so its distance stays in
+$[1.0002,1.0008]$. Every original nonbond stays at distance at
+least $1.0005\sqrt2-0.0006>R$. The minimum spacing is respected
+and precisely $k$ bonds disappear.
+
+Each moved endpoint is now deficient. Each of the four common
+neighbours stays full but loses one of the 24 edges inside its
+shell. Thus there are at least $6k$ irregular sites for deficit
+$k+O(L^2)$. The ratio has lower limit at least six. Improving
+the upper bound to six would require a count that spends at most
+two additional units on average per site of deficit one, after
+allowing for the site itself.
+
+\paragraph{Exact check of the periodic interior.}
+In units of $1/(10000\sqrt2)$, use $10005$ times the integer
+triples, with displacements $\pm(3,3,0)$ for the selected sites.
+The script \texttt{example.py} counts 500 sites, 2999 bonds,
+two deficient sites and four irregular full sites per period.
+Minimum-image distances suffice since a triangle of bonds cannot
+wind around a period of length greater than $3R$.
+
+\newpage
+\section{A finite cover of continuous directions}\label{grid}
+Here we describe the calculations used in the preceding proofs.
+There are no choices of floating point coordinates in the exclusions.
+The local checks use the same method as the joint calculation,
+with extra constraints on which pairs may be bonds.
+
+\paragraph{Latitude.}
+Write a unit vector, using a chosen axis and a unit transverse
+vector $u$ of longitude $\theta$, as
+\[
+ (B/A,(Z/A)u),\qquad A=1+p^2,\quad B=1-p^2,\quad Z=2p .
+\]
+The grid variable is $i=256p$. All intervals in $i$ are closed.
+In tests with a marked pole we use its \emph{opposite} as axis.
+The dot product with the pole is then
+\[
+ H(i)=\frac{i^2-256^2}{i^2+256^2}.
+\]
+The Python grids equivalently use parameter $4i$ with scale $1024$.
+A direction on the axis can be given any longitude.
+
+\paragraph{Longitude.}
+Divide a turn into $T=262144$ ticks and label a longitude by
+flooring it in these units. Use lifts by whole turns when needed.
+If two labels have circular distance $k\le T/2$, their true
+separation is at most $(k+1)$ ticks and at least $(k-1)$ ticks.
+A pair test has the form
+\[
+                 n\ge d\cos(\theta-\phi),\qquad d\ge0.
+\]
+At grid endpoints we clear denominators and use integer $n,d$.
+If $n\ge d$ the least label gap is bounded below by zero. If
+$n<-d$ the pair is impossible. Otherwise $d>0$.
+
+Use a nondecreasing table $N_k$ with
+$N_k/U\ge-\cos(\min(\pi,2\pi(k+1)/T))$, where $U=2^{50}$.
+A valid lower bound on the circular gap is the first $k$ with
+\[
+               N_k\ge\lceil-Un/d\rceil.
+\]
+To construct the table, bound $\pi$ between $3.1415926$ and
+$3.1415927$ using Machin's formula with the alternating series
+for $\arctan(1/5)$ and $\arctan(1/239)$. For $k<T/2-1$ evaluate
+the Taylor polynomial for cosine through degree 22 at the upper
+angle using the upper bound for $\pi$. This angle is below $\pi$
+and the alternating tail starts positive. Negate, multiply by $U$
+and round up, capping at $U$. Put $N_k=U$ at the last two
+indices. The program checks monotonicity.
+
+\newpage
+\section{Two kinds of distance inequality}\label{distance}
+For Theorem~\ref{two}, suppose nineteen other sites have each been
+assigned to a centre to which they are bonded. Choose parallel
+transverse coordinates and outward axes along the line of centres.
+Let $c$ be the central distance, and $r,s$ the two bond lengths.
+All three are in $[1,R]$. The distance to the opposite centre is
+at least one. This gives
+\[
+ B/A\ge\frac{1-c^2-r^2}{2cr}\ge\frac{1}{2R^2}-1,
+ \qquad 0\le i\le444.
+\]
+The second inequality follows, for example, by separate
+monotonicity of the cosine-law bound on this small square.
+
+Use primes for the second direction. For either type of pair the
+coefficient of $\cos(\theta-\phi)$ is $d=2rsZZ'$. Expanding the
+squared distance condition gives the following two numerators.
+\begin{align*}
+ n_{\rm same}&=(r^2+s^2-1)AA'-2rsBB',\\
+ n_{\rm cross}&=(c^2+r^2+s^2-1)AA'
+           +2c(rBA'+sB'A)+2rsBB'.
+\end{align*}
+In the one-sphere tests, the condition that the dot product be
+at most $g$ instead gives $n=gAA'-BB'$, $d=ZZ'$.
+
+\paragraph{Why the corners suffice.}
+Fix the longitudes. The expression $n-d\cos(\theta-\phi)$
+is convex separately in each physical length. If it is nonnegative
+somewhere in the length box, it is nonnegative at some corner.
+For each stereographic variable $p$ it is quadratic. If its
+leading coefficient is nonnegative, the same argument applies.
+If the leading coefficient is negative, the constant term is
+positive. For a same-side pair the two coefficients sum to
+$2(r^2+s^2-1)A'>0$. For the dot-product test they sum to
+$2gA'>0$. For a cross pair the constant term is
+\[
+        ((c+r)^2+s^2-1)A'+2s(c+r)B'>0
+\]
+because $B'/A'\ge-H(444)>-0.502$ and $1\le c,r,s\le R$.
+A concave quadratic positive at zero and nonnegative at $p$
+is nonnegative all the way back to zero, hence at the lower
+endpoint of its interval. Apply this in turn to both variables.
+
+Consequently the minimum of the four grid-corner gap bounds is
+valid for a whole rectangle. Taking different favourable corners
+for different pairs only relaxes the constraints. The search
+therefore covers intermediate positions and bond lengths.
+
+\newpage
+\section{Keeping track of compatible longitudes}\label{cond}
+Write $t_j$ for lifted integer labels. Store lower bounds
+$D_{ij}\le t_j-t_i$. Within one side the labels are ordered
+around a turn. A gap bound $g$ gives $D_{ij}=g$ and
+$D_{ji}=g-T$ for $i<j$ initially. Reject a gap larger than half
+a turn. Strengthen by paths,
+\[
+             D_{ij}\gets\max(D_{ij},D_{ik}+D_{kj}),
+\]
+rejecting any positive diagonal. This is the closure of difference
+constraints. With already closed bounds, adding just the bound
+$D_{ab}\ge z$ gives an immediate conflict if $z+D_{ba}>0$.
+Otherwise include all paths using this edge once, since repeated
+uses cannot improve the result.
+
+\paragraph{Conditional bounds.}
+Split each latitude interval into at most $K$ consecutive pieces
+of nearly equal integer width, keeping endpoints. For a piece $u$
+of $i$ and a piece $v$ of $j$, store a bound $M_{uv}$ on
+$t_j-t_i$ conditional on using both pieces. Start with the
+unconditional bound and the pair test on those pieces. Distinct
+pieces for one site are incompatible, since we can select just
+one piece containing the true latitude. For any intermediate
+site $k$ strengthen by
+\[
+ M_{uv}\gets\max\left(M_{uv},
+       \min_{z\text{ a piece of } k}(M_{uz}+M_{zv})\right).
+\]
+Indeed, for the actual choice of $z$ both inequalities apply.
+Mark $u,v$ incompatible if $M_{uv}+M_{vu}>0$. Remove a piece
+if any site has no compatible piece, and reject an empty site.
+The sentinel $24T$ exceeds the maximum possible label difference
+$3T$ even after adding a negative bound of magnitude at most $3T$.
+
+Take the hull of the remaining latitude pieces and the minimum of
+the conditional bounds over the remaining pairs, then close the
+unconditional bounds again. Stopping the sweeps early is safe
+because every update gives a necessary condition.
+
+\paragraph{Order and reflection.}
+For a single cyclic list, enumerate the words of latitude bands.
+Keep the lexicographically least rotation or reversal of each
+word. The corresponding relabelling, possible reflection and
+choice of longitude origin preserve all the tests. Ties can be
+ordered arbitrarily. In a joint calculation the two sides may
+have to use different orientations, so both relative orientations
+are tested, as described next.
+
+\newpage
+\section{Excluding a nineteenth site}\label{joint}
+We complete the proof of Theorem~\ref{two}. Choose nineteen
+distinct external neighbours if there are that many. Assign
+each to a centre to which it is bonded, breaking ties arbitrarily.
+No side has twelve such sites, since its centre also has the other
+centre as a neighbour. The only splits to test are $11+8$ and
+$10+9$. The search independently excludes twelve sites on one side.
+
+\paragraph{One side.}
+Use four bands with endpoints $0,69,185,291,444$ and the
+same-side distances from Section~\ref{distance}. After the
+initial angular closure use $K=8$ with six sweeps, then up to
+four passes with $K=12$ and eight sweeps per pass. Stop the latter
+passes on unchanged latitude intervals. The columns below give
+numbers of cyclic words up to reflection, numbers after the first
+closure and numbers of surviving boxes.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Sites&Words&After closure&Boxes\\
+\midrule
+8&4,435&2,814&1,852\\
+9&15,084&7,423&2,816\\
+10&53,764&17,839&1,483\\
+11&192,700&35,535&196\\
+12&704,370&55,462&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Joining two sides.}
+For each pair of surviving boxes retain the order of the first
+and try both orientations of the second. On reversal, negate the
+longitude labels and reverse the order. This exchanges the two
+indices of each corresponding difference bound. This operation
+uses only the discrete gap constraints.
+
+Select one pivot per side, choosing a largest lower latitude
+index. If the cross gap for the pivots is $g$, lift the second
+list by a whole number of turns so that its pivot label minus
+the first lies in $[g,T-g]$. This is possible for every
+admissible configuration. Each list occupies at most one turn,
+so all differences have magnitude at most $3T$. Initialize
+cross bounds by paths through the two pivots.
+
+For every cross pair with required gap $g$, delete the open
+intervals $(jT-g,jT+g)$, $j\in\mathbb Z$, from the allowed
+label differences. Move the ends inwards as necessary, closing
+the bounds again. If a forbidden interval remains in the middle,
+branch on the two closed half-lines outside it.
+
+\newpage
+\paragraph{Completing the search.}
+First use these angular branches alone as an exclusion filter.
+A surviving box is processed again from its initial bounds, this
+time with latitude conditioning. Cross differences with a fixed
+pair of latitude pieces are tightened past forbidden intervals
+as well. Use $K=3,6,11$ and at most $5,6,7$ sweeps respectively,
+changing after the ninth and forty-ninth visited node for that
+oriented pair. These choices affect the cost of the search.
+
+At each node, tighten longitude bounds, apply the conditional
+test, tighten again and branch across a remaining forbidden
+interval if there is one. Otherwise bisect a nontrivial latitude
+interval at an integer index, keeping the cut in both children.
+The code tries the effect of each possible latitude split on
+pair bounds, preferring one that already excludes a child.
+A surviving box that cannot be split is reported as unresolved
+and makes the calculation fail.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Split & Oriented pairs & After filter & Nodes & Unresolved\\
+\midrule
+$11+8$&725,984&55,405&384,258&0\\
+$10+9$&8,352,256&2,246,039&13,822,983&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The numbers of oriented pairs are exactly twice the products
+of the box counts. The absence of survivors proves the upper
+bound in Theorem~\ref{two}.
+
+\section{The two tests at a deficit-one site}\label{extra}
+\paragraph{Two possible partners.}
+For Lemma~\ref{one}, normalize the directions to the eleven
+neighbours and two additional points within $1.12$.
+Call the latter two special. For fixed separation at least
+one, the cosine-law upper bound $(a^2+b^2-1)/(2ab)$ increases
+in each radius on $[1,1.12]^2$. It is below $0.501$ for two
+ordinary directions, below $0.562$ for a mixed pair and below
+$H(514)$ for two special ones.
+
+Mark one special direction as pole. The eleven ordinary
+directions then have indices at most 484 since $H(484)>0.562$.
+Give them bands with endpoints $0,69,185,298,484$. The second
+special direction has the single interval $[0,514]$. Start the
+cyclic list there and retain one orientation up to reflection.
+Of $2,099,200$ words, $509,851$ survive the initial closure.
+Apply the one-side passes and one further pass with $K=16$
+and ten sweeps. No word remains.
+
+\newpage
+\paragraph{The ring.}
+For the last assertion of Lemma~\ref{five}, assume $p$ has
+eleven neighbours and use the direction to $q$ as pole.
+The five full common neighbours, in cyclic order, have
+normalized heights
+\[
+ \frac{d^2+a^2-b^2}{2da}\in[0.522,0.530]\subset[H(456),H(462)].
+\]
+Every other neighbour has normalized height at most $0.562$.
+In fact it must be below $-0.17$. Otherwise choose a ring site
+within $40^\circ$ of its longitude. If the height is nonnegative,
+their dot product is at least $0.827\cdot0.847\cos40^\circ$.
+If it is negative, the lower bound is
+$0.985\cdot0.847\cos40^\circ-0.17\cdot0.530$. Both exceed
+$0.501$. Thus the other six neighbours have indices at most 216.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.06]
+  \draw[ink!55,dashed] (0,0) circle (1.59);
+  \foreach \a in {18,90,162,234,306} {
+     \draw[teal,line width=1.05pt] (\a:1.59)--({\a+72}:1.59);
+     \fill[teal] (\a:1.59) circle(2.7pt);
+  }
+  \fill[ink] (0,0) circle(2.4pt);
+  \draw[ink] (0,0) circle(4pt);
+  \node[ink,below] at (0,-.12) {$p,q$};
+  \node[ink,font=\small] at (0,-2) {View along the axis};
+  \begin{scope}[xshift=6.2cm]
+     \draw[ink!60] (0,0) circle(1.65);
+     \draw[ink,dashed] (0,-1.9)--(0,1.97);
+     \draw[teal,line width=2pt] (-1.40,.87)--(1.40,.87);
+     \draw[rust,line width=1.3pt] (-1.626,-.28)--(1.626,-.28);
+     \fill[ink] (0,0) circle(2.2pt);
+     \node[ink,left] at (0,0) {$p$};
+     \node[ink,right] at (0,1.92) {to $q$};
+     \node[teal,right,font=\small] at (1.42,.87) {Ring};
+     \node[rust,font=\small,fill=white,inner sep=1pt] at (0,-.87) {Other six};
+     \node[ink,font=\small] at (0,-2) {Normalized directions at $p$};
+  \end{scope}
+\end{tikzpicture}
+
+\small The height separation used in the ring test. The five
+longitude gaps need not be equal.
+\end{center}
+
+Suppose four other neighbours are full. Start the cyclic order
+at one of them. Enumerate the five ring positions and use
+$0,69,130,180,216$ as band endpoints for each remaining site.
+Apply the same one-side passes as in Section~\ref{joint}. There
+are $\binom{10}{5}4^6=1,032,192$ words, $10,158$ after initial
+closure and $1,608$ after conditioning.
+
+Choose the other three full sites from the five still unspecified
+off the ring. Require the ring cycle and exclude its diagonals.
+A full vertex in this eleven-site shell needs degree at least
+three by~\eqref{common}. Every vertex has degree at most five and
+there are at most twenty edges. Use the refinement below, with
+the nonbond cap $0.149$ on pairs involving a full site and
+$0.501$ otherwise. All $16,080$ assignments are excluded.
+
+\newpage
+\section{Shell refinement}\label{last}
+For Lemma~\ref{find}, normalize the twelve directions at $x$
+and use the direction to the chosen vertex $p$ as pole. Mark
+the deficient vertices, including $p$. We can pad the set of
+marks to the test label, since this only relaxes the conditions.
+Order the eleven remaining directions about the axis and use
+these bands for $i$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Relation to $p$ & Intervals\\
+\midrule
+Bonded & $[442,444]$\\
+Nonbond with dot product $\le0.149$&$[0,69], [69,185], [185,298]$\\
+Remaining nonbond, label 3 &$[297,420]$\\
+Remaining nonbond, labels 6 and 9 &$[297,380]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These follow from $H$ and the dot-product bounds. For label 3
+a nonbond has dot product at most
+$1-(1.042^2-(R-1)^2)/(2R^2)<H(420)<0.459$.
+The remaining-nonbond band requires a mark, since all unmarked
+sites are full. The bond count at the pole is fixed by the test.
+Keep one representative per cyclic word up to reflection, close
+the angular bounds and apply the passes through $K=16$ as in
+Section~\ref{extra}. Complete the marks in all possible ways.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Label & Words & After closure & Boxes & Assignments & Nodes\\
+\midrule
+3&333,990&59,704&255&1,461&3,071\\
+6&651,240&92,145&130&6,776&8,602\\
+9&492,160&53,962&178&17,436&79,796\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Interval step.}
+Use a finer integer coordinate $j=256i$, so $p=j/65536$ in
+the parametrization of Section~\ref{grid}. Enclose $B/A$ and
+$Z/A$ at scale $10^9$ by rational endpoint evaluation, including
+the maximum at $p=1$ for $Z/A$ if the interval crosses it.
+Allow one unit on each side of truncation for the signed
+coordinate. The nonnegative transverse coordinate can be floored
+at the lower endpoint of its range.
+
+For two intervals let $[a,b]$ enclose the product of the axial
+coordinates and $[u,v]$ the product of the transverse lengths.
+To require dot product at most $g$, a necessary test is
+$-z\cos\theta\ge a-g$ for some $u\le z\le v$. Use the table
+of Section~\ref{grid} with denominator $v$ for positive
+$a-g$ and $u$ otherwise. A zero denominator allows all angles
+if the numerator is nonpositive, and none otherwise.
+
+\newpage
+\paragraph{Edges and nonedges.}
+A bond requires dot product at most $0.501$ and at least
+$0.4989$. For the lower bound use the preceding test with
+numerator $0.4989-b$ at the supplementary angle. Shifting one
+longitude label by the exact half-turn $T/2$ changes the circular
+distance $k$ to $T/2-k$, giving an upper bound on $k$.
+For a nonbond the upper cap is $0.149$ unless both sites are
+marked. For two marked sites use $0.459$ with label 3 and
+$0.375$ with labels 6 or 9.
+
+Intersect the allowed forward difference for each pair with
+the intervals for each still possible status, including both
+orientations of a bond. An empty intersection removes that
+status. If neither status is possible, reject. Keep the hull
+of the remaining intervals as difference bounds and close by
+paths. In the ring test use the specified ring edges and the
+caps of Section~\ref{extra}.
+
+\paragraph{Degree propagation.}
+Count forced and possible edges at each vertex. Include any
+known pole bond in its degree, but omit it from the count of
+edges on the eleven remaining vertices. For a vertex require
+at least the larger of its forced count and its residual lower
+degree bound. Reject if this exceeds its possible count, or if
+the forced count exceeds its residual upper bound. At equality
+with an upper bound exclude remaining edges there. At equality
+of the necessary and possible counts include all possible ones.
+
+Also reject if the sum of the necessary counts exceeds 40 or
+the sum of the possible counts is less than twice the required
+edge minimum. At equality all the corresponding individual
+bounds must be tight. These tests use the table on page 5 or
+the ring bounds, respectively.
+
+\paragraph{Subdivision.}
+After propagation, apply the conditional test with $K=5$ and
+up to six sweeps. Initialize it from the same bond and nonbond
+intervals on the latitude pieces. Propagate again. Bisect a
+widest remaining latitude interval if needed. Every branch
+ends in rejection, including the ring assignments. Reaching
+a surviving box of unit widths would stop the checker with a
+failure.
+
+The geometric inequalities and the charge budgets are checked
+separately in \texttt{parameters.py}. The angular and latitude
+calculations use integer arithmetic, including signed 128-bit
+products where needed. The programs use the compiled arithmetic
+of the host computer. They are external to the Lean proofs of
+related exact-contact statements.
+
+\newpage
+\section{Reproducing the calculations}
+The \archive{} directory contains the note and a self-contained
+driver for the new computations. Use Python 3.10 or later and a
+C++20 compiler with signed 128-bit integers on a 64-bit Linux
+system. Run in that directory, using a new output directory.
+\begin{center}
+\texttt{python3 replay.py --jobs 2 --work results}
+\end{center}
+This verifies the local exclusions, builds the grids, checks
+the one-side covers and runs both joint exclusions. The driver
+requires the recorded counts and file digests to match.
+The joint calculation accounts for most of the running time.
+
+\begin{center}
+\begin{tabular}{@{}lp{.59\linewidth}@{}}
+\toprule
+Option & Scope or effect\\
+\midrule
+\texttt{--local-only} & Short gaps, five-neighbour ring and irregular shells\\
+\texttt{--double-only} & Entire two-centre calculation\\
+\texttt{--tests-only} & Joint controls and one-side covers\\
+\texttt{--sanitize} & Enable undefined-behaviour checks\\
+\texttt{--native} & Optimize for the current processor\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Controls.}
+The programs \texttt{controls.cpp} and \texttt{examples.cpp}
+use floating point coordinates solely to generate regression
+tests. They exercise the known FCC and HCP shells. The first
+checks 384 feasible joint boxes with eighteen neighbours and
+384 collisions. The second checks 432 cases of the latitude and
+degree tests. These controls supplement the exhaustive tests.
+To review the geometric inputs on page 2, use the separate
+calculations in~\cite{local,shell}.
+
+\begin{thebibliography}{9}\small
+\bibitem{theil} F. Theil.
+\href{https://mathoverflow.net/questions/208932}{Double kissing problem}.
+MathOverflow, question 208932 (2015).
+\bibitem{ft} L. Flatley and F. Theil.
+\emph{Face-centered cubic crystallization of atomistic configurations}.
+\href{https://arxiv.org/abs/1407.0692}{arXiv:1407.0692}, Conjecture 2.2.
+\bibitem{local} \texttt{bigdog69-lab} with OpenAI Codex.
+\href{https://github.com/bigdog69-lab/open-math-agents/tree/14f2064c501bc7d65bce8cd0738e10d67b33bd23/research/chemistry/crystal-shells}{Local crystal shells}.
+Covering and separated dot-product bounds for bond lengths up to $1.001$ (2026).
+\bibitem{shell} \texttt{bigdog69-lab} with OpenAI Codex.
+\href{https://github.com/bigdog69-lab/open-math-agents/tree/d931b80510d9a2506306613c94119d0e13ab1d94/research/chemistry/twenty-four}{Sharp bond counts in a kissing shell}.
+Theorem 1 and accompanying calculations (2026).
+\bibitem{earlier} \texttt{bigdog69-lab} with OpenAI Codex.
+\href{https://github.com/bigdog69-lab/open-math-agents/tree/92d43036349cf0226cbc804c24772fc8a8cf7a15/research/chemistry/double-kissing}{The double kissing number in three dimensions}.
+The earlier joint calculation used a tolerance of $10^{-7}$ (2026).
+\end{thebibliography}
+\end{document}
