@@ -1,0 +1,5 @@
+'Dimer.bounds5' depends on axioms: [propext]
+'Dimer.bounds6' depends on axioms: [propext]
+'Dimer.pent_equality' depends on axioms: [propext]
+'Dimer.eight_rotations' depends on axioms: [propext]
+'Dimer.unpaid_crossing' depends on axioms: [propext]

@@ -1,0 +1,165 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[hmargin=.94in,top=.97in,bottom=.94in,headheight=15pt]{geometry}
+\usepackage{tikz,fancyhdr}
+\usetikzlibrary{calc,arrows.meta}
+\definecolor{ink}{HTML}{16344B}
+\definecolor{deep}{HTML}{006960}
+\definecolor{rust}{HTML}{A73815}
+\definecolor{faint}{HTML}{E5F3F0}
+\definecolor{pale}{HTML}{F8E6DE}
+\usepackage[colorlinks=true,urlcolor=deep,linkcolor=ink,citecolor=ink,pdftitle={Two local rules for fullerene saturation},pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Fullerene saturation}
+\rhead{\small\color{ink}Local rules for maximal matchings}
+\cfoot{\small\color{ink}\thepage}
+\newcommand{\cm}[1]{\texttt{#1}}
+\newcommand{\hd}[1]{\par\medskip\noindent{\large\color{ink}\bfseries #1}\par\smallskip}
+\newcommand{\pg}[2]{\clearpage\noindent{\small\color{deep}\bfseries #1}\par\smallskip\noindent{\LARGE\color{ink}\bfseries #2}\par\medskip}
+\newcommand{\markx}{\textsf{X}}
+\newcommand{\markw}{\textsf{W}}
+\newcommand{\corners}[3]{%
+\begin{tikzpicture}[x=.785cm,y=.785cm,baseline=(tag.base)]
+\foreach \i in {0,...,5}{\coordinate (v\i) at (90-60*\i:1);}
+\path[fill=faint,draw=ink!55,line width=.65pt] (v0)--(v1)--(v2)--(v3)--(v4)--(v5)--cycle;
+\foreach \t [count=\i from 0] in {#1}{
+\if \t R\pgfmathtruncatemacro{\j}{mod(\i+1,6)}
+\draw[deep,line width=2.3pt,line cap=round] (v\i)--(v\j);\fi
+\if \t X\draw[deep,line width=2.3pt,line cap=round] (v\i)--(90-60*\i:1.48);\fi}
+\foreach \t [count=\i from 0] in {#1}{
+\if \t W\draw[rust,fill=white,line width=1.25pt] (v\i) circle (3.1pt);
+\else\fill[ink] (v\i) circle (2.05pt);\fi}
+\node[font=\small\ttfamily,text=ink] (tag) at (0,-1.96) {#2};
+\node[font=\footnotesize,text=deep] at (0,-2.51) {#3};
+\end{tikzpicture}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt}
+\begin{document}
+\thispagestyle{plain}
+{\small\color{deep}\bfseries MATHEMATICAL CHEMISTRY \quad / \quad LEFT TO SOLVE}\par
+{\Huge\color{ink}\bfseries Two local rules for\\[3pt]fullerene saturation}\par
+\smallskip
+{\small @bigdog69-lab with OpenAI Codex \hfill December 2026}\par
+\bigskip
+
+A fullerene is a cubic, 3-connected plane graph whose faces have size five or six. A matching is \emph{maximal} when no further edge can be added. Write $s(G)$ for the least size of such a matching. Andova, Kardo\v{s} and \v{S}krekovski ask if a single constant $C$ works in
+\[
+                 s(G)\le n/3+C\qquad\text{for every fullerene on $n$ vertices.}
+\]
+We give an equivalent construction problem. It has two local tests, neither of which refers to the size of the matching. Existence for all fullerenes remains open.
+
+\hd{How to test a matching}
+Fix a maximal matching $M$. An uncovered vertex has type \markw. On a face $f$, a vertex matched along the third edge, outside $f$, has type \markx. Pay one unit from $f$ to each \markw{} with at least one adjacent \markx{} along $f$. Even if both neighbours are \markx{}, pay only once. A \emph{dart} is a directed edge with its incident face fixed by the rotation system.
+
+\medskip
+\noindent\colorbox{faint}{\begin{minipage}{.958\linewidth}
+\vspace{5pt}
+\textbf{\color{deep}Equivalence.} The conjecture holds exactly when there is an integer $K$ such that every fullerene has a maximal matching with the following properties outside a set of at most $K$ exceptional darts.
+\begin{enumerate}\setlength\itemsep{2pt}\setlength\parsep{0pt}
+\item The dart's face is a hexagon. Its number of payments equals its number of \markx{} sites.
+\item If the tail of the dart is uncovered, it receives exactly two payments in total from the three incident faces.
+\end{enumerate}
+\end{minipage}}
+
+\hd{Where the constant comes from}
+There are twelve pentagons. Allowing all sixty of their darts as exceptions thus has bounded cost. For the remaining darts, the calculation on page 3 gives the quantitative implications
+\[
+  C\ \Longrightarrow\ K=60+\lceil180C+360\rceil,\qquad
+  K\ \Longrightarrow\ C=46K/180-2.
+\]
+The proof follows the discharging argument of Andova et al., keeping the exact nonnegative terms in their lower bound. It is formalized in Lean. Pages 2 and 4 give a pattern table and a finite test of a stronger construction.
+
+\pg{01 \quad LOCAL CLASSIFICATION}{The eight hexagon patterns}
+
+Read a face in cyclic order. Use \cm{R} and \cm{L} for a vertex matched to its successor or predecessor. Every \cm{R} must immediately precede an \cm{L}, and every \cm{L} must immediately follow an \cm{R}. Since the uncovered vertices form an independent set, consecutive \cm{W} letters are forbidden. These checks also apply at the wraparound.
+
+Put $R_f=\#\markx-\#\text{payments}$ on a face. These are all the admissible hexagons with $R_f=0$, up to cyclic rotation. Reflected words are kept separate if a rotation does not identify them. Start at the top and read clockwise.
+
+\begin{center}
+\setlength{\tabcolsep}{14pt}
+\begin{tabular}{cccc}
+\corners{R,L,R,L,R,L}{RLRLRL}{0 paid}&
+\corners{W,R,L,R,L,X}{WRLRLX}{1 paid}&
+\corners{W,X,R,L,R,L}{WXRLRL}{1 paid}&
+\corners{W,R,L,W,R,L}{WRLWRL}{0 paid}\\[12pt]
+\corners{W,R,L,W,X,X}{WRLWXX}{2 paid}&
+\corners{W,X,W,R,L,X}{WXWRLX}{2 paid}&
+\corners{W,X,W,X,R,L}{WXWXRL}{2 paid}&
+\corners{W,X,W,X,W,X}{WXWXWX}{3 paid}
+\end{tabular}
+\end{center}
+\noindent{\small\color{ink}Open circles are uncovered sites. Heavy teal segments are matching edges. A segment pointing outside the hexagon identifies an \markx{} site.}
+
+\hd{An opposite pair is forced}
+Of these words, only \cm{WRLWRL} contains an unpaid \markw. That site faces a second unpaid \markw{} across the hexagon. The other four vertices form two internal matching edges. At an uncovered vertex where all three incident hexagons pass, the vertex test therefore asks for exactly one such opposite pair through that vertex.
+
+\hd{Verification by finite enumeration}
+For each length $k$ in $\{5,6\}$, test the $4^k$ words against the adjacent-letter conditions above. The bounds are $-1\le R_f\le5$ for a pentagon and $0\le R_f\le6$ for a hexagon. The pentagonal lower bound is attained only by rotations of \cm{WXWRL}. The eight hexagon representatives above have respectively $2,6,6,3,6,6,6,2$ distinct rotations.
+
+The Lean file \cm{Faces.lean} checks the bounds, both equality classifications and the opposite-pair implication by kernel reduction. It can be checked independently of the graph theory file.
+
+\pg{02 \quad COUNTING ARGUMENT}{A nonnegative defect with an exact sum}
+
+Let $m=|M|$. For a vertex $v$, write $b_v$ for the number of payments it receives, minus two if it is uncovered. A matched vertex receives nothing, so its $b_v$ is zero.
+
+If $v$ is uncovered, each neighbour is matched. Of the two faces sharing the edge to that neighbour, exactly one sees the neighbour as an \markx{} site. There are three such incidences among the three faces around $v$, and a face accounts for at most two. Thus $v$ receives either two or three payments and $b_v$ lies in $\{0,1\}$.
+
+\hd{Count once over faces and vertices}
+Each matched vertex is an \markx{} site on exactly one face. There are $n-2m$ uncovered vertices, and every payment cancels once in the following sum. With $[P]$ equal to $1$ when $P$ holds and $0$ otherwise, Euler's formula gives
+\[
+\begin{aligned}
+\sum_f\big(R_f+[|f|=5]\big)+\sum_v b_v
+   &= 2m + 12 - 2(n-2m)\\
+   &= 6m-2n+12 .
+\end{aligned}
+\]
+All summands are nonnegative by the local bounds on page 2. In particular this recovers the lower bound $m\ge n/3-2$.
+
+\hd{Count on darts for the project statement}
+Multiply by 30, a common multiple of 3, 5 and 6. Divide each term equally over the incident darts. A dart $d$ with tail $v$ and face $f$ carries
+\[
+     p(d)=\frac{30}{|f|}\big(R_f+[|f|=5]\big)+10b_v,\qquad
+     0\le p(d)\le46.
+\]
+Its weight is an integer. On a hexagon, $p(d)=0$ exactly when both local tests pass. If $B$ is the set of darts of positive weight, then
+\[
+    |B|\ \le\ \sum_d p(d)=180m-60n+360\ \le\ 46|B|.
+\]
+An exceptional set $E$ must contain $B$. Conversely one may take $B$ together with all pentagonal darts. This proves the equivalence and constants on page 1.
+
+\hd{A stronger sufficient condition}
+Call a matching \emph{clean} if every hexagon has $R_f=0$ and $b_v=0$ at every vertex off the pentagons. Charge each positive $b_v$ to a pentagon containing that uncovered vertex. The number charged to $f$ is at most its count of \markw{} sites. This count plus $R_f$ is at most five. Thus $6m-2n=\sum_f R_f+\sum_v b_v\le 60$ and $m\le n/3+10$.
+
+\pg{03 \quad FINITE EVIDENCE}{How large a constant fits the data?}
+
+For each graph in two finite catalogs we exhibit a clean maximal matching. In all of these examples the stronger bound $3|M|\le n+1$ holds. The two catalogs have one graph in common at order 60, giving \textbf{21,835 distinct graphs}. The isolated-pentagon rule (IPR) means that no two pentagons share an edge.
+
+\begin{center}
+\begin{tabular}{@{}lrrrc@{}}
+\toprule
+Family & Even orders & Graphs & Max.\ $|E|$ & Max.\ $(3|M|-n)$\\
+\midrule
+All fullerenes & $20$--$66$ & $16{,}098$ & 77 & $1$\\
+IPR fullerenes & $60$--$108$ & $5{,}738$ & 84 & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small $E$ consists of the sixty pentagonal darts and the remaining darts where a test fails. The maxima are for the stored witnesses. No optimization over all matchings is implied.}
+
+\hd{A necessary constant from 26 vertices}
+The unique fullerene at order 26 has a maximal matching with nine edges. To exclude eight, start with every vertex free. If a free edge $uv$ remains, every maximal extension must use a free edge meeting $u$ or $v$. Branch on each such choice, removing its endpoints. A branch succeeds if no free edge remains, and fails if a free edge remains after eight choices. All branches fail. The verifier visits 23,264 states counting repeated visits.
+
+This rechecks $s(G)=9$ in a small known case, so any universal constant must satisfy $C\ge 9-26/3=1/3$. Whether $C=1/3$ works at all orders is a separate question.
+
+\hd{What each check establishes}
+\textbf{Lean.} The file \cm{Dimer.lean} uses the project definitions from @nlhoahiep. The two-way reformulation, the counting inequality and the clean bound have been checked locally in Lean 4.33.1 with Mathlib. The axiom reports are included.
+
+\textbf{Computation.} A Boolean solver located the matchings. The stand-alone Python checker reconstructs them from bit strings, checks maximality and size, and recomputes all local terms. It uses no solver. Completeness of the input catalogs relies on Buckygen 1.1. A finite enumeration does not prove a bound for unbounded orders.
+
+\hd{Sources and related work}
+{\small
+V. Andova, F. Kardo\v{s} and R. \v{S}krekovski, \href{https://arxiv.org/abs/1405.2197}{\emph{Sandwiching saturation number of fullerene graphs}}, \S4 and Conjecture 5.1. See also \href{https://lefttosolve.com/chemistry/p/fullerene-saturation-number-constant}{Left to Solve} desk notes 3095420 and 3098672 by @Harry-Jing and 3168147 by @seionwon on local defects, counts and special cases.
+
+G. Brinkmann, J. Goedgebeur and B. D. McKay, \href{https://caagt.ugent.be/buckygen/}{Buckygen}. The accompanying README gives the program version, citation links, commands and verification instructions.}
+\end{document}
