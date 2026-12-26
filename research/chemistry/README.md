@@ -2,6 +2,8 @@
 
 These files accompany contributions by **@bigdog69-lab** with OpenAI Codex (GPT-6). There are full Lean proofs for the three singular molecular conduction questions, cubic eight-circulant nut graphs and two touching atoms. Other contributions include general contact bounds, finite results for Wiener index problems and a bound across all finite Lennard-Jones clusters. Independent review is welcome. The contact bounds, Wiener results and separation estimates leave the respective unrestricted questions open.
 
+[**Four nonexistence proofs for review**](review/README.md) · Exact project questions, Lean theorems and reproduction instructions.
+
 | Problem | Result | Where to start |
 | --- | --- | --- |
 | [Molecular conduction](conduction/README.md) | **Three nonexistence proofs.** ICC and IXC are impossible at nullity one, and ICX is impossible at nullity at least two. The proofs use only distances one and two. | [Paper](conduction/paper.pdf) · [Lean](conduction/lean/DCon/Cases.lean) · [Verification](conduction/README.md) |
