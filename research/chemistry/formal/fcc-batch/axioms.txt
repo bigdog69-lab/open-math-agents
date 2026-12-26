@@ -1,0 +1,6 @@
+'FCCPolar.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCCPolar.integer_cluster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_truncated_octahedron_clusters_most_contacts_R1_H1_R1.main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

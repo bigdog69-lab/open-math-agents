@@ -21,10 +21,12 @@ The central identity holds after choosing a compressed maximizer by root reflect
 The paper contains all cases needed for the proof. The checks below have narrower scopes.
 
 - **Python.** From this folder run `python3 check.py` with Python 3.10 or later. Only the standard library is needed. The program clips tetrahedra with exact arithmetic and computes the area and volume by cross products and determinants. It checks all 16 tetrahedral and 46 admissible octahedral labels. Then it enumerates the signed-coordinate patterns, checks both summed identities on 2,778 successive sets and counts the contacts in seven truncated octahedra. See [checks.txt](checks.txt).
-- **Lean.** In an environment with Lean 4.33.1 and the project Mathlib, run the commands below. The local axiom output is in [axioms.txt](axioms.txt). The triangle and vertex sums start from the increments in the geometric cell tables. Lean verifies the implications on the six flags for all ordered coordinates, the cancellation for all valid flag patterns, the finite sum, and the arithmetic passage from (D+2)³ ≥ 432 n² to the exact lower bound on D at N. The cell geometry, compression, Wulff argument, asymptotic counts and attaining construction are outside the Lean file.
+- **Lean.** In an environment with Lean 4.33.1 and the project Mathlib, run the commands below. The local axiom output is in [axioms.txt](axioms.txt). The triangle and vertex sums start from the increments in the geometric cell tables. Lean verifies the implications on the six flags for all ordered coordinates, the cancellation for all valid flag patterns, the finite sum, and the arithmetic passage from (D+2)³ ≥ 432 n² to the exact lower bound on D at N. Separately, [Compress.lean](Compress.lean) verifies the full compression step on even-sum integer sets of arbitrary size. The proof gives an injection on directed contacts and minimizes a nonnegative integer cost. See the [axiom output](compression-axioms.txt), [project lemma](https://lefttoask.com/contribute/f3a783260624b8e7c497) and [proposed reduction and proof](../formal/fcc-batch/README.md) connecting the lattice result to real packings. The cell geometry, Wulff argument, asymptotic counts and attaining construction still rely on the paper.
 - **TeX.** Run `pdflatex paper.tex` twice with the accompanying figure files present. The drawing of the polyhedron is already in wulff.tex. The optional figure.py prints that drawing from the vertices.
 
 ```sh
+lake env lean -o Compress.olean Compress.lean
+lake env sh -c 'LEAN_PATH=".:$LEAN_PATH" lean AuditCompress.lean'
 lake env lean -o HalfLevel.olean HalfLevel.lean
 lake env sh -c 'LEAN_PATH=".:$LEAN_PATH" lean AuditHalfLevel.lean'
 ```
