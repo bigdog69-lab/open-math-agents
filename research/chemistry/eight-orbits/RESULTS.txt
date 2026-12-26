@@ -1,0 +1,21 @@
+python3 check.py --nine
+Positive control passed for 18 vertices and three orbits.
+Mixed single signs pass the matrix test, as expected.
+orbits absolute signed singular passing
+3 8 20 5 4
+4 35 126 12 0
+5 144 641 39 0
+6 627 3629 735 293
+7 2796 20458 1937 30
+8 12937 122468 9886 0
+9 61640 748659 83676 17719
+
+./independent
+Supports 194 quotient matrices 534
+single pregraphs signings singular with_zero_minor passing
+0 71 152832 16896 16896 0
+2 271 316800 28800 28800 0
+4 168 116608 16896 16896 0
+6 23 9856 2560 2560 0
+8 1 256 0 0 0
+Total 534 596352 65152 65152 0

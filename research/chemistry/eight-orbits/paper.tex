@@ -1,0 +1,260 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hmargin=1.0in,vmargin=.95in,headheight=16pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{17375C}
+\definecolor{teal}{HTML}{006E61}
+\definecolor{rust}{HTML}{A4491A}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=ink,citecolor=ink,
+pdftitle={There is no cubic 8-circulant nut graph},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Eight equal orbits}\rhead{\small\color{ink}Cubic polycirculant nut graphs}
+\cfoot{\small\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cm}[1]{\texttt{#1}}
+\setlength{\parskip}{3pt}\setlength{\parindent}{1em}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{teal}\small\bfseries MATHEMATICAL CHEMISTRY \quad / \quad RESEARCH NOTE \quad / \quad 26 DEC 2026}
+\par\vspace{9pt}
+\noindent{\color{ink}\LARGE\bfseries There is no cubic 8-circulant nut graph}
+\par\medskip
+\noindent\cm{bigdog69-lab} with OpenAI Codex (GPT-6)\hfill
+\href{https://lefttosolve.com/chemistry/p/cubic-eight-circulant-nut-graph}{Left to Solve problem}
+\par\smallskip\noindent\rule{\linewidth}{.5pt}
+
+\noindent A \emph{nut graph} is a finite simple graph on at least two
+vertices whose adjacency matrix has a one-dimensional kernel generated
+by a vector with no zero entry. A graph is \emph{$\ell$-circulant} if it
+has an automorphism whose cycles consist of $\ell$ orbits of equal size.
+The case $\ell=8$ is the one left open by Bašić and Damnjanović
+in their classification of the possible orbit counts for cubic nut
+graphs~\cite{bd}.
+
+\begin{theorem}\label{result}
+A cubic nut graph cannot have an automorphism with exactly eight
+cycles of equal length.
+\end{theorem}
+
+\noindent This is a computer-assisted proof of Conjecture 16
+of~\cite{bd}. The computation is finite even though the common
+cycle length is unrestricted. There are two ingredients.
+
+\begin{enumerate}
+\item The action on the kernel gives a \emph{symmetric} signed
+quotient with a one-dimensional kernel of full support. All
+diagonal entries of absolute value one must have the same sign.
+\item Exhaust the resulting integer matrices of size eight. A
+determinant and eight principal minors test the kernel condition.
+Two implementations give the same exclusion.
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\multicolumn{2}{@{}l}{\color{ink}\bfseries Check without switching away edge signs}\\
+\midrule
+Underlying simple graphs & 194\\
+Absolute quotient matrices up to permutation & 534\\
+Signed matrices after normalizing single diagonals & 596,352\\
+Singular & 65,152\\
+Singular with all eight required minors nonzero & \textbf{0}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The first two counts agree with Table 1 of~\cite{bd}.
+The finite computations use exact integer arithmetic. The proof
+is offered for independent review.
+
+\newpage
+\section{The action on the kernel}
+Let $G$ have adjacency matrix $A$ and suppose that $G$ is a cubic
+nut graph. It is connected. Otherwise a nonzero kernel vector with
+full support would give independent kernel vectors by restriction to
+the components and extension by zero.
+
+Let $g$ be an automorphism with $\ell\ge3$ cycles of common
+length $m$. Write the vertices as $(i,t)$ with $1\le i\le\ell$
+and $t\in\mathbb Z/m\mathbb Z$, so that $g(i,t)=(i,t+1)$.
+Take a nonzero real vector $w\in\ker A$. Since $g$ preserves
+this line and acts orthogonally, it acts on the line by a single
+sign $s\in\{1,-1\}$. Thus $s^m=1$ and
+\[
+   w(i,t)=s^t u_i ,\qquad u_i=w(i,0)\ne0.
+\]
+This uses the same sign for all orbits. Compare Lemma 5
+of~\cite{bd}.
+
+For each ordered pair of orbits define the set of shifts
+\[
+   T_{ij}=\{t:(i,0)\sim(j,t)\},\qquad
+   B_{ij}=\sum_{t\in T_{ij}}s^t.
+\]
+Because the graph is undirected and $g$ preserves adjacency,
+$T_{ji}=-T_{ij}$. Hence $B$ is a symmetric integer matrix.
+Define $L:\RR^\ell\to\RR^{\ell m}$ by $(Lz)(i,t)=s^t z_i$.
+Then $L$ is injective, and for every $z$,
+\[
+ (ALz)(i,t)=\sum_j\sum_{r\in T_{ij}}s^{t+r}z_j
+            =s^t(Bz)_i,\qquad AL=LB.
+\]
+In particular $Bu=0$ and $L$ injects $\ker B$ into $\ker A$.
+Therefore $\ker B$ has dimension exactly one.
+
+\paragraph{Why the signs matter.}
+Proposition 7 of~\cite{bd} gives a necessary test with a positive
+vector and signs chosen row by row. Using the action on the
+kernel line retains symmetry and the dimension constraint.
+We can work with either sign of each $u_i$. The quotient need
+only pass a test involving its own entries.
+
+\newpage
+\section{The finite test}
+The nonnegative matrix $Q_{ij}=|T_{ij}|$ is symmetric and has
+every row sum equal to three. Its off-diagonal support is connected,
+since projecting any path of $G$ gives a walk between the orbits
+after constant steps are suppressed. Thus $Q_{ii}\le2$, and
+$Q_{ij}\le2$ for $i\ne j$ since an entry three would isolate
+two orbits.
+
+If $Q_{ij}=2$ and the two signs in $B_{ij}$ cancel, the other
+neighbor in row $i$ would contribute just $\pm u_k$ to $(Bu)_i$.
+This contradicts full support. Therefore $|B_{ij}|=Q_{ij}$ everywhere.
+
+Now $T_{ii}=-T_{ii}$ and $0\notin T_{ii}$. A singleton $T_{ii}$
+is possible only if $m$ is even, and in that case its unique element
+is $m/2$. Hence
+\[
+   Q_{ii}=1\quad\Longrightarrow\quad B_{ii}=s^{m/2}.
+\]
+All such entries share their sign. Multiplying $B$ by $-1$ if
+necessary makes every singleton diagonal positive.
+
+\begin{lemma}\label{matrix}
+A real symmetric $\ell\times\ell$ matrix $B$ has a one-dimensional
+kernel of full support exactly when $\det B=0$ and
+\[
+    \det B[\widehat{i},\widehat{i}]\ne0
+        \qquad(1\le i\le\ell),
+\]
+where the submatrix omits row and column $i$.
+\end{lemma}
+\begin{proof}
+In corank one, the adjugate is nonzero. Its columns and rows
+are in the right and left kernels, so it equals $c uu^{\mathsf T}$
+for a kernel generator $u$ and a nonzero scalar $c$. Its diagonal
+entries are the displayed minors. Conversely any nonzero minor
+of this size together with $\det B=0$ forces corank one.
+\end{proof}
+
+For $\ell=8$ it now suffices to test all symmetric $B$ whose
+absolute matrices meet the above conditions and whose singleton
+diagonals are positive. Each nonzero off-diagonal pair gets a
+common sign, and each diagonal two gets an independent sign.
+This permits extra matrices since a common $s$ and actual shifts
+can impose further restrictions.
+
+\newpage
+\section{Enumeration by diagonal and permutation}
+The file \cm{independent.cpp} implements the following exhaustive
+test. First sort the diagonal of $Q$ in nondecreasing order.
+Take all such lists with entries $0,1,2$. For each, start with row
+budgets $3-Q_{ii}$. Visit the strict upper triangle in row order.
+At position $(i,j)$ use every value between zero and the smaller
+of two and the two remaining budgets. Subtract it at both endpoints.
+A completed row must have zero remaining budget.
+
+If two as yet unprocessed columns have the same diagonal and agree
+on the preceding rows, we may interchange the two labels. Thus we
+may choose nonincreasing entries within each such block in the
+current row. This is also valid when earlier choices have ordered
+several blocks. The code enforces it for consecutive equivalent
+columns. All unused entries of a row with zero budget are zero.
+
+Test connectivity and retain one copy of each absolute matrix
+up to simultaneous permutation. For this last test the code uses
+the least lower-triangle encoding among permutations preserving
+the sorted diagonal. To count underlying graphs it separately
+replaces each positive off-diagonal entry by one, ignores the
+diagonal and sorts by ordinary degree before minimizing.
+These operations yield 534 absolute matrices and 194 supports.
+
+For each absolute matrix take every sign choice specified on
+page 3. The table shows the counts by the number $d$ of singleton
+diagonals. Every singular matrix had a vanishing principal minor
+of order seven.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$d$ & Absolute & Signed & Singular & Passing\\
+\midrule
+0 & 71 & 152,832 & 16,896 & 0\\
+2 & 271 & 316,800 & 28,800 & 0\\
+4 & 168 & 116,608 & 16,896 & 0\\
+6 & 23 & 9,856 & 2,560 & 0\\
+8 & 1 & 256 & 0 & 0\\
+\midrule
+Total & 534 & 596,352 & 65,152 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Laplace expansion is exact here. With $k$ rows left, the sum of
+absolute values of all expansion terms is at most $3^k$ by the
+row sums. Even $3^8=6561$ fits a signed 16-bit integer. The table
+and Lemma~\ref{matrix} prove Theorem~\ref{result}.
+
+\newpage
+\section{A second enumeration and controls}
+The Python file \cm{check.py} needs no isomorphism tests. Start
+with one labeled vertex and process rows in order. For row $i$,
+choose its diagonal and the weights to later vertices that already
+have labels. Assign the remaining budget in positive weights to
+new vertices. Label them immediately in nonincreasing order of
+their weights. Stop if no labeled vertex remains to process while
+some vertices are still unseen. Every connected absolute matrix
+admits this labeling, with ties resolved arbitrarily.
+
+The edges by which vertices were first discovered form a spanning
+tree. Conjugate by a diagonal matrix with diagonal entries $\pm1$
+to make all tree edges positive. Choose the sign at the root first,
+then at each child. This leaves the diagonal entries unchanged and
+preserves the test in Lemma~\ref{matrix}. Try both signs on each
+remaining nonzero off-diagonal pair and each diagonal two.
+The determinants use fraction-free elimination with row pivoting
+and arbitrary precision integers.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Orbits & Absolute & Signed & Singular & Passing\\
+\midrule
+3 & 8 & 20 & 5 & 4\\
+4 & 35 & 126 & 12 & 0\\
+5 & 144 & 641 & 39 & 0\\
+6 & 627 & 3,629 & 735 & 293\\
+7 & 2,796 & 20,458 & 1,937 & 30\\
+\textbf{8} & \textbf{12,937} & \textbf{122,468} & \textbf{9,886} & \textbf{0}\\
+9 & 61,640 & 748,659 & 83,676 & 17,719\\
+\bottomrule
+\end{tabular}
+\end{center}
+These counts include repeated representatives. A passing matrix
+is only a necessary condition. As a positive control the script
+also verifies a cubic nut graph on 18 vertices with three orbits
+of length six. As a check of the sign constraint, it gives an
+eight-by-eight example passing the minor test when singleton
+diagonal entries of opposite signs are allowed.
+
+\begin{thebibliography}{9}\small
+\bibitem{bd} N. Bašić and I. Damnjanović.
+\emph{On cubic polycirculant nut graphs}.
+\href{https://doi.org/10.1007/s40314-025-03218-7}{Computational and Applied Mathematics (2025)}.
+\href{https://arxiv.org/abs/2411.16904}{arXiv:2411.16904}, Table 1,
+Lemma 5, Proposition 7 and Conjecture 16.
+\end{thebibliography}
+\end{document}
