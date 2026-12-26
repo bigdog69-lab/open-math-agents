@@ -1,0 +1,5 @@
+'RemoteCubic.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemoteCubic.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemoteCubic.smallDiameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemoteCubic.allMinimizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemoteCubic.existsMinimizer' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -39,6 +39,9 @@ if __name__ == "__main__":
         assert W == w and len(counts) == 5
         label = re.search(f"theorem witness{n} : .*?code := (0x[0-9a-f]+)", lean, re.S)[1]
         assert int(label,16) == code
-        barrier = n*(4*n-37)//2+(45 if n>=44 else 36)
+        check = (base/'CubicComparison.lean').read_text()
+        other = re.search(f"theorem witness{n} : .*?code := (0x[0-9a-f]+)", check, re.S)[1]
+        assert int(other,16) == code
+        barrier = n*(4*n-37)//2 + 2*n - 40
         assert W < barrier
         print(f"{n} vertices. Pair counts at distances 1–5: {counts}. W = {W}, below {barrier}.")

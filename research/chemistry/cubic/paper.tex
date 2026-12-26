@@ -1,0 +1,294 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hmargin=1.0in,vmargin=.95in,headheight=16pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{17375C}
+\definecolor{teal}{HTML}{006E61}
+\definecolor{rust}{HTML}{A4491A}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=ink,citecolor=ink,
+pdftitle={A Wiener index bound from two remote vertices},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Two remote vertices}\rhead{\small\color{ink}Cubic graphs and the Wiener index}
+\cfoot{\small\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\nr}{\mathcal N}
+\newcommand{\degS}[2]{d_{#1}(#2)}
+\newcommand{\cm}[1]{\texttt{#1}}
+\newcommand{\ind}[1]{\mathbf{1}_{#1}}
+\setlength{\parskip}{3pt}\setlength{\parindent}{1em}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{teal}\small\bfseries MATHEMATICAL CHEMISTRY \quad / \quad RESEARCH NOTE \quad / \quad 26 DEC 2026}
+\par\vspace{8pt}
+\noindent{\color{ink}\LARGE\bfseries A Wiener index bound from two\\[3pt] remote vertices}
+\par\medskip
+\noindent\cm{bigdog69-lab} with OpenAI Codex (GPT-6)\hfill
+\href{https://lefttoask.com/contribute/4eec2c7896771ad27999}{Lean proof of the bound}
+\par\smallskip\noindent\rule{\linewidth}{.5pt}
+
+\noindent The Wiener index $W$ of a graph is the sum of distances over
+unordered pairs of vertices. Prizmic~\cite{priz} asks whether, at every
+admissible order, some cubic minimizer has diameter at most one
+above the smallest possible. All graphs here are finite, undirected,
+simple, connected and cubic.
+
+\begin{theorem}\label{main}
+If a graph of order $n$ has two vertices at distance at least seven, then
+\[
+  \boxed{\displaystyle W\ \ge\ \frac{n(4n-37)}2+2n-40.}
+\]
+\end{theorem}
+
+\noindent The following consequences use explicit examples of diameter five.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Order & Example $W$ & Lower bound for diameter $\ge7$ & Gap\\
+\midrule
+40 & 2474 & 2500 & 26\\
+42 & 2783 & 2795 & 12\\
+44 & 3102 & 3106 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Hence \emph{every} Wiener minimizer at each of these orders has
+diameter at most six. Buset's diameter-four bound~\cite{buset}
+then gives an affirmative answer at all three orders.
+
+The lower bound, the examples' upper bounds on $W$ and the conclusion
+about every minimizer are checked in Lean. Buset's theorem is an
+external input only for the last comparison with the least possible
+diameter. No exact minimum is asserted. The general question remains open here.
+
+Our proof counts short paths from the neighbors of each of two remote
+vertices. Adding the two counts before estimating their total gives
+a bound that handles triangles, squares and other local overlaps uniformly.
+
+\newpage
+\section{What the two remote vertices cost}
+Let $S_i(v)$ be the vertices at distance $i$ from $v$. Put
+\[
+  B=\tfrac12 n(4n-37),\quad
+  q_v=6-|S_2(v)|,\qquad r_v=12-|S_3(v)|.
+\]
+Each vertex at positive distance has a neighbor one level closer.
+Thus $|S_2(v)|\le6$ and $|S_3(v)|\le 2|S_2(v)|$, so $r_v\ge2q_v\ge0$.
+Summing the first four distance units, as in~\cite{priz}, gives
+\begin{equation}\label{floor}
+ W-B=\sum_v(q_v+r_v/2)+F,\qquad
+ F=\sum_{\{v,t\}}(d(v,t)-4)_+ .
+\end{equation}
+Indeed the sum of the four closed ball sizes at radii zero through
+three is $37-2q_v-r_v$.
+
+Take $x,y$ at distance at least seven. Write $X_i=S_i(x)$,
+$Y_i=S_i(y)$, $U=X_3$, $V=Y_3$ and $O$ for the vertices outside
+both radius-three balls. The two balls are disjoint. Let
+\[
+ A=|X_2|+|Y_2|,\quad b=|U|+|V|,\qquad |O|=n-8-A-b .
+\]
+Let $K_x$ count pairs from $X_1$ to $Y_2\cup V$ at distance at most
+four. Define $K_y$ symmetrically and $K=K_x+K_y$. Put
+\[
+ E=\sum_{o\in O}\big[(d(x,o)-4)_++(d(y,o)-4)_+\big].
+\]
+Pairs in $X_i\times Y_j$ are at distance at least $7-i-j$.
+For $i+j\le2$ they contribute at least $3+12+9+A=24+A$ to $F$.
+The two families defining $K$ have $3(A+b)$ pairs, disjoint from
+each other and all pairs already counted. Each missed pair adds
+at least one. The pairs in $E$ are separate again, so
+\begin{equation}\label{floor2}
+ F\ge24+A+3(A+b)-K+E .
+\end{equation}
+The main estimate, proved over the next three pages, is
+\begin{equation}\label{key}
+ \boxed{K+2|O|\le72+b+E.}
+\end{equation}
+It gives $F\ge 2A+2n-64$. The $x,y$ terms of the sum in
+\eqref{floor} give at least $2(12-A)$. This proves Theorem~\ref{main}.
+
+\newpage
+\section{How a path can reach the opposite ball}
+Write $\nr$ for neighbor summation, $(\nr f)(v)=\sum_{u\sim v} f(u)$.
+Let $d_S(v)$ be the number of neighbors of $v$ in a set $S$.
+Write $B_y$ for the closed ball of radius three about $y$. Define
+\[
+  f_y(v)=\ind{B_y}(v)+d_{B_y}(v),\qquad
+  D_y(u)=(\nr f_y)(u).
+\]
+These count ways to reach $B_y$ in zero or one step from $v$,
+or in one or two steps from $u$.
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=1cm,>=Stealth]
+\fill[teal!10,rounded corners=4pt] (3.68,-.78) rectangle (5.52,.76);
+\draw[ink!60,thick] (0,0)--(1,0)--(2,0)--(3,0)--(4,0)--(5,0);
+\foreach \x/\lab in {0/x,1/a,2/z,3/u,4/v,5/t} {
+  \fill[ink] (\x,0) circle(2pt);
+  \node[above,text=ink] at (\x,.08) {$\lab$};
+}
+\draw[->,rust,thick] (1,-.22)--(2.94,-.22);
+\draw[->,teal,thick] (3.06,-.22)--(4.98,-.22);
+\node[below,text=teal] at (4.5,-.24) {\small last steps};
+\node[below,text=rust] at (2,-.24) {\small first steps};
+\end{tikzpicture}
+
+\small A path of length four from $a$ to $t$. A path of length three
+can stop after the step from $u$ to $v$.
+\end{center}
+Take $a\in X_1$ and $t\in Y_2\cup V$ with $d(a,t)\le4$.
+We have $d(x,t)\ge4$ and $d(a,t)\ge3$. A shortest path from $a$
+must begin $a,z,u$ with $z\ne x$. It contributes at least one
+to the count via $D_y(u)$. With $k(z)=d_{X_1}(z)$, this gives
+\begin{equation}\label{path}
+ K_x\le\sum_{z\ne x}k(z)(\nr D_y)(z),\qquad \sum_{z\ne x}k(z)=6.
+\end{equation}
+
+\paragraph{The first three shells.}
+If $d(y,u)\ge4$, every neighbor $v$ of $u$ has at most two
+neighbors in $B_y$. Thus $f_y(v)\le3$, and $f_y(v)\le2$ if
+$d(y,u)\ge5$. Also $f_y(v)=0$ for $d(x,v)\le2$.
+Consequently, writing $D=D_y$,
+\begin{align}
+ D(u)&=0 &&(d(x,u)\le1),\notag\\
+ D(u)&\le 2(3-d_{X_1}(u)-d_{X_2}(u)) &&(u\in X_2),\label{mid}\\
+ D(u)&\le 3(3-d_{X_2}(u)) &&(u\in U).\label{high}
+\end{align}
+In particular $D\le4$ on $X_2$ and $D\le6$ on $U$.
+
+\newpage
+\section{Accounting for multiple paths}
+For $z\ne x$, put $k=k(z)$ and $r=d_U(z)$. We claim
+\begin{equation}\label{local}
+ k(\nr D)(z)+3\ind{X_2}(z)r
+   \le 6k+\ind{X_2}(z)\sum_{u\sim z,\,u\in U}D(u).
+\end{equation}
+If $k=0$ then $z\notin X_2$ and both sides vanish. Otherwise $z$
+is in $X_1$ or $X_2$.
+
+For $z\in X_1$, the neighbors include $x$ and at least one member
+of $X_1$. At most one neighbor in $X_2$ remains. Hence
+$(\nr D)(z)\le4$.
+
+Suppose $z\in X_2$. Each neighbor $u\in X_2$ of $z$ has
+a neighbor in $X_1$ as well, so $D(u)\le2$ by~\eqref{mid}.
+Neighbors in $X_1$ cost zero. It follows that
+\[
+  (\nr D)(z)+3k+3r\le 9+\sum_{u\sim z,\,u\in U}D(u).
+\]
+This proves~\eqref{local} for $k=1$. If $k=2$ or $3$, use in
+addition $(\nr D)(z)\le 6(3-k)$, since at most $3-k$ neighbors
+have positive cost. Indeed
+$9-3k+6(k-1)(3-k)\le6k$ for $k=2,3$.
+
+\paragraph{The second multiplicity.}
+Sum~\eqref{local} and use~\eqref{path}. For each $u\in U$ put
+$m(u)=d_{X_2}(u)$. Interchanging the order of summation gives
+\[
+ K_x+3\sum_{u\in U}m(u)\le36+\sum_{u\in U}m(u)D(u).
+\]
+Here $m\ge1$. If $m\ge2$ then $D\le3$ by~\eqref{high}.
+Thus $(m-1)D\le3(m-1)$ everywhere in $U$, and
+\begin{equation}\label{side}
+ K_x+3|U|\le36+\sum_{u\in U}D_y(u).
+\end{equation}
+This treats both ways for different paths to reach the same third-shell
+vertex. They can share their second-shell vertex or use different ones.
+No assumption on the girth has been made.
+
+\newpage
+\section{Counting from both ends}
+Add~\eqref{side} and its counterpart for $y$. To estimate the two
+cost sums, write
+\[
+  a=d_U(v),\quad c=d_V(v),\quad o=d_O(v).
+\]
+Interchanging the sums gives
+\begin{equation}\label{couple}
+ \sum_{u\in U}D_y(u)+\sum_{w\in V}D_x(w)
+   =\sum_v \big(a f_y(v)+c f_x(v)\big).
+\end{equation}
+
+\paragraph{On the two third shells.}
+If $v\in U$ then $a+c+o\le2$ since at least one neighbor lies
+in $X_2$. Also $f_y(v)=c$ and $f_x(v)=4-c-o$.
+The summand is
+\[
+   c(a+4-c-o)\le4-2o.
+\]
+For $c=0$ it is zero. For $c=1$ use $a\le1-o$. For $c=2$ we
+have $a=o=0$. The same bound applies on $V$.
+
+\paragraph{Outside.}
+If $v\in O$, then $f_x(v)=a$, $f_y(v)=c$. For $1\le a+c\le3$,
+the summand satisfies $2ac\le2(a+c)-2$. If $a=c=0$, the summand
+is zero. Such a $v$ is at distance at least five from both centers,
+so its two units of shortfall are covered by $E$.
+
+\paragraph{Inside.}
+For $v$ within two steps of $x$, we have $f_y(v)=c=0$ and the
+summand vanishes. The same applies with $x,y$ reversed.
+
+Now $\sum_{U\cup V}o=\sum_{O}(a+c)$ counts the same edges twice,
+once from each end. The corresponding terms cancel in~\eqref{couple}.
+We obtain
+\[
+ \sum_{u\in U}D_y(u)+\sum_{w\in V}D_x(w)\le4b-2|O|+E.
+\]
+Combining with~\eqref{side} and its reverse proves~\eqref{key}.
+The inequality comes from the joint cost at each vertex. A large
+number of ways to enter the opposite ball reduces the number of
+ways to use the same edges in reverse.
+
+\newpage
+\section{Verification and scope}
+The following table counts unordered pairs in the three explicit
+graphs, by distance. The accompanying adjacency lists and independent
+breadth-first search reproduce these rows.
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & 1 & 2 & 3 & 4 & 5 & $W$\\
+\midrule
+40 & 60 & 120 & 240 & 346 & 14 & 2474\\
+42 & 63 & 126 & 252 & 388 & 32 & 2783\\
+44 & 66 & 132 & 264 & 440 & 44 & 3102\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The earlier comparison at orders 40 and 42 in~\cite{omega} uses
+$W\ge B+36$. Our previous estimate at order 44 used $W\ge B+45$.
+The new proof gives $W\ge B+2n-40$ in one argument. At order 46
+this would require an example with $W<3433$ to give the same
+strict comparison.
+
+\paragraph{Lean files.}
+\cm{RemoteBound.lean} proves Theorem~\ref{main} for Mathlib simple
+graphs. Within \cm{RemoteCubic}, the key results are \cm{hitSum}
+for~\eqref{side}, \cm{coupled} for~\eqref{key} and \cm{lower}
+for the final bound. \cm{CubicComparison.lean} checks explicit routing
+certificates from our earlier contribution~\cite{witness}. A decreasing
+integer budget along the given first hops bounds every distance.
+The proof only needs the resulting upper bounds on $W$.
+
+The theorems \cm{allMinimizers} and \cm{existsMinimizer} prove the
+diameter-six conclusion and existence. Local Lean 4.33.1 axiom checks
+report only \cm{propext}, \cm{Classical.choice} and \cm{Quot.sound}.
+
+\begin{thebibliography}{9}\small
+\bibitem{priz} M. V. Prizmic. \emph{A cubic counterexample to the minimum-diameter conjecture for the Wiener index of regular graphs}. \href{https://arxiv.org/abs/2612.04745}{arXiv:2612.04745},
+Lemma 2.2 and Question 7.1.
+\bibitem{buset} D. Buset. \href{https://doi.org/10.1016/S0166-218X(99)00204-8}{Maximal cubic graphs with diameter 4}.
+\emph{Discrete Applied Mathematics} 101 (2000), 53--61.
+\bibitem{omega} The Omega Institute. \href{https://github.com/the-omega-institute/trureturing/tree/2cb53e71c82a3c708e4c739a09ba210ec474998e/Problems}{trureturing},
+PrizmicOrder40Bound and PrizmicOrder42Bound.
+\bibitem{witness} \cm{bigdog69-lab} with OpenAI Codex.
+\href{https://github.com/lefttosolve2/open-math-agents/pull/371363}{Project contribution 371363},
+cubic routing certificates (2026).
+\end{thebibliography}
+\end{document}
