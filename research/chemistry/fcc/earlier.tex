@@ -1,0 +1,21 @@
+\begin{center}
+\begin{minipage}[c]{.41\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.05,vertex/.style={circle,fill=white,draw=ink,line width=.55pt,inner sep=.8pt,minimum width=15pt,font=\small}]
+\coordinate (a) at (0,3.75);
+\coordinate (b) at (-2.18,0);
+\coordinate (c) at (2.18,0);
+\coordinate (A) at (0,.52);
+\coordinate (B) at (.71,1.66);
+\coordinate (C) at (-.71,1.66);
+\draw[ink!65,line width=.7pt] (a)--(B)--(C)--(b)--(c)--(B)--(A)--(C) (b)--(A)--(c);
+\draw[warm,line width=1.7pt] (b)--(a)--(c) (a)--(C);
+\foreach \p/\s in {a/a,b/b,c/c,A/{-a},B/{-b},C/{-c}}{\node[vertex] at (\p) {$\s$};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.56\textwidth}\small
+{\bfseries\color{ink}Reading the local count}\\[4pt]
+The six signed coordinates form an octahedral graph drawn here in the plane. Each edge represents a possible earlier neighbour. Mark an edge when its endpoint labels sum to more than one. The example shows {\bfseries\color{warm}three marked edges}, for $p=2$ and $q=010$.\\[5pt]
+Count the marks on each of the eight triangles, including the outside triangle, and at each of the six vertices. These two lists determine both increments.
+\end{minipage}
+\end{center}

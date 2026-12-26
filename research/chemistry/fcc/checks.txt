@@ -1,0 +1,20 @@
+Matched the cell tables on 16 tetrahedral and 46 octahedral labelings.
+p q d triangles vertices dV dP
+0 000 0 8000 60000 -28 -24
+1 000 1 6200 42000 -12 0
+2 000 2 5210 32100 -6 0
+2 010 3 4220 23010 4 0
+2 110 4 4040 14001 4 0
+3 000 3 4301 30300 -10 0
+3 010 4 3311 21210 0 0
+3 011 5 2402 20220 0 0
+3 110 5 3131 12201 0 0
+3 111 6 2222 11211 0 0
+Checked both identities on 2778 successive compressed sets.
+t 1 sites 38 edges 144 deficit 84
+t 2 sites 201 edges 948 deficit 258
+t 3 sites 586 edges 2988 deficit 528
+t 4 sites 1289 edges 6840 deficit 894
+t 5 sites 2406 edges 13080 deficit 1356
+t 6 sites 4033 edges 22284 deficit 1914
+t 7 sites 6266 edges 35028 deficit 2568

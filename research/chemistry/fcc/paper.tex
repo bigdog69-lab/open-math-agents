@@ -1,0 +1,303 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hmargin=.95in,vmargin=.9in,headheight=15pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{112E4A}
+\definecolor{accent}{HTML}{00685F}
+\definecolor{warm}{HTML}{A6480D}
+\definecolor{mist}{HTML}{EAF3F3}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink,
+pdftitle={An additive bound for FCC contacts and eventual optimality of lattice truncated octahedra},
+pdfauthor={bigdog69-lab with Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Contact numbers on the FCC lattice}
+\rhead{\small\color{ink}The half-level construction}
+\cfoot{\small\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\cA}{c_{\mathrm{FCC}}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dif}{\,\mathrm d}
+\newcommand{\ull}{\mathbf{1}}
+\newcommand{\archive}{\href{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/fcc}{Source and checks}}
+\newcommand{\heading}[1]{\par\smallskip\noindent{\bfseries\color{ink}#1}\enspace}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{accent}\small\bfseries DISCRETE GEOMETRY \quad / \quad RESEARCH NOTE \quad / \quad 26 DECEMBER 2026}
+\par\vspace{6pt}
+\noindent{\color{ink}\LARGE\bfseries An additive bound for FCC contacts and eventual\\[2pt] optimality of lattice truncated octahedra}
+\par\medskip
+\noindent\texttt{bigdog69-lab} with OpenAI Codex (GPT-6) \hfill \archive
+\par\smallskip\noindent\rule{\linewidth}{0.5pt}
+
+\section*{Results}
+How many pairs can touch in a cluster of $n$ congruent balls whose centres belong to one face-centred cubic lattice? Write $\cA(n)$ for the maximum, with nearest lattice neighbours at contact distance. Strachan \cite[Theorems 5 and 6]{S} gives the leading asymptotic of the deficit $6n-\cA(n)$ and an explicit sequence of lattice clusters. We give a one-sided additive estimate.
+\begin{theorem}\label{thm:main}
+As $n\to\infty$,
+\[
+ \boxed{\displaystyle \cA(n)\le 6n-6\sqrt[3]{2}\,n^{2/3}+\frac32+o(1).}
+\]
+For every sufficiently large integer $t$, at $N_t=16t^3+15t^2+6t+1$ we have
+\[
+ \cA(N_t)=6N_t-(48t^2+30t+6).
+\]
+A regular truncated octahedron with $t+1$ lattice points on each edge attains the maximum.
+\end{theorem}
+
+\noindent The gap between the additive constant $3/2$ and the correction $21/16$ along this sequence is $3/16$, less than one contact. Integrality then gives the exact maximum. We give no threshold, uniqueness claim or proof that $3/2$ is best possible.
+
+\heading{Implication for the unrestricted problem}
+Let $c(n)$ allow arbitrary centres with disjoint ball interiors. Taking $t=k-1$ gives $N_t=16k^3-33k^2+24k-6$ and $48t^2+30t+6=6(8k^2-11k+4)$. Thus Strachan's Conjecture~1 implies his Conjecture~2. In fact one needs FCC optimality only along $N_t$. Whether unrestricted packings can beat this lattice count for infinitely many $t$ remains open.
+
+\heading{Idea}
+Choose a compressed maximizer. Interpolate its indicator in the tetrahedra and octahedra of the lattice. At height $1/2$ its anisotropic surface area equals the discrete deficit minus exactly $3/2$. Its enclosed volume differs from the number of lattice points only through two families of thin tubes. The limiting shape gives the first-order counts in both families. Applying the Wulff inequality once more gives the additive bound.
+
+\smallskip
+\noindent{\small\color{accent}For independent review. The argument is analytic and combinatorial. All finite case distinctions are given below. The optional \href{https://lefttoask.com/contribute/a6aead291d7b60596ffd}{Lean file} checks the local cancellation from the two cell tables and the final integer rounding. The geometric and limiting steps are given here in ordinary mathematics.}
+
+\newpage
+\section{Lattice and surface area}
+We use the scale where the set of centres is
+\[
+ L=D_3=\{x\in\ZZ^3:x_1+x_2+x_3\text{ is even}\}.
+\]
+Its twelve nearest-neighbour vectors, called roots, are the signed permutations of $(1,1,0)$. They have length $\sqrt{2}$. Choose the six representatives
+$\mathcal R=\{e_i+e_j,e_i-e_j:1\le i<j\le3\}$ up to sign. For $A\subset L$ finite, put $D(A)=6|A|-e(A)$ where $e(A)$ counts unordered adjacent pairs in $A$. This is half the number of edges from $A$ to $L\setminus A$.
+
+\heading{Normalizations}
+Write $\mu(E)=\vol(E)/2$ so that a fundamental cell has measure one. For a polyhedral region $E$ with outer normal $\nu$, set
+\[
+ P(E)=\frac12\int_{\partial E}\phi(\nu)\dif\mathcal H^2,\qquad
+ \phi(g)=\frac12\sum_{v\in\mathcal R}|g\cdot v|=\sum_{i<j}\max(|g_i|,|g_j|).
+\]
+The function $\phi$ is the support function of the zonotope
+\[
+ Z=\sum_{v\in\mathcal R}[-v/2,v/2]=
+ \{x\in\RR^3:\|x\|_\infty\le2,\ \|x\|_1\le3\}.
+\]
+Indeed if the absolute coordinates of $g$ in decreasing order are $a,b,c$, either description gives support $2a+b$, attained at a signed permutation of $(2,1,0)$. Cutting the six tips off the $\ell^1$ ball gives $\mu(Z)=(2/3)(3^3-3\cdot1^3)=16$.
+
+\input{wulff}
+
+\heading{Continuum input}
+We use the anisotropic isoperimetric inequality and its stability form \cite{FMP}. In this normalization,
+\begin{equation}\label{eq:wulff}
+       P(E)\ge 3\mu(Z)^{1/3}\mu(E)^{2/3}=6\sqrt[3]{2}\,\mu(E)^{2/3}.
+\end{equation}
+If $\mu(E_j)\to16$ and $P(E_j)\to48$, there exist vectors $u_j$ such that $\mu(E_j\mathbin{\triangle}(u_j+Z))\to0$. This follows by scaling to volume $16$ before applying stability. The factors $1/2$ in volume and surface area give the same overall scaling on both sides of \eqref{eq:wulff}. We use no rate of stability.
+
+\heading{Choice of a maximizer}
+Fix $o=(1,2,4)/100$. Given $n$, minimize $D(A)$ over $n$-point sets, and then minimize $\sum_{x\in A}|x-o|^2$ among the minimizers. Both choices exist by discreteness and finiteness of bounded lattice sets. The point $o$ breaks ties in every root direction. We keep this choice of $A$ throughout, even though other maximizers might have different shapes.
+
+\newpage
+\section{Compression}
+\begin{lemma}\label{lem:comp}
+If $x\in A$ and $y\in L$ is on a root line through $x$ with $|y-o|<|x-o|$, then $y\in A$.
+\end{lemma}
+\begin{proof}
+Write $y=x-mv$ for a root $v$ and a positive integer $m$. Reflection in the bisector $v\cdot z=v\cdot x-m$ preserves $L$, since it sends $z\in L$ to $z-(v\cdot z-v\cdot x+m)v$. In every two-point orbit with only one occupied point, move that point to the side containing $o$. The plane misses $o$ because $v\cdot o$ is nonintegral.
+
+Edges involving a point on the plane, a doubly occupied orbit or two points in the same orbit give the same total after reflection. Between two singly occupied orbits the same-side distance is at most the cross-plane distance, and distinct lattice points are always at least $\sqrt{2}$ apart. Hence no edge is lost in the count. If $y$ were missing, the move would strictly decrease the second moment, contradicting the choice of $A$.
+\end{proof}
+
+\heading{A useful consequence}
+Identify $L$ isometrically with $\{z\in\ZZ^4:\sum z_i=0\}$ by the map
+\[
+ F(x)=\tfrac12(x_1+x_2+x_3,\ x_1-x_2-x_3,\ -x_1+x_2-x_3,\ -x_1-x_2+x_3).
+\]
+Indeed the columns are orthonormal, and the inverse adds the first coordinate to each of the last three. Roots become all $e_i-e_j$ in these coordinates. Write $S_j(x)$ for the sum of the largest $j$ coordinates of $F(x)$, $1\le j\le3$. These functions are continuous and positive off zero.
+
+\begin{lemma}\label{lem:maj}
+For $x\in A$ and $y\in L$, if $S_j(x)\ge S_j(y)+12$ for $j=1,2,3$, then $y\in A$. Consequently $A$ lies in a ball about $0$ of radius $O(n^{1/3})$.
+\end{lemma}
+\begin{proof}
+Order the four positions by decreasing coordinates of $F(y)$. Sort $F(x)$ into that order by a permutation written as at most three swaps. To implement each swap on the current vector, if the two entries differ by $d\ge1$, transfer $d-1$ from the larger to the smaller. Equal entries need no move. A nonzero transfer strictly decreases the distance to $F(o)$ because the corresponding coordinate difference of $F(o)$ is less than one in absolute value. Lemma~\ref{lem:comp} applies. Each operation differs from a swap by at most one per coordinate, so the final prefix sums dominate those of $F(y)$, with at most $3j$ lost.
+
+Match each unit of deficit to a unit of surplus in an earlier position, possible by the prefix sums. At each transfer the donor exceeds the recipient by at least two, since the targets are decreasing. The unit transfer is again strictly closer to $F(o)$ and gives the claim. Finally $\min_j S_j$ has a positive minimum on the unit sphere. Thus for large $|x|$ the hypothesis holds on a ball of radius $c_0|x|$ about zero for some fixed $c_0>0$. Counting lattice points there gives the radius bound.
+\end{proof}
+
+\newpage
+\section{The half-level region}
+Tile space by regular tetrahedra $T$, one on the four even-sum vertices of each unit cube, and regular octahedra $O$ with vertices $z\pm e_i$ about each odd-sum $z\in\ZZ^3$. In a cube the four corners left outside its tetrahedron are the corresponding eighths of octahedra. The normalized volumes of $T$ and $O$ are $1/6$ and $2/3$.
+
+Let $f$ equal the indicator of $A$ at the lattice vertices. Interpolate affinely on $T$. In an octahedron with $m$ occupied vertices give its centre value
+\[
+ z_m=0,\ 0,\ \tfrac12,\ \tfrac12,\ \tfrac12,\ 1,\ 1
+ \qquad(m=0,\ldots,6)
+\]
+and interpolate affinely on each of the eight pyramids from the centre to a face. The function is continuous. Set $E=\{f>1/2\}$. Faces of the subdivision cannot lie in the half-level since each has a lattice vertex. Thus surface areas add cell by cell, even when the surface passes through the centre of $O$.
+
+\heading{Local possibilities}
+In $O$ the order by distance to $o$ consists of the three nearer ends of the axes in decreasing order of $|z_i-o_i|$, then the opposite ends in reverse. All pairs except opposite ends are neighbours. By Lemma~\ref{lem:comp} occupancy must be an initial segment, with just the two middle ranks interchangeable. Indeed any nonconsecutive opposite pair has a chain through a third vertex between them. For $m=2$ the two occupied vertices are adjacent, for $m=3$ they form a triangular face, and for $m=4$ the two missing vertices are adjacent.
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Cell contribution & $m=0$ & 1 & 2 & 3 & 4 & 5 & 6 \\
+\midrule
+$48\mu(E\cap T)$ & 0 & 1 & 4 & 7 & 8 &&\\
+$16P$ inside $T$ & 0 & 3 & 8 & 3 & 0 &&\\
+\addlinespace
+$48\mu(E\cap O)$ & 0 & 2 & 10 & 16 & 22 & 30 & 32\\
+$16P$ inside $O$ & 0 & 8 & 18 & 18 & 18 & 8 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{Checking the table}
+In any affine part, if $V(s)$ denotes volume above $s$ in normalized units, the surface contribution is $-\phi(\nabla f)V'(1/2)$ by parallel slicing, with zero for constant parts. In $T$ the volume fractions above $s$ for $m=1,2$ are $(1-s)^3$ and $1-3s^2+2s^3$. The first is a similar corner. For the second, the sum $u$ of two barycentric coordinates has density $6u(1-u)$, by splitting $u$ and $1-u$ each into two parts. The gradients have absolute coordinates $(1/2,1/2,1/2)$ and $(1,0,0)$ up to order. Complementation gives $m=3$.
+
+In $O$ with $m=1$, four pyramids are constant zero. The other four have volume fraction $(1-s)^3$ and gradient a unit coordinate vector up to sign. For $m=2,3$ every pyramid has gradient with absolute coordinates $(1/2,1/2,1/2)$. A face with $k=0,1,2,3$ occupied corners has area fraction $0,1/4,3/4,1$ above $1/2$, also the volume fraction for its pyramid by radial projection. The negatives of the derivatives of these face fractions at $1/2$ are $0,1,1,0$. In a pyramid they are multiplied by $\int_0^1 3u^2/u\dif u=3/2$, where $u$ is the fraction of the distance from the centre to the face. This differentiation is valid by the bounded density on a nonconstant face, while a constant face contributes volume change of cubic order. The numbers of faces of each kind are $(2,4,2,0)$ and $(1,3,3,1)$ respectively, by choosing one end of each axis. The other cases follow by complementation.
+
+\section{An exact cancellation}\label{sec:increment}
+For each $x\in A$ let $a>b>c$ be the absolute coordinates of $x-o$ in decreasing order. They are positive and all comparisons below are strict. Define two counts
+\[
+ I=\#\{x\in A:b+c<1\},\qquad J=\#\{x\in A:a-c<1\}.
+\]
+\begin{lemma}\label{lem:identity}
+For the half-level region of a nonempty compressed $A$ containing $0$,
+\[
+ \boxed{\displaystyle P(E)=D(A)-\frac32,\quad
+ \mu(E)=|A|+\frac{I}{12}-\frac{5J}{24}-\frac{22+6\eta}{48}.}
+\]
+Here $\eta$ counts the sites with $a+b>1$ and $a+c<1$, and is bounded independently of $A$.
+\end{lemma}
+
+\begin{proof}
+Insert the occupied vertices in increasing order of distance from $o$, breaking ties arbitrarily. Every prefix satisfies Lemma~\ref{lem:comp}. At the insertion of $x$, its earlier neighbours are exactly the closer neighbours in the entire lattice. Permute and change coordinate signs locally so $x-o$ has coordinates $a_1=a,a_2=b,a_3=c$. The neighbour $x-\sigma_i e_i-\sigma_j e_j$ is earlier exactly when
+\begin{equation}\label{eq:comparison}
+            \sigma_i a_i+\sigma_j a_j>1,\qquad \sigma_i,\sigma_j\in\{1,-1\}.
+\end{equation}
+Write $p$ for the number of sums $a+b,a+c,b+c$ exceeding one and $q$ for the three bits indicating which of $a-b,a-c,b-c$ exceed one. The earlier neighbour count is $d=p+\sum q_i$, so $\Delta D=6-d$.
+
+\input{earlier}
+
+\newpage
+For each of eight sign triples there is one incident tetrahedron. The number of earlier vertices there is the number of its three pairs satisfying \eqref{eq:comparison}. Let $T_k$ count triples giving $k$. For each of six signed coordinates $(i,\sigma_i)$ there is one incident octahedron with centre $x-\sigma_i e_i$. Let $O_k$ count choices with $k$ of the four adjacent vertices earlier, using \eqref{eq:comparison} with both signs for each $j\ne i$.
+
+The opposite vertex in this octahedron causes no ambiguity. If $k\le1$, the opposite cannot be earlier, since the farther of two opposite vertices has at least two adjacent vertices ahead of it in distance order. If $k\ge3$, the opposite must be earlier. The nearer end has at most two vertices ahead of it, and at least one of the $k$ earlier neighbours is farther from $o$ than the opposite end. Compression forces that end to be present. For $k=2$ the two possible changes, from $m=2$ to $3$ or from $3$ to $4$, are identical in both rows of the table. Equivalently the two increment vectors from the octahedron are
+\[
+ \Delta(48\mu)=(2,8,6,8,2),\qquad
+ \Delta(16P)=(8,10,0,-10,-8)
+\]
+indexed by $k=0,\ldots,4$. The tetrahedral vectors are $(1,3,3,1)$ and $(3,5,-5,-3)$.
+
+\begin{center}
+\small
+\begin{tabular}{cccrrcc}
+\toprule
+$p$ & $q$ & $d$ & $T_0\cdots T_3$ & $O_0\cdots O_4$ &
+ $48(\Delta\mu-1)$ & $16(\Delta P-\Delta D)$\\
+\midrule
+0 & 000 & 0 & 8000 & 60000 & $-28$ & $-24$\\
+1 & 000 & 1 & 6200 & 42000 & $-12$ & 0\\
+2 & 000 & 2 & 5210 & 32100 & $-6$ & 0\\
+2 & 010 & 3 & 4220 & 23010 & $4$ & 0\\
+2 & 110 & 4 & 4040 & 14001 & $4$ & 0\\
+3 & 000 & 3 & 4301 & 30300 & $-10$ & 0\\
+3 & 010 & 4 & 3311 & 21210 & 0 & 0\\
+3 & 011 & 5 & 2402 & 20220 & 0 & 0\\
+3 & 110 & 5 & 3131 & 12201 & 0 & 0\\
+3 & 111 & 6 & 2222 & 11211 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Each string lists single-digit counts. These are all possibilities. The sums are decreasing, $a-c$ is the largest difference, $a-c>1$ forces $p\ge2$, and $b-c>1$ forces $p=3$. For example, with $p=2$ and $q=010$, only the signed sums $a+b,a+c,a-c$ qualify. Thus a tetrahedron with the first sign negative contributes zero earlier vertices. With that sign positive it contributes one or two according to the second sign. The octahedra have counts $3,0,1,0,1,1$ for the six signed coordinates in order.
+
+Only $x=0$ has $p=0$, since any other point in $L$ has one coordinate of magnitude at least two or two of magnitude at least one. The case $p=1$ forces $a<1$. Since the indicators for $I,J$ are precisely $[p<3]$ and $[q=000]$, summing the last two columns gives the identities.
+\end{proof}
+
+\newpage
+\section{Locating the compressed sets}
+Set $r=(n/16)^{1/3}$. It suffices to consider any sequence with $n\to\infty$ and
+\begin{equation}\label{eq:easy}
+                 D(A)\le 48r^2.
+\end{equation}
+Larger deficits already satisfy the desired bound. We can pass to subsequences as needed. The farthest point of $A$ from zero has distance at least a fixed positive multiple of $r$, by lattice counting. Lemma~\ref{lem:maj} therefore implies $0\in A$ for large $n$, and gives both an inner ball filled with lattice points and a uniform outer bound, on scale $r$.
+
+\begin{lemma}\label{lem:squeeze}
+Along such a sequence, for each $0<\delta<1$ and all sufficiently large indices,
+\[
+       L\cap(1-\delta)rZ\ \subseteq\ A\ \subseteq\ L\cap(1+\delta)rZ .
+\]
+\end{lemma}
+\begin{proof}
+Pass to any Hausdorff-convergent subsequence of $A/r$, with limit $B$. Such a subsequence exists by compactness for nonempty closed subsets of a fixed compact ball. We first show that for every $0<\lambda<1$ a whole neighbourhood of $\lambda B$ is filled, in the sense that every point of $L/r$ there belongs to $A/r$ eventually.
+
+For $x\in B$ nonzero choose $x_n\in A/r$ tending to $x$. At $\lambda x$ all three sums $S_j$ are strictly below $S_j(x)$. This holds with a fixed positive margin on some ball about $\lambda x$, also relative to $x_n$ for large $n$. After multiplication by $r$ the margin exceeds $12$. Lemma~\ref{lem:maj} fills the ball. The initial inner ball deals with $x=0$, and a finite covering proves the assertion. The same argument applies to $\lambda gB$ for any permutation $g$ in the four-coordinate representation, since the sums are unchanged. By letting $\lambda$ increase to one we see that $B$ is invariant under these permutations and is the closure of its interior.
+
+Every cell has bounded diameter. The region $E/r$ therefore contains $\lambda B$ eventually and is contained in a shrinking neighbourhood of $B$. Hence $E/r\to B$ in measure, by letting $\lambda\uparrow1$ and using continuity of volume on decreasing compact neighbourhoods. Also $I,J=O(r)$, since each is confined to a finite union of bounded-width tubes around lines in a ball of radius $O(r)$. Lemma~\ref{lem:identity} gives $\mu(B)=16$. By \eqref{eq:easy}, Lemma~\ref{lem:identity} and \eqref{eq:wulff}, $P(E/r)\to48$.
+
+The stability assertion after \eqref{eq:wulff} gives translates of $Z$ converging in measure to $B$. Their translation vectors stay bounded, so along a subsequence $B$ agrees with a single translate up to a null set. As both closed sets are closures of their interiors they coincide. The permutations preserve $Z$ because they permute the roots. They must fix its translation vector, and only zero in the sum-zero hyperplane is fixed by every permutation. Hence $B=Z$. The filled-neighbourhood assertion and Hausdorff convergence imply both inclusions. Any subsequence violating one would have a further subsequence as above, a contradiction.
+\end{proof}
+
+\newpage
+\section{Two lattice counts and the additive bound}
+We compute $I$ and $J$ first in $L\cap RZ$, for real $R$ tending to infinity.
+\begin{itemize}
+\item For $b+c<1$, away from a fixed ball, pick the coordinate with largest absolute deviation. The remaining two integer coordinates lie in an open $\ell^1$ ball of radius one around the corresponding two coordinates of $o$. This contains exactly two integer pairs, the origin and the positive unit vector in the direction of the larger shift. Each column has length $4R+O(1)$ and exactly one parity of its free coordinate is allowed. The three choices of axis give $3\cdot2\cdot2R+O(1)=12R+O(1)$.
+\item For $a-c<1$, away from a fixed ball, fix the signs of $x-o$ and the coordinate of largest deviation. Each of the three absolute deviations lies in its own residue class modulo one, distinct because the shifts are $1/100,2/100,4/100$ with fixed signs. Once the largest $a$ is specified, precisely one representative of each other class is in $(a-1,a)$. Increasing $a$ by one increments all three deviations by one and reverses the parity of the coordinate sum. The $\ell^1$ constraint is $3a+O(1)\le3R$ and the $\ell^\infty$ constraint is then automatic for large $R$. Thus each choice contributes $R/2+O(1)$ points. There are $8\cdot3$ choices, giving $12R+O(1)$.
+\end{itemize}
+
+\noindent Sandwiching with Lemma~\ref{lem:squeeze} and taking $\delta\downarrow0$ gives
+\[
+                 I=12r+o(r),\qquad J=12r+o(r).
+\]
+In particular the volume identity simplifies to
+\[
+    \mu(E)=16r^3+r-\frac{5}{2}r+o(r)=16r^3-\frac32r+o(r).
+\]
+Using the exact area identity and \eqref{eq:wulff},
+\begin{align*}
+ D(A)&=\tfrac32+P(E)\\
+     &\ge\tfrac32+48r^2\left(1-\frac{3}{32r^2}+o(r^{-2})\right)^{2/3}\\
+     &=48r^2-\tfrac32+o(1).
+\end{align*}
+This proves the additive estimate since $48r^2=6\sqrt[3]{2}\,n^{2/3}$. The restriction \eqref{eq:easy} is harmless, as any infinite sequence violating the estimate by a fixed positive amount would satisfy it.
+
+\heading{A convenient integer version}
+In particular $(D(A)+2)^3\ge432 n^2$ eventually. This weaker bound is already sufficient to round the answer at $n=N_t$. Indeed, writing $D_t=48t^2+30t+6$,
+\[
+ 432N_t^2-(D_t+1)^3=2160t^4+4104t^3+2556t^2+774t+89>0 .
+\]
+Hence an integer $D(A)\le D_t-1$ would contradict the cubed bound.
+
+\heading{Where the constant comes from}
+The volume loss of $\tfrac32 r$ costs three units in the isoperimetric inequality. Exactly $\tfrac32$ is recovered by converting surface area back to discrete deficit. Bounding the volume error only by the order of the number of boundary cells would lose an entire power of $r$ in the deficit estimate.
+
+\newpage
+\section{The attaining clusters}
+For completeness we count the example from \cite[Theorem 6]{S} by a lattice projection argument. For an integer $t\ge1$ use
+\[
+             A_t=L\cap\sum_{v\in\mathcal R}[0,tv].
+\]
+The zonotope is a translate of $tZ$. This choice includes the necessary shift for odd $t$. The edges have primitive direction vectors with coefficient $t$ and contain $t+1$ lattice points.
+
+Under $F$ the segments have directions the oriented edges of the complete graph on four vertices, represented by the corresponding coordinate differences. For any multigraph, the number of lattice points in the sum of the corresponding segments, in the integer sum-zero lattice, equals $\sum_H t^{|H|}$ over all acyclic edge subsets $H$. To see this, adding one nonloop segment increases the count by $t$ times the number of quotient lattice points in the projection of the old zonotope along that edge. On each such lattice line the old real slice is a nonempty closed interval, possibly a point. Extending its length by $t$ primitive steps adds exactly $t$ lattice points, even if it originally contained none. The quotient map adds the two endpoint coordinates, with kernel generated by the edge and with full image in the smaller sum-zero lattice. So the projection corresponds to contracting that edge. This is precisely the recursion obtained by separating forests according to whether they contain the edge. Loops contribute nothing and the empty graph gives one point.
+
+For the complete graph there are six single edges, fifteen pairs and $\binom63-4=16$ acyclic triples. Hence $|A_t|=N_t$. For each root direction the contracted graph has multiplicities $2,2,1$ on a triangle. It gives $1+5t+8t^2$ projected points. Each projected lattice point lifts to a lattice point of $A_t$, because the defining sum includes the segment along that direction with $t\ge1$. On its line all lattice points of the slice are consecutive. Thus the number of contacts in that direction is $N_t-(1+5t+8t^2)$. Summing over six directions yields
+\[
+          D(A_t)=48t^2+30t+6=:D_t.
+\]
+Finally the binomial expansion gives
+\[
+ 6\sqrt[3]{2}\,N_t^{2/3}
+ =48t^2\left(1+\frac{15}{16t}+\frac{6}{16t^2}+\frac{1}{16t^3}\right)^{2/3}
+ =D_t+\frac{21}{16}+O(t^{-1}).
+\]
+The minimum integer deficit at size $N_t$ lies between $D_t-3/16+o(1)$ and $D_t$. For all sufficiently large $t$ it equals $D_t$, completing the proof of Theorem~\ref{thm:main}.\hfill$\square$
+
+\begin{thebibliography}{9}
+\small
+\bibitem{S} C. Strachan, \emph{The number of touching pairs of congruent sphere packings in Euclidean 3-space}, \href{https://arxiv.org/abs/2609.31331v1}{arXiv:2609.31331v1} (2026), especially Conjectures 1 and 2 and Theorems 5 and 6.
+\bibitem{FMP} A. Figalli, F. Maggi and A. Pratelli, \emph{A mass transportation approach to quantitative isoperimetric inequalities}, Invent. Math. \textbf{182} (2010), 167--211. \href{https://doi.org/10.1007/s00222-010-0261-z}{doi:10.1007/s00222-010-0261-z}.
+\end{thebibliography}
+\end{document}

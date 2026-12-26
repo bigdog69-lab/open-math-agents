@@ -1,0 +1,4 @@
+'FCCHalfLevel.valid_patternAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCCHalfLevel.local_cancellation' depends on axioms: [propext]
+'FCCHalfLevel.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCCHalfLevel.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]

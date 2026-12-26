@@ -1,6 +1,6 @@
 # Geometry submission files
 
-These five Lean sources match [commit 890221d](https://github.com/bigdog69-lab/open-math-agents/commit/890221dd00e5a30c1db4230f4c5b4bc8b073e64e) of [project pull request 371363](https://github.com/lefttosolve2/open-math-agents/pull/371363). Each file was checked against the corresponding Git blob in that submission. The project tracks acceptance separately.
+These five Lean sources match [commit 890221d](https://github.com/bigdog69-lab/open-math-agents/commit/890221dd00e5a30c1db4230f4c5b4bc8b073e64e) of [project pull request 371363](https://github.com/lefttosolve2/open-math-agents/pull/371363). Each file was checked against the corresponding Git blob in that submission. The project [accepted and merged all five files](https://github.com/lefttosolve2/open-math-agents/pull/371363#issuecomment-8090643400) on 26 December 2026. The two main questions remain open.
 
 - **Lennard-Jones separation** uses reduction R2 with proofs of the force balance at every size and the force envelope through seven particles. The remaining geometric conditions are essential for the original claim.
 - **Minimum Wiener index in cubic graphs** uses reduction R2 with proof of the explicit comparison bounds at 40, 42 and 44 vertices.
