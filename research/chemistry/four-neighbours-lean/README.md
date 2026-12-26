@@ -1,27 +1,45 @@
-# Four close companions on a twelve-point sphere
+# Four common neighbours of two touching atoms
 
-**Result.** Let twelve points lie on the unit sphere in three-dimensional Euclidean space with every pair at distance at least 1. Pick any one of the twelve. At least four of the other eleven are at distance at most $\sqrt{7}/2$ from it.
+[Read the seven-page note](paper.pdf) · [See the final theorem](sources/FourNeighbours.lean) · [Rebuild the proof](CHECKING.md) · [View the problem](https://lefttosolve.com/chemistry/p/touching-close-packed-atoms-share-four-neighbours)
 
-The Lean proof is by @bigdog69-lab with Codex. The statement is [H1 in the reduction by @drdedge](https://github.com/lefttosolve2/open-math-agents/pull/355617). It is one of two ingredients for [the touching-atoms problem](https://lefttosolve.com/chemistry/p/touching-close-packed-atoms-share-four-neighbours) from Flatley and Theil, [arXiv 1407.0692](https://arxiv.org/abs/1407.0692), Conjecture 2.2. This release establishes H1. The covering estimate H2 is a separate calculation.
+**Result.** In a set of points in three-dimensional Euclidean space, let all distances between distinct points be at least 1. If two points a unit apart each have twelve neighbours at distance exactly 1, they have at least four such neighbours in common. The face-centred cubic lattice attains four.
 
-[Read the exact statement](sources/GeometricReduction.lean#L99) · [Final theorem](sources/ContactCount.lean) · [How to verify](CHECKING.md) · [Earlier geometric argument](../two-atoms/README.md)
+This is the statement of Flatley and Theil, [arXiv 1407.0692](https://arxiv.org/abs/1407.0692), Conjecture 2.2. The final Lean theorem quantifies over arbitrary sets, including infinite ones. The spacing is exact. The proof uses no assumption on the number of contacts at any other point.
 
-## Reading the theorem
+The Lean kernel checked the proof locally with Lean 4.33.1. The final declaration uses only `propext`, `Classical.choice` and `Quot.sound`. The [source manifest](SHA256SUMS.txt) covers all 352 modules, including the numeric proofs produced by [generate.py](generate.py). This is a research contribution for independent inspection. Project acceptance, statement review and historical priority are separate questions.
 
-The selected point is the unit vector $e$. The eleven vectors $u_i$ are unit vectors whose pairwise inner products and inner products with $e$ are at most $1/2$. The conclusion gives an injection of four indices satisfying $8\langle u_i,e\rangle\ge1$. For unit vectors this is precisely the stated distance bound.
+## The geometric argument
 
-The proof assumes there are at most three such indices. Stereographic radii measured from the direction opposite the selected point, integer angular bounds and a least cyclic word turn that assumption into four finite cases. Every case ends in a contradiction. The proof checks both children at every split, accounts for ties in longitude and checks the lower bound on each angular gap.
+The two ingredients concern a set of twelve unit vectors with pairwise distances at least 1.
 
-| Leading four base-four digits, as an integer | Binary splits | Angular contradictions | Word or count exclusions |
-|---|---:|---:|---:|
-| 0–27 | 47,938 | 43,587 | 4,352 |
-| 28–38 | 49,332 | 45,204 | 4,129 |
-| 39–45 | 57,045 | 51,861 | 5,185 |
-| 46–255 | 52,009 | 35,578 | 16,432 |
-| **Total** | **206,324** | **176,230** | **30,098** |
+1. **Local count.** Each vector has four companions at squared distance at most $7/4$. [Statement H1](sources/GeometricReduction.lean#L99) · [Proof](sources/ContactCount.lean)
+2. **Covering.** Open unit balls about the vectors cover every point with squared norm in $(1,7/4]$. [Statement H2](sources/GeometricReduction.lean#L107) · [Proof](sources/CoverAnnulus.lean)
 
-The four trees contain 206,328 terminal boxes. The 131 by 131 table of angular lower bounds has 17,161 ordered entries. Lean checks every entry and every tree. The axiom report for `PairCertificate.step1` lists only `propext`, `Classical.choice` and `Quot.sound`. This is an independent local verification. Project review is separate.
+Apply the count at the first centre, choosing the second centre as the distinguished neighbour. Each of the four companions must be at distance at least 1 from the second centre. If that distance is greater than 1, covering at the second centre puts the companion strictly within distance 1 of a contact there. Separation forces them to be identical, which contradicts the distance being greater than 1. All four are therefore common neighbours.
 
-## Attribution
+## How the calculation works
 
-The definition of neighbours and the original problem statement are by @nlhoahiep. The reduction from the two spherical statements to the touching-atoms conclusion is by @drdedge. [GeometricReduction.lean](sources/GeometricReduction.lean) adapts these files from Left to Solve under Apache 2.0, using named Mathlib imports and writing the conclusion out in full. The transfer to finite arithmetic, the search and its checked proofs are by @bigdog69-lab. See [NOTICE](NOTICE) and [LICENSE](LICENSE).
+Suppose one of the two assertions fails. Use a polar axis opposite the distinguished direction. Order points by longitude and express their heights by stereographic radii. Each pair of radial intervals gives a necessary lower bound on angular separation. Around a closed walk the longitude differences sum to zero. A strictly positive sum of lower bounds rules out every configuration in the box.
+
+Each search partitions the least word of radial labels under rotations and reversal by the value of its first four base-four digits. The table counts the splits and the two kinds of terminal nodes in the proof data.
+
+| Estimate | First digits as an integer | Binary splits | Positive cycles | Word or count exclusions |
+|---|---:|---:|---:|---:|
+| Count | 0–27 | 47,938 | 43,587 | 4,352 |
+| | 28–38 | 49,332 | 45,204 | 4,129 |
+| | 39–45 | 57,045 | 51,861 | 5,185 |
+| | 46–255 | 52,009 | 35,578 | 16,432 |
+| **Count total** | | **206,324** | **176,230** | **30,098** |
+| Covering | 0–30 | 1,195,499 | 1,181,669 | 13,831 |
+| | 31–43 | 1,000,709 | 981,918 | 18,792 |
+| | 44–63 | 1,320,468 | 1,285,077 | 35,392 |
+| | 64–255 | 1,178,097 | 1,150,578 | 27,520 |
+| **Covering total** | | **4,694,773** | **4,599,242** | **95,535** |
+
+The four trees for each estimate have four more leaves than splits. Of the covering cycles, 164 make more than one turn. The gap tables have 17,161 and 49,729 entries. Lean checks every bound, both children of every split and every exclusion. [Section 6 of the note](paper.pdf#page=7) gives the rounding estimates. The [earlier verifier](../two-atoms/README.md) uses a different grid and a different bound on cosine. Its tree counts differ accordingly.
+
+## Sources and credit
+
+- Flatley and Theil posed the conjecture. The formulation and the definition of neighbours are by @nlhoahiep.
+- @drdedge gave the geometric reduction and both intermediate statements in [Left to Solve PR 355617](https://github.com/lefttosolve2/open-math-agents/pull/355617).
+- @bigdog69-lab with OpenAI Codex developed the two finite reductions, the search, the proofs of the spherical estimates and the companion note. [GeometricReduction.lean](sources/GeometricReduction.lean) adapts the upstream files with named Mathlib imports and writes the conclusion out explicitly. See [NOTICE](NOTICE) and [LICENSE](LICENSE).

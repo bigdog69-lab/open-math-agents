@@ -19,3 +19,17 @@ The C++ code proposes subdivisions and contradictory cycles. Python encodes them
 - [Tree.lean](sources/Tree.lean) proves the soundness of checking an encoded binary tree. A candidate inside the current box forces failure. Each successful evaluation therefore excludes all candidates in that box.
 
 Every final implication is checked against its original geometric hypotheses. Search completeness follows from the covering lemmas and the checked trees. It does not rely on a claim about which cases an external program visited.
+
+## Checking the two estimates together
+
+Use the default replay for the complete theorem. With `--count-only` the compiler stops after the first estimate. The covering proof is the longer calculation. The generator writes approximately 30 MB of Lean text. Plan for several hours of kernel work and enough space for the local object files in addition to Mathlib. If necessary, raise the shell stack limit to 64 MiB before checking. The scripts never modify Mathlib.
+
+[Covering.lean](sources/Covering.lean) derives the open-ball covering from four integer exclusions, with endpoints handled explicitly. The generated modules `RootB1` through `RootB4` define those four cases. The 324 `PieceB` modules have independent proofs. The four `ExcludesB` modules reassemble them by proved splits, then [CoverAnnulus.lean](sources/CoverAnnulus.lean) checks the implications against the geometric statement. [FourNeighbours.lean](sources/FourNeighbours.lean) applies the original two-step reduction to the resulting theorems.
+
+Inspect the three declarations below. Each should report only the expected three axioms.
+
+- `PairCertificate.step1` gives the count.
+- `PairCertificate.step2` gives the covering.
+- `OMA.S_touching_close_packed_atoms_share_four_neighbours.main` gives the original conclusion.
+
+The Lean version and Mathlib revision above are the versions used here. To check the revision in a standard Lake project, run `git -C .lake/packages/mathlib rev-parse HEAD` from its root.

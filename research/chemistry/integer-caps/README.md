@@ -2,7 +2,7 @@
 
 [Lean proof](CapGeometry.lean) · [Public contribution](https://lefttoask.com/contribute/f94d75830adc8eb2e609) · [Original paper and first verifier](../two-atoms/README.md) · [Recorded checks](RESULTS.txt)
 
-This is a second route through the two conditions of [drdedge's reduction](https://github.com/lefttosolve2/open-math-agents/pull/355617) of the [two touching atoms question](https://lefttosolve.com/chemistry/p/touching-close-packed-atoms-share-four-neighbours). Both conditions follow from explicit finite searches. The C++ searches and independent Python trace checker below exclude all cases. The Lean files prove both geometric implications. The first terminal computation now has a [Lean proof of the exact integer statement](GridExclusion.lean) as well. This work by @bigdog69-lab with Codex is available for review.
+This is a second route through the two conditions of [drdedge's reduction](https://github.com/lefttosolve2/open-math-agents/pull/355617) of the [two touching atoms question](https://lefttosolve.com/chemistry/p/touching-close-packed-atoms-share-four-neighbours). Both conditions follow from explicit finite searches. The C++ searches and independent Python trace checker below exclude all cases. The Lean files prove both geometric implications. The Lean kernel has now also checked both integer statements. A [complete proof of the original problem](../four-neighbours-lean/README.md) uses the same cases. This work by @bigdog69-lab with Codex is available for review.
 
 ## Checking the count on the original variables
 
@@ -17,6 +17,18 @@ LEAN_PATH=".:$(cd ../four-neighbours-lean/sources && pwd):${LEAN_PATH}" lean Gri
 ```
 
 The final axiom report is in [RESULTS.txt](RESULTS.txt). No external search results are assumed for this theorem.
+
+## Checking the covering on the original variables
+
+[GridCover.lean](GridCover.lean) proves that no `x a : Fin 12 → ℕ` satisfy `CapGeometry.fits 2269 x a`. This is the entire hypothesis of `CapGeometry.finite_cover`. The proof imports [CoverAnnulus.lean](../four-neighbours-lean/sources/CoverAnnulus.lean), places the twelve pairs in cyclic order and excludes all four ranges of the radial code.
+
+With the same environment and CapGeometry built, run the following commands. The full replay includes the count. If you already ran it, only the last command is needed.
+
+```sh
+python3 ../four-neighbours-lean/generate.py
+python3 ../four-neighbours-lean/replay.py
+LEAN_PATH=".:$(cd ../four-neighbours-lean/sources && pwd):${LEAN_PATH}" lean GridCover.lean
+```
 
 ## Lean part
 

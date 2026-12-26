@@ -1,0 +1,20 @@
+Lean 4.33.1, Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474
+Local source and dependency checks on 26 December 2026
+
+Upstream conclusion and neighbour definition identical. Tree totals match both reports.
+Checked 352 linked modules and unchanged geometric statements
+'OMA.S_touching_close_packed_atoms_share_four_neighbours.main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+'PairCertificate.step1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairCertificate.step2' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+1 bands 131 splits 47938 cycles 43587 simple leaves 4352 multiple 0 depth 46
+2 bands 131 splits 49332 cycles 45204 simple leaves 4129 multiple 0 depth 61
+3 bands 131 splits 57045 cycles 51861 simple leaves 5185 multiple 0 depth 60
+4 bands 131 splits 52009 cycles 35578 simple leaves 16432 multiple 0 depth 49
+1 bands 223 splits 1195499 cycles 1181669 simple leaves 13831 multiple 75 depth 62
+2 bands 223 splits 1000709 cycles 981918 simple leaves 18792 multiple 71 depth 64
+3 bands 223 splits 1320468 cycles 1285077 simple leaves 35392 multiple 18 depth 70
+4 bands 223 splits 1178097 cycles 1150578 simple leaves 27520 multiple 0 depth 75

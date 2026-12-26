@@ -15,3 +15,6 @@ All requested geometric exclusions checked.
 
 Lean 4.33.1 with the count modules
 'CapGeometry.gridExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean 4.33.1 with the covering modules
+'CapGeometry.gridCover' depends on axioms: [propext, Classical.choice, Quot.sound]
