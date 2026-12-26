@@ -1,0 +1,216 @@
+"""Regenerate and compare the 14 files containing the finite proof.
+
+Python 3.9+, standard library only. This program is optional. Lean
+independently checks coverage, digit operations, and every witness.
+Use --output DIR to also write the generated files to a new directory.
+"""
+import argparse
+from collections import Counter
+from math import gcd
+from pathlib import Path
+
+
+def witness(matrix):
+    """Row-reduce [B | 1] over Q with gcd cancellation in each row."""
+    n = len(matrix)
+    a = [row + [int(i == j) for j in range(n)] for i, row in enumerate(matrix)]
+    h = 0
+    for j in range(n):
+        pivot = next((i for i in range(h, n) if a[i][j]), None)
+        if pivot is None:
+            continue
+        x = a[pivot]
+        a[h], a[pivot] = x, a[h]
+        for i, z in enumerate(a):
+            if i != h and z[j]:
+                y = [v*x[j] - b*z[j] for v, b in zip(z, x)]
+                g = gcd(*y)
+                a[i] = [v//g for v in y]
+        h += 1
+
+    # An inverse row, scaled to integers, works in the nonsingular
+    # case. Symmetry converts a left witness to a column witness.
+    if h == n:
+        choices = [(i, r[n:]) for i, r in enumerate(a)]
+    else:
+        choices = [(0, r[n:]) for r in a[h:] if 0 in r[n:]]
+        if not choices:
+            # If the nullity is at least two, take a combination with
+            # its first coordinate zero.
+            assert h <= n-2
+            x, z = a[-1][n:], a[-2][n:]
+            choices = [(0, [v*z[0] - b*x[0] for v, b in zip(x, z)])]
+    options = []
+    for i, y in choices:
+        g = gcd(*y)
+        z = [v//g for v in y]
+        options.append((max(map(abs, z)), i, z))
+    size, target, y = min(options)
+    product = [sum(v*b for v, b in zip(row, y)) for row in matrix]
+    assert 0 < size < 256
+    assert all(k == 0 or i == target for i, k in enumerate(product))
+    assert 0 in y or product[target]
+    return y, h, size
+
+
+def matrix_word(matrix):
+    return sum((x+2) << (3*(8*i+j)) for i, row in enumerate(matrix)
+               for j, x in enumerate(row) if x is not None)
+
+
+def traversal():
+    """Generate witness digits in the order used by Check.scan."""
+    matrix = [[None]*8 for _ in range(8)]
+    used = [0]*8
+    vectors = []
+    states = {}
+    ranks = Counter()
+    sizes = Counter()
+
+    def visit(i, j, limit, steps):
+        start = len(vectors)
+        if i == 8:
+            assert steps == 0 and used == [3]*8
+            y, rank, size = witness(matrix)
+            ranks[rank] += 1
+            sizes[size] += 1
+            vectors.append(sum((v+256) << (9*k) for k, v in enumerate(y)))
+            return
+        if i == j and i > 0 and used[i] == 0:
+            return
+        row_word = sum(w << (2*k) for k, w in enumerate(used))
+        root = (steps, i, j, matrix_word(matrix), row_word, limit)
+        first = i != j and used[j] == 0
+        for v in (0, 1, 2, -1, -2):
+            w = abs(v)
+            if max(used[i], used[j]) + w > 3:
+                continue
+            if j == 7 and used[i]+w != 3:
+                continue
+            if i == j and (v == -1 or (i and w > abs(matrix[0][0]))):
+                continue
+            if first and not 0 <= v <= limit:
+                continue
+            matrix[i][j] = matrix[j][i] = v
+            used[i] += w
+            if j != i:
+                used[j] += w
+            if j == 7:
+                visit(i+1, i+1, 2, steps-1)
+            else:
+                visit(i, j+1, w if first else limit, steps-1)
+            if j != i:
+                used[j] -= w
+            used[i] -= w
+            matrix[i][j] = matrix[j][i] = None
+        assert root not in states
+        states[root] = (start, len(vectors))
+
+    visit(0, 0, 2, 36)
+    assert len(vectors) == 20994
+    print('Witnesses:', len(vectors), 'max absolute value:', max(sizes))
+    print('Counts by rank:', sorted(ranks.items()))
+    return states, vectors
+
+
+def children(root):
+    """The five children of a split, in encoded value order."""
+    steps, i, j, b, u, cap = root
+    pi = (u >> (2*i)) & 3
+    pj = (u >> (2*j)) & 3
+    new = i < j and pj == 0
+    for v in range(5):
+        w = abs(v-2)
+        if (max(pi, pj)+w > 3 or (j == 7 and pi+w != 3)
+                or (i == j and (v == 1 or (i and (pi == 0 or w > abs((b & 7)-2)))))
+                or (new and not 2 <= v <= 2+cap)):
+            yield None
+            continue
+        d = b + (v << (3*(8*i+j)))
+        p = u + (w << (2*i))
+        if i != j:
+            d += v << (3*(8*j+i))
+            p += w << (2*j)
+        if j == 7:
+            yield (steps-1, i+1, i+1, d, p, 2)
+        else:
+            yield (steps-1, i, j+1, d, p, w if new else cap)
+
+
+def pack(data):
+    # Extra high bit is the success sentinel.
+    return (1 << (72*len(data))) + sum(d << (72*i) for i, d in enumerate(data))
+
+
+HEADER = """
+/- Generated by emit.py. Each subtree is checked by the Lean kernel. -/
+namespace EightOrbits.Proof
+open Check
+set_option maxHeartbeats 100000000
+set_option maxRecDepth 4096
+
+"""
+END = '\nend EightOrbits.Proof\n'
+
+
+def generate(states, vectors):
+    parts = []
+    joins = []
+
+    def tree(root):
+        a, b = states.get(root, (0, 0))
+        params = ' '.join(map(str, root))
+        if b-a <= 400:
+            name = 'case'+str(len(parts))
+            d = hex(pack(vectors[a:b]))
+            parts.append((b-a, f'theorem {name} : Cover {params} :=\n'
+                          f'  Cover.replay {d} (by decide +kernel)\n'))
+            return name
+        cs = list(children(root))
+        assert sum(states.get(s, (0, 0))[1]-states.get(s, (0, 0))[0] for s in cs) == b-a
+        subs = ['(fun h => False.elim (Bool.false_ne_true h))' if s is None
+                else f'(fun _ => {tree(s)})' for s in cs]
+        name = 'join'+str(len(joins))
+        joins.append(f'theorem {name} : Cover {params} :=\n  Cover.join\n    '
+                     + '\n    '.join(subs)+'\n')
+        return name
+
+    top = tree((36, 0, 0, 0, 0, 2))
+    assert sum(b for b, _ in parts) == len(vectors)
+    print('Replays:', len(parts), 'joins:', len(joins))
+    groups = []
+    count = 0
+    for weight, text in parts:
+        if not groups or count+weight > 1800:
+            groups.append([])
+            count = 0
+        groups[-1].append(text)
+        count += weight
+    files = {}
+    for i, group in enumerate(groups):
+        files[f'Cases{i:02d}'] = 'import Nut8.Cover\n'+HEADER+'\n'.join(group)+END
+    imports = ''.join('import Nut8.'+name+'\n' for name in files)
+    files['AllCases'] = (imports+HEADER+'\n'.join(joins)
+                         + '\ntheorem all : Cover 36 0 0 0 0 2 := '+top+'\n'+END)
+    return files
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path)
+    args = parser.parse_args()
+    if not __debug__:
+        raise SystemExit('Use Python with assertions enabled.')
+    files = generate(*traversal())
+    if args.output:
+        args.output.mkdir(parents=True, exist_ok=False)
+    for module, text in files.items():
+        name = module+'.lean'
+        if args.output:
+            (args.output/name).write_bytes(text.encode())
+        assert (Path(__file__).resolve().parent/'Nut8'/name).read_bytes() == text.encode(), name
+    print('All', len(files), 'generated files match byte for byte.')
+
+
+if __name__ == '__main__':
+    main()

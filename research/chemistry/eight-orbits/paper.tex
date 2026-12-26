@@ -20,7 +20,7 @@ pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
 \setlength{\parskip}{3pt}\setlength{\parindent}{1em}\raggedbottom
 \begin{document}
 \thispagestyle{plain}
-\noindent{\color{teal}\small\bfseries MATHEMATICAL CHEMISTRY \quad / \quad RESEARCH NOTE \quad / \quad 26 DEC 2026}
+\noindent{\color{teal}\small\bfseries MATHEMATICAL CHEMISTRY \quad / \quad RESEARCH NOTE V2 \quad / \quad 26 DEC 2026}
 \par\vspace{9pt}
 \noindent{\color{ink}\LARGE\bfseries There is no cubic 8-circulant nut graph}
 \par\medskip
@@ -51,7 +51,8 @@ quotient with a one-dimensional kernel of full support. All
 diagonal entries of absolute value one must have the same sign.
 \item Exhaust the resulting integer matrices of size eight. A
 determinant and eight principal minors test the kernel condition.
-Two implementations give the same exclusion.
+Two implementations give the same exclusion. A third
+check in Lean uses short integer witnesses.
 \end{enumerate}
 
 \begin{center}
@@ -68,8 +69,10 @@ Singular with all eight required minors nonzero & \textbf{0}\\
 \end{tabular}
 \end{center}
 \noindent The first two counts agree with Table 1 of~\cite{bd}.
-The finite computations use exact integer arithmetic. The proof
-is offered for independent review.
+The full argument has also been formalized in Lean 4.33.1,
+starting from Mathlib's graph automorphisms and adjacency
+matrices over $\RR$ or $\mathbb{Q}$. Sections 5 and 6 explain the
+formal proof. Independent review is welcome.
 
 \newpage
 \section{The action on the kernel}
@@ -112,6 +115,16 @@ vector and signs chosen row by row. Using the action on the
 kernel line retains symmetry and the dimension constraint.
 We can work with either sign of each $u_i$. The quotient need
 only pass a test involving its own entries.
+
+\paragraph{A check on the reduction.}
+For the 18-vertex control on page 5, the action preserves $w$
+and the quotient has three rows.
+\[
+\begin{pmatrix} 0&2&1\\2&0&1\\1&1&1\end{pmatrix}
+\begin{pmatrix}1\\1\\-2\end{pmatrix}
+=\begin{pmatrix}0\\0\\0\end{pmatrix}.
+\]
+Its three principal minors of order two are $-1,-1,-4$.
 
 \newpage
 \section{The finite test}
@@ -249,6 +262,96 @@ also verifies a cubic nut graph on 18 vertices with three orbits
 of length six. As a check of the sign constraint, it gives an
 eight-by-eight example passing the minor test when singleton
 diagonal entries of opposite signs are allowed.
+
+\newpage
+\section{What Lean checks}
+The formal proof starts with an automorphism $g$ of a finite simple
+graph on $8m$ vertices. The least positive period of every vertex
+is $m$. The partition into cycles gives the coordinates on page 2.
+We use the actual adjacency matrix, with rank $8m-1$ and a
+nowhere-zero kernel vector. For a rational kernel generator $w$, subtract a real multiple
+of $w$ from any real null vector to make one coordinate vanish.
+If another coordinate is nonzero, a $\mathbb Q$-linear functional
+on $\RR$ detecting it, applied at every coordinate, gives a nonzero
+rational null vector with a zero entry. This is impossible.
+
+\paragraph{Why a smaller search suffices.}
+In the finite set of admissible matrices, take the one whose entries
+in row order are lexicographically greatest, preferring larger
+absolute value and then positive sign. Simultaneously permuting rows
+and columns or switching signs at a vertex preserves admissibility.
+Thus $|B_{00}|$ is maximal among the diagonal magnitudes.
+Use indices starting at zero.
+
+Call a column fresh at row $i$ if it vanishes in all earlier rows.
+In the strict upper triangle the entries in fresh columns are
+nonnegative, by switching one such column and its matching row.
+They are weakly decreasing along the row, by swapping two
+fresh labels. Every column $i>0$ must have been seen by row $i$.
+Otherwise the ordering of fresh columns forces the entire cut from
+the preceding labels to the remaining labels to be zero. Restricting
+the kernel generator to one side contradicts nullity one.
+
+\paragraph{Exactly what is enumerated.}
+Process the 36 upper-triangle cells in order, trying the five
+integers from $-2$ to $2$. Enforce the conditions just proved, the
+diagonal sign restriction and all row budgets. One diagonal entry
+debits one budget, each other entry debits both endpoints. Require
+each row to finish at weight three. Every hypothetical graph admits
+a representative reaching a leaf.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Rank from the generator & 6 & 7 & 8 & Total\\
+\midrule
+Matrices & 113 & 1,799 & 19,082 & 20,994\\
+\bottomrule
+\end{tabular}
+\end{center}
+The rank breakdown is diagnostic. Lean needs only the witnesses
+on the next page and the proof of coverage.
+
+\newpage
+\section{Small integer witnesses}
+For each terminal matrix $B$, the generator supplies an integer
+vector $y$ satisfying one of two conditions.
+\begin{enumerate}
+\item $By$ has exactly one nonzero coordinate, say $i$. Symmetry
+gives $0=(Bu)^{\mathsf T}y=u^{\mathsf T}By=u_i(By)_i$, impossible.
+\item $By=0$ and $y\ne0$ has a zero coordinate.
+Then $y$ cannot be a multiple of $u$, again impossible.
+\end{enumerate}
+An integer multiple of a column of the inverse works for every
+invertible $B$. For a singular matrix, use a null vector vanishing
+at a vertex. All 20,994 witnesses have coefficients of magnitude
+at most 128. Lean verifies the two alternatives directly.
+
+\begin{center}
+\begin{tikzpicture}[font=\small, node distance=0mm]
+\node[draw=ink,fill=ink!5,rounded corners=3pt,minimum width=3.9cm,minimum height=1.18cm,align=center] (a) at (0,0) {36 choices in order\\one entry per level};
+\node[draw=teal,fill=teal!6,rounded corners=3pt,minimum width=3.8cm,minimum height=1.18cm,align=center] (b) at (5.05,0) {219 subtrees\\166 joins};
+\node[draw=ink,fill=ink!5,rounded corners=3pt,minimum width=3.9cm,minimum height=1.18cm,align=center] (c) at (10.1,0) {20,994 leaves\\zero survivors};
+\draw[-{Stealth},ink,thick] (a) -- (b);
+\draw[-{Stealth},ink,thick] (b) -- (c);
+\end{tikzpicture}
+\end{center}
+\paragraph{Verification.}
+Each witness is packed into 72 bits using eight digits $y_j+256$.
+The entries $B_{ij}+2$ use three bits each. The identity
+\[
+\sum_j(B_{ij}+2)(y_j+256)+4096
+ -256\sum_j(B_{ij}+2)-2\sum_j(y_j+256)=(By)_i
+\]
+lets the kernel test equality using natural numbers. A successful
+replay ends at a sentinel. A failed test yields zero, which
+propagates through the rest of the replay. The joins require
+every allowed branch. The proof uses \cm{decide +kernel}.
+
+The namespace \cm{EightOrbits} contains both final results. Theorems
+\cm{conjecture16} and \cm{rational\_conjecture16} report only
+\cm{propext}, \cm{Classical.choice} and \cm{Quot.sound}. The package
+includes \cm{replay.py} and a separate optional generator
+\cm{emit.py}.
 
 \begin{thebibliography}{9}\small
 \bibitem{bd} N. Bašić and I. Damnjanović.

@@ -1,0 +1,4 @@
+'EightOrbits.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightOrbits.no_cubic_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightOrbits.conjecture16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightOrbits.rational_conjecture16' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -19,3 +19,9 @@ single pregraphs signings singular with_zero_minor passing
 6 23 9856 2560 2560 0
 8 1 256 0 0 0
 Total 534 596352 65152 65152 0
+
+python3 emit.py
+Witnesses: 20994 max absolute value: 128
+Counts by rank: [(6, 113), (7, 1799), (8, 19082)]
+Replays: 219 joins: 166
+All 14 generated files match byte for byte.
