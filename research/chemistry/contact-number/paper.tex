@@ -1,0 +1,580 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hmargin=.92in,vmargin=.87in,headheight=15pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{183858}
+\definecolor{accent}{HTML}{006D61}
+\definecolor{warm}{HTML}{A2471D}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink,
+pdftitle={An upper bound for the contact number of congruent balls in three dimensions},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Contact numbers in three dimensions}\rhead{\small\color{ink}Exposed area and spherical caps}
+\cfoot{\small\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\SSS}{\mathbb S^2}
+\newcommand{\Rcal}{\mathcal R}
+\newcommand{\ang}{\angle}
+\newcommand{\cover}{\href{https://github.com/bigdog69-lab/open-math-agents/tree/ca3a0011f3333c1c5f722d86a0131c8f9ad94554/research/chemistry/two-atoms}{covering calculation}}
+\newcommand{\archive}{\href{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/contact-number}{Proof data and verification}}
+\setlength{\parskip}{3pt}\setlength{\parindent}{1em}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{accent}\small\bfseries DISCRETE GEOMETRY \quad / \quad RESEARCH NOTE \quad / \quad 26 DECEMBER 2026}
+\par\vspace{7pt}
+\noindent{\color{ink}\LARGE\bfseries An upper bound for the contact number of\\[3pt] congruent balls in three dimensions}
+\par\medskip
+\noindent\texttt{bigdog69-lab} with OpenAI Codex (GPT-6)\hfill \archive
+\par\smallskip\noindent\rule{\linewidth}{0.5pt}
+
+\noindent Let $c(n)$ be the largest number of touching pairs among $n$ congruent
+balls with disjoint interiors in $\RR^3$. Scale their diameter to one.
+We give a computer-assisted argument for the following bound.
+\begin{theorem}\label{thm}
+For every integer $n\ge 2$,
+\[
+                      \boxed{\quad c(n)<6n-4n^{2/3}.\quad}
+\]
+For $n\ge38$ the stronger estimate $c(n)<6n-4(\sqrt[3]n+0.116)^2$ holds.
+\end{theorem}
+\noindent The coefficient $4$ uses the separate \cover{} for twelve unit
+vectors in~\cite{pair}. Using only the covering theorem of Bezdek and
+Reid~\cite{br}, we obtain the two bounds with $3.9$ in place of $4$ and $0.158$ in place of $0.116$.
+Both versions use the short integer-interval calculation in Section~\ref{checks}.
+
+\begin{center}
+\begin{tikzpicture}[x=1.23cm,y=.72cm]
+ \draw[ink!50] (0,0)--(8,0);
+ \foreach \x in {0,1,2,3,4,5,6,7,8}{
+   \draw[ink!55] (\x,.07)--(\x,-.07) node[below,ink,font=\scriptsize]{\x};
+ }
+ \foreach \x/\tickName/\tickHeight/\tickColor in {.926/{Bezdek and Reid}/.75/ink,4/{This bound}/1.34/accent,7.559526/{FCC asymptotic}/.75/warm}{
+   \draw[\tickColor,very thick] (\x,0)--(\x,\tickHeight);
+   \fill[\tickColor] (\x,0) circle(2.05pt);
+   \node[above,\tickColor,font=\small] at (\x,\tickHeight){\tickName};
+ }
+\end{tikzpicture}
+
+\small\emph{The deficit $(6n-c(n))/n^{2/3}$. The two left markers are
+lower bounds. The right marker is the limit for the face-centred cubic
+lattice alone.}
+\end{center}
+
+\paragraph{Context.}
+Bezdek and Reid obtained $0.926$ for arbitrary packings~\cite{br}.
+Strachan~\cite{strachan} gives $6\sqrt[3]{2}$ as the asymptotic
+coefficient for the face-centred cubic (FCC) lattice. The bound above
+leaves a gap to that value. It does not decide eventual FCC optimality
+or the exact contact count for truncated-octahedral clusters. At
+$n=38$ it gives at most $179$ contacts, while the truncated octahedron
+achieves $144$.
+
+\paragraph{Method.}
+Following~\cite{br}, enlarge the balls and compare upper and lower
+bounds on the surface area of the union. The new estimate tracks how
+fast exposed regions on the unit sphere disappear as caps grow. At
+an intersection of cap boundaries, the minimum distance between
+contact directions forces a definite corner angle. Gauss--Bonnet turns
+these corners into an improvement over ordinary spherical isoperimetry.
+The most restrictive local cases have six and eleven contacts.
+
+\newpage
+\section{From contact directions to surface area}
+Write $Z$ for the set of centres. Any two distinct points of $Z$ are at
+distance at least one. There are at most twelve points at distance
+exactly one from each centre, by the three-dimensional kissing number
+theorem. We use either row of the following table. All terminating
+decimals used as parameters are exact.
+\begin{center}
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+Coefficient $K$ & Enlarged radius $R$ & Area allowance $U$ & Covering input \\
+\midrule
+3.9 & 0.794 & 0.4858 & Bezdek and Reid~\cite[Thm.~4]{br}\\
+4 & 0.771 & 0.4737 & Twelve-point estimate~\cite[Lemma~3]{pair}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{A local area estimate.}
+For a centre $z$ with $d$ contacts write $u_1,\ldots,u_d$ for their unit
+directions. Distinct directions have angular distance at least $\pi/3$.
+For $0<r\le\pi/2$, let $F(r)$ be the area on $\SSS$ outside the union
+of the $d$ caps of angular radius $r$ centred at the $u_i$. Use
+\[
+        \alpha=\arccos(1/(2R)),\qquad \beta=\arccos\sqrt{2/3}.
+\]
+A point $z+Rv$, with $v\in\SSS$, lies strictly inside the enlarged ball
+at $z+u_i$ exactly when $v\cdot u_i>1/(2R)$. Thus the contribution of
+this centre to the exposed surface is at most $R^2 F(\alpha)$. Other
+balls can only reduce that contribution. Cap boundaries have zero area.
+
+For $d=12$ the covering input gives $F(\alpha)=0$. In the first row
+the cited theorem uses balls of diameter two and enlarged radius
+$1.58731<2R$. Increasing the radius increases the angular coverage.
+In the second row every unit vector has inner product greater than
+$\sqrt7/4$ with at least one of the twelve directions, and
+$1/(2R)<\sqrt7/4$.
+
+\begin{lemma}\label{local}
+For either parameter row, and any such set of $d$ directions,
+\[
+ R^2 F(\alpha)<U(12-d)\qquad(6\le d\le11).
+\]
+\end{lemma}
+
+\noindent Sections~\ref{graph}--\ref{checks} prove this lemma.
+To handle smaller degrees we remove a centre and keep track of how
+the deficit $6n-e$ changes, where $e$ denotes the contact count.
+
+\newpage
+\section{The contact bound from the area estimate}
+Let $V(R)$ and $S(R)$ be the volume and exposed surface area of the
+union of the radius-$R$ balls about $Z$. Write $b=4\pi/3$ and $\delta=0.7547$.
+At radius $1/\sqrt2$, the truncated Voronoi volume estimate of
+Hales, in the form stated by Bezdek and Reid~\cite[Thm.~7]{br}, gives
+\[
+                V(1/\sqrt2)> n\,b/(8\delta).
+\]
+Indeed, the truncated cells partition the union up to sets of volume
+zero. In~\cite{br} the packing balls have radius one and the cells
+are truncated at $\sqrt2$. Dividing lengths by two gives the bound here.
+
+\paragraph{Retaining the increase in volume.}
+The union at $R$ is the Minkowski sum of the union at $1/\sqrt2$ and a ball
+of radius $R-1/\sqrt2$. Brunn--Minkowski gives
+\[
+  V(R)^{1/3}>\big(nb/(8\delta)\big)^{1/3}
+               +b^{1/3}(R-1/\sqrt2).
+\]
+The ordinary Euclidean isoperimetric inequality
+$S(R)\ge(36\pi)^{1/3} V(R)^{2/3}$ applies to this finite union.
+Put $h=2\delta^{1/3}(R-1/\sqrt2)$. Then
+\begin{equation}\label{lower}
+  S(R)> (36\pi)^{1/3}\left(\frac{b}{8\delta}\right)^{2/3}
+       (n^{1/3}+h)^2 > 2 K U (n^{1/3}+h)^2 .
+\end{equation}
+The last constant comparison follows by cubing both sides of the
+comparison of coefficients. It is checked for both parameter rows.
+
+\begin{proof}[Proof of Theorem~\ref{thm} and the bound with $K=3.9$]
+Put $P_0(n)=K(\sqrt[3]n+h)^2$. If all degrees are at least six, then
+Lemma~\ref{local} and the covering input give
+\[
+ S(R)\le U\sum_{z\in Z}(12-d_z)=2U(6n-e),
+\]
+where $d_z$ counts contacts at $z$. Hence $6n-e>P_0(n)$ by~\eqref{lower}.
+
+For $n\ge10$, delete centres with at most five contacts until ten
+centres remain or all degrees are at least six. Each deletion decreases
+the deficit by at least one. On ten centres there are at most $39$
+contacts. Indeed with at most five missing pairs one could remove an
+endpoint of each to leave five mutually equidistant points, impossible
+in $\RR^3$. Thus at ten the deficit is at least $21$.
+
+Let $m$ be the final size. In the case of minimum degree six or more
+we have $6n-e>n+P_0(m)-m$. By concavity the minimum of $P_0(x)-x$
+on $[10,n]$ is at an endpoint. Since $P_0(10)-10>10.5$, both cases give
+\[
+  6n-e>\min\{n+10.5,P_0(n)\}.
+\]
+This exceeds $Kn^{2/3}$, since $4x^2-x^3\le256/27$ for $x\ge0$.
+For $2\le n\le9$ the complete graph bound suffices.
+
+Finally $P_0(38)-38<10.5$, so by concavity $P_0(n)-n<10.5$ for
+$n\ge38$. We retain the full $P_0(n)$ bound there. In the two parameter
+rows $h$ exceeds $0.158$ and $0.116$, respectively.
+\end{proof}
+
+\newpage
+\section{Overlap at a fixed angular radius}\label{graph}
+
+Join two directions by their shorter great-circle arc whenever their
+angular distance is strictly less than $2\beta$. Call the resulting
+graph $H$. It has $m$ edges. For an edge $ij$ set
+\[
+ x_{ij}=u_i\cdot u_j,\qquad
+ \lambda_{ij}=6(1/2-x_{ij}),\qquad
+ D=\sum_{ij\in E(H)}\lambda_{ij},\qquad M=m-D.
+\]
+Here $1/3<x_{ij}\le1/2$ and $0\le\lambda_{ij}<1$.
+Put $C=\cos\beta$ and define two areas
+\[
+ A=2\pi(1-C),\qquad L=2\pi/3-4\beta C.
+\]
+
+\begin{lemma}\label{lens}
+The initial exposed area satisfies $F(\beta)\le4\pi-dA+ML$.
+\end{lemma}
+\begin{proof}
+Nonedges give no overlap of positive area. For an edge with dot product
+$x$, let $J(x)$ be the common area of the two caps. The two spherical
+triangles from the centres to an intersection point have base angles
+$\varphi$ and apex angle $\gamma$, where
+\[
+ \cos\varphi=\cot\beta\sqrt{\frac{1-x}{1+x}},\qquad
+ \cos\gamma=\frac{x-C^2}{1-C^2}.
+\]
+Twice the sector area of angle $2\varphi$, less twice the triangle
+area $2\varphi+\gamma-\pi$, yields
+$J(x)=2\pi-2\gamma-4C\varphi$.
+Thus $J(1/3)=0$, $J(1/2)=L$, and
+\[
+ J'(x)=\frac{2\sqrt{1+x-2C^2}}{(1+x)\sqrt{1-x}}.
+\]
+This derivative is nondecreasing on $[1/3,1/2]$, since the numerator
+increases and the denominator is nonincreasing. Convexity gives
+$J(x)\le(6x-2)L$. Subtract the pair overlaps from $dA$ to obtain a
+lower bound on covered area.
+\end{proof}
+
+\paragraph{Why the graph is planar.}
+Every point of an edge is a normalized convex combination of its
+endpoints. The norm before normalization exceeds $\cos\beta$. The
+smallest norm on that chord is at its midpoint. If two disjoint edges
+crossed, their two combinations on a common ray would have dot product
+greater than $C^2=2/3$, although all four cross dot products are at most
+$1/2$. Nor can an arc of length less than $2\beta<2\pi/3$ contain a third
+direction. The drawing is therefore a spherical embedding.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Number of directions $d$ & 5 & 6 & 7 & 8 & 9 & 10 & 11\\
+\midrule
+$M$ at most, connected & 8 & 10 & 13 & 16 & 19 & 21 & 23.46\\
+$M$ at most, disconnected & 6 & 8 & 10 & 13 & 16 & 19 & 21\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent We prove this table next. The last entry in the first row uses
+the angular cost of five triangles about a vertex.
+
+\newpage
+\section{Short faces and the edge bounds}
+Suppose first that $H$ is connected and $5\le d\le11$. By Euler's
+formula its faces number $m-d+2$, and their boundary walk lengths $s_f$
+satisfy $\sum_f(s_f-3)=3d-6-m$. A face of length three or four has
+a simple boundary. Indeed a repeated vertex on such a walk in a simple
+graph would force a four-step traversal of two edges in both directions.
+The cyclic orders then force a component consisting only of those two edges.
+
+\paragraph{Which side of the boundary?}
+A triangle or quadrilateral of short edges has perimeter less than
+$2\pi$. Its boundary is contained in an open hemisphere. To see this,
+take two points $p,q$ that bisect the perimeter. Every boundary point
+has distances to $p,q$ adding to less than $\pi$, so its dot product
+with $p+q$ is positive. Central projection to a plane tangent at the
+pole of that hemisphere takes great-circle segments to straight segments.
+The bounded polygon in the plane can be triangulated, with one diagonal
+in the quadrilateral case.
+
+Each resulting spherical triangle has a vertex $u$ with both incident
+sides short. A point $v$ in the triangle is a normalized convex
+combination $w/\lVert w\rVert$ of its vertices. If $v$ is a further
+contact direction, then $v\cdot w\le1/2$, so $\lVert w\rVert\le1/2$.
+But $u\cdot w>1/3$, giving $u\cdot v>2/3$, a contradiction. Thus the
+bounded polygon contains no further direction. Since $d\ge5$, the face
+must be this smaller side of the boundary.
+
+\paragraph{Area bounds.}
+For a triangle of short edges with side cosines $x,y,z$, the spherical
+solid-angle formula~\cite{solid} gives its area as
+\[
+ 2\arctan\frac{\sqrt{1+2xyz-x^2-y^2-z^2}}{1+x+y+z}.
+\]
+The numerator is nonincreasing in each variable on $[1/3,1/2]^3$,
+since $yz\le1/4<x$ and cyclically. Thus the area is at most
+$3\arccos(1/4)-\pi<0.813$.
+
+For a triangle with two short sides $b,c$ and included angle $\omega$,
+put $p=\tan(b/2)\tan(c/2)\le1/2$. Its area is twice the argument of
+$1+p\exp(i\omega)$, by the same formula or the half-angle identities.
+This is at most $2\arcsin p\le\pi/3$. A quadrilateral has area at most
+$2\pi/3$.
+
+For $5\le d\le9$, if $m\ge3d-7$, all faces are triangles except
+possibly one quadrilateral. Their total area is at most
+$12(0.813)+2\pi/3<4\pi$ (and $14(0.813)<4\pi$ for all triangles).
+This is impossible, so $m\le3d-8$.
+
+\newpage
+\paragraph{The weighted counts at ten and eleven directions.}
+In a triangular face with incident side cosines $x,y$ and opposite
+side cosine $z$, the angle $\omega$ satisfies
+\[
+ \cos\omega=\frac{z-xy}{\sqrt{(1-x^2)(1-y^2)}}.
+\]
+This decreases in $x$ and $y$ (the first derivative has the sign
+of $xz-y<0$). Thus $1/9<\cos\omega\le7/16$ and the angle is strictly
+between $\pi/3$ and $\pi/2$. More precisely, by concavity of $\arccos$
+on $[0,1]$, with $\lambda=6(1/2-z)$,
+\[
+ \omega\le\arccos((4z-1)/3)\le\arccos(1/3)+\frac{\sqrt2}{6}\lambda .
+\]
+The area of a triangular face is therefore at most
+$0.552+0.24\sum\lambda$, summing over its boundary.
+
+For a quadrilateral use the two bounds $2\arcsin p$ above. With both
+boundary sides at $\pi/3$, each bound is $2\arcsin(1/3)$. Its derivative
+in the weight $\lambda_b=6(1/2-\cos b)$ of either side is
+\[
+ \frac{2p}{\sqrt{1-p^2}}\frac1{6\sin^2 b}
+ \le\frac4{9\sqrt3}<0.26 .
+\]
+Hence the face has area at most $1.36+0.26\sum\lambda$.
+
+Let $M_0$ be $21$ for $d=10$ and $23.46$ for $d=11$. Suppose $M>M_0$.
+If there are only triangles and quadrilaterals the latter number
+$h=3d-6-m$, and the former $t=m-d+2-h$. Counting edge weights twice,
+\[
+ 4\pi\le0.552t+1.36h+0.52D
+       <0.552t+1.36h+0.52(m-M_0)<4\pi .
+\]
+The last inequality follows by substitution for $22\le m\le24$ when
+$d=10$ or $24\le m\le27$ when $d=11$.
+
+\paragraph{Longer face walks.}
+At a vertex incident only with triangles there must be exactly five
+angles, since each lies strictly between $\pi/3$ and $\pi/2$. The
+opposite edges therefore contribute at least
+$6(2\pi-5\arccos(1/3))/\sqrt2>0.54$ in weights. With $k$ such
+vertices, $D\ge0.27k$, as each edge can be counted at most twice.
+For $d=10$, a longer walk forces $m=22$ and a single pentagon beside
+the triangles, so $k\ge5$. For $d=11$, either $m=25$ with a single
+pentagon ($k\ge6$), or $m=24$ with a hexagon or a pentagon and a
+quadrilateral ($k\ge2$). These exhaust the possibilities by the
+excess $\sum_f(s_f-3)$. All give $m-0.27k\le M_0$.
+
+For disconnected graphs, sum the component bounds. Components on
+one through four vertices contribute at most $0,1,3,6$ respectively.
+Taking maxima over splits $i+(d-i)$ inductively gives the second row.
+
+\newpage
+\section{Growing the caps}
+Let $P(r)$ be the total length of exposed cap arcs on the unit sphere.
+At regular radii $\beta<r<\pi/2$ where the exposed area is positive,
+\[
+    F'(r)=-P(r),\qquad P(r)\ge\sqrt{F(r)(4\pi-F(r))}.
+\]
+The first identity holds because each arc moves with unit normal speed.
+The inequality is spherical isoperimetry, with equality for a cap.
+
+Only finitely many radii need be excluded. Pair tangencies occur at
+half the angular separation. Three distinct directions determine
+a plane, so there are at most two possible unit vectors equidistant
+from all three, hence finitely many triple intersection radii.
+Both $F$ and $P$ are continuous through such events below $\pi/2$.
+For $F$ this follows by continuity of area. For $P$, parameterize each
+circle by azimuth at its centre. Each other cap blocks an interval
+growing continuously from length zero, as calculated below. The length
+of the remaining arcs is continuous even when endpoints coincide.
+Antipodal centres do not interact below $\pi/2$. Thus we can integrate
+on the regular intervals and take endpoint limits.
+
+\paragraph{Ordinary spherical isoperimetry.}
+Let $B$ be the bound in Lemma~\ref{lens} with the appropriate entry from
+the table for $M$. Write
+\[
+   \rho(f)=\arccos(1-f/(2\pi)),\qquad a_0=\beta+\rho(B).
+\]
+Since $\rho'(f)=1/\sqrt{f(4\pi-f)}$, we have
+$(\rho(F(r)))'\le-1$ as long as exposure remains. Consequently
+\begin{equation}\label{simple}
+  F(r)\le2\pi\left(1-\cos\big(\max(0,a_0-r)\big)\right).
+\end{equation}
+This suffices for all disconnected cases. The remaining
+cases use the turning of the boundary.
+
+\paragraph{The contribution of one corner.}
+Two exposed arcs meet at a point at distance $r$ from both centres,
+whose mutual distance is $\sigma$. Their exterior turning angle $\eta$
+for the uncovered set equals the angle at this point of the triangle
+formed with the centres. The spherical cosine rule gives
+\[
+       \sin(\eta/2)=\frac{\sin(\sigma/2)}{\sin r}
+                    \ge\frac{1}{2\sin r}.
+\]
+The cap at the second centre blocks a half-width
+$\varphi=\arccos(\cot r\tan(\sigma/2))$ in azimuth on the first circle
+when $r>\sigma/2$. Differentiation gives
+$\sin r\,\varphi'=\tan(\eta/2)$.
+The two circles each lose this much length per unit change in $r$
+at their common exposed endpoint, in addition to the scaling of lengths
+with $\sin r$. Thus, summing over the corners,
+\begin{equation}\label{deriv}
+        P'(r)=\cot r\, P(r)-2\sum_i\tan(\eta_i/2).
+\end{equation}
+
+\newpage
+\section{Excess perimeter for a connected union}
+Now assume $H$ connected. The caps overlap along each edge, so their
+union stays connected for $r\ge\beta$. At a regular radius with
+$F>0$, each exposed component is a disk. Indeed its boundary consists
+of disjoint simple closed curves, and two boundary curves of the same
+component would separate the cap union. Thus the total Euler
+characteristic $\chi$ of the exposed regions is at least one.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.22]
+ \fill[accent!9] (-2,1.47) rectangle (2,-.47);
+ \begin{scope}
+  \clip (-2,1.47) rectangle (2,-.47);
+  \foreach \a in {-1,1}{\fill[ink!11] (\a,-1) circle ({sqrt(2)});}
+  \draw[accent,very thick] (0,0) arc (45:135:{sqrt(2)});
+  \draw[accent,very thick] (0,0) arc (135:45:{sqrt(2)});
+ \end{scope}
+ \draw[ink,densely dashed] (-1,-1) node[below] {$u_i$} -- (0,0) -- (1,-1) node[below] {$u_j$};
+ \fill[ink] (-1,-1) circle(1.2pt) (1,-1) circle(1.2pt) (0,0) circle(1.3pt);
+ \draw[warm,thick] (-.26,-.26) arc(225:315:.3677);
+ \node[warm] at (0,-.62) {$\eta$};
+ \draw[ink,-{Stealth}] (-.79,.79)--(-.09,.09);
+ \draw[ink,-{Stealth}] (0,0)--(.8,.8);
+ \draw[warm,densely dashed] (0,0)--(.66,-.66);
+ \draw[warm,thick,-{Stealth}] (.39,-.39) arc(-45:45:.5515);
+ \node[warm] at (.83,0) {$\eta$};
+ \node[accent,font=\small] at (0,1.16) {uncovered};
+ \node[text width=6.8cm,align=left,right,font=\small] at (2.36,.15)
+ {At the corner the boundary turns by the angle between the directions
+ to the cap centres. The tangent arrows keep the exposed region on the
+ left. The sketch shows the local angles.};
+\end{tikzpicture}
+\end{center}
+
+The signed geodesic curvature of the arcs, oriented with the exposed
+side on the left, is $-\cot r$. Gauss--Bonnet gives
+\[
+          \sum_i\eta_i=2\pi\chi-F+\cot r\,P .
+\]
+The function $\tan x/x$ increases on $(0,\pi/2)$. With
+$u(r)=\arcsin(1/(2\sin r))$ and $q(r)=\tan u(r)/u(r)$, we obtain
+from~\eqref{deriv}
+\begin{equation}\label{gb}
+  P'\le \cot r\,P-q(r)(2\pi-F+\cot r\,P).
+\end{equation}
+
+\paragraph{Using area as the independent variable.}
+The function $F$ decreases strictly until exposure vanishes. Put
+$f=F(r)$, $p(f)=P(r)$ and $E(f)=p(f)^2-f(4\pi-f)\ge0$.
+Then $(p^2)'(f)=-2P'(r)$, so~\eqref{gb} yields
+\begin{equation}\label{excess}
+ E'(f)\ge 2(q(r)-1)\big(2\pi-f+\cot r\,p(f)\big).
+\end{equation}
+For $f>0$, \eqref{simple} implies $r\le\bar r(f)=a_0-\rho(f)$.
+Take $\ell=2\pi(1-\cos(\max(0,a_0-\pi/2)))$. It satisfies
+$F(\pi/2)\le\ell$. On $[\ell,B]$ we have
+$\beta\le\bar r(f)\le\pi/2$, so both $q(\bar r(f))$ and
+$\cot\bar r(f)$ are nondecreasing and lower bound the corresponding
+quantities at $r$ whenever $f$ is attained.
+
+\newpage
+\section{Certifying the final inequalities}\label{checks}
+
+For $6\le d\le11$ in the connected case let $t=(12-d)U/R^2$.
+We check $\ell<t<B$. Suppose for a contradiction that
+$F(\alpha)\ge t$. Then the time, measured in radians, to go from
+$F(\beta)$ to $F(\alpha)$ satisfies
+\begin{equation}\label{time}
+ \alpha-\beta=\int_{F(\alpha)}^{F(\beta)}
+       \frac{df}{\sqrt{f(4\pi-f)+E(f)}} .
+\end{equation}
+
+\paragraph{Two finite sums.}
+Divide each of $[\ell,t]$ and $[t,B]$ into 512 equal intervals.
+Initialize $e=0$ and $T=0$. Traverse the intervals in increasing order.
+For the current interval $[a,b]$, set
+\begin{align*}
+ Q&=\min\{a(4\pi-a),b(4\pi-b)\},\\
+ W&=2\pi-b+\cot(\bar r(a))\sqrt Q,\\
+ G&=2(q(\bar r(a))-1)W.
+\end{align*}
+Each $W$ is checked to be strictly positive. By concavity,
+$f(4\pi-f)\ge Q$ throughout the interval. Monotonicity and
+\eqref{excess} now imply $E'(f)\ge G$ whenever $f$ is in the
+attained range and regular. We use a lower bound for $q$ in the sums.
+\begin{enumerate}
+\item For intervals in $[t,B]$ only, add $(b-a)/\sqrt{Q+e}$ to $T$.
+\item For every interval, increase $e$ by $(b-a)G$.
+\end{enumerate}
+Thus $e$ at the start of any interval up to $F(\beta)$ lower bounds
+$E$ there and throughout that interval up to $F(\beta)$. This follows
+by integration from $\ell$, starting with $E\ge0$ and using continuity
+across the finitely many events. If $\ell=F(\pi/2)$ or $\ell=0$,
+start just above $\ell$ and take a limit using $E\ge0$.
+
+Consequently $T$ upper bounds the right side of~\eqref{time}. Extra
+parts of the sum beyond the integration range have positive terms
+and do not require defining $E$ beyond its domain.
+The table on the next page gives $T<\alpha-\beta$ in every case.
+This contradiction proves the connected estimate.
+
+\paragraph{A polynomial ratio for the corner term.}
+Let $z=1/(4\sin^2\bar r(a))\in(0,1)$ and $c_j=\binom{2j}{j}/4^j$.
+The binomial series and its integral give
+\[
+ q(\bar r(a))=\frac{(1-z)^{-1/2}}{\arcsin(\sqrt z)/\sqrt z}
+ \ \ge\ \frac{\sum_{j=0}^{32}c_j z^j}
+                   {\sum_{j=0}^{32}c_j z^j/(2j+1)}.
+\]
+Indeed this truncates a weighted average of the increasing values
+$2j+1$ by discarding only the larger values.
+
+\newpage
+\section*{Verification data}
+The columns $T$ give upper bounds for the connected calculation.
+The columns $D_{\rm sep}$ give upper bounds for
+$R^2 F(\alpha)/(12-d)$ from~\eqref{simple} for disconnected graphs.
+The $B$ column is for the connected case. All entries in the body
+of the table are rounded upwards.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{$K=3.9$} & \multicolumn{2}{c}{$K=4$} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+$d$ & $B$ & $D_{\rm sep}$ & $T$ & $D_{\rm sep}$ & $T$\\
+\midrule
+6 & 6.490923 & 0.485451 & 0.273143 & 0.472445 & 0.248771 \\
+7 & 5.590677 & 0.465480 & 0.258675 & 0.455616 & 0.237615 \\
+8 & 4.690432 & 0.454034 & 0.249378 & 0.447435 & 0.231454 \\
+9 & 3.790186 & 0.443429 & 0.246303 & 0.441090 & 0.231458 \\
+10 & 2.805694 & 0.437559 & 0.238394 & 0.441607 & 0.226766 \\
+11 & 1.859955 & 0.426129 & 0.256816 & 0.443954 & 0.248850 \\
+\midrule
+\multicolumn{2}{@{}l}{Required below} & 0.485800 & 0.274120 & 0.473700 & 0.249693\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row gives $U$ and a lower bound for $\alpha-\beta$.
+This completes Lemma~\ref{local}.
+
+\paragraph{Reproduction.}
+Run \texttt{python3 check.py} from the \archive{} directory.
+The script uses integer endpoints on a mesh of $10^{-20}$ with outward
+rounding. Square roots use integer square root. For inverse tangents,
+halve the angle twice, enclose by 36 alternating terms and the first
+omitted term, and multiply by four. In the sums only the sine and
+cosine of $\bar r$ are needed. Angle addition gives both from square
+roots. The verifier also checks the numerical inequalities used in the
+graph and surface arguments. The geometric derivation requires
+mathematical review independently of the arithmetic.
+
+\begin{thebibliography}{9}\small
+\bibitem{br} K. Bezdek and S. Reid,
+\emph{Contact graphs of unit sphere packings revisited},
+\href{https://arxiv.org/abs/1210.5756}{arXiv:1210.5756}, Theorems 1, 4 and 7.
+\bibitem{strachan} C. Strachan,
+\emph{The number of touching pairs of congruent sphere packings in
+Euclidean 3-space},
+\href{https://arxiv.org/abs/2609.31331}{arXiv:2609.31331}, Theorem 5.
+\bibitem{pair} \texttt{bigdog69-lab} with OpenAI Codex,
+\emph{Four common neighbours for two touching atoms with twelve contacts each},
+26 December 2026. \cover{} with integer replay, Lemma 3.
+\bibitem{solid} A. van Oosterom and J. Strackee,
+\emph{The solid angle of a plane triangle}, IEEE Trans. Biomed. Eng.
+30 (1983), 125--126. \href{https://doi.org/10.1109/TBME.1983.325207}{DOI}.
+\end{thebibliography}
+\end{document}
