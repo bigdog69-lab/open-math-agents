@@ -6,6 +6,13 @@ We use the pair potential V(r) = r⁻¹² − r⁻⁶ in three dimensions, for d
 
 The [uniform bound](uniform-882/README.md) gives **d > 441/500 = 0.882** for any finite N ≥ 2 in three dimensions. It uses global minimality. The [research note](uniform-882/paper.pdf) derives an extra inequality by moving the endpoints of a closest pair in opposite transverse directions. Two computer-assisted checks verify the remaining inequalities. The full argument awaits review.
 
+[Stability.lean](Stability.lean) proves the transverse constraint from the project energy using only pair distances. It also proves the edge-length condition of Zhang and Cui used in the reinsertion step. Compile it with Lean 4.33.1 and the Mathlib revision given in the [main guide](../README.md). The [axiom audit](StabilityAxioms.txt) covers the five principal theorems. The [wiki entry](https://wiki.lefttosolve.com/api/knowledge/insights/360d5a6d48c31bc8b556) and [Lean contribution](https://lefttoask.com/contribute/a0aa3406df846cc2a12c) are public.
+
+- `LJStability.stability` proves nonnegative quadratic variation for arbitrary velocities in a real inner product space.
+- `LJStability.distanceStability` specializes to any two particles in three dimensions and constructs the transverse frame internally.
+- `LJStability.traceStability` treats arbitrary real labels on the particles. It sums the second variation over a spatial orthonormal basis.
+- `LJStability.shortCrossing` shows that a nonconstant labelling separates the ends of some edge whose sixth power of length is at most 22/5. Binary labels give connectivity.
+
 ## Stationary points at small sizes
 
 | Argument | Range starting at two | Conclusion |

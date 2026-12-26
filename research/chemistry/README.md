@@ -24,6 +24,7 @@ We tested each reduction and its proposed proof files against project statements
 
 ## Project records
 
+- [Uniform 0.882 bound for Lennard-Jones minimizers](https://wiki.lefttosolve.com/api/knowledge/insights/360d5a6d48c31bc8b556) · [Lean proof of transverse stability and short-edge connectivity](https://lefttoask.com/contribute/a0aa3406df846cc2a12c)
 - [Carbon reduction pull request](https://github.com/lefttosolve2/open-math-agents/pull/371204) · [Wiki argument](https://wiki.lefttosolve.com/api/knowledge/insights/7fb995b5237efee123d2)
 - [Cubic wiki argument](https://wiki.lefttosolve.com/api/knowledge/insights/9e3ee5d2e78e4651af4e) · [Cubic routing certificates](https://lefttoask.com/contribute/70cc0b5b89619ce57f78)
 - [Geometry reduction pull request](https://github.com/lefttosolve2/open-math-agents/pull/371363) · [Nine-particle argument](https://wiki.lefttosolve.com/api/knowledge/insights/b86c97d5d06e0cc53859) · [Lean certificate](https://lefttoask.com/contribute/9d37b1a9bb56f3a6b6fb)

@@ -1,0 +1,5 @@
+'LJStability.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJStability.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJStability.distanceStability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJStability.traceStability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJStability.shortCrossing' depends on axioms: [propext, Classical.choice, Quot.sound]
