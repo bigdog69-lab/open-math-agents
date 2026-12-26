@@ -27,13 +27,17 @@ A generator of the cyclic group acts on the one-dimensional kernel by a common s
 
 ## Replay the proofs
 
-Use Lean 4.33.1 with a built copy of [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474). In that Lake project, set `CHEM` to the absolute path of the parent chemistry directory in this fork. Both commands use the local proof files and check the axiom reports.
+The two source files below include their own helpers, proof data and axiom queries. Only the standard Lean and Mathlib dependencies are needed. For the original module-by-module builds use the links above.
+
+1. Download [Conduction.lean](Conduction.lean) and [EightOrbits.lean](EightOrbits.lean) using GitHub's **Raw** button.
+2. Put the files in a Lake project with [Lean 4.33.1](https://github.com/leanprover/lean4/releases/tag/v4.33.1) and a built copy of [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474).
+3. From the project directory run the two commands below.
 
 ```sh
-lake env python3 "$CHEM/conduction/lean/replay.py"
-lake env python3 "$CHEM/eight-orbits/lean/replay.py"
+lake env lean -j1 -DElab.async=false -DautoImplicit=false Conduction.lean
+lake env lean -j1 -DElab.async=false -DautoImplicit=false EightOrbits.lean
 ```
 
-Compare [the conduction reports](../conduction/lean/axioms.txt) and [the orbit reports](../eight-orbits/lean/axioms.txt). Each lists only `propext`, `Classical.choice` and `Quot.sound`.
+Both runs should exit successfully. The last declarations print [seven axiom reports](../conduction/lean/axioms.txt) and [four axiom reports](../eight-orbits/lean/axioms.txt), respectively. Each lists only `propext`, `Classical.choice` and `Quot.sound`. The enumeration in the second proof takes longer to check.
 
 [License](../LICENSE) · [Notices](../NOTICE)
