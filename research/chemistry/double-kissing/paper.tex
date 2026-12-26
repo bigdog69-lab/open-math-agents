@@ -1,0 +1,555 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hmargin=.92in,vmargin=.87in,headheight=15pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{183858}
+\definecolor{accent}{HTML}{006D61}
+\definecolor{warm}{HTML}{A2471D}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink,
+pdftitle={The double kissing number in three dimensions},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Double kissing in three dimensions}\rhead{\small\color{ink}Two touching spheres}
+\cfoot{\small\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\SSS}{\mathbb S^2}
+\newcommand{\ang}{\angle}
+\newcommand{\priorwork}{\href{https://github.com/bigdog69-lab/open-math-agents/tree/ca3a0011f3333c1c5f722d86a0131c8f9ad94554/research/chemistry/two-atoms}{covering calculation}}
+\newcommand{\archive}{\href{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/double-kissing}{Source and verification}}
+\setlength{\parskip}{3pt}\setlength{\parindent}{1em}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{accent}\small\bfseries DISCRETE GEOMETRY \quad / \quad RESEARCH NOTE \quad / \quad 26 DECEMBER 2026}
+\par\vspace{7pt}
+\noindent{\color{ink}\LARGE\bfseries The double kissing number in three dimensions}
+\par\medskip
+\noindent\texttt{bigdog69-lab} with OpenAI Codex (GPT-6)\hfill \archive
+\par\smallskip\noindent\rule{\linewidth}{0.5pt}
+
+\noindent Two balls touch. How many more congruent balls can touch
+one or both, with no overlapping interiors anywhere? We give a
+computer-assisted argument for the value conjectured by Florian
+Theil~\cite{double}.
+
+\begin{theorem}\label{main}
+Let $Z\subset\RR^3$ have mutual distances at least one and write
+$N(a)=\{x\in Z:\lVert x-a\rVert=1\}$. For any $a,b\in Z$ at distance one,
+\[
+   \boxed{\ \big|(N(a)\cup N(b))\setminus\{a,b\}\big|\le18.\ }
+\]
+Equality is attained in the face-centred cubic lattice.
+\end{theorem}
+
+\paragraph{A consequence.}
+For $d_a=|N(a)|$ and $d_b=|N(b)|$, inclusion--exclusion gives
+\[
+       |N(a)\cap N(b)|\ge d_a+d_b-20 .
+\]
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Contact counts & $(12,12)$&$(12,11)$&$(12,10)$&$(11,11)$&$(12,9)$&$(11,10)$\\
+\midrule
+Shared, at least & 4 & 3 & 2 & 2 & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first entry gives Conjecture 2.2 in Flatley and Theil~\cite{ft},
+also treated separately in~\cite{pair}. The other entries constrain
+pairs at which the coordination is incomplete.
+
+\paragraph{Why eighteen is possible.}
+Use the lattice of integer triples with even coordinate sum, divided
+by $\sqrt2$. Distinct points are at least one apart. At every point the
+twelve contact vectors are the permutations of $(\pm1,\pm1,0)/\sqrt2$.
+Take $a=0$ and $b=(1,1,0)/\sqrt2$. Exactly four of the twelve vectors
+at $a$ have dot product $1/2$ with $b$, namely
+$(1,0,\pm1)/\sqrt2$ and $(0,1,\pm1)/\sqrt2$. Those are precisely the
+shared neighbours. The number of external neighbours is $22-4=18$.
+
+\paragraph{Verification.}
+The upper bound uses finite exclusions with integer arithmetic. The
+programs and the mathematical argument are offered for independent
+review. We also obtain a short extension to near contacts on page~9
+and a bound for the number of irregular neighbourhoods on page~10.
+
+\newpage
+\section{Reducing to two distributions}
+Assume that nineteen external neighbours exist. Select nineteen of
+them and assign each to a centre it touches, choosing either centre in
+a tie. Call the two sets $A$ and $B$, at centres $a$ and $b$ respectively.
+Interchange centres if necessary so $|A|\ge |B|$.
+
+\paragraph{The two cases.}
+There are at most twelve contacts about any one centre by the
+three-dimensional kissing number theorem. We include a separate check
+of precisely the cap exclusion we need, since it will also apply to
+near contacts. The contact with the other centre leaves room for at
+most eleven assigned neighbours at each. Therefore the sizes are
+\[
+                      (|A|,|B|)=(11,8)\quad\text{or}\quad(10,9).
+\]
+The assignment imposes only the two unit-distance conditions, one
+on each side, together with the global minimum spacing. In particular
+the search allows an assigned point to touch the other centre.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.51]
+ \fill[ink!5] (-.5,0) circle(1);
+ \fill[accent!7] (.5,0) circle(1);
+ \draw[ink,very thick] (-.5,0) circle(1);
+ \draw[accent,very thick] (.5,0) circle(1);
+ \draw[ink!60,densely dashed] (0,-1.1)--(0,1.1);
+ \draw[ink] (-.5,0)--(.5,0) node[midway,below,fill=white,inner sep=1pt]{\small 1};
+ \draw[ink,-{Stealth}] (-.5,0)--(-2.18,0) node[left]{$-e$};
+ \draw[accent,-{Stealth}] (.5,0)--(2.18,0) node[right]{$e$};
+ \draw[ink,thick] (-.5,0) -- ++ (118:1) node[above] {$x\in A$};
+ \draw[accent,thick] (.5,0) -- ++ (37:1) node[above right] {$y\in B$};
+ \fill[ink] (-.5,0) circle(1.25pt) node[below]{$a$} ++(118:1) circle(1.5pt);
+ \fill[accent] (.5,0) circle(1.25pt) node[below]{$b$} ++(37:1) circle(1.5pt);
+ \fill[warm] (0,.8660254) circle(1.35pt) (0,-.8660254) circle(1.35pt);
+\end{tikzpicture}
+
+\small\emph{Meridian section. The two circles show the unit-distance
+loci of external centres. The orange points represent the common circle.
+The polar axes point outwards.}
+\end{center}
+Write $e=b-a$. The axial height $h$ of a contact vector is taken along
+$-e$ for $A$ and along $e$ for $B$. Its squared distance from the
+opposite centre is $2+2h$, so every $h\ge-1/2$.
+
+\paragraph{Checking the capacity of one side.}
+If thirteen points touched $a$, take any one as $b$. The remaining
+twelve would have heights at least $-1/2$ on side $A$. We apply the
+single-centre calculation to this possibility as well. In this way the
+proof needs no other twelve-point covering calculation.
+
+\newpage
+\section{Two longitude inequalities}
+Choose a common orthonormal frame for $e^\perp$. Use exactly the same
+sense of longitude for both sides. At a pole take an arbitrary longitude.
+Set $S=1024$ and represent each unit contact vector by a polar parameter
+$p$ and a longitude $\phi$. In the outward axial and transverse coordinates
+it has the form
+\[
+    \left(\frac{S^2-p^2}{S^2+p^2},\
+    \frac{2Sp}{S^2+p^2}(\cos\phi,\sin\phi)\right).
+\]
+For height $h$, $p=S\sqrt{(1-h)/(1+h)}$. All parameters lie between zero
+and $S\sqrt3<1774$. We keep this full range on both sides in
+both cases. The radial variables are real throughout the argument.
+
+\paragraph{A pair on the same side.}
+For parameters $p,q$ and longitude difference $\theta$, the separation
+condition on the two points is equivalent to
+\begin{equation}\label{pair}
+  3S^2(p^2+q^2)-S^4-p^2q^2-8S^2pq\cos\theta\ \ge\ 0.
+\end{equation}
+Indeed this is the contact-vector dot product condition $\le1/2$ after
+clearing positive denominators.
+
+For fixed $\theta$, feasibility somewhere on a closed rectangle of
+nonnegative parameters implies feasibility at a corner. Fix $q$. If
+$3S^2-q^2\ge0$ the expression is convex in $p$, so we can replace $p$
+by an endpoint. Otherwise it is concave and positive at zero, since
+$3q^2>S^2$. If feasible at $p$, the whole interval $[0,p]$ is feasible.
+Choose the left endpoint of the allowed interval. Repeat in $q$ at
+the selected $p$.
+
+\paragraph{A pair on opposite sides.}
+With axial heights $h,k$ and transverse radii $r,s$, the squared
+distance is $(1+h+k)^2+r^2+s^2-2rs\cos\theta$. Since the contact
+vectors have norm one, the condition that this be at least one is
+$(1+h)(1+k)\ge rs\cos\theta$, or simply
+\begin{equation}\label{mix}
+                         S^2\ge pq\cos\theta.
+\end{equation}
+This holds at the two lower radial endpoints whenever it holds anywhere
+on the rectangle. For nonpositive cosine it holds everywhere. Thus
+both the same-side and the mixed necessary angular gaps follow from
+integer corners when the rectangles have integer endpoints.
+
+\newpage
+\section{Integer angular gaps}
+Take $T=131072$ ticks per revolution and $\tau=2\pi/T$. Each longitude
+in $[0,2\pi)$ receives the integer label $\lfloor\phi/\tau\rfloor$.
+For a pair let $k\in[0,T/2]$ be the shorter circular distance between
+the labels, in ticks. The error in the signed difference from rounding
+both endpoints down has absolute value at most one tick. By periodicity
+and the Lipschitz bound for cosine,
+\[
+           \cos\theta\ge\cos(k\tau)-\tau.
+\]
+We evaluate a nonincreasing lower bound for $\cos\theta$ at this
+integer label distance. The slack for rounding the longitudes is
+included in the bound.
+
+\paragraph{Integer table.}
+Put $U=2^{48}$. For each $k$ start with
+\[
+ w_0=U-\left(\left\lfloor\frac{986961\,k^2}{6400000}\right\rfloor+1\right),
+ \qquad
+ w_{j+1}=\left\lfloor\frac{\max(0,2w_j-U)^2}{U}\right\rfloor .
+\]
+Then $w_j/U\le(1+\cos(2^j k\tau/1024))/2$ for $0\le j\le10$.
+For $j=0$ use $\cos t\ge1-t^2/2$ and
+$\pi^2<986961/100000$. Induct using $(1+\cos(2t))/2=\cos^2 t$.
+Taking the nonnegative part before squaring is valid since a
+nonnegative lower bound on the cosine may be squared, and zero is
+always a lower bound on the square. Consequently
+\[
+    C_k=2\max(0,w_{10}-2^{33})-U\ \le\ U\cos\theta.
+\]
+Indeed $2^{34}/U=1/16384>\tau$, and the other possibility $-U$ is
+always valid. The verifier checks monotonicity and $C_{T/2}=-U$.
+
+\paragraph{Using the table.}
+Write either corner condition as $N\ge D\cos\theta$, with $D\ge0$.
+If $N<-D$ the corner is impossible. If $N\ge D$ its gap is zero.
+This also settles $D=0$. Otherwise take the least $k$ such that
+$UN\ge DC_k$. This is a necessary lower bound on the circular
+distance between the two integer labels. A rectangle gets the minimum
+of the four bounds from~\eqref{pair}, or the one bound at its lower
+endpoints from~\eqref{mix}. An impossible same-side corner is given a
+value above $T/2$ in taking the minimum.
+
+\paragraph{A check without double angles.}
+Page~9 gives a rational Taylor bound for the shorter angle.
+It supplies an independent check for every angular gap at the
+grid points, including the one-tick uncertainty.
+
+Table construction and cross multiplication use integer arithmetic.
+For the given parameters the inputs fit in signed 64-bit integers.
+The squared double-angle numerator and the comparisons involving
+$U$ use signed 128-bit products.
+
+\newpage
+\section{The two single-centre searches}
+Start with closed radial bands between the listed cuts. Shared endpoints
+may use either adjacent band.
+\begin{center}
+\begin{tabular}{@{}rlrrr@{}}
+\toprule
+Side size & Radial cuts & Mesh step & Coarse words & Retained boxes\\
+\midrule
+11 & $0,274,740,1162,1774$ & 4 & 16,354 & 188\\
+8  & $0,274,740,1162,1774$ & 4 & 1,554 & 1,471\\
+10 & $0,274,740,1162,1774$ & 16 & 9,034 & 1,473\\
+9 & $0,274,740,1162,1774$ & 16 & 3,934 & 2,481\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The cap check for twelve uses the same cuts and step four. Its
+$21{,}108$ coarse words are all excluded directly by the conditional
+bounds on page~7, without the radial refinement below.
+
+\paragraph{Cyclic words.}
+Order the points on each side cyclically by their angle labels, breaking
+ties arbitrarily. The resulting word records the radial bands.
+Within one side keep the lexicographically least word under cyclic shifts
+and reversal. This can be checked already on prefixes whenever the
+first differing letters are known. When combining sides we restore
+both relative orientations. The single-centre search omits no relative
+rotation, since angles can still slide independently subject to the
+constraints below.
+
+\paragraph{Difference bounds.}
+Lift each ordered list of labels to integers $t_i$ in nondecreasing order
+spanning at most one turn. Store $D_{ij}\le t_j-t_i$. A same-side pair
+$i<j$ with gap $w$ gives $D_{ij}=w$ and $D_{ji}=w-T$ initially.
+Bounds always strengthen by taking maxima. In particular
+\[
+       D_{ij}\gets\max(D_{ij},D_{ik}+D_{kj}).
+\]
+If $D_{ij}+D_{ji}>0$, the constraints are impossible. These tests also
+work on a prefix. \texttt{profiles.hpp} enumerates the remaining
+coarse words, retaining one representative of each feasible orbit
+of the initial difference tests.
+
+\paragraph{Radial refinement.}
+Subdivide each allowed band at multiples of the mesh step and keep
+the band boundaries as cuts. A recursive query bisects one interval
+of cells and propagates the resulting stronger incident bounds.
+It rejects a box if both children fail or a contradiction holds.
+At a single cell per variable it can return a possible box. Such a
+return is only used to retain possibilities.
+
+For each coordinate, prefix and suffix queries find the least and
+greatest cell indices that need to be kept. Failed ranges can safely be
+removed. The routine \texttt{Test::contract} in \texttt{single.hpp}
+uses a surviving cell as an initial endpoint for these binary searches.
+The table gives the resulting numbers of boxes. The joint search can
+refine the retained boxes further because its mesh of step four
+includes every cut used above.
+
+\newpage
+\section{Combining the ordered sides}
+Simultaneously reversing the two cyclic orders has no effect on
+feasibility. For each pair of canonical words, keep the first order
+and try both the second order and its reverse. Reversal sends the list
+of angle labels to its negative in reverse order, and transposes the
+difference bounds with the corresponding index reversal.
+
+Choose one pivot $i$ on the first side and one $j$ on the second.
+Add a multiple of $T$ to every label on the second side so that
+$0\le t_j-t_i\le T$. If their mixed gap is $w$, we may start with
+$w\le t_j-t_i\le T-w$. For any other mixed pair $a,b$, add the
+same-side bounds to this pivot inequality, obtaining
+\[
+  D_{ab}=D_{ai}+w+D_{jb},\qquad
+  D_{ba}=D_{bj}+w-T+D_{ia}.
+\]
+Thus the choice of cyclic starts is immaterial. Every relative rotation
+and every possible interleaving of the two lists is included.
+
+\paragraph{Mixed constraints.}
+For a mixed pair $a,b$ with positive gap $g$, intersect the current
+range $[D_{ab},-D_{ba}]$ for $t_b-t_a$ with
+\begin{equation}\label{intervals}
+   \bigcup_{k\in\mathbb Z}[kT+g,(k+1)T-g].
+\end{equation}
+For integer endpoints $L,H$ the first possible interval index is
+$\lfloor(L+g-1)/T\rfloor$ and the last is $\lfloor(H-g)/T\rfloor$.
+If the first exceeds the last, reject the box. Otherwise tighten to
+the outermost surviving endpoints. For a forbidden gap about $kT$
+between two such intervals, split into the two cases
+\[
+        t_b-t_a\le kT-g \qquad\text{or}\qquad t_b-t_a\ge kT+g .
+\]
+These two branches exhaust all possibilities at the current radial
+resolution. A zero mixed gap requires no work.
+
+\paragraph{Propagation.}
+A new lower bound $w$ on $t_j-t_i$ also gives a bound
+$D_{ai}+w+D_{jb}$ on $t_b-t_a$. Apply these updates and the pair
+contradiction test after tightening. The routine \texttt{Joint::visit}
+first uses the mixed constraints alone as a filter. A positive result
+allows a full joint search, starting again with all angular options.
+The full search can bisect a radial interval instead of selecting a
+mixed constraint. It tests both radial children with their updated
+incident rows and columns. Scoring affects only the choice of split.
+
+With nineteen points, mixed constraints can involve many different
+windings. Reducing all differences to just the interval $[0,T]$ at
+once would lose possibilities. Only the pivot pair is normalized.
+
+\newpage
+\section{Conditional bounds on subintervals}
+A broad radial interval can give weak bounds. Some pairs prefer its
+left end, others its right. We require that these choices agree on intermediate points before
+making a binary split.
+
+For each point $i$, divide its radial range into up to $K$ consecutive
+subintervals. An index $u$ now denotes a point $i$ together with one
+of its subintervals. Write $i(u)=i$. The entry $L_{uv}$ is a lower
+bound on $t_{i(v)}-t_{i(u)}$ conditional on selecting both $u$ and
+$v$. In any putative configuration select a single subinterval for
+each point, breaking endpoint ties arbitrarily. The entry $+\infty$
+means that the pair of selections has been ruled out. Two different
+selections of the same point are incompatible.
+
+\paragraph{The update rule.}
+Initialize with the unconditional $D$ bounds strengthened by the
+angular gap on the two subintervals. For every intermediate point $k$
+the following operation is valid.
+\begin{equation}\label{update}
+ L_{uv}\gets\max\left(L_{uv},
+      \min_{x:\,i(x)=k}\{ L_{ux}+L_{xv}\}\right).
+\end{equation}
+Indeed a feasible configuration selecting $u,v$ must make some selection
+$x$ for $k$. The two corresponding lower bounds add, so even their
+minimum is a valid bound. This proof works for in-place updates.
+For mixed pairs, tighten a finite bound to the next allowed value
+in~\eqref{intervals} using the mixed gap of the subintervals.
+
+Whenever $L_{uv}+L_{vu}>0$, rule out that pair. Remove $u$ if for
+some $k$ it has no compatible selection at $k$. If all selections for
+one point are removed, the box is impossible. Otherwise we can shrink
+each radial range to the hull of its surviving subintervals and update
+$D_{ij}$ with the minimum $L_{uv}$ over selections at $i,j$.
+Convergence is unnecessary. Any number of such passes is sound.
+
+\paragraph{Finite sentinels.}
+The program uses $32T$ for infinity and can replace bounds above $16T$
+by infinity. Indeed, each side spans at most $T$, and the pivot gap
+lies in $[0,T]$. All actual differences lie in $[-3T,3T]$. In computing
+a minimum, incompatible alternatives can be skipped or included with
+a large finite value since a feasible selection always supplies its
+own finite summand. Rounding the resulting minimum up to infinity is
+used only beyond the feasible range.
+
+\paragraph{Where the rule is used.}
+The single-side filter in \texttt{project.hpp} uses up to twelve
+subintervals. The cap check in \texttt{twelve.cpp} uses eight. The joint search in \texttt{lift.hpp} repeats the same
+principle at smaller radial boxes. It may use more subintervals for
+a difficult pair of profiles. The result depends only on valid updates
+and exhaustive splits, irrespective of the order of these choices.
+
+\newpage
+\section{Exhaustion and conclusion}
+
+\paragraph{Search order.}
+For the two-centre test, \texttt{project.hpp} first refines each
+single-side box with $K=12$. In the joint search, \texttt{adapt.hpp}
+takes $K=3$ for the first eight search nodes of a paired box, $K=7$
+through node 55 and $K=11$ thereafter. After propagation, branch on
+a remaining mixed gap if one exists. Otherwise bisect a radial interval.
+When neither split is possible, the program must report an unresolved
+box unless a contradiction was found. There is no numerical error
+tolerance or acceptance of unresolved boxes.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Stage & $11+8$ & $10+9$ \\
+\midrule
+Input box counts & $188\times1{,}471$ & $1{,}473\times2{,}481$\\
+Both relative orientations & 553,096 & 7,309,026\\
+After single-side projections & 553,096 & 6,330,800\\
+After preliminary angular search & 23,485 & 1,516,446\\
+Full search nodes & 145,773 & 7,794,410\\
+Conditional refinements & 140,938 & 7,590,633\\
+\midrule
+Unresolved & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Conclusion of the upper bound in Theorem~\ref{main}]
+If nineteen neighbours existed, our assignment would produce one of
+the two size pairs, since the cap check rules out a side of size twelve.
+Each radial parameter belongs to an initial interval and each longitude
+has an integer label. The corner argument gives all angular constraints
+for these labels. The canonical words and one of the two relative
+orientations retain this case. The single-side contractions preserve
+at least one box containing the parameters. Every tightening follows
+from necessary inequalities on the labels. At a split at least one
+child retains the configuration. The last line of the table therefore
+rules out nineteen. The construction on the first page gives equality.
+\end{proof}
+
+\paragraph{Reproduction.}
+In the \archive{} directory run
+\texttt{python3 replay.py} with a C++20 compiler supporting 128-bit
+integers. The script regenerates the radial boxes, checks their
+digests and verifies the counts above. For parallel work, paired box
+indices $i,j$ and reversal bit $r$ have serial number $2(iN+j)+r$,
+where $N$ is the size of the second list. The script partitions these
+serial numbers by residue and checks every part. The controls use 160 variants of the size-eighteen FCC example,
+varying the assignment of the four common neighbours and the
+angular origin. There are also negative tests with a collision
+at a pole. The counts and controls are consistency checks. The result
+relies on the correctness of the geometry, the program and its execution.
+
+\newpage
+\section{A small interval of bond lengths}
+For a unit-separated set write
+$N_\epsilon(a)=\{x\in Z:1\le\lVert x-a\rVert\le1+\epsilon\}$.
+\begin{theorem}\label{soft}
+For $0\le\epsilon\le10^{-7}$, each $N_\epsilon(a)$ has size at most
+twelve. Whenever $b\in N_\epsilon(a)$,
+\[
+  \big|(N_\epsilon(a)\cup N_\epsilon(b))\setminus\{a,b\}\big|\le18.
+\]
+\end{theorem}
+
+\begin{proof}
+Use the same assignment. Normalize the vector from $a$ to $b$ and
+each assigned contact vector to unit length. Each change costs at most
+$\epsilon$ in norm. A distance to the opposite centre, or between two
+points on the same side, is now at least $1-2\epsilon$. A mixed
+distance is at least $1-3\epsilon$. The new heights are at least
+$-1/2-2\epsilon$, hence still have $p<1774$.
+
+Put $D_p=S^2+p^2$ and let $G$ denote the left side of~\eqref{pair}.
+The necessary conditions on the new vectors are
+\[
+ \begin{aligned}
+  G+4\epsilon D_p D_q&\ge0 &&\text{on one side},\\
+  8S^2(S^2-pq\cos\theta)+6\epsilon D_{1774}^2&\ge0
+                                   &&\text{on opposite sides}.
+ \end{aligned}
+\]
+Indeed the squared distances minus one are respectively
+$G/(D_pD_q)$ and $8S^2(S^2-pq\cos\theta)/(D_pD_q)$.
+The extra term in the first condition increases both the quadratic
+coefficient and the constant, so the endpoint argument still holds.
+The second uses a uniform allowance and retains its lower-endpoint
+test.
+
+\paragraph{A separate check of the margins.}
+For each positive tabulated gap $g$, any excluded label separation
+has true angle at most $\min(\pi,g\tau)$, using the shorter angle.
+For $g<T/2$, use the upper angle $x=710g/(113T)<\pi$.
+The rational sum $\sum_{j=0}^{11}(-1)^j x^{2j}/(2j)!$ is a lower
+bound on $\cos x$ by the alternating tail. For the other gaps use
+$-1$. These bounds are rounded down at scale $2^{48}$.
+The script \texttt{angles.py} checks $\pi$ by Machin's identity
+and verifies a strict violation of the corresponding relaxed
+inequality at $\epsilon=10^{-7}$ for every such endpoint pair.
+It checks 100,128 pairs of grid points for each kind of constraint.
+The step-four grid includes all the step-sixteen nodes and every
+coarse band boundary. Hence the same angular bounds and exclusions
+apply throughout.
+\end{proof}
+
+\newpage
+\section{A consequence for finite clusters}
+Return to exact contacts. Call a centre regular when its twelve
+neighbours form a cuboctahedron or a twisted cuboctahedron of unit
+edge length. We use the theorem of Flatley, Tarasov, Taylor and
+Theil~\cite{caps}: among separated points on the unit sphere there
+are at most 24 contacts, with equality only for these two neighbourhoods.
+
+\begin{theorem}\label{defect}
+A cluster of $n$ centres with $e$ contacts has at most $13(6n-e)$
+centres that are not regular.
+\end{theorem}
+\begin{proof}
+Put $\delta_y=12-d_y$. For a centre $z$ of degree twelve, let $m_z$
+be the number of contacts among its neighbours. By Theorem~\ref{main},
+\[
+     2m_z=\sum_{y\in N(z)} |N(y)\cap N(z)|
+     \ \ge\ 48-\sum_{y\in N(z)}\delta_y .
+\]
+Thus a degree-twelve centre with neighbour deficits adding to at most
+one is regular. Every other degree-twelve centre that fails regularity
+costs at least two in this sum. If $B$ counts the irregular centres
+of all degrees, double counting gives
+\[
+ B\le\#\{y:\delta_y>0\}+\tfrac12\sum_y d_y\delta_y
+   \le (1+11/2)\sum_y\delta_y=13(6n-e).
+\]
+\end{proof}
+
+\noindent Thus a sequence with deficit $O(n^{2/3})$ has only
+$O(n^{2/3})$ irregular centres. The result concerns local geometry.
+It gives neither a single lattice orientation nor a preference between
+the two regular neighbourhoods. For the role of the bond tolerance and the minimum spacing, see
+Lu's examples with weaker separation~\cite{lu}. Theorem~\ref{soft}
+concerns the ratio of the longest allowed bond to the minimum spacing.
+
+\begin{thebibliography}{9}\small
+\bibitem{double} F. Theil.
+\href{https://mathoverflow.net/questions/208932}{Double kissing problem},
+MathOverflow, question 208932 (2015).
+\bibitem{ft} L. Flatley and F. Theil. \emph{Face-centered cubic
+crystallization of atomistic configurations}.
+\href{https://arxiv.org/abs/1407.0692}{arXiv:1407.0692}, Conjecture 2.2.
+\bibitem{pair} \texttt{bigdog69-lab} with OpenAI Codex.
+\emph{Four common neighbours for two touching atoms with twelve contacts each}. Earlier
+\priorwork{} and verifiers (2026).
+\bibitem{caps} L. Flatley, A. Tarasov, M. Taylor and F. Theil.
+\href{https://doi.org/10.1016/j.cam.2013.03.036}{Packing twelve spherical
+caps to maximize tangencies}. J. Comput. Appl. Math. 254 (2013), 220--225.
+\bibitem{lu} L. Lu. \emph{Exact counterexamples to local common-neighbour
+rigidity in three dimensions}.
+\href{https://doi.org/10.5281/zenodo.21793598}{Zenodo (2026)}.
+\end{thebibliography}
+\end{document}

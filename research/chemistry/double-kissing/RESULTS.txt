@@ -1,0 +1,42 @@
+Double kissing in three dimensions, 26 December 2026
+
+Table cross-check, controls and cap bound
+Margins passed for bond lengths in [1,1.0000001].
+Exact Taylor checks 65537 grid points 447 same-side gaps 100128 mixed gaps 100128
+FCC positive and polar collision negative controls 160 solo rounds 1485
+cap size 12 coarse 21108 remaining 0 rounds 21115
+
+Single-centre input hashes and counts
+Size 8 step 4 coarse 1554 kept 1471
+SHA-256 c5f913a8c84ddaac0a2c2a0e3669d954e22d4fc7336e2ac0e3ef0fff24012070
+Size 9 step 16 coarse 3934 kept 2481
+SHA-256 31446c286ff052406ad51e8efa2e6788587824cd1a2ad2580ae9f9a1984ef2af
+Size 10 step 16 coarse 9034 kept 1473
+SHA-256 90d57599dc7d6c0fae38af13c09ad9c61b8d106929afd39b602d4f0cd29c399c
+Size 11 step 4 coarse 16354 kept 188
+SHA-256 8845b254f1571a96a98a9118c993def132c304bf0c90ddf6379e51b74236ca9c
+
+Joint search summaries, with timing omitted
+
+11 + 8
+rows 0..187 count 553096 projected 553096 pass 23485 open 0 nodes 145773 lifts 140938 peak 701
+completed 0 188 of 188 rows stride 1 offset 0 unresolved 0
+
+10 + 9
+rows 0..1472 count 2436342 projected 2113370 pass 508365 open 0 nodes 2635861 lifts 2567551 peak 323
+completed 0 1473 of 1473 rows stride 3 offset 0 unresolved 0
+
+10 + 9
+rows 0..1472 count 2436342 projected 2106720 pass 499572 open 0 nodes 2576436 lifts 2510041 peak 397
+completed 0 1473 of 1473 rows stride 3 offset 1 unresolved 0
+
+10 + 9
+rows 0..1472 count 2436342 projected 2110710 pass 508509 open 0 nodes 2582113 lifts 2513041 peak 419
+completed 0 1473 of 1473 rows stride 3 offset 2 unresolved 0
+
+Totals by case
+Side sizes, oriented pairs, projected, passed angular stage, unresolved, nodes, lifts
+11 + 8: 553096 553096 23485 0 145773 140938
+10 + 9: 7309026 6330800 1516446 0 7794410 7590633
+
+All 7,862,122 oriented pairs resolved.
