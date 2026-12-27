@@ -50,7 +50,7 @@ of the question of Aloupis et al.\ [1,2].
 \textbf{\color{ink}Theorem A.}
 Every open chain of unit edges with arbitrary acute or right bond angles
 is flat-state connected. There is no lower bound on the angles other than
-strict positivity. The conclusion also holds for nondecreasing edge lengths.
+strict positivity. The conclusion also holds for lengths rising to a peak then falling, allowing equalities.
 \vspace{6pt}
 \end{minipage}}
 \end{center}
@@ -100,10 +100,14 @@ Lengths have the same scale in both panels.}
 nonzero direction gives even weakly increasing vertex projections.
 This rules out keeping the whole chain monotone, even with a moving axis.
 
+\topic{Theorem C.} Every chain of at most five edges is flat-state
+connected, with no further restriction on lengths or angles. A local
+test on page 7 extends this result to longer chains.
+
 \topic{Scope.} Section 4 of [1] explicitly mentions unit-length acute chains.
 Theorem A answers this special question. The unrestricted problem in [2],
 allowing arbitrary positive lengths and arbitrary bond angles in $(0,\pi]$,
-remains open here. A companion Lean proof verifies both theorems.
+remains open here. A companion Lean proof verifies Theorems A--C.
 
 \page{1 \quad Raising any flat drawing}
 
@@ -270,7 +274,7 @@ its successor. The pairs are disjoint and positive. If there is no
 negative term, the last term is positive. Thus every sum is strictly
 positive, as required in (2).\hfill$\square$
 
-\topic{Theorem A follows.} If the lengths are nondecreasing,
+\topic{Theorem A for a monotone sequence.} If the lengths are nondecreasing,
 $\cos a_k<1$ makes (3) automatic for acute and right angles.
 Reversing the labels gives the corresponding result for nonincreasing
 lengths. The proof does not bound the number of preparatory changes
@@ -383,7 +387,102 @@ is claimed necessary. A long edge following a short edge in the
 backwards construction can project past the terminal joint. Failure of
 (2) in both orientations would leave the original question undecided.
 
-\page{6 \quad Verification and sources}
+\page{6 \quad Work inward from both ends}
+
+Call turn $i$ \emph{available} if we can change just that sign in any
+raised drawing from the region of page 6. By convex interpolation it
+suffices to do this for a single common positive lift, for each sign
+sequence. No simplicity condition is needed on its planar shadow.
+
+\topic{Two tests.} The left test $L_k$ is (3). The right test $R_k$
+interchanges $l_k$ and $l_{k+1}$ in (3). By the induction on page 4,
+if every $L_k$ with $k<i$ holds then $i$ is available. Similarly, if
+every $R_k$ with $k>i$ holds then $i$ is available. To see the second
+claim, reverse the vertex order and negate all positions. Edge
+directions are read in reverse order, so the common lift is unchanged.
+Reversing the consecutive direction pairs reverses the order of signs
+and changes each sign to its negative. Up to a horizontal rotation and
+translation this is the standard raised drawing for the reversed data.
+Undoing the reversal transfers each change back.
+
+\topic{Neighbor lemma.} Of any two consecutive turns $i$ and $i+1$ at
+least one is available, regardless of lengths or angles.
+
+\textit{Proof.} Start at a common small positive lift $x\ne c_i$.
+Vary only $h_{i+1}=y$, increasing it towards 1. Only $D_i$ and $D_{i+1}$
+can change. At the start both are nonnegative, and
+$D_i(x,1)=-(c_i-x)^2<0$. At the first zero of either one we still
+have $y<1$, both inequalities hold, and all edges rise. The sign of
+the vanishing radicand can therefore be changed, uniformly in all the
+other signs. This argument includes a zero at the start.\hfill$\square$
+
+\topic{Theorem C.} Suppose every pair of failed tests $L_k,R_r$
+satisfies $r\le k+3$. Then any two simple flat states are joined.
+
+\textit{Proof.} Two unavailable turns $i<j$ would give a failed
+$L_k$ with $k<i$ and a failed $R_r$ with $r>j$. The neighbor lemma
+gives $j\ge i+2$, hence $r\ge k+4$. This contradicts the hypothesis.
+At most one unavailable sign is harmless by page 6.\hfill$\square$
+
+\tip{\textbf{Two consequences.} With at most five edges there are at
+most four turns, indexed from 0 to 3. This proves connectivity for
+all lengths and angles at these sizes. Also, for acute or right angles
+and lengths increasing weakly to a peak and then decreasing weakly, a
+failed left test must be at or beyond the peak, and a failed right test
+before it. This gives connectivity for arbitrarily long such chains.}
+
+\page{7 \quad Joining particular flat drawings by rotations}
+
+The previous results are about \emph{all} pairs for given lengths and
+angles. Here is a complementary test for \emph{one pair} at a time.
+An edge can serve as an axis for a rigid half-turn of the part after
+it. This reverses every turn sign from the axis index onwards. If
+both flat drawings are simple the whole path is safe. Indeed at
+intermediate times the two planes meet only on the axis line. Any
+point of contact on this line was already common to both pieces at
+the start, since the rotation fixes the line pointwise. The pivot
+edge preserves its angle with the moving piece.
+
+\topic{Two rotations.} In the following example the first edge also
+has to change sides. From index zero take the data
+\[
+ (l_0,\ldots,l_5)=(49,11,1,3,1,27),\quad
+ (a_0,\ldots,a_4)=(9,33,14,67,6)^\circ .
+\]
+Start at $+\,+\,-\,+\,-$ and end at $-\,+\,-\,-\,+$. Align the common
+edges 1 to 3 in the horizontal plane with edge 3 pointing east and
+$v_4$ at the origin. Rotating the tail alone from the starting
+drawing would end in a crossing of edges 0 and 5.
+
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item Turn edge 0 a quarter-turn about the line of edge 1 so that
+$v_0$ is above the plane.
+\item Hold it there. Rotate edges 4 and 5 through $\pi$ about edge 3,
+taking $(x,y,0)$ to $(x,y\cos t,y\sin t)$.
+\item Finish the half-turn of edge 0 about edge 1.
+\end{enumerate}
+
+The first and last steps are safe by the single-axis argument from
+the corresponding simple endpoint. In step 2 the same argument
+separates the tail from edges 1 to 3. Edge 0 meets the plane only at
+$v_1$. To separate it from the tail use $F=z-3x/25$. Writing $d$ for
+the heading of edge 1, the raised tip has
+\[
+ x=x_1+49\cos(9^\circ)\cos d,\qquad z=49\sin(9^\circ).
+\]
+At that tip and at $v_1$ we have $F>7/5$. At each original tail
+vertex $(x,y,0)$ we have $\max(0,y)-3x/25<1$. Hence $F<1$ on the
+moving tail for the entire half-turn. Linearity extends all these
+inequalities to the segments.
+
+\topic{Independent check.} The companion \lean{spins.py} checks the
+endpoint separations and these bounds with integer interval arithmetic.
+It encloses $\pi$ using Machin's formula and the alternating series for
+arctangent, then encloses sine by its alternating series on $[0,\pi/2]$.
+Run \lean{python3 spins.py}. This page is separate from the Lean results.
+
+\page{8 \quad Verification and sources}
 
 \topic{What is checked.} The Lean file uses the definitions of
 \href{https://lefttosolve.com/chemistry/p/fixed-angle-chain-flat-state-connected}{the Left to Solve problem}
@@ -408,6 +507,7 @@ Support and induction & \lean{positive\_lift}, \lean{prepare}, \lean{support\_su
 Projection choices & \lean{greedy}, \lean{greedy\_backs}, \lean{forward\_chain}\\
 Theorem A & \lean{acute\_chain}, \lean{unit\_acute}\\
 Theorem B & \lean{Fold.face\_valid}, \lean{Fold.escape}\\
+Theorem C & \lean{consecutive}, \lean{short\_gap}, \lean{five\_or\_less}, \lean{peaked}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -415,7 +515,7 @@ Theorem B & \lean{Fold.face\_valid}, \lean{Fold.escape}\\
 Run \lean{lake env lean -j1 -DElab.async=false -DautoImplicit=false}
 on \lean{Chains.lean} from a built Mathlib checkout at
 \href{https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474}{\texttt{0df444a360ea}} with Lean 4.33.1.
-The accompanying audit covers 40 declarations. It reports only
+The accompanying audit covers 53 declarations. It reports only
 propositional extensionality, classical choice and quotient soundness.
 The figures are explanatory. The proof of Theorem B uses exact
 coordinates and inequalities.
