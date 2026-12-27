@@ -1,0 +1,259 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[hmargin=.91in,top=.88in,bottom=.85in,headheight=16pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{153552}
+\definecolor{accent}{HTML}{066955}
+\definecolor{arm}{HTML}{096CAB}
+\definecolor{fixed}{HTML}{AE510C}
+\definecolor{canvas}{HTML}{F2F6F8}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink,
+pdftitle={Fivefold symmetry in a kernel-free region},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Fivefold symmetry in a kernel-free region}
+\rhead{\small\color{ink}Delone sets}
+\cfoot{\small\color{ink}\thepage}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\page}[1]{\newpage{\Large\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\topic}[1]{\par\smallskip\noindent{\bfseries\color{accent}#1}\enspace}
+\newcommand{\lean}[1]{{\small\ttfamily\color{ink}#1}}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\cut}[1]{\par\smallskip{\small\color{ink}#1\par}\smallskip}
+\newcommand{\tip}[1]{\par\medskip\noindent{\color{accent}\vrule width 2pt}\hspace{7pt}\begin{minipage}{.962\linewidth}\small #1\end{minipage}\par\smallskip}
+\newcommand{\plain}{\operatorname{Re}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\color{accent}\small LOCAL SYMMETRY \quad/\quad LEFT TO SOLVE \quad/\quad RESEARCH NOTE}
+\par\vspace{6pt}
+{\fontsize{22}{26}\selectfont\bfseries\color{ink}Fivefold symmetry in a kernel-free region\par}
+{\small bigdog69-lab with OpenAI Codex (GPT-6) \quad $\cdot$ \quad 27 December 2026\par}
+\medskip
+Let $X\subset\RR^3$ be uniformly discrete. Suppose every closed ball of
+radius $R>0$ meets $X$. At $x\in X$ consider the rotations fixing $x$
+and preserving $X\cap\overline B(x,2R)$. Call $x$ \emph{crystallographic}
+if all these rotations have order in $\{1,2,3,4,6\}$. These sites form the
+crystalline kernel $K$. We call a site \emph{pentagonal} if it admits
+order five and every rotation there has order in $\{1,2,3,4,5,6\}$.
+
+\begin{center}
+\colorbox{canvas}{\begin{minipage}{.939\linewidth}
+\vspace{5pt}
+\textbf{\color{ink}Theorem 1.}
+If $\overline B(a,23R)$ contains no site of $K$, it contains a
+pentagonal site $x$ and an orbit of five other pentagonal sites under
+one of the order-five rotations at $x$. The orbit lies at distance
+$d\le 2R$ from $x$. No point closer to $x$ is moved by any
+noncrystallographic rotation of its cluster.
+\vspace{5pt}
+\end{minipage}}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.02,>=Latex]
+\coordinate (x) at (0,-.97);
+\coordinate (p) at (0,.5);
+\draw[ink!65,dashed] (0,-1.46) -- (0,1.97) node[above,font=\small] {axis};
+\draw[ink!35] (p) ellipse (2.22 and .95);
+\foreach \i in {0,...,4}{
+\coordinate (p\i) at ({2.22*cos(12+72*\i)},{.50+.95*sin(12+72*\i)});
+\draw[arm!60] (x) -- (p\i);
+}
+\draw[thick,accent] (p0)--(p1)--(p2)--(p3)--(p4)--cycle;
+\foreach \i in {0,...,4}{\fill[accent] (p\i) circle(2.8pt);}
+\draw[arm,thick] (x)--node[below right]{$d$} (p0);
+\fill[fixed] (x) circle(3pt) node[below left,ink]{$x$};
+\fill[ink] (p) circle(1.6pt) node[above right,ink]{$p$};
+\node[above right] at (p0) {$y$};
+\draw[accent,->,thick] (2.48,1.01) to[bend right=14] (.93,1.73);
+\node[anchor=west, text width=6.8cm,align=left,font=\small,ink] at (3.1,.37)
+{The axis passes through $x$. The center $p$ of the regular pentagon is
+the projection of $y$ onto that axis. It can differ from $x$. Each
+vertex has a local fivefold axis of its own. The axes at the vertices
+need not be prescribed in the argument.};
+\end{tikzpicture}
+\end{center}
+
+\topic{Relation to the conjecture.}
+Dolbilin's Conjecture 1 [1] asks for one absolute $k$ such that
+every closed ball of radius $kR$ meets $K$. His Theorem 2.1 gives
+relative density of the sites allowing order five as well. A later
+bound is below $3R$ for that larger set [2]. Here we require a
+specific arrangement of six sites inside a hole in $K$. No two
+clusters are assumed equivalent.
+
+\tip{The theorem is a necessary condition on a hole. It does not
+exclude this six-site arrangement or prove the conjecture. The proof
+and the Lean file use $R=1$, obtained by rescaling all coordinates.}
+
+\page{1 \quad A pair of short chords}
+
+Call a rotation \emph{exceptional} when its order lies outside
+$\{1,2,3,4,6\}$. A rotation in this note is orientation preserving.
+If a rotation $A$ moves a point $z$, and $p$ is any point on its
+axis, put $\rho=|z-p|$. We use these two estimates.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Order of $A$ & Power $P$ & Both $|Pz-z|$ and $|P^{-1}z-z|$\\
+\midrule
+At least seven & $A^j$ for $1\le j\le6$ & $\le 0.87\rho$\\
+Five & $A$ or $A^2$ & $\le 1.176\rho$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each case $Pz$ and $P^{-1}z$ are distinct from each other and
+from $z$. The two chords are noncollinear because a line cannot
+meet a circle at three distinct points.
+
+\topic{Geometry.}
+For order $n\ge7$, a power through the angle $2\pi/n$ gives
+chord length at most $2\sin(\pi/7)\rho<0.87\rho$. One of the
+first six powers already suffices, by taking a closest circular gap
+among the first seven iterates, starting with $z$. The difference
+of the two exponents has absolute value at most six. This works
+also for infinite order. At order five use the angle $2\pi/5$.
+
+\topic{Exact estimates used by Lean.}
+Project away the fixed direction and write $w$ for the radial vector
+from the orbit center to $z$. Put $c=\ip{Aw}{w}/\norm w^2$, using
+$A$ also for its linear part. The perpendicular plane gives
+$Aw+A^{-1}w=2cw$. Thus, with $T_0=1$, $T_1=c$ and
+$T_{i+2}=2cT_{i+1}-T_i$,
+\[
+  |A^i z-z|^2=2(1-T_i(c))\norm w^2 .
+\]
+For $c\ge0.623$ take $i=1$. On each of the other intervals the
+listed $T_i$ is at least $0.623$. The decimals are exact.
+\begin{center}\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Left endpoint & $-1$ & $-.901$ & $-.73$ & $-.2225$ & $0$ & $.2225$ & $.4$\\
+Right endpoint & $-.901$ & $-.73$ & $-.2225$ & $0$ & $.2225$ & $.4$ & $.623$\\
+$i$ & 2&5&3&4&4&5&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+On $[l,h]$, expand $T_i(c)-0.623$ in the basis
+$(c-l)^j(h-c)^{i-j}$ with nonnegative rational coefficients.
+At order five use $T_5(c)-1=(c-1)(4c^2+2c-1)^2$, giving
+$\max(c,T_2(c))\ge0.309$. Strictly positive cosine excludes a
+half-turn, and the selected powers do not fix $z$.
+
+\page{2 \quad Choosing a site and its orbit}
+
+Work at scale $R=1$. Mark an ordered pair $(u,v)$ of sites if
+$|v-u|\le2$ and some exceptional rotation at $u$ moves $v$.
+Every site outside $K$ starts a marked pair. Indeed, take a unit
+vector $n$ perpendicular to the axis. A site covering
+$u+(1+\epsilon)n$ lies off the axis. As $\epsilon$ decreases to zero
+a common site occurs along a subsequence, since bounded regions contain
+only finitely many sites. It has distance at most two from $u$.
+
+\topic{A local minimum.}
+For $t\ge10$, suppose $\overline B(a,2t+3)$ misses $K$. Choose a
+marked pair $(x,y)$ minimizing
+\[
+       |x-a|+t|y-x|,\qquad d=|y-x|.
+\]
+A site within distance one of $a$ supplies a candidate of score at most $2t+1$.
+The sublevel set of pairs is finite. Hence $|x-a|\le 2t+1$
+and all sites within two of $x$ lie outside $K$. Every marked
+pair $(z,w)$ satisfies
+\[
+   t(d-|w-z|)\le |z-x|. \tag{1}
+\]
+In particular if $|z-x|\le1.2d$, then $|w-z|\ge0.88d$.
+
+\topic{Excluding a high order.}
+Suppose a rotation of order at least seven moves a site $z$ in
+its cluster. If $|z-x|\le\min(2,1.2d)$ and some fixed point of the
+rotation is within $d$ of $z$, both short chords on page 2 end at
+sites of $X$. They have length at most $0.87d\le2$. An exceptional
+rotation at $z$ cannot fix both endpoints, because their directions
+from $z$ are independent. One chord gives a marked pair contradicting
+(1). We use this test three times.
+
+\topic{At the center.}
+Let $A$ be the exceptional rotation at $x$ moving $y$. Any rotation
+of high order at $x$ moves one of $y,Ay,A^{-1}y$, where these are
+affine rotations about $x$. The three are not collinear. Each is
+at distance $d$ from $x$, so the test applies with fixed point $x$.
+Thus $x$ is pentagonal and $A$ has order five.
+
+\topic{At the tip.}
+Suppose a high-order rotation $B$ at $y$ moves $x$. Apply the test
+with $z=x$ and fixed point $y$. We are left with the case where
+$B$ fixes $x$. When $d\le1.7$, one of the two adjacent pentagon
+vertices $z$ must move under $B$. It lies within $1.176d<2$
+of $y$. Apply the test with fixed point $x$.
+
+\page{3 \quad When a pentagon chord may exceed the cluster radius}
+
+Suppose $1.7\le d\le2$ and $B$ at $y$ fixes $x$.
+Let $m=(x+y)/2$ and let $n$ be a unit normal to $xy$.
+The unit sphere centered at $p=m+sn$ passes through $x$ and $y$
+when $s=\sqrt{1-d^2/4}$. The construction also applies when $s=0$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.8,>=Latex]
+\coordinate(x)at(-.88,0);\coordinate(y)at(.88,0);\coordinate(m)at(0,0);
+\coordinate(p)at(0,.475); \coordinate(z)at(-.37,1.026);
+\draw[fill=canvas,draw=arm,thick](p)circle(1);
+\draw[ink!60](-1.38,0)--(1.37,0);
+\draw[ink,thick](x)--node[below,scale=.85]{$d/2$}(m)--(y);
+\draw[arm,thick](x)--node[left,scale=.84]{$1$}(p)--(y);
+\draw[accent,dashed] (m)--node[right,scale=.78]{$s$}(p);
+\draw[accent,-{Latex[length=5pt]},thick] (p)--(0,1.17) node[above,scale=.8]{$n$};
+\draw[fixed,thick](p)--(z);
+\foreach \a in {x,y,m,p,z} {\fill[ink] (\a)circle(1.4pt);}
+\node[below left]at(x){$x$};\node[below right]at(y){$y$};
+\node[below right]at(m){$m$};\node[right]at(p){$p$};
+\node[above left,fixed]at(z){$z$};
+\node[anchor=west, text width=7.5cm,font=\small,align=left,ink] at (1.6,.5)
+{A two-dimensional section. The site $z$ need not be in that section.
+The bound is measured from the fixed midpoint $m$. Measuring from $y$
+would give a weaker estimate.};
+\end{tikzpicture}
+\end{center}
+
+Cover $p+\epsilon n$ and again pass to one site $z$ along a
+subsequence as $\epsilon\downarrow0$. Then $|z-p|\le1$.
+If $B$ fixes $z$, then $z$ is on line $xy$, and for any positive
+$\epsilon$ in the subsequence
+\[
+ |z-m|^2+(s+\epsilon)^2\le1,\qquad |z-m|<d/2.
+\]
+This would put $z$ strictly between $x$ and $y$. The rotation $A$
+would move it, contradicting minimality at $x$. So $B$ moves $z$.
+Both $x$ and $y$ are within two of $z$. Also $2\le1.2d$ and
+$|z-m|\le1+s\le1.7\le d$. Applying the test with fixed point $m$
+gives the final contradiction.
+
+Consequently $y$ is pentagonal. Each $A^i y$ has the same score as
+$y$ with the same first site $x$. The argument applies to all five
+vertices. Taking $t=10$ proves Theorem 1. \hfill$\square$
+
+\topic{Verification.}
+See \lean{CrystalSites.pentagon} in \lean{Pentagon.lean} for the
+general parameter $t$. The definition of the kernel is taken from
+the \href{https://lefttosolve.com/chemistry/p/delone-set-crystalline-kernel-conjecture}{Left to Solve statement}
+by @nlhoahiep. The normalization follows @derek1403.
+
+\small
+[1] N. Dolbilin, \href{https://arxiv.org/abs/2011.00558}{Local Groups in Delone Sets},
+Conjecture 1 and Theorem 2.1.
+
+[2] N. Dolbilin and M. Shtogrin, \href{https://doi.org/10.1107/S2053273322007549}{Local groups in Delone sets in the Euclidean space},
+Acta Crystallographica A 78 (2022), 452--458. See the abstract for the bound below $3R$ on the larger set.
+\end{document}
