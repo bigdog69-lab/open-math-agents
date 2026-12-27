@@ -10,6 +10,10 @@ For points in one face-centred cubic lattice at nearest-neighbour spacing, write
 
 For all sufficiently large integers t, at N = 16t³ + 15t² + 6t + 1, the regular truncated octahedron attains the maximum, **6N − 48t² − 30t − 6**. The proof gives no explicit threshold. The known lower construction is from [Cameron Strachan, Theorem 6](https://arxiv.org/abs/2609.31331v1), with t = k − 1. Section 7 gives a direct count by lattice projection.
 
+## Contacts between two layers
+
+The [two-layer paper and Lean proof](layers/README.md) give an exact optimum for the contacts charged to a layer of a triangular grid. They also give unrestricted maxima for equal, nearby and widely separated sizes. If every lower site touches three upper sites, a grid always suffices, including for disconnected first layers. The [calculator](layers/layers.py) generates coordinates for any two sizes.
+
 ## Arbitrary sphere packings
 
 The [separate note on gluing and contact graphs](gluing/README.md) proves bounds for packings with no lattice assumption. It shows that every optimal cluster of at least 13 balls has at least 3(k − 1) contacts across every partition into k nonempty parts, with a stronger bound for equal parts. [Paper](gluing/paper.pdf) · [Lean proof](gluing/Gluing.lean)

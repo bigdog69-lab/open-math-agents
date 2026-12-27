@@ -1,0 +1,621 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hmargin=.91in,top=.91in,bottom=.85in,headheight=15pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{17364D}
+\definecolor{accent}{HTML}{046856}
+\definecolor{warm}{HTML}{A54C15}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink,
+pdftitle={Counting contacts between two triangular layers},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Counting contacts between two triangular layers}
+\rhead{\small\color{ink}Discrete geometry}
+\cfoot{\small\color{ink}\thepage}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\titleline}[1]{\par\noindent{\color{ink}\Large\bfseries #1}\par\medskip}
+\newcommand{\subhead}[1]{\par\smallskip\noindent{\color{accent}\bfseries #1}\enspace}
+\newcommand{\src}[1]{\par\smallskip\noindent{\small\color{ink}\textsf{Lean}\enspace\texttt{#1}}}
+\setlength{\parskip}{4.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\color{accent}\small LEFT TO SOLVE \quad/\quad DISCRETE GEOMETRY}
+\par\vspace{5pt}
+{\fontsize{23}{26}\selectfont\bfseries\color{ink}Counting contacts between\\two triangular layers\par}
+\smallskip
+{\small bigdog69-lab with OpenAI Codex \quad $\cdot$ \quad 27 December 2026}
+\medskip
+
+Stack two horizontal layers of unit-diameter balls a distance $\sqrt{2/3}$ apart.
+Charge each contact to the lower of its two layers, counting a contact in a
+single layer once. How many contacts can the first layer earn? Can a triangular
+lattice always match the best arrangement of two arbitrary planar sets?
+
+\begin{center}
+\begin{minipage}{.40\linewidth}\centering
+\begin{tikzpicture}[scale=1.48,line cap=round]
+\coordinate (pt0) at (0.500000,0.866025);
+\coordinate (pt1) at (1.000000,1.732051);
+\coordinate (pt2) at (1.000000,0.000000);
+\coordinate (pt3) at (1.500000,0.866025);
+\coordinate (pt4) at (2.000000,1.732051);
+\coordinate (pt5) at (2.000000,0.000000);
+\coordinate (pt6) at (2.500000,0.866025);
+\coordinate (pt7) at (0.000000,1.154701);
+\coordinate (pt8) at (0.500000,0.288675);
+\coordinate (pt9) at (1.000000,1.154701);
+\coordinate (pt10) at (1.500000,2.020726);
+\coordinate (pt11) at (1.500000,0.288675);
+\coordinate (pt12) at (2.000000,1.154701);
+\coordinate (pt13) at (2.500000,0.288675);
+\draw[ink!66,line width=1.05pt] (pt1) -- (pt0);
+\draw[ink!66,line width=1.05pt] (pt2) -- (pt0);
+\draw[ink!66,line width=1.05pt] (pt3) -- (pt0);
+\draw[ink!66,line width=1.05pt] (pt3) -- (pt1);
+\draw[ink!66,line width=1.05pt] (pt3) -- (pt2);
+\draw[ink!66,line width=1.05pt] (pt4) -- (pt1);
+\draw[ink!66,line width=1.05pt] (pt4) -- (pt3);
+\draw[ink!66,line width=1.05pt] (pt5) -- (pt2);
+\draw[ink!66,line width=1.05pt] (pt5) -- (pt3);
+\draw[ink!66,line width=1.05pt] (pt6) -- (pt3);
+\draw[ink!66,line width=1.05pt] (pt6) -- (pt4);
+\draw[ink!66,line width=1.05pt] (pt6) -- (pt5);
+\draw[warm!95,dashed,line width=.85pt] (pt7) -- (pt0);
+\draw[warm!95,dashed,line width=.85pt] (pt8) -- (pt0);
+\draw[warm!95,dashed,line width=.85pt] (pt8) -- (pt2);
+\draw[warm!95,dashed,line width=.85pt] (pt9) -- (pt0);
+\draw[warm!95,dashed,line width=.85pt] (pt9) -- (pt1);
+\draw[warm!95,dashed,line width=.85pt] (pt9) -- (pt3);
+\draw[warm!95,dashed,line width=.85pt] (pt10) -- (pt1);
+\draw[warm!95,dashed,line width=.85pt] (pt10) -- (pt4);
+\draw[warm!95,dashed,line width=.85pt] (pt11) -- (pt2);
+\draw[warm!95,dashed,line width=.85pt] (pt11) -- (pt3);
+\draw[warm!95,dashed,line width=.85pt] (pt11) -- (pt5);
+\draw[warm!95,dashed,line width=.85pt] (pt12) -- (pt3);
+\draw[warm!95,dashed,line width=.85pt] (pt12) -- (pt4);
+\draw[warm!95,dashed,line width=.85pt] (pt12) -- (pt6);
+\draw[warm!95,dashed,line width=.85pt] (pt13) -- (pt5);
+\draw[warm!95,dashed,line width=.85pt] (pt13) -- (pt6);
+\filldraw[fill=ink,draw=white,line width=.6pt] (pt0) circle [radius=4.8pt];
+\filldraw[fill=ink,draw=white,line width=.6pt] (pt1) circle [radius=4.8pt];
+\filldraw[fill=ink,draw=white,line width=.6pt] (pt2) circle [radius=4.8pt];
+\filldraw[fill=ink,draw=white,line width=.6pt] (pt3) circle [radius=4.8pt];
+\filldraw[fill=ink,draw=white,line width=.6pt] (pt4) circle [radius=4.8pt];
+\filldraw[fill=ink,draw=white,line width=.6pt] (pt5) circle [radius=4.8pt];
+\filldraw[fill=ink,draw=white,line width=.6pt] (pt6) circle [radius=4.8pt];
+\filldraw[fill=warm,draw=white,line width=.6pt] (pt7) circle [radius=3.45pt];
+\filldraw[fill=warm,draw=white,line width=.6pt] (pt8) circle [radius=3.45pt];
+\filldraw[fill=warm,draw=white,line width=.6pt] (pt9) circle [radius=3.45pt];
+\filldraw[fill=warm,draw=white,line width=.6pt] (pt10) circle [radius=3.45pt];
+\filldraw[fill=warm,draw=white,line width=.6pt] (pt11) circle [radius=3.45pt];
+\filldraw[fill=warm,draw=white,line width=.6pt] (pt12) circle [radius=3.45pt];
+\filldraw[fill=warm,draw=white,line width=.6pt] (pt13) circle [radius=3.45pt];
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.56\linewidth}
+\textbf{\color{ink}Seven sites per layer.}
+The \textcolor{ink}{dark} sites form the first layer.
+They contribute 12 solid edges. The \textcolor{warm}{orange}
+sites add 16 dashed edges across the gap.
+This gives 28 contacts, the exact maximum even if both layers can move
+off the lattice. Contacts between orange sites carry no charge here.
+\end{minipage}
+\end{center}
+
+\subhead{The problem in the plane.}
+Write $P,Q\subset\RR^2$ for the projections of the first and second layers,
+$p=|P|>0$, $q=|Q|\ge0$. Within either set the minimum separation is one.
+Between sets it is $1/\sqrt3$. Let $e$ count unordered unit pairs in $P$
+and $r$ count pairs across the layers at projected distance $1/\sqrt3$.
+We study $U=e+r$. Let $L(p,q)$ be the largest charge on a common triangular
+grid with the second layer in a fixed family of triangular holes.
+
+\subhead{Results.}
+Two integer tests decide whether $L(p,q)\ge t$ for any given integer $t$.
+They yield a construction (pages 2--4). Put
+$m=\min\{k\in\ZZ_{\ge0}:12p\le k^2+3\}$.
+For equal sizes, the unrestricted maximum is
+\[
+                \boxed{L(p,p)=6p-m-\ceil{m/2}.}
+\]
+Page 5 gives the unrestricted optimum for a wider range.
+For \emph{all} sizes we also prove $U\le L(p,q)$ whenever $r=3p$,
+including disconnected first layers (pages 6--7).
+
+\subhead{Scope.}
+The comparison for arbitrary layers is a step in a reduction of the
+truncated-octahedron cluster conjecture. Two narrow ranges of sizes still
+require work. Page 8 gives the precise outstanding inequality.
+The accompanying Lean file proves the results above and the reduction.
+
+\newpage
+\titleline{1 \quad Two counts control the lattice problem}
+Use the triangular basis $u=(1,0)$, $v=(1/2,\sqrt3/2)$. Let $A,B\subset\ZZ^2$
+index the layers, of sizes $p,q$. The second layer is shifted by $(u+v)/3$.
+Thus the anchor $b$ upstairs can reach just the three corners
+$b,b+(1,0),b+(0,1)$ downstairs. In these coordinates the squared norm of an
+integer difference is $i^2+ij+j^2$. Subtracting $1/3$ from the squared
+distance to a shifted anchor gives
+\[
+ \tfrac12\big(i(i-1)+j(j-1)+(i+j)(i+j-1)\big)\ge0.
+\]
+Equality gives exactly the advertised three corners. Consequently every
+lattice construction is also a legal packing.
+
+\subhead{Counting.}
+Let $S,V,T$ count anchors with at least one, two, three occupied corners,
+respectively. Each site lies in three anchored triangles, and each unit
+edge is a side of exactly one such triangle. Therefore
+\[
+ S+V+T=3p,\qquad e=V+2T=3p+T-S.
+\]
+To earn the most cross contacts take the $q$ anchors of greatest valence.
+If $q>S$, add arbitrary unused anchors. The result is
+\[
+ r_{\max}=\min(q,S)+\min(q,V)+\min(q,T)
+    =\min(3q,2q+T,q+3p-S,3p).
+\]
+Put $\beta=p-T$ and $\gamma=S-p$. We need a sharp restriction on
+how small these two losses can be simultaneously.
+
+\subhead{Cutting through a row.}
+List the $h$ nonempty rows of $A$ from bottom to top, with indices starting
+at zero and widths $w_i$. Gaps are allowed. Then
+\[
+             w_i\le\min(\gamma-h+i,\ \beta-i).                 \tag{1}
+\]
+In every row below row $i$ the rightmost site cannot be a full anchor.
+At or above the cut, a full anchor needs a distinct site strictly above
+the cut. Together these facts give $T\le p-i-w_i$. For the other inequality,
+the support at and above the cut contains each site there and one extra
+anchor to the left of each occupied row. Below the cut there is room for
+a shifted copy of all sites up to and including row $i$.
+
+\subhead{Summing the two ramps.}
+Set $f=\min(\beta,\gamma+h)$ and $g=\min(\gamma,\beta+h)$.
+These substitutions preserve (1). Write $X=g-h$, $Y=f-h$.
+Split $\sum_{i=0}^{h-1}\min(X+i,Y+h-i)$ after
+$j=\floor{(h+Y+1-X)/2}$ terms. With $l=h-j$ we get
+\[
+ 2p\le j(2X+j-1)+l(2Y+l+1).
+\]
+Using $|2j+X-h-Y-1|\le1$ and $(h-X-Y)^2\ge0$ gives
+$12p-3\le(f+g)^2-3(f+1-g)^2$. We have proved the existence of
+nonnegative integers $f\le\beta$, $g\le\gamma$ satisfying
+\[
+                  \boxed{6p+f^2+g^2+3f\le4fg+3g.}            \tag{2}
+\]
+\src{Interface.full\_rows, cover\_rows, envelope. \quad PlanePair.realize.}
+
+
+\newpage
+\titleline{2 \quad Constructing a patch for every feasible pair}
+Conversely, let $f,g$ be any nonnegative integers satisfying (2). We construct
+a patch with $T\ge p-f$ and $S\le p+g$. This turns the row estimate into
+an exact characterization.
+
+\subhead{Tighten the losses.}
+Maximizing the right side of $6p\le4fg+3g-f^2-g^2-3f$ first over integer
+$g$ and then, separately, over integer $f$, gives
+\[
+          2p\le f(f+1),\qquad 2p\le g(g-1).
+\]
+For example, the maximum in $g$ is $3f(f+1)+2$, and both $2p$ and
+$f(f+1)$ are integers. Thus $f\ge1$, $g\ge2$. If $g>2f$, replace $g$
+by $2f$. If $f>2g-3$, replace $f$ by $2g-3$. The displayed bounds ensure
+that (2) still holds. We now have $g\le2f$ and $f+3\le2g$.
+
+\subhead{Cut two corners.}
+Put $k=f+g$ after tightening. Choose
+\[
+ a=\floor{(k+1)/3},\quad b=\floor{(k+2)/3},\quad
+ d=a+b-g,\quad c=a+b-f-1.
+\]
+Take the integer points $0\le x<a$, $0\le y<b$ with
+$d\le x+y\le a+b-c-2$. The two removed triangles have sizes
+$\binom{d+1}2,\binom{c+1}2$. Indeed $0\le d<\min(a,b)$,
+$0\le c\le\min(a,b)$ and $c+d+2\le a+b$. Substituting the three
+residues of $k$ modulo three into (2) gives
+\[
+             N=ab-d(d+1)/2-c(c+1)/2\ \ge\ p.
+\]
+The full anchors include the analogous crop with parameters
+$(a-1,b-1,d,\max(c-1,0))$. The support, shifted by $(1,1)$, fits in
+$(a+1,b+1,d+1,c)$. Counting gives $T\ge N-f$ and $S\le N+g$.
+
+\subhead{Trim to size.}
+Repeatedly delete a site maximizing $2x+y$. It is the rightmost corner
+of at most one full anchored triangle and cannot occupy either other
+position in a full triangle. Its own anchor disappears from the support.
+Both desired inequalities survive each deletion.
+
+\begin{center}
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=1.06,line cap=round]
+\coordinate (pt0) at (1.000000,1.732051);
+\coordinate (pt1) at (1.500000,2.598076);
+\coordinate (pt2) at (1.500000,0.866025);
+\coordinate (pt3) at (2.000000,1.732051);
+\coordinate (pt4) at (2.500000,2.598076);
+\coordinate (pt5) at (2.000000,0.000000);
+\coordinate (pt6) at (2.500000,0.866025);
+\coordinate (pt7) at (3.000000,1.732051);
+\coordinate (pt8) at (3.000000,0.000000);
+\coordinate (pt9) at (3.500000,0.866025);
+\coordinate (pt10) at (1.000000,1.154701);
+\coordinate (pt11) at (1.500000,2.020726);
+\coordinate (pt12) at (2.000000,1.154701);
+\coordinate (pt13) at (2.500000,2.020726);
+\coordinate (pt14) at (2.500000,0.288675);
+\coordinate (pt15) at (3.000000,1.154701);
+\draw[ink!66,line width=1.05pt] (pt1) -- (pt0);
+\draw[ink!66,line width=1.05pt] (pt2) -- (pt0);
+\draw[ink!66,line width=1.05pt] (pt3) -- (pt0);
+\draw[ink!66,line width=1.05pt] (pt3) -- (pt1);
+\draw[ink!66,line width=1.05pt] (pt3) -- (pt2);
+\draw[ink!66,line width=1.05pt] (pt4) -- (pt1);
+\draw[ink!66,line width=1.05pt] (pt4) -- (pt3);
+\draw[ink!66,line width=1.05pt] (pt5) -- (pt2);
+\draw[ink!66,line width=1.05pt] (pt6) -- (pt2);
+\draw[ink!66,line width=1.05pt] (pt6) -- (pt3);
+\draw[ink!66,line width=1.05pt] (pt6) -- (pt5);
+\draw[ink!66,line width=1.05pt] (pt7) -- (pt3);
+\draw[ink!66,line width=1.05pt] (pt7) -- (pt4);
+\draw[ink!66,line width=1.05pt] (pt7) -- (pt6);
+\draw[ink!66,line width=1.05pt] (pt8) -- (pt5);
+\draw[ink!66,line width=1.05pt] (pt8) -- (pt6);
+\draw[ink!66,line width=1.05pt] (pt9) -- (pt6);
+\draw[ink!66,line width=1.05pt] (pt9) -- (pt7);
+\draw[ink!66,line width=1.05pt] (pt9) -- (pt8);
+\draw[warm!95,dashed,line width=.85pt] (pt10) -- (pt0);
+\draw[warm!95,dashed,line width=.85pt] (pt10) -- (pt2);
+\draw[warm!95,dashed,line width=.85pt] (pt11) -- (pt0);
+\draw[warm!95,dashed,line width=.85pt] (pt11) -- (pt1);
+\draw[warm!95,dashed,line width=.85pt] (pt11) -- (pt3);
+\draw[warm!95,dashed,line width=.85pt] (pt12) -- (pt2);
+\draw[warm!95,dashed,line width=.85pt] (pt12) -- (pt3);
+\draw[warm!95,dashed,line width=.85pt] (pt12) -- (pt6);
+\draw[warm!95,dashed,line width=.85pt] (pt13) -- (pt3);
+\draw[warm!95,dashed,line width=.85pt] (pt13) -- (pt4);
+\draw[warm!95,dashed,line width=.85pt] (pt13) -- (pt7);
+\draw[warm!95,dashed,line width=.85pt] (pt14) -- (pt5);
+\draw[warm!95,dashed,line width=.85pt] (pt14) -- (pt6);
+\draw[warm!95,dashed,line width=.85pt] (pt14) -- (pt8);
+\draw[warm!95,dashed,line width=.85pt] (pt15) -- (pt6);
+\draw[warm!95,dashed,line width=.85pt] (pt15) -- (pt7);
+\draw[warm!95,dashed,line width=.85pt] (pt15) -- (pt9);
+\filldraw[fill=ink,draw=white,line width=.6pt] (pt0) circle [radius=4.8pt];
+\filldraw[fill=ink,draw=white,line width=.6pt] (pt1) circle [radius=4.8pt];
+\filldraw[fill=ink,draw=white,line width=.6pt] (pt2) circle [radius=4.8pt];
+\filldraw[fill=ink,draw=white,line width=.6pt] (pt3) circle [radius=4.8pt];
+\filldraw[fill=ink,draw=white,line width=.6pt] (pt4) circle [radius=4.8pt];
+\filldraw[fill=ink,draw=white,line width=.6pt] (pt5) circle [radius=4.8pt];
+\filldraw[fill=ink,draw=white,line width=.6pt] (pt6) circle [radius=4.8pt];
+\filldraw[fill=ink,draw=white,line width=.6pt] (pt7) circle [radius=4.8pt];
+\filldraw[fill=ink,draw=white,line width=.6pt] (pt8) circle [radius=4.8pt];
+\filldraw[fill=ink,draw=white,line width=.6pt] (pt9) circle [radius=4.8pt];
+\filldraw[fill=warm,draw=white,line width=.6pt] (pt10) circle [radius=3.45pt];
+\filldraw[fill=warm,draw=white,line width=.6pt] (pt11) circle [radius=3.45pt];
+\filldraw[fill=warm,draw=white,line width=.6pt] (pt12) circle [radius=3.45pt];
+\filldraw[fill=warm,draw=white,line width=.6pt] (pt13) circle [radius=3.45pt];
+\filldraw[fill=warm,draw=white,line width=.6pt] (pt14) circle [radius=3.45pt];
+\filldraw[fill=warm,draw=white,line width=.6pt] (pt15) circle [radius=3.45pt];
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.61\linewidth}
+\textbf{\color{ink}Ten lower sites and six anchors.}
+Here $f=5,\ g=6$ and $(a,b,d,c)=(4,4,2,2)$. Five anchors have
+three neighbors. The sixth has two. The lattice optimum is
+$19+17=36$. The angle bound alone permits 37.
+\end{minipage}
+\end{center}
+\src{Interface.tighten, shape, shave\_to, optimum.}
+
+\newpage
+\titleline{3 \quad An integer decision in two tests}
+By the counts and construction, a charge of at least $t$ is possible on
+the lattice exactly when (2) and the following four constraints hold for
+some integers $f,g\ge0$.
+\[
+ \begin{aligned}
+ t+f+g&\le3p+3q,& t+f+g&\le6p,\\
+ t+2f+g&\le4p+2q,& t+f+2g&\le5p+q.
+ \end{aligned}                                                   \tag{3}
+\]
+Take $0\le t<\min(3p+3q,6p)$. Larger $t$ is impossible by (2)--(3).
+With $m$ as on page 1, set
+\[
+ \begin{aligned}
+ R&=\min(8p+4q+2,10p+2q)-(2t+1),\\
+ B_*&=\min\big(3p+3q-t,\ 6p-t,\ \floor{(9p+3q-2t)/3}\big),\\
+ D(k)&= k^2+3-12p-3\max(3k-R,0)^2.
+ \end{aligned}
+\]
+\subhead{Decision rule.}
+Reject if $m>B_*$. Otherwise accept if and only if
+\[
+ \boxed{D(m)\ge0\quad\text{or}\quad
+ D\big(\max(m,\min(B_*,\floor{(9R+13)/26}))\big)\ge0.}
+\]
+
+\subhead{Why it works.}
+For $k=f+g$, (2) becomes $12p+3(f+1-g)^2\le k^2+3$.
+Condition (3) forces $k\le B_*$ and caps $f,g$ by
+$F=4p+2q-t-k$ and $G=5p+q-t-k$. These caps imply
+$|f+1-g|\ge\max(3k-R,0)$.
+Conversely take $m\le k\le B_*$ with $D(k)\ge0$. The two caps are
+nonnegative and $F+G\ge k$. Choose
+\[
+               f=\max(k-G,\min(\floor{k/2},F)),\qquad g=k-f.
+\]
+When a cap forces the split away from the balanced choice it gives
+$|f+1-g|=3k-R$. For the balanced split this modulus is zero or one.
+In the latter case $k$ is even, so $12p\le k^2+3$ implies $12p\le k^2$
+by divisibility by four. Thus (2) always holds.
+
+If $D(m)<0$, then $3m>R$. Throughout the remaining interval,
+$D(k)=-26k^2+18Rk+3-12p-3R^2$. The nearest integer to $9R/26$,
+clipped to that interval, maximizes it. Binary search in $t$ now
+determines $L(p,q)$ using $O(\log(p+1))$ such decisions.
+
+\subhead{The second test matters.}
+At $(p,q,t)=(102,106,564)$ we get $m=35$, $R=103$, $B_*=36$.
+Here $D(35)=-8$ but $D(36)=0$.
+The split $f=20$, $g=16$ realizes $270+294=564$ contacts.
+At $t=565$ the only candidate is $35$ and $D(35)=-44$.
+\src{Interface.optimum, pair\_of\_test, two\_tests.}
+
+
+\newpage
+\titleline{4 \quad Angle bounds for two arbitrary layers}
+Let $n$ be defined for $q$ as $m$ was for $p$. We prove
+\[
+ \begin{gathered}
+ e+m\le 3p,\qquad r\le 3\min(p,q),\qquad 3r\le6q+e,\\
+ 3r+n\le6p+3q,\qquad 2r+\max(m,n)\le 3p+3q.                 
+ \end{gathered}\tag{4}
+\]
+These bounds only use separation within each layer. In particular, a
+closer projected pair between layers would earn no contact and would
+not invalidate the upper bound.
+
+\subhead{An auxiliary graph.}
+Join two sites of $P$ if both see the same $y\in Q$ at distance
+$1/\sqrt3$. A site has at most three neighbors in the opposite layer.
+Any three form a unit equilateral triangle by the chord bound. Also
+no pair can share two centers. The two possible centers for a pair
+at distance $l\ge1$ would be only $\sqrt{4/3-l^2}<1$ apart.
+
+Consider two graph edges leaving the origin, with unit directions $a,b$.
+If they use the same center, the angle is $60^\circ$. Otherwise let $y,z$
+be the two centers relative to the origin. We have $2a\cdot y\ge1$,
+$2b\cdot z\ge1$. Expanding
+\[
+       \norm{a+b-3(y+z)}^2+3\norm{a-b-(y-z)}^2\ge0
+\]
+gives $\norm{a-b}^2\ge 3\norm{y-z}^2-2\ge1$. Thus the angle is at
+least $60^\circ$, even though the edges need not have equal lengths.
+
+\subhead{Counting edges by directions.}
+The sector proof of Harborth's bound applies to any graph with this angle
+condition. Take three generic linear projections with normals $120^\circ$
+apart. Orient each edge to increase two projections, and group it by
+the remaining projection. In each group there is at most one incoming
+and one outgoing edge at each vertex. For group $i$, order sites by
+increasing one and decreasing the other of the two projections, in cyclic
+order. Each chain in this order meets each directed path at most once.
+Thus its rank takes at most $p-e_i$ values for $e_i$ edges in the group.
+The triples of ranks are pairwise incomparable, since projection differences
+have both signs. The box antichain bound gives
+$12p\le(\sum_i(p-e_i))^2+3$. This proves the $3p-m$ edge bound for
+both the auxiliary graph and the ordinary unit contacts.
+
+An opposite site of degree $d$ supplies $\binom d2\ge2d-3$ distinct
+auxiliary edges, and at least $3d-6$ ordinary edges. Sum these estimates
+in both directions to obtain (4).
+
+\subhead{Exact unrestricted maximum.}
+Outside the two ranges specified on page 8, the maximum is
+\[
+ 3p-m+\min\left(3p,3q,\floor{\frac{6p+3q-n}{3}},
+                      \floor{\frac{3p+3q-\max(m,n)}2}\right).     \tag{5}
+\]
+Indeed (4) gives this upper bound, and page 8 explains why test one
+realizes it there.
+\src{PlanePair.separated\_rays, angular, caps, sharp\_real, equal\_layers.}
+
+\newpage
+\titleline{5 \quad When every lower site has three contacts}
+Assume $r=3p$. Every $x\in P$ is the center of a unit equilateral triangle
+in $Q$. Write $a,b,c$ for its three offsets. They have squared lengths
+$1/3$, sum to zero and have pairwise dot products $-1/6$.
+
+\begin{center}
+\begin{minipage}{.45\linewidth}\centering
+\begin{tikzpicture}[scale=2.05,line join=round]
+\coordinate (x) at (0,0);
+\coordinate (z) at (1,0);
+\coordinate (y) at (.5,.288675);
+\coordinate (a) at (-.5,.288675);
+\coordinate (b) at (0,-.57735);
+\coordinate (c) at (1,-.57735);
+\coordinate (d) at (1.5,.288675);
+\filldraw[draw=accent!60,fill=accent!6] (a)--(y)--(b)--cycle;
+\filldraw[draw=accent!60,fill=accent!6] (y)--(c)--(d)--cycle;
+\draw[ink,thick] (x)--(z);
+\foreach \p in {a,b,y} \draw[warm,dashed] (x)--(\p);
+\foreach \p in {c,d,y} \draw[warm,dashed] (z)--(\p);
+\foreach \p in {a,b,c,d,y} \fill[warm] (\p) circle[radius=2.1pt];
+\foreach \p in {x,z} \fill[ink] (\p) circle[radius=2.7pt] node[below right] {$\p$};
+\node[above] at (y) {$y$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.52\linewidth}
+\textbf{\color{ink}Alignment propagates.}
+Lower sites $x,z$ at distance one share an upper site $y$. The
+triangles at the two centers must have the same three offsets, up to
+permutation. This fixes their orientation and relative displacement.
+\end{minipage}
+\end{center}
+
+\subhead{Why there is a shared neighbor.}
+For any $u$ with $\norm u\le1$ at least one offset is strictly closer
+than one to $u$. Otherwise $u\cdot a\le(\norm u^2-2/3)/2\le1/6$,
+and similarly for $b,c$. Since the three products sum to zero, all are
+at least $-1/3$. But
+\[
+            (u\cdot a)^2+(u\cdot b)^2+(u\cdot c)^2=\norm u^2/2 .
+\]
+This gives $\norm u^2\le2/3$. Then all three products are nonpositive,
+hence zero, forcing $u=0$, a contradiction. Apply this argument to the
+three offsets at $z$ and $u=x-z$. A point of $Q$ at distance less than one from $x$
+must belong to the three neighbors at $x$, by the same argument and
+separation in $Q$.
+
+\subhead{One coordinate system.}
+For this common $y$, the two vectors $y-x,y-z$ have dot product
+$-1/6$. Given the first vector, the only two possibilities for the second
+are the other offsets at $x$. A shared offset determines the entire triple.
+Every unit step within $P$ thus moves by a difference of two offsets.
+In a connected component all sites belong to the grid with basis $a-b,a-c$.
+All the required upper sites are shifted by $a$. If all of $P$ fits in
+one such grid with those offsets, we can retain the contacts and pad
+the upper layer to size $q$.
+
+\subhead{Three exposed sites.}
+A farthest point $y$ of $Q$ from any origin $o$ has at most one neighbor
+in $P$. Indeed the two sides leaving $y$ in a contacting triangle both
+point strictly into the half-plane facing $o$. Their bisector makes an
+angle strictly less than $60^\circ$ with $o-y$. Two such centers would be
+less than one apart. The set $Q$ contains a nondegenerate triangle, so at
+least three distinct sites can be exposed in this way. Delete three of them
+and use $2r+m\le3(p+q)$ on the rest. This gives
+\[
+                           3(q-p)\ge m+3.                         \tag{6}
+\]
+\src{PlanePair.propagate, chart\_fit, far\_leaf, leaves, saturated.}
+
+
+\newpage
+\titleline{6 \quad Combining differently oriented components}
+Suppose still that $r=3p$. The alignment argument alone leaves a difficulty.
+Different components may share upper sites, so counting their upper layers
+separately can exceed $q$. We instead bound how many sites must remain
+available to the other component.
+
+\subhead{A numerical form of the goal.}
+Set $d=q-p$, $h=3p-e$. Thus $U=6p-h$ and $h\ge m$.
+By page 4, $U\le L(p,q)$ is equivalent to finding an integer $k\ge0$ with
+\[
+ \begin{split}
+    k&\le h,\qquad 3k\le 2h+3d,\\
+    12p+3\max(3k-2h-2d+1,0)^2 &\le k^2+3.                       
+ \end{split}\tag{7}
+\]
+We use induction on $p$. If page 6 already gave one grid we are done.
+Otherwise split $P$ into two nonempty groups with no unit edge between
+them, for instance one compatible grid and its complement. Write
+$a,b$ for their sizes and $i,j$ for their individual losses $3a-e_a,3b-e_b$.
+Exchange the groups if necessary so that $i\ge j$. We have
+\[
+ p=a+b,\qquad h=i+j,\qquad j\ge3,\qquad
+ 12a\le i^2+3,\quad 12b\le j^2+3.
+\]
+Keep all $a+s$ upper sites that touch the first group. Every unit edge
+of the second group shares an upper site. That site cannot also touch
+the first group, as the three lower neighbors would form a unit triangle
+across the split. Each remaining upper site supports at most three edges.
+Consequently $3b-j\le3(q-a-s)$, or
+\[
+                              3s\le3d+j.                         \tag{8}
+\]
+
+\subhead{Absorbing the smaller loss.}
+Induction supplies an integer $k$ satisfying (7) for $(a,s,i)$ in place of
+$(p,d,h)$. In particular $k\ge3$ and $12a\le k^2+3$, so $m\le k+j$.
+First try $m$ in (7) for the whole pair. The linear constraints follow
+from (6). On failure, $3m-2h-2d+1\ge2$ by parity as on page 4.
+Using (6) again gives $7m\ge6h+9$.
+
+This forces $i>5j$. Indeed $(6h+2)^2\le49(m-1)^2$
+and $(m-1)^2<12p-3\le i^2+j^2+3$ imply $72ij<13(i^2+j^2)$
+since $h\ge6$. This is impossible for $j\le i\le5j$.
+It follows from $m\le k+j$ and $7m\ge6h+9$ that $k\ge4j$.
+
+Now take $k'=k+\floor{j/3}$. Inequality (8) gives the two linear bounds
+and ensures that the positive part in (7) cannot increase. The gain
+$(k')^2-k^2\ge2k\floor{j/3}\ge j^2+3\ge12b$
+uses $5\floor{j/3}\ge j$ for $j\ge3$. Thus $k'$ works for the whole
+pair, which completes the induction.
+\src{Interface.lift\_front. \quad PlanePair.reserve, split\_sat, saturated\_comparison.}
+
+\newpage
+\titleline{7 \quad The outstanding comparison}
+Let $t$ be the charge of an arbitrary real pair. The upper bounds (4)
+give $m\le B_*$. A failure of $D(m)\ge0$ forces $3m-R\ge2$ by
+parity. Substituting $e\le3p-m$, the two degree caps and
+$2r\le3p+3q-\max(m,n)$ leaves only
+\[
+ \boxed{\ p,q\ge4,\qquad
+ \begin{array}{c}
+ q+3\le p<q+\floor{m/2}\\[-1pt]
+ \text{or}\\[-1pt]
+ p+2\le q<p+\ceil{m/2}.
+ \end{array}\ }                                                 \tag{9}
+\]
+Here are details of the small exceptions in the arithmetic. When $q=p+1$,
+failure forces $n\le m$ and $3m-R\le2$. Then $12p+12\le m^2+3$,
+a contradiction. When $p\le3$, use $m\le6$ and, if $q\ge4$, $n\ge7$
+together with $3r+n\le6p+3q$. When $q\le3$ and $p\ge7$, the choice
+$2p-5$ is an admissible bound on $m$, excluding the first interval.
+The remaining $p\le6,\ q\le3$ are immediate by substitution.
+Applying this same argument to the bounds defining (5) proves its
+attainment outside (9).
+
+\subhead{A smallest counterexample.}
+Minimize $p+q$ and maximize $t$ at these sizes. The objective has only
+finitely many integer values. The following observations further restrict
+the search.
+
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\topsep}{2pt}
+\item The sum of the charges of \emph{any} two real pairs with sizes
+adding to $(p,q)$ and both lower sizes positive, plus two, is strictly
+less than $t$. Otherwise replace each by a lattice pair and join them.
+For the join one translates the second patch just outside the forbidden
+differences of the lower patches. The lattice gluing lemma guarantees
+two contacts when the total lower size is at least three, allowing
+rearrangement if needed. Upper overlaps can be filled out with fresh sites.
+\item Every pair of sizes $(p,q-1)$ has charge strictly below $t$ even
+after adding one if $z^2<2p+z$ for $z=\max(q-1-p,0)$.
+Indeed (1) shows in this case that the existing upper sites cannot
+cover all occupied anchors.
+\item By pages 6--7 such a counterexample must have $r<3p$.
+\end{itemize}
+
+\subhead{What remains.}
+Prove that the second test on page 4 succeeds for such pairs when
+$D(m)<0$. No assertion of a full solution to the cluster problem follows.
+
+\src{LayerComparison.reduced, PlanePair.necessary, Interface.extend.}
+\smallskip\par
+{\footnotesize
+The \href{https://lefttosolve.com/chemistry/p/truncated-octahedron-clusters-most-contacts}{project problem}
+was formalized by vmancier from C. Strachan,
+\href{https://arxiv.org/abs/2609.31331}{arXiv:2609.31331}, Conjecture 2.
+We use \href{https://github.com/lefttosolve2/open-math-agents/pull/376177}{drdedge's layer reduction}
+and ramp sums. The sector proof adapts
+\href{https://github.com/lefttosolve2/open-math-agents/pull/17353}{minimumnz's Harborth formalization}.
+See \texttt{Layers.lean} for source revisions, proofs and axiom checks.}
+\end{document}
+

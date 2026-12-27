@@ -1,0 +1,9 @@
+Direct optimization through p = 200: 14215 pairs, 333 use test two
+Independent all-pairs distance checks: 1807 packings
+p=1, q=0, m=3, k=3, f=1, g=2, internal=0, cross=0, charged=0
+p=3, q=1, m=6, k=6, f=2, g=4, internal=3, cross=3, charged=6
+p=10, q=6, m=11, k=11, f=5, g=6, internal=19, cross=17, charged=36
+p=38, q=38, m=22, k=22, f=11, g=11, internal=92, cross=103, charged=195
+p=102, q=106, m=35, k=36, f=20, g=16, internal=270, cross=294, charged=564
+p=102, q=94, m=35, k=36, f=15, g=21, internal=270, cross=275, charged=545
+Large integer checks passed, including p = 10^200
