@@ -1,0 +1,29 @@
+one centre
+sectors length sign centres_or_spoke_tips_left
+J 6 + a
+K 6 + b
+L 6 + e
+JK 10 + none
+JL 10 + none
+KL 10 + none
+JKL 12 - c
+disjoint sector pairs []
+
+two adjacent centres
+sectors length sign centres_or_spoke_tips_left
+D 6 + Aa
+L 6 + ABd
+R 6 + abc
+U 6 + Bb
+DL 10 + A
+DR 10 + a
+DU 10 + none
+LU 10 + B
+RU 10 + b
+DLR 14 + none
+DLU 12 - c
+DRU 12 - d
+LRU 14 + none
+DLRU 14 + cd
+disjoint sector pairs ['LR']
+

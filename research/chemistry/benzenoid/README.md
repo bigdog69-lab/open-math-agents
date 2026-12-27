@@ -1,5 +1,7 @@
 # Zero magnetic flux and signed cycle covers of benzenoids
 
+**Infinite family.** The [separate two-edge argument](sectors/README.md) covers any number of isolated interior vertices and adjacent pairs, including a 45-cell graph that cannot satisfy the pairing criterion.
+
 [Project question](https://lefttosolve.com/chemistry/p/benzenoid-zero-flux-minimises-huckel-energy) · [Lean implication](SignedCovers.lean) · [Project submission](https://github.com/lefttosolve2/open-math-agents/pull/380794) · [Cover counts](verified.txt) · [Obstruction](obstruction.txt)
 
 A magnetic phase on a bond changes the complex argument of the corresponding entry of the Hückel matrix. The question asks whether a benzenoid can lower its energy below the value with all phases zero. Equivalently, can changing the phases increase the sum of the absolute eigenvalues?

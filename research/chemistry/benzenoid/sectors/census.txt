@@ -1,0 +1,14 @@
+comb 45 vertices 167 moved 152 total 3560277720871922951642538 signed 2128884521479895756723114
+positive 2844581121175909354182826 four_times_negative 2862786398784054389838848
+file no_interior isolated_only includes_pairs beyond_pairs
+order1.txt 1 0 0 0
+order2.txt 1 0 0 0
+order3.txt 2 1 0 0
+order4.txt 5 1 1 0
+order5.txt 12 7 2 1
+order6.txt 36 28 11 6
+order7.txt 118 135 48 30
+order8.txt 411 611 248 165
+order9.txt 1489 2886 1234 896
+order10.txt 5572 13383 6278 4853
+order11.txt 21115 62497 31666 25951

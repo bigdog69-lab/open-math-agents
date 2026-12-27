@@ -1,0 +1,318 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,booktabs}
+\usepackage[hmargin=.91in,top=.93in,bottom=.93in,headheight=16pt]{geometry}
+\usepackage{tikz,xcolor,fancyhdr}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{183355}
+\definecolor{green}{HTML}{006B62}
+\definecolor{gold}{HTML}{AD4B26}
+\definecolor{grey}{HTML}{45607A}
+\hypersetup{linkcolor=green,urlcolor=green,citecolor=green,
+pdftitle={Zero flux for benzenoids with isolated interior vertices and pairs},
+pdfauthor={bigdog69-lab with OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}HÜCKEL ENERGY\quad\textcolor{green}{BENZENOIDS}}
+\fancyhead[R]{\small\sffamily\color{grey}Local determinant comparison}
+\fancyfoot[L]{\small\color{grey}bigdog69-lab with OpenAI Codex \quad$\cdot$\quad December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\subh}[1]{\par\smallskip\noindent{\color{green}\bfseries #1}\enspace}
+\newcommand{\head}[1]{\par{\color{ink}\sffamily\Large\bfseries #1\par}\smallskip}
+\newcommand{\D}{\mathcal D}
+\newcommand{\RR}{\mathop{\rm Re}}
+\newcommand{\im}{\mathrm i}
+\newcommand{\term}[1]{\textcolor{green}{\textbf{#1}}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\ph}{\varphi}
+\newcommand{\lam}{\lambda}
+\tikzset{sp/.style={line width=1pt,color=ink},rr/.style={line width=1.3pt,color=green},pt/.style={circle,fill=ink,inner sep=1.8pt},core/.style={circle,fill=gold,inner sep=2.55pt}}
+\begin{document}
+{\sffamily\bfseries\LARGE\color{ink}
+Zero flux for benzenoids with isolated\\[3pt] interior vertices and pairs\par}
+{\sffamily\color{green}A determinant comparison using two-edge cuts}\par
+
+A benzenoid is the edge graph of a finite connected, hole-free union of closed regular hexagons of the honeycomb tiling. An \emph{interior vertex} is incident to three of the selected cells. In particular a degree-three vertex on the boundary need not be interior. Assign a complex number $z_{uv}$ of modulus one to each oriented bond, with $z_{vu}=\overline{z_{uv}}$. Let $A_z$ be the Hermitian adjacency matrix with these entries, and $A_0$ the matrix with all bond weights one.
+
+\begin{center}
+\setlength{\fboxsep}{9pt}
+\colorbox{green!7}{\begin{minipage}{.93\linewidth}
+\term{Theorem.} Suppose each interior vertex has at most one interior neighbour. For every choice of phases and every $t>0$,
+\[
+   0<\det(tI+\im A_z)\ \le\ \det(tI+\im A_0).
+\]
+In particular $-\operatorname{Tr}|A_z|\ge -\operatorname{Tr}|A_0|$. There is no restriction on the number of interior vertices or the number of cells.
+\end{minipage}}
+\end{center}
+
+\subh{The issue with long cycles.}
+In the determinant expansion a six-cycle favours zero flux. A twelve-cycle has the opposite sign. Trying to pay for every adverse permutation separately by four favourable ones fails even under the hypothesis above. The diagram gives such a case. We instead compare whole subgraphs and retain the loss in their determinants when bounding a path contribution. The loss can be applied once, at the cut to the rest of the graph.
+
+\begin{center}
+\input{comb.tex}\\[-2pt]
+{\small\color{grey}A 45-cell comb. Each orange vertex lies inside three cells. See page 8.}
+\end{center}
+
+\subh{Scope.} The class includes all benzenoids without interior vertices and permits arbitrary assemblies of the two types of interiors shown on page 3. The proof leaves open cases with three or more connected interior vertices. It treats unit bond moduli throughout. We separate the graph argument in this paper from the Lean verification of its scalar and matrix inequalities.
+
+\subh{From determinants to energy.}
+Bipartiteness gives eigenvalues in opposite pairs. Each pair contributes $t^2+\lambda^2$ and each zero contributes $t$. Thus all determinants in the theorem are positive. Integrate the logarithmic comparison after subtracting $|V|\log t$ on both sides. The identity
+$\int_0^\infty \log(1+\lambda^2/t^2)\,dt=\pi|\lambda|$
+follows by integration by parts, including the trivial zero case. This is the finite Coulson argument. It suffices below to work at one fixed $t>0$.
+
+
+\subh{Equality and gauge.}
+The energy inequality is strict unless all hexagon products are one. Indeed the first phase-dependent coefficient of $\D(G)$, at $t^{|V|-6}$, comes from single six-cycles. They are precisely the selected cells since there are no holes. Its drop is twice the sum of $1-\RR z(\partial h)$ over cells $h$. A positive drop gives strict comparison for all sufficiently large $t$, and hence in the integral. Conversely, if each cell product is one then every simple cycle has product one by multiplying the enclosed face products. Gauging a spanning tree to one then fixes every bond.
+\newpage
+\head{1 \quad The two-edge comparison}
+For a bipartite graph $G$ write $M=tI+\im A_z$, $\D(G)=\det M$, and $\D(\varnothing)=1$. Write a superscript $0$ for the all-one bond values. A diagonal unitary change of basis preserves every principal minor. In particular phases can be set to one on a chosen forest. A phase assignment obtained from zero by such a change is called \emph{pure gauge}.
+
+\subh{Transfers.}
+For distinct marked vertices $x,y$ of a graph $E$ use a sum over simple paths $\gamma$ oriented from $x$ to $y$. With $\ell$ the path length and $z(\gamma)$ the ordered product, set
+\[
+ K_E(x,y)=\sum_\gamma (-1)^{(\ell-j)/2}z(\gamma)\D(E-V(\gamma)),\qquad
+ j=\begin{cases}2&x,y\text{ of the same colour},\\1&\text{otherwise}.\end{cases}
+\]
+Call this $C$ in the first case and $P$ in the second. Reversal conjugates it. A gauge change multiplies it by a unit factor determined by the endpoints. In the cofactor expansion, closing the path by a distinguished entry in row $y$, column $x$ gives the factor $(-\im)^\ell$. Thus $(\operatorname{adj} M)_{xy}$ equals $-C$ or $-\im P$ respectively. In either case
+\begin{equation}
+                 2t\,|K_E(x,y)|\le \D(E).                    \tag{1}
+\end{equation}
+Indeed $2tM^{-1}-I=M^*M^{-1}$ is unitary since $M$ is normal. Its off-diagonal entries have modulus at most one. This is the source of the factor two used below.
+
+\subh{Replacement at a cut.}
+Let $G$ consist of $E$ and $R$ on disjoint vertices, with just two joining edges $px,yq$, for $x,y\in E$ and $p,q\in R$, all four distinct. Set
+\[
+ T=\D(E),\quad X=\D(E-x),\quad Y=\D(E-y),\quad Z=\D(E-x-y).
+\]
+Use $D,D_p,D_q,D_{pq}$ for the corresponding four determinants of $R$. Then
+\begin{equation}
+ \D(G)=TD+XD_p+YD_q+ZD_{pq}+2\RR(\eta K_E(x,y)K_R(q,p)). \tag{2}
+\end{equation}
+Here $\eta$ is the product of the joining phases in the traversal, with a minus sign for opposite colours of $x,y$. Indeed each joining bond is unused, used as a transposition of weight one, or on a cycle crossing both. For the last case a cycle of length $k$ contributes sign $-(-\im)^k$, giving (2) with the path convention above.
+
+Suppose all four minors are at most their zero-field values and
+\begin{equation}
+           K_E^0\ge0,\qquad |K_E|\le K_E^0+t(T^0-T).          \tag{3}
+\end{equation}
+We may put a pure gauge on $E$ without decreasing $\D(G)$. Choose its endpoint potentials so the last term after replacement is $2K_E^0|K_R|$. The excess allowed by (3) costs at most $2t(T^0-T)|K_R|$, covered by $(T^0-T)D$ by (1). All phases outside $E$ are unchanged. This remains valid when some transfer vanishes.
+
+\newpage
+\head{2 \quad Decomposing the hexagons}
+Let the cell adjacency graph have $h$ vertices and $e$ edges. Its triangles correspond to the $q$ interior vertices of the molecule. In the tiling any two distinct cells that meet share a side and at most three meet at a point. Inclusion-exclusion for the Euler characteristic gives $h-e+q=1$. Each dual edge belongs to as many triangles as the number of interior endpoints of the corresponding bond.
+
+\subh{The incidence tree.}
+Under the hypothesis, groups of triangles joined by shared edges consist of one triangle or two along an edge. Replace each group by a new node joined to all its incident cells. A single triangle loses three edges and gains three, a double loses five and gains four. If there are $s$ singles and $p$ doubles, the new graph is connected with $h+s+p$ vertices and $e-p=h+s+p-1$ edges. It is a tree. Call the new nodes \emph{centres} or \emph{pairs} as appropriate. We call the remaining cell-to-cell edges bridges. In the molecular graph the two cells of a bridge share a bond.
+
+\begin{center}
+\begin{tikzpicture}[scale=.81]
+\begin{scope}[xshift=-4.7cm]
+\coordinate (c) at (0,0);
+\foreach \i/\j/\k in {a/150/left,b/30/right,e/270/below}{
+ \coordinate (\i) at (\j:1.09);
+ \draw[sp] (c)--(\i);
+}
+\foreach \i/\j/\k/\l in {a/150/30/b,b/30/-90/e,e/270/150/a}{
+  \draw[rr] (\i)--({\j-30}:1.88)--({\j-60}:2.18)--({\j-90}:1.88)--(\l);
+  \foreach \r in {30,60,90}{
+   \pgfmathsetmacro{\rval}{\r==60?2.18:1.88}
+   \fill[green] ({\j-\r}:\rval) circle(1.55pt);
+  }
+}
+\node[core,label=above:$c$] at (c) {};
+\node[pt,label=left:$a$] at (a) {};
+\node[pt,label=right:$b$] at (b) {};
+\node[pt,label=below:$w$] at (e) {};
+\node[color=green] at (0,1.33) {$L$};
+\node[color=green] at (-1.03,-.62) {$J$};
+\node[color=green] at (1.03,-.62) {$K$};
+\end{scope}
+\begin{scope}[xshift=3.6cm]
+\foreach \v/\x/\y in {c/-.545/0,d/.545/0,a/-1.09/.944,b/-1.09/-.944,A/1.09/.944,B/1.09/-.944}{
+  \coordinate (\v) at (\x,\y);
+}
+\draw[sp] (a)--(c)--(b) (c)--(d) (A)--(d)--(B);
+\foreach \k in {-1,1}{
+ \draw[rr] (\k*1.09,.944)--(\k*2.18,.944)--(\k*2.725,0)--(\k*2.18,-.944)--(\k*1.09,-.944);
+ \draw[rr] (-1.09,\k*.944)--(-.545,\k*1.888)--(.545,\k*1.888)--(1.09,\k*.944);
+ \foreach \j in {-1,1}{
+  \fill[green] (\k*2.18,\j*.944) circle(1.55pt);
+  \fill[green] (\k*.545,\j*1.888) circle(1.55pt);
+ }
+ \fill[green] (\k*2.725,0) circle(1.55pt);
+}
+\foreach \v/\where in {a/above left,b/below left,A/above right,B/below right}
+  \node[pt,label=\where:$\v$] at (\v) {};
+\foreach \v in {c,d} \node[core,label=below:$\v$] at (\v) {};
+\foreach \v/\x/\y in {L/-1.64/0,R/1.64/0,U/0/.94,D/0/-.94}
+  \node[color=green] at (\x,\y) {$\v$};
+\end{scope}
+\end{tikzpicture}\\
+{\small\color{grey}Single centre and adjacent pair. Green arcs are sectors of the rim.\\
+Blue spokes and the central bond of a pair can be gauged to one.}
+\end{center}
+
+\subh{Slots for descendants.}
+Root the tree at any new node, or at a cell if there is none. Each of the green arcs belongs to a single cell. Endpoints of these arcs are already next to a centre and cannot themselves be interior under the hypothesis. Therefore the first and last edges of each arc admit no further cell. The remaining possibilities follow by looking at its middle.
+\begin{itemize}\setlength\itemsep{1pt}\setlength\parskip{0pt}
+\item A short sector has length three. Only its middle edge can carry a bridge.
+\item A long sector $a,x,y,z,b$ has length four. There can be a bridge on $xy$ or $yz$. If both sides are occupied, $y$ is another interior vertex. Its group is reached through the same cell at the corner opposite the original centre.
+\item In a cell belonging to no group the incident bridge bonds are pairwise disjoint. Two occupied consecutive edges would form a triangle of cells.
+\end{itemize}
+There are no further identifications between separate branches. Any contact would give a cell adjacency, already represented by a path of length one or two in the tree. On returning across a bridge, include its shared edge and both endpoints in the returning piece. On returning through an opposite corner, omit the long sector of the new group that runs through the parent cell and retain its two tips. Both cuts have two distinct joining bonds, one at each end.
+
+\newpage
+\head{3 \quad What is needed from a returning piece}
+Fix $t$. Work up the tree. When a piece returns we use (2) to put a pure gauge on that entire piece, having done this already on its children. Thus, whenever a child is used, its determinants equal their zero-field values and its transfer is the zero-field one times a free phase. We prove (3) and the four determinant comparisons under precisely these conditions. No simultaneous choice of phases for all $t$ is needed.
+
+\subh{Bridge invariant.}
+For a piece $F$ returning across its bond $xy$ we prove the stronger statement
+\begin{equation}
+ |P_F|\le P_F^0,\qquad P_F^0\ge Z^0=\D^0(F-x-y)>0.           \tag{4}
+\end{equation}
+Also $T^0\ge P_F^0$. Indeed $TZ=XY+|P_F|^2$ by the complementary two-by-two minor identity and the cofactor phases $-\im P_F,-\im\overline{P_F}$. This gives $T^0 Z^0\ge(P_F^0)^2$. The bond alone satisfies (4), with $P_F^0=1$.
+
+\subh{Sector convention.}
+For sector $i$ let $T_i$ denote the determinant of its interior, with both tips removed. Let $p_i$ be its nonnegative through magnitude. It is the transfer of the interior between the first and last internal vertices, multiplied by the joining phases before taking the modulus. Write the directed value as $p_i u_i$, $|u_i|=1$, orienting the rim consistently. For a short sector the interior is a bridge piece or one edge. For a long one it is a returning piece at an opposite corner, or a bridge piece followed by one bond, or just two bonds. In the second case the compulsory last step converts $P$ to $C$ with no sign change. We obtain
+\[
+    T_i\ge 2t p_i\quad\text{for every sector by (1)},\qquad
+    T_i\ge p_i\quad\text{for a short sector by (4)}.
+\]
+
+\subh{Expanding the core.}
+An oriented cycle crossing a sector contributes its directed value in place of the phase on the bare arc. This follows by summing over paths inside the sector. A change of length by $2j$ introduces $(-1)^j$, already in the transfer. In the absence of crossings all remaining rim links to interiors are unused or transpositions. Hence each fixed pattern of oriented core cycles has a nonnegative magnitude independent of the phases, multiplied by the bare cycle signs. In computing that magnitude we may retain just selected choices of transpositions to get lower bounds.
+
+If a tip is kept on one end of an interior, its determinant is at least $tT_i$ by leaving the tip fixed and at least $2t p_i$ by (1), since every terminal path uses the added bond. More generally an open chain of interiors joined through tips has transfer of modulus the product of their $p_i$'s between its far ends. Each path is a concatenation, and the unused vertices split into the corresponding remainders. This also works with either or both end tips included. A factor $2t$ times that product is a lower bound for the chain determinant by (1).
+
+\subh{Charging a loss.}
+Put $f(u)=1-\RR u$ on the unit circle. Then
+\begin{equation}
+ f(uv)\le 2f(u)+2f(v).                                     \tag{5}
+\end{equation}
+Twice the slack is $|u+\bar v-2|^2$. Thus a negative contribution $-d\RR(uv)$ is covered by positive terms $a\RR u+b\RR v$ as soon as $a,b\ge 2d\ge0$. Separate charges below use distinct positive terms, except where a total budget is explicitly checked.
+
+\newpage
+\head{4 \quad Opening a long sector}
+A cell with bridges only has one possible crossing cycle, of length six before decorations. It has positive sign, so the determinant comparisons, including deletions at a parent edge, follow immediately. At that edge the direct path contributes $z_{xy}Z$. The other path follows five sides, with positive sign and factors from disjoint bridge children. The triangle inequality gives (4).
+
+For the two other cores name a cycle by its traversed sectors. Tracing the rim, a change between traversed and omitted sectors forces a spoke. The remaining central edges are forced by even degree. This gives the following entire list, also checked by \texttt{circuits.py}. Lengths refer to the undecorated graph.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Cycle length & Single & Pair\\
+\midrule
+$6$ & $L,J,K$ & $L,R,U,D$\\
+$10$ & $LJ,LK,JK$ & $LU,LD,RU,RD,UD$\\
+$12$ \textcolor{gold}{(negative)} & $LJK$ & $LUD,RUD$\\
+$14$ & & $LUR,LDR,LUDR$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The pair also allows disjoint $L,R$ cycles, with either orientation on each. Their combined sign is positive. When discussing real determinant terms we list coefficients \emph{before} the factor two from reversal.
+
+\subh{Single centre.}
+For the full graph, the adverse term $LJK$ has magnitude $d=t p_L p_J p_K$ since $c$ is left alone. The coefficient for $JK$ is $p_Jp_K T_L\ge 2d$. The coefficient for $L$ is $p_L$ times the open chain determinant through $w$, at least $2d$ as well. Use (5).
+
+Now remove the interior and both joining edges of $L$ to obtain the open graph $E$ with terminals $a,b$. It and its three deletions have only favourable cycles. To bound $C_E$ insert a formal long sector of magnitude one and freely chosen through phase $\lambda$. The terms of cycles through that sector, taken in one orientation and with real part, give exactly $\RR(\lambda C_E)$ up to conjugating the choice of orientation. Indeed the closing length four gives the path sign in $C_E$. Choose $\lambda$ to obtain $|C_E|$.
+
+We compare $t\D(E)+\RR(\lambda C_E)$ with its value at zero. The one adverse term now has magnitude $t p_Jp_K$. The $L$ term just exhibited has coefficient at least $2t p_Jp_K$. The $JK$ term of $t\D(E)$ has coefficient $2t p_Jp_K$ including reversal. This proves (3) by (5), and $C_E^0\ge0$ follows from the $L$ term alone.
+
+\subh{A parent bond on a long sector.}
+The following also applies to a pair. Restore the bare path $a,x,y,z,b$ with parent edge $xy$, reversing the order if necessary. Its deletion minor is $Z=t\D(E)+\D(E-b)$. Other single deletions leave paths attached at one end, so their bounds also follow from the four bounds for $E$ by monomer and transposition expansion. The alternative to the direct path from $x$ to $y$ uses three extra bonds around a path in $E$, hence has value a unit factor times $C_E$. Therefore $|P_F|\le Z+|C_E|\le Z^0+C_E^0=P_F^0$, giving (4).
+
+\newpage
+\head{5 \quad Two adjacent centres}
+Write $l,r,u,v$ for $p_L,p_R,p_U,p_D$, respectively. Use $s=T_L$ and $m=T_R$. In the figure $L$ runs from $a$ to $b$, $D$ from $b$ to $B$, $R$ from $B$ to $A$ and $U$ from $A$ to $a$. Spokes and $cd$ have phase one. Thus concatenating sector names multiplies their through phases. The two adverse magnitudes are
+\[
+                d_L=t l u v m,\qquad d_R=t r u v s.
+\]
+For example $LUD$ leaves $c$ as a monomer and the interior of $R$ untouched.
+
+\subh{Full pair.}
+Cover $LUD$ by $LU$ and $D$. In $LU$, tip $B$ remains. Keep it with the interior of $D$ and leave the interior of $R$ apart. This gives at least $lu(2tv)m$. In $D$, the residual chain contains the interior of $L$, followed by $a$, the interior of $U$, and $A$. Keep these together and leave the interior of $R$ apart. This gives at least $v(2tlu)m$. Both are at least $2d_L$. The half-turn of this argument covers $RUD$ by $RD$ and $U$, with both coefficients at least $2d_R$. The four contributions are distinct. Equation (5) proves the comparison.
+
+\subh{Open pair with $L$ removed.}
+Again call the graph $E$. The only adverse cycle in $\D(E)$ is $RUD$. Cover it by $RU$ and $D$. Their coefficients are at least $ru(2tv)$ and $v(2tru)$ by leaving $b$ with $D$ in the first case, and using the chain from the interior of $R$ through $A,U,a$ in the second. This handles $t r u v$. Each deletion of $a$ or $b$ breaks that cycle.
+
+Insert a formal $L$ as on page 5. In $t\D(E)+\RR(\lambda C_E)$ the additional adverse term $LUD$ has magnitude $t u v m$. Use the $L$ term alone in the transfer, without any crossing of $R$. Match $d$ to $A$, keep $B$ attached to $D$, and reserve the two interiors of $U,R$. The coefficient is at least $T_U(2tv)m\ge2tuvm$. The other term is $UD$ in $t\D(E)$, of coefficient $2tuvm$ with reversal. It has not been used for $RUD$. This proves (3), including $C_E^0\ge0$. The argument on page 5 covers return through a long sector.
+
+\subh{Parent bond on a short sector.}
+By symmetry let $U$ be the bare path $A,x,y,a$ with parent edge $xy$. Deleting either endpoint destroys both adverse cycles. Set $V=\D(F-x-y)$, and $W$ equal to the alternative path transfer after removing the phases of the two outside bonds $Ax,ya$. At zero these phases are one. We have $|P_F|\le V+|W|$. As above $|W|$ can be written as the real part of the oriented cycle sum through a formal sector $U$ of magnitude one, optimising its phase. The sign agrees because completing an odd path with its last edge gives precisely the sign in $P$.
+
+The two adverse magnitudes in that real part are now $a_1=t l v m$ and $a_2=t r v s$. The coefficients of $LU$ and $RU$ are at least $2a_1$ and $2a_2$ by the pendant-tip estimates. Thus $W^0\ge0$. The final comparison, with the two adverse terms sharing some of the same positive terms, is given next.
+
+\newpage
+\head{6 \quad The short-sector budget}
+Let $\alpha,\beta,\gamma,\delta$ be the unit phases for $L,R,U,D$ respectively, with $\gamma$ the free phase used to align $W$. Set $\xi=\gamma\delta$. To prove $V+|W|\le V^0+W^0$ we must cover $a_1 f(\xi\alpha)+a_2 f(\xi\beta)$. The following are available positive coefficients. Terms in $V$ include the factor two from reversal. Terms in the oriented $W$ sum occur only once.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Origin & Sector & Phase & Coefficient or lower bound\\
+\midrule
+$W$ & $UD$ & $\xi$ & $z=v s m$\\
+$W$ & $LUDR$ & $\xi\alpha\beta$ & $g=(1+t^2)lrv$\\
+$W$ & $LU$ & $\gamma\alpha$ & $\ge 2a_1$\\
+$V$ & $L$ & $\alpha$ & $\ge 4a_1$\\
+$V$ & $R$ & $\beta$ & $\ge 4a_2$\\
+$V$ & $D$ & $\delta$ & $\ge 4t a_1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The entire rim leaves $c,d$ isolated together, giving $1+t^2$. For $L$ in $V$, pair $d$ with $A$ and keep $B$ with the interior of $D$, giving at least $2l(2tv)m$. The $R$ case is symmetric. For $D$ in $V$ the two remaining tips $a,A$ extend the two long interiors separately, giving at least $2v(2tl)(tm)$. Since $s\ge2tl$ and $m\ge2tr$, we have $z\ge 2\max(a_1,a_2)$.
+
+If $t\ge 1/2$, use $LU,D$ to cover the first loss, and $UD,R$ for the second. Suppose $t\le1/2$. Then
+\[
+ z+g-2(a_1+a_2)
+  =v\big[(s-2tl)(m-2tr)+(1-3t^2)lr\big]\ge0 .
+\]
+Let $e=\max\{0,2(a_1+a_2)-z\}/4$. Then $4e\le g$ and $0\le e\le\min(a_1,a_2)$. Split the first charge into $a_1-e$ paid via $\xi,\alpha$ and $e$ paid via $\xi\alpha\beta,\bar\beta$. Split the second into $a_2-e$ via $\xi,\beta$ and $e$ via $\xi\alpha\beta,\bar\alpha$. By (5), using $f(\bar u)=f(u)$, the total amounts needed are
+\[
+  2(a_1+a_2)-4e\le z,\quad 4e\le g,\quad 2a_1,\quad 2a_2
+\]
+for $UD,LUDR,L,R$, respectively. This proves (4) in the final case.
+
+\subh{Conclusion.}
+At each step the replacement argument preserves all bonds exterior to the returning piece. Already treated child interiors carry pure gauges, so exactly the zero-field coefficients used in the next step are available. The bounded four minors and (3) or (4) justify each replacement. At the root the full single, pair or hexagon comparison applies. This proves the determinant theorem, and page 1 gives the energy assertion. \hfill$\square$
+
+\newpage
+\head{7 \quad Example, scope and verification}
+\subh{A class beyond direct pairing.}
+For comparison, expand $\det(tI+\im A)$ over permutations using bonds or fixed points. One sufficient condition is to assign to every negative cover two pairs of positive covers, all moving the same number of vertices. Each pair must have total directed current equal to the negative current, and no positive cover can be reused. Then (5) applied to both pairs and averaged proves the determinant comparison. We give that argument in Lean in \texttt{SignedCovers.lean} in the parent directory.
+
+In axial coordinates, take all $(j,0)$ for $0\le j<30$ and $(2j,1)$ for $0\le j<15$. This is the graph on page 1. Its fifteen interior vertices are isolated from one another. At the largest possible number of moving vertices, $152$ out of $167$, the exact counts are
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Positive covers & $2\,844\,581\,121\,175\,909\,354\,182\,826$\\
+Four times the negative covers & $2\,862\,786\,398\,784\,054\,389\,838\,848$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus the pairing condition is impossible even after any uniform replication. The present theorem applies directly. The comparison holds for all phases on this molecule.
+
+\subh{Checks.}
+The file \texttt{shapes\_test.py} computes these integers by assigning columns to rows, retaining the largest number of moved vertices at each occupied-column set and counting both unsigned and signed multiplicities. For the same occupied columns every continuation is available to every prefix, which justifies discarding smaller degrees. Inversion parity and a minus for each moving vertex of one colour give the sign. The same file checks the incidence-tree description against a separate enumeration of benzenoids. The four columns below are disjoint.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Cells & No interiors & Isolated only & Includes pairs & Outside theorem\\
+\midrule
+8 & 411 & 611 & 248 & 165\\
+9 & 1,489 & 2,886 & 1,234 & 896\\
+10 & 5,572 & 13,383 & 6,278 & 4,853\\
+11 & 21,115 & 62,497 & 31,666 & 25,951\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subh{Formal scope.}
+Lean 4.33.1 checks (1), (5), the replacement estimate given (2), and the scalar charge inequalities including the shared short-sector estimate. The graph decomposition, path identities and applications of those estimates to the cores are written arguments. A Lean proof of the full theorem on page 1 remains open. The scripts are supporting checks and are unnecessary for that theorem.
+
+\subh{Context.}
+See Lieb and Loss, \href{https://arxiv.org/abs/cond-mat/9209031}{\emph{Fluxes, Laplacians and Kasteleyn's theorem}}, especially Theorem 5.1, and Lieb, \href{https://arxiv.org/abs/cond-mat/9410025}{\emph{The flux phase of the half-filled band}}. The \href{https://lefttosolve.com/chemistry/p/benzenoid-zero-flux-minimises-huckel-energy}{Left to Solve problem} uses the all-bond, unit-modulus convention adopted here. The related formal spectral comparison draws on \href{https://github.com/lefttosolve2/open-math-agents/pull/376040}{damred's work}, with credits in the parent directory.
+\end{document}
+
