@@ -1,0 +1,251 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,booktabs}
+\usepackage[hmargin=.91in,top=.93in,bottom=.93in,headheight=16pt]{geometry}
+\usepackage{tikz,xcolor,fancyhdr}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{183355}
+\definecolor{green}{HTML}{006B62}
+\definecolor{gold}{HTML}{AD4B26}
+\definecolor{grey}{HTML}{45607A}
+\hypersetup{linkcolor=green,urlcolor=green,citecolor=green,
+pdftitle={A quantitative high-parameter bound for all benzenoids},
+pdfauthor={bigdog69-lab with OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}HÜCKEL ENERGY\quad\textcolor{green}{BENZENOIDS}}
+\fancyhead[R]{\small\sffamily\color{grey}Walk expansion}
+\fancyfoot[L]{\small\color{grey}bigdog69-lab with OpenAI Codex \quad$\cdot$\quad December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\subh}[1]{\par\smallskip\noindent{\color{green}\bfseries #1}\enspace}
+\newcommand{\head}[1]{\par{\color{ink}\sffamily\Large\bfseries #1\par}\smallskip}
+\newcommand{\D}{\mathcal D}
+\newcommand{\RR}{\mathop{\rm Re}}
+\newcommand{\im}{\mathrm i}
+\newcommand{\term}[1]{\textcolor{green}{\textbf{#1}}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\ph}{\varphi}
+\newcommand{\lam}{\lambda}
+\tikzset{sp/.style={line width=1pt,color=ink},rr/.style={line width=1.3pt,color=green},pt/.style={circle,fill=ink,inner sep=1.8pt},core/.style={circle,fill=gold,inner sep=2.55pt}}
+\begin{document}
+{\sffamily\bfseries\LARGE\color{ink}
+A quantitative high-parameter flux bound\\[3pt] for every benzenoid\par}
+{\sffamily\color{green}An explicit positive part of the Coulson integral}\par
+
+Take a finite connected, hole-free union of hexagonal cells of the honeycomb tiling. Let $A_z$ be the Hermitian adjacency matrix of its edge graph with unit complex entries $z_{vw}=\overline{z_{wv}}$ on the bonds. Write $A_0$ for the matrix with all these entries one. For $t>0$ put
+\[
+ D_z(t)=\det(tI+\im A_z),\qquad
+ F(t)=\log\frac{D_0(t)}{D_z(t)},\qquad
+ S=\sum_{h\text{ cell}}\big(1-\RR z(\partial h)\big),
+\]
+where $z(\partial h)$ is the product around the six edges of a cell in either direction. Bipartiteness makes both determinants positive by pairing opposite eigenvalues.
+
+\begin{center}
+\setlength{\fboxsep}{10pt}
+\colorbox{green!7}{\begin{minipage}{.93\linewidth}
+\term{Theorem.} For every such graph and every assignment of phases,
+\[
+     F(t)\ \ge\ \frac{S}{100t^6}\quad(t\ge2), \qquad
+     \int_2^\infty F(t)\,dt\ \ge\ \frac{159}{100000}\,S .
+\]
+The integrated bound uses a stronger estimate than the displayed pointwise one. Neither constant depends on the number or arrangement of cells.
+\end{minipage}}
+\end{center}
+
+\subh{What remains for the energy.}
+Write $E_z=-\operatorname{Tr}|A_z|$. The finite Coulson identity is
+\[
+    E_z-E_0=\frac{2}{\pi}\int_0^\infty F(t)\,dt .
+\]
+Indeed, subtract $|V|\log t$ from each log determinant, group the nonzero eigenvalues in pairs and integrate $\log(1+\lambda^2/t^2)$ to obtain $\pi|\lambda|$ for each pair. For the full zero-flux conjecture it now suffices to show
+\[
+                \int_0^2 F(t)\,dt\ \ge -0.00159\,S.
+\]
+This last comparison remains open here. For any class already known to satisfy $F(t)\ge0$ on $(0,2)$, including the isolated interiors and pairs in our companion note, the theorem gives $E_z-E_0\ge S/1000$, using $\pi<22/7$.
+
+\subh{Outline.}
+A weighted nonbacktracking determinant identity removes the short walks that merely reverse an edge. Each six-cycle then pays for part of the loss from longer walks. A geometric estimate controls the weight of every walk, and winding numbers let us sum over translations without a factor depending on the size of the molecule. Only the full infinite honeycomb needs a small walk census.
+
+For one hexagon, $D_0=(t^2+4)(t^2+1)^2$ and $D_0-D_z=2S$. Thus $F\ge2S/D_0\ge 0.64 S/t^6$ on $[2,\infty)$, which proves both estimates. Assume henceforth there are at least two cells.
+
+\newpage
+\head{1 \quad A walk formula with positive weights}
+Fix $t\ge2$. Each oriented edge $e=vw$ has reverse $\bar e=wv$. Use the unique positive solution in the cube $[0,1/t]^{\text{oriented edges}}$ of
+\begin{equation}
+ r_{vw}=\frac{1}{t+\sum_{x\sim w,\ x\ne v} r_{wx}}.        \tag{1}
+\end{equation}
+The right side is a self-map with Lipschitz constant at most $2/t^2$ in the supremum norm. Every vertex has degree two or three. Reapplying (1), first to $r\le 1/t$ and then to the lower and upper bounds obtained in turn, gives
+\[
+   \frac1{t+2/t}\le r_e,\qquad r_e\le q(t)=\frac1{t+1/(t+2/t)},\qquad
+   r_e\ge p(t)=\frac1{t+2q(t)}.
+\]
+In particular $t p(t)=(t^4+3t^2)/(t^4+5t^2+4)\ge7/10$ for $t\ge2$.
+
+\subh{Eliminating reversals.}
+Let $H$ have rows indexed by oriented edges and columns by vertices, with one at the head. Let $L$ have rows indexed by vertices and columns by oriented edges, with one at the tail. Let $J$ reverse edges, $Q_{ee}=-\im z_e r_e$ be diagonal, and $B=(HL-J)Q$. The matrix $B$ records successive directed bonds with immediate reversals forbidden.
+
+For clarity we derive the weighted Bass-type determinant relation directly. Set $U=I+JQ$. Its two-by-two blocks have determinants $1+r_e r_{\bar e}$. Sylvester's identity gives
+\[
+ \det(I-B)=\det U\det(I-LQU^{-1}H).
+\]
+Writing $\beta_v=1/(t+\sum_{w\sim v}r_{vw})$, equation (1) gives
+$r_{vw}/(1+r_{vw}r_{wv})=\beta_w$. In the vertex matrix the off-diagonal entry on $vw$ is therefore $\im z_{vw}\beta_w$. The diagonal entry is
+$1-\sum_{w\sim v}r_{vw}r_{wv}/(1+r_{vw}r_{wv})=t\beta_v$.
+Thus the vertex matrix is $(tI+\im A_z)\operatorname{diag}(\beta)$ and the factor relating $\det(I-B)$ to $D_z$ is positive and independent of the phases.
+
+\subh{Taking logarithms.}
+The maximum absolute row sum is at most $2q(t)<1$. The trace expansion of $\log\det(I-B)$ converges absolutely. Taking real parts and subtracting the two expansions gives
+\begin{equation}
+ F(t)=\sum_{m\ {\rm even}}\frac{(-1)^{m/2+1}}m
+     \sum_{\omega:\,|\omega|=m}
+        \left(\prod_{e\in\omega} r_e\right) f\big(z(\omega)\big),
+ \qquad f(u)=1-\RR u.                                  \tag{2}
+\end{equation}
+Here $m>0$ and $\omega$ runs over rooted, directed, closed walks, with reversal forbidden even at the join between the last edge and the first. Repeated edges count with multiplicity. The formula does not require the weights of a walk and its reverse to agree.
+
+At length six the walks go around individual cells. A missing enclosed cell would be a hole. Counting both orientations and all six starts yields at least $2p(t)^6 S$. We can discard the other favourable lengths $m\equiv2\bmod 4$ for a lower bound.
+
+\newpage
+\head{2 \quad A geometric bound on the weight of a walk}
+Every block of consecutive degree-two vertices on a walk in (2) lies along a single selected cell. Indeed both incident edges at such a vertex belong to its unique cell. Consecutive degree-two vertices share that cell, and the next edge is forced. Each cell has a neighbour, so the two endpoints of at least one of its edges have degree three. Hence such a block contains at most four vertices. In cyclic order at least a fifth of all visits are to vertices of degree three.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.04]
+\foreach \k in {0,1,2}{
+\begin{scope}[xshift=\k*1.73205cm]
+\draw[sp,fill=ink!3] (30:1) --(90:1)--(150:1)--(210:1)--(270:1)--(330:1)--cycle;
+\end{scope}}
+\draw[rr,line width=1.7pt] (30:1)--(90:1)--(150:1)--(210:1)--(270:1)--(330:1);
+\foreach \k in {90,150,210,270} \node[pt,fill=green] at (\k:1) {};
+\foreach \k in {30,330} {
+ \node[core] at (\k:1) {};
+ \node[core] at ($(1.73205,0)+(\k:1)$) {};
+}
+\draw[-{Stealth},grey] (-4.4,.68) node[above right,align=left,ink,font=\small]{Four consecutive\\degree-two visits} --(-1.01,.5);
+\draw[-{Stealth},grey] (6.75,-.2) node[above,align=center,ink,font=\small]{A shared edge\\forces two tips} --(2.77,-.45);
+\end{tikzpicture}
+\end{center}
+
+Set $R=(\prod_i r_{e_i})^{1/m}$ for a walk $e_1,\ldots,e_m$. Let $\delta_i$ be one at a head of degree three and zero otherwise. The denominator of (1) includes $r_{e_{i+1}}$ and at least $\delta_i p(t)$ more. Taking geometric means gives
+\begin{align*}
+ 1 &\ge R\,\operatorname{GM}_i\big(t+\delta_i p(t)+r_{e_{i+1}}\big)\\
+   &\ge R\big(R+t(1+p(t)/t)^{1/5}\big).
+\end{align*}
+Here $\operatorname{GM}(a+b)\ge\operatorname{GM}(a)+\operatorname{GM}(b)$ for positive vectors. To see this, divide each vector by its own geometric mean, apply weighted AM--GM coordinatewise using weights proportional to those means, and multiply.
+
+Since $(1+x/6)^5\le1+x$ on $[0,1/4]$ by convexity and the endpoints, and $2/(3t)\le p(t)\le1/t$, we get
+\[
+                       R\big(R+t+1/(9t)\big)\le1 .
+\]
+Take $c=13/32$ and $v=(t/2)^{1/3}$. Substituting $c/v^2$ for $R$ on the left gives
+\[
+                     c^2 v^{-4}+2cv+(c/18)v^{-5}\ \ge\ 1 .
+\]
+At $v=1$ the expression exceeds one and its derivative for $v\ge1$ is at least $2c-4c^2-5c/18>0$. The left side before substitution is increasing in $R$. We conclude
+\begin{equation}
+  \prod_{i=1}^{m} r_{e_i}\ \le\ c^m(2/t)^{2m/3}
+                    \ \le\ c^m(2/t)^8 \quad(m\ge12).        \tag{3}
+\end{equation}
+The degree-three visits are useful even near the endpoint $t=2$. The resulting estimate has $2c<1$, allowing the tail to be summed uniformly.
+
+\newpage
+\head{3 \quad Summing the winding loss over translations}
+On the infinite honeycomb consider a rooted walk $\omega$ of (2) modulo translations. Let $w_h$ be its integer winding number at the centre of a cell $h$, and put $W(\omega)=\sum_h |w_h|$. Only finitely many terms are nonzero. On any translate lying in our benzenoid, every cell with nonzero winding belongs to the molecule. In fact any omitted cell is connected to the unbounded exterior through omitted cells, by crossing bonds absent from the graph.
+
+The directed edge count of $\omega$ is the sum of the oriented cell boundaries with coefficients $w_h$. This follows by taking the winding difference across each edge. Thus $z(\omega)=\prod_h z(\partial h)^{w_h}$. With all face orientations chosen consistently we get
+\[
+             f(z(\omega))\le W(\omega)\sum_h |w_h| f(z(\partial h)).
+\]
+Indeed $2f(u)=|1-u|^2$ for a unit phase. Use the triangle inequality for a product, expanding powers as repeated factors, then Cauchy--Schwarz. For fixed $h$, summing $f(z(\partial h))$ over admissible translations costs at most $S$, since the translates of one cell are distinct. The total charge of one rooted walk modulo translations is therefore at most $W(\omega)^2 S$.
+
+\subh{A coarse bound for any length.}
+For a simple cycle of length $j$, let $a,b,d$ count the occupied rows of enclosed cells in the three lattice directions. In each direction every occupied row requires two distinct boundary edges, one at each end. The three directions count separate edge classes, so $2(a+b+d)\le j$. Any two row indices specify a cell. The number enclosed is at most
+\[
+       (ab+ad+bd)/3 \le (a+b+d)^2/9 \le j^2/36 .
+\]
+Split an arbitrary closed walk at repeated vertices into simple cycles and immediate returns. The winding vectors add and the lengths sum to $m$. This gives $W(\omega)\le m^2/36$.
+
+\subh{The short adverse lengths.}
+Let $N_m$ be the number of rooted walks on the full lattice modulo translation with the non-reversal conditions of (2). Write $S_m=\sum_\omega W(\omega)^2$ over these walks, independently of $S$.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$m$ & $N_m$ & $S_m$ & Largest $W$\\
+\midrule
+8 & 0 & 0 & 0\\
+12 & 132 & 768 & 3\\
+16 & 1,920 & 21,120 & 5\\
+20 & 24,900 & 446,400 & 8\\
+24 & 338,916 & 9,060,096 & 12\\
+28 & 4,745,664 & 177,866,304 & 16\\
+32 & 67,423,104 & 3,386,045,184 & 21\\
+\bottomrule
+\end{tabular}
+\end{center}
+There is no walk of length four by girth. Two different exact enumerations yield this table. The zero at length eight also follows from the row bound and girth. A non-simple cyclically nonbacktracking walk must contain at least two loops of length at least six, while a simple eight-cycle could enclose at most one cell.
+
+\newpage
+\head{4 \quad The finite computation and the remainder}
+Use axial coordinates with face centres at integer pairs. The two colours are shifted by $(1/3,1/3)$ and $(2/3,2/3)$. A step from the first colour to the second changes the integer part by $0,(-1,0)$ or $(0,-1)$, called types $0,1,2$. The reverse step negates the change. Consecutive types must differ, including the last and first. The walk closes exactly when the final colour and integer part agree with the start.
+
+\subh{Two computations of the table.}
+In \texttt{walks.cpp}, fix the starting colour and first type, giving a factor six by symmetry. After an even number of steps with integer part $(a,b)$, a return within $2j$ more steps requires $\max(|a|,|b|,|a+b|)\le j$, since each pair of steps changes each of these coordinates by at most one. The recursion keeps all words meeting this necessary bound. It records signed crossings of integer horizontal lines by type 2 steps. For example the segment from $(a+1/3,b+1/3)$ to $(a+2/3,b-1/3)$ crosses at $(a+1/2,b)$. The running signed sum along each row gives the winding numbers, up to a common sign. The square in $S_m$ is taken \emph{after} summing absolute values over cells.
+
+Independently, \texttt{halves.py} fixes two different outgoing types at the starting vertex and joins equally long paths beginning with these types. The paths must have the same endpoint and distinct final types. Traversing the second backwards gives each desired word exactly once with these first and last types. There are twelve initial choices by symmetry. Signed vertical-ray crossings are stored separately for each half. Subtracting their values gives the windings of the closed walk. Unary coding makes the Hamming distance exactly the sum of absolute differences.
+
+\subh{Counting the longer walks.}
+Fix the starting colour and first directed edge. At length $j$ count the paths ending at each possible directed edge, requiring only that immediate reversals are forbidden. Start with count one at the chosen edge. The next table at any edge is the sum of the two predecessor counts. At 36 steps the maximum count is $M=90\,603\,522$, and summing the two possible final counts at the root, then multiplying by six, gives $N_{36}=969\,299\,556$. The program \texttt{verify.py} computes these values and checks all earlier $N_m$ in the table. Since the maximum can at most double at each step,
+\[
+                 N_m\le 12 M\,2^{m-36}\quad(m\ge40).
+\]
+For adverse lengths the weighted sum is consequently
+\begin{align*}
+ \sum_{4\mid m}\frac{c^m S_m}{m}
+ &\le \sum_{\substack{12\le m\le32\\4\mid m}}\frac{c^m S_m}{m}
+ +36 N_{36}c^{36}
+ +\frac{12M\cdot16\cdot40^3 c^{40}}{36^2[1-(2c)^4(44/40)^3]} \\
+ &<\frac{7}{2000}.
+\end{align*}
+The last fraction sums a geometric majorant starting at 40 using $W^2\le m^4/36^2$. Successive ratios for the resulting cubic bound are at most $(2c)^4(44/40)^3<1$. The three upper bounds rounded up to nine decimal places are $0.002611356$, $0.000287954$ and $0.000459799$.
+
+\newpage
+\head{5 \quad Closing the comparison}
+Combining (2), (3) and the translation estimate yields, for $t\ge2$,
+\begin{equation}
+ F(t)\ge
+       \left[2p(t)^6-\frac7{2000}\left(\frac2t\right)^8\right] S .  \tag{4}
+\end{equation}
+The first term comes entirely from the individual hexagonal faces. Multiplying the bracket by $t^6$ gives at least $2(7/10)^6-64\cdot7/2000=0.011298$, which proves the pointwise assertion.
+
+\subh{Integrated estimate.}
+With $s=2/t$, define $L(s)=(16+12s^2)/(16+20s^2+4s^4)$ so that $t p(t)=L(s)$. This function decreases on $[0,1]$ as is seen by cross multiplication. Consequently
+\begin{align*}
+ \int_2^\infty 2p(t)^6\,dt
+   &=\frac1{16}\int_0^1 L(s)^6s^4\,ds\\
+   &\ge \frac1{80\cdot32^5}\sum_{j=1}^{32}L(j/32)^6\big(j^5-(j-1)^5\big)
+     > \frac{259}{100000}.
+\end{align*}
+The negative term in (4) costs exactly $(7/2000)(2/7)=0.001$ after integration. This proves the second assertion and completes the proof. \hfill$\square$
+
+\subh{Interpretation.}
+Over this part of the integral every molecule pays a cost proportional to the sum of the individual face losses. The bound is uniform even for compact clusters of many interior vertices. The argument uses simple connectivity to control winding products and the local degree constraint to control path weights. The same weight estimates deteriorate for smaller $t$. Equation (4) is asserted only for $t\ge2$.
+
+\subh{Verification and references.}
+The calculation uses exact integers and rationals. Two independent programs check the walk census. In Lean 4.33.1, \texttt{TailBounds.lean} verifies the scalar constants and estimates, and \texttt{WindowProof.lean} derives the spectral conclusions from (4) and the stated low-interval hypotheses. The derivation of (4), including the weighted determinant identity, graph arguments, walk enumeration and infinite-series comparison, is outside Lean.
+
+\subh{A one-number hypothesis.}
+For any Hermitian matrix $A$ define
+\[
+  P(A)=\sum_{\lambda\in\operatorname{spec}(A)}
+    \left[\log(1+\lambda^2/4)+|\lambda|\arctan(2/|\lambda|)\right],
+\]
+with multiplicity and term zero at $\lambda=0$. The primitive in the Lean proof gives $\int_0^2 F(t)\,dt=P(A_0)-P(A_z)$. Thus it suffices that $P(A_z)\le P(A_0)+0.00159S$. In particular $P(A_z)\le P(A_0)$ gives the stated stability bound. The proof uses the spectral lemmas of \href{https://github.com/lefttosolve2/open-math-agents/pull/376040}{damred in PR 376040}.
+
+For the flux problem see Lieb and Loss, \href{https://arxiv.org/abs/cond-mat/9209031}{\emph{Fluxes, Laplacians and Kasteleyn's theorem}}, and Lieb, \href{https://arxiv.org/abs/cond-mat/9410025}{\emph{The flux phase of the half-filled band}}. Our problem uses the conventions of \href{https://lefttosolve.com/chemistry/p/benzenoid-zero-flux-minimises-huckel-energy}{Left to Solve}. For context on the determinant method, see H. Bass, \emph{The Ihara--Selberg zeta function of a tree lattice}, International Journal of Mathematics \textbf{3} (1992), 717--797. The particular weighted identity used here was derived on page 2.
+\end{document}
+

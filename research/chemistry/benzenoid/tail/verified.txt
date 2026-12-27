@@ -1,0 +1,9 @@
+36 return count 969299556 maximum endpoint count 90603522
+upper bounds in units of 1e-9
+through 32 2611356
+36 287954
+40 and higher 459799
+total 3359107
+integrated leading term, lower bound in units of 1e-9 2595961
+integral strictly above 159/100000 per unit of face loss
+normalised tail strictly above 1/1000 per unit of face loss

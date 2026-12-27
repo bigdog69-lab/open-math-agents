@@ -1,0 +1,7 @@
+'FluxTail.grid_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FluxTail.lower_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FluxTail.tail_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FluxTail.spectral_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FluxTail.low_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FluxTail.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FluxTail.stability' depends on axioms: [propext, Classical.choice, Quot.sound]

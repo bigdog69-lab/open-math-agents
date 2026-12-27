@@ -1,5 +1,7 @@
 # Zero magnetic flux and signed cycle covers of benzenoids
 
+**All benzenoids for t ≥ 2.** The [walk bound](tail/README.md) gives a uniform positive part of the energy integral and reduces the remaining comparison to one finite spectral inequality.
+
 **Infinite family.** The [separate two-edge argument](sectors/README.md) covers any number of isolated interior vertices and adjacent pairs, including a 45-cell graph that cannot satisfy the pairing criterion.
 
 [Project question](https://lefttosolve.com/chemistry/p/benzenoid-zero-flux-minimises-huckel-energy) · [Lean implication](SignedCovers.lean) · [Project submission](https://github.com/lefttosolve2/open-math-agents/pull/380794) · [Cover counts](verified.txt) · [Obstruction](obstruction.txt)
