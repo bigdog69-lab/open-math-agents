@@ -25,6 +25,9 @@ import Mathlib
 * bilateral lets two rigid parts tilt independently before and after
   a selected joint. six_tilt and six_motion give individual tests for
   any six-edge data set.
+* spin_lift lets a half-turn end in a raised code when all contacts
+  of its planar shadow lie on one side of the pivot. six_spin applies
+  it to a single simple six-edge drawing.
 * No theorem here asserts unrestricted flat-state connectivity.
 
 The final print commands audit the dependencies of the main results.
@@ -4049,6 +4052,566 @@ theorem six_motion {L : Fin 6 → ℝ} {q w : Fin 6 → Bool} (ml : ∀ k, 0 < L
 end
 end ChainLift
 
+/- Axial -/
+namespace ChainLift
+open OMA.S_fixed_angle_chain_flat_state_connected
+open scoped RealInnerProductSpace Matrix Topology
+open Fold
+noncomputable section
+
+def axial (u : E3) (c s : ℝ) : Map3 where
+  toFun v := c • v + s • perp u v + ((1-c)*⟪v,u⟫) • u
+  map_add' v w := by
+    have h : perp u (v+w) = perp u v + perp u w :=
+      congrArg (WithLp.toLp 2) (map_add (crossProduct u.ofLp) v.ofLp w.ofLp)
+    rw [h,inner_add_left,mul_add]
+    module
+  map_smul' a v := by
+    have h : perp u (a • v) = a • perp u v :=
+      congrArg (WithLp.toLp 2) (map_smul (crossProduct u.ofLp) a v.ofLp)
+    rw [h,real_inner_smul_left,RingHom.id_apply]
+    module
+
+lemma perp_orth (u v : E3) : ⟪u,perp u v⟫ = 0 ∧ ⟪v,perp u v⟫ = 0 := by
+  rw [real_dot,real_dot]
+  exact ⟨dot_self_cross _ _,dot_cross_self _ _⟩
+
+lemma axial_axis {u : E3} (h : ‖u‖ = 1) (c s : ℝ) : axial u c s u = u := by
+  have w : perp u u = 0 := congrArg (WithLp.toLp 2) (cross_self _)
+  simp only [axial,LinearMap.coe_mk,AddHom.coe_mk,w,smul_zero,add_zero,real_inner_self_eq_norm_sq,h,
+    one_pow,mul_one]
+  module
+
+lemma axial_unit {u : E3} {c s : ℝ} (h : ‖u‖ = 1) (k : c^2+s^2 = 1) :
+    keeps (axial u c s) := by
+  intro v
+  apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
+  rw [← real_inner_self_eq_norm_sq,← real_inner_self_eq_norm_sq]
+  have a : ⟪u,u⟫ = 1 := by rw [real_inner_self_eq_norm_sq,h,one_pow]
+  have r := (perp_orth u v).1
+  have q := (perp_orth u v).2
+  have r' : ⟪perp u v,u⟫ = 0 := (real_inner_comm _ _).trans r
+  have q' : ⟪perp u v,v⟫ = 0 := (real_inner_comm _ _).trans q
+  simp only [axial,LinearMap.coe_mk,AddHom.coe_mk,inner_add_left,inner_add_right,
+    real_inner_smul_left,real_inner_smul_right,perp_inner,r,q,r',q',a,real_inner_comm v u]
+  linear_combination (⟪v,v⟫ - ⟪v,u⟫^2)*k
+
+def sweep (u : E3) (ε t : ℝ) := axial u (1-2*t^2) (ε*2*t*horizontal t)
+def rateAt (u v : E3) (ε t : ℝ) :=
+  ε*horizontal t*perp u v 2 + t*(⟪v,u⟫*u 2 - v 2)
+
+lemma sweep_zero (u : E3) (ε : ℝ) : sweep u ε 0 = LinearMap.id := by
+  apply LinearMap.ext
+  intro v
+  simp [sweep,axial]
+
+lemma sweep_height (u v : E3) (ε t : ℝ) :
+    sweep u ε t v 2 = v 2 + 2*t*rateAt u v ε t := by
+  simp only [sweep,axial,LinearMap.coe_mk,AddHom.coe_mk,PiLp.add_apply,PiLp.smul_apply,smul_eq_mul,rateAt]
+  ring
+
+lemma sweep_unit {u : E3} {ε t : ℝ} (h : ‖u‖ = 1) (e : ε^2=1) (q : t ∈ unitInterval) :
+    keeps (sweep u ε t) := by
+  have b : horizontal t ^ 2 = 1-t^2 :=
+    Real.sq_sqrt (by nlinarith only [mul_nonneg (sub_nonneg.mpr q.2) (add_nonneg zero_le_one q.1)])
+  apply axial_unit h
+  rw [mul_pow,mul_pow,mul_pow,e,b]
+  ring
+
+lemma sweep_half (u v : E3) (ε : ℝ) :
+    sweep u ε 1 v = (2*⟪v,u⟫) • u - v := by
+  simp only [sweep,axial,LinearMap.coe_mk,AddHom.coe_mk,horizontal,one_pow,sub_self,Real.sqrt_zero,
+    mul_zero]
+  module
+
+lemma perp_z (u v : E3) : perp u v 2 = u 0 * v 1 - u 1 * v 0 := rfl
+
+lemma level_fixed {u v : E3} {ε t : ℝ} (h : ‖u‖ = 1) (e : ε^2 = 1)
+    (a : u 2 = 0) (b : v 2 = 0) (w : 0 < t) (q : t < 1)
+    (k : sweep u ε t v 2 = 0) : sweep u ε t v = v ∧ sweep u ε 1 v = v := by
+  have r : ε ≠ 0 := by intro x;rw [x] at e;norm_num at e
+  have p : horizontal t ≠ 0 := (horizontal_pos (by
+    nlinarith only [mul_pos (sub_pos.mpr q) (add_pos zero_lt_one w)])).ne'
+  have z : perp u v 2 = 0 := by
+    rw [sweep_height,rateAt,a,b,mul_zero,sub_zero,mul_zero,add_zero,zero_add] at k
+    exact (mul_eq_zero.mp ((mul_eq_zero.mp k).resolve_left (mul_ne_zero two_ne_zero w.ne'))).resolve_left
+      (mul_ne_zero r p)
+  have d : perp u v = 0 := by
+    ext i
+    fin_cases i
+    · change u 1*v 2-u 2*v 1=0
+      simp [a,b]
+    · change u 2*v 0-u 0*v 2=0
+      simp [a,b]
+    exact z
+  have s := perp_perp u u v
+  have z' : perp u 0 = 0 := congrArg (WithLp.toLp 2) (map_zero (crossProduct u.ofLp))
+  rw [d,z',real_inner_self_eq_norm_sq,h,one_pow,one_smul,eq_comm,sub_eq_zero] at s
+  have same (x : ℝ) : sweep u ε x v = v := by
+    calc
+      _ = sweep u ε x (⟪u,v⟫ • u) := by rw [s]
+      _ = ⟪u,v⟫ • u := by rw [map_smul,sweep,axial_axis h]
+      _ = v := s
+  exact ⟨same t,same 1⟩
+
+variable {X : Type*} [TopologicalSpace X] {U V : X → E3} {T : X → ℝ}
+
+lemma cont_perp (f : Continuous U) (g : Continuous V) : Continuous (fun t => perp (U t) (V t)) := by
+  have u (i : Fin 3) : Continuous (fun t => U t i) := (PiLp.continuous_apply _ _ i).comp f
+  have v (i : Fin 3) : Continuous (fun t => V t i) := (PiLp.continuous_apply _ _ i).comp g
+  have z : Continuous (fun t => (U t).ofLp ⨯₃ (V t).ofLp) := by
+    apply continuous_pi_iff.mpr
+    intro i
+    fin_cases i
+    · exact ((u 1).mul (v 2)).sub ((u 2).mul (v 1))
+    · exact ((u 2).mul (v 0)).sub ((u 0).mul (v 2))
+    exact ((u 0).mul (v 1)).sub ((u 1).mul (v 0))
+  exact (PiLp.continuous_toLp 2 _).comp z
+
+lemma cont_sweep (f : Continuous U) (g : Continuous V) (d : Continuous T) (ε : ℝ) :
+    Continuous (fun t => sweep (U t) ε (T t) (V t)) := by
+  have w := cont_perp f g
+  simp only [sweep,axial,LinearMap.coe_mk,AddHom.coe_mk,horizontal]
+  fun_prop
+
+lemma cont_rate (f : Continuous U) (g : Continuous V) (d : Continuous T) (ε : ℝ) :
+    Continuous (fun t => rateAt (U t) (V t) ε (T t)) := by
+  have w : Continuous (fun t => perp (U t) (V t) 2) :=
+    (PiLp.continuous_apply _ _ _).comp (cont_perp f g)
+  unfold rateAt horizontal
+  fun_prop
+
+end
+end ChainLift
+
+/- HalfSpin -/
+namespace ChainLift
+open OMA.S_fixed_angle_chain_flat_state_connected
+open scoped RealInnerProductSpace Matrix Topology ComplexConjugate
+open Fold
+noncomputable section
+
+variable {m : ℕ} {l : Fin m → ℝ} {a : ℕ → ℝ} {s r : Fin m → Bool}
+    {i j : Fin m} {x y : ℝ} {v w : Fin (m+1) → E3}
+
+def turnTail (i : Fin m) (s : Fin m → Bool) := fun k => if k < i then s k else !(s k)
+
+def opening (v : Fin (m+1) → E3) (i : Fin m) (u : E3) (ε t : ℝ) :=
+  hinge v i LinearMap.id (sweep u ε t)
+
+lemma reflected_bearing (a : ℕ → ℝ) (s : Fin m → Bool) {k : Fin m} (h : i ≤ k) :
+    let z := bearing (turn a 0 s) i.val
+    bearing (turn a 0 (turnTail i s)) k.val =
+      z*z*conj (bearing (turn a 0 s) k.val) := by
+  let z := bearing (turn a 0 s) i.val
+  have r (n : ℕ) : ∀ w : Fin m, w.val = n → i ≤ w →
+      bearing (turn a 0 (turnTail i s)) w.val = z*z*conj (bearing (turn a 0 s) w.val) := by
+    intro w q d
+    induction n generalizing w with
+    | zero =>
+      rw [show w = i from Fin.ext (by omega)]
+      unfold z
+      rw [same_before (s:=turnTail i s) (r:=s) (fun p e => if_pos e) (le_refl i),
+        mul_assoc,Complex.mul_conj,bearing_unit (feasible_zero a),Complex.ofReal_one,mul_one]
+    | succ n ih =>
+      by_cases b : w = i
+      · subst w
+        unfold z
+        rw [same_before (s:=turnTail i s) (r:=s) (fun p e => if_pos e) (le_refl i),
+          mul_assoc,Complex.mul_conj,bearing_unit (feasible_zero a),Complex.ofReal_one,mul_one]
+      let j : Fin m := ⟨n,by omega⟩
+      have g : i ≤ j := by change i.val ≤ n;omega
+      have f : w.val = j.val+1 := q
+      rw [bearing_link _ f,bearing_link s f,ih j rfl g,map_mul,mul_assoc,turnTail,
+        if_neg (not_lt_of_ge g),twist_conj]
+  exact r k.val k rfl h
+
+lemma reflect_vec {z : ℂ} (w : ℂ) (hz : Complex.normSq z = 1) (ε : ℝ) :
+    sweep (unitVec 0 z) ε 1 (unitVec 0 w) = unitVec 0 (z*z*conj w) := by
+  rw [sweep_half,dot_xyz]
+  rw [Complex.normSq_apply] at hz
+  have h : horizontal 0 = 1 := by simp [horizontal]
+  ext k
+  fin_cases k
+  · change 2*(horizontal 0*w.re*(horizontal 0*z.re)+horizontal 0*w.im*(horizontal 0*z.im)+0*0)*
+      (horizontal 0*z.re)-horizontal 0*w.re = horizontal 0*(z*z*conj w).re
+    simp only [h,Complex.mul_re,Complex.mul_im,Complex.conj_re,Complex.conj_im]
+    linear_combination w.re*hz
+  · change 2*(horizontal 0*w.re*(horizontal 0*z.re)+horizontal 0*w.im*(horizontal 0*z.im)+0*0)*
+      (horizontal 0*z.im)-horizontal 0*w.im = horizontal 0*(z*z*conj w).im
+    simp only [h,Complex.mul_re,Complex.mul_im,Complex.conj_re,Complex.conj_im]
+    linear_combination w.im*hz
+  simp [unitVec]
+
+lemma open_zero (v : Fin (m+1) → E3) (i : Fin m) (u : E3) (ε : ℝ) :
+    opening v i u ε 0 = v := by
+  funext k
+  simp [opening,sweep_zero,hinge,center]
+
+lemma open_half (l : Fin m → ℝ) (a : ℕ → ℝ) (s : Fin m → Bool) (i : Fin m) (ε : ℝ) :
+    opening (draw l a 0 s) i (direction a 0 s i) ε 1 = draw l a 0 (turnTail i s) := by
+  apply same_sides
+  · rw [opening,first_part _ _ (by simp)]
+    simp [center,draw,integral]
+  intro k
+  rw [opening,hinge_step,side,side,step_draw,step_draw,map_smul]
+  by_cases b : k ≤ i
+  · rw [if_pos b,LinearMap.id_apply,direction,direction,
+      same_before (s:=turnTail i s) (r:=s) (fun p h => if_pos h) b]
+  rw [if_neg b]
+  simp only [direction,Pi.zero_apply,reflect_vec _ (bearing_unit (feasible_zero a) s i.val),
+    reflected_bearing a s (lt_of_not_ge b).le]
+
+end
+end ChainLift
+
+/- EdgePoints -/
+namespace ChainLift
+open OMA.S_fixed_angle_chain_flat_state_connected
+open scoped RealInnerProductSpace Matrix Topology
+open Fold
+noncomputable section
+
+variable {m : ℕ} {l : Fin m → ℝ} {a : ℕ → ℝ} {s r : Fin m → Bool}
+    {i j : Fin m} {x y : ℝ} {v w : Fin (m+1) → E3}
+
+variable {ε t : ℝ} {u : E3}
+def pointOn (v : Fin (m+1) → E3) (i : Fin m) (r : unitInterval) :=
+  v i.castSucc + (r:ℝ) • (v i.succ - v i.castSucc)
+
+lemma point_mem (v : Fin (m+1) → E3) (i : Fin m) (r : unitInterval) :
+    pointOn v i r ∈ edge v i := by
+  rw [edge,segment_eq_image']
+  exact ⟨r,r.property,rfl⟩
+
+lemma point_eq {p : E3} (h : p ∈ edge v i) : ∃ r, pointOn v i r = p := by
+  obtain ⟨a,b,c⟩ := on_line h
+  exact ⟨⟨a,b⟩,c⟩
+
+lemma point_cont {X : Type*} [TopologicalSpace X] {V : X → Fin (m+1) → E3}
+    {R : X → unitInterval} (h : Continuous V) (k : Continuous R) (i : Fin m) :
+    Continuous (fun t => pointOn (V t) i (R t)) := by
+  exact (continuous_pi_iff.mp h i.castSucc).add
+    ((continuous_subtype_val.comp k).smul
+      ((continuous_pi_iff.mp h i.succ).sub (continuous_pi_iff.mp h i.castSucc)))
+
+lemma point_level (flat : ∀ k, v k 2 = 0) (i : Fin m) (r : unitInterval) :
+    pointOn v i r 2 = 0 := by simp [pointOn,flat]
+
+lemma point_low (ml : ∀ k, 0 < l k) (lo : 0 < x) (a : ℕ → ℝ) (s : Fin m → Bool)
+    (e : i.val+1 < j.val) (b c : unitInterval) :
+    pointOn (draw l a (evenH m x) s) i b 2 < pointOn (draw l a (evenH m x) s) j c 2 := by
+  exact after (point_mem _ _ c)
+    (before (point_mem _ _ b) (swing_strict ml s a lo (by simp;omega))
+      (swing_strict ml s a lo (by simp;omega)))
+    (before (point_mem _ _ b) (swing_strict ml s a lo (by simp;omega))
+      (swing_strict ml s a lo (by simp;omega)))
+
+lemma point_front {k : Fin m} (b : k ≤ i) (r : unitInterval) :
+    pointOn (opening v i u ε t) k r = pointOn v k r := by
+  rw [pointOn,opening,first_part _ _ (by simp;omega),first_part _ _ (by simp;omega)]
+  simp [pointOn,center]
+
+lemma point_back {k : Fin m} (b : i < k) (r : unitInterval) :
+    pointOn (opening v i u ε t) k r =
+      sweep u ε t (pointOn v k r - v i.succ)+v i.succ := by
+  rw [pointOn,opening,last_part _ _ (by simp;omega),last_part _ _ (by simp;omega),
+    center,center,pointOn]
+  rw [add_sub_add_right_eq_sub,← map_sub,sub_sub_sub_cancel_right,add_sub_right_comm,
+    map_add,map_smul]
+  abel
+
+lemma sweep_dot {u : E3} (h : ‖u‖ = 1) (v : E3) (ε t : ℝ) :
+    ⟪u,sweep u ε t v⟫ = ⟪u,v⟫ := by
+  simp only [sweep,axial,LinearMap.coe_mk,AddHom.coe_mk,inner_add_right,real_inner_smul_right,
+    (perp_orth u v).1,real_inner_self_eq_norm_sq,h,real_inner_comm u v]
+  ring
+
+lemma open_valid {h : Fin m → ℝ} (ml : ∀ k, 0 < l k) (p : proper m a) (ok : safe l a h)
+    (e : j.val = i.val+1) (se : ε^2 = 1) (q : t ∈ unitInterval)
+    (cross : ∀ k n : Fin m, k ≤ i → i < n → k.val+1 < n.val →
+      ∀ b c : unitInterval, pointOn (draw l a h s) k b ≠
+        sweep (direction a h s i) ε t (pointOn (draw l a h s) n c - draw l a h s i.succ)
+          + draw l a h s i.succ) :
+    opening (draw l a h s) i (direction a h s i) ε t ∈ configurations l a := by
+  have r := length_ok ok.1 s i
+  have u : keeps LinearMap.id := fun _ => rfl
+  have v' := sweep_unit r se q
+  refine hinge_valid (draw_valid ml p ok s) p u v' e (hinge_angle ml p e u v' ok.1
+    ((sweep_dot r _ _ _).trans (dot_ok ok.1 s i j e))) ?_
+  intro k n f g w
+  apply Set.disjoint_left.mpr
+  intro z a' b'
+  obtain ⟨b,hb⟩ := point_eq a'
+  obtain ⟨c,hc⟩ := point_eq b'
+  apply cross k n f g w b c
+  exact (point_front f b).symm.trans ((hb.trans hc.symm).trans (point_back g c))
+
+end
+end ChainLift
+
+/- Overlap -/
+namespace ChainLift
+open OMA.S_fixed_angle_chain_flat_state_connected
+open scoped RealInnerProductSpace Matrix Topology
+open Fold
+noncomputable section
+
+variable {m : ℕ} {l : Fin m → ℝ} {a : ℕ → ℝ} {s r : Fin m → Bool}
+    {i j : Fin m} {x y : ℝ} {v w : Fin (m+1) → E3}
+
+variable {ε t : ℝ} {u : E3}
+
+def on_one_side (v : Fin (m+1) → E3) (i : Fin m) (u : E3) (ε : ℝ) :=
+  ∀ k n : Fin m, k ≤ i → i < n → k.val+1 < n.val →
+    ∀ X ∈ edge v k ∩ edge v n, 0 < ε*perp u (X-v i.succ) 2
+
+lemma clear_or_rate (hu : ‖u‖ = 1) (hor : u 2 = 0) (flat : ∀ k, v k 2 = 0)
+    (e : ε^2 = 1) (q : t ∈ unitInterval)
+    (top : opening v i u ε 1 ∈ configurations l a) (h : on_one_side v i u ε)
+    (k n : Fin m) (f : k ≤ i) (g : i < n) (w : k.val+1 < n.val)
+    (b c : unitInterval) :
+    pointOn v k b ≠ sweep u ε t (pointOn v n c-v i.succ)+v i.succ ∨
+      0 < rateAt u (pointOn v n c-v i.succ) ε t := by
+  apply or_iff_not_imp_right.mpr
+  intro z r
+  have bad : pointOn v k b ≠ sweep u ε 1 (pointOn v n c-v i.succ)+v i.succ := by
+    intro y
+    have d := (point_front (v:=v) (ε:=ε) (u:=u) (t:=1) f b).trans
+      (y.trans (point_back g c).symm)
+    exact Set.disjoint_left.mp (top.2.2.2 k n w)
+      (d ▸ point_mem (opening v i u ε 1) k b : pointOn (opening v i u ε 1) n c ∈
+        edge (opening v i u ε 1) k) (point_mem _ _ c)
+  rcases q.1.eq_or_lt with y|y
+  · subst t
+    rw [sweep_zero,LinearMap.id_apply,sub_add_cancel] at r
+    have o := h k n f g w _ ⟨r ▸ point_mem v k b,point_mem v n c⟩
+    exact z (by simpa [rateAt,horizontal] using o)
+  rcases q.2.eq_or_lt with a'|a'
+  · exact bad (a' ▸ r)
+  have x0 : (pointOn v n c-v i.succ) 2 = 0 := by rw [PiLp.sub_apply,point_level flat,flat,sub_zero]
+  have x1 : sweep u ε t (pointOn v n c-v i.succ) 2 = 0 := by
+    have r' := congrArg (fun v : E3 => v 2) r
+    dsimp only at r'
+    rwa [PiLp.add_apply,flat,add_zero,point_level flat,eq_comm] at r'
+  obtain ⟨v1,v2⟩ := level_fixed hu e hor x0 y a' x1
+  rw [v1] at r
+  exact bad (by rw [v2];exact r)
+
+lemma compact_positive {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [CompactSpace Y]
+    {A B : X × Y → E3} {D : X × Y → ℝ} {x : X} (c : Continuous A)
+    (d : Continuous B) (k : Continuous D)
+    (h : ∀ y, A (x,y) ≠ B (x,y) ∨ 0 < D (x,y)) :
+    ∀ᶠ t in 𝓝 x, ∀ y, A (t,y) ≠ B (t,y) ∨ 0 < D (t,y) := by
+  have o : IsOpen {z | A z ≠ B z ∨ 0 < D z} :=
+    (isOpen_ne_fun c d).union (isOpen_lt continuous_const k)
+  have p := isClosedMap_fst_of_compactSpace _ o.isClosed_compl
+  apply (p.isOpen_compl.eventually_mem (x:=x) ?_).mono
+  · intro a ha b
+    by_contra f
+    exact ha ⟨(a,b),f,rfl⟩
+  rintro ⟨⟨a,b⟩,j,rfl⟩
+  exact j (h b)
+
+abbrev Markers := unitInterval × unitInterval × unitInterval
+
+lemma near_clear {V : unitInterval → Fin (m+1) → E3} {U : unitInterval → E3}
+    (d : Continuous V) (c : Continuous U) (hu : ‖U 0‖ = 1) (hor : U 0 2 = 0)
+    (flat : ∀ k, V 0 k 2 = 0) (e : ε^2=1)
+    (top : opening (V 0) i (U 0) ε 1 ∈ configurations l a)
+    (h : on_one_side (V 0) i (U 0) ε)
+    (k n : Fin m) (f : k ≤ i) (g : i < n) (w : k.val+1 < n.val) :
+    ∀ᶠ x in 𝓝 (0:unitInterval), ∀ t b r : unitInterval,
+      pointOn (V x) k b ≠ sweep (U x) ε t (pointOn (V x) n r-V x i.succ)+V x i.succ ∨
+        0 < rateAt (U x) (pointOn (V x) n r-V x i.succ) ε t := by
+  have a' : Continuous (fun m : unitInterval × Markers => pointOn (V m.1) k m.2.2.1) :=
+    point_cont (d.comp continuous_fst) (by fun_prop) _
+  have b' : Continuous (fun m : unitInterval × Markers => V m.1 i.succ) :=
+    (continuous_pi_iff.mp d _).comp continuous_fst
+  have z : Continuous (fun m : unitInterval × Markers => pointOn (V m.1) n m.2.2.2-V m.1 i.succ) :=
+    (point_cont (d.comp continuous_fst) (by fun_prop) _).sub b'
+  have t' : Continuous (fun m : unitInterval × Markers => (m.2.1:ℝ)) := by fun_prop
+  have y := compact_positive (x:=(0:unitInterval)) a'
+    ((cont_sweep (c.comp continuous_fst) z t' ε).add b') (cont_rate (c.comp continuous_fst) z t' ε)
+    (fun p => clear_or_rate hu hor flat e p.1.property top h k n f g w p.2.1 p.2.2)
+  exact y.mono fun _ s t b r => s (t,b,r)
+
+end
+end ChainLift
+
+/- Thin -/
+namespace ChainLift
+open OMA.S_fixed_angle_chain_flat_state_connected
+open scoped RealInnerProductSpace Matrix Topology
+open Fold
+noncomputable section
+
+variable {m : ℕ} {l : Fin m → ℝ} {a : ℕ → ℝ} {s r : Fin m → Bool}
+    {i j : Fin m} {x y : ℝ} {v w : Fin (m+1) → E3}
+
+variable {ε : ℝ}
+
+lemma cont_opening {X : Type*} [TopologicalSpace X] {V : X → Fin (m+1) → E3}
+    {U : X → E3} {T : X → ℝ} (c : Continuous V) (d : Continuous U) (e : Continuous T)
+    (i : Fin m) (ε : ℝ) : Continuous (fun x => opening (V x) i (U x) ε (T x)) := by
+  apply continuous_pi_iff.mpr
+  intro k
+  by_cases h : k.val ≤ i.val
+  · simp only [opening,hinge,if_pos h,center,LinearMap.id_apply,sub_add_cancel]
+    exact continuous_pi_iff.mp c k
+  simp only [opening,hinge,if_neg h,center]
+  have p := continuous_pi_iff.mp c i.succ
+  exact (cont_sweep d ((continuous_pi_iff.mp c k).sub p) e ε).add p
+
+lemma small_interval {P : unitInterval → Prop} (h : ∀ᶠ t in 𝓝 (0:unitInterval), P t) :
+    ∃ δ : unitInterval, 0 < (δ:ℝ) ∧ ∀ t : unitInterval, (t:ℝ) ≤ δ → P t := by
+  obtain ⟨r,hr,f⟩ := Metric.mem_nhds_iff.mp h
+  refine ⟨⟨min (r/2) 1,le_min (half_pos hr).le zero_le_one,min_le_right _ _⟩,
+    lt_min (half_pos hr) zero_lt_one,?_⟩
+  intro t u
+  apply f
+  rw [Metric.mem_ball,Subtype.dist_eq,Real.dist_eq]
+  change |(t:ℝ) - 0| < r
+  rw [sub_zero,abs_of_nonneg t.property.1]
+  exact (u.trans (min_le_left _ _)).trans_lt (half_lt_self hr)
+
+lemma small_spins (ml : ∀ k, 0 < l k) (p : proper m a)
+    (pos : 0 < x) (ev : ∀ t ∈ unitInterval, feasible a (evenH m (t*x)))
+    (e : j.val = i.val+1) (se : ε^2 = 1)
+    (endp : draw l a 0 (turnTail i s) ∈ configurations l a)
+    (h : on_one_side (draw l a 0 s) i (direction a 0 s i) ε) :
+    ∃ δ : unitInterval, 0 < (δ:ℝ) ∧ ∀ t : unitInterval, (t:ℝ) ≤ δ → 0 < (t:ℝ) →
+      ∀ r : unitInterval, opening (draw l a (evenH m (t*x)) s) i
+        (direction a (evenH m (t*x)) s i) ε r ∈ configurations l a := by
+  let V := fun t : unitInterval => draw l a (evenH m (t*x)) s
+  let U := fun t : unitInterval => direction a (evenH m (t*x)) s i
+  have z (k : Fin m) : ContinuousOn (fun t => evenH m (t*x) k) unitInterval := by
+    unfold evenH;fun_prop
+  have cv : Continuous V := continuousOn_iff_continuous_domRestrict.mp (continuous_draw ev z s)
+  have cu : Continuous U := continuousOn_iff_continuous_domRestrict.mp
+    (continuous_vec (z i) (continuous_bearing ev z s i.val))
+  have a0 : V 0 = draw l a 0 s := by simp [V];rfl
+  have b0 : U 0 = direction a 0 s i := by simp [U];rfl
+  have top : opening (V 0) i (U 0) ε 1 ∈ configurations l a := by
+    rw [a0,b0,open_half]
+    exact endp
+  have F : ∀ k, V 0 k 2 = 0 := by intro k;rw [a0];simp [draw_height,total]
+  have Q : ‖U 0‖ = 1 := by rw [b0];exact length_ok (feasible_zero a) _ _
+  have Q' : U 0 2 = 0 := by rw [b0];rfl
+  have B : on_one_side (V 0) i (U 0) ε := by rwa [a0,b0]
+  have w : ∀ᶠ t in 𝓝 (0:unitInterval), ∀ k n : Fin m,
+      k ≤ i → i < n → k.val+1 < n.val → ∀ r b c : unitInterval,
+      pointOn (V t) k b ≠ sweep (U t) ε r (pointOn (V t) n c-V t i.succ)+V t i.succ ∨
+        0 < rateAt (U t) (pointOn (V t) n c-V t i.succ) ε r := by
+    apply Filter.eventually_all.mpr
+    intro k
+    apply Filter.eventually_all.mpr
+    intro n
+    by_cases d : k ≤ i ∧ i < n ∧ k.val+1 < n.val
+    · exact (near_clear cv cu Q Q' F se top B k n d.1 d.2.1 d.2.2).mono
+        (fun _ r _ _ _ => r)
+    exact Filter.Eventually.of_forall fun _ f g v' => (d ⟨f,g,v'⟩).elim
+  obtain ⟨δ,dδ,H⟩ := small_interval w
+  refine ⟨δ,dδ,?_⟩
+  intro t td ht r
+  have pos' := mul_pos ht pos
+  have ok : safe l a (evenH m (t*x)) := ⟨ev t t.property,free_positive ml (fun _ => pos')⟩
+  apply open_valid ml p ok e se r.property
+  intro k n f g q b c
+  rcases H t td k n f g q r b c with y|y
+  · exact y
+  have o : pointOn (V t) k b 2 < pointOn (V t) n c 2 := point_low ml pos' a s q b c
+  intro l'
+  have hi : pointOn (V t) k b 2 = (sweep (U t) ε r (pointOn (V t) n c-V t i.succ)+V t i.succ) 2 :=
+    congrArg (fun v : E3 => v 2) l'
+  rw [PiLp.add_apply,sweep_height,PiLp.sub_apply] at hi
+  linarith only [hi,o,mul_nonneg r.property.1 y.le]
+
+end
+end ChainLift
+
+/- SpinLift -/
+namespace ChainLift
+open OMA.S_fixed_angle_chain_flat_state_connected
+open scoped RealInnerProductSpace Matrix Topology
+open Fold
+noncomputable section
+
+variable {m : ℕ} {l : Fin m → ℝ} {a : ℕ → ℝ} {s r : Fin m → Bool}
+    {i j : Fin m} {x y : ℝ} {v w : Fin (m+1) → E3}
+
+variable {ε : ℝ}
+
+lemma unit_path {W : unitInterval → Fin (m+1) → E3}
+    (h : Continuous W) (p : W 0 = v) (q : W 1 = w)
+    (e : ∀ t, W t ∈ configurations l a) : JoinedIn (configurations l a) v w :=
+  ⟨⟨⟨W,h⟩,p,q⟩,e⟩
+
+/-- A flat half-turn may create a crossing diagram. When all contacts between
+the two parts occur on the same side, the turn can finish in the raised code. -/
+theorem spin_lift (ml : ∀ k, 0 < l k) (p : proper m a) {g : Fin m → ℝ}
+    (ok : safe l a g) (e : j.val = i.val+1) (se : ε^2 = 1)
+    (endp : draw l a 0 (turnTail i s) ∈ configurations l a)
+    (h : on_one_side (draw l a 0 s) i (direction a 0 s i) ε) :
+    JoinedIn (configurations l a) (draw l a 0 (turnTail i s)) (draw l a g s) := by
+  obtain ⟨x,pos,ev⟩ := even_feasible p
+  obtain ⟨δ,dδ,H⟩ := small_spins ml p pos ev e se endp h
+  let V := fun t : unitInterval => draw l a (evenH m (t*x)) s
+  let U := fun t : unitInterval => direction a (evenH m (t*x)) s i
+  have z (k : Fin m) : ContinuousOn (fun t => evenH m (t*x) k) unitInterval := by
+    unfold evenH;fun_prop
+  have cv : Continuous V := continuousOn_iff_continuous_domRestrict.mp (continuous_draw ev z s)
+  have cu : Continuous U := continuousOn_iff_continuous_domRestrict.mp
+    (continuous_vec (z i) (continuous_bearing ev z s i.val))
+  have a0 : V 0 = draw l a 0 s := by simp [V];rfl
+  have b0 : U 0 = direction a 0 s i := by simp [U];rfl
+  have first : JoinedIn (configurations l a) (draw l a 0 (turnTail i s))
+      (opening (V δ) i (U δ) ε 1) := by
+    have c : Continuous (fun t : unitInterval => t*δ) := by fun_prop
+    apply unit_path (cont_opening (cv.comp c) (cu.comp c) (continuous_const (y:=(1:ℝ))) i ε)
+    · simp only [Function.comp_apply,zero_mul,a0,b0,open_half]
+    · simp
+    intro t
+    by_cases d : (t:ℝ) = 0
+    · have r : t = 0 := Subtype.ext d
+      simpa only [Function.comp_apply,r,zero_mul,a0,b0,open_half] using endp
+    exact H (t*δ) (mul_le_of_le_one_left δ.property.1 t.property.2)
+      (mul_pos (t.property.1.lt_of_ne (Ne.symm d)) dδ) 1
+  have second : JoinedIn (configurations l a) (V δ) (opening (V δ) i (U δ) ε 1) := by
+    refine unit_path (cont_opening (V:=fun _ : unitInterval => V δ) (U:=fun _ => U δ)
+      continuous_const continuous_const continuous_subtype_val i ε) ?_ rfl (H δ le_rfl dδ)
+    exact open_zero _ _ _ _
+  have u : safe l a (evenH m (δ*x)) := ⟨ev δ δ.property,
+    free_positive ml (fun _ => mul_pos dδ pos)⟩
+  exact first.trans (second.symm.trans (walk ml p u.1 (Or.inl u.2) ok s (draw_valid ml p u s)))
+
+theorem spin_bridge (ml : ∀ k, 0 < l k) (p : proper m a)
+    (e : j.val = i.val+1) (se : ε^2 = 1)
+    (endp : draw l a 0 (turnTail i s) ∈ configurations l a)
+    (h : on_one_side (draw l a 0 s) i (direction a 0 s i) ε)
+    (k n : Fin m) (u : k < i) (b : i ≤ n) : bridge l a k n := by
+  obtain ⟨g,ok⟩ := get_safe ml p
+  have top := walk ml p (feasible_zero a) (Or.inr rfl) ok (turnTail i s) endp
+  have step := spin_lift ml p ok e se endp h
+  apply different_pair ok _ (top.symm.trans step)
+  simp only [turnTail,if_pos u,if_neg (not_lt_of_ge b)]
+  cases s k <;> cases s n <;> simp
+
+theorem six_spin {L : Fin 6 → ℝ} {i : Fin 6} {q : Fin 6 → Bool}
+    (ml : ∀ k, 0 < L k) (p : proper 6 a)
+    (mid : i = 2 ∨ i = 3) (se : ε^2 = 1)
+    (endp : draw L a 0 (turnTail i q) ∈ configurations L a)
+    (h : on_one_side (draw L a 0 q) i (direction a 0 q i) ε) :
+    connects L a := by
+  apply six_edges ml p
+  intro _
+  rcases mid with rfl|rfl
+  · exact spin_bridge (j:=3) ml p rfl se endp h 1 3 (by decide) (by decide)
+  exact spin_bridge (j:=4) ml p rfl se endp h 1 3 (by decide) (by decide)
+
+end
+end ChainLift
+
 #print axioms ChainLift.clear
 #print axioms ChainLift.ready
 #print axioms ChainLift.feasible.blend_ok
@@ -4126,3 +4689,18 @@ end ChainLift
 #print axioms ChainLift.six_edges
 #print axioms ChainLift.six_tilt
 #print axioms ChainLift.six_motion
+#print axioms ChainLift.axial_unit
+#print axioms ChainLift.sweep_height
+#print axioms ChainLift.sweep_unit
+#print axioms ChainLift.level_fixed
+#print axioms ChainLift.reflected_bearing
+#print axioms ChainLift.open_half
+#print axioms ChainLift.point_low
+#print axioms ChainLift.open_valid
+#print axioms ChainLift.clear_or_rate
+#print axioms ChainLift.compact_positive
+#print axioms ChainLift.near_clear
+#print axioms ChainLift.small_spins
+#print axioms ChainLift.spin_lift
+#print axioms ChainLift.spin_bridge
+#print axioms ChainLift.six_spin

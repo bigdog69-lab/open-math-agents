@@ -184,6 +184,29 @@ def one_class(angles, lengths):
     return len(possible) <= 1
 
 
+
+def lifted_finish(angles, lengths):
+    """Theorem F. Search from any certified simple flat start.
+
+    Check every possible contact between the stationary edges and the moving
+    tail of the flat turn. Its signed y must be positive on the chosen side.
+    The actual motion finishes in a raised state, so no flat target is needed.
+    """
+    for rest in itertools.product('+-',repeat=4):
+        start = '+' + ''.join(rest)
+        if not simple(planar(angles,lengths,start,2)[0]):
+            continue
+        for axis in (2,3):
+            target = flip(start,axis)
+            p, _ = planar(angles,lengths,target,axis)
+            for sense in (1,-1):
+                if all(contact_sign(p[i],p[i+1],p[j],p[j+1],sense)
+                       for i in range(axis+1) for j in range(axis+1,6)
+                       if i+1 < j):
+                    return start, axis, sense
+    return None
+
+
 def rotations(angles, lengths):
     """Return either a certified single or double move changing relative sign."""
     codes = {'+'+''.join(w) for w in itertools.product('+-', repeat=4)
@@ -220,6 +243,9 @@ def classify(row):
         witness = tilt(z, L, one)
         if witness:
             return ('one arm' if one else 'two arms'), witness
+    lifted = lifted_finish(z, L)
+    if lifted:
+        return 'lifted turn', lifted
     mode, cert = rotations(z, L)
     if mode == 'unresolved':
         mode, cert = rotations(z[::-1], L[::-1])
@@ -247,7 +273,7 @@ def main(args):
         if mode in ('unresolved', 'double'):
             print(i, row, mode, witness, flush=True)
         counts[mode] += 1
-    for name in ('one arm','two arms','single','overlap','double','at most one class','unresolved'):
+    for name in ('one arm','two arms','lifted turn','single','overlap','double','at most one class','unresolved'):
         print(name, counts[name])
     if counts['unresolved']:
         raise SystemExit(1)

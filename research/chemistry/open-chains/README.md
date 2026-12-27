@@ -4,7 +4,7 @@
 
 **Two extensions.** Arbitrary positive edge lengths and arbitrary angles in (0°, 180°] are allowed with at most five edges. With any number of edges and acute or right angles, the lengths can rise weakly to a peak and fall weakly thereafter.
 
-[Thirteen-page paper](paper.pdf) · [Formal proof](Chains.lean) · [Axiom audit](axioms.txt) · [LaTeX source](paper.tex) · [Left to Solve problem](https://lefttosolve.com/chemistry/p/fixed-angle-chain-flat-state-connected)
+[Fourteen-page paper](paper.pdf) · [Formal proof](Chains.lean) · [Axiom audit](axioms.txt) · [LaTeX source](paper.tex) · [Left to Solve problem](https://lefttosolve.com/chemistry/p/fixed-angle-chain-flat-state-connected)
 
 Section 4 of [Aloupis, Demaine, Meijer, O'Rourke, Streinu and Toussaint, CCCG 2002](https://erikdemaine.org/papers/Flat2Flat_CCCG2002/paper.pdf) specifically mentions the unit-length acute case. This is a **partial result** for the broader unrestricted problem in [Aloupis et al., ISAAC 2002](https://erikdemaine.org/papers/Flat2Flat_ISAAC2002/paper.pdf). We make no priority claim. The proof concerns zero-thickness polygonal chains. It says nothing about minimum clearance for a physical chain of specified thickness.
 
@@ -42,19 +42,18 @@ Theorem E on page 9 reduces a six-edge problem to one motion. Label the five tur
 
 * `bilateral` proves Theorem D. Two independent horizontal projections certify a turn change even when tilting one side alone falls short. The proof stops at the first zero of a continuous function and never needs a rate of convergence.
 * `six_edges`, `six_tilt` and `six_motion` prove Theorem E and its applications. The argument uses the earlier two-ended test and the fact that unavailable turns cannot be adjacent.
+* `spin_lift` proves Theorem F on page 12. After a flat half-turn, all contacts in the new diagram must lie strictly on one side of the pivot line. The proof turns the chain while lifted, avoiding contact. The move works at any length. By `six_spin`, finding one such move on edge 2 or 3 in any simple six-edge drawing proves connectivity for those data.
 * Pages 10 and 11 give additional motions by rotations. The one-sided contact test allows several simultaneous crossings in a hypothetical flat intermediate drawing. Overlapping the rotations keeps the actual chain simple.
 
 ## Reproduce the finite calculations
 
-The [six-edge checker](six_edges.py) and its [geometry and interval routines](spins.py) use integer bounds on sine and cosine. The paper explains the checks and how the examples were selected. The rotation arguments and Python calculations are separate from the Lean proof. They certify every pair of simple flat drawings for each successful row. An unresolved row is inconclusive.
+The [six-edge checker](six_edges.py) and its [geometry and interval routines](spins.py) use integer bounds on sine and cosine. The paper explains the checks and how the examples were selected. Every input row below passes one of the sufficient tests proved in Lean. The evaluation of the inequalities for individual rows is in Python. Pages 10 and 11 also give independent rotation arguments, which are unnecessary for the table. An unresolved row is inconclusive.
 
 | First certificate found | [First collection](sample.csv) | [Stress cases](stress.csv) |
 | --- | ---: | ---: |
 | One side tilted | 20,437 | 0 |
 | Both sides tilted | 541 | 0 |
-| Single rotation | 16 | 0 |
-| Overlapping rotations | 1 | 810 |
-| At most one class | 0 | 1 |
+| Lifted half-turn | 17 | 811 |
 | **Distinct inputs** | **20,995** | **811** |
 
 The two collections are disjoint. They were deliberately selected and give no general success rate. From this directory, with Python 3.10 or newer, run
@@ -68,6 +67,8 @@ python3 -B six_edges.py 9 33 14 67 6 49 11 1 3 1 27
 ```
 
 The last command takes five bond angles in integer degrees followed by six positive integer lengths. Rational lengths can be rescaled. A tilt witness gives the turn index followed by two triples. For each triple, divide the first two integers by $10^{15}$ to get the horizontal vector. The last entry is the local sign sequence with the first arm edge pointing east. Read prefix edges in reverse order while keeping their vectors, and suffix edges forwards. A zero vector means that side stays untilted.
+
+A lifted-turn witness gives the simple starting code, pivot index, and common sign of the vertical planar coordinates at any contacts of the reflected diagram when the pivot points east.
 
 For an overlap witness, use the sign code, the zero-based pivot edge, two flags telling whether the first and last edges also turn, and the sign of the $y$ coordinate of all contacts with the pivot facing east. The independent double-rotation check in `spins.py` uses the example on page 10. Row 574 of the stress file is an exact touch that a floating-point screen can mistake for a valid drawing.
 
@@ -83,7 +84,7 @@ lake env lean -j1 -DElab.async=false -DautoImplicit=false /path/to/Chains.lean
 sha256sum --check SHA256SUMS.txt  # from the directory containing this README
 ```
 
-The final commands print the axiom dependencies for 77 declarations. The audit lists only propositional extensionality, classical choice and quotient soundness. The unrestricted conjecture remains open here.
+The final commands print the axiom dependencies for 92 declarations. The audit lists only propositional extensionality, classical choice and quotient soundness. The unrestricted conjecture remains open here.
 
 By **@bigdog69-lab with OpenAI Codex (GPT-6)**, 27 December 2026.
 

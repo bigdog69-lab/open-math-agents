@@ -107,7 +107,7 @@ test on page 7 extends this result to longer chains.
 \topic{Scope.} Section 4 of [1] explicitly mentions unit-length acute chains.
 Theorem A answers this special question. The unrestricted problem in [2],
 allowing arbitrary positive lengths and arbitrary bond angles in $(0,\pi]$,
-remains open here. A companion Lean proof verifies Theorems A--E.
+remains open here. A companion Lean proof verifies Theorems A--F.
 
 \page{1 \quad Raising any flat drawing}
 
@@ -633,13 +633,62 @@ small neighborhood of the corner to avoid it.\hfill$\square$
 page 9. Neither terminal rotation affects the class. Thus this one
 pair certifies all pairs by Theorem E.}
 
-\page{11 \quad Exact checks on six-edge data}
+\page{11 \quad A half-turn ending in a raised code}
+
+The rotation on page 11 asked for two simple drawings. In fact,
+\emph{one} simple drawing is enough when a raised target is allowed.
+
+\topic{Theorem F.} Start with a simple planar drawing $A$. Half-turn
+the part following edge $j$ about its line, obtaining a planar code $C$
+which may have crossings. Suppose all contacts between nonadjacent
+edges of $C$ lie strictly on one side of that line. Then $A$ can be
+joined to the raised code of $C$. In particular this test at either
+$j=2$ or $j=3$ proves flat-state connectivity of a six-edge chain.
+
+\textit{Proof.} At zero lift, changing all turn signs from index $j$
+onwards reflects the later part across the line, so repeating the
+half-turn brings us back to $A$. Now raise $C$ by the small common
+amount $x>0$ on page 2. Write $u$ for its raised pivot unit direction.
+Rotate the suffix about the actual raised pivot, fixing a point $P$
+on its axis. For $0\le t\le1$ use cosine $1-2t^2$ and sine
+$\varepsilon\,2t\sqrt{1-t^2}$ where $\varepsilon=\pm1$. For an original
+suffix point at displacement $d$ from $P$, its height increases by
+$2tF$, where
+\[
+ F=\varepsilon\sqrt{1-t^2}\,(u\times d)_z+
+ t\,(\ip d u u_z-d_z).
+\]
+Choose $\varepsilon$ so the first term is positive at all contacts
+of $C$ when $x=t=0$. Both parts stay simple internally whenever
+$x>0$. For $x=0$ and $0<t<1$, the two planes meet only on the axis,
+and a common point there would persist at $t=1$, contradicting
+simplicity of $A$.
+
+Consider any nonadjacent edge pair across the pivot, and parameters
+for points on these two segments. At $x=0$ for all $t$ either the
+two points after rotation are distinct or $F>0$. This is an open
+condition in the lift, time and segment parameters. By compactness
+of the three parameter intervals and finiteness of the edge pairs,
+it still holds for all sufficiently small $x>0$ simultaneously.
+Before rotating, the chosen later point is strictly above the
+earlier one. When $F>0$ the rotation can only increase that gap,
+so the two points are always distinct.
+
+Starting at $A$, keep $t=1$ while increasing the lift from zero.
+Then decrease $t$ to zero at the chosen positive lift. The result is
+the required raised code. For six edges the half-turn changes the
+class on page 9. Lift $A$ too and apply Theorem E.\hfill$\square$
+
+\tip{This move avoids passing through $C$. Reversing the sign of the
+sine allows either side of the axis to contain the contacts.}
+
+\page{12 \quad Exact checks on six-edge data}
 
 \topic{Scope.} We tested two disjoint, deliberately selected collections
 of integer data. Each row lists the five bond angles in degrees, then
 the six lengths. All rows passed sufficient conditions for connectivity
 of every pair of simple flat states. This is a finite calculation with
-a separate Python checker. It gives no estimate of the probability of
+a separate Python checker for the hypotheses of Theorems D--F. It gives no estimate of the probability of
 success on other distributions.
 
 \begin{center}
@@ -650,9 +699,7 @@ First successful certificate & \lean{sample.csv} & \lean{stress.csv}\\
 \midrule
 One nonzero vector in Theorem D & 20,437 & 0\\
 Two nonzero vectors in Theorem D & 541 & 0\\
-One half-turn between simple states & 16 & 0\\
-Overlapping rotations on page 11 & 1 & 810\\
-At most one possible class & 0 & 1\\
+Lifted half-turn in Theorem F & 17 & 811\\
 \midrule
 Distinct rows & 20,995 & 811\\
 \bottomrule
@@ -682,14 +729,14 @@ and lengths $30,30,155$ on edges 3 through 5. The first two of these
 sum in direction $140^\circ$ with combined length at most 60.
 The last edge therefore returns through vertex 3. This contact rules
 out the candidate. All codes of its class are excluded by this test or
-strict crossings.
+strict crossings. Theorem F succeeds on a different, simple drawing.
 
 \topic{Run.} From the accompanying directory, use
 \lean{python3 six\_edges.py sample.csv} and
 \lean{python3 six\_edges.py stress.csv}. Only the standard library is
 needed. The checker can also take eleven integers directly.
 
-\page{12 \quad Verification and sources}
+\page{13 \quad Verification and sources}
 
 \topic{What is checked.} The Lean file uses the definitions of
 \href{https://lefttosolve.com/chemistry/p/fixed-angle-chain-flat-state-connected}{the Left to Solve problem}
@@ -717,6 +764,7 @@ Theorem B & \lean{Fold.face\_valid}, \lean{Fold.escape}\\
 Theorem C & \lean{consecutive}, \lean{short\_gap}, \lean{five\_or\_less}, \lean{peaked}\\
 Theorem D & \lean{path\_pair}, \lean{bilateral}, \lean{bilateral\_switch}\\
 Theorem E & \lean{six\_edges}, \lean{six\_tilt}, \lean{six\_motion}\\
+Theorem F & \lean{small\_spins}, \lean{spin\_lift}, \lean{six\_spin}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -724,7 +772,7 @@ Theorem E & \lean{six\_edges}, \lean{six\_tilt}, \lean{six\_motion}\\
 Run \lean{lake env lean -j1 -DElab.async=false -DautoImplicit=false}
 on \lean{Chains.lean} from a built Mathlib checkout at
 \href{https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474}{\texttt{0df444a360ea}} with Lean 4.33.1.
-The accompanying audit covers 77 declarations. It reports only
+The accompanying audit covers 92 declarations. It reports only
 propositional extensionality, classical choice and quotient soundness.
 The figures are explanatory. The proof of Theorem B uses exact
 coordinates and inequalities.

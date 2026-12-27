@@ -4,7 +4,7 @@ from fractions import Fraction as Q
 from pathlib import Path
 from itertools import product
 from spins import box, sine, cosine, PI, S, planar, simple, double, single
-from six_edges import classify, contact_sign, impossible, overlap, certify_arm, N
+from six_edges import classify, contact_sign, impossible, overlap, certify_arm, N, one_class, lifted_finish
 
 
 class Tests(unittest.TestCase):
@@ -59,7 +59,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(classify([9,33,14,67,6,49,11,1,3,1,27])[0], 'two arms')
 
     def test_single(self):
-        self.assertEqual(classify([19,90,11,47,2,10,1,18,15,3,40])[0], 'single')
+        self.assertTrue(single([19,90,11,47,2], [10,1,18,15,3,40], '+-++-', 2))
 
     def test_double(self):
         a,L = [9,33,14,67,6],[49,11,1,3,1,27]
@@ -71,13 +71,14 @@ class Tests(unittest.TestCase):
         a,L = [26,136,15,118,31],[692,224,1,10,62,186]
         self.assertTrue(overlap(a,L,'++--+',3,True,True,-1))
         self.assertFalse(overlap(a,L,'++--+',3,True,True,1))
-        self.assertEqual(classify(a+L)[0], 'overlap')
+        self.assertEqual(classify(a+L)[0], 'lifted turn')
 
     def test_exact_contact(self):
         a,L = [4,26,12,124,28],[81,3,11,30,30,155]
         self.assertTrue(impossible(a,L,'-++--'))
         self.assertTrue(simple(planar(a,L,'-+++-',2)[0]))
-        self.assertEqual(classify(a+L)[0], 'at most one class')
+        self.assertTrue(one_class(a,L))
+        self.assertTrue(lifted_finish(a,L))
 
     def test_distinct(self):
         all_rows = set()
