@@ -107,7 +107,7 @@ test on page 7 extends this result to longer chains.
 \topic{Scope.} Section 4 of [1] explicitly mentions unit-length acute chains.
 Theorem A answers this special question. The unrestricted problem in [2],
 allowing arbitrary positive lengths and arbitrary bond angles in $(0,\pi]$,
-remains open here. A companion Lean proof verifies Theorems A--C.
+remains open here. A companion Lean proof verifies Theorems A--E.
 
 \page{1 \quad Raising any flat drawing}
 
@@ -431,7 +431,110 @@ and lengths increasing weakly to a peak and then decreasing weakly, a
 failed left test must be at or beyond the peak, and a failed right test
 before it. This gives connectivity for arbitrarily long such chains.}
 
-\page{7 \quad Joining particular flat drawings by rotations}
+\page{7 \quad Tilting both sides of a joint}
+
+Use any flat sign code, allowing crossings, and choose a joint
+$J=v_{i+1}$ between unit directions $u_i$ and $u_{i+1}$. We shall use a
+different horizontal vector for each side. Both vectors have norm
+strictly less than 1. A zero vector means that side does not tilt.
+
+\topic{Theorem D.} Suppose the vectors $p,q$ satisfy
+\[
+ \begin{array}{ll}
+ \ip{J-v_k}p>0\quad(k\le i) &\text{if } p\ne0,\\
+ \ip{v_k-J}q>0\quad(k\ge i+2) &\text{if } q\ne0.
+ \end{array}
+\]
+Put $A=\ip{u_i}p$ and $B=\ip{u_{i+1}}q$. If $D_i(A,B)<0$, the two
+raised drawings with these signs except for opposite choices at $i$
+are joined. The other signs are held fixed at the endpoints.
+
+\textit{Proof.} Use the common positive lift $x$ of page 2, small enough
+that the strict tests persist and $x+\max(\|p\|,\|q\|)<1$. On the first
+side rotate about $J$ in the vertical plane of $p$, with positive
+cosine and sine $t\|p\|$, $0\le t\le1$. On the second side use $q$
+in the same way. The height of any displacement $d$ on the first side
+becomes
+\[
+  \sqrt{1-t^2\|p\|^2}\,d_z+t\ip d p,
+\]
+and similarly on the other side. Thus earlier vertices stay strictly
+below the joint, later ones strictly above it. Both parts move rigidly.
+Every edge has absolute unit vertical component less than 1, by the
+choice of $x$.
+
+Let $X,Y$ be the vertical components of the two tilted unit directions.
+At $t=1$ these tend to $A,B$ as $x$ decreases to zero, so
+$D_i(X,Y)<0$ there for sufficiently small $x$. Stop at the first
+zero, which exists by continuity. Until then, let $z,w$ be the
+horizontal unit bearings of the two tilted directions. Rotate the
+entire second side around the vertical through $J$ by the unit complex
+factor
+\[
+ z\,\frac{c_i-XY+\sigma\,\mathrm{i}\sqrt{D_i(X,Y)}}
+        {\sqrt{1-X^2}\sqrt{1-Y^2}}\,\overline w .
+\]
+This preserves height separation and enforces the joint angle.
+At $t=0$ the two choices of $\sigma$ give exactly the two lifted
+codes. At the stop they agree. Concatenating the two paths proves the
+claim.\hfill$\square$
+
+\tip{Both supports are tested in the original drawing. The angle
+between the vectors $p,q$ is immaterial. Rotating the whole second
+drawing to match a different sign at $i$ just rotates its witness $q$.}
+
+\page{8 \quad Two classes suffice for six edges}
+
+For a six-edge chain, number the five turns from 0 to 4. Classify
+a sign code by whether turns 1 and 3 agree. Reflection preserves
+this classification. At a straight joint either choice of sign
+is allowed, so a drawing may have codes of both classes.
+
+\topic{Theorem E.} For fixed six-edge data, any one of the following
+conditions suffices to join \emph{all} pairs of simple flat states.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item All simple flat codes belong to at most one class.
+\item A motion connects two simple flat codes of different classes.
+\item For some common admissible raised profile, a motion joins
+two raised codes of different classes.
+\item Theorem D applies to any one code at turn 1 or at turn 3.
+\end{enumerate}
+
+\textit{Proof.} If at most one turn is unavailable, page 6 applies.
+Otherwise the two terminal turns 0 and 4 are available by tilting
+from their nearer ends. Since unavailable turns cannot be neighbors,
+the only remaining possibility is that exactly turns 1 and 3 are
+unavailable.
+
+Two simple endpoints in the same class can be put in agreement at
+both exceptional signs by reflecting one if necessary. Lift and use
+the other three turns to finish. This proves the first case. The
+same argument connects a simple endpoint to any specified raised
+code of its class. Indeed one may reflect the \emph{flat} endpoint
+before lifting. No ability to reflect an arbitrary spatial chain by
+a continuous rigid motion is assumed.
+
+A single connection across the classes now suffices. With simple
+flat ends of that connection, append a lift at both ends. With
+raised ends, move to their common profile at fixed signs. A change
+of just turn 1 or 3 supplied by Theorem D is such a connection,
+even when its planar code crosses.\hfill$\square$
+
+\topic{Why this helps.} For an application of Theorem D at turn 1,
+the two arms have two and four edges. At turn 3 their sizes are
+reversed. We can search for the two supports independently and use
+any sign choices inside each arm. Each search starts with an eastward
+unit vector. On the left, read the original direction vectors in
+reverse order. On the right, read them forwards. A common rotation
+and, if needed, a reflection of either list keeps its projection
+inequalities once we transform its supporting vector as well.
+
+\tip{This argument reduces six-edge connectivity to a single motion
+when both classes occur. It does not guarantee that the tests will
+find one for arbitrary data.}
+
+\page{9 \quad Joining particular flat drawings by rotations}
 
 The previous results are about \emph{all} pairs for given lengths and
 angles. Here is a complementary test for \emph{one pair} at a time.
@@ -482,7 +585,111 @@ It encloses $\pi$ using Machin's formula and the alternating series for
 arctangent, then encloses sine by its alternating series on $[0,\pi/2]$.
 Run \lean{python3 spins.py}. This page is separate from the Lean results.
 
-\page{8 \quad Verification and sources}
+\page{10 \quad Overlapping rotations near a crossing}
+
+Take two simple flat states $A,B$. Let $C$ be the drawing obtained
+from $A$ by a rigid half-turn of the part after edge $j$ about its line,
+where $2\le j\le m-3$. Suppose $B$ is obtained from $C$ by turning
+edge 0 about the line of edge 1, or the last edge about the penultimate
+edge, or both, through half-turns. Here $C$ itself may have crossings.
+
+\topic{One-sided contact test.} If all contacts of nonadjacent
+edges of $C$ are strictly on the same side of the pivot line, then
+$A$ and $B$ are joined. A drawing without contacts also qualifies.
+
+\textit{Proof.} Put the pivot on the $x$-axis, taking the side containing
+the contacts to be $y>0$. Starting from $C$ use two angle parameters.
+First rotate each selected terminal edge through $\beta$, moving the
+first tip below the plane and the last above. Then rotate everything
+after the pivot through $\alpha$ about the $x$-axis, increasing the
+height of points originally at $y>0$. Both parameters range from 0 to
+$\pi$. Any straight terminal joint simply stays fixed. The resulting
+map is continuous, keeps every metric constraint and has
+$A$ at $(\pi,0)$ and $B$ at $(0,\pi)$.
+
+On the side $\beta=0,\ \alpha>0$ there are no crossings by the
+single-axis argument from $A$. On $\alpha=0,\ \beta>0$ the two free
+tips, if moving, lie on opposite sides of the plane until they reach
+$B$. All stationary edges form a simple subset of $B$, so this side
+is safe too.
+
+There is a neighborhood of the corner $(0,0)$ in which only the
+corner itself might be unsafe. Otherwise take a sequence of contacts
+with $\alpha,\beta>0$ tending to zero. Pass to a subsequence with a
+fixed edge pair and converging segment parameters, using compactness
+of $[0,1]^2$. At the limit we get a contact of $C$. It must be between
+an edge before and one after the pivot, since the pieces, each with
+the pivot, are rigid copies of simple parts of $A$ at $C$.
+
+The point on the earlier piece has height at most zero. On the later
+piece, just after the terminal rotations, the corresponding point
+has $z\ge0$ and eventually $y>0$ by the strict contact condition at
+the limit. Its final height is $y\sin\alpha+z\cos\alpha>0$ for all
+sufficiently late terms. This contradicts contact. Travel along the
+two safe sides of the parameter square, cutting across a sufficiently
+small neighborhood of the corner to avoid it.\hfill$\square$
+
+\tip{For six edges and $j=2$ or 3 the pivot changes the class on
+page 9. Neither terminal rotation affects the class. Thus this one
+pair certifies all pairs by Theorem E.}
+
+\page{11 \quad Exact checks on six-edge data}
+
+\topic{Scope.} We tested two disjoint, deliberately selected collections
+of integer data. Each row lists the five bond angles in degrees, then
+the six lengths. All rows passed sufficient conditions for connectivity
+of every pair of simple flat states. This is a finite calculation with
+a separate Python checker. It gives no estimate of the probability of
+success on other distributions.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+First successful certificate & \lean{sample.csv} & \lean{stress.csv}\\
+\midrule
+One nonzero vector in Theorem D & 20,437 & 0\\
+Two nonzero vectors in Theorem D & 541 & 0\\
+One half-turn between simple states & 16 & 0\\
+Overlapping rotations on page 11 & 1 & 810\\
+At most one possible class & 0 & 1\\
+\midrule
+Distinct rows & 20,995 & 811\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Selection.} The first collection comes from an exploratory
+screen of 150,000 chains with alternating small and larger angles,
+longer outer edges favored, and both relative signs appearing in a
+numerical search. The second contains the cases left undecided by an
+earlier numerical search on 12 million inputs including nearly straight
+joints and very unequal lengths. We include the two input files so
+that the exact tests are independent of the numerical filters.
+
+\topic{Verification.} The checker encloses trigonometric values
+as on page 10. It uses integer pairs divided by $10^{15}$ for the
+horizontal vectors, checking their norm bounds, every support and the
+strict disk test. For the contact test each edge pair is certified
+separate or proved to meet only on the required side. The latter
+can use linear interpolation at a line intersection, clearing the
+denominator by multiplication by its square. An inconclusive
+intersection test cannot certify a safe rotation.
+
+Row 574 of the second file illustrates the need for exact checks.
+One candidate has successive headings $168^\circ,112^\circ,-40^\circ$
+and lengths $30,30,155$ on edges 3 through 5. The first two of these
+sum in direction $140^\circ$ with combined length at most 60.
+The last edge therefore returns through vertex 3. This contact rules
+out the candidate. All codes of its class are excluded by this test or
+strict crossings.
+
+\topic{Run.} From the accompanying directory, use
+\lean{python3 six\_edges.py sample.csv} and
+\lean{python3 six\_edges.py stress.csv}. Only the standard library is
+needed. The checker can also take eleven integers directly.
+
+\page{12 \quad Verification and sources}
 
 \topic{What is checked.} The Lean file uses the definitions of
 \href{https://lefttosolve.com/chemistry/p/fixed-angle-chain-flat-state-connected}{the Left to Solve problem}
@@ -508,6 +715,8 @@ Projection choices & \lean{greedy}, \lean{greedy\_backs}, \lean{forward\_chain}\
 Theorem A & \lean{acute\_chain}, \lean{unit\_acute}\\
 Theorem B & \lean{Fold.face\_valid}, \lean{Fold.escape}\\
 Theorem C & \lean{consecutive}, \lean{short\_gap}, \lean{five\_or\_less}, \lean{peaked}\\
+Theorem D & \lean{path\_pair}, \lean{bilateral}, \lean{bilateral\_switch}\\
+Theorem E & \lean{six\_edges}, \lean{six\_tilt}, \lean{six\_motion}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -515,7 +724,7 @@ Theorem C & \lean{consecutive}, \lean{short\_gap}, \lean{five\_or\_less}, \lean{
 Run \lean{lake env lean -j1 -DElab.async=false -DautoImplicit=false}
 on \lean{Chains.lean} from a built Mathlib checkout at
 \href{https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474}{\texttt{0df444a360ea}} with Lean 4.33.1.
-The accompanying audit covers 53 declarations. It reports only
+The accompanying audit covers 77 declarations. It reports only
 propositional extensionality, classical choice and quotient soundness.
 The figures are explanatory. The proof of Theorem B uses exact
 coordinates and inequalities.

@@ -22,6 +22,9 @@ import Mathlib
 * five_or_less covers arbitrary lengths and angles up to five edges.
 * peaked handles acute or right angles and unimodal edge lengths.
 * short_gap permits separated obstructions to the two directions.
+* bilateral lets two rigid parts tilt independently before and after
+  a selected joint. six_tilt and six_motion give individual tests for
+  any six-edge data set.
 * No theorem here asserts unrestricted flat-state connectivity.
 
 The final print commands audit the dependencies of the main results.
@@ -3267,6 +3270,785 @@ theorem five_or_less (ml : ∀ k, 0 < l k) (p : proper m a) (small : m ≤ 5) : 
 end
 end ChainLift
 
+/- Hinge -/
+namespace ChainLift
+open OMA.S_fixed_angle_chain_flat_state_connected
+open scoped RealInnerProductSpace ComplexConjugate
+noncomputable section
+
+variable {m : ℕ} {l : Fin m → ℝ} {a : ℕ → ℝ} {s r : Fin m → Bool}
+    {i j : Fin m} {x y : ℝ} {v w : Fin (m+1) → E3}
+
+abbrev Map3 := E3 →ₗ[ℝ] E3
+
+def keeps (F : Map3) := ∀ z, ‖F z‖ = ‖z‖
+
+variable {F G : Map3}
+
+def center (v : Fin (m+1) → E3) (i : Fin m) (F : Map3) :=
+  fun k => F (v k - v i.succ) + v i.succ
+
+def hinge (v : Fin (m+1) → E3) (i : Fin m) (F G : Map3) :=
+  fun k : Fin (m+1) => if k.val ≤ i.val then center v i F k else center v i G k
+
+lemma center_preserve (hv : v ∈ configurations l a) (i : Fin m) (u : keeps F) :
+    center v i F ∈ configurations l a := by
+  let Q := LinearIsometry.toLinearIsometryEquiv
+    (show E3 →ₗᵢ[ℝ] E3 from ⟨F,u⟩) rfl
+  exact move_all hv Q (v i.succ) (v i.succ)
+
+lemma first_part (F G : Map3) {k : Fin (m+1)} (h : k.val ≤ i.val+1) :
+    hinge v i F G k = center v i F k := by
+  unfold hinge
+  split
+  · rfl
+  rw [show k = i.succ from Fin.ext (by simp;omega)]
+  simp [center]
+
+lemma last_part (F G : Map3) {k : Fin (m+1)} (h : i.val < k.val) :
+    hinge v i F G k = center v i G k := if_neg h.not_ge
+
+lemma hinge_step (F G : Map3) (k : Fin m) :
+    side (hinge v i F G) k = (if k ≤ i then F else G) (side v k) := by
+  unfold side
+  by_cases h : k ≤ i
+  · rw [if_pos h,first_part _ _ (by simp;omega),first_part _ _ (by simp;omega)]
+    simp only [center,add_sub_add_right_eq_sub,← map_sub,sub_sub_sub_cancel_right]
+  rw [if_neg h,last_part _ _ (by simp;omega),last_part _ _ (by simp;omega)]
+  simp only [center,add_sub_add_right_eq_sub,← map_sub,sub_sub_sub_cancel_right]
+
+lemma hinge_valid (hv : v ∈ configurations l a) (p : proper m a) (u : keeps F) (b : keeps G)
+    (e : j.val = i.val+1)
+    (angle : EuclideanGeometry.angle (hinge v i F G i.castSucc) (hinge v i F G i.succ)
+      (hinge v i F G j.succ) = a i.val)
+    (cross : ∀ k n : Fin m, k ≤ i → i < n → k.val+1 < n.val →
+      Disjoint (edge (hinge v i F G) k) (edge (hinge v i F G) n)) :
+    hinge v i F G ∈ configurations l a := by
+  have f := center_preserve hv i u
+  have g := center_preserve hv i b
+  have z : correct l a (hinge v i F G) := by
+    constructor
+    · intro k
+      by_cases d : k ≤ i
+      · rw [first_part _ _ (by simp;omega),first_part _ _ (by simp;omega)]
+        exact f.1 k
+      rw [last_part _ _ (by simp;omega),last_part _ _ (by simp;omega)]
+      exact g.1 k
+    intro k n q
+    rcases lt_trichotomy k i with d|d|d
+    · rw [first_part _ _ (by simp;omega),first_part _ _ (by simp;omega),
+        first_part _ _ (by simp;omega)]
+      exact f.2.1 k n q
+    · rw [d,show n = j from Fin.ext (by omega)]
+      exact angle
+    rw [last_part _ _ (by simp;omega),last_part _ _ (by simp;omega),
+      last_part _ _ (by simp;omega)]
+    exact g.2.1 k n q
+  refine ⟨z.1,z.2,?_,?_⟩
+  · intro k n q
+    have t := (p k.val (q ▸ n.isLt)).1
+    rw [← z.2 k n q] at t
+    unfold edge
+    rw [← linked q]
+    exact meet_once t
+  intro k n d
+  by_cases q : n ≤ i
+  · unfold edge
+    rw [first_part _ _ (by simp;omega),first_part _ _ (by simp;omega),
+      first_part _ _ (by simp;omega),first_part _ _ (by simp;omega)]
+    exact f.2.2.2 k n d
+  by_cases t : k ≤ i
+  · exact cross k n t (lt_of_not_ge q) d
+  unfold edge
+  rw [last_part _ _ (by simp;omega),last_part _ _ (by simp;omega),
+      last_part _ _ (by simp;omega),last_part _ _ (by simp;omega)]
+  exact g.2.2.2 k n d
+
+lemma hinge_clear
+    (lft : ∀ k : Fin (m+1), k.val ≤ i.val → F (v i.succ-v k) 2 > 0)
+    (rgt : ∀ k : Fin (m+1), i.val+1 < k.val → G (v k-v i.succ) 2 > 0)
+    (k n : Fin m) (h : k ≤ i) (d : i < n) (e : k.val+1 < n.val) :
+    Disjoint (edge (hinge v i F G) k) (edge (hinge v i F G) n) := by
+  have t (q z : Fin (m+1)) (a : q.val ≤ i.val+1) (b : i.val < z.val) (c : q.val < z.val) :
+      hinge v i F G q 2 < hinge v i F G z 2 := by
+    rw [first_part _ _ a,last_part _ _ b,center,center,PiLp.add_apply,PiLp.add_apply,
+      add_lt_add_iff_right,← neg_sub (v i.succ),map_neg,PiLp.neg_apply]
+    by_cases r : q.val ≤ i.val
+    · have g := lft q r
+      by_cases y : i.val+1 < z.val
+      · exact lt_trans (neg_neg_of_pos g) (rgt z y)
+      rw [show z = i.succ from Fin.ext (by simp;omega),sub_self,map_zero]
+      exact neg_neg_of_pos g
+    rw [show q = i.succ from Fin.ext (by simp;omega),sub_self,map_zero,PiLp.zero_apply,neg_zero]
+    exact rgt z (by omega)
+  apply overlook <;> apply t <;> simp <;> omega
+
+end
+end ChainLift
+
+/- Compass -/
+namespace ChainLift
+open OMA.S_fixed_angle_chain_flat_state_connected
+open scoped RealInnerProductSpace ComplexConjugate
+noncomputable section
+
+def compass (u : E3) : ℂ := ⟨u 0 / horizontal (u 2), u 1 / horizontal (u 2)⟩
+
+variable {u v : E3} {c : ℝ}
+
+lemma compass_exact (h : 0 < 1-u 2^2) : unitVec (u 2) (compass u) = u := by
+  have p := (horizontal_pos h).ne'
+  ext k
+  fin_cases k
+  · exact mul_div_cancel₀ _ p
+  · exact mul_div_cancel₀ _ p
+  rfl
+
+lemma compass_unit (hu : ‖u‖ = 1) (h : 0 < 1-u 2^2) :
+    Complex.normSq (compass u) = 1 := by
+  have e : ⟪u,u⟫ = 1 := by rw [real_inner_self_eq_norm_sq,hu,one_pow]
+  rw [dot_xyz] at e
+  rw [Complex.normSq_apply]
+  change u 0 / horizontal (u 2) * (u 0 / horizontal (u 2)) +
+    u 1 / horizontal (u 2) * (u 1 / horizontal (u 2)) = 1
+  rw [div_mul_div_comm,div_mul_div_comm,← add_div,← sq (horizontal (u 2)),horizontal_sq h,div_eq_one_iff_eq h.ne']
+  linarith only [e]
+
+lemma compass_vec {x : ℝ} (z : ℂ) (h : 0 < 1-x^2) :
+    compass (unitVec x z) = z := by
+  have p := (horizontal_pos h).ne'
+  apply Complex.ext
+  · exact mul_div_cancel_left₀ _ p
+  exact mul_div_cancel_left₀ _ p
+
+def phaseAt (c : ℝ) (b : Bool) (u v : E3) :=
+  compass u * twist c (u 2) (v 2) b * conj (compass v)
+
+lemma phase_unit (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (h : 0 < 1-u 2^2)
+    (k : 0 < 1-v 2^2) (d : 0 ≤ disk c (u 2) (v 2)) (b : Bool) :
+    Complex.normSq (phaseAt c b u v) = 1 := by
+  rw [phaseAt,map_mul,map_mul,Complex.normSq_conj,compass_unit hu h,compass_unit hv k,
+    twist_unit h k d,one_mul,one_mul]
+
+lemma phase_dot (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (h : 0 < 1-u 2^2)
+    (k : 0 < 1-v 2^2) (c : ℝ) (b : Bool) :
+    ⟪u,yaw (phaseAt c b u v) v⟫ = c := by
+  have t := compass_unit hu h
+  have b' := compass_unit hv k
+  have r : yaw (phaseAt c b u v) v =
+      unitVec (v 2) (compass u * twist c (u 2) (v 2) b) := by
+    have q := yaw_vec (phaseAt c b u v) (compass v) (v 2)
+    rw [compass_exact k,phaseAt,mul_assoc _ (conj _),← Complex.normSq_eq_conj_mul_self,
+      b',Complex.ofReal_one,mul_one] at q
+    exact q
+  rw [r]
+  have v' := dot_mul (u 2) (v 2) _ (twist c (u 2) (v 2) b) t
+  rw [compass_exact h,twist_re h k] at v'
+  exact v'
+
+lemma continuous_compass {P : ℝ → E3} (f : ContinuousOn P unitInterval)
+    (u : ∀ t ∈ unitInterval, 0 < 1-P t 2^2) :
+    ContinuousOn (fun t => compass (P t)) unitInterval := by
+  have a (k : Fin 3) : ContinuousOn (fun t => P t k) unitInterval :=
+    (PiLp.continuous_apply _ _ k).comp_continuousOn f
+  have h : ContinuousOn (fun t => horizontal (P t 2)) unitInterval := by
+    unfold horizontal;exact (continuousOn_const.sub ((a 2).pow 2)).sqrt
+  have k := fun t ht => (horizontal_pos (u t ht)).ne'
+  apply continuous_coords
+  · exact (a 0).div h k
+  exact (a 1).div h k
+
+lemma continuous_phase {P Q : ℝ → E3} (f : ContinuousOn P unitInterval)
+    (g : ContinuousOn Q unitInterval) (u : ∀ t ∈ unitInterval, 0 < 1-P t 2^2)
+    (v : ∀ t ∈ unitInterval, 0 < 1-Q t 2^2) (c : ℝ) (b : Bool) :
+    ContinuousOn (fun t => phaseAt c b (P t) (Q t)) unitInterval := by
+  have r := continuous_twist c b (x:=fun t => P t 2) (y:=fun t => Q t 2)
+    ((PiLp.continuous_apply _ _ _).comp_continuousOn f)
+    ((PiLp.continuous_apply _ _ _).comp_continuousOn g) u v
+  exact ((continuous_compass f u).mul r).mul (continuous_star.comp_continuousOn (continuous_compass g v))
+
+end
+end ChainLift
+
+/- LinkArms -/
+namespace ChainLift
+open OMA.S_fixed_angle_chain_flat_state_connected
+open scoped RealInnerProductSpace ComplexConjugate
+noncomputable section
+
+variable {m : ℕ} {l : Fin m → ℝ} {a : ℕ → ℝ} {s r : Fin m → Bool}
+    {i j : Fin m} {x y : ℝ} {v w : Fin (m+1) → E3}
+
+def align (c : ℝ) (b : Bool) (u v : E3) (F G : Map3) :=
+  (yaw (phaseAt c b (F u) (G v))).comp G
+
+def joinArms (l : Fin m → ℝ) (a : ℕ → ℝ) (h : Fin m → ℝ)
+    (s : Fin m → Bool) (i j : Fin m) (b : Bool) (F G : Map3) :=
+  hinge (draw l a h s) i F (align (dotAt a i) b (direction a h s i) (direction a h s j) F G)
+
+variable {h : Fin m → ℝ} {F G : Map3} {b : Bool}
+
+lemma follow (d : ∀ k, k ≠ i → s k = r k) (f : feasible a h)
+    (e : j.val = i.val+1) {k : Fin m} (p : i < k) :
+    phaseAt (dotAt a i) (r i) (direction a h s i) (direction a h s j) *
+      bearing (turn a h s) k.val = bearing (turn a h r) k.val := by
+  let z := phaseAt (dotAt a i) (r i) (direction a h s i) (direction a h s j)
+  have start : z * bearing (turn a h s) j.val = bearing (turn a h r) j.val := by
+    simp only [z,phaseAt,direction,compass_vec _ (f.1 i),compass_vec _ (f.1 j)]
+    rw [mul_assoc _ (conj _),← Complex.normSq_eq_conj_mul_self,bearing_unit f s,
+      Complex.ofReal_one,mul_one,bearing_link r e,same_before (s:=s) (r:=r)
+      (fun n q => d n q.ne) (le_refl i)]
+    rfl
+  have g (n : ℕ) : ∀ u : Fin m, u.val = n → i < u →
+      z * bearing (turn a h s) u.val = bearing (turn a h r) u.val := by
+    induction n with
+    | zero => intros;omega
+    | succ n ih =>
+      intro u hu pu
+      by_cases q : n = i.val
+      · rwa [show u = j from Fin.ext (by omega)]
+      let y : Fin m := ⟨n,by omega⟩
+      have b' : i < y := by change i.val < n;omega
+      have eq : u.val = y.val+1 := hu
+      rw [bearing_link s eq,bearing_link r eq,← mul_assoc,ih y rfl b',d y b'.ne']
+  exact g k.val k rfl p
+
+lemma join_start (f : feasible a h) (e : j.val = i.val+1)
+    (d : ∀ k, k ≠ i → s k = r k) :
+    joinArms l a h s i j (r i) LinearMap.id LinearMap.id = draw l a h r := by
+  apply same_sides
+  · rw [joinArms,first_part _ _ (by simp)]
+    simp [center,draw,integral]
+  intro k
+  rw [joinArms,hinge_step]
+  unfold side
+  rw [step_draw,step_draw,map_smul]
+  by_cases q : k ≤ i
+  · rw [if_pos q,LinearMap.id_apply,direction,direction,same_before (fun n t => d n t.ne) q]
+  rw [if_neg q,align,LinearMap.comp_apply,LinearMap.id_apply,LinearMap.id_apply,
+    LinearMap.id_apply,show direction a h s k = unitVec (h k) (bearing (turn a h s) k.val) from rfl,yaw_vec,follow d f e (lt_of_not_ge q)]
+  rfl
+
+lemma hinge_angle (ml : ∀ k, 0 < l k) (p : proper m a)
+    (e : j.val = i.val+1)
+    (rF : keeps F) (rG : keeps G) (ok : feasible a h)
+    (a' : ⟪F (direction a h s i),G (direction a h s j)⟫ = dotAt a i) :
+    let q := hinge (draw l a h s) i F G
+    EuclideanGeometry.angle (q i.castSucc) (q i.succ) (q j.succ) = a i.val := by
+  let q := hinge (draw l a h s) i F G
+  change InnerProductGeometry.angle (q i.castSucc - q i.succ) (q j.succ - q i.succ) = _
+  rw [← neg_sub]
+  have k : q i.succ - q i.castSucc = l i • F (direction a h s i) := by
+    change side (hinge (draw l a h s) i F G) i = _
+    rw [hinge_step,if_pos le_rfl,side,step_draw,map_smul]
+  have o : q j.succ - q i.succ = l j • G (direction a h s j) := by
+    rw [linked e]
+    change side (hinge (draw l a h s) i F G) j = _
+    rw [hinge_step,if_neg (show ¬j ≤ i by omega),side,step_draw,map_smul]
+  rw [k,o,← smul_neg, InnerProductGeometry.angle_smul_left_of_pos _ _ (ml i),
+    InnerProductGeometry.angle_smul_right_of_pos _ _ (ml j)]
+  obtain ⟨lo,hi⟩ := p i.val (e ▸ j.isLt)
+  apply Real.injOn_cos ⟨InnerProductGeometry.angle_nonneg _ _,InnerProductGeometry.angle_le_pi _ _⟩
+    ⟨lo.le,hi⟩
+  have t := InnerProductGeometry.cos_angle_mul_norm_mul_norm
+    (-F (direction a h s i)) (G (direction a h s j))
+  rw [norm_neg,rF,rG,length_ok ok,length_ok ok,mul_one,mul_one,inner_neg_left,a',dotAt,neg_neg] at t
+  exact t
+
+lemma join_valid (ml : ∀ k, 0 < l k) (p : proper m a)
+    (ok : safe l a h) (e : j.val = i.val+1)
+    (u : keeps F) (v : keeps G)
+    (ip : 0 < 1 - F (direction a h s i) 2^2)
+    (jp : 0 < 1 - G (direction a h s j) 2^2)
+    (d : 0 ≤ disk (dotAt a i) (F (direction a h s i) 2) (G (direction a h s j) 2))
+    (lft : ∀ k : Fin (m+1), k.val ≤ i.val → F (draw l a h s i.succ-draw l a h s k) 2 > 0)
+    (rgt : ∀ k : Fin (m+1), i.val+1 < k.val → G (draw l a h s k-draw l a h s i.succ) 2 > 0)
+    (b : Bool) : joinArms l a h s i j b F G ∈ configurations l a := by
+  let R := align (dotAt a i) b (direction a h s i) (direction a h s j) F G
+  have rf := (u (direction a h s i)).trans (length_ok ok.1 s i)
+  have rg := (v (direction a h s j)).trans (length_ok ok.1 s j)
+  have w : keeps R := fun z => (yaw_norm (phase_unit rf rg ip jp d b) (G z)).trans (v z)
+  exact hinge_valid (draw_valid ml p ok s) p u w e (hinge_angle ml p e u w ok.1
+    (phase_dot rf rg ip jp _ _)) (fun k n => hinge_clear lft (G:=R) rgt k n)
+
+end
+end ChainLift
+
+/- CloseArms -/
+namespace ChainLift
+open OMA.S_fixed_angle_chain_flat_state_connected
+open scoped RealInnerProductSpace ComplexConjugate
+noncomputable section
+
+variable {m : ℕ} {l : Fin m → ℝ} {a : ℕ → ℝ} {s r : Fin m → Bool}
+    {i j : Fin m} {x y : ℝ} {v w : Fin (m+1) → E3}
+
+lemma stop_zero {W : ℝ → ℝ} (h : ContinuousOn W unitInterval)
+    (start : 0 ≤ W 0) (last : W 1 ≤ 0) :
+    ∃ t ∈ unitInterval, W t = 0 ∧ ∀ b ∈ unitInterval, b ≤ t → 0 ≤ W b := by
+  let K := unitInterval ∩ W ⁻¹' ({0} : Set ℝ)
+  have k : IsCompact K := isCompact_Icc.of_isClosed_subset
+    (h.preimage_isClosed_of_isClosed isClosed_Icc isClosed_singleton) Set.inter_subset_left
+  obtain ⟨u,hu,q⟩ := intermediate_value_Icc' zero_le_one h
+    (show (0:ℝ) ∈ Set.Icc (W 1) (W 0) from ⟨last,start⟩)
+  obtain ⟨t,⟨ht,r⟩,f⟩ := k.exists_isLeast ⟨u,hu,q⟩
+  refine ⟨t,ht,r,?_⟩
+  intro b hb d
+  by_contra! bad
+  obtain ⟨w,hw,v⟩ := intermediate_value_Icc' hb.1 (h.mono (Set.Icc_subset_Icc_right hb.2))
+    (show (0:ℝ) ∈ Set.Icc (W b) (W 0) from ⟨bad.le,start⟩)
+  have m : t ≤ w := f (show w ∈ K from ⟨⟨hw.1,hw.2.trans hb.2⟩,v⟩)
+  exact bad.ne (by rwa [le_antisymm (hw.2) (d.trans m)] at v)
+
+lemma continuous_heading {z : ℝ → ℂ} {Q : ℝ → E3}
+    (hz : ContinuousOn z unitInterval) (hu : ContinuousOn Q unitInterval) :
+    ContinuousOn (fun t => yaw (z t) (Q t)) unitInterval := by
+  have p (k : Fin 3) : ContinuousOn (fun t => Q t k) unitInterval :=
+    (PiLp.continuous_apply _ _ k).comp_continuousOn hu
+  have r := Complex.continuous_re.comp_continuousOn hz
+  have s' := Complex.continuous_im.comp_continuousOn hz
+  have h : ContinuousOn (fun t : ℝ => ![(z t).re*Q t 0-(z t).im*Q t 1,
+      (z t).im*Q t 0+(z t).re*Q t 1,Q t 2]) unitInterval := by
+    apply continuousOn_pi.mpr
+    intro k
+    fin_cases k
+    · exact (r.mul (p 0)).sub (s'.mul (p 1))
+    · exact (s'.mul (p 0)).add (r.mul (p 1))
+    exact p 2
+  exact (PiLp.continuous_toLp 2 _).comp_continuousOn h
+
+variable {h : Fin m → ℝ} {F G : ℝ → Map3}
+
+lemma continuous_join (f : ∀ u, ContinuousOn (fun t => F t u) unitInterval)
+    (g : ∀ u, ContinuousOn (fun t => G t u) unitInterval)
+    (ip : ∀ t ∈ unitInterval, 0 < 1 - F t (direction a h s i) 2^2)
+    (jp : ∀ t ∈ unitInterval, 0 < 1 - G t (direction a h s j) 2^2)
+    (b : Bool) : ContinuousOn (fun t => joinArms l a h s i j b (F t) (G t)) unitInterval := by
+  have z := continuous_phase (f _) (g _) ip jp (dotAt a i) b
+  apply continuousOn_pi.mpr
+  intro k
+  by_cases d : k.val ≤ i.val
+  · simp only [joinArms,hinge,if_pos d,center]
+    exact (f _).add continuousOn_const
+  simp only [joinArms,hinge,if_neg d,center]
+  exact (continuous_heading z (g _)).add continuousOn_const
+
+lemma path_until {P : ℝ → Fin (m+1) → E3} (c : ContinuousOn P unitInterval)
+    {t : ℝ} (u : t ∈ unitInterval)
+    (good : ∀ b ∈ unitInterval, b ≤ t → P b ∈ configurations l a) :
+    JoinedIn (configurations l a) (P 0) (P t) := by
+  have q : ∀ b ∈ unitInterval, b*t ≤ t := fun _ e => mul_le_of_le_one_left u.1 e.2
+  have w : Set.MapsTo (fun b => b*t) unitInterval unitInterval :=
+    fun b e => ⟨mul_nonneg e.1 u.1,(q b e).trans u.2⟩
+  refine JoinedIn.ofLine (c.comp (continuousOn_id.mul_const _) w) ?_ ?_ ?_
+  · simp
+  · simp
+  rintro _ ⟨b,hb,rfl⟩
+  exact good _ (w hb) (q b hb)
+
+theorem path_pair (ml : ∀ k, 0 < l k) (p : proper m a) (ok : safe l a h)
+    (e : j.val = i.val+1) (d : ∀ k, k ≠ i → s k = r k)
+    (f0 : F 0 = LinearMap.id) (g0 : G 0 = LinearMap.id)
+    (f : ∀ u, ContinuousOn (fun t => F t u) unitInterval)
+    (g : ∀ u, ContinuousOn (fun t => G t u) unitInterval)
+    (f' : ∀ t ∈ unitInterval, keeps (F t)) (g' : ∀ t ∈ unitInterval, keeps (G t))
+    (ip : ∀ t ∈ unitInterval, 0 < 1 - F t (direction a h s i) 2^2)
+    (jp : ∀ t ∈ unitInterval, 0 < 1 - G t (direction a h s j) 2^2)
+    (lft : ∀ t ∈ unitInterval, ∀ k : Fin (m+1), k.val ≤ i.val →
+      F t (draw l a h s i.succ-draw l a h s k) 2 > 0)
+    (rgt : ∀ t ∈ unitInterval, ∀ k : Fin (m+1), i.val+1 < k.val →
+      G t (draw l a h s k-draw l a h s i.succ) 2 > 0)
+    (endpt : disk (dotAt a i) (F 1 (direction a h s i) 2) (G 1 (direction a h s j) 2) ≤ 0) :
+    JoinedIn (configurations l a) (draw l a h s) (draw l a h r) := by
+  let X t := F t (direction a h s i) 2
+  let Y t := G t (direction a h s j) 2
+  let D t := disk (dotAt a i) (X t) (Y t)
+  have d0 : 0 ≤ D 0 := by
+    dsimp only [D,X,Y]
+    rw [f0,g0]
+    exact ok.1.2 i j e
+  have cd : ContinuousOn D unitInterval := by
+    have u : ContinuousOn X unitInterval := (PiLp.continuous_apply _ _ _).comp_continuousOn (f _)
+    have v : ContinuousOn Y unitInterval := (PiLp.continuous_apply _ _ _).comp_continuousOn (g _)
+    unfold D disk
+    fun_prop
+  obtain ⟨t,ht,zero,good⟩ := stop_zero cd d0 endpt
+  have go (b : Fin m → Bool) (a' : ∀ k, k ≠ i → s k = b k) :
+      JoinedIn (configurations l a) (draw l a h b) (joinArms l a h s i j (b i) (F t) (G t)) := by
+    have h' := path_until (l:=l) (a:=a) (continuous_join (l:=l) f g ip jp (b i)) ht
+      (fun q hq m => join_valid ml p ok e (f' q hq) (g' q hq) (ip q hq) (jp q hq)
+        (good q hq m) (lft q hq) (rgt q hq) (b i))
+    rwa [f0,g0,join_start ok.1 e a'] at h'
+  have eq : joinArms l a h s i j (s i) (F t) (G t) =
+      joinArms l a h s i j (r i) (F t) (G t) := by
+    dsimp only [D,X,Y] at zero
+    simp only [joinArms,align,phaseAt,twist_match zero (s i) (r i)]
+  have first := go s (fun _ _ => rfl)
+  rw [eq] at first
+  exact first.trans (go r d).symm
+
+end
+end ChainLift
+
+/- Incline -/
+namespace ChainLift
+open OMA.S_fixed_angle_chain_flat_state_connected
+open scoped RealInnerProductSpace ComplexConjugate
+noncomputable section
+
+structure Incline where
+  b : E3
+  amount : ℝ
+  unit : ‖b‖ = 1
+  plane : b 2 = 0
+  lo : 0 ≤ amount
+  hi : amount < 1
+
+namespace Incline
+variable (R : Incline)
+
+def rot (t : ℝ) := tilt R.b (horizontal (t*R.amount)) (t*R.amount)
+def goal (u : E3) := R.amount * ⟪u,R.b⟫
+def supports (u : E3) := R.amount = 0 ∨ 0 < ⟪u,R.b⟫
+
+lemma small {t : ℝ} (u : t ∈ unitInterval) :
+    0 ≤ t*R.amount ∧ t*R.amount ≤ R.amount ∧ 0 < 1-(t*R.amount)^2 := by
+  have h := mul_nonneg u.1 R.lo
+  have z := mul_le_of_le_one_left R.lo u.2
+  have r := z.trans_lt R.hi
+  exact ⟨h,z,by nlinarith only [mul_pos (sub_pos.mpr r) (by linarith : 0 < 1+t*R.amount)]⟩
+
+lemma zero : R.rot 0 = LinearMap.id := by
+  apply LinearMap.ext
+  intro x
+  simp [rot,horizontal,tilt_start]
+
+lemma rigid (t : ℝ) (u : t ∈ unitInterval) : keeps (R.rot t) :=
+  tilt_unit R.unit R.plane (by rw [horizontal_sq (R.small u).2.2];ring)
+
+lemma smooth (u : E3) : Continuous (fun t => R.rot t u) := by
+  simp only [rot,tilt,LinearMap.coe_mk,AddHom.coe_mk,horizontal]
+  fun_prop
+
+lemma finish {u : E3} (h : u 2 = 0) : R.rot 1 u 2 = R.goal u := by
+  rw [rot,tilt_height R.plane,h,mul_zero,zero_add,one_mul,goal]
+
+lemma lift {u : E3} (pos : 0 < u 2) (v : R.supports u)
+    {t : ℝ} (ht : t ∈ unitInterval) : 0 < R.rot t u 2 := by
+  rw [rot,tilt_height R.plane]
+  apply add_pos_of_pos_of_nonneg (mul_pos (horizontal_pos (R.small ht).2.2) pos)
+  rcases v with h|h
+  · rw [h,mul_zero,zero_mul]
+  exact mul_nonneg (R.small ht).1 h.le
+
+lemma upper {u : E3} (d : ‖u‖ = 1) (h : |u 2| + R.amount < 1)
+    {t : ℝ} (ht : t ∈ unitInterval) : 0 < 1-(R.rot t u 2)^2 := by
+  obtain ⟨p,q,z⟩ := R.small ht
+  have b := abs_real_inner_le_norm u R.b
+  rw [d,R.unit,one_mul] at b
+  have c : |horizontal (t*R.amount)| ≤ 1 := by
+    rw [abs_of_pos (horizontal_pos z)]
+    nlinarith only [horizontal_sq z,sq_nonneg (t*R.amount)]
+  have v : |R.rot t u 2| < 1 := by
+    rw [rot,tilt_height R.plane]
+    apply lt_of_le_of_lt (abs_add_le _ _)
+    rw [abs_mul,abs_mul,abs_of_nonneg p]
+    exact lt_of_le_of_lt (add_le_add (mul_le_of_le_one_left (abs_nonneg _) c)
+      ((mul_le_of_le_one_right p b).trans q)) h
+  have w := mul_pos (sub_pos.mpr v) (add_pos_of_pos_of_nonneg zero_lt_one (abs_nonneg (R.rot t u 2)))
+  nlinarith only [sq_abs (R.rot t u 2),w]
+
+end Incline
+
+end
+end ChainLift
+
+/- Oppose -/
+namespace ChainLift
+open OMA.S_fixed_angle_chain_flat_state_connected
+open scoped RealInnerProductSpace ComplexConjugate Topology
+noncomputable section
+
+variable {m : ℕ} {l : Fin m → ℝ} {a : ℕ → ℝ} {s r : Fin m → Bool}
+    {i j : Fin m} {x y : ℝ} {v w : Fin (m+1) → E3}
+
+variable {R T : Incline}
+
+def front (l : Fin m → ℝ) (a : ℕ → ℝ) (s : Fin m → Bool)
+    (i j : Fin m) (R T : Incline) (x : ℝ) :=
+  let A := draw l a (evenH m x) s
+  (∀ k : Fin (m+1), k.val ≤ i.val → R.supports (A i.succ - A k)) ∧
+  (∀ k : Fin (m+1), i.val+1 < k.val → T.supports (A k - A i.succ)) ∧
+  |x| + R.amount < 1 ∧ |x| + T.amount < 1 ∧
+  disk (dotAt a i) (R.rot 1 (direction a (evenH m x) s i) 2)
+    (T.rot 1 (direction a (evenH m x) s j) 2) < 0
+
+lemma front_join (ml : ∀ k, 0 < l k) (p : proper m a) (lo : 0 < x)
+    (ok : feasible a (evenH m x)) (e : j.val = i.val+1)
+    (d : ∀ k, k ≠ i → s k = r k) (h : front l a s i j R T x) :
+    JoinedIn (configurations l a) (draw l a (evenH m x) s) (draw l a (evenH m x) r) := by
+  obtain ⟨L,U,b,c,g⟩ := h
+  have f : safe l a (evenH m x) := ⟨ok,free_positive ml (fun _ => lo)⟩
+  apply path_pair ml p f e d R.zero T.zero (fun z => (R.smooth z).continuousOn)
+    (fun z => (T.smooth z).continuousOn) R.rigid T.rigid
+    (fun t ht => R.upper (length_ok ok s i) b ht)
+    (fun t ht => T.upper (length_ok ok s j) c ht) _ _ g.le
+  · intro t ht k q
+    apply R.lift _ (L k q) ht
+    rw [PiLp.sub_apply]
+    exact sub_pos.mpr (swing_strict ml s a lo (by simp;omega))
+  intro t ht k q
+  apply T.lift _ (U k q) ht
+  rw [PiLp.sub_apply]
+  exact sub_pos.mpr (swing_strict ml s a lo q)
+
+lemma near_gt {W : ℝ → ℝ} (c : ContinuousOn W unitInterval) {r : ℝ} (atZero : r < W 0) :
+    ∀ᶠ t in 𝓝[>] (0:ℝ), r < W t := by
+  have h : unitInterval ∈ 𝓝[>] (0:ℝ) :=
+    Filter.mem_of_superset (Ioc_mem_nhdsGT zero_lt_one) Set.Ioc_subset_Icc_self
+  exact ((c.continuousWithinAt (show (0:ℝ) ∈ unitInterval from ⟨le_rfl,zero_le_one⟩)).mono_of_mem_nhdsWithin h).tendsto.eventually
+    (lt_mem_nhds atZero)
+
+lemma near_support {W : ℝ → E3} (c : ContinuousOn W unitInterval) (h : R.supports (W 0)) :
+    ∀ᶠ t in 𝓝[>] (0:ℝ), R.supports (W t) := by
+  rcases h with d|d
+  · exact Filter.Eventually.of_forall fun _ => Or.inl d
+  have z := near_gt (c.inner (𝕜:=ℝ) (continuousOn_const (c:=R.b))) d
+  exact z.mono fun _ u => Or.inr u
+
+lemma near_front {u : ℝ} (b : ∀ t ∈ unitInterval, feasible a (evenH m (t*u)))
+    (h : front l a s i j R T 0) : ∀ᶠ t in 𝓝[>] (0:ℝ), front l a s i j R T (t*u) := by
+  have z (k : Fin m) : ContinuousOn (fun t => evenH m (t*u) k) unitInterval := by
+    unfold evenH;fun_prop
+  have d := continuous_draw (l:=l) b z s
+  have y (k : Fin m) (V : Incline) :
+      ContinuousOn (fun t => V.rot 1 (direction a (evenH m (t*u)) s k) 2) unitInterval := by
+    have w := continuous_vec (z k) (continuous_bearing b z s k.val)
+    exact (PiLp.continuous_apply _ _ _).comp_continuousOn
+      ((V.rot 1).continuous_of_finiteDimensional.comp_continuousOn w)
+  obtain ⟨L,U,_,_,v⟩ := h
+  dsimp only [front]
+  refine Filter.eventually_and.mpr ⟨Filter.eventually_all.mpr ?_,Filter.eventually_and.mpr
+    ⟨Filter.eventually_all.mpr ?_,Filter.eventually_and.mpr ⟨?_,Filter.eventually_and.mpr ⟨?_,?_⟩⟩⟩⟩
+  · intro k
+    by_cases q : k.val ≤ i.val
+    · exact (near_support (R:=R) ((continuousOn_pi.mp d i.succ).sub (continuousOn_pi.mp d k))
+        (by simpa using L k q)).mono fun _ t _ => t
+    exact Filter.Eventually.of_forall fun _ t => (q t).elim
+  · intro k
+    by_cases q : i.val+1 < k.val
+    · exact (near_support (R:=T) ((continuousOn_pi.mp d k).sub (continuousOn_pi.mp d i.succ))
+        (by simpa using U k q)).mono fun _ t _ => t
+    exact Filter.Eventually.of_forall fun _ t => (q t).elim
+  · have e := near_gt (W:=fun t => 1-(|t*u|+R.amount)) (by fun_prop)
+      (r:=0) (by simpa using R.hi)
+    exact e.mono fun _ q => sub_pos.mp q
+  · have e := near_gt (W:=fun t => 1-(|t*u|+T.amount)) (by fun_prop)
+      (r:=0) (by simpa using T.hi)
+    exact e.mono fun _ q => sub_pos.mp q
+  have f := y i R
+  have g := y j T
+  have e := near_gt (W:=fun t => -disk (dotAt a i)
+    (R.rot 1 (direction a (evenH m (t*u)) s i) 2)
+    (T.rot 1 (direction a (evenH m (t*u)) s j) 2))
+    (by unfold disk;fun_prop) (r:=0) (by simpa using v)
+  exact e.mono fun _ q => neg_pos.mp q
+
+/-- Feasibility test entirely in the zero-height code. -/
+def simultaneous (l : Fin m → ℝ) (a : ℕ → ℝ) (s : Fin m → Bool) (i j : Fin m) :=
+  ∃ R T : Incline,
+    (∀ k : Fin (m+1), k.val ≤ i.val →
+      R.supports (draw l a 0 s i.succ - draw l a 0 s k)) ∧
+    (∀ k : Fin (m+1), i.val+1 < k.val →
+      T.supports (draw l a 0 s k - draw l a 0 s i.succ)) ∧
+    disk (dotAt a i) (R.goal (direction a 0 s i)) (T.goal (direction a 0 s j)) < 0
+
+theorem bilateral (ml : ∀ k, 0 < l k) (p : proper m a) {g : Fin m → ℝ}
+    (ok : safe l a g) (e : j.val = i.val+1)
+    (d : ∀ k, k ≠ i → s k = r k) (h : simultaneous l a s i j) :
+    JoinedIn (configurations l a) (draw l a g s) (draw l a g r) := by
+  obtain ⟨R,T,L,U,b⟩ := h
+  have w : front l a s i j R T 0 := by
+    refine ⟨L,U,by simpa using R.hi,by simpa using T.hi,?_⟩
+    rw [R.finish (show direction a (evenH m 0) s i 2 = 0 from rfl),
+      T.finish (show direction a (evenH m 0) s j 2 = 0 from rfl)]
+    exact b
+  obtain ⟨u,hu,f⟩ := even_feasible p
+  have gt : ∀ᶠ t in 𝓝[>] (0:ℝ), t ∈ Set.Ioc (0:ℝ) 1 := Ioc_mem_nhdsGT zero_lt_one
+  obtain ⟨t,ht,good⟩ := (gt.and (near_front f w)).exists
+  have lo := mul_pos ht.1 hu
+  have v : safe l a (evenH m (t*u)) := ⟨f t ⟨ht.1.le,ht.2⟩,free_positive ml (fun _ => lo)⟩
+  have path := front_join ml p lo v.1 e d good
+  have one := walk ml p ok.1 (Or.inl ok.2) v s (draw_valid ml p ok s)
+  have two := walk ml p ok.1 (Or.inl ok.2) v r (draw_valid ml p ok r)
+  exact one.trans (path.trans two.symm)
+
+theorem bilateral_switch (ml : ∀ k, 0 < l k) (p : proper m a)
+    (e : j.val = i.val+1)
+    (b : ∀ s : Fin m → Bool, ∃ t, simultaneous l a t i j ∧ ∀ k, s k ≠ t k → switches l a k) :
+    switches l a i := by
+  intro g s r u d
+  obtain ⟨t,h,c⟩ := b s
+  let t' := Function.update t i (r i)
+  have q : ∀ k, k ≠ i → t k = t' k := fun k w => (Function.update_of_ne w _ _).symm
+  have c' : ∀ k, r k ≠ t' k → switches l a k := by
+    intro k ne
+    by_cases w : k = i
+    · subst k
+      exact (ne (by simp [t'])).elim
+    rw [← d k w,← q k w] at ne
+    exact c k ne
+  exact (switches_away ml p u c).trans
+    ((bilateral ml p u e q h).trans (switches_away ml p u c').symm)
+
+end
+end ChainLift
+
+/- Bridge -/
+namespace ChainLift
+open OMA.S_fixed_angle_chain_flat_state_connected
+
+noncomputable section
+
+variable {m : ℕ} {l : Fin m → ℝ} {a : ℕ → ℝ} {s r : Fin m → Bool}
+    {i j : Fin m} {x y : ℝ} {v w : Fin (m+1) → E3}
+
+variable {g : Fin m → ℝ}
+
+def bridge (l : Fin m → ℝ) (a : ℕ → ℝ) (i j : Fin m) :=
+  ∃ (g : Fin m → ℝ) (s t : Fin m → Bool), safe l a g ∧ s i = s j ∧ t i ≠ t j ∧
+    JoinedIn (configurations l a) (draw l a g s) (draw l a g t)
+
+def bothSigns (l : Fin m → ℝ) (a : ℕ → ℝ) (i j : Fin m) :=
+  ∃ s t : Fin m → Bool, s i = s j ∧ t i ≠ t j ∧
+    draw l a 0 s ∈ configurations l a ∧ draw l a 0 t ∈ configurations l a
+
+lemma different_pair (u : safe l a g)
+    (ne : ¬ (s i = s j ↔ r i = r j))
+    (path : JoinedIn (configurations l a) (draw l a g s) (draw l a g r)) :
+    bridge l a i j := by
+  by_cases p : s i = s j
+  · exact ⟨g,s,r,u,p,fun q => ne (iff_of_true p q),path⟩
+  exact ⟨g,r,s,u,by by_contra q;exact ne (iff_of_false p q),p,path.symm⟩
+
+lemma bridge_flat (ml : ∀ k, 0 < l k) (p : proper m a)
+    (ne : ¬ (s i = s j ↔ r i = r j))
+    (path : JoinedIn (configurations l a) (draw l a 0 s) (draw l a 0 r)) :
+    bridge l a i j := by
+  obtain ⟨g,u⟩ := get_safe ml p
+  have first := walk ml p (feasible_zero a) (Or.inr rfl) u s path.source_mem
+  have second := walk ml p (feasible_zero a) (Or.inr rfl) u r path.target_mem
+  exact different_pair u ne (first.symm.trans (path.trans second))
+
+theorem bridge_tilt (ml : ∀ k, 0 < l k) (p : proper m a) {k n : Fin m}
+    (d : i ≠ j) (e : n.val = k.val+1) (t : k = i ∨ k = j)
+    (h : simultaneous l a s k n) : bridge l a i j := by
+  obtain ⟨g,u⟩ := get_safe ml p
+  let r := Function.update s k (!(s k))
+  have b : ∀ v, v ≠ k → s v = r v := fun _ z => (Function.update_of_ne z _ _).symm
+  have a' : r k = !(s k) := Function.update_self _ _ _
+  apply different_pair u _ (bilateral ml p u e b h)
+  rcases t with rfl|rfl
+  · rw [a',← b j d.symm]
+    cases s k <;> cases s j <;> simp
+  rw [a',← b i d]
+  cases s i <;> cases s k <;> simp
+
+lemma to_relative (ml : ∀ k, 0 < l k) (p : proper m a)
+    (h : ∀ k, k ≠ i → k ≠ j → switches l a k)
+    (e : draw l a 0 s ∈ configurations l a) (u : safe l a g)
+    (t : s i = s j ↔ r i = r j) :
+    JoinedIn (configurations l a) (draw l a 0 s) (draw l a g r) := by
+  have go (q : Fin m → Bool) (path : JoinedIn (configurations l a) (draw l a 0 s) (draw l a 0 q))
+      (a' : q i = r i) (b' : q j = r j) :
+      JoinedIn (configurations l a) (draw l a 0 s) (draw l a g r) := by
+    have rise := walk ml p (feasible_zero a) (Or.inr rfl) u q path.target_mem
+    refine (path.trans rise).trans (switches_away ml p u ?_)
+    intro k ne
+    exact h k (fun z => ne (z.symm ▸ a')) (fun z => ne (z.symm ▸ b'))
+  by_cases q : s i = r i
+  · apply go s (JoinedIn.refl e) q
+    rw [q] at t
+    cases u : r i <;> cases v : s j <;> cases w : r j <;> simp [u,v,w] at t ⊢
+  apply go (mirror s) (mirror_move e)
+  · unfold mirror;cases x : s i <;> cases y : r i <;> simp [x,y] at q ⊢
+  unfold mirror
+  cases x : s i <;> cases y : r i <;> cases v : s j <;> cases w : r j <;> simp [x,y,v,w] at q t ⊢
+
+theorem two_turns (ml : ∀ k, 0 < l k) (p : proper m a)
+    (h : ∀ k, k ≠ i → k ≠ j → switches l a k)
+    (step : bothSigns l a i j → bridge l a i j) : connects l a := by
+  intro v w hv hw vf wf
+  obtain ⟨s,z⟩ := encode ml hv vf
+  obtain ⟨r,y⟩ := encode ml hw wf
+  refine z.trans (JoinedIn.trans ?_ y.symm)
+  have u := z.target_mem
+  have t := y.target_mem
+  have join {A B : Fin m → Bool}
+      (q : draw l a 0 A ∈ configurations l a) (f : draw l a 0 B ∈ configurations l a)
+      (x : A i = A j) (k : B i ≠ B j) :
+      JoinedIn (configurations l a) (draw l a 0 A) (draw l a 0 B) := by
+    obtain ⟨g,S,T,ok,b,c,path⟩ := step ⟨A,B,x,k,q,f⟩
+    exact (to_relative ml p h q ok (iff_of_true x b)).trans
+      (path.trans (to_relative ml p h f ok (iff_of_false k c)).symm)
+  by_cases e : s i = s j ↔ r i = r j
+  · obtain ⟨g,ok⟩ := get_safe ml p
+    have finish := walk ml p (feasible_zero a) (Or.inr rfl) ok r t
+    exact (to_relative ml p h u ok e).trans finish.symm
+  by_cases o : s i = s j
+  · exact join u t o (fun q => e (iff_of_true o q))
+  exact (join t u (by by_contra d;exact e (iff_of_false o d)) o).symm
+
+lemma bad_pair (ml : ∀ k, 0 < l k) (p : proper m a) (bad : ¬connects l a) :
+    ∃ i j : Fin m, i < j ∧ ¬switches l a i ∧ ¬switches l a j := by
+  by_contra! h
+  apply bad
+  apply omit_one ml p
+  intro i j d
+  rcases lt_or_gt_of_ne d with e|e
+  · exact or_iff_not_imp_left.mpr (h i j e)
+  exact or_iff_not_imp_right.mpr (h j i e)
+
+lemma inner_bad (ml : ∀ k, 0 < l k) (p : proper m a) (b : ¬switches l a i) :
+    0 < i.val ∧ i.val+2 < m := by
+  obtain ⟨⟨k,u,y,d,_⟩,⟨r,v,z,w,_⟩⟩ := blockers ml p b
+  omega
+
+theorem six_edges {L : Fin 6 → ℝ} (ml : ∀ k, 0 < L k) (p : proper 6 a)
+    (step : bothSigns L a 1 3 → bridge L a 1 3) : connects L a := by
+  by_contra bad
+  obtain ⟨i,j,t,x,y⟩ := bad_pair ml p bad
+  have ii := inner_bad ml p x
+  have jj := inner_bad ml p y
+  have d := not_adjacent ml p x y t
+  have hi : i = 1 := Fin.ext (show i.val = 1 by omega)
+  have hj : j = 3 := Fin.ext (show j.val = 3 by omega)
+  apply bad
+  apply two_turns ml p _ step
+  intro k u v
+  by_contra w
+  have q := inner_bad ml p w
+  rw [← hi] at u
+  rw [← hj] at v
+  have k' := not_adjacent ml p x w (by omega)
+  omega
+
+theorem six_tilt {L : Fin 6 → ℝ} {q : Fin 6 → Bool} (ml : ∀ k, 0 < L k) (p : proper 6 a)
+    (h : simultaneous L a q 1 2 ∨ simultaneous L a q 3 4) : connects L a := by
+  apply six_edges ml p
+  intro _
+  rcases h with t|t
+  · exact bridge_tilt ml p (by decide) rfl (Or.inl rfl) t
+  exact bridge_tilt ml p (by decide) rfl (Or.inr rfl) t
+
+theorem six_motion {L : Fin 6 → ℝ} {q w : Fin 6 → Bool} (ml : ∀ k, 0 < L k) (p : proper 6 a)
+    (d : ¬ (q 1 = q 3 ↔ w 1 = w 3))
+    (path : JoinedIn (configurations L a) (draw L a 0 q) (draw L a 0 w)) :
+    connects L a := six_edges ml p (fun _ => bridge_flat ml p d path)
+
+end
+end ChainLift
+
 #print axioms ChainLift.clear
 #print axioms ChainLift.ready
 #print axioms ChainLift.feasible.blend_ok
@@ -3320,3 +4102,27 @@ end ChainLift
 #print axioms ChainLift.consecutive
 #print axioms ChainLift.short_gap
 #print axioms ChainLift.five_or_less
+#print axioms ChainLift.hinge_valid
+#print axioms ChainLift.hinge_clear
+#print axioms ChainLift.phase_unit
+#print axioms ChainLift.phase_dot
+#print axioms ChainLift.join_start
+#print axioms ChainLift.hinge_angle
+#print axioms ChainLift.join_valid
+#print axioms ChainLift.stop_zero
+#print axioms ChainLift.continuous_join
+#print axioms ChainLift.path_pair
+#print axioms ChainLift.Incline.rigid
+#print axioms ChainLift.Incline.lift
+#print axioms ChainLift.Incline.upper
+#print axioms ChainLift.front_join
+#print axioms ChainLift.near_front
+#print axioms ChainLift.bilateral
+#print axioms ChainLift.bilateral_switch
+#print axioms ChainLift.bridge_tilt
+#print axioms ChainLift.bridge_flat
+#print axioms ChainLift.to_relative
+#print axioms ChainLift.two_turns
+#print axioms ChainLift.six_edges
+#print axioms ChainLift.six_tilt
+#print axioms ChainLift.six_motion
