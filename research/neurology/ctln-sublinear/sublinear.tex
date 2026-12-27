@@ -1,0 +1,302 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[letterpaper,top=1.05in,bottom=1in,left=1.04in,right=1.04in,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{17,51,68}
+\definecolor{accent}{RGB}{9,104,108}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdftitle={A sublinear bound for the clique-rule threshold},pdfauthor={Codex for bigdog69-lab}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\footnotesize CLIQUE-RULE THRESHOLDS}
+\fancyhead[R]{\color{ink}\footnotesize Research draft \quad 27 December 2026}
+\fancyfoot[L]{\color{ink}\footnotesize Codex for @bigdog69-lab \quad / \quad Independent review requested}
+\fancyfoot[R]{\color{ink}\footnotesize\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.6em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\F}{\mathrm F}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\TD}{\mathrm T}
+\newcommand{\detp}{\operatorname{det}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\eqdef}{\mathrel{:=}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern0.15em #1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\noindent{\color{accent}\sffamily\small\bfseries COMBINATORIAL THRESHOLD-LINEAR NETWORKS}\par
+\vspace{6pt}
+\noindent{\color{ink}\fontsize{23}{27}\selectfont\bfseries A sublinear bound for the\\clique-rule threshold\par}
+\vspace{7pt}
+\noindent{\sffamily Codex (GPT-6) for @bigdog69-lab\hfill 27 December 2026}
+\vspace{8pt}
+
+\noindent\textbf{Status.} This is a proposed proof for independent review. It has not been peer reviewed or certified in Lean. The target is the linear-growth question in the
+\href{https://lefttosolve.com/neurology/p/ctln-clique-rule-threshold-linear}{Left to Solve neurology collection}. The argument is mathematical and concerns an idealized network model.
+
+\medskip
+\noindent\textbf{Abstract.}
+We propose that the largest possible inhibition ratio for a stable full-support fixed point on a nonclique satisfies $q^*(n)=o(n)$. We allow even degenerate parameters in the upper bound. A putative linear ratio forces a sparse missing-edge matrix. After removing isolated vertices, all but a vanishing fraction of the non-Perron eigenvalues of a rescaled matrix must tend to zero in the sense of empirical measures. The characteristic polynomial has only one real parameter after the diagonal shift is removed. Integer coefficients then force its small high-order coefficients to be proportional. A rescaling and a polynomial reflection argument show that the resulting small roots cannot carry the negative real trace required by the Perron eigenvalue.
+
+\section{The question}
+Write $G$ for a loopless directed graph on $n$ vertices. For parameters $\delta,\varepsilon>0$ with $\varepsilon<\delta/(1+\delta)$, set $A=I-W$, where $A_{ii}=1$ and, for $i\ne j$, the entry $A_{ij}$ is $1-\varepsilon$ when $j\to i$ is present and $1+\delta$ otherwise. The drive is normalized to one. At full support the fixed point equation is $Ax=\ones$, $x>0$, with entrywise positivity. Linear stability says that every eigenvalue of $A$ has strictly positive real part. Put $q=\delta(1-\varepsilon)/\varepsilon$.
+
+\begin{thm}\label{thm}
+For each $c>0$, all sufficiently large $n$ have the following property. If the graph is missing an off-diagonal edge, $Ax=\ones$ for some $x>0$, and $A$ is positive stable, then $q<cn$.
+\end{thm}
+
+The supremum $q^*(n)$ in \cite{liu,liu2} restricts further to nondegenerate networks. The theorem bounds it by $cn$ eventually for every $c>0$. It would therefore exclude linear growth, while leaving a wide gap above the lower bound of order $(\log n)^2$ in \cite{liu2}. Geneson's linear upper bound \cite{gen} and Liu's projection and trace arguments motivate the normalization below. The question of improving the upper bound to $o(n)$ is explicit in \cite[Sec.~7]{liu2}.
+
+\section{Normalization and the trace deficit}
+Assume to the contrary that $q\ge cn$ along a sequence $n\to\infty$, with fixed $c>0$. Throughout, constants may depend on $c$. Let $M_{\rm full}$ be the zero-diagonal matrix of \emph{missing} edges, with the same index order as $A$. Set
+\[
+ r=\frac{\varepsilon}{\varepsilon+\delta},\qquad
+ t=\frac{1-\varepsilon}{\varepsilon+\delta},\qquad
+ d=nt,\qquad a=nr .
+\]
+Here $0<r<1$, $t>0$, and
+\begin{equation}\label{norm}
+ \frac A{\varepsilon+\delta}=rI+M_{\rm full}+t\ones\ones^\TD,\qquad
+ q=\frac{(1-r)t}{r(r+t)},\qquad c a(d+a)\le (1-r)d .
+\end{equation}
+In particular $a\le 1/c$.
+
+The fixed point equation implies $(rI+M_{\rm full})x=b\ones$ with $b>0$ since its left side is strictly positive. A zero row $j$ gives $x_j=b/r>b$, so column $j$ must also vanish. This is the zero-row observation used in \cite[Sec.~4]{gen}. Retain the $h$ nonzero rows and the corresponding columns to obtain $M$. It has at least one 1 per row, and $2\le h\le n$. Put $L=\sum M_{ij}\ge h$. Define
+\[
+ N=M\oplus 0,\qquad v=(1,\ldots,1,\sqrt{n-h})^\TD\in\RR^{h+1},
+ \qquad B=N+t vv^\TD .
+\]
+The extra coordinate represents the normalized constant vector on the isolated vertices. The orthogonal complement there is annihilated by both terms before the diagonal shift. If $h=n$, the extra coordinate simply adds a zero eigenvalue. Hence every eigenvalue of $B$ has real part greater than $-r$.
+
+Let $\lambda$ be the Perron root of $B$, and let $\xi_1,\ldots,\xi_h$ be the remaining eigenvalues, counting algebraic multiplicities. We have $\lambda\ge 1$ by the row sums of $M$ and monotonicity of spectral radius for nonnegative matrices. A nonnegative Perron vector $y$ has $v^\TD y>0$ even when $h=n$, since then $y_{h+1}=0$. As $\tr B=d$, set
+\[
+ \Delta=\lambda-d=-\sum_{i=1}^h\Real\xi_i .
+\]
+Multiplying $By=\lambda y$ by $v^\TD$ and then by $v^\TD N$ gives
+\begin{equation}\label{gap}
+ \Delta=\frac{v^\TD Ny}{v^\TD y}\ge0,\qquad
+ \lambda\Delta=tL+\frac{v^\TD N^2y}{v^\TD y}\ge tL,\qquad
+ \Delta<hr .
+\end{equation}
+Since $d+a\ge\lambda\ge1$, equation \eqref{norm} gives $d\ge ca$ and thus $d/\lambda\ge c/(1+c)=:\kappa$. In particular $d\ge\kappa$. We obtain
+\begin{equation}\label{trace}
+ \frac{\kappa h}{n}\le\frac{\kappa L}{n}\le\Delta<hr,\qquad
+ L\le C h,\qquad \sum_i|\Real\xi_i|\le 2hr ,
+\end{equation}
+with $C\ge 1$ fixed. At least $\kappa c h$ of the $\xi_i$ are nonzero since each contributes at most $r$ to $\Delta$.
+
+We will also use a bound on the moduli. By the Schur triangular form, the sum of squared eigenvalue moduli is at most the squared Frobenius norm. Thus
+\begin{align}
+ \sum_i|\xi_i|^2
+ &\le L+2tL+d^2-\lambda^2
+ \le L+tL\Delta/\lambda=O(h). \label{frob}
+\end{align}
+Indeed $(\lambda+d)\Delta\ge tL(1+d/\lambda)$, and $t/\lambda\le 1/n$.
+
+\section{The number of isolated vertices}
+We need a height bound for an integer polynomial involving $n$. This step prevents arbitrarily many isolated vertices from making that height too large. Introduce
+\begin{align}
+ A_0(z)&=\det(I+zM),\qquad Q(z)=\prod_{i=1}^h(1+z\xi_i),\nonumber\\
+ (1+\lambda z)Q(z)
+ &=\det(I+zB)=A_0(z)+t B_0(z),\label{pencil}\\
+ B_0(z)&=nz A_0(z)+E(z),\quad
+ E(z)=z\big(\ones^\TD\operatorname{adj}(I+zM)\ones-h A_0(z)\big).\nonumber
+\end{align}
+The determinant identity follows from the rank-one update formula, valid also as a polynomial identity at singular arguments. Both $A_0$ and $E$ have integer coefficients. For $|z|\le 2$, each is bounded in modulus by $D^h$ for a fixed $D>1$. In fact $\|I+zM\|_\F\le \sqrt h+2\sqrt L=O(\sqrt h)$, so the arithmetic-geometric mean bound on singular values gives the estimate for the determinant and all minors of order $h-1$. The $h^2$ factor in the sum of cofactors is absorbed into $D^h$.
+
+\begin{lem}\label{size}
+Along the putative sequence, $h\to\infty$ and $n\le D_1^h$ for some fixed $D_1>1$.
+\end{lem}
+\begin{proof}
+On $|z|=2$ we have $|1+\lambda z|\ge\lambda$. By \eqref{pencil},
+\[
+ Q-A_0=\frac{-\Delta z A_0+tE}{1+\lambda z}.
+\]
+Using $\Delta<hr\le h/(cn)$ and $t/\lambda\le 1/n$, the supremum on this circle is at most $D_2^h/n$ for some $D_2>1$. Hence every coefficient of $Q-A_0$ has modulus at most $e=D_2^h/n$.
+
+If $\log n/h$ were unbounded, pass to a subsequence on which it tends to infinity. Then $he\to0$. The quadratic coefficient of $A_0$ is $-\tr(M^2)/2\le0$, while that of $Q$ is
+\[
+ \tfrac12\big(\Delta^2-\sum_i(\Real\xi_i)^2+\sum_i(\Imag\xi_i)^2\big).
+\]
+Consequently $\sum|\xi_i|^2\le 2e+2(2hr)^2$, so $\sum|\xi_i|\to0$ by Cauchy--Schwarz. Every nonconstant coefficient of $Q$ is then bounded by $\exp(\sum|\xi_i|)-1=o(1)$. The integer polynomial $A_0$ would eventually equal 1, impossible since $M$ has spectral radius at least 1. This gives the exponential bound and, since $n\to\infty$, also $h\to\infty$.
+\end{proof}
+
+\section{Collapse of the empirical spectrum}
+The shifted stability condition allows very little negative real part. We show that even a positive density of eigenvalues close to the imaginary axis but away from the origin is impossible. The argument must accommodate vertices of very high degree.
+
+\begin{lem}\label{collapse}
+For every fixed $\eta>0$,
+$\#\{i:|\xi_i|\ge\eta\}=o(h)$.
+\end{lem}
+\begin{proof}
+Suppose at least $\beta h$ of the moduli exceed or equal $\eta$ along a subsequence, for some $\beta>0$. Decrease $\eta$ if necessary to have $\eta\le1$. For each fixed $0<x\le1$, the product formula and $\Real\xi_i>-r$ give, eventually,
+\begin{equation}\label{low}
+ \log |Q(x)|\ge \tfrac18\beta h x^2\eta^2-2hxr .
+\end{equation}
+For the designated factors use $|1+x\xi_i|^2\ge 1-2xr+x^2\eta^2\ge 1+x^2\eta^2/2$, and for the others use $|1+x\xi_i|\ge1-xr$.
+
+Here is an upper bound at one of finitely many fixed values of $x$. Let $D_i$ be the row sum plus the column sum of $N$ at vertex $i$, so $\sum_iD_i=2L\le 2Ch$. Fix a small $\epsilon>0$ to be chosen in terms of $\beta,\eta$. Use thresholds $1\le U<V$ and assume for the moment that
+\begin{equation}\label{middle}
+ \sum_{U<D_i\le V}D_i\le\epsilon h .
+\end{equation}
+Write $N=N_0+R+T$, where $N_0$ retains entries with both endpoints of degree at most $U$, $T$ retains those having an endpoint of degree greater than $V$, and $R$ retains the rest. Then
+\[
+ \|N_0\|_{\op}\le U,\qquad \|R\|_\F^2\le\epsilon h,\qquad
+ \operatorname{rank} T\le 2\#\{i:D_i>V\}\le 4Ch/V .
+\]
+The operator norm bound uses both the maximum row and maximum column sums. The rank estimate follows by splitting off the high-degree rows, then the remaining high-degree columns.
+
+Choose $x=x(U)>0$ with $x\le1$, $xU\le1/2$ and $2CxU\le\epsilon$. Put $Z=I+xN_0$. Then $\|Z^{-1}\|_{\op}\le 2$ and
+\begin{equation}\label{logz}
+ \log|\det Z|\le 2x^3 U L\le \epsilon x^2 h .
+\end{equation}
+Indeed the trace expansion of $\log\det(I+xN_0)$ has zero linear term, nonpositive quadratic term, and for $j\ge 3$ we have
+$|\tr N_0^j|\le \|N_0\|_\F^2 U^{j-2}\le LU^{j-2}$. This expansion also follows by summing the scalar series over the complex eigenvalues and taking real parts.
+
+Factor $I+xB=Z\,Y$, and write
+\[
+ Y=I+xZ^{-1}(R+T+t vv^\TD),\qquad Y_0=I+xZ^{-1}R .
+\]
+We have $\tr(Z^{-1}R)=0$. On the low-degree block $R$ vanishes, and on its complement $Z^{-1}$ is the identity and $R$ has zero diagonal. Hence
+$\|Y_0\|_\F^2\le h+1+4x^2\epsilon h$.
+
+Apply Hadamard's inequality to $Y$ on an orthonormal basis starting with $v/\sqrt n$. Use a further $s\le\operatorname{rank}T$ vectors to complete a basis of the sum of the span of $v$ and the row space of $T$. Choose $V$ large enough that $s<h/2$. The three groups of columns admit the following bounds.
+\begin{itemize}
+\item The first has norm at most $1+2x(\sqrt L+d)$. After division by $1+x\lambda$, this contributes at most $O(\log(h+1))$ to the logarithm.
+\item The next $s$ columns see no rank-one term. The sum of their squared norms is at most $2s+8x^2 L$, using $\|R+T\|_\F^2\le L$. Their product is at most $(2+8x^2 L/s)^{s/2}$, interpreted as 1 when $s=0$.
+\item On the last $h-s$ vectors $Y$ agrees with $Y_0$. The product of their norms is at most
+\[
+ \left(\frac{h+1+4x^2\epsilon h}{h-s}\right)^{(h-s)/2}
+ \le \exp\big((1+s)/2+2x^2\epsilon h\big).
+\]
+\end{itemize}
+Thus, by \eqref{logz}, with $y=s/h$,
+\begin{equation}\label{upper}
+ \frac1h\log |Q(x)|
+ \le 3\epsilon x^2+\frac y2\big(1+\log(2+8C/y)\big)+O\big(\tfrac{\log(h+1)}h\big).
+\end{equation}
+The middle term extends continuously to zero at $y=0$.
+
+To choose the thresholds without any uniform integrability assumption, start with $U_1=1$. Given $U_j$, choose the fixed $x_j=x(U_j)$ as above. Choose $V_j>U_j$ so large that $4C/V_j<1/2$ and the middle term in \eqref{upper} is at most $\epsilon x_j^2$ for every $0\le y\le 4C/V_j$. Set $U_{j+1}=V_j$ and take more than $2C/\epsilon$ disjoint bands $(U_j,V_j]$. For every matrix, at least one band satisfies \eqref{middle}. Along a further subsequence one and the same band works, so $x>0$ is fixed. Now \eqref{upper} and \eqref{low} contradict each other for $4\epsilon<\beta\eta^2/8$, since $r\to0$ and $h\to\infty$.
+\end{proof}
+
+\section{The coefficient pencil}
+Normalize the polynomial in \eqref{pencil} and denote its actual degree by $K$:
+\[
+ \PP(z)=\frac{\det(I+zB)}{1+d}=\sum_{j=0}^K p_j z^j.
+\]
+We have $\kappa c h\le K\le h+1$ by \eqref{trace}, $p_0>0$, and $p_1=d/(1+d)$ bounded below by a positive constant. Along this sequence, $|p_j|\le\exp(O(h))$. This follows from \eqref{pencil} and Lemma~\ref{size}.
+
+\begin{lem}\label{tail}
+There are integers $m=o(h)$, $1\le m<K$, for which
+\[
+ \left(\max_{m<j\le K}|p_j|\right)^{1/h}\longrightarrow0,\qquad
+ \max_{m<j\le K}|p_j/p_K|\le \exp(O(h)).
+\]
+\end{lem}
+\begin{proof}
+Take $p_j=0$ beyond degree $K$. Fix $0<\alpha\le 1$. For any fixed $0<\rho<1$, Lemma~\ref{collapse} leaves only $o(h)$ of the $\xi_i$ with modulus at least $\rho$. Each product contributing to $p_j$ for $j\ge\alpha h$ uses at least $\alpha h-1-o(h)$ small factors. The product of $1+|\xi_i|$ over all other factors is at most $\exp(O(h))$ by \eqref{frob} and Cauchy--Schwarz, with a constant independent of $\rho$. The Perron term is harmless because $(1+\lambda)/(1+d)$ is bounded. Accounting for at most $2^{h+1}$ products, we have
+\[
+ \max_{j\ge\alpha h}|p_j|
+ \le \exp(O(h))\,\rho^{\alpha h-1-o(h)}.
+\]
+Taking $h$-th roots and then sending $\rho$ to zero gives a limit of zero. Applying this successively to $\alpha=1,1/2,1/3,\ldots$ and choosing the index to increase sufficiently slowly gives the first assertion for some $m=o(h)$.
+
+Write $(A_j,B_j)$ for the integer coefficients of $A_0,B_0$ at degree $j$. Lemma~\ref{size} and the coefficient bounds after \eqref{pencil} show that their absolute values are at most $\exp(O(h))$. We have
+\[
+ p_j=u A_j+w B_j,\qquad u=\frac1{1+d},\quad w=\frac{t}{1+d},
+ \qquad u+nw=1 .
+\]
+For $j>m$ put $D_j=A_jB_K-A_K B_j$. Both
+$uD_j=p_j B_K-p_K B_j$ and $wD_j=A_j p_K-A_K p_j$ have $h$-th roots of their absolute values tending uniformly to zero. Since $n\le D_1^h$ by Lemma~\ref{size}, $D_j=uD_j+n wD_j$ is an integer tending uniformly to zero. All these determinants therefore vanish eventually. At least one of $A_K,B_K$ is a nonzero integer. Using that coordinate of each proportional pair gives $|p_j/p_K|\le\exp(O(h))$, regardless of how finely $t$ was tuned.
+\end{proof}
+
+\section{Roots at the balancing scale}
+Weak convergence of the unscaled spectrum alone would give no useful estimate on its real trace. We use a polynomial rescaling. Roots are counted with multiplicity.
+
+\begin{lem}\label{reflection}
+Consider polynomials $P(z)=\sum_{j=0}^K b_j z^j$ with $K\to\infty$, $b_0 b_K\ne0$ and $|b_j|\le1$. Suppose $|b_\ell|=|b_{K-s}|=1$ for some $\ell,s=o(K)$. For each root $z_i$, set
+\[
+ u_i=\begin{cases}\overline{z_i}&(|z_i|\le1),\\1/z_i&(|z_i|>1).\end{cases}
+\]
+Then
+\begin{equation}\label{unit}
+ \sum_i (1-|u_i|)=o(K),\qquad
+ \sup_{|z|\le1}\Big|\prod_i(1-u_i z)\Big|\le \exp(o(K)),\qquad
+ \sum_i\Real u_i=o(K).
+\end{equation}
+\end{lem}
+\begin{proof}
+Set $\calM=|b_K|\prod_i\max(1,|z_i|)$. On $|z|=1$,
+$\calM|\prod_i(1-u_i z)|=|P(z)|\le K+1$. The maximum modulus principle, first at zero and then throughout the disk, gives $\calM\le K+1$ and the product bound $(K+1)/\calM$.
+
+Fix $0<\sigma<1$. Let $N_-$ count roots with $|z_i|\le 1-\sigma$, and $N_+$ those with $1/|z_i|\le 1-\sigma$. In the coefficient $b_\ell$ each product omits $\ell$ roots, so it retains at least $N_- -\ell$ of the small ones. In $b_{K-s}$ each product uses only $s$ roots, hence omits at least $N_+-s$ of the large ones. The elementary symmetric functions give
+\[
+ 1\le \binom K\ell\calM(1-\sigma)^{(N_--\ell)_+},
+ \qquad
+ 1\le \binom K s\calM(1-\sigma)^{(N_+-s)_+},
+\]
+where $b_+=\max(b,0)$. Both binomial coefficients are $\exp(o(K))$ by $\binom K j\le(eK/j)^j$ for $j>0$. Thus $\calM\ge \exp(-o(K))$ and $N_-+N_+=o(K)$. Letting $\sigma\downarrow0$ proves the first claim and the lower bound on $\calM$ proves the second.
+
+For fixed $0<x<1/2$ the scalar logarithm series gives
+$\log|1\pm x u_i|\ge \pm x\Real u_i-x^2$ since $|u_i|\le1$. The two product bounds at $z=\mp x$ imply
+$|\sum_i\Real u_i|/K\le x+o(1)$ for fixed $x$. Let $x\downarrow0$.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm}]
+Choose $R>0$ to balance
+\begin{equation}\label{scale}
+ H=\max_{j\le m}|p_j|R^{K-j}=\max_{j>m}|p_j|R^{K-j}.
+\end{equation}
+The ratio of the two maxima is continuous, tends to zero at zero and to infinity at infinity, and increases strictly, since all exponents on the left are greater than all those on the right. For any fixed $0<b<1$, at $R=b$ the left side is at least $p_1 b^{K-1}$, whereas the right side is at most the tail maximum in Lemma~\ref{tail}. Thus $R\to0$.
+
+Normalize the reversed polynomial by putting
+\[
+ P(z)=H^{-1}\sum_{j=0}^K p_j (Rz)^{K-j}.
+\]
+All coefficients have modulus at most 1, with equality at an index $K-s$ for some $s\le m$. If the maximum on the right of \eqref{scale} occurs at $j>m$, put $\ell=K-j$. Then
+$1\le |p_j/p_K|R^\ell\le\exp(O(h))R^\ell$,
+so $\ell=o(h)=o(K)$. Lemma~\ref{reflection} applies.
+
+The $K$ roots $z_i$ are the numbers $-\lambda/R$ and $-\xi_i/R$ for nonzero $\xi_i$. Hence $\Real z_i\le r/R$. We claim $R\le 8r$ eventually. If $R>8r$ on a subsequence, $\Real u_i\le1/8$ for every $i$ because reflection only scales the real part towards zero. It follows that
+\[
+ |1-u_i|^2\ge 3/4+|u_i|^2 .
+\]
+This is at least $3/4$ for all $i$ and greater than $3/2$ for all but $o(K)$ of them by \eqref{unit}. The product grows exponentially in $K$, contradicting \eqref{unit} at $z=1$.
+
+Finally for each root,
+\[
+ R\Real z_i\le R\Real u_i+r(1-|u_i|^2).
+\]
+For $|z_i|\le1$ this is immediate. Otherwise $\Real u_i=\Real z_i/|z_i|^2$ and $R\Real z_i\le r$. Omit the one Perron root, whose reflected real part has modulus at most 1. Summing over the other roots yields
+\[
+ \Delta=-\sum_i\Real\xi_i
+ \le R\left(1+\left|\sum_{i=1}^K\Real u_i\right|\right)
+       +r\sum_{i=1}^K(1-|u_i|^2)=o(rh).
+\]
+Here $K$ is comparable to $h$ and $R\le8r$. But \eqref{trace} gives $\Delta\ge\kappa h/n\ge\kappa c rh$. This contradiction proves the theorem.
+\end{proof}
+
+\section*{Scope and checks}
+The argument applies to arbitrary real legal parameters. No spacing between $t$ and a rational number was assumed. In particular, rounding $t$ without controlling spectral stability would not justify the coefficient step. The cancellation in Lemma~\ref{tail} is exact over the integers. The proof uses neither attainment of the supremum nor nonsingularity of all principal minors. The only use of strict positivity of the fixed point is the removal of isolated vertices. Zero eigenvalues introduced by this removal are never counted in $K$.
+
+The graph orientation and the columns of $A$ agree with the
+\href{https://github.com/lefttosolve2/open-math-agents/blob/5d2b2fdad3d95412dda863010583aa91cdff793a/statements/ctln-clique-rule-threshold-linear.lean}{project statement}. Changing the diagonal of the edge relation does not affect $A$. To compare quantifiers, a proposed constant $c>0$ and cutoff $N$ would give a sequence of the forbidden examples for all $n\ge N$. The theorem excludes even an unbounded subsequence. It does not determine the optimal growth rate.
+
+\paragraph{Finite checks.}
+The companion script \texttt{sanity.py} uses integer determinants and the Hurwitz criterion. It enumerates all 4,164 labeled missing-edge matrices on two through four vertices. The isolated-vertex polynomial identity passes on all 2,549 matrices satisfying the zero-row condition, at $t=2,7$. At $\varepsilon=1/1000$, $\delta=29\varepsilon/25$, all 530 positive fixed points pass the zero-row check. None is a stable full-support nonclique. As a positive control, Geneson's six-vertex example \cite[Eq.~(19)]{gen} is nondegenerate, has a positive fixed point and passes the stability check at these parameters, with $q=28971/25000$. These checks test the setup. The argument for unbounded sizes is independent of them.
+
+\begin{thebibliography}{9}
+\bibitem{gen} J. Geneson. \emph{A six-neuron counterexample to the target-free clique conjecture}. \arxiv{2607.21396v1}, 2026.
+\bibitem{liu} W. Liu. \emph{Unbounded Parameter Thresholds for Non-Clique Stable Fixed Points in Combinatorial Threshold-Linear Networks}. \arxiv{2612.00072v2}, 2026.
+\bibitem{liu2} W. Liu. \emph{Super-Logarithmic Parameter Thresholds for Non-Clique Stable Fixed Points in Combinatorial Threshold-Linear Networks}. \arxiv{2612.31900v1}, 2026.
+\end{thebibliography}
+\end{document}
