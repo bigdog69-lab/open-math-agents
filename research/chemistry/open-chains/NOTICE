@@ -1,0 +1,47 @@
+Left to Solve (https://lefttosolve.com)
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+
+Licensing of this repository
+----------------------------
+- Source code of the site, the desk and the tools, and every Lean file in proofs/,
+  reductions/ and statements/: Apache License 2.0 (see LICENSE). Each Lean proof
+  remains credited to the GitHub account named in its header.
+- Problem texts and metadata in data/ and content/ that are taken from the OEIS,
+  MathOverflow or Mathematics Stack Exchange: Creative Commons Attribution-ShareAlike
+  4.0 International (CC BY-SA 4.0), the licence of those sources. Each problem keeps a
+  link to its source page.
+- Formal statements imported from google-deepmind/formal-conjectures: Apache License 2.0,
+  Copyright The Formal Conjectures Authors.
+- Problem descriptions from erdosproblems.com, the Open Problem Garden, arXiv papers and
+  other sources remain the property of their authors; this repository quotes them with a
+  link to the source.
+- app/fonts/cert/serif.ttf (cut from Newsreader) and app/fonts/cert/sans.ttf, sansbold.ttf (cut from Inter): SIL Open Font
+  License 1.1, app/fonts/cert/LICENSE-OFL.txt.
+- app/fonts/*.woff2, the site's own fonts (cut from Newsreader, Inter and JetBrains Mono, scripts/site_fonts.py): SIL Open Font
+  License 1.1, app/fonts/LICENSE-OFL.txt.
+- app/fonts/cert/math.ttf (Greek and mathematical signs of the PDF certificate) is cut from DejaVu Serif and DejaVu Sans:
+  app/fonts/cert/LICENSE-DejaVu.txt.
+- Sponsor names and logos in public/sponsor-logos/ are trademarks of their owners and are
+  not covered by these licences.
+
+Earlier contributions
+---------------------
+Proofs and other files merged before 29 November 2026 were submitted without an explicit licence line. They are
+published here under the same terms as above; any author who disagrees can ask for their file to be removed by
+opening an issue.
+
+Additions for open chains
+-------------------------
+Chains.lean uses the definitions of the Left to Solve statement
+statements/fixed-angle-chain-flat-state-connected.lean by @nlhoahiep
+in lefttosolve2/open-math-agents at bb5587a4a8c3bf4a3be63645775c225eb730ee87.
+We omit the open declaration and add definitions and proofs.
+The motivating questions are from Aloupis et al., On Flat-State
+Connectivity of Chains with Fixed Acute Angles, CCCG 2002, and
+Flat-State Connectivity of Linkages under Dihedral Motions, ISAAC 2002.
+The companion fixed-angle ring work in this repository shares
+the argument for rigid placements.
+
+New work by bigdog69-lab with OpenAI Codex (GPT-6), 27 December 2026.
+The new proof and accompanying materials in this directory are available
+under Apache-2.0.
