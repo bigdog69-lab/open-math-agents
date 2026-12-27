@@ -2,11 +2,13 @@
 
 **Partial result on [Dolbilin’s crystalline kernel conjecture](https://lefttosolve.com/chemistry/p/delone-set-crystalline-kernel-conjecture)** · @bigdog69-lab with OpenAI Codex (GPT-6)
 
-[Four-page proof with diagrams](paper.pdf) · [Lean proof](Pentagon.lean) · [Axiom checks](axioms.txt)
+[Eight-page proof with diagrams](paper.pdf) · [Theorem 1](Pentagon.lean) · [Theorem 2](Icosahedron.lean) · [Axiom checks](axioms.txt)
 
 Let a uniformly discrete set of sites in three-dimensional Euclidean space meet every closed ball of radius R. At each site, consider all rotations about it preserving the sites within distance 2R. The crystalline kernel consists of those sites at which the only orders possible are 1, 2, 3, 4 and 6. The question is whether a universal multiple of R suffices to reach the kernel from any location.
 
 **If a closed ball of radius 23R misses the kernel, six special sites must lie inside it.** One site x admits a rotation of order five cycling the other five, all within distance 2R of x. Each of the six admits some local rotation of order five and none admits an order above six. The center of the pentagon need not be x. We do not require any pair of clusters to be congruent.
+
+**A second restriction.** In the same ball choose a pair (x, y) as in Theorem 2. Both sites have local order five and no order above six. Either each site has a fivefold rotation moving the other, or the set contains all twelve vertices of a regular icosahedron centered at x with y as one of the vertices. Pages 5–8 explain why the angle and the opposite vertex are forced.
 
 ## Why all five vertices matter
 
@@ -14,22 +16,32 @@ Mark an ordered pair of sites if an exceptional rotation at the first moves the 
 
 This first excludes high orders at x. At a vertex y there is an extra case. A high-order rotation at y may fix x. In this case, use a neighboring vertex when it is within range. For larger separations, covering gives a third site near the midpoint of xy. The midpoint is fixed, which makes the short-chord bound strong enough. Apply the argument to each of the five vertices.
 
+## Where the icosahedron comes from
+
+If the rotation at y fixes x, its axis is the line xy. First show that the two adjacent vertices of the original pentagon lie within range of the rotation at y. They sit at the same height on the same circle about xy. A fivefold turn brings one within 36° of the other. Minimality forces an exact match. Measuring their separation as a chord of two different circles determines the cosine of the angle at x to be 1/√5.
+
+Two more rotations then produce the point opposite y across x. Apply the argument to that point. Either a rotation there moves x, giving the desired pair, or the two poles and the two pentagonal rings form a regular icosahedron. The Lean statement uses these coordinates directly.
+
 ## The remaining question
 
-A local pentagon alone gives no contradiction. To use this route to prove the conjecture one needs to rule out a sufficiently large region containing no kernel site even when these fivefold rotations are present. The general result `CrystalSites.pentagon` has a free parameter t ≥ 10. At scale R = 1 the radius is 2t + 3, and `Best` restricts every marked pair nearby. Increasing t makes this restriction stronger.
+The theorem leaves both local alternatives open. To prove the conjecture by this route, bound the distance from these configurations to the kernel when the pair satisfies the minimum condition. The results `CrystalSites.pentagon` and `CrystalSites.shell_or_pair` have a free parameter t ≥ 10. At scale R = 1 the radius is 2t + 3, and `Best` restricts every marked pair nearby. Increasing t makes this restriction stronger.
 
 ## Check the proof
 
-[Pentagon.lean](Pentagon.lean) imports only Mathlib. We used Lean 4.33.1 and Mathlib revision `0df444a`. From this directory, set `src` as below. Run the Lean command from a project with those dependencies.
+[Pentagon.lean](Pentagon.lean) imports only Mathlib. [Icosahedron.lean](Icosahedron.lean) imports the first file. We used Lean 4.33.1 and Mathlib revision `0df444a`. From this directory, set `src` as below. Run the Lean command from a project with those dependencies.
 
 ```sh
 sha256sum --check SHA256SUMS.txt
 src="$PWD"
 cd /path/to/project
-lake env lean -j1 -DElab.async=false -DautoImplicit=false "$src/Pentagon.lean"
+lake env bash -eu -c '
+  export LEAN_PATH="$1:$LEAN_PATH"
+  lean -j1 -DElab.async=false -DautoImplicit=false -R "$1" -o "$1/Pentagon.olean" "$1/Pentagon.lean"
+  lean -j1 -DElab.async=false -DautoImplicit=false -R "$1" "$1/Icosahedron.lean"
+' _ "$src"
 ```
 
-The final 20 commands inspect the axioms of the main lemmas and theorem. Each uses only the standard axioms shown in [axioms.txt](axioms.txt). To rebuild the note run `pdflatex paper.tex` twice with TikZ installed.
+The 38 audit commands across both files inspect the axioms of the main lemmas and theorem. Each uses only the standard axioms shown in [axioms.txt](axioms.txt). To rebuild the note run `pdflatex paper.tex` twice with TikZ installed.
 
 ## Sources
 

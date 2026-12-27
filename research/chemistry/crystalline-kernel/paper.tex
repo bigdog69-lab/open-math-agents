@@ -93,8 +93,9 @@ specific arrangement of six sites inside a hole in $K$. No two
 clusters are assumed equivalent.
 
 \tip{The theorem is a necessary condition on a hole. It does not
-exclude this six-site arrangement or prove the conjecture. The proof
-and the Lean file use $R=1$, obtained by rescaling all coordinates.}
+exclude this six-site arrangement. Theorem 2 on page 5 reduces the
+possibilities to mutual motion or a regular icosahedron. The arguments
+and the Lean files use $R=1$, obtained by rescaling all coordinates.}
 
 \page{1 \quad A pair of short chords}
 
@@ -256,4 +257,255 @@ Conjecture 1 and Theorem 2.1.
 
 [2] N. Dolbilin and M. Shtogrin, \href{https://doi.org/10.1107/S2053273322007549}{Local groups in Delone sets in the Euclidean space},
 Acta Crystallographica A 78 (2022), 452--458. See the abstract for the bound below $3R$ on the larger set.
+\page{4 \quad Two ways to continue the argument}
+
+Work at scale $R=1$, with the notation of Theorem 1. Say that
+a marked pair is \emph{two-way} if its reverse is also marked.
+In that case each of the two sites has a rotation moving the other.
+
+\begin{center}
+\colorbox{canvas}{\begin{minipage}{.939\linewidth}
+\vspace{5pt}
+\textbf{\color{ink}Theorem 2.}
+Suppose $\overline B(a,2t+3)$ misses the crystalline kernel, with $t\ge10$.
+There is a marked pair $(x,y)$ satisfying (1), with $|x-a|\le 2t+1$,
+and both sites pentagonal. At least one of the following holds.
+\begin{enumerate}
+\setlength\itemsep{1pt}
+\item The pair is two-way.
+\item The set contains the twelve vertices of a regular icosahedron
+centered at $x$ with $y$ as one vertex, all inside the ball.
+\end{enumerate}
+\vspace{1pt}
+\end{minipage}}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=2.7]
+\coordinate (a0) at (0.00000,0.95106);
+\coordinate (a1) at (0.00000,-0.95106);
+\coordinate (a2) at (-0.77460,0.28713);
+\coordinate (a3) at (0.18596,0.15497);
+\coordinate (a4) at (0.88953,0.39643);
+\coordinate (a5) at (0.36380,0.67782);
+\coordinate (a6) at (-0.66469,0.61027);
+\coordinate (a7) at (0.77460,-0.28713);
+\coordinate (a8) at (-0.18596,-0.15497);
+\coordinate (a9) at (-0.88953,-0.39643);
+\coordinate (a10) at (-0.36380,-0.67782);
+\coordinate (a11) at (0.66469,-0.61027);
+\draw[fixed!60,densely dashed] (a0) -- (a1);
+\fill[fixed] (0,0) circle(.024) node[left,ink,font=\small]{$x$};
+\draw[ink!55,line width=.6pt] (a0) -- (a2);
+\draw[ink!55,line width=.6pt] (a0) -- (a3);
+\draw[ink!55,line width=.6pt] (a0) -- (a4);
+\draw[ink!25,densely dashed,line width=.5pt] (a0) -- (a5);
+\draw[ink!55,line width=.6pt] (a0) -- (a6);
+\draw[ink!25,densely dashed,line width=.5pt] (a1) -- (a7);
+\draw[ink!25,densely dashed,line width=.5pt] (a1) -- (a8);
+\draw[ink!55,line width=.6pt] (a1) -- (a9);
+\draw[ink!55,line width=.6pt] (a1) -- (a10);
+\draw[ink!55,line width=.6pt] (a1) -- (a11);
+\draw[ink!55,line width=.6pt] (a2) -- (a3);
+\draw[ink!55,line width=.6pt] (a2) -- (a6);
+\draw[ink!55,line width=.6pt] (a2) -- (a9);
+\draw[ink!55,line width=.6pt] (a2) -- (a10);
+\draw[ink!55,line width=.6pt] (a3) -- (a4);
+\draw[ink!55,line width=.6pt] (a3) -- (a10);
+\draw[ink!55,line width=.6pt] (a3) -- (a11);
+\draw[ink!25,densely dashed,line width=.5pt] (a4) -- (a5);
+\draw[ink!55,line width=.6pt] (a4) -- (a7);
+\draw[ink!55,line width=.6pt] (a4) -- (a11);
+\draw[ink!25,densely dashed,line width=.5pt] (a5) -- (a6);
+\draw[ink!25,densely dashed,line width=.5pt] (a5) -- (a7);
+\draw[ink!25,densely dashed,line width=.5pt] (a5) -- (a8);
+\draw[ink!25,densely dashed,line width=.5pt] (a6) -- (a8);
+\draw[ink!25,densely dashed,line width=.5pt] (a6) -- (a9);
+\draw[ink!25,densely dashed,line width=.5pt] (a7) -- (a8);
+\draw[ink!55,line width=.6pt] (a7) -- (a11);
+\draw[ink!25,densely dashed,line width=.5pt] (a8) -- (a9);
+\draw[ink!55,line width=.6pt] (a9) -- (a10);
+\draw[ink!55,line width=.6pt] (a10) -- (a11);
+\draw[arm,line width=1.3pt] (a0)--(a4)--(a11)--(a10)--(a2)--cycle;
+\fill[accent] (a8) circle(.044);
+\fill[accent] (a5) circle(.044);
+\fill[accent] (a7) circle(.044);
+\fill[accent] (a6) circle(.044);
+\fill[fixed] (a1) circle(.044);
+\fill[accent] (a9) circle(.044);
+\fill[arm] (a4) circle(.044);
+\fill[fixed] (a0) circle(.044);
+\fill[arm] (a11) circle(.044);
+\fill[arm] (a2) circle(.044);
+\fill[arm] (a10) circle(.044);
+\fill[accent] (a3) circle(.044);
+\node[above,ink,font=\small] at (a0) {$y$};
+\node[below,ink,font=\small] at (a1) {$y'$};
+\node[left,ink,font=\small] at (a2) {$w$};
+\node[right,ink,font=\small] at (a4) {$v$};
+\node[anchor=west,text width=7.4cm,font=\small,align=left] at (1.31,.02) {The first orbit is outlined in blue. Here $y$ is the upper pole. If the rotation at $y$ fixes $x$, it forces the lower pole $y'=2x-y$. If the lower pole also has only axial exceptional rotations, two opposite rings of five sites give the remaining vertices.};
+\end{tikzpicture}
+
+\end{center}
+
+Choose the pair of Theorem 1 and translate $x$ to the origin. Write
+$u=y-x$ and $d=\norm u$. From here on, letters for sites refer to
+their translated positions. Let $C$ be a short rotation through
+$72^\circ$ in the order-five group moving $u$ about the origin.
+Write $v=Cu$ and $w=C^{-1}u$. Put $c=\cos(72^\circ)$, so
+$4c^2+2c-1=0$ and $0.309<c<0.31$.
+
+If the pair is two-way we are done. Otherwise an exceptional rotation
+at $u$ fixes the origin. Choose one and call it $B$. It has order five
+and fixes $u$ as a vector. We can use $B$ on any site within two of
+$u$. We first show that this includes $v$ and $w$.
+
+\page{5 \quad Making both neighbors visible}
+
+\topic{The ray test.}
+Suppose $z\in X$ in translated coordinates, $d\le\norm z\le 2$,
+and $\norm{z-C^iu}<0.9d$. The site $C^{-i}z$ lies within $0.9d$
+of $u$. By (1) a marked pair starting at $u$ has length at least
+$0.9d$, so $B$ fixes $C^{-i}z$. The fixed line is $\RR u$. Thus
+$z=\lambda C^i u$ with $\lambda\ge1$. When $\norm z=d$ this forces
+equality with $C^i u$.
+
+\topic{Aligning two directions.}
+Set $n=u/d$. For points $z,v$ at heights $b,a$ along $n$ and
+distances $q,p$ from the axis, some power $B^j$ brings their
+perpendicular projections within $36^\circ$ in azimuth. Hence
+\[
+  \norm{B^jz-v}^2\le (b-a)^2+(q-p)^2+0.382pq . \tag{2}
+\]
+Indeed $\cos(36^\circ)>0.809$. To check this in Lean we maximize the planar inner
+product $J$ over the orbit. The adjacent vertices have inner products
+$cJ\pm L$ with the target projection, where by Pythagoras
+$L^2=(1-c^2)(p^2q^2-J^2)$. Therefore
+\[
+  (1-c)J\ge |L|,\qquad J\ge0,\qquad
+  2J^2\ge(1+c)p^2q^2.
+\]
+Since $(1+c)/2>0.809^2$, this proves (2) with rational constants.
+
+\topic{Suppose the chord is too long.}
+If $\norm{v-u}>2$ then $d>1.7$, because
+$\norm{v-u}^2\le 2(1-c)d^2$. Take the third site $z$ in the unit
+ball from page 4, moved by $B$ and within two of both $0$ and $u$.
+All five $B$-images have the same two distances. They cannot all
+be fixed by $C$, so $\norm z\ge d$. Also $\norm{z-u}\ge0.9d$
+by (1). We have $2\le1.177d$.
+
+For clarity, the following intervals used in (2) are scaled by $d$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Point & Height divided by $d$ & Axis distance divided by $d$\\
+\midrule
+$v$ & $0.309\le a/d\le0.500$ & $0.86\le p/d\le0.96$\\
+$z$ & $0.307\le b/d\le0.790$ & $0.80\le q/d\le1.177$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the lower bound on $a$ use the short chord, and for the upper bound use $d\le 2<\norm{v-u}$. For the second row $2db=\norm z^2+d^2-\norm{z-u}^2$. To bound $q$ below,
+use $q^2\ge d^2-b^2$ for $b\le0.595d$ and
+$q^2\ge(0.9d)^2-(d-b)^2$ otherwise. Thus (2) is at most
+$(0.482^2+0.318^2+0.382\cdot0.96\cdot1.177)d^2<0.81d^2$.
+The ray test puts $B^jz$ on the ray beyond or at $v$, where the
+distance to $u$ exceeds two. This contradicts $\norm{z-u}\le2$.
+Hence $\norm{w-u}=\norm{v-u}\le2$.
+
+
+\page{6 \quad The angle is forced}
+
+We can now apply every power of $B$ to $w$. The two points $v,w$
+have identical height and axis distance. Equation (2) gives a power
+$D=B^j$ such that
+\[
+  \norm{Dw-v}^2 \le 0.382d^2 < (0.9d)^2.
+\]
+The ray test and $\norm{Dw}=d$ give the exact equality $Dw=v$.
+Since $w\ne v$, the order of $D$ is five.
+
+\topic{Two measurements of the chord.}
+Put $s=\ip{v}{u}/d^2=\ip{w}{u}/d^2$. Since $v\ne u$, we have
+$-1\le s<1$. The diagonal and side of the original pentagon satisfy
+\[
+  \norm{v-w}^2=2(1+c)\norm{v-u}^2=4(1+c)(1-s)d^2.
+\]
+On the other hand, the rotation $D$ carries $w$ to $v$ on a circle
+of squared radius $(1-s^2)d^2$. If its cosine is $b$, this gives
+$\norm{v-w}^2=2(1-b)(1-s^2)d^2$. Consequently
+\[
+               (1-b)(1+s)=2(1+c).
+\]
+Here $4b^2+2b-1=0$. The choice $b=c$ is impossible since
+$1+s<2$ and $c>0$. Thus $b=-1/2-c$ and
+\[
+    (3+2c)s=1+2c,\qquad s>0,\qquad 5s^2=1.
+\]
+This proves the asserted icosahedral angle without any classification of
+finite groups of rotations.
+
+\topic{The missing antipode.}
+The vector $v-u$ is perpendicular to the axis of $C$. Applying
+$C+C^{-1}$ to it gives $2c(v-u)$ and hence
+\[
+              Cv=(1+2c)(v-u)+w .
+\]
+Apply $D+D^{-1}$ to $v-su$, perpendicular to $u$. Using
+$D^{-1}v=w$, $2b=-(1+2c)$ and $(2-2b)s=1+2c$, we find
+\[
+       Dv+w=2bv+(2-2b)su=-(1+2c)(v-u).
+\]
+It follows that $Dv=-Cv=-C^2u$. This is a site within two of the
+origin, so applying $C^{-2}$ yields the site $-u$.
+
+\page{7 \quad The twelve vertices}
+
+The new site $-u$ is moved by $C$ and has distance $d$ from the
+origin. The marked pair $(0,-u)$ still satisfies (1). Theorem 1's
+argument at a vertex applies again, so $-u$ is pentagonal.
+If an exceptional rotation there moves the origin, take this new
+two-way pair. Otherwise choose a rotation $F$ of order five there
+fixing the origin.
+
+\topic{Two rings about the same line.}
+Both $F$ and $B$ are rotations of order five about $\RR u$.
+On each circle around that line they generate the same five positions
+starting from a given point. To see this algebraically, the cosine
+on the perpendicular plane takes one of two values. Squaring a
+generator exchanges the values. Two rotations with equal cosine
+take a vector to the same point or to the two opposite choices of
+turn on the circle.
+
+Since $-v=C(-u)$ is within two of $-u$, it follows that all points
+in the display are sites of $X$ in translated coordinates.
+\[
+     u,\ -u,\qquad B^i v,\ -B^i v \quad (i=0,1,2,3,4).
+\]
+The two poles have heights $\pm d$, and the two rings have heights
+$\pm d/\sqrt5$ and radius $2d/\sqrt5$. Each ring is a regular
+pentagon. Central inversion offsets the azimuths by $36^\circ$
+modulo $72^\circ$. Each vertex has five neighbors at squared distance $2(1-1/\sqrt5)d^2$. These are twelve distinct vertices of a regular
+icosahedron. All have distance $d\le2$ from $x$ in the original
+coordinates, proving Theorem 2. \hfill$\square$
+
+\topic{Scope.}
+The rotations at different sites preserve their own clusters.
+No step extends a rotation to sites beyond that cluster.
+Theorem 2 only asserts the presence of these vertices in the second
+case. It does not require that they exhaust a shell or that the entire
+cluster has icosahedral symmetry.
+
+\tip{It now suffices to bound how far a pair of either type satisfying
+(1) can be from the crystalline kernel, by a constant independent of
+the packing radius. The existence of either kind of pair in isolation
+would be compatible with Dolbilin's conjecture.}
+
+\topic{Verification.}
+The second file, \lean{Icosahedron.lean}, imports
+\lean{Pentagon.lean}. The relevant lemmas are \lean{Best.axial\_visible} for page 6,
+\lean{Best.axial\_angle} and \lean{Best.antipode} for page 7,
+and \lean{shell\_or\_pair} for Theorem 2, all in namespace
+\lean{CrystalSites}.
 \end{document}
