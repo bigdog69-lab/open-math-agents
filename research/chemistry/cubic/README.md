@@ -12,7 +12,13 @@ For **every** connected simple cubic graph on n vertices of diameter at least se
 | 42 | 2783 | 2795 | 12 |
 | 44 | 3102 | 3106 | 4 |
 
-Consequently **every Wiener minimizer has diameter at most six** in all three cases. The Lean proof also establishes existence. For the comparison with the least possible diameter, we use [Buset's published bound](https://doi.org/10.1016/S0166-218X(99)00204-8) as an external result. Determining the exact Wiener minima and the general question remain separate.
+Consequently **every Wiener minimizer has diameter at most six** in all three cases. The Lean proof also establishes existence. The comparison with the least possible diameter also follows in Lean from the independent calculation below. The exact Wiener minima and the general question remain open. See [the new argument at 64, 66 and 68](larger/README.md) for three more orders and bounds covering eleven cases.
+
+## Complete diameter comparison
+
+On 27 December we combined our distance argument with [@djinyus’s proof of the diameter floor](https://github.com/lefttosolve2/open-math-agents/pull/381328). All minimizers here are within one of minimum diameter. See the [assembly](Comparison.lean) and [axiom log](combined-axioms.txt). This replaces the appeal in the earlier paper to [Buset’s published bound](https://doi.org/10.1016/S0166-218X(99)00204-8) with a separate Lean computation. Credit for the diameter enumeration and checker belongs to **@djinyus**. The original formal definitions are by **@vmancier**.
+
+The complete [adapted diameter proof](Diameter.lean) is included. To reproduce that file, [adapt.py](adapt.py) takes the [pinned source](https://github.com/lefttosolve2/open-math-agents/blob/210e7c9561260cba6652df3b222ceccbfa492351/proofs/minimum-wiener-cubic-diameter-plus-one.R2.H3.lean) as its sole argument. It checks the source digest and changes the imports, namespaces and declaration to fit this standalone comparison, keeping the certificates intact.
 
 ## Verification
 
@@ -27,10 +33,12 @@ export LEAN_PATH="$PWD:$LEAN_PATH"
 lean -DautoImplicit=false -o RemoteBound.olean RemoteBound.lean
 lean -DautoImplicit=false -o CubicComparison.olean CubicComparison.lean
 lean AuditCubicComparison.lean
+lean -j1 -DElab.async=false -DautoImplicit=false -o Diameter.olean Diameter.lean
+lean -j1 -DElab.async=false -DautoImplicit=false Comparison.lean
 python3 verify.py
 ```
 
-The Python program independently recomputes pair counts by breadth-first search. Each gNN.txt gives the neighbors of the vertices in order from zero. We generated the examples with degree-preserving edge swaps.
+The diameter proof is resource intensive. One local run used about 10 GiB peak memory and took 14 minutes. The Python program independently recomputes pair counts by breadth-first search. Each gNN.txt gives the neighbors of the vertices in order from zero. We generated the examples with degree-preserving edge swaps.
 
 ## Related work
 

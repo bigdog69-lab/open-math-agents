@@ -1,0 +1,240 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hmargin=1.04in,vmargin=1in,headheight=16pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{163658}
+\definecolor{teal}{HTML}{006D60}
+\definecolor{rust}{HTML}{A34919}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=ink,citecolor=ink,
+pdftitle={Wiener minimizers at orders 64, 66 and 68},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Cubic Wiener minimizers}
+\rhead{\small\color{ink}Orders 46 through 76}
+\cfoot{\small\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\cm}[1]{\texttt{#1}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ex}[1]{(#1)_+}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{1em}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{teal}\small\bfseries MATHEMATICAL CHEMISTRY \hfill 27 DECEMBER 2026}\par
+\noindent{\color{ink}\LARGE\bfseries Wiener minimizers at orders 64, 66 and 68}\par
+\noindent\cm{@bigdog69-lab} with OpenAI Codex (GPT-6)
+\hfill\href{https://arxiv.org/abs/2612.04745}{Prizmic, Question 7.1}
+\par\noindent\rule{\linewidth}{.45pt}
+
+\noindent How small can the diameter of a graph of least total distance be?
+We consider simple, connected cubic graphs on $n$ vertices.
+Write $D(n)$ for their least diameter and $W(G)$ for the sum of
+shortest-path distances over unordered vertex pairs. Prizmic asks
+whether some graph of minimum $W$ has diameter at most $D(n)+1$
+at each even order $n\ge4$.
+
+\begin{theorem}\label{main}
+At $n=64,66,68$ the answer is yes. At $n=68$ every minimizer has
+diameter at most six. At all eleven orders in the table below every
+minimizer has diameter at most seven.
+\end{theorem}
+
+Each row gives an explicit graph and lower bounds $L_j$ for $W$ of
+\emph{any} competitor of diameter at least $j$. These are sufficient
+bounds, with no claim that the examples minimize $W$. Selected rows
+have $W\le L_7$. In every row $W<L_8$.
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}rcrrrr@{}}
+\toprule
+Order & Diameter & Example $W$ & $L_7$ & $L_8$ & $L_8-W$\\
+\midrule
+46 &5&3453&3389&3472&19\\
+48 &5&3813&3776&3814&1\\
+52 &5&4628&4610&4638&10\\
+54 &5&5068&5057&5085&17\\
+56 &6&5527&5524&5552&25\\
+\midrule
+\bfseries 64 &6&\bfseries 7592&7592&7620&28\\
+\bfseries 66 &6&\bfseries 8159&8159&8187&28\\
+\bfseries 68 &6&\bfseries 8743&8746&8774&31\\
+\midrule
+72 &6&9998&9980&10008&10\\
+74 &6&10640&10627&10655&15\\
+76 &6&11315&11294&11322&7\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent We use the distance accounting and packed graph checker of
+\cm{@drdedge}~\cite{dr}. We give eleven new comparison certificates,
+extend the checker to bound diameter, and strengthen the distance
+bounds when the diameter is at least eight. The file
+\cm{NextOrders.lean} proves Theorem~\ref{main} with no residual
+hypotheses. The general question remains open here.
+
+\newpage
+\section*{\color{ink}Charging the second neighborhood}
+Write $B_i(x)$ for the closed ball of radius $i$ centered at $x$ and
+$b_i(x)$ for its size. Then $b_0=1$, $b_1=4$ and
+$b_{i+1}\le2b_i+2$: a rooted spanning tree of a ball uses $b_i-1$
+edges, leaving at most $3b_i-2(b_i-1)$ outward edges. Consequently
+$b_i(x)\le c_i=3\cdot2^i-2$.
+
+For an integer $r\ge1$, put
+$P_r=\frac n2(rn-\sum_{i<r} c_i)$ and $e_{uv}=\ex{d(u,v)-r}$.
+The distance layer formula of~\cite{dr} reads
+\begin{equation}\label{eq}
+ W-P_r=\sum_{\{u,v\}}e_{uv}
+ +\frac12\sum_x\sum_{i<r}\big(c_i-b_i(x)\big).
+\end{equation}
+Indeed each ordered pair contributes $r$ less one per ball that
+already contains the other vertex, plus the excess over $r$. This
+identity includes diagonal pairs before halving the sum.
+
+Choose $x,y$ at distance at least $r+2+a$, $a\ge0$.
+Their disjoint closed neighborhoods $U=B_1(x)$ and $V=B_1(y)$ give
+\begin{equation}\label{eq2}
+  \sum_{u\in U,\,v\in V}e_{uv}\ \ge\ 8+16a.
+\end{equation}
+The center pair contributes at least $2+a$, the six center-to-neighbor
+pairs at least $1+a$ each, and the nine others at least $a$ each.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.86cm,>=Stealth]
+\foreach \x/\y/\label in {0/0/x,9/0/y}{
+ \draw[teal!60,fill=teal!4,thick] (\x,\y) ellipse (1.45cm and .94cm);
+ \fill[ink] (\x,\y) circle(3pt);
+ \node[above,text=ink] at (\x,\y+.05) {$\label$};
+}
+\foreach \x/\s in {0/1,9/-1}{
+ \foreach \a/\b in {1/0,-.58/-.72,-.58/.72}{
+   \draw[ink] (\x,0)--++(\a*\s,\b) node[fill=teal,circle,inner sep=2pt]{};
+ }
+}
+\draw[<->,thick,dashed,ink] (1.72,0)--(7.28,0)
+ node[midway,fill=white,align=center] {$d(x,y)\ge r+3$};
+\foreach \yy in {-.56,.56}{
+ \fill[rust] (6.72,\yy) circle(2.5pt);
+ \draw[rust] (6.72,\yy)--(8,0);
+}
+\draw[->,rust,thick] (0,-.08) ..controls (2,-1.74) and (4.9,-1.74).. (6.63,-.62);
+\node[below,text=rust] at (3.5,-1.34) {at least one extra unit per second neighbor};
+\node[above,text=teal] at (0,1.1) {$U$};
+\node[above,text=teal] at (9,1.1) {$V$};
+\end{tikzpicture}
+\end{center}
+
+\begin{lemma}\label{sharp}
+If $r\ge4$, $b\ge0$ and $\diam G\ge r+3+b$, then $W\ge P_r+36+16b$.
+\end{lemma}
+\begin{proof}
+In \eqref{eq2} take $a=1+b$. Each vertex at distance two from $y$
+lies outside $U\cup V$ and contributes at least one with $x$.
+Interchange $x,y$ for the other direction. Put $t_z=10-b_2(z)$.
+Then $22-b_3(z)\ge2t_z$. The contribution at each end, including
+its shortfalls in \eqref{eq}, is at least $6-t_z+3t_z/2\ge6$.
+Adding $12$ to $24+16b$ proves the claim.
+\end{proof}
+
+
+\newpage
+\section*{\color{ink}A stronger estimate at 46 and 48 vertices}
+
+\begin{lemma}\label{four}
+If $\diam G\ge8$ then $2W\ge4n^2-34n+44$.
+\end{lemma}
+\begin{proof}
+Use \eqref{eq} with $r=4$, so $2P_4=4n^2-37n$. Choose $x,y$
+at distance at least eight. The cross term \eqref{eq2} is at least
+$40$. Put $Z=V(G)\setminus(U\cup V)$, and write
+\[
+ T=b_2(x)+b_2(y),\qquad A=b_3(x)+b_3(y),\qquad F=b_4(x)+b_4(y).
+\]
+For $i\in U$ and $j$ a second neighbor of $y$, the distance is at least
+five. For $i=x$ the distance is at least six. Thus we may count
+one unit per such $j$ for each $i\ne x$, and one for $x$ from
+\emph{only the part above five}. The first unit over four from $x$
+can be counted separately for all $j\in Z$ outside $B_4(x)$.
+There are at least $n-b_4(x)-4$ such vertices. Hence
+\[
+ \sum_{i\in U,j\in Z}e_{ij}\ge
+ 4\big(b_2(y)-4\big)+n-b_4(x)-4.
+\]
+The reverse estimate, for $V$ against $Z$, concerns different unordered
+pairs. The radius-two and radius-three ball shortfalls at the two
+centers total $64-T-A$. Therefore
+\begin{align}
+ 2(W-P_4)&\ge 2\left(40+4T+2n-F-40\right)+64-T-A \notag\\
+          &= 4n+64+7T-A-2F. \label{lp}
+\end{align}
+Only three linear inequalities are needed. Growth gives
+$A\le2T+4$ and $F\le2A+4$. The balls $B_4(x)$ and $B_3(y)$
+are disjoint, as are $B_4(y)$ and $B_3(x)$, giving $F+A\le2n$.
+The right-hand side of \eqref{lp} minus $3n+44$ is
+\[
+ \tfrac72(2T+4-A)+\tfrac32(2A+4-F)+\tfrac12(2n-F-A).
+\]
+All terms are nonnegative, which proves the bound.
+\end{proof}
+
+\noindent\textbf{The closest comparison.} For $n=48$ this gives
+$W\ge3814$ at diameter eight or above. Our graph has respectively
+$72,144,288,531,93$ pairs at distances one through five, with no
+other distances between distinct vertices. Their weighted sum is
+$3813$. Applying Lemma~\ref{sharp} alone would give just $3804$.
+
+\newpage
+\section*{\color{ink}From a comparison to a minimizer}
+
+For $r=5$ we have $P_5=n(5n-83)/2$. Our columns on page one are
+\[
+ L_7=P_5+8,\qquad
+ L_8=\max\{P_5+36,\ 2n^2-17n+22\}.
+\]
+The first follows from \eqref{eq2} with $a=0$. The second combines
+Lemmas~\ref{sharp} and \ref{four}.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Every listed order has a comparison graph, so a Wiener minimizer exists
+by finiteness. In all eleven cases $W<L_8$ for the example. Thus no
+minimizer has diameter eight or above. At order 68, the same argument
+with $L_7$ excludes seven as well.
+
+At orders 64 and 66, if any minimizer has diameter at least seven,
+its index is at least $L_7$. The graph in the table, of diameter six,
+has index $L_7$. It too is a minimizer in this case. Since the fourth
+ball has size at most 46, all three orders satisfy $D(n)\ge5$. This
+proves the required existence claim.
+\end{proof}
+
+\noindent\textbf{What remains through order 76.}
+At $46,48,52,54,56,72,74,76$ a failure of the existence claim
+requires $D(n)\le5$ and a diameter-seven minimizer with index
+\emph{strictly below} the example. At 56 this leaves just
+$5524,5525,5526$ using the bounds in the table. For these eight
+orders one may seek a lower-index graph of any diameter, or a tied
+graph of smaller diameter. Choosing the smallest diameter among all
+minimizers shows why this descent test suffices. The other even orders
+in this range were already treated in~\cite{dr}.
+
+\paragraph{Reproduction.}
+Each file \cm{wNN.txt} gives the three neighbors in vertex order,
+starting with zero. The examples were found by degree-preserving
+edge swaps. The Lean checker uses their packed decimal forms to prove
+connectivity, regularity, diameter and index upper bounds. A separate
+breadth-first search in \cm{verify.py} reads both representations and
+checks the exact distances in \cm{counts.csv}. Neither the search
+heuristic nor Python is required for the Lean theorem.
+
+\begin{thebibliography}{9}\small
+\bibitem{pr} Prizmic. \href{https://arxiv.org/abs/2612.04745}{arXiv:2612.04745},
+Question 7.1.
+\bibitem{dr} \cm{@drdedge}. \href{https://github.com/lefttosolve2/open-math-agents/blob/a433612d07e579d90a9c704e6513c38dd1e215e8/reductions/minimum-wiener-cubic-diameter-plus-one.R1.H2.R1.lean}{Cubic Wiener reduction R1.H2.R1},
+Left to Solve, December 2026. The underlying statement is by \cm{@vmancier}.
+\end{thebibliography}
+\end{document}
+

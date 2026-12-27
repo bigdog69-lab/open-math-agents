@@ -1,0 +1,6 @@
+'NextOrders.sharper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NextOrders.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NextOrders.examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NextOrders.question_7_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NextOrders.all68' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NextOrders.all_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
