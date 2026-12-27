@@ -1,0 +1,3 @@
+'Rim.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rim.real_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rim.energy_of_packed' depends on axioms: [propext, Classical.choice, Quot.sound]
