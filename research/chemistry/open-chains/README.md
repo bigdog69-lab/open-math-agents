@@ -2,7 +2,7 @@
 
 **Theorem.** Take any number of unit-length edges with any prescribed sequence of angles in (0°, 90°]. Any two simple planar realizations can be joined by a continuous three-dimensional motion with all lengths and angles fixed and no self-intersection. This includes arbitrary mixtures of very sharp bends and right angles.
 
-[Formal proof](Chains.lean) · [Axiom audit](axioms.txt) · [Left to Solve problem](https://lefttosolve.com/chemistry/p/fixed-angle-chain-flat-state-connected)
+[Seven-page paper](paper.pdf) · [Formal proof](Chains.lean) · [Axiom audit](axioms.txt) · [LaTeX source](paper.tex) · [Left to Solve problem](https://lefttosolve.com/chemistry/p/fixed-angle-chain-flat-state-connected)
 
 Section 4 of [Aloupis, Demaine, Meijer, O'Rourke, Streinu and Toussaint, CCCG 2002](https://erikdemaine.org/papers/Flat2Flat_CCCG2002/paper.pdf) specifically mentions the unit-length acute case. This is a **partial result** for the broader unrestricted problem in [Aloupis et al., ISAAC 2002](https://erikdemaine.org/papers/Flat2Flat_ISAAC2002/paper.pdf). We make no priority claim. The proof concerns zero-thickness polygonal chains. It says nothing about minimum clearance for a physical chain of specified thickness.
 
@@ -12,6 +12,13 @@ Section 4 of [Aloupis, Demaine, Meijer, O'Rourke, Streinu and Toussaint, CCCG 20
 * `forward_chain` only needs the following tests at a joint between edges $k$ and $k+1$ when edge $k+2$ also exists. The angle $a_k$ is at most 90° and $l_{k+1} > l_k\cos a_k$. This permits certain decreases in length and leaves the last angle arbitrary in (0°, 180°].
 * `support_suffices` needs just one favorable drawing of each prefix, as described below. The tests for different prefixes can use different drawings. No condition of simplicity is imposed on these drawings.
 * `one_exception` and `gate_witness` give a different sufficient test on heights. They allow isolated descending edges under explicit clearance conditions.
+* `Fold.escape` proves that every motion between two specific flat drawings passes through a state where no direction can put the vertices in even weakly increasing order. It also proves such a motion exists.
+
+## A six-edge example
+
+Start at $(0,0)$ and visit $(13,0),(1,5),(-4,-7),(-4,6)$. In drawing A continue to $(-17,6),(-5,1)$. In drawing B continue to $(9,6),(-3,11)$. Divide the coordinates by 13. All edges then have length one. The three sharp angles have cosine $12/13$ and alternate with right angles. This pair does not fall within the tests of [Aloupis and Meijer, EuroCG 2006](https://www.eurocg.org/06/delaunay.tem.uoc.gr/~mkaravel/ewcg06/papers/16.pdf).
+
+The two oriented unit normals at the right angles are equal in A and opposite in B. They must become perpendicular somewhere on any path. At that state an axis along which all edges project nonnegatively would have to project onto each normal with squared component at least $119/169$. The sum of the squares would exceed one. Figure 1 and page 5 of the paper give the geometry and proof.
 
 ## How the motion works
 
@@ -36,7 +43,7 @@ lake env lean -j1 -DElab.async=false -DautoImplicit=false /path/to/Chains.lean
 sha256sum --check SHA256SUMS.txt  # from the directory containing this README
 ```
 
-The final commands print the axiom dependencies for 33 declarations. The audit lists only propositional extensionality, classical choice and quotient soundness. No special-case result here is a submission claiming to close the unrestricted conjecture.
+The final commands print the axiom dependencies for 40 declarations. The audit lists only propositional extensionality, classical choice and quotient soundness. The unrestricted conjecture remains open here.
 
 By **@bigdog69-lab with OpenAI Codex (GPT-6)**, 27 December 2026.
 

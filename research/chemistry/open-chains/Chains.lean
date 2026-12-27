@@ -17,6 +17,8 @@ import Mathlib
 * one_exception and gate_witness use feasible heights and clearances.
 * swing_path is the tilt of a whole prefix, joined to a suffix moving
   in the opposite half-space.
+* Fold.escape proves that six edges can force loss of monotonicity
+  in every direction, even though a valid spatial path exists.
 * No theorem here asserts unrestricted flat-state connectivity.
 
 The final print commands audit the dependencies of the main results.
@@ -2405,6 +2407,306 @@ theorem unit_acute (p : proper m a) (angles : ∀ n, n+1 < m → a n ≤ Real.pi
 end
 end ChainLift
 
+/- Normals -/
+namespace ChainLift
+open OMA.S_fixed_angle_chain_flat_state_connected
+open scoped RealInnerProductSpace Matrix
+
+noncomputable section
+
+namespace Fold
+
+def perp (u v : E3) : E3 := WithLp.toLp 2 (u.ofLp ⨯₃ v.ofLp)
+
+lemma real_dot (u v : E3) : ⟪u,v⟫ = (u.ofLp ⬝ᵥ v.ofLp) := by
+  rw [dot_xyz,dotProduct,Fin.sum_univ_three]
+
+lemma perp_inner (u v w y : E3) :
+    ⟪perp u v,perp w y⟫ = ⟪u,w⟫ * ⟪v,y⟫ - ⟪u,y⟫ * ⟪v,w⟫ := by
+  simp only [real_dot]
+  exact cross_dot_cross _ _ _ _
+
+lemma perp_perp (n u v : E3) :
+    perp n (perp u v) = ⟪n,v⟫ • u - ⟪u,n⟫ • v := by
+  rw [real_dot,real_dot]
+  exact congrArg (WithLp.toLp 2) (cross_cross_eq_smul_sub_smul' n.ofLp u.ofLp v.ofLp)
+
+variable {n u v : E3}
+
+lemma perp_unit (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (h : ⟪u,v⟫ = 0) : ‖perp u v‖ = 1 := by
+  apply (sq_eq_sq₀ (norm_nonneg _) zero_le_one).mp
+  rw [← real_inner_self_eq_norm_sq,perp_inner,h,zero_mul,sub_zero,
+    real_inner_self_eq_norm_sq,real_inner_self_eq_norm_sq,hu,hv,one_pow,mul_one]
+
+lemma orthogonal_sum (hn : ‖n‖ = 1) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (h : ⟪u,v⟫ = 0) :
+    ⟪n,u⟫^2 + ⟪n,v⟫^2 + ⟪n,perp u v⟫^2 = 1 := by
+  have q := perp_inner n (perp u v) n (perp u v)
+  have p : ⟪v,u⟫ = 0 := (real_inner_comm _ _).trans h
+  rw [perp_perp,inner_sub_left,inner_sub_right,inner_sub_right] at q
+  simp only [real_inner_smul_left,real_inner_smul_right,h,p] at q
+  simp only [real_inner_self_eq_norm_sq,perp_unit hu hv h,hu,hv,hn] at q
+  rw [real_inner_comm n (perp u v),real_inner_comm n u] at q
+  linarith only [q]
+
+lemma pair_limit (hn : ‖n‖ = 1) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (h : ⟪u,v⟫ = 0) :
+    ⟪n,u⟫^2 + ⟪n,v⟫^2 ≤ 1 := by
+  linarith only [orthogonal_sum hn hu hv h,sq_nonneg ⟪n,perp u v⟫]
+
+lemma cos_limit (hn : ‖n‖ = 1) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (h : ⟪u,v⟫ = -(12/13))
+    (a : 0 ≤ ⟪n,u⟫) (b : 0 ≤ ⟪n,v⟫) : ⟪n,u⟫^2 ≤ (5/13:ℝ)^2 := by
+  have q : ‖u + (12/13:ℝ) • v‖ = 5/13 := by
+    apply (sq_eq_sq₀ (norm_nonneg _) (by norm_num : (0:ℝ) ≤ 5/13)).mp
+    rw [← real_inner_self_eq_norm_sq,inner_add_left,inner_add_right,inner_add_right,
+      real_inner_smul_left,real_inner_smul_right,real_inner_smul_left,real_inner_smul_right,
+      real_inner_comm u v,h,real_inner_self_eq_norm_sq,real_inner_self_eq_norm_sq,hu,hv]
+    norm_num
+  have e := real_inner_le_norm n (u + (12/13:ℝ) • v)
+  rw [hn,q,inner_add_right,real_inner_smul_right] at e
+  exact pow_le_pow_left₀ a (by linarith only [e,b]) 2
+
+end Fold
+
+end
+end ChainLift
+
+/- Barrier -/
+namespace ChainLift
+open OMA.S_fixed_angle_chain_flat_state_connected
+open scoped RealInnerProductSpace
+
+noncomputable section
+
+namespace Fold
+
+def sizes : Fin 6 → ℝ := fun _ => 1
+
+def ratio (k : ℕ) : ℝ := if k = 1 ∨ k = 3 then 0 else 12/13
+
+def opening (k : ℕ) := Real.arccos (ratio k)
+
+lemma limit_ratio (i : ℕ) : 0 ≤ ratio i ∧ ratio i < 1 := by
+  unfold ratio
+  split <;> constructor <;> norm_num
+
+lemma opening_ok (i : ℕ) : 0 < opening i ∧ opening i ≤ Real.pi/2 :=
+  ⟨Real.arccos_pos.mpr (limit_ratio i).2,Real.arccos_le_pi_div_two.mpr (limit_ratio i).1⟩
+
+lemma good_angles : proper 6 opening := fun i _ =>
+  ⟨(opening_ok i).1,(opening_ok i).2.trans (half_le_self Real.pi_pos.le)⟩
+
+lemma opening_cos (i : ℕ) : Real.cos (opening i) = ratio i :=
+  Real.cos_arccos ((by norm_num : -(1:ℝ) ≤ 0).trans (limit_ratio i).1) (limit_ratio i).2.le
+
+variable {v w : Fin 7 → E3}
+
+lemma lengths (h : v ∈ configurations sizes opening) (k : Fin 6) : ‖side v k‖ = 1 := by
+  have g := h.1 k
+  rw [dist_comm,dist_eq_norm] at g
+  exact g
+
+lemma angle_pair (h : v ∈ configurations sizes opening)
+    (i j : Fin 6) (e : j.val = i.val+1) :
+    ⟪side v i,side v j⟫ = -ratio i.val := by
+  have q := dir_angle (l:=sizes) (fun _ => zero_lt_one) h i j e
+  simp only [lineDir,sizes,inv_one,one_smul] at q
+  have r := InnerProductGeometry.cos_angle_mul_norm_mul_norm (-side v i) (side v j)
+  rw [q,opening_cos,norm_neg,lengths h,lengths h,mul_one,mul_one,inner_neg_left] at r
+  exact (neg_eq_iff_eq_neg.mp r.symm)
+
+def weak (v : Fin 7 → E3) : Prop :=
+  ∃ n : E3, ‖n‖ = 1 ∧ ∀ k : Fin 6, 0 ≤ ⟪n,side v k⟫
+
+def contrast (v : Fin 7 → E3) :=
+  ⟪perp (side v 1) (side v 2),perp (side v 3) (side v 4)⟫
+
+lemma contrast_cont : Continuous contrast := by
+  have h (i : Fin 6) : Continuous (fun v : Fin 7 → E3 => side v i) := by
+    unfold side; fun_prop
+  have e : contrast = fun v =>
+      ⟪side v 1,side v 3⟫ * ⟪side v 2,side v 4⟫ -
+      ⟪side v 1,side v 4⟫ * ⟪side v 2,side v 3⟫ :=
+    funext (fun _ => perp_inner _ _ _ _)
+  rw [e]
+  exact ((h 1).inner (𝕜:=ℝ) (h 3) |>.mul ((h 2).inner (𝕜:=ℝ) (h 4))).sub
+    (((h 1).inner (𝕜:=ℝ) (h 4)).mul ((h 2).inner (𝕜:=ℝ) (h 3)))
+
+lemma contrast_ne (h : v ∈ configurations sizes opening) (t : weak v) : contrast v ≠ 0 := by
+  obtain ⟨n,hn,b⟩ := t
+  have p (i j : Fin 6) (e : j.val = i.val+1) (r : ratio i.val = 12/13) :
+      ⟪n,side v i⟫^2 ≤ (5/13:ℝ)^2 ∧ ⟪n,side v j⟫^2 ≤ (5/13:ℝ)^2 := by
+    have q := angle_pair h i j e
+    rw [r] at q
+    exact ⟨cos_limit hn (lengths h i) (lengths h j) q (b i) (b j),
+      cos_limit hn (lengths h j) (lengths h i) ((real_inner_comm _ _).trans q) (b j) (b i)⟩
+  have h1 := (p 0 1 rfl (by norm_num [ratio])).2
+  obtain ⟨h2,h3⟩ := p 2 3 rfl (by norm_num [ratio])
+  have h4 := (p 4 5 rfl (by norm_num [ratio])).1
+  have e : ⟪side v 1,side v 2⟫ = 0 := by rw [angle_pair h 1 2 rfl];norm_num [ratio]
+  have g : ⟪side v 3,side v 4⟫ = 0 := by rw [angle_pair h 3 4 rfl];norm_num [ratio]
+  have z := orthogonal_sum hn (lengths h 1) (lengths h 2) e
+  have w := orthogonal_sum hn (lengths h 3) (lengths h 4) g
+  intro x
+  have k := pair_limit hn (perp_unit (lengths h 1) (lengths h 2) e)
+    (perp_unit (lengths h 3) (lengths h 4) g) x
+  linarith only [k,z,w,h1,h2,h3,h4]
+
+theorem forced_turn (a : contrast v = 1) (b : contrast w = -1)
+    (γ : Path v w) (s : ∀ t, γ t ∈ configurations sizes opening) :
+    ∃ t, ¬weak (γ t) := by
+  have c : Continuous (fun t => contrast (γ t)) := contrast_cont.comp γ.continuous
+  have d : (0:ℝ) ∈ Set.Icc (contrast (γ 1)) (contrast (γ 0)) := by
+    rw [γ.target,γ.source,b,a]
+    constructor <;> norm_num
+  obtain ⟨t,_,e⟩ := isPreconnected_univ.intermediate_value
+    (Set.mem_univ (1:unitInterval)) (Set.mem_univ (0:unitInterval)) c.continuousOn d
+  exact ⟨t,fun q => contrast_ne (s t) q e⟩
+
+end Fold
+
+end
+end ChainLift
+
+/- Coordinates -/
+namespace ChainLift
+open OMA.S_fixed_angle_chain_flat_state_connected
+open scoped RealInnerProductSpace
+
+noncomputable section
+
+namespace Fold
+
+lemma drawn_flat {m : ℕ} {v : Fin m → E3} (h : ∀ i, v i 2 = 0) : IsFlat v := by
+  let e : Fin 2 → E3 := ![!₂[1,0,0],!₂[0,1,0]]
+  let S := Submodule.span ℝ (Set.range e)
+  have a (i : Fin m) : v i ∈ S := by
+    have u : v i = v i 0 • e 0 + v i 1 • e 1 := by
+      apply PiLp.ext
+      intro j
+      fin_cases j
+      · change v i 0 = v i 0 * 1 + v i 1 * 0
+        ring
+      · change v i 1 = v i 0 * 0 + v i 1 * 1
+        ring
+      · change v i 2 = v i 0 * 0 + v i 1 * 0
+        rw [h]; ring
+    rw [u]
+    exact S.add_mem (S.smul_mem _ (Submodule.subset_span (Set.mem_range_self _)))
+      (S.smul_mem _ (Submodule.subset_span (Set.mem_range_self _)))
+  have b : vectorSpan ℝ (Set.range v) ≤ S := by
+    rw [vectorSpan_def]
+    apply Submodule.span_le.mpr
+    rintro _ ⟨x,⟨i,rfl⟩,y,⟨j,rfl⟩,rfl⟩
+    exact S.sub_mem (a i) (a j)
+  exact (Submodule.finrank_mono b).trans (by simpa [S,Set.finrank] using finrank_range_le_card (R:=ℝ) e)
+
+def pt (x y : ℝ) : E3 := !₂[x/13,y/13,0]
+
+def face (q : Bool) : Fin 7 → E3 :=
+  fun i => if i.val = 0 then pt 0 0 else if i.val = 1 then pt 13 0 else
+    if i.val = 2 then pt 1 5 else if i.val = 3 then pt (-4) (-7) else
+    if i.val = 4 then pt (-4) 6 else if i.val = 5 then
+      (if q then pt 9 6 else pt (-17) 6) else (if q then pt (-3) 11 else pt (-5) 1)
+
+@[simp] lemma pt_x (x y : ℝ) : pt x y 0 = x/13 := rfl
+@[simp] lemma pt_y (x y : ℝ) : pt x y 1 = y/13 := rfl
+@[simp] lemma pt_z (x y : ℝ) : pt x y 2 = 0 := rfl
+
+lemma in_plane (q : Bool) : IsFlat (face q) := by
+  apply drawn_flat
+  intro i
+  fin_cases i <;> cases q <;> rfl
+
+lemma face_size (q : Bool) (k : Fin 6) : ‖side (face q) k‖ = 1 := by
+  apply (sq_eq_sq₀ (norm_nonneg _) zero_le_one).mp
+  rw [← real_inner_self_eq_norm_sq,dot_xyz]
+  fin_cases k <;> cases q <;> norm_num [side,face,PiLp.sub_apply]
+
+lemma face_dot (q : Bool) (k j : Fin 6) (e : j.val = k.val+1) :
+    ⟪side (face q) k,side (face q) j⟫ = -ratio k.val := by
+  rw [dot_xyz]
+  fin_cases k <;> fin_cases j <;> try norm_num at e
+  all_goals cases q <;> norm_num [side,face,PiLp.sub_apply,ratio]
+
+lemma opposite (q : Bool) : contrast (face q) = if q then -1 else 1 := by
+  rw [contrast,perp_inner,dot_xyz,dot_xyz,dot_xyz,dot_xyz]
+  cases q <;> norm_num [side,face,PiLp.sub_apply]
+
+lemma face_angle (q : Bool) (k j : Fin 6) (e : j.val = k.val+1) :
+    EuclideanGeometry.angle (face q k.castSucc) (face q k.succ) (face q j.succ) =
+      opening k.val := by
+  have v : InnerProductGeometry.angle (-side (face q) k) (side (face q) j) = opening k.val := by
+    apply Real.injOn_cos ⟨InnerProductGeometry.angle_nonneg _ _,InnerProductGeometry.angle_le_pi _ _⟩
+      ⟨(opening_ok _).1.le,Real.arccos_le_pi _⟩
+    have r := InnerProductGeometry.cos_angle_mul_norm_mul_norm (-side (face q) k) (side (face q) j)
+    rw [norm_neg,face_size,face_size,mul_one,mul_one,inner_neg_left,face_dot q k j e,neg_neg] at r
+    rw [r,opening_cos]
+  unfold side at v
+  rw [neg_sub,← linked e] at v
+  exact v
+end Fold
+
+end
+end ChainLift
+
+/- Escape -/
+namespace ChainLift
+open OMA.S_fixed_angle_chain_flat_state_connected
+
+noncomputable section
+
+namespace Fold
+
+lemma test_separate {x y z w : E3}
+    (h : ∀ p q : ℝ, 0 ≤ p → p ≤ 1 → 0 ≤ q → q ≤ 1 →
+      x 0+p*(y 0-x 0) = z 0+q*(w 0-z 0) →
+      x 1+p*(y 1-x 1) = z 1+q*(w 1-z 1) → False) :
+    Disjoint (segment ℝ x y) (segment ℝ z w) := by
+  apply Set.disjoint_left.mpr
+  intro u t r
+  obtain ⟨p,hp,e⟩ := on_line t
+  obtain ⟨q,hq,g⟩ := on_line r
+  exact h p q hp.1 hp.2 hq.1 hq.2 (congrArg (fun v : E3 => v 0) (e.trans g.symm))
+    (congrArg (fun v : E3 => v 1) (e.trans g.symm))
+
+lemma face_separate (b : Bool) (k j : Fin 6) (e : k.val+1 < j.val) :
+    Disjoint (edge (face b) k) (edge (face b) j) := by
+  fin_cases k <;> fin_cases j <;> norm_num at e
+  all_goals
+    apply test_separate
+    intro p q hp hp' hq hq' x y
+    cases b <;> norm_num [face] at x y <;> linarith
+
+lemma face_valid (b : Bool) : face b ∈ configurations sizes opening := by
+  refine ⟨?_,face_angle b,?_,face_separate b⟩
+  · intro k
+    rw [dist_comm,dist_eq_norm]
+    exact face_size b k
+  intro i j r
+  have h := (opening_ok i.val).1
+  rw [← face_angle b i j r] at h
+  unfold edge
+  rw [← linked r]
+  exact meet_once h
+
+lemma endpoints_joined : JoinedIn (configurations sizes opening) (face false) (face true) :=
+  unit_acute good_angles (fun k _ => (opening_ok k).2) _ _
+    (face_valid false) (face_valid true) (in_plane false) (in_plane true)
+
+/-- The path must leave the set of weakly monotone chains, even with
+arbitrary changes of the axis. -/
+theorem escape :
+    IsFlat (face false) ∧ IsFlat (face true) ∧
+    JoinedIn (configurations sizes opening) (face false) (face true) ∧
+    ∀ γ : Path (face false) (face true), (∀ t, γ t ∈ configurations sizes opening) →
+      ∃ t, ¬weak (γ t) := by
+  refine ⟨in_plane false,in_plane true,endpoints_joined,?_⟩
+  exact forced_turn (opposite false) (opposite true)
+
+end Fold
+
+end
+end ChainLift
+
 #print axioms ChainLift.clear
 #print axioms ChainLift.ready
 #print axioms ChainLift.feasible.blend_ok
@@ -2438,3 +2740,10 @@ end ChainLift
 #print axioms ChainLift.forward_chain
 #print axioms ChainLift.acute_chain
 #print axioms ChainLift.unit_acute
+#print axioms ChainLift.Fold.orthogonal_sum
+#print axioms ChainLift.Fold.contrast_ne
+#print axioms ChainLift.Fold.forced_turn
+#print axioms ChainLift.Fold.in_plane
+#print axioms ChainLift.Fold.face_valid
+#print axioms ChainLift.Fold.endpoints_joined
+#print axioms ChainLift.Fold.escape

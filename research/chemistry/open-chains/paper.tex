@@ -1,0 +1,446 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[hmargin=.91in,top=.88in,bottom=.85in,headheight=16pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{153552}
+\definecolor{accent}{HTML}{066955}
+\definecolor{arm}{HTML}{096CAB}
+\definecolor{fixed}{HTML}{AE510C}
+\definecolor{canvas}{HTML}{F2F6F8}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink,
+pdftitle={Flat-state connectivity by lifting and tilting},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Flat-state connectivity by lifting and tilting}
+\rhead{\small\color{ink}Open chains}
+\cfoot{\small\color{ink}\thepage}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\page}[1]{\newpage{\Large\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\topic}[1]{\par\smallskip\noindent{\bfseries\color{accent}#1}\enspace}
+\newcommand{\lean}[1]{{\small\ttfamily\color{ink}#1}}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\cut}[1]{\par\smallskip{\small\color{ink}#1\par}\smallskip}
+\newcommand{\tip}[1]{\par\medskip\noindent{\color{accent}\vrule width 2pt}\hspace{7pt}\begin{minipage}{.962\linewidth}\small #1\end{minipage}\par\smallskip}
+\newcommand{\plain}{\operatorname{Re}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\color{accent}\small GEOMETRY OF LINKAGES \quad/\quad LEFT TO SOLVE \quad/\quad RESEARCH NOTE}
+\par\vspace{6pt}
+{\fontsize{22}{26}\selectfont\bfseries\color{ink}Flat-state connectivity by lifting and tilting\par}
+{\small bigdog69-lab with OpenAI Codex (GPT-6) \quad $\cdot$ \quad 27 December 2026\par}
+\medskip
+Can an open polygonal chain move between two simple flat drawings without
+changing a single edge length or bond angle? The chain can leave the plane,
+but at every instant it must be simple. We prove the following special case
+of the question of Aloupis et al.\ [1,2].
+
+\begin{center}
+\colorbox{canvas}{\begin{minipage}{.939\linewidth}
+\vspace{6pt}
+\textbf{\color{ink}Theorem A.}
+Every open chain of unit edges with arbitrary acute or right bond angles
+is flat-state connected. There is no lower bound on the angles other than
+strict positivity. The conclusion also holds for nondecreasing edge lengths.
+\vspace{6pt}
+\end{minipage}}
+\end{center}
+
+We first raise a flat drawing until each successive vertex is higher than
+the last. Then we can change a turn by rigidly tilting the part of the
+chain before it. We arrange that part so it stays below the joint while
+the rest stays above. A different preparatory drawing can be used for
+each turn. These intermediate planar drawings can cross.
+
+\newcommand{\sixpair}[2]{%
+\begin{scope}[xshift=#1cm]
+\fill[canvas,rounded corners=3pt] (0,-.5) rectangle (7.63,4.33);
+\begin{scope}[xshift=3.51cm,yshift=1.85cm,x=.18cm,y=.18cm]
+\coordinate (p0) at (0,0); \coordinate (p1) at (13,0);
+\coordinate (p2) at (1,5); \coordinate (p3) at (-4,-7);
+\coordinate (p4) at (-4,6);
+\ifnum#2=0\relax
+\coordinate (p5) at (-17,6); \coordinate (p6) at (-5,1);
+\else
+\coordinate (p5) at (9,6); \coordinate (p6) at (-3,11);
+\fi
+\draw[arm,line width=1.32pt] (p0)--(p1)--(p2)--(p3)--(p4);
+\draw[fixed,line width=1.32pt] (p4)--(p5)--(p6);
+\foreach \j in {0,1,2,3}\fill[arm] (p\j) circle (1.75pt);
+\foreach \j in {5,6}\fill[fixed] (p\j) circle (1.75pt);
+\filldraw[fill=white,draw=ink,line width=1pt] (p4) circle (2.6pt);
+\node[font=\scriptsize,text=ink,below right=0pt] at (p0) {$0$};
+\node[font=\scriptsize,text=ink,above left=1pt] at (p4) {$4$};
+\node[font=\scriptsize,text=ink,above left=0pt] at (p6) {$6$};
+\end{scope}
+\node[font=\small\bfseries,text=ink,anchor=west] at (.26,-.09)
+{\ifnum#2=0\relax A\quad $+\,+\,-\,+\,+$\else B\quad $+\,+\,-\,-\,+$\fi};
+\end{scope}}
+\begin{center}
+\begin{tikzpicture}[line cap=round,line join=round]
+\sixpair{0}{0}\sixpair{7.92}{1}
+\end{tikzpicture}
+\end{center}
+\cut{\textbf{Figure 1.} The six unit edges have angles
+$\alpha,90^\circ,\alpha,90^\circ,\alpha$ with $\cos\alpha=12/13$.
+Only the turn at vertex 4 changes sign. The starting vertex is 0.
+Lengths have the same scale in both panels.}
+
+\topic{Theorem B.} The two drawings in Figure 1 can be joined. On
+\emph{every} joining motion there is a configuration in which no
+nonzero direction gives even weakly increasing vertex projections.
+This rules out keeping the whole chain monotone, even with a moving axis.
+
+\topic{Scope.} Section 4 of [1] explicitly mentions unit-length acute chains.
+Theorem A answers this special question. The unrestricted problem in [2],
+allowing arbitrary positive lengths and arbitrary bond angles in $(0,\pi]$,
+remains open here. A companion Lean proof verifies both theorems.
+
+\page{1 \quad Raising any flat drawing}
+
+\topic{Model.} The vertices $v_0,\ldots,v_m$ lie in $\RR^3$. Write
+$v_{i+1}-v_i=l_i u_i$ with $l_i>0$ and $\|u_i\|=1$. The angle $a_i$ at $v_{i+1}$
+is measured between $-u_i$ and $u_{i+1}$. Thus the required dot product
+is $c_i=-\cos a_i\in(-1,1]$. Edges are closed segments. Consecutive ones
+meet exactly at their shared endpoint and all other pairs are disjoint.
+A flat drawing lies in a plane. A motion varies its labelled vertices
+continuously in space, preserving all these requirements except flatness.
+
+\topic{Placement.} Put $v_0$ at the origin, the drawing in the horizontal
+plane, and its first edge along the positive first coordinate. We can
+reach this placement continuously by translations and rotations.
+If an isometry reverses orientation, first reflect in the plane of the
+drawing, which fixes it. The zero-edge case needs only a translation.
+The formal proof uses paths of plane reflections, starting with one
+that fixes the drawing. This also covers collinear states.
+
+\topic{Turn signs.} Record the sign $\sigma_i\in\{-1,1\}$ of each planar
+turn. Either choice works at a straight joint. To raise the edges, choose
+$h_i\in(-1,1)$ and represent the unit vector as
+\[
+ u_i=(r_i z_i,h_i)\in\CC\times\RR,
+ \qquad r_i=\sqrt{1-h_i^2},\quad |z_i|=1,\quad z_0=1 .
+\]
+For each joint put $D_i(x,y)=1-c_i^2-x^2-y^2+2c_i xy$. When every
+$D_i(h_i,h_{i+1})\ge0$, define
+\[
+ z_{i+1}=z_i
+ \frac{c_i-h_i h_{i+1}+\sigma_i\,\mathrm{i}\sqrt{D_i(h_i,h_{i+1})}}
+      {r_i r_{i+1}}. \tag{1}
+\]
+The squared modulus of the numerator is $(1-h_i^2)(1-h_{i+1}^2)$.
+Taking the dot product gives $c_i$. The positions are recovered by
+summing $l_i u_i$. This construction is continuous at fixed signs,
+including when a radicand vanishes.
+
+\topic{An initial lift.} Put all $h_i=x$. We have
+\[
+ D_i(x,x)=(1-c_i)(1+c_i-2x^2).
+\]
+There are finitely many joints and $c_i>-1$, so a common positive
+$x_*$ exists such that every $x\in[0,x_*]$ works. At zero this gives
+exactly the original drawing with its chosen signs. For $x>0$ the
+chain rises strictly and is simple for \emph{all} sign sequences.
+Returning to zero is only needed for the specified simple endpoints.
+
+\tip{We can move from any common small lift to any smaller positive one.
+This freedom lets us choose a fresh lift for each change of turn.}
+
+
+\page{2 \quad A rigid tilt changes one turn}
+
+Fix $i$ with $i+1<m$. The first $i+1$ edges end at the joint $J=v_{i+1}$.
+Use any planar realization of these edges, allowing intersections.
+Let $b$ be the horizontal unit direction of edge $i$. The required
+\textbf{support condition} is
+\[
+ \ip{J-v_k}{b}>0\quad(0\le k\le i). \tag{2}
+\]
+There is no restriction on later turn signs. Lift the entire code as
+on page 2. For all sufficiently small $x>0$, the strict inequalities
+persist by continuity, taking $b$ to be the new unit horizontal bearing
+of edge $i$. Fix such an $x$ with $x\ne c_i$.
+
+\begin{center}
+\begin{tikzpicture}[line join=round,line cap=round]
+\begin{scope}[xshift=3.8cm,yshift=1.95cm]
+\fill[canvas,rounded corners=3pt] (-3.67,-1.91) rectangle (3.67,1.9);
+\draw[ink!45,dashed] (-3.3,0)--(3.3,0);
+\draw[arm!56,line width=1pt] (0,0)--(-2.6,-.33);
+\draw[arm,line width=1.6pt] (0,0)--(-2.05,-1.63);
+\draw[accent,-{Latex[length=1.6mm]}] (-1.61,-.205) arc (187.25:218.5:1.62);
+\node[accent] at (-1.95,-.87) {$\delta$};
+\draw[fixed,line width=1.6pt] (0,0)--(2.75,.72);
+\draw[ink,-{Latex[length=1.6mm]}] (.18,-.31)--(1.72,-.31) node[below right] {$b$};
+\filldraw[fill=white,draw=ink] (0,0) circle (2.4pt);
+\node[ink,above left] at (0,0) {$J$};
+\node[font=\small,text=arm,anchor=west] at (-3.36,1.25) {Incoming tilt};
+\node[font=\scriptsize,text=fixed] at (2.2,1.04) {outgoing};
+\end{scope}
+\begin{scope}[xshift=11.62cm,yshift=1.95cm]
+\fill[canvas,rounded corners=3pt] (-3.67,-1.91) rectangle (3.67,1.9);
+\draw[ink!45,dashed] (-3.3,0)--(3.3,0);
+\draw[arm,line width=1.6pt] (-3.1,-1.68)--(-2.3,-.58)--(-2.44,-1.18)--(-.78,-1.46)--(0,0);
+\draw[fixed,line width=1.6pt] (0,0)--(2.9,.4)--(1.3,1.17);
+\foreach \x/\y in {-3.1/-1.68,-2.3/-.58,-2.44/-1.18,-.78/-1.46}\fill[arm] (\x,\y) circle (1.7pt);
+\foreach \x/\y in {2.9/.4,1.3/1.17}\fill[fixed] (\x,\y) circle (1.7pt);
+\filldraw[fill=white,draw=ink] (0,0) circle (2.4pt);
+\node[font=\small,text=arm,anchor=west] at (-3.36,1.25) {Separation};
+\node[ink,above left] at (0,0) {$J$};
+\node[text=arm,font=\scriptsize] at (1.54,-.88) {earlier vertices below};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\cut{\textbf{Figure 2.} Schematic side views. The dashed line represents
+the horizontal plane through the joint. The suffix turns about the vertical.}
+
+\topic{Motion.} Increase the vertical component of $u_i$ from $x$ to
+$y$ by rotating the prefix rigidly about $J$ through
+$\delta=\arcsin y-\arcsin x$ in the vertical plane of $b$. Its azimuth
+is unchanged. Keep $h_j=x$ for $j>i$. Choose the outgoing bearing by (1)
+with arguments $y,x$, and leave subsequent relative turns as they were.
+The suffix thus moves as a rigid body about the vertical through $J$.
+
+\topic{Stopping point.} At $y=x$ the radicand is nonnegative, whereas
+$D_i(1,x)=-(c_i-x)^2<0$. Stop at the first root $y_*<1$. The two
+choices of $\sigma_i$ now give exactly the same chain. Reverse the
+motion using the opposite sign. At a straight joint the root is $x$.
+
+\topic{Clearance.} Throughout this tilt $0\le\delta<\pi/2$. For an earlier
+vertex, write $d=J-v_k$ in the initially lifted drawing and $e_z$ for
+the vertical unit vector. The new vertical gap is
+\[
+  \cos\delta\,\ip d{e_z}+\sin\delta\,\ip d b>0.
+\]
+Strict rise gives the first strictly positive contribution. Condition (2) makes the
+other contribution nonnegative. Every later vertex stays strictly above $J$.
+Each edge lies between the heights of its endpoints. The two rigid
+pieces therefore meet only at $J$, and each remains simple internally.
+
+\page{3 \quad Preparing the prefix}
+
+\topic{Prefix criterion.} Suppose (2) can be achieved separately for
+each $i$ with $i+1<m$. Then the chain is flat-state connected.
+
+\textit{Proof.} Work at a fixed common positive lift $x_*$ as on page 2.
+Induct on $i$ to prove that turn $i$ can be changed in \emph{any}
+sign sequence, with every other sign restored at the end. For $i=0$
+the support condition holds for a single edge. In the induction step
+first use the already available changes at indices $0,\ldots,i-1$ to
+give the prefix its supporting signs. This keeps the sign at $i$ and
+all later signs. Lower the common lift to the smaller positive $x$
+chosen for that prefix. Apply the tilt, return to $x_*$ and restore
+the earlier signs by the induction hypothesis, now with the altered
+sign at $i$. This completes the induction.
+
+Lift the two specified endpoints. A finite sequence of these changes
+joins their raised drawings, since we can set every sign. Reverse the
+lift at the target and undo its placement. Concatenating the paths
+gives the required motion.\hfill$\square$
+
+\topic{A local sufficient condition.} Assume, for each $k$ such that
+$k+2<m$, that
+\[
+   0<a_k\le\pi/2,\qquad l_{k+1}>l_k\cos a_k. \tag{3}
+\]
+The last angle may be any angle in $(0,\pi]$, and the last length may
+be any positive number. Under (3) the prefix criterion holds.
+
+\textit{Proof.} For the prefix through $i$, draw edge $i$ along a
+chosen unit vector $b$ and work backwards. Write $q_k=\ip{u_k}b$,
+so $q_i=1$. The two possible directions of $u_k$ are symmetrically
+disposed about $-u_{k+1}$, with mean $-\cos(a_k)u_{k+1}$. Take the
+larger projection, so $q_k\ge -\cos(a_k)q_{k+1}$. If $q_k$ is negative,
+then $q_{k+1}>0$ and
+\[
+ l_k q_k+l_{k+1} q_{k+1}
+ \ \ge\ (l_{k+1}-l_k\cos a_k)q_{k+1}>0 .
+\]
+In any sum $\sum_{k=j}^i l_k q_k$, pair every negative term with
+its successor. The pairs are disjoint and positive. If there is no
+negative term, the last term is positive. Thus every sum is strictly
+positive, as required in (2).\hfill$\square$
+
+\topic{Theorem A follows.} If the lengths are nondecreasing,
+$\cos a_k<1$ makes (3) automatic for acute and right angles.
+Reversing the labels gives the corresponding result for nonincreasing
+lengths. The proof does not bound the number of preparatory changes
+by a polynomial.
+
+\tip{The supporting drawings may depend on $i$. As page 5 shows, the six-edge example has no drawing with
+all edge directions in one open half-plane. Thus the test cannot be replaced here by that
+stronger requirement.}
+
+
+\page{4 \quad When every direction must fail}
+
+Call a configuration \emph{weakly monotone} if some unit vector $n$
+satisfies $\ip n{u_i}\ge0$ for every edge. Any flat drawing is weakly
+monotone along its normal. The axis may be different at every instant.
+
+\topic{The example.} Here are the two planar states of Figure 1.
+Divide both coordinates by 13 and append a zero third coordinate.
+\begin{center}
+\small
+\begin{tabular}{@{}crrrrrrr@{}}
+\toprule
+ & $v_0$ & $v_1$ & $v_2$ & $v_3$ & $v_4$ & $v_5$ & $v_6$ \\
+\midrule
+A & $(0,0)$ & $(13,0)$ & $(1,5)$ & $(-4,-7)$ & $(-4,6)$ & $(-17,6)$ & $(-5,1)$\\
+B & $(0,0)$ & $(13,0)$ & $(1,5)$ & $(-4,-7)$ & $(-4,6)$ & $(9,6)$ & $(-3,11)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All six edges have unit length and their successive dot products alternate between $-12/13$ and $0$, starting with $-12/13$. All nonadjacent pairs are separated
+along one coordinate except the pair $0,2$, separated by $-12x+5y$.
+Both drawings are simple. Theorem A joins them. Indeed the prefix
+through edge 3 already satisfies (2) along $b=(0,1,0)$, so just one
+turn change is needed.
+
+\topic{Proof of Theorem B.} In any configuration of this chain set
+\[
+ N=u_1\times u_2,\qquad M=u_3\times u_4,\qquad F=\ip N M .
+\]
+The two normals have unit length because both bends are right angles.
+At A the value of $F$ is 1 and at B it is $-1$. Every continuous path
+from A to B contains a state with $F=0$.
+
+Suppose this state is weakly monotone along $n$. For any consecutive
+sharp pair $u,v$, with $\ip u v=-12/13$, one has
+\[
+  0\le\ip n u \le \ip n{u+(12/13)v}
+       \le \|u+(12/13)v\|=5/13 .
+\]
+The same bound holds for $v$. Each of the six edges belongs to such
+a pair. The orthonormal basis $u_1,u_2,N$ now gives
+\[
+ \ip n N^2=1-\ip n{u_1}^2-\ip n{u_2}^2
+ \ge 1-2(5/13)^2=119/169>1/2 .
+\]
+Likewise $\ip n M^2>1/2$. But $N,M$ are orthogonal at this state.
+The sum of the squared projections of the unit vector $n$ on them
+is at most 1, a contradiction.\hfill$\square$
+
+\tip{This example also admits no strictly monotone planar realization.
+In a flat drawing $N$ is normal to the drawing plane, so an in-plane
+axis would give $\ip n N=0$, contrary to the same bound.}
+
+\page{5 \quad A separate test using heights alone}
+
+Tilted prefixes avoid the need for global monotonicity. There is
+also a useful sufficient test that works entirely in the coordinates
+of (1). Here one may allow isolated descending edges. We give the
+details because projection tests that ignore near contacts can fail.
+
+\topic{Clearance test.} Write $H_i$ for the height of vertex $i$.
+In addition to $|h_i|<1$ and $D_i(h_i,h_{i+1})\ge0$, impose
+\[
+  H_j>H_i \quad (j\ge i+2),\qquad h_i+h_{i+1}>0. \tag{4}
+\]
+The first tests are linear inequalities in $h$ since $H_{i+1}-H_i=l_i h_i$.
+The second pairwise test uses the \emph{unit} directions.
+
+Nonadjacent edges separated by at least two intervening edges are
+disjoint by height. For three consecutive directed edge vectors $A,B,C$,
+if $B$ rises, (4) separates the outer edges completely by height.
+Otherwise an intersection would give
+$pA+B+qC=0$ with $p,q\in[0,1]$. Then $\|B\|\le p\|A\|+q\|C\|$ and
+at least one of $p,q$ is positive. Denote unit vertical components
+by $h_A,h_B,h_C$. The height of this sum is
+\[
+ p\|A\|(h_A+h_B)+q\|C\|(h_C+h_B)
+   +(\|B\|-p\|A\|-q\|C\|)h_B>0 ,
+\]
+a contradiction. Adjacent edges meet only at their joint since the
+bond angle is positive.
+
+\topic{Changing turns.} The admissible set in (4), including the
+metric constraints, is convex. Indeed
+$x^2+y^2-2c_i xy=(x-c_i y)^2+(1-c_i^2)y^2$ is convex.
+At fixed signs, (1) carries any segment in this set to a motion.
+If a profile in the set satisfies $D_i=0$, turn $i$ can be changed by
+moving to that profile and returning with the opposite sign.
+A profile meeting all the other tests but violating this one disk
+inequality suffices as well. Take the first zero on the way there
+from a small common positive lift.
+
+If all but at most one turn can be changed, connectivity follows.
+Reflect the second flat drawing if needed to agree at the exceptional
+turn. For a flat drawing this reflection can be realized by a rigid
+motion in space. Lift both endpoints and change the remaining turns.
+
+\topic{Limit.} Neither this clearance test nor the prefix condition
+is claimed necessary. A long edge following a short edge in the
+backwards construction can project past the terminal joint. Failure of
+(2) in both orientations would leave the original question undecided.
+
+\page{6 \quad Verification and sources}
+
+\topic{What is checked.} The Lean file uses the definitions of
+\href{https://lefttosolve.com/chemistry/p/fixed-angle-chain-flat-state-connected}{the Left to Solve problem}
+by \texttt{@nlhoahiep}. Each vertex tuple lies in a product of
+three-dimensional Euclidean spaces. Flatness means the affine span
+has dimension at most two. The path type \lean{JoinedIn} requires the
+given labelled endpoints in their original positions. It imposes the
+length, angle and intersection conditions at \emph{every} time.
+The unrestricted conjecture is omitted from the file.
+
+\begin{center}
+\small\begin{tabular}{@{}p{.38\linewidth}p{.55\linewidth}@{}}
+\toprule
+Argument & Selected declarations in \lean{ChainLift}\\
+\midrule
+Placement and encoding & \lean{congruent\_path}, \lean{encode}, \lean{mirror\_move}\\
+Height construction & \lean{draw\_correct}, \lean{draw\_valid}, \lean{walk}\\
+Collision and sign tests & \lean{clear}, \lean{gate\_witness}, \lean{one\_exception}\\
+Rigid tilt and suffix & \lean{tilt\_dot}, \lean{swing\_end}, \lean{swing\_ok}\\
+Continuous safe paths & \lean{swing\_disjoint}, \lean{swing\_path}, \lean{flip\_pivot}\\
+Support and induction & \lean{positive\_lift}, \lean{prepare}, \lean{support\_suffices}\\
+Projection choices & \lean{greedy}, \lean{greedy\_backs}, \lean{forward\_chain}\\
+Theorem A & \lean{acute\_chain}, \lean{unit\_acute}\\
+Theorem B & \lean{Fold.face\_valid}, \lean{Fold.escape}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Run \lean{lake env lean -j1 -DElab.async=false -DautoImplicit=false}
+on \lean{Chains.lean} from a built Mathlib checkout at
+\href{https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474}{\texttt{0df444a360ea}} with Lean 4.33.1.
+The accompanying audit covers 40 declarations. It reports only
+propositional extensionality, classical choice and quotient soundness.
+The figures are explanatory. The proof of Theorem B uses exact
+coordinates and inequalities.
+
+\topic{Earlier work.} Paper [1] treats equal acute angles and unit
+edges with angles in $(60^\circ,90^\circ]$. Paper [3] gives results for
+monotone planar configurations, for local restrictions between angles,
+and for unit lengths with angles in $(60^\circ,150^\circ)$. The example
+on page 5 lies outside those tests. We make no claim of priority.
+
+\small
+[1] G. Aloupis, E. D. Demaine, H. Meijer, J. O'Rourke, I. Streinu and
+G. Toussaint.
+\href{https://erikdemaine.org/papers/Flat2Flat_CCCG2002/paper.pdf}{On Flat-State Connectivity of Chains with Fixed Acute Angles}.
+CCCG 2002, 27--30. See Section 4.
+
+[2] G. Aloupis, E. D. Demaine, V. Dujmovi\'c, J. Erickson, S. Langerman,
+H. Meijer, J. O'Rourke, M. Overmars, M. Soss, I. Streinu and
+G. T. Toussaint.
+\href{https://erikdemaine.org/papers/Flat2Flat_ISAAC2002/paper.pdf}{Flat-State Connectivity of Linkages under Dihedral Motions}.
+ISAAC 2002, 369--380. See Table 1 and Section 7.
+
+[3] G. Aloupis and H. Meijer.
+\href{https://www.eurocg.org/06/delaunay.tem.uoc.gr/~mkaravel/ewcg06/papers/16.pdf}{Reconfiguring planar dihedral chains}.
+22nd European Workshop on Computational Geometry, 2006, 67--70.
+
+\end{document}
+
