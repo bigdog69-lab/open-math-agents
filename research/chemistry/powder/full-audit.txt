@@ -1,0 +1,23 @@
+Local project check of Solution.lean, 27 December 2026 UTC
+Path  proofs/irrational-lattices-same-powder-peak-positions.lean
+SHA-256  d1540c0fa249b56b769b23ab713f49c989305b46c2e4771696756f011a91c33f
+Target  type_of% @OMA.S_irrational_lattices_same_powder_peak_positions.main
+Upstream statement blob  ab94e343319f350dcfbb0da416dae292fddd304c
+Verdict  accepted
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Standalone check of Verified.lean
+Powder.Grid.simple_frames    propext, Classical.choice, Quot.sound
+Powder.spectral    propext, Classical.choice, Quot.sound
+Powder.Fits.simple    propext, Classical.choice, Quot.sound
+Powder.independent_reads    propext, Classical.choice, Quot.sound
+Powder.Problem.pencil    propext, Classical.choice, Quot.sound
+Powder.Pencil.axial    propext, Classical.choice, Quot.sound
+Powder.Grid.Flat.not_squares    propext, Classical.choice, Quot.sound
+Powder.Problem.parallel    propext, Classical.choice, Quot.sound
+Powder.Problem.planar    propext, Classical.choice, Quot.sound
+Powder.SameShape.classify    propext, Classical.choice, Quot.sound
+Powder.Model.locked    propext, Classical.choice, Quot.sound
+Powder.Shell.exceptional    propext, Classical.choice, Quot.sound
+Powder.Problem.solve    propext, Classical.choice, Quot.sound
+OMA.solution    propext, Classical.choice, Quot.sound
