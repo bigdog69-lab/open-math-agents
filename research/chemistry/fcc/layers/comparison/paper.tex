@@ -39,8 +39,8 @@ pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
 
 Put balls of diameter one in two horizontal layers separated by
 $\sqrt{2/3}$. Let $P,Q\subset\RR^2$ be the projections of their centers,
-$p=|P|>0$ and $q=|Q|$. Within each set the minimum distance is one, and
-between sets it is $\rho=1/\sqrt3$. Let $e$ count unordered unit pairs
+$p=|P|>0$ and $q=|Q|$. Within each set distances are at least one, and
+between sets they are at least $\rho=1/\sqrt3$. Let $e$ count unordered unit pairs
 in $P$ and let $r$ count pairs in $P\times Q$ at distance $\rho$.
 
 \begin{center}
@@ -147,10 +147,10 @@ A different count of triangles at the boundary ensures enough upper sites
 with three contacts. A single triangular patch realizes both requirements.
 
 \subhead{Status.}
-This is a mathematical proof for review. The accompanying Lean work
-checks the lattice construction, the angle bound for the second graph
-and the numerical induction steps. We distinguish those checks from
-the geometric argument in the following pages.
+Theorem 1 and the exact contact tests have been verified in Lean.
+The appendices show how the formal proof constructs the boundary,
+derives the angle sum and turns the inequalities into decisions.
+The project target covers the two-layer comparison.
 
 \newpage
 \titleline{1 \quad Two graphs on the lower layer}
@@ -584,5 +584,217 @@ layer question and the ramp sums underlying the earlier lattice
 analysis. That note also adapted minimumnz's sector proof of
 Harborth's bound. The present boundary proof does not require the
 sector proof.
+\newpage
+\titleline{A \quad How Lean finds the boundary}
+The proof in \texttt{Exact.lean} constructs the cycle and establishes its
+angle sum. Here is the argument for a 2-connected graph on at least
+three sites, using only edges of length at most $2/\sqrt3$. No test for
+whether a point lies inside a polygon is needed.
+
+\subhead{Signed crossings.}
+Choose coordinates $(X,Y)=(x_1-tx_2,x_2+tx_1)$ so the heights
+$Y$ are distinct. Only finitely many $t$ are forbidden. The change
+of coordinates preserves angles and orientation. Write $[E]$ for
+the indicator of $E$. For a vertex $z$ and directed edge $ab$, define
+\[
+ T(z\mid ab)=
+ \begin{cases}
+ \operatorname{sgn}\det(a-z,b-z)&
+      Y_z\text{ strictly between }Y_a\text{ and }Y_b,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+For two edges $ab,cd$ with no common endpoint,
+\[
+ T(b\mid cd)-T(a\mid cd)=T(d\mid ab)-T(c\mid ab).               \tag{10}
+\]
+Indeed, let $W_{ab}(s)$ be the interpolated $X$ coordinate on segment
+$ab$ at height $s$. On the common interval of heights, the sign
+$\sigma$ of $W_{cd}-W_{ab}$ is constant. In the original metric the
+squared distance between points at parameters $u,v$ along these
+segments is at least
+\[
+ 1-u(1-u)|a-b|^2-v(1-v)|c-d|^2\ge 1/3,
+\]
+by averaging the four squared distances between endpoints. Thus the
+interpolated difference never vanishes. For $z=a,b$,
+$T(z\mid cd)=\sigma([Y_c<Y_z]-[Y_d<Y_z])$. Interchanging the
+two edges changes the sign. Subtracting proves (10), which is also
+immediate if the heights do not overlap.
+
+\subhead{At a common vertex.}
+Measure angles counterclockwise in units of $30^\circ$, starting at
+the positive horizontal ray. Write $\alpha_x(a)\in(0,12)$ for the
+direction from $x$ to $a$ and $D(s)=[s>6]$. Define
+\[
+ K_x(a,b)=[v<u]-[u<v]+D(v)-D(u),\quad
+     u=\alpha_x(a),\quad v=\alpha_x(b).
+\]
+This is zero in opposite half-planes. In the same half-plane it
+compares the two directions. For distinct neighbors of $x$,
+\[
+                    T(a\mid xb)-T(b\mid xa)=K_x(a,b).          \tag{11}
+\]
+Both terms vanish in opposite half-planes. Otherwise the nearer
+height lies strictly between the other two, and the sign is that of
+$\sin((u-v)\pi/6)$. Equations (10) and (11) cover every pair of
+edges, with the repeated-edge case giving zero.
+
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth, line cap=round]
+\fill[accent!6] (-.3,.65) rectangle (4.0,1.66);
+\draw[gray!60,densely dashed] (-.3,.65)--(4.0,.65) (-.3,1.66)--(4.0,1.66);
+\draw[ink,very thick,->] (.5,.1)node[below]{$a$}--(1,1.66)node[above]{$b$};
+\draw[ink,very thick,->] (2.65,.65)node[below]{$c$}--(3.45,2.12)node[above]{$d$};
+\draw[accent,thick,<->] (.846,1.18)--(2.94,1.18)
+node[midway,above]{\scriptsize$\sigma=+1$};
+\draw[gray] (-.64,.03) -- (-.64,2.12) node[above,ink]{$Y$};
+\draw[gray] (-.64,.03) -- (3.96,.03) node[right,ink]{$X$};
+\node[right,text width=7.2cm,align=left,font=\small] at (4.67,1.04) {
+\textcolor{accent}{\textbf{Common heights.}}
+Throughout the shaded band, $cd$ stays to the right of $ab$.
+The two nonzero tests are $T(b\mid cd)=1$ and $T(c\mid ab)=-1$.
+Both differences in (10) equal one.};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\titleline{B \quad Turning angles from a potential}
+When a walk enters $x$ from $u$, let $v$ be the first neighbor strictly
+counterclockwise from ray $xu$. Write $H_x$ for the number of
+horizontal rays passed in this turn. With $z$ any neighbor of $x$,
+\[
+ K_x(v,z)-K_x(u,z)=[z=u]+[z=v]-H_x.
+\]
+This follows by comparing the three directions in the two possible
+orders, according as the turn crosses the starting ray or not.
+
+\subhead{Transport.}
+Associate to each directed edge $xa$ a label on all test edges $cd$,
+\[
+ \begin{aligned}
+ L_{xa}(cd)={}&T(x\mid cd)+[c=x]\big(K_x(a,d)-[d=a]\big)\\
+               &\hspace{48pt}-[d=x]\big(K_x(a,c)-[c=a]\big).
+ \end{aligned}
+\]
+Only terms with nonzero indicators are evaluated. Substitution of
+(10), (11) and the direction identity gives
+\[
+ L_{xv}(cd)-L_{ux}(cd)=\phi(d)-\phi(c),\qquad
+ \phi(z)=T(z\mid ux)+[z=x]H_x.                                \tag{12}
+\]
+At the top vertex $t$ start with the smallest direction $tw$.
+Consider edges $xa$ for which $L_{xa}-L_{tw}$ is a difference
+$f_x(d)-f_x(c)$ on every test edge, with $f_x(t)=0$. Equation
+(12) shows that the walk stays in this class. Connectivity makes the
+normalized potential for each such edge unique.
+
+Two different outgoing edges at $x$ cannot both qualify. Their
+potentials would differ by a constant away from $x$, by connectivity
+after deleting $x$. The label difference $L_{xa}-L_{xb}$ would then
+take equal values on $xa$ and $xb$. Instead its values there are
+$K_x(a,b)-1$ and $K_x(a,b)+1$. Since the turn also has a unique
+predecessor, following it from $tw$ gives a simple cycle through $t$.
+
+\subhead{Summation.}
+Put $F(x)=f_x(x)$ along this cycle. At a step $ux$ one has
+$L_{ux}(ux)=-1$ and $L_{tw}(ux)=[x=t]-[u=t]$. Indeed, at $t$ the
+incoming direction is the largest and all directions point down.
+Thus $H_t=2$. Normalizing after (12) gives
+\[
+ F(x)-F(u)=H_x-1-3[x=t]+[u=t].
+\]
+Consequently $\sum_x(H_x-1)=2$. Put $\ell(s)=s-6D(s)$, constant
+when a ray is reversed. The interior width in our units is
+$6(2-H_x)+\ell(\alpha_x(u))-\ell(\alpha_x(v))$. The last two
+terms telescope around the circuit, giving $6b-12$ in total.
+
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round]
+\fill[accent!10](0,0)--(30:1.23) arc[start angle=30,end angle=150,radius=1.23]--cycle;
+\draw[thin,dashed,gray](-2.0,0)--(2.05,0);
+\draw[ink,very thick,->] (150:1.8)node[above]{$u$}--(0,0);
+\draw[ink,very thick,->] (0,0)node[below]{$x$}--(30:1.8)node[right]{$v$};
+\draw[gray,thick] (0,0)--(90:1.80)node[above]{$z$};
+\draw[accent,thick,->] (30:.83)arc[start angle=30,end angle=150,radius=.83];
+\draw[warm,thick,->] (150:1.19)arc[start angle=150,end angle=390,radius=1.19];
+\node[accent] at (55:1.09){\small$\theta_x$};
+\node[warm] at (0,-1.48){\small$H_x=2$};
+\node[right,text width=7cm,align=left,font=\small] at (2.9,.08) {
+\textcolor{accent}{\textbf{Which angle counts?}}
+The exterior turn from $xu$ to $xv$ passes both horizontal rays in this example.
+The complementary sector, shaded above $x$, contains every other neighbor ray
+and supplies $\theta_x$.};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\titleline{C \quad Two executable decisions}
+The standalone file \texttt{Exact.lean} contains two Boolean functions.
+Their input sizes are arbitrary natural numbers with $p>0$. Their
+correctness theorems quantify over actual finite sets of real points,
+including the separation conditions on page 1.
+
+\subhead{Separate targets.}
+Given $e_0,r_0$, reject first if $r_0>3\min(p,q)$. Put
+\[
+ f=p+2q-r_0,\quad g=2p+q-r_0,\quad
+ K=\min(3p-e_0,f+g,3f,3g-3).
+\]
+Reject if $K<3$. Otherwise take
+\[
+             i=\max(K-g,\min(\floor{K/2},f)),\qquad j=K-i.
+\]
+Accept exactly when $6p+i^2+j^2+3i\le4ij+3j$.
+This uses a constant number of integer arithmetic operations.
+
+For necessity, use the actual packing in Lemma 2. Its deficits
+$p-F$ and $2p-R$ are at most $f$ and $g$. Its smaller perimeter $k$
+satisfies $3\le k\le K$. Increase the two budgets and then increase the
+perimeter to $K$ by the arithmetic observation on page 3. The split on
+page 7 gives the displayed inequality. For sufficiency the chosen
+$i,j$ satisfy (9). This proves the rule for \texttt{TwoGoals.test}.
+
+\subhead{Total only.}
+For a requested total $t$, reject if $t\ge\min(3p+3q,6p)$. Define
+\[
+\begin{aligned}
+ m&=\floor{\sqrt{12p-4}}+1,\\
+ B&=\min\big(3p+3q-t,\,6p-t,\,\floor{(9p+3q-2t)/3}\big),\\
+ W&=\min(8p+4q+2,10p+2q)-(2t+1),\\
+ j&=\max(m,\min(B,\floor{(9W+13)/26})).
+\end{aligned}
+\]
+In these formulas one may truncate subtractions at zero. Accept
+exactly when $m\le B$ and at least one $k\in\{m,j\}$ satisfies
+$12p+3\pos{3k-W}^2\le k^2+3$.
+This is \texttt{TwoGoals.total}. Theorem 1 and the embedding in the
+plane transfer the two lattice tests on page 9 to arbitrary pairs.
+
+\subhead{Checking a maximum.}
+A positive answer at $t$ and a negative answer at $t+1$ establish
+attainment and optimality, since both counts are integers.
+\texttt{TwoGoals.optimum\_check} proves this inference. The last
+three examples in the file check both maxima on page 9 and the three
+separate requests for sizes 10 and 6, using Lean's kernel.
+
+
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrcl@{}}
+\toprule
+Lower $p$ & Upper $q$ & Total $t$ & $m$ & Decision and certificate\\
+\midrule
+10 & 6 & 36 & 11 & Attained with $(e,r)=(19,17)$ or $(18,18)$\\
+10 & 6 & 37 & 11 & Impossible at the only candidate\\
+102 & 106 & 564 & 35 & Attained by the crop and anchor construction\\
+102 & 106 & 565 & 35 & Impossible at the only candidate\\
+\bottomrule
+\end{tabular}
+\end{center}
+
 \end{document}
 

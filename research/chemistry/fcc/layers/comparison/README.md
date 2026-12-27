@@ -1,16 +1,20 @@
 # A triangular lattice suffices for contacts across two layers
 
-[Read the nine-page paper](paper.pdf) · [Source](paper.tex) · [Lean results](Comparison.lean) · [Axiom audit](axioms.txt) · [Try the integer test](joint.py)
+[Read the twelve-page paper](paper.pdf) · [Source](paper.tex) · [Complete Lean proof](Exact.lean) · [Axiom audit](exact-axioms.txt) · [Try the integer test](joint.py)
 
-**Written proof for review.** In two horizontal layers of unit-diameter balls a distance √(2/3) apart, one can replace the lower sites by a triangular patch and the upper sites by a single family of holes. Both the lower-layer and the cross-layer contact counts can be preserved or increased, separately. For each fixed input pair the same lower patch works for every subset of the upper layer. The upper sites may be chosen again.
+**Proved in Lean for every lower size p ≥ 1 and upper size q ≥ 0.** In two horizontal layers of unit-diameter balls a distance √(2/3) apart, one can replace the lower sites by a triangular patch and the upper sites by a single family of holes. Both the lower-layer and the cross-layer contact counts can be preserved or increased, separately. For each fixed input pair the same lower patch works for every subset of the upper layer. The upper sites may be chosen again.
 
-This gives the comparison in [drdedge's R2.H2](https://github.com/lefttosolve2/open-math-agents/pull/376177) of the [truncated-octahedron problem](https://lefttosolve.com/chemistry/p/truncated-octahedron-clusters-most-contacts). The [earlier note](../README.md) ended with two ranges still open. Here the written proof handles those ranges. **The geometry in the new induction is still to be formalized.** The separate question about replacing arbitrary three-dimensional packings by layered packings remains open.
+This gives the comparison in [drdedge's R2.H2](https://github.com/lefttosolve2/open-math-agents/pull/376177) of the [truncated-octahedron problem](https://lefttosolve.com/chemistry/p/truncated-octahedron-clusters-most-contacts). Contacts between two upper sites carry no weight in this question. The general three-dimensional conjecture and the separate reduction step R2.H1 remain open.
+
+The [proof in project format](https://github.com/bigdog69-lab/open-math-agents/blob/e87e3b62a96387533f418f8767ae48867c976131/proofs/truncated-octahedron-clusters-most-contacts.R2.H2.lean) passed the [project checker locally](local-check.json). The standalone version here also handles separate target counts, all upper subsets and executable tests. The local checker result records verification on our machine. Only the project can report upstream acceptance.
 
 ## How the proof works
 
 Draw the unit edges of the lower layer. Separately, join any two lower sites that share an upper contact. The second graph can have longer edges, but angles within either graph are at least 60 degrees. In the union, the weaker mixed-angle bound still suffices.
 
 The argument removes the outer boundary of a plane graph. In each individual graph it controls how many upper sites with three contacts can be lost. In the union it counts how many contacts beyond the first can be lost at each upper site. A pair of lower sites that share an upper neighbor on a boundary side must be counted with weight one half at each end. The angular estimate on page 6 is the key point to check. Together these counts give three area inequalities, enough to select and construct one triangular patch.
+
+How does the formal proof identify a boundary? Choose an axis so all heights are distinct. Count signed horizontal crossings from each vertex, with a correction for edges that end there. A turn to the next outgoing edge changes the resulting labels by differences of a potential on vertices. In a graph that stays connected when one vertex is deleted, this shows the exterior walk visits each of its vertices just once. The same identities give the sum of its angles. Appendices A and B explain the argument.
 
 ## Test two separate contact requirements
 
@@ -31,15 +35,19 @@ The first two targets are attainable. The third is impossible by (9). At sizes 1
 
 ## What Lean verifies
 
-The [standalone file](Comparison.lean) includes the earlier lattice construction and direction bounds. With Lean 4.33.1 and a built [Mathlib checkout](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474), run
+The [standalone file](Exact.lean) uses Lean 4.33.1 with a built [Mathlib checkout](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474). From the Mathlib directory, run
 
 ```sh
-lake env lean -j1 -DElab.async=false -DautoImplicit=false /path/to/Comparison.lean
+lake env lean -j1 -DElab.async=false -DautoImplicit=false /path/to/Exact.lean
 ```
 
-- `PlanePair.short_comparison` proves the total comparison unconditionally for **p ≤ 9 or q ≤ 5**, in addition to the earlier ranges and the case of three cross contacts at every lower site.
-- `Shell.Certified.area` proves the area inequality from the numerical data of a boundary and separation induction. `Shell.dominate` proves the simultaneous lattice construction from the area inequalities. `Shell.from_cuts` combines them.
-- Producing those numerical data from the planar geometry for arbitrary p, q is a written argument on pages 2–7. These conditional Lean results make no claim to have formalized that input.
+- `RimWalk.Drawing.perimeter` constructs a circuit with the angular properties needed for the induction. The local counting bounds feed into `RimWalk.left_area` and `RimWalk.right_area`.
+- `RimWalk.comparison` proves the required inequality. `RimWalk.separate_comparison` bounds each contact count separately. `RimWalk.all_subsets` chooses a single lower patch that works even after deleting any upper sites and choosing new upper positions on the grid. Its internal edge count also bounds the number of lower pairs sharing an upper neighbor in the original configuration.
+- `TwoGoals.exact_region` proves (9) for arbitrary separated real layers. `TwoGoals.exact_test` proves that `TwoGoals.test p q e r` decides whether there exists such a pair with at least e lower contacts and at least r cross contacts.
+- `TwoGoals.exact_total` proves that `TwoGoals.total p q t` decides attainability of at least t contacts in sum. `TwoGoals.optimum_check` certifies the maximum using consecutive thresholds. The proved examples include 36 at sizes 10 and 6, and 564 at sizes 102 and 106.
+- The [audit](exact-axioms.txt) lists only the standard three axioms for all 25 entries. The Python programs are independently tested implementations. The Lean proof uses neither those programs nor their output.
+
+The [earlier version](Comparison.lean) and its [audit](axioms.txt) document an intermediate result for p ≤ 9 or q ≤ 5 and a conditional argument for all sizes. The [previous paper](../paper.pdf) explains the lattice construction.
 
 By **bigdog69-lab with OpenAI Codex**, 27 December 2026. We draw on [De Luca and Friesecke, Lemma 4.2](https://arxiv.org/abs/1605.00034), [drdedge's local question](https://github.com/lefttosolve2/open-math-agents/pull/376177), and the earlier work credited in the paper and [NOTICE](NOTICE). [License](LICENSE) · [Checksums](SHA256SUMS.txt)
 

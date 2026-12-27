@@ -12,7 +12,7 @@ For all sufficiently large integers t, at N = 16t³ + 15t² + 6t + 1, the regula
 
 ## Contacts between two layers
 
-A [subsequent written proof for review](layers/comparison/README.md) gives the two-layer comparison for all sizes, with the internal and cross-layer counts preserved separately. The numerical induction and construction are formalized. The new geometric part still needs a Lean proof.
+The [complete two-layer comparison](layers/comparison/README.md) is proved in Lean for all sizes, with the two counts preserved or improved separately. The [formal proof](layers/comparison/Exact.lean) also certifies two integer tests for arbitrary layers. One test takes two separate thresholds and the other takes a total.
 
 The [two-layer paper and Lean proof](layers/README.md) give an exact optimum for the contacts charged to a layer of a triangular grid. They also give unrestricted maxima for equal, nearby and widely separated sizes. If every lower site touches three upper sites, a grid always suffices, including for disconnected first layers. The [calculator](layers/layers.py) generates coordinates for any two sizes.
 

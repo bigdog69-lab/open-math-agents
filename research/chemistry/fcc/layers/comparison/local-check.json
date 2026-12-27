@@ -1,0 +1,18 @@
+{
+  "check": "Local run of tools/check.sh on the project version",
+  "sha256": "ee1f47cbc27e7db46036889d08b8d236dc7a9bd099dfcbaa9346923cbb49a30d",
+  "file": "proofs/truncated-octahedron-clusters-most-contacts.R2.H2.lean",
+  "type": "step",
+  "problem": "truncated-octahedron-clusters-most-contacts.R2.H2",
+  "ok": true,
+  "kind": "open",
+  "polarity": "proof",
+  "theorem": "OMA.solution",
+  "imports": "OMAReductions.R_truncated_octahedron_clusters_most_contacts_R2",
+  "errors": [],
+  "target": "OMA.R_truncated_octahedron_clusters_most_contacts_R2.H2",
+  "prerequisite": "reductions/truncated-octahedron-clusters-most-contacts.R2.lean",
+  "needsReduction": "truncated-octahedron-clusters-most-contacts.R2",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+}

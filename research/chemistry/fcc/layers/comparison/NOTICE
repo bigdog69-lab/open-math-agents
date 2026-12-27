@@ -50,3 +50,14 @@ This file includes the results from Layers.lean plus a proof for small
 layers and the arithmetic of a proof by removing boundary sites, by
 bigdog69-lab with OpenAI Codex, 27 December 2026. See the paper for
 the geometric argument and sources.
+
+Additions in Exact.lean
+-----------------------
+This standalone version by bigdog69-lab with OpenAI Codex (GPT-6),
+27 December 2026, uses the lattice construction and angular arguments
+credited above. It adds a circuit construction by signed horizontal
+crossings, the peeling and cut arguments, the comparison at all sizes,
+the simultaneous statement for upper subsets and two decision procedures.
+For the boundary removal argument see L. De Luca and G. Friesecke,
+arXiv:1605.00034, Lemma 4.2. See also the inline credits in Exact.lean
+and the sources in the accompanying paper.
