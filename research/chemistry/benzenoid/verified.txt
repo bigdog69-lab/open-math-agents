@@ -8,3 +8,4 @@ order 7 all 331 with_interior 213 verified 331 unresolved 0 nontrivial_layers 17
 order 8 all 1435 with_interior 1024 verified 1435 unresolved 0 nontrivial_layers 10585 assignments 337958
 order 9 all 6505 with_interior 5016 verified 6505 unresolved 0 nontrivial_layers 61453 assignments 4699307
 order 10 all 30086 with_interior 24514 verified 30086 unresolved 0 nontrivial_layers 346959 assignments 64335456
+order 11 all 141229 with_interior 120114 verified 141229 unresolved 0 nontrivial_layers 1928466 assignments 872378777

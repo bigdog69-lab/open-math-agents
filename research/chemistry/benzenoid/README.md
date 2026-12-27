@@ -8,7 +8,7 @@
 
 A magnetic phase on a bond changes the complex argument of the corresponding entry of the Hückel matrix. The question asks whether a benzenoid can lower its energy below the value with all phases zero. Equivalently, can changing the phases increase the sum of the absolute eigenvalues?
 
-**Finite result.** For every simply connected benzenoid with at most **ten** hexagons, zero flux maximises that sum, for all real phase choices. A Lean theorem proves a sufficient criterion for every size. A separate integer computation verifies the criterion for the 38,472 shapes through ten, including all 30,825 with at least one interior vertex. A second calculation checks both sign totals and the graph of each shape. The finite enumeration is outside Lean. The general energy question remains open here.
+**Finite result.** For every simply connected benzenoid with at most **eleven** hexagons, zero flux maximises that sum, for all real phase choices. A Lean theorem proves a sufficient criterion for every size. A separate integer computation verifies the criterion for the 179,701 shapes through eleven, including all 150,939 with at least one interior vertex. A second calculation checks both sign totals and the graph of each shape. The finite enumeration is outside Lean. The general energy question remains open here.
 
 | Hexagons | All connected | Hole-free | With an interior vertex | Pairing failures |
 | ---: | ---: | ---: | ---: | ---: |
@@ -22,8 +22,11 @@ A magnetic phase on a bond changes the complex argument of the corresponding ent
 | 8 | 1,448 | 1,435 | 1,024 | 0 |
 | 9 | 6,572 | 6,505 | 5,016 | 0 |
 | 10 | 30,490 | 30,086 | 24,514 | 0 |
+| 11 | 143,552 | 141,229 | 120,114 | 0 |
 
 Each row counts up to translations, rotations and reflections. The last two columns concern the hole-free shapes only.
+
+At order eleven the program checked 1,928,466 nontrivial layers. A separate program checked both sign counts and every adjacency for each shape. See the [pairing transcript](verified.txt), [cross-check](audit.txt) and [catalogue](catalogue.txt). The [project submission](https://github.com/lefttosolve2/open-math-agents/pull/380794) was prepared through order ten. The order-eleven extension here uses the same criterion.
 
 ## Why a pairing is enough
 
@@ -66,22 +69,24 @@ Thus even spending every positive cover would leave a shortfall. Uniform replica
 
 ## Reproduction
 
-Use a Bash shell, Python 3.10 or newer with assertions enabled, and a C++20 compiler such as GCC. The exact checks through ten may take tens of minutes. Replace 10 by 8 for a quick test. The shape generator and both C++ programs also support order 11. The [catalogue](catalogue.txt) includes the number of shapes at that order independently of the packing checks.
+Use a Bash shell, Python 3.10 or newer with assertions enabled, and a C++20 compiler such as GCC. Order eleven took about two CPU hours for each C++ program on one machine. For a quick check run through order eight and compare the corresponding lines of the pairing transcript.
 
 ```bash
 set -euo pipefail
 python3 obstruction.py | diff - obstruction.txt
-python3 shapes.py 10 catalogue
-(cd catalogue && grep -v 'order11.txt' ../catalogue-sha256.txt | sha256sum -c -)
+python3 shapes.py 11 catalogue
+(cd catalogue && sha256sum -c ../catalogue-sha256.txt)
 g++ -std=c++20 -O3 verify.cpp -o verify
 g++ -std=c++20 -O3 audit.cpp -o audit
-for i in {1..10}
+for i in {1..11}
 do
     printf 'order %s ' "$i"
     ./verify <"catalogue/order$i.txt"
 done > replay.txt
 diff verified.txt replay.txt
-cat catalogue/order{1..10}.txt | ./audit | diff - audit.txt
+cat catalogue/order{1..10}.txt | ./audit > crosscheck.txt
+./audit < catalogue/order11.txt >> crosscheck.txt
+diff audit.txt crosscheck.txt
 ```
 
 For [SignedCovers.lean](SignedCovers.lean), use Lean 4.33.1 with [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) available on the search path.
