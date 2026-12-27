@@ -1,0 +1,285 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[hmargin=.97in,top=.90in,bottom=.9in,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142F47}
+\definecolor{accent}{HTML}{006457}
+\definecolor{fine}{HTML}{425969}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink,
+pdftitle={Ternary forms with the same powder peak positions},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Ternary forms and powder diffraction}
+\rhead{\small\color{fine}Proof for review\quad$\cdot$\quad December 2026}
+\cfoot{\small\color{ink}\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\page}[1]{\newpage{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip\noindent{\bfseries\color{accent}#1}\enspace}
+\newcommand{\lean}[1]{{\footnotesize\ttfamily\color{ink}#1}}
+\newcommand{\note}[1]{\par\smallskip{\small\raggedright\color{fine}#1\par}\smallskip}
+\newcommand{\tip}[1]{\par\medskip\noindent{\color{accent}\vrule width 2.3pt}\hspace{8pt}\begin{minipage}{.95\linewidth}#1\end{minipage}\par\medskip}
+\newcommand{\LTS}{\href{https://lefttosolve.com/chemistry/p/irrational-lattices-same-powder-peak-positions}{Left to Solve chemistry question}}
+\setlength{\parskip}{5.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\small\sffamily\bfseries\color{accent} CRYSTALLOGRAPHY\quad/\quad TERNARY QUADRATIC FORMS}\par\medskip
+{\fontsize{23}{26}\selectfont\bfseries\color{ink}
+Ternary forms with the same\\powder peak positions\par}
+\medskip
+{\large\color{ink} A proposed proof of the irrational case of Kaplansky's conjecture\par}
+\medskip
+\note{\textbf{@bigdog69-lab} with OpenAI Codex (GPT-6) \quad$\cdot$\quad 27 December 2026\\
+Prepared for the \LTS. Independent review is welcome.}
+For a positive definite real form $f$ on $\R^3$, write $q(f)=\{f(v):v\in\Z^3,\ v\ne 0\}$.
+In the reciprocal lattice model these are the squared positions of powder lines.
+We see each value once, however many vectors produce it. Write $f\sim g$ if
+$g(x)=f(Ux)$ for some $U\in\GL_3(\Z)$.
+
+\tip{\textbf{Proposed classification.} Suppose $q(f)=q(g)$, $f\not\sim g$ and $f$ is not proportional to a rational form. After separate integral changes of basis and possibly interchanging the two forms, the pair has one of the following shapes, with shared $c,d>0$.
+\[
+\begin{array}{ll}
+c(x^2-xy+y^2)+d z^2,& c(x^2+3y^2)+d z^2,\\[2pt]
+c(x^2-xy+y^2)+d(x+y+3z)^2,& c(x^2+3y^2)+d(x+3z)^2.
+\end{array}
+\]}
+
+\topic{The main step.} Suppose two pairs of real ternary quadratic forms $(N,M)$ and $(N',M')$ give exactly the same set of \emph{joint} values at integer vectors. Assume $N,N'$ are positive definite. If $M$ relative to $N$ has three distinct eigenvalues, one unimodular change carries both forms of the first pair to those of the second.
+
+The key is to translate a fixed vector by points tending to infinity along an extreme direction with vanishing transverse error. On the other lattice, two matching points then have bounded difference. Taking a constant subsequence recovers an exact coordinate. A separate sign argument gives one change of basis valid for all vectors.
+
+\topic{How this answers the question.} In Oishi-Tomiyasu [1, Proposition 1.1], choose the same rational linear combination as positive first form on both sides. A positive combination on one side is positive on the other by joint equality, density, and rationality of the kernel of a singular rational form. Complete it to an invertible pair of combinations. The main step covers the simple case, and [1, Proposition 1.2] covers a repeated root. Pages 6--11 give a direct route as a check, including possible extra representations by multiples of the shortest vector.
+
+\note{Formal scope. The attached Lean proof verifies the main step in simultaneous diagonal coordinates, including sign rigidity and the integral change of basis. The remaining classification in this version is a mathematical argument for review. No project acceptance is implied.}
+\page{1\quad Matching near an extreme direction}
+
+Simultaneous diagonalization gives two full lattices $P=F\Z^3$ and $Q=G\Z^3$ in Euclidean space. In both coordinate systems the first form is $N(x)=x_1^2+x_2^2+x_3^2$. Write the second as $M(x)=a x_1^2+b x_2^2+c x_3^2$ on $P$, where $a<b<c$, and use the corresponding ordered weights on $Q$. Throughout we adjoin the zero vector on each side.
+
+\topic{Endpoint recovery.} The first and last weights are the infimum and supremum of $M/N$ over nonzero lattice points. Indeed, lattice directions are dense by rounding the lattice coordinates of increasing multiples of a fixed vector. The equality of joint values gives the same endpoints on $Q$, so its weights have the form $a\le d\le c$ with endpoints $a,c$. We may assume $a<d$ by negating both second forms and reversing coordinate order if necessary. No assumption on whether $d=c$ is needed.
+
+Use the form $H=M-aN$. On $P$ it is $(b-a)x_2^2+(c-a)x_3^2$. On $Q$ it is $(d-a)x_2^2+(c-a)x_3^2$. We write $H_P,H_Q$ to record the two expressions. Both are positive definite in the last two coordinates. A match preserves $N$ and $H$.
+
+\topic{Approaching the axis.} Choose $u_n\in P$ with $u_{n,1}\to+\infty$ and $u_{n,\perp}=(u_{n,2},u_{n,3})\to0$. To do this, put $r=F^{-1}(1,0,0)^{\mathsf T}$. Pass to a subsequence $k_j$ along which the coordinatewise fractional parts of $k_j r$ converge. Set
+\[
+ u_n=F\big(\lfloor k_{2n}r\rfloor-\lfloor k_nr\rfloor\big).
+\]
+The absolute error from $(k_{2n}-k_n,0,0)$ tends to zero, and $k_{2n}-k_n\ge n$. This also handles an axis containing lattice points.
+
+\topic{Comparing two matches.} For a fixed $p\in P$, choose $v_n,w_n\in Q$ matching $u_n,u_n+p$, respectively. Use simultaneous sign reversal of each vector to make both first coordinates nonnegative. The $H$ identities imply
+\[
+ v_{n,\perp}\longrightarrow 0,\qquad \norm{w_{n,\perp}}=O(1).
+\]
+The $N$ identities now give $v_{n,1}^2-u_{n,1}^2=o(1)$ and
+$w_{n,1}^2-(u_{n,1}+p_1)^2=O(1)$. Divide each difference of squares by the corresponding sum, which tends to positive infinity, to obtain
+\[
+ v_{n,1}-u_{n,1}\longrightarrow 0,\qquad
+ w_{n,1}-u_{n,1}\longrightarrow p_1 .
+\]
+Thus $w_n-v_n$ stays bounded in the discrete lattice $Q$. After passing to a subsequence it is a fixed vector $q$ with $q_1=p_1$.
+
+\note{Lean declarations in the \lean{Powder} namespace include \lean{integer\_ray}, \lean{frame\_ray}, \lean{Grid.Match.track} and \lean{Grid.stationary}. The formal argument takes the first axis as given and deduces $a<d$ by one-sided comparison if needed.}
+
+\page{2\quad From one recovered coordinate to three}
+
+Since $w_n=v_n+q$ on the chosen subsequence, taking the limit in
+$H_P(u_n+p)=H_Q(v_n+q)$ gives $H_P(p)=H_Q(q)$. For the other form, subtract the two norm identities before taking a limit. This gives
+\[
+ N(p)-N(q)=2\big(\ip{v_n}{q}-\ip{u_n}{p}\big).
+\]
+All transverse terms tend to zero. The longitudinal term on the right is
+$2p_1(v_{n,1}-u_{n,1})$, which tends to zero as well. Hence $N(p)=N(q)$.
+The same proof works with $P,Q$ interchanged, since $H$ controls the transverse coordinates on both sides.
+
+\tip{\textbf{Exact matching.} Every point has a mate on the other lattice with the same first coordinate, the same squared norm in the last two coordinates and the same value of $H$. The argument works with arbitrary choices of the original mates $v_n,w_n$.}
+
+\topic{Middle weight.} On $P$, the infimum of $H/(x_2^2+x_3^2)$ with nonzero denominator is $b-a$. The lower bound follows from the weights, and lattice points approaching the second axis achieve the infimum in the limit. On $Q$ the infimum is $d-a$. The exact matching just proved gives equality of these sets of ratios. Thus $b=d$.
+
+For $p$ and its mate $q$ we now have
+\[
+ \begin{pmatrix}1&1\\ b-a&c-a\end{pmatrix}
+ \binom{p_2^2-q_2^2}{p_3^2-q_3^2}=0 .
+\]
+The determinant is $c-b>0$. We have proved equality of the sets of triples
+$(x_1^2,x_2^2,x_3^2)$, with no multiplicity information.
+
+\topic{A global choice.} Pages 4--5 show that a single diagonal sign matrix $S$ then carries $Q$ onto $P$. Consequently $U=F^{-1}SG$ sends $\Z^3$ onto itself. The columns of $U$ and $U^{-1}$ are integral, so $\det U=\pm1$. Since $S$ preserves both diagonal expressions, for all real vectors $x$ we have
+\[
+             N'(x)=N(Ux),\qquad M'(x)=M(Ux),
+\]
+in the original coordinates. This proves the main step, subject to sign rigidity.
+
+\topic{Why translation matters.} The initial matching need preserve only two numbers. It is the difference of two matches, after translation by a very long vector, that preserves a third number. The resulting argument needs neither a count of ambiguous peaks nor arithmetic information about the three weights.
+
+\note{Lean declarations include \lean{Grid.cross\_limit}, \lean{Grid.Match.recover}, \lean{Grid.Rest.middle}, \lean{Grid.Rest.covers}, \lean{Grid.Match.simple} and \lean{Grid.simple\_frames}.}
+\page{3\quad A sign choice that works everywhere}
+
+\topic{Sign rigidity.} Let $P,Q$ be additive subgroups of $\R^3$ with identical sets of coordinate squares. Suppose $P$ meets every bounded box in a finite set. There are signs $\epsilon,\delta$ such that
+\[
+ (x,y,z)\in P\quad\Longleftrightarrow\quad(x,\epsilon y,\delta z)\in Q .
+\]
+A match may always retain the first coordinate by negating the whole vector.
+
+\topic{One slice.} Write $K_P=\{(y,z):(0,y,z)\in P\}$ and define $K_Q$ similarly. Let $R(y,z)=(y,-z)$. The group $K_P$ is contained in $K_Q\cup RK_Q$, hence in one of these groups. Indeed, if a group lies in a union of two subgroups and neither alone suffices, the sum of one point exclusive to each gives a contradiction. After a sign change suppose $K_P\subseteq K_Q$. The converse covering gives $K_Q\subseteq K_P$ or $K_Q\subseteq RK_P$. In the latter case
+$K_P\subseteq K_Q\subseteq RK_P\subseteq RK_Q\subseteq K_P$.
+Call the common group $K$.
+
+The first-coordinate projections agree. Each nonempty fiber is a coset of $K$. Thus, after any sign change preserving $K$, containment of one group in the other implies equality.
+
+\topic{When $RK=K$.} If $K$ lies on a coordinate axis or is zero, project first onto $(x,y)$ and then onto $(x,z)$. In each projection the two-subgroup argument gives a fixed sign on the second coordinate so that the projected $P$ lies in the signed projection of $Q$. Make both changes. Given $(x,y,z)\in P$, take the two lifts $(x,y,z')$ and $(x,y',z)$ in $Q$. Their difference lies over $K$, so either $y=y'$ or $z=z'$. Thus $(x,y,z)\in Q$.
+
+Otherwise $K$ contains $(u,v)$ with $uv\ne0$ by the two-subgroup argument. It contains $(2u,0),(0,2v)$ as well. The projection of $P$ on the first coordinate is discrete because the other two coordinates can be reduced into fixed bounded intervals by these periods. In particular, any bounded interval contains finitely many projected points.
+
+A nonzero discrete subgroup of $\R$ has a least positive element, and division with remainder makes this element a generator. Match a lift of this generator by a point of $Q$, and change the two signs on $Q$ so that the lifts coincide. This preserves $K$. All fibers now agree by subtracting multiples of the lift. If the projection is zero the common slice already suffices.
+
+\note{The proof does not assume any rationality of the coordinate axes. See \lean{Grid.prepare}, \lean{Grid.thin\_align}, \lean{Grid.first\_of\_thick} and \lean{Grid.cyclic\_align}.}
+
+\page{4\quad Ruling out a mixed sign}
+
+\topic{When $RK\ne K$.} Put $D=\{t:(0,t)\in K\}$. It is discrete and hence cyclic, possibly zero. There exists $(u,v)\in K$ with $2v\notin D$, since otherwise $K$ would be reflection invariant.
+
+Suppose some $p=(a,b,c)\in P$ has neither $(a,b,c)$ nor $(a,-b,-c)$ in $Q$. After changing the last two signs simultaneously on $Q$, which preserves $K$, assume $q=(a,b,-c)\in Q$.
+
+\topic{Translation test.} For every $(u,v)\in K$ with $2v\notin D$ one has
+\[
+                         (2b,-2c-2v)\in K. \tag{1}
+\]
+Indeed, match $(a,b+u,c+v)$ in $Q$, retaining the first coordinate. Keeping both signs or changing both would give one of the two excluded points by subtracting or adding $(0,u,v)$. Changing only the last sign would give $2v\in D$ on comparison with $q+(0,u,v)$. The only remaining match is $(a,-b-u,c+v)$. Subtract that point and $(0,u,v)$ from $q$ to obtain (1).
+
+Apply (1) to $(u,v)$ and $(-u,-v)$. Subtraction gives $4v\in D$. Put $r=-2c-2v$, so $(2b,r)\in K$.
+
+\topic{If $2r\in D$.} The quotient $\R/D$ has at most one nonzero element killed by two, because $D$ is cyclic. As $2v\notin D$ and $4v\in D$, we have $r\in D$ or $r+2v\in D$. The former implies $(2b,0)\in K$, giving $(a,-b,-c)\in Q$ by subtraction from $q$. The latter means $-2c\in D$, giving $(a,b,c)\in Q$. Both are impossible.
+
+\topic{If $2r\notin D$.} Apply (1) to $(2b,r)$. It gives $(2b,2c+4v)\in K$ and hence $(2b,2c)\in K$. Subtract this slice vector from $2p$ to see that $(2a,0,0)\in P$, so also $(2a,0,0)\in Q$. Subtracting it from $2q$ gives $(2b,-2c)\in K$. Comparison with $(2b,r)$ forces $2v\in D$, again a contradiction.
+
+Every point of $P$ therefore lies in $Q$ or in $Q$ with its last two signs reversed. The two-subgroup argument makes a single choice work for all points. Both choices preserve $K$, so the fiber argument gives equality. This proves sign rigidity and completes the proof of the main step.
+
+\note{Lean declarations include \lean{Grid.halves\_of\_bounded}, \lean{Grid.shifted}, \lean{Grid.no\_mixed}, \lean{Grid.skew\_align} and \lean{Grid.rigid}.}
+\page{5\quad From one irrational form to a rational pencil}
+
+Here is a direct derivation of the proposed classification using the main step. It also checks the repeated-root argument of [1] without needing a general theorem on the cubic invariant of two forms.
+
+\topic{Reading simultaneous values.} Let $f,g$ be as on page 1. For every $\Q$-linear functional $L$ on the rational span of their coefficients, applying $L$ entry by entry gives forms $L(f),L(g)$. At integral points, $L(f)(v)=L(f(v))$. Therefore every original match is a simultaneous match for \emph{all} such forms, even after taking real linear combinations. A linear relation between the derived forms on one side holds on the other, since a quadratic form vanishing on $\Z^3$ vanishes identically by testing the coordinate vectors and their pairwise sums.
+
+As $f$ is not proportional to a rational form, at least two of its coefficients are linearly independent over $\Q$. Take two rational coordinate functionals isolating these coefficients in an extended basis. Denote the resulting rational forms by $D,E$, with partners $D',E'$. The chosen coefficients give the identity matrix in these two coordinates, so $D,E$ are independent over $\R$. The same holds on the other side.
+
+\topic{Only one distinguished line.} Use $f$ as the Euclidean form. Every nonzero rational form in $\{D,E\}$ has exactly two distinct eigenvalues relative to $f$. A single eigenvalue would make $f$ proportional to a rational form. Three would give $f\sim g$ by the main step. Thus for linear forms $\ell,m$ and nonzero $\lambda,\mu$ we can write
+\[
+              D=r f+\lambda\ell^2,\qquad E=s f+\mu m^2.
+\]
+If $\ell,m$ are independent, $D/\lambda-E/\mu$ is a scalar multiple of $f$ plus $\ell^2-m^2$. The latter has rank two and takes both signs, so its eigenvalues are negative, zero and positive. We again contradict inequivalence by the main step. Hence $\ell,m$ are proportional and $D,E$ span the plane generated by $f$ and $\ell^2$.
+
+\topic{Rational directions.} Normalize $\ell$ to have unit dual norm for $f$. The plane has two singular directions, $\ell^2$ of rank one and $f-\ell^2$ of rank two. In coordinates $uD+vE$ the determinant is a nonzero rational binary cubic proportional over $\R$ to $L^2J$ with $L,J$ distinct linear forms. Its double and simple projective roots are rational. Indeed, choose a rational point off the roots as infinity. The gcd of the resulting cubic and its derivative over $\Q$ has degree one, giving the double root, and division gives the remaining root.
+
+Choose rational positive semidefinite representatives $U,V$ of ranks one and two, respectively. Thus $f=dU+cV$ with $d,c>0$. Using the same combinations of $D',E'$ gives $U',V'$ with $g=dU'+cV'$ and equal joint images. The coefficients here are shared across the two sides.
+
+\page{6\quad Separating a height from a planar lattice}
+
+\topic{Primitive heights.} Rescale $U,U'$ together, absorbing the factor into $d$, so $U=L^2$ for a primitive integral linear form $L$. This is possible because a rational positive rank-one matrix is a positive scalar times the square of a rational linear form, as can be seen from any nonzero row. Thus $U'$ takes precisely the integer square values on $\Z^3$ after including zero, and $V'$ is nonnegative by density of rational directions.
+
+Choose $e\in\Z^3$ with $U'(e)=1$. For any integral $x$ write
+\[
+ U'(ne+x)=n^2+2nB(e,x)+U'(x)
+\]
+with $B$ the associated symmetric bilinear form. The integers $\sqrt{U'(ne+x)}-n$ converge to $B(e,x)$ by rationalizing. They are eventually equal to that limit. Squaring now shows $U'(x)=B(e,x)^2$. Consequently $U'=(L')^2$ for the primitive integral linear form $L'=B(e,\cdot)$.
+
+The rational kernel of $V$ contains a nonzero integer vector. Its matching point has $V'=0$ and $U'>0$. Thus the positive semidefinite form $V'$ is singular, and it has rank at least two since $g$ is positive definite. Both planar forms therefore have rank two and rational null lines.
+
+\topic{Coordinates adapted to the kernel.} Take a primitive generator $k$ of $\ker V\cap\Z^3$. Choose its sign so that $m=L(k)>0$. Such a sign exists by positivity of $f$. Complete $k$ to an integral basis, with $k$ last. The joint values in this basis are
+\[
+             \big(q(x,y),\ (u x+v y+m z)^2\big),
+             \qquad x,y,z\in\Z,
+\]
+where $q$ is rational positive definite and $\gcd(u,v,m)=1$. The analogous $m'$ equals $m$, since $m^2$ is the least positive square in this image with planar value zero.
+
+Let $[t]$ denote the unordered class $\{t,-t\}$ in $\Z/m\Z$. For a planar value $r$, its \emph{labels} are the set of classes $[ux+vy]$ with $q(x,y)=r$. Varying $z$ realizes every integer in the corresponding residue class, and squaring identifies precisely the two signs. Hence all label sets agree on the two sides.
+
+\topic{Planar reduction.} Choose a shortest vector, complete it to a basis and reduce the second basis vector modulo the first, choosing the sign of the cross term. The shortest vector is primitive. After division by the common minimum, absorbed into $c$, both planar forms have shape
+\[
+ q_{h,C}(x,y)=x^2-hxy+C y^2,\qquad 0\le h\le1,\quad C\ge1.
+\]
+The two planar value sets agree. Pages 10--11 check directly that the shapes coincide or are $q_{1,1}$ and $q_{0,3}$ in some order, in accord with Delone--Watson [2].
+\page{7\quad Recovering the labels on an equal shape}
+
+Assume first that both planar forms are the same $q_{h,C}$. Work in $\Z/m\Z$ and write $(u,v)$ and $(u',v')$ for the two pairs of labels on the basis. If the label maps agree up to a symmetry of the planar form and an overall sign, the original forms are equivalent. Indeed, extend the planar change to three variables, choose the sign of $z$ and add an integral linear combination of $x,y$ to $z$ to absorb multiples of $m$.
+
+We will use the observation that $\{A\}\cup T=\{B\}\cup T$ implies $A=B$ if $T$ has at most one element. Thus a shell with a single direction up to sign still identifies its label if there is also a multiple of the first basis vector whose label is already known.
+
+\topic{Case $h<1$.} If $C>1$, the shell of value $1$ fixes $[u]$. The shell of value $C$ fixes $[v]$ since only $(0,\pm1)$ and possibly $(\pm k,0)$ with $k^2=C$ occur. If $C=1$, the first shell gives $\{[u],[v]\}$, and swapping the variables is allowed. In both cases we can take $u'=u$ and $v'=\pm v$. For $h=0$ we can change signs independently.
+
+If $0<h<1$, the shell $C+1-h$ gives $[u+v]$, again with at most one known extra label from the first axis. The only points off that axis are $\pm(1,1)$, since $|y|\ge2$ gives at least $4C-1$. For $v'=-v$ we get $[u+v]=[u-v]$, so $2u=0$ or $2v=0$. An overall sign suffices.
+
+\topic{Case $h=1$, $C>1$.} Again take $u'=u$. The transformation $(x,y)\mapsto(-x+y,y)$ followed by a global sign on the labels permits $v\mapsto-u-v$. Consider
+\[
+                    S(v)=\{[v],[u+v]\}.
+\]
+The shell $C$ gives $S(v)$ together with $[ku]$ when $C=k^2$. If $S(v)=S(v')$ we can arrange $[v']=[v]$ by the permitted transformation. Removing the common singleton in the sense above yields $[u+v]=[u+v']$, and the preceding sign argument applies.
+
+If the sets differ, $C=k^2$ with $k\ge2$. One set is a singleton and the other consists of this singleton and the extra class. Take $S(v)$ to be the singleton. Then $u=0$ or $u=-2v$. The former makes both sets singletons, so $u=-2v$. Arrange $v'=-v$ as above. The shell $C+2$ has precisely the directions $(-1,1),(2,1)$ up to sign. Indeed $k^2+2$ is not a square and $4C-1>C+2$. Its labels are $[3v]$ alone on the first side, and include $[v]$ on the second. Thus $2v=0$ or $4v=0$, giving $2u=0$. This finishes the case, including the potentially hidden label.
+
+\page{8\quad The triangular shell and the two exceptions}
+
+\topic{Case $h=C=1$ on both sides.} The first shell consists of the three directions $(1,0),(0,1),(1,1)$ up to sign. Swapping $x,y$ and replacing $x$ by $-x+y$ generate all permutations of these directions. Its labels are $\{[u],[v],[u+v]\}$. If the common set contains at least two classes, put two distinct ones in the first two positions on each side. If it is a singleton these positions already match. We may thus assume $u'=u$, $v'=\pm v$.
+
+Only $v'=-v$ needs attention. If $[u+v]=[u-v]$, the earlier sign argument works. Otherwise the two unequal classes must both lie in $\{[u],[v]\}$. Up to swapping the coordinates and applying an overall sign on the second side take
+\[
+                      [u+v]=[u],\qquad [u-v]=[v].
+\]
+A zero label on an axis gives equivalence immediately. Otherwise $v=-2u$, $u=2v$, hence $5u=0$. Now compare the shell of value $3$. Its directions up to sign are
+$(1,-1),(1,2),(2,1)$, as follows by completing the square. The first side gives $\{[v],[0]\}$ and the second $\{[u],[0]\}$. This forces $[u]=[v]$, contradicting the two unequal classes. Thus equal planar shapes always give equivalent forms.
+
+\topic{Different planar shapes.} Put $q_{1,1}$ first and $q_{0,3}$ second. At values $1,3$ respectively, equality of labels reads
+\[
+ \{[u],[v],[u+v]\}=\{[u']\},\qquad
+ \{[u-v],[u+2v],[2u+v]\}=\{[v']\}.
+\]
+The first identity gives $v=\pm u$. If $v=-u$ then $u=0$ and all labels vanish. Otherwise $v=u$ and $[2u]=[u]$, so $3u=0$. The second identity gives $v'=0$. Since $u,v$ generate the residue group by primitivity, $m=1$ or $3$.
+
+For $m=1$ the heights on both sides reduce to $z$. For $m=3$ choose the overall signs independently so the two height maps reduce to $x+y+3z$ and $x+3z$. In each case, adding multiples of $x,y$ to $z$ removes any multiples of $m$ from the first two coefficients. Restoring the common factors $c,d$ gives exactly the two alternatives on page 1.
+
+\topic{Scope.} The project asks for necessity. The equality of peak sets for the displayed families is also consistent with these labels. For the triangular form, one of $x,y,x-y$ is even, so a symmetry can make $y$ even. With $y=2t$ the planar form becomes $(x-t)^2+3t^2$. The three-direction symmetries preserve $[x+y]$ modulo $3$, and $x+2t\equiv x-t$ there. This also supplies the inverse construction.
+\page{Appendix\quad Distinguishing reduced binary forms}
+
+Here is a direct proof for the real shapes on page 7. It avoids assumptions on how many times a value occurs. Call the numbers $k^2$, $k\in\Z$, squares. The contribution with $y=0$ is exactly the squares. For $|y|\ge2$ we have
+\[
+                 q_{h,C}(x,y)=(x-hy/2)^2+(C-h^2/4)y^2\ge 4C-1 .
+\]
+The successive possibilities with $|y|=1$, in nondecreasing order, start with
+\[
+            C,\quad C+1-h,\quad C+1+h,\quad C+4-2h,\quad C+4+2h .
+\]
+For $h=1$ the first distinct values here are $C,C+2,C+6$.
+
+\topic{When the two second coefficients are equal.} The nonsquares in $(C,C+2]$ determine $h$. If $0<h<1$ they include at least one of the two points $C+1\pm h$ and no others. The distance of either from $C+1$ gives $h$. Indeed, an interval of length two starting at $C\ge1$ contains at most one square, and equality $4C-1=C+2$ can occur only for $C=1$, where the lower bound is strict for $h<1$. When $h=0$ the only candidate is $C+1$ and when $h=1$ it is $C+2$. They cannot both be squares. These possibilities are therefore distinct even if one candidate is hidden.
+
+\topic{When $C<C'$.} Necessarily $C=k^2$, since a nonsquare below $C'$ cannot be represented on the second side. If $h<1$, put $t=1-h\in(0,1]$. The first nonsquare is $C+t$. If $h=1$ it is $C+2$. In either case $C'$ lies between $C$ and this first nonsquare, strictly above $C$. There is no square in that range. Thus $C'$ is the first nonsquare.
+
+For $h=1$ and $k\ge2$, the first side has no value in $(C+2,C+4]$ by the displayed bounds and the gap between squares. Yet the second side has one. If $k=1$ then $C'=3$. The first side is integral, which forces $h'\in\{0,1\}$. The case $h'=1$ would give $5$, impossible on the first side since $x^2-xy+y^2\equiv (x+y)^2\bmod 3$. This leaves the announced exception.
+
+For $h<1$, we have $C'=C+t$. In $(C+t,C+t+2]$ the only possible first-side value is $C+2-t$, apart from a possible square at the right endpoint when $C=t=1$. The next candidate $C+2+2t$ is too large. For $C=1$, $|y|\ge2$ gives at least $4-(1-t)^2>3+t$ if $t<1$, and at least $4$ if $t=1$. For $C\ge4$ the previous bound suffices.
+
+\page{Appendix\quad The last short intervals}
+
+If $0<h'<1$, both $C'+1-h'$ and $C'+1+h'$ lie strictly inside that interval, a contradiction. If $h'=1$, the required value $C'+2$ forces $C=t=1$. But $x^2+y^2$ gives $5$, which $x^2-xy+2y^2$ cannot represent by the same short list.
+
+If $h'=0$, then $C+t+1=C+2-t$ forces $t=1/2$. The first side gives $C+3$ at $(2,1)$. For $k\ge2$ this is a nonsquare and is absent from the second side, where the next value with $|y|=1$ is $C+9/2$ after $C+3/2$, and $|y|\ge2$ gives at least $4C+2$. For $k=1$, the second side gives $11/2$ at $(2,1)$. On the first side $x^2-xy/2+y^2$ is integral when $y$ is even. For $|y|=1$ its distinct values below $6$ are $1,3/2,5/2,4$, and $|y|\ge3$ gives at least $135/16$. This finishes the planar comparison.
+
+\topic{The short route through earlier results.} The formal main step concerns all real frames and ordered weights. For [1, Proposition 1.1], both forms in each pair are rational. If a rational linear combination is positive definite on one side, the corresponding form on the other side is positive on all nonzero integer points by equality of simultaneous representations. It is positive semidefinite over $\R$ by density. If singular, it has a nonzero rational null vector, which scales to a forbidden integer zero. Thus we may use the same positive definite first form on both sides, followed by an independent second form. The invertible change in the pair of forms preserves the multiplicities of projective roots of its determinant. A simple spectrum gives the simultaneous equivalence of [1] by pages 2--5. A multiple root gives the remaining assertion of [1, Proposition 1.2].
+
+\topic{Credits and references.} The problem and target were contributed to Left to Solve by \texttt{@nlhoahiep}. We thank \texttt{@budnitzjacob-design} for the desk plan (note 3255286) treating extreme directions separately by arithmetic type. Our translation argument treats them uniformly. The sign argument builds on our earlier desk note 3240112. The label analysis follows [1] with extra attention to coincident shells.
+\small
+
+[1] R. Oishi-Tomiyasu, \emph{On positive-definite ternary quadratic forms with the same representations over $\Z$}, \href{https://arxiv.org/abs/1703.08854v11}{arXiv:1703.08854v11}, especially Propositions 1.1 and 1.2 and pp.\ 32--34.
+
+[2] É. Fouvry and P. Koymans, \emph{Binary quadratic forms with the same value set}, \href{https://arxiv.org/abs/2404.09575v2}{arXiv:2404.09575v2}, Theorem 1.1 and its historical references.
+
+[3] J. Ju, \emph{Ternary quadratic forms representing same integers}, \href{https://arxiv.org/abs/2002.02205v2}{arXiv:2002.02205v2}. The rational case is outside the present claim.
+\end{document}
