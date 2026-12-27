@@ -1,0 +1,417 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hmargin=.88in,top=.93in,bottom=.86in,headheight=15pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{17364D}
+\definecolor{accent}{HTML}{046856}
+\definecolor{warm}{HTML}{A54C15}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink,
+pdftitle={Gluing sphere packings and cuts in extremal contact graphs},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Sphere packings in three dimensions}
+\rhead{\small\color{ink}Contact graphs}
+\cfoot{\small\color{ink}\thepage}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\titleline}[1]{\par\noindent{\color{ink}\Large\bfseries #1}\par\medskip}
+\newcommand{\subhead}[1]{\par\smallskip\noindent{\color{accent}\bfseries #1}\enspace}
+\newcommand{\src}[1]{\par\smallskip\noindent{\small\color{ink}\textsf{Lean}\enspace\texttt{#1}}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\newcommand{\capu}[1]{C(#1)}
+\newcommand{\cross}{\operatorname{cross}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\RRR}{\mathbb R^3}
+\newcommand{\Sph}{\mathbb S^2}
+\newcommand{\result}[1]{\par\smallskip\noindent\textbf{\color{ink}#1}\enspace}
+{\sffamily\color{accent}\small LEFT TO SOLVE \quad/\quad DISCRETE GEOMETRY}
+\par\vspace{5pt}
+{\fontsize{24}{27}\selectfont\bfseries\color{ink} Gluing sphere packings and cuts\\
+in extremal contact graphs\par}
+\medskip
+{\small\textbf{@bigdog69-lab} with OpenAI Codex (GPT-6) \quad 27 December 2026}\\
+{\small Research note for independent review \quad $\cdot$ \quad \texttt{Gluing.lean} accompanies this note}
+\bigskip
+
+How many contacts must run between the parts of a cluster of touching balls?
+We show that a sparse cut certifies a quantitative loss in the contact count.
+The construction moves an entire second cluster without rotating it, even when
+the possible collisions in translation space have centers arbitrarily close together.
+
+\subhead{Setting}
+A packing is a finite set of points in $\RRR$ at pairwise distances at least
+one, representing centers of balls of diameter one. Edges join points exactly
+one unit apart. Write $c(n)$ for the largest number of edges on $n$ points.
+It is attained because the possible counts form a nonempty finite set of integers.
+A packing with $c(n)-d$ edges has \emph{deficit} $d$.
+
+\result{Theorem 1. Gluing bounds.}
+For $n\ge 3$ and $m\ge1$,
+\[
+ \boxed{\quad c(n+m)\ge c(n)+c(m)+3,\qquad c(2n)\ge 2c(n)+5. \quad}
+\]
+The first bound follows by translation. For the second, take a reflected
+copy before translating. A supporting plane through $r$ points of a maximizing
+packing gives a gain of at least $r+2$ when the supporting point has the two
+neighbors specified on page 3. Every maximizing packing with $n\ge4$ has
+such neighbors at every point.
+
+\result{Theorem 2. Cuts.}
+Let $\PP$ partition an $N$-point packing of deficit $d$ into $k\ge1$
+nonempty parts. Count each contact between different parts once in $q$.
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\topsep}{2pt}
+\item If $N\ge13$, then $q+d\ge 3(k-1)$. In particular the contact graph of
+every maximizer at these sizes has three edge-disjoint spanning trees.
+\item If all parts have equal size $n\ge3$, then
+$q+d\ge 5(k-1)-2(\wt(k)-1)$, where $\wt(k)$ is the number of ones
+in the binary expansion of $k$.
+\end{itemize}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Number of equal parts $k$ & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 16 \\
+\midrule
+Guaranteed $q+d$ & 5 & 8 & 15 & 18 & 23 & 26 & 35 & 75 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{Scope}
+The geometric argument extends the one-ball construction in Strachan
+\cite[Theorem 3]{S}. The final comparison with the face-centered cubic
+lattice remains open. Pages 5--6 give the precise reduction and distinguish
+the Lean results from the consequences using graph theory.
+
+\newpage
+\titleline{1\quad A lemma about caps on the unit sphere}
+Let $I\subset\RRR\setminus\{0\}$ be finite. For each $u\in I$ set
+\[
+  C(u)=\{x\in\Sph : 2\av{u,x}\ge\norm{u}^2\}.
+\]
+The \emph{rim} is the equality set. Call $x\in\Sph$ feasible if
+$2\av{u,x}\le\norm{u}^2$ for every $u\in I$. It may lie on one or more
+rims. Assume some point satisfies all inequalities strictly. Each nonempty
+cap is connected, being the radial projection of the unit ball cut by
+a closed half-space at positive distance from the origin. Each nonempty
+rim is connected as well, being a circle or a point.
+
+\result{Lemma.}
+Suppose $u,v\in I$ are unit vectors making an angle between
+$60^\circ$ and $120^\circ$, inclusive. Some feasible point lies on the
+rims of two distinct members of $I$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.12,>=Stealth]
+\begin{scope}[xshift=-2.15cm]
+\draw[ink!35] (0,0) circle(1.32);
+\draw[accent,line width=3pt] (-15:1.32) arc(-15:105:1.32);
+\draw[warm,line width=3pt] (75:1.32) arc(75:195:1.32);
+\draw[->,accent,thick] (0,0)--(45:1.25) node[pos=.67,right=1pt] {$u$};
+\draw[->,warm,thick] (0,0)--(135:1.25) node[pos=.67,left=1pt] {$v$};
+\draw[ink!60,dashed] (-1.32,0)--(1.32,0);
+\foreach \a in {0,90,180} \fill[ink] (\a:1.32) circle(1.7pt);
+\node[above] at (90:1.32) {$p$};
+\node[right] at (0:1.32) {$z$};
+\node[left] at (180:1.32) {$-z$};
+\end{scope}
+\node[anchor=west,text width=7.5cm,align=left,font=\small] at (0,0) {
+The two caps meet at $p=(u+v)/\norm{u+v}$. Their union contains
+$z=(u-v)/\norm{u-v}$ and its antipode. Indeed
+$2\av{u,p}=2\av{v,p}=\norm{u+v}\ge1$ and
+$2\av{u,z}=2\av{v,-z}=\norm{u-v}\ge1$.
+The drawing shows the great circle through $u,v$ for a $90^\circ$ angle.};
+\end{tikzpicture}
+\end{center}
+
+\subhead{Proof}
+Suppose no feasible point is on two rims. A cap is \emph{visible}
+if its rim contains a feasible point. The whole rim of a visible cap avoids
+all other closed caps. Indeed the rim is covered by two closed sets,
+the feasible set and the union of the other caps. These are disjoint on
+the rim by assumption. The first meets the rim, so connectedness excludes
+the second.
+
+Hence any other cap meeting a visible cap is contained in it.
+Otherwise connectedness of the other cap would force it across the visible
+rim. In particular distinct visible caps are disjoint.
+
+Every nonempty cap lies inside a visible one. To see this, take the union
+$U$ of caps that lie in no visible cap. This union is closed by finiteness.
+At any $x\in U$, feasibility would make a cap containing $x$ visible.
+So $x$ satisfies the defining inequality of some cap strictly. That cap
+also lies in no visible cap, since a visible cap containing $x$ would
+contain the original cap as well. Thus $U$ is relatively open. The sphere
+is connected and has a strictly feasible point outside $U$, so $U$ is empty.
+
+Now $C(u)$ and $C(v)$ must lie in the same visible cap since they meet.
+That cap would contain antipodes, impossible because its vector is nonzero.
+\hfill$\square$
+
+\src{Glue.rim\_clear, Glue.subordinate, Glue.inside, Glue.collision}
+
+
+\newpage
+\titleline{2\quad Translation with prescribed contacts}
+For two nonempty finite packings $A,B$ let $S=A-B=\{a-b:a\in A,b\in B\}$.
+A translation $B\mapsto B+t$ is allowed precisely when $\norm{t-s}\ge1$
+for every $s\in S$. Distinct pairs can give the same $s$, and even distinct
+differences need not be a unit apart. We keep track of each multiplicity
+$\mu(s)=\#\{(a,b):a-b=s\}$.
+
+\subhead{Choice of contact}
+Choose a unit direction $e$. Let $a_0$ maximize $\av{a,e}$ on $A$,
+and $b_0$ minimize $\av{b,e}$ on $B$. Put $s=a_0-b_0$. Assume that $a_0$
+has neighbors $a_1,a_2$ at distance one such that
+\[
+             1\le\norm{a_1-a_2}^2\le3. \tag{1}
+\]
+
+\result{Translation lemma.}
+There is an allowed translation giving simultaneous contacts at
+all $\mu(s)$ pairs representing $s$, and at least two more cross contacts.
+
+\subhead{Proof}
+Set $t=s+x$ with $\norm{x}=1$. This fixes all $\mu(s)$ contacts.
+For a different difference $s+y$ the condition becomes
+\[
+ \norm{x-y}^2=1-2\av{y,x}+\norm{y}^2\ge1.
+\]
+Thus $x$ must be feasible for $I=(S-s)\setminus\{0\}$ in the preceding
+lemma. The direction $e$ is strictly feasible because $\av{y,e}\le0$
+and $\norm{y}>0$ for all $y\in I$.
+
+Let $u=a_1-a_0$ and $v=a_2-a_0$. They belong to $I$, using the same
+$b_0$ in the two differences. They are unit vectors, and (1) gives
+$-1\le2\av{u,v}\le1$. By the cap lemma two distinct nonzero $y$ give
+equality at a feasible $x$. Each gives a new cross contact. Internal
+distances within each packing are unchanged. \hfill$\square$
+
+\subhead{Where the two neighbors come from}
+Any center with at least three neighbors has a pair satisfying (1).
+Indeed for three unit vectors $u,v,w$ to its neighbors,
+\[
+ 0\le\norm{u+v+w}^2=3+2(\av{u,v}+\av{u,w}+\av{v,w}),
+\]
+so some inner product is at least $-1/2$. Separation of the other ends
+bounds their inner product above by $1/2$.
+
+\subhead{Induction proving the first bound}
+An equilateral triangle of side one realizes $c(3)=3$, and each of its
+points satisfies (1). Apply the translation lemma with any optimal
+$m$-packing. Now suppose the gluing bound holds for a fixed $n\ge3$ and
+all $m\ge1$. Taking $m=1$ gives $c(n+1)\ge c(n)+3$. Removing a vertex
+of degree at most two from an optimal $(n+1)$-packing would violate the
+definition of $c(n)$. Thus all its vertices have the required neighbors.
+Applying the translation lemma proves the next case, completing the induction.
+
+\src{Glue.anchored, Glue.high\_degree, Glue.superadd, Glue.min\_three}
+
+\newpage
+\titleline{3\quad Reflection and equal parts}
+\subhead{A plane through three centers}
+Every finite set of at least three points in $\RRR$ has a supporting
+plane containing at least three of them. For an elementary proof, fix a
+direction $e$ and a maximizer $a_i$ of the projection in that direction.
+On $\Sph$ consider the continuous function
+\[
+         F(f)=\max_{j\ne i}\av{a_j-a_i,f}.
+\]
+It is nonpositive at $e$ and nonnegative at $-e$. By connectedness it
+vanishes somewhere, giving a tie with a point $a_j$. Now restrict to the
+great circle perpendicular to $a_j-a_i$ and maximize over indices other
+than $i,j$. The same argument starting from the tie direction gives a
+third maximizing point while the original two remain tied.
+
+\result{Reflection argument.}
+Choose a maximizing $n$-packing $A$ as on page 3. Take a supporting plane
+$\av{a,f}=h$ containing $r\ge3$ centers, with $\norm{f}=1$ and all
+projections at most $h$. Reflect $A$ across that plane to obtain $B$.
+The points on the plane are unchanged and every center of $B$ has
+projection at least $h$. Thus $s=0$ is a supporting difference in
+direction $f$ of multiplicity at least $r$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.98,>=Stealth]
+\foreach \i in {0,1} {
+\begin{scope}[xshift=\i*7cm]
+\draw[ink!50,dashed] (-2.35,0)--(2.35,0);
+\foreach \x/\y in {-1.55/0,0/0,1.55/0,-.92/-.88,.96/-.88} {
+ \filldraw[draw=accent,fill=accent!16] (\x,\y) circle(.50);
+ \fill[accent] (\x,\y) circle(1.4pt);
+}
+\begin{scope}[shift={(\i*.5,\i*.866025)}]
+\foreach \x/\y in {-1.55/0,0/0,1.55/0,-.92/.88,.96/.88} {
+ \draw[warm,thick] (\x,\y) circle(.50);
+ \fill[warm] (\x,\y) circle(1.4pt);
+}
+\end{scope}
+\ifnum\i=1
+\foreach \x in {-1.55,0,1.55} \draw[warm,thick,->] (\x,0)--++(.5,.866025);
+\else
+\draw[->,ink] (-2.45,0)--(-2.45,1.1) node[above] {$f$};
+\fi
+\node[font=\small,ink] at (0,-1.72) {\ifnum\i=0 Reflected copy \else Three common displacements\fi};
+\end{scope}
+}
+\end{tikzpicture}
+
+{\small\color{ink}Schematic projection. Arrows mark equal displacements of the matched centers.\\
+The two additional contacts are obtained by the cap lemma and are omitted here.}
+\end{center}
+
+By the translation lemma there are at least $r+2$ new contacts. The two
+copies contribute $2c(n)$ internally, proving $c(2n)\ge 2c(n)+5$.
+The Lean proof reflects across the parallel plane through zero and absorbs
+the offset $2hf$ into the translation.
+
+\subhead{Iteration}
+For $k$ blocks of equal size $n\ge3$, group equal sizes in pairs
+recursively until all remaining sizes are distinct. Their sizes are $2^j n$
+for the occupied binary positions $j$ of $k$. There are $k-\wt(k)$
+doublings and $\wt(k)-1$ general joins. At each step we use only the
+numerical bound, so a fresh optimizer may be chosen. This proves
+\[
+ c(kn)\ge k c(n)+5(k-\wt(k))+3(\wt(k)-1).
+\]
+A packing of deficit $d$ has at most $k c(n)$ contacts within the parts.
+Subtraction proves the equal-part bound of Theorem 2.
+
+\src{Glue.support\_three, Glue.mirror\_bound, Glue.double, Glue.multiple, Glue.balanced}
+
+
+\newpage
+\titleline{4\quad Arbitrary partitions and three forests}
+Let the part sizes of $\PP$ be $n_1,\ldots,n_k$ with sum $N$. Put
+$C=\sum_i c(n_i)$. At most $C$ contacts are internal, so
+\[
+                        c(N)\le C+q+d. \tag{2}
+\]
+If any part has at least three points, take it first and apply Theorem 1
+successively with the other parts, for $c(N)\ge C+3(k-1)$.
+This immediately gives $q+d\ge3(k-1)$.
+
+\subhead{The small parts}
+If each part has one or two points, $C\le3(N-k)$ since
+$c(1)=0$ and $c(2)=1$. Consequently, at \emph{all} sizes and for
+\emph{all} partitions we have
+\[
+             3(N-k)+q+d\ge\min\{3(N-1),c(N)\}. \tag{3}
+\]
+To see when the first entry suffices, take the origin together with the
+twelve signed permutations of $(1,1,0)/\sqrt 2$. All separations are at
+least one. Each outer center touches the origin and four other outer centers,
+giving $12+12\cdot4/2=36$ edges. This trial and the one-ball increment
+give $c(N)\ge 3N-3$ for $N\ge13$. Now (3) proves the first cut bound
+in Theorem 2. No optimality of the trial is needed.
+
+\src{Glue.deficit, Glue.partition, Glue.rank\_bound}
+
+\subhead{Graph consequence}
+Let $R_3(G)$ be the maximum number of edges of $G$ that can be
+partitioned into three forests, allowing empty forests. For the contact
+graph $G$ we obtain
+\[
+             R_3(G)\ge\min\{3(N-1),c(N)\}-d. \tag{4}
+\]
+For a maximizing packing equality holds, since a forest has at most
+$N-1$ edges. In particular if $N\ge13$ and $d=0$, the contact graph
+admits three edge-disjoint spanning trees.
+
+Here is a derivation of (4) using Nash-Williams and Tutte \cite{NW,T}.
+Over all partitions $P$ of the vertices, maximize
+$D(P)=3(|P|-1)-q(P)$ and write $\delta$ for the maximum. The one-block
+partition gives zero. By (3),
+$\delta\le3(N-1)-\min\{3(N-1),c(N)\}+d$.
+
+For two partitions $P,Q$, let $M$ be their common refinement by
+intersections and $J$ their finest common coarsening. The bipartite graph
+on blocks with edges at nonempty intersections has $|M|$ edges and
+$|J|$ components. Thus $|M|+|J|\ge|P|+|Q|$.
+Edge by edge, $q(M)+q(J)\le q(P)+q(Q)$.
+So if $P,Q$ maximize $D$, then $J$ does too. There is a coarsest maximizer.
+
+If $\delta>0$, add one edge between distinct blocks of this coarsest
+maximizer, allowing parallel edges. Every maximizing partition separates
+its ends, so the maximum drops by one. After $\delta$ additions the spanning
+tree theorem supplies three edge-disjoint trees. Removing the added edges
+leaves at least $3(N-1)-\delta$ edges in three forests, proving (4).
+The added edges need only exist in the graph.
+
+\newpage
+\titleline{5\quad The remaining lattice question}
+Write $L$ for the face-centered cubic lattice at unit minimum spacing,
+\[
+ L=\{(i,j,k)/\sqrt2:(i,j,k)\in\mathbb Z^3,\ i+j+k\text{ even}\}.
+\]
+Let $c_L(N)$ be the largest contact count of an $N$-point subset of $L$.
+The problem of Strachan \cite[Conjecture 1]{S} asks whether $c_L(N)=c(N)$
+for every sufficiently large $N$.
+
+\subhead{Reduction}
+It suffices to prove the following comparison. For some $N_0$ and all
+$N\ge N_0$, every $N$-point packing satisfying
+\[
+      q(P)\ \ge\ 3(|P|-1)\qquad\text{for every partition }P
+\]
+has at most $c_L(N)$ contacts. Indeed, for $N\ge\max\{13,N_0\}$ any
+maximizer satisfies the displayed condition by Theorem 2. The reverse
+inequality follows from lattice packings being admissible in space.
+One may also impose the equal-part inequalities from page 4, or use (3)
+in place of the threshold of thirteen. This is a restriction on the graphs
+that must be compared. It provides no general conversion of their
+embeddings into lattice packings.
+
+\subhead{Formal coverage and attribution}
+The file \texttt{Gluing.lean} imports Mathlib alone. It includes the
+Left to Solve definitions by \texttt{@vmancier} and adapts the elementary
+attainment arguments from \texttt{@derek1403}'s first reduction. The local
+project-format reduction uses the three-contact bound as H1 and the
+remaining comparison above as H2. Its companion proof establishes H1.
+The standalone file also proves the reflection, equal-part and all-order
+partition bounds. The graph interpretation of (3), including (4), uses the
+published spanning tree theorem outside Lean.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Declaration in \texttt{Glue} \\
+\midrule
+Prescribed displacements & \texttt{anchored} \\
+Gluing and reflection & \texttt{joining}, \texttt{mirror\_bound}, \texttt{double} \\
+Equal-size partitions & \texttt{balanced}, \texttt{balanced\_power} \\
+Arbitrary sizes & \texttt{rank\_bound}, \texttt{deficit}, \texttt{partition}\\
+Conditional lattice comparison & \texttt{conditional} \quad (assumes H2) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begingroup
+\small
+\renewcommand{\refname}{\normalsize\color{ink}References}
+\begin{thebibliography}{NW}
+\setlength\itemsep{2pt}
+\bibitem[S]{S} C. Strachan.
+\href{https://arxiv.org/abs/2609.31331v1}{The number of touching pairs of congruent sphere packings in Euclidean 3-space}.
+arXiv:2609.31331v1, 2026.
+\bibitem[NW]{NW} C. St. J. A. Nash-Williams.
+\href{https://doi.org/10.1112/jlms/s1-36.1.445}{Edge-disjoint spanning trees of finite graphs}.
+\emph{J. London Math. Soc.} 36 (1961), 445--450.
+\bibitem[T]{T} W. T. Tutte.
+\href{https://doi.org/10.1112/jlms/s1-36.1.221}{On the problem of decomposing a graph into $n$ connected factors}.
+\emph{J. London Math. Soc.} 36 (1961), 221--230.
+\end{thebibliography}
+\endgroup
+\end{document}
+

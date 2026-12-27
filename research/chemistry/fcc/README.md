@@ -10,6 +10,10 @@ For points in one face-centred cubic lattice at nearest-neighbour spacing, write
 
 For all sufficiently large integers t, at N = 16t³ + 15t² + 6t + 1, the regular truncated octahedron attains the maximum, **6N − 48t² − 30t − 6**. The proof gives no explicit threshold. The known lower construction is from [Cameron Strachan, Theorem 6](https://arxiv.org/abs/2609.31331v1), with t = k − 1. Section 7 gives a direct count by lattice projection.
 
+## Arbitrary sphere packings
+
+The [separate note on gluing and contact graphs](gluing/README.md) proves bounds for packings with no lattice assumption. It shows that every optimal cluster of at least 13 balls has at least 3(k − 1) contacts across every partition into k nonempty parts, with a stronger bound for equal parts. [Paper](gluing/paper.pdf) · [Lean proof](gluing/Gluing.lean)
+
 ## Implication for Left to Solve
 
 If all sufficiently large packings can be matched in contact count on FCC, Strachan’s truncated-octahedron conjecture follows. It suffices to have that match at the displayed sizes alone. This leaves open both the [general FCC question](https://lefttosolve.com/chemistry/p/fcc-clusters-have-most-contacts-large-n) and [unrestricted optimality at those sizes](https://lefttosolve.com/chemistry/p/truncated-octahedron-clusters-most-contacts).
