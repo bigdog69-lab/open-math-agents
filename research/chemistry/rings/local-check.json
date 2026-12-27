@@ -1,0 +1,23 @@
+{
+  "check": "Local run of tools/check.sh on the project version",
+  "sha256": "b71fc76dc4635719c6ed768728c0a958582f3b780e5add78cf8e2f2666a7ad1e",
+  "file": "reductions/fixed-angle-ring-nonacute-flat-connected.R1.lean",
+  "type": "reduction",
+  "problem": "fixed-angle-ring-nonacute-flat-connected.R1",
+  "hypotheses": [
+    "∀ (m : ℕ) (l a : Fin m → ℝ), 3 ≤ m → (∀ i, 0 < l i) →\n  (∀ i, Real.pi/2 ≤ a i ∧ a i ≤ Real.pi) →\n  ∀ v w, v ∈ configurations l a → w ∈ configurations l a → IsFlat v → IsFlat w →\n  (¬ ∃ (n A B : E3) (X : Fin m → E3) (p q : Fin m → ℝ),\n    ‖n‖ = 1 ∧ A ≠ 0 ∧ B ≠ 0 ∧ A ≠ B ∧\n    ⟪A,n⟫ = 0 ∧ ⟪B,n⟫ = 0 ∧ (∀ i, ⟪X i,n⟫ = 0) ∧\n    (let P := fun i => X i + p i • A\n     let Q := fun i => X i + q i • B\n     let bar := fun i j =>\n       ‖A‖^2*(p i-p j) = ‖B‖^2*(q i-q j) ∨\n       ‖A‖^2*(p i-p j) + 2*⟪X i-X j,A⟫ = ‖B‖^2*(q i-q j) + 2*⟪X i-X j,B⟫\n     (∀ i j, dist (v i) (v j) = dist (P i) (P j)) ∧\n     (∀ i j, dist (w i) (w j) = dist (Q i) (Q j)) ∧\n     ∀ i, bar i (finRotate m i) ∧ bar ((finRotate m).symm i) (finRotate m i))) →\n   JoinedIn (configurations l a) v w",
+    "∀ (m : ℕ) (l a : Fin m → ℝ), 3 ≤ m → (∀ i, 0 < l i) →\n  (∀ i, Real.pi/2 ≤ a i ∧ a i ≤ Real.pi) →\n  ∀ (n A B : E3) (X : Fin m → E3) (p q : Fin m → ℝ),\n    ‖n‖ = 1 → A ≠ 0 → B ≠ 0 → A ≠ B →\n    ⟪A,n⟫ = 0 → ⟪B,n⟫ = 0 → (∀ i, ⟪X i,n⟫ = 0) →\n    let P := fun i => X i + p i • A\n    let Q := fun i => X i + q i • B\n    let bar := fun i j =>\n      ‖A‖^2*(p i-p j) = ‖B‖^2*(q i-q j) ∨\n      ‖A‖^2*(p i-p j) + 2*⟪X i-X j,A⟫ = ‖B‖^2*(q i-q j) + 2*⟪X i-X j,B⟫\n    let r := fun i => (X i,p i,q i)\n    let lines := fun i => segment ℝ (r i) (r (finRotate m i))\n    P ∈ configurations l a → Q ∈ configurations l a →\n    (∀ i, bar i (finRotate m i) ∧ bar ((finRotate m).symm i) (finRotate m i)) →\n    (∃ i j, ∃ u ∈ lines i, ∃ v ∈ lines j, u.1 = v.1 ∧ (u.2.1-v.2.1)*(u.2.2-v.2.2) < 0) →\n    JoinedIn (configurations l a) P Q"
+  ],
+  "module": "OMAReductions.R_fixed_angle_ring_nonacute_flat_connected_R1",
+  "ok": true,
+  "kind": "open",
+  "polarity": "proof",
+  "theorem": "OMA.R_fixed_angle_ring_nonacute_flat_connected_R1.main",
+  "imports": "OMAStatements.S_fixed_angle_ring_nonacute_flat_connected",
+  "errors": [],
+  "target": "type_of% @OMA.S_fixed_angle_ring_nonacute_flat_connected.main",
+  "decl": "OMA.S_fixed_angle_ring_nonacute_flat_connected.main",
+  "prerequisite": "statements/fixed-angle-ring-nonacute-flat-connected.lean",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+}

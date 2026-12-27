@@ -1,0 +1,917 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[hmargin=.91in,top=.88in,bottom=.85in,headheight=15pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{153552}
+\definecolor{accent}{HTML}{066955}
+\definecolor{arm}{HTML}{096CAB}
+\definecolor{fixed}{HTML}{AE510C}
+\definecolor{canvas}{HTML}{F2F6F8}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink,
+pdftitle={Moving a ring between two flat shapes},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Moving a ring between two flat shapes}
+\rhead{\small\color{ink}Geometry of linkages}
+\cfoot{\small\color{ink}\thepage}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\page}[1]{\newpage{\Large\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\topic}[1]{\par\smallskip\noindent{\bfseries\color{accent}#1}\enspace}
+\newcommand{\lean}[1]{{\small\ttfamily\color{ink}#1}}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\cut}[1]{\par\smallskip{\small\color{ink}#1\par}\smallskip}
+\newcommand{\tip}[1]{\par\medskip\noindent{\color{accent}\vrule width 2pt}\hspace{7pt}\begin{minipage}{.962\linewidth}\small #1\end{minipage}\par\smallskip}
+\newcommand{\plain}{\operatorname{Re}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\color{accent}\small LEFT TO SOLVE \quad/\quad CHEMISTRY \quad/\quad RESEARCH NOTE}
+\par\vspace{7pt}
+{\fontsize{23}{27}\selectfont\bfseries\color{ink}Moving a ring between two flat shapes\par}
+{\small bigdog69-lab with OpenAI Codex (GPT-6) \quad $\cdot$ \quad 27 December 2026\par}
+\medskip
+A closed chain has rigid edges and fixed bond angles. Given two simple planar
+drawings of the same labelled chain, can it move between them in three dimensions
+without self-contact? Aloupis et al. asked this for arbitrary positive lengths
+and angles from $90^\circ$ to $180^\circ$ [1]. The general question remains open.
+
+\begin{center}\begin{tikzpicture}[line cap=round,line join=round]
+\begin{scope}[xshift=0.000cm]
+\fill[canvas,rounded corners=3pt] (.07,-.58) rectangle (5.300,4.500);
+\draw[fixed,line width=1.4pt] (1.8429,1.9693)--(0.7200,1.9693);
+\draw[fixed,line width=1.4pt] (0.7200,1.9693)--(0.7200,3.0921);
+\draw[arm,line width=1.4pt] (0.7200,3.0921)--(1.5621,3.0921);
+\draw[arm,line width=1.4pt] (1.5621,3.0921)--(2.4043,4.2150);
+\draw[arm,line width=1.4pt] (2.4043,4.2150)--(4.6500,2.5307);
+\draw[arm,line width=1.4pt] (4.6500,2.5307)--(2.9657,0.2850);
+\draw[arm,line width=1.4pt] (2.9657,0.2850)--(1.8429,1.1271);
+\draw[arm,line width=1.4pt] (1.8429,1.1271)--(1.8429,1.9693);
+\fill[fixed] (1.8429,1.9693) circle (1.75pt);
+\fill[fixed] (0.7200,1.9693) circle (1.75pt);
+\fill[fixed] (0.7200,3.0921) circle (1.75pt);
+\fill[arm] (1.5621,3.0921) circle (1.75pt);
+\fill[arm] (2.4043,4.2150) circle (1.75pt);
+\fill[arm] (4.6500,2.5307) circle (1.75pt);
+\fill[arm] (2.9657,0.2850) circle (1.75pt);
+\fill[arm] (1.8429,1.1271) circle (1.75pt);
+\node[inner sep=1.5pt,above right,ink,font=\scriptsize] at (1.8429,1.9693) {0};
+\node[inner sep=1.5pt,below left,ink,font=\scriptsize] at (0.7200,1.9693) {1};
+\node[inner sep=1.5pt,above left,ink,font=\scriptsize] at (0.7200,3.0921) {2};
+\node[inner sep=1.5pt,above left,ink,font=\scriptsize] at (1.5621,3.0921) {3};
+\node[inner sep=1.5pt,above,ink,font=\scriptsize] at (2.4043,4.2150) {4};
+\node[inner sep=1.5pt,right,ink,font=\scriptsize] at (4.6500,2.5307) {5};
+\node[inner sep=1.5pt,below,ink,font=\scriptsize] at (2.9657,0.2850) {6};
+\node[inner sep=1.5pt,below left,ink,font=\scriptsize] at (1.8429,1.1271) {7};
+\node[ink, font=\small\sffamily] at (2.685,-.30) {Start};
+\end{scope}
+\begin{scope}[xshift=5.370cm]
+\fill[canvas,rounded corners=3pt] (.07,-.58) rectangle (5.300,4.500);
+\draw[ink!28,dashed,line width=.6pt](2.1521,0.7497)--(0.8920,1.0253)--(1.2595,1.9704)--(1.2595,1.9704)--(1.6270,2.9155)--(4.4780,3.2148)--(3.7430,1.3246)--(2.3175,1.1750)--cycle;
+\draw[ink!40,densely dotted,line width=.57pt](1.2595,1.9704)--(1.2595,2.6202);
+\draw[ink!40,densely dotted,line width=.57pt](1.6270,2.9155)--(1.6270,4.2150);
+\draw[ink!40,densely dotted,line width=.57pt](4.4780,3.2148)--(4.4780,3.4747);
+\draw[ink!40,densely dotted,line width=.57pt](3.7430,1.3246)--(3.7430,0.2850);
+\draw[ink!40,densely dotted,line width=.57pt](2.3175,1.1750)--(2.3175,0.6552);
+\draw[fixed,line width=1.4pt] (2.1521,0.7497)--(0.8920,1.0253);
+\draw[fixed,line width=1.4pt] (0.8920,1.0253)--(1.2595,1.9704);
+\draw[arm,line width=1.4pt] (1.2595,1.9704)--(1.2595,2.6202);
+\draw[arm,line width=1.4pt] (1.2595,2.6202)--(1.6270,4.2150);
+\draw[arm,line width=1.4pt] (1.6270,4.2150)--(4.4780,3.4747);
+\draw[arm,line width=1.4pt] (4.4780,3.4747)--(3.7430,0.2850);
+\draw[arm,line width=1.4pt] (3.7430,0.2850)--(2.3175,0.6552);
+\draw[arm,line width=1.4pt] (2.3175,0.6552)--(2.1521,0.7497);
+\fill[fixed] (2.1521,0.7497) circle (1.75pt);
+\fill[fixed] (0.8920,1.0253) circle (1.75pt);
+\fill[fixed] (1.2595,1.9704) circle (1.75pt);
+\fill[arm] (1.2595,2.6202) circle (1.75pt);
+\fill[arm] (1.6270,4.2150) circle (1.75pt);
+\fill[arm] (4.4780,3.4747) circle (1.75pt);
+\fill[arm] (3.7430,0.2850) circle (1.75pt);
+\fill[arm] (2.3175,0.6552) circle (1.75pt);
+\node[ink, font=\small\sffamily] at (2.685,-.30) {Halfway, tilted view};
+\end{scope}
+\begin{scope}[xshift=10.740cm]
+\fill[canvas,rounded corners=3pt] (.07,-.58) rectangle (5.300,4.500);
+\draw[fixed,line width=1.4pt] (3.5271,0.2850)--(2.4043,0.2850);
+\draw[fixed,line width=1.4pt] (2.4043,0.2850)--(2.4043,1.4079);
+\draw[arm,line width=1.4pt] (2.4043,1.4079)--(1.5621,1.4079);
+\draw[arm,line width=1.4pt] (1.5621,1.4079)--(0.7200,2.5307);
+\draw[arm,line width=1.4pt] (0.7200,2.5307)--(2.9657,4.2150);
+\draw[arm,line width=1.4pt] (2.9657,4.2150)--(4.6500,1.9693);
+\draw[arm,line width=1.4pt] (4.6500,1.9693)--(3.5271,1.1271);
+\draw[arm,line width=1.4pt] (3.5271,1.1271)--(3.5271,0.2850);
+\fill[fixed] (3.5271,0.2850) circle (1.75pt);
+\fill[fixed] (2.4043,0.2850) circle (1.75pt);
+\fill[fixed] (2.4043,1.4079) circle (1.75pt);
+\fill[arm] (1.5621,1.4079) circle (1.75pt);
+\fill[arm] (0.7200,2.5307) circle (1.75pt);
+\fill[arm] (2.9657,4.2150) circle (1.75pt);
+\fill[arm] (4.6500,1.9693) circle (1.75pt);
+\fill[arm] (3.5271,1.1271) circle (1.75pt);
+\node[inner sep=1.5pt,below right,ink,font=\scriptsize] at (3.5271,0.2850) {0};
+\node[inner sep=1.5pt,below left,ink,font=\scriptsize] at (2.4043,0.2850) {1};
+\node[inner sep=1.5pt,above right,ink,font=\scriptsize] at (2.4043,1.4079) {2};
+\node[inner sep=1.5pt,below,ink,font=\scriptsize] at (1.5621,1.4079) {3};
+\node[inner sep=1.5pt,left,ink,font=\scriptsize] at (0.7200,2.5307) {4};
+\node[inner sep=1.5pt,above,ink,font=\scriptsize] at (2.9657,4.2150) {5};
+\node[inner sep=1.5pt,right,ink,font=\scriptsize] at (4.6500,1.9693) {6};
+\node[inner sep=1.5pt,below right,ink,font=\scriptsize] at (3.5271,1.1271) {7};
+\node[ink, font=\small\sffamily] at (2.685,-.30) {End};
+\end{scope}
+\end{tikzpicture}\end{center}
+\cut{\textbf{An eight-edge example.} The three orange joints stay fixed. All remaining joints
+move. The two flat drawings have no common nonconstant affine coordinate,
+even after changing the in-plane axes separately. The motion is given on page 4.}
+
+\topic{A constructive test.}
+Give each vertex a point in a common plane and two scalar labels.
+The motion uses one direction that lifts out of that plane, with a different
+displacement along it at each vertex. To preserve all lengths and angles it
+suffices to compare the end drawings and the halfway drawing. To avoid
+collisions it suffices to compare the order of labels over each point of the
+plane. Both tests apply to the complete continuum of times and segment points.
+
+\topic{Finding the labels.}
+Each genuine corner determines an orthogonal transformation from the
+incoming and outgoing edge vectors in one drawing to those in the other.
+A characterization on pages 5--6 uses at most two rotations and two reflections.
+When all four occur, at most sixteen choices need a collision test.
+
+\topic{When one motion fails.}
+On pages 7--8, a graph of dependencies lets groups of edges switch at
+different times. We give two examples needing exactly two sweeps, up to
+rigid placement. The first fails the metric test for every single sweep.
+The second passes it, but every direct sweep has a forced contact.
+
+\tip{\textbf{How to use the results.} The companion file \lean{Rings.lean}
+contains theorems for the project configuration space. The three Python programs
+check given motions, recover their parameters and search for intermediate
+shapes. Page 9 distinguishes formal proofs from computations and gives references.}
+
+\page{1 \quad A motion with a three-time test}
+
+Let $v,w$ be planar drawings with the same cyclic list of positive lengths and
+angles. An edge includes both endpoints. Adjacent edges may meet only at their
+joint and all other pairs must be disjoint. A \emph{bar} below is an edge or the
+segment joining the two neighbours of a vertex. The latter is a distance
+constraint only. It need not avoid the chain. By the cosine law these bar
+lengths determine all the prescribed angles.
+
+Choose two distinct nonzero vectors $A,B$ in a plane with unit normal $n$,
+and a mark $(X,P,Q)$ for each vertex. Here $X$ is in that plane and $P,Q$ are
+real. Write $L=\norm A^2$, $R=\norm B^2$ and prescribe the two endpoint drawings by
+\[
+             v=X+(P/L) A,\qquad w=X+(Q/R) B.
+\]
+All formulas act on vertices separately, with common $A,B,n$. For $0\le t\le 1$ set
+\begin{align*}
+ D(t)&=(1-t)L+tR,\qquad M(t)=(1-t)P+tQ,\\
+ N(t)&=(1-t)A+tB+\sqrt{t(1-t)}\,\norm{A-B}\,n,\\[-1pt]
+ F_t(X,P,Q)&=X+\frac{M(t)}{D(t)}\,N(t).
+\end{align*}
+The normal term gives $\norm{N(t)}^2=D(t)>0$. Thus $F_t$ is continuous,
+has the right endpoints and is linear on marks for every fixed $t$.
+In particular a segment point keeps its affine parameter throughout the motion.
+
+\topic{Theorem 1.}
+For each bar take the difference of the two marks, again denoted $(X,P,Q)$.
+Its length stays constant exactly when its endpoint lengths agree and
+\begin{equation}
+             P=Q\qquad\text{or}\qquad
+             P+2\ip X A=Q+2\ip X B .                         \tag{1}
+\end{equation}
+Equivalently, it has the same length at $t=0,\frac12,1$.
+
+\topic{Proof.}
+Writing $W(t)=M(t)+2\ip X{(1-t)A+tB}$, expansion gives
+\[
+        D(t)\big(\norm{F_t}^2-\norm X^2\big)=M(t)W(t).
+\]
+Subtract $D(t)$ times the desired constant difference of squares from the
+right side. The resulting polynomial has degree at most two and vanishes at
+both endpoints. Its quadratic coefficient is
+$(Q-P)(W(1)-W(0))$. It vanishes identically exactly under (1), or
+equivalently if it has a third root at the midpoint. \hfill$\square$
+
+\topic{Rigid placements.}
+Either flat drawing may be replaced by a congruent one before applying the test. The Lean proof moves one labelled vertex into place at a time.
+A reflection fixing a plane containing the current ring acts trivially.
+Vary its unit normal continuously into the normal of the required reflection,
+and translate the centre continuously. Vertices already aligned return to
+their prescribed locations at the end of the step because their distances
+to the two corresponding centres agree. Composing these motions and reversing
+one of them permits joining the original placements exactly.
+
+\cut{Formal results include \lean{Frame.metric}, \lean{Frame.middle},
+\lean{Frame.all\_times}, \lean{mirror\_moves} and \lean{congruent\_path}.}
+
+\page{2 \quad Detecting collisions without sampling}
+
+Extend $(X,P,Q)$ linearly along each edge. For two such points write
+$(\Delta X,\Delta P,\Delta Q)$ for the difference of their marks. At every
+interior time, $N(t)$ has a strictly positive normal component. Consequently
+the two points have the same position at $0<t<1$ exactly when
+\[
+         \Delta X=0,\qquad (1-t)\Delta P+t\Delta Q=0.
+\]
+For \emph{distinct marks} this is possible precisely for a strict reversal
+$\Delta P\,\Delta Q<0$ over the same $X$, and then
+\begin{equation}
+                    t=\frac{\Delta P}{\Delta P-\Delta Q}.       \tag{2}
+\end{equation}
+
+\topic{Theorem 2.}
+Suppose the two drawings are valid configurations and all bars pass (1).
+Then $F_t$ joins the drawings through valid configurations if and only if
+no pair of points on nonadjacent edges has the strict reversal above.
+
+\topic{Proof.}
+Identical marks on nonadjacent edges are impossible, since they would
+already coincide at $t=0$. For adjacent edges, nonzero lengths and their
+fixed positive angle rule out overlap beyond the joint. The calculation
+preceding the theorem now gives both directions. In Lean the sufficient
+hypothesis tests all pairs, including adjacent ones, and the converse
+\lean{sharp} is formulated for two distinct marks. \hfill$\square$
+
+\topic{A finite exact test.}
+For two edges let $u,v$ be their independent segment parameters. Intersect the
+unit square with the two equations $\Delta X=0$ and the half-planes
+$\Delta P\ge 0$, $-\Delta Q\ge 0$. All are affine conditions. Find the vertices by
+intersecting pairs of independent boundary lines and discarding infeasible
+intersections. This also works for a feasible segment or a single point.
+A strict reversal in this direction exists exactly when each of the two
+nonnegative functions is positive at some vertex. The two vertices may be
+different. Their midpoint satisfies both strict inequalities by convexity.
+Repeat with the inequalities reversed. Thus coincident projected edges and
+edges collapsing to points need no perturbation.
+
+\begin{center}\begin{tikzpicture}[line cap=round,line join=round]
+\begin{scope}[xshift=0.000cm]
+\fill[canvas,rounded corners=3pt] (.07,-.58) rectangle (5.300,2.800);
+\draw[fixed,line width=1.4pt] (1.7930,0.7310)--(2.2390,0.7310);
+\draw[arm,line width=1.4pt] (2.2390,0.7310)--(2.2390,0.2850);
+\draw[arm,line width=1.4pt] (2.2390,0.2850)--(3.1310,0.2850);
+\draw[arm,line width=1.4pt] (3.1310,0.2850)--(3.1310,0.7310);
+\draw[fixed,line width=1.4pt] (3.1310,0.7310)--(4.4690,0.7310);
+\draw[fixed,line width=1.4pt] (4.4690,0.7310)--(4.4690,1.6230);
+\draw[fixed,line width=1.4pt] (4.4690,1.6230)--(3.5770,1.6230);
+\draw[arm,line width=1.4pt] (3.5770,1.6230)--(3.5770,2.5150);
+\draw[arm,line width=1.4pt] (3.5770,2.5150)--(0.9010,2.5150);
+\draw[arm,line width=1.4pt] (0.9010,2.5150)--(0.9010,1.6230);
+\draw[fixed,line width=1.4pt] (0.9010,1.6230)--(1.7930,1.6230);
+\draw[fixed,line width=1.4pt] (1.7930,1.6230)--(1.7930,0.7310);
+\fill[fixed] (1.7930,0.7310) circle (1.75pt);
+\fill[fixed] (2.2390,0.7310) circle (1.75pt);
+\fill[arm] (2.2390,0.2850) circle (1.75pt);
+\fill[arm] (3.1310,0.2850) circle (1.75pt);
+\fill[fixed] (3.1310,0.7310) circle (1.75pt);
+\fill[fixed] (4.4690,0.7310) circle (1.75pt);
+\fill[fixed] (4.4690,1.6230) circle (1.75pt);
+\fill[fixed] (3.5770,1.6230) circle (1.75pt);
+\fill[arm] (3.5770,2.5150) circle (1.75pt);
+\fill[arm] (0.9010,2.5150) circle (1.75pt);
+\fill[fixed] (0.9010,1.6230) circle (1.75pt);
+\fill[fixed] (1.7930,1.6230) circle (1.75pt);
+\node[ink, font=\small\sffamily] at (2.685,-.30) {Start};
+\end{scope}
+\begin{scope}[xshift=5.370cm]
+\fill[canvas,rounded corners=3pt] (.07,-.58) rectangle (5.300,2.800);
+\draw[fixed,line width=1.4pt] (1.4800,0.7975)--(2.0825,0.7975);
+\draw[arm,line width=1.4pt] (2.0825,0.7975)--(2.0825,0.7975);
+\draw[arm,line width=1.4pt] (2.0825,0.7975)--(3.2875,0.7975);
+\draw[arm,line width=1.4pt] (3.2875,0.7975)--(3.2875,0.7975);
+\draw[fixed,line width=1.4pt] (3.2875,0.7975)--(5.0950,0.7975);
+\draw[fixed,line width=1.4pt] (5.0950,0.7975)--(5.0950,2.0025);
+\draw[fixed,line width=1.4pt] (5.0950,2.0025)--(3.8900,2.0025);
+\draw[arm,line width=1.4pt] (3.8900,2.0025)--(3.8900,0.7975);
+\draw[arm,line width=1.4pt] (3.8900,0.7975)--(0.2750,0.7975);
+\draw[arm,line width=1.4pt] (0.2750,0.7975)--(0.2750,2.0025);
+\draw[fixed,line width=1.4pt] (0.2750,2.0025)--(1.4800,2.0025);
+\draw[fixed,line width=1.4pt] (1.4800,2.0025)--(1.4800,0.7975);
+\fill[fixed] (1.4800,0.7975) circle (1.75pt);
+\fill[fixed] (2.0825,0.7975) circle (1.75pt);
+\fill[arm] (2.0825,0.7975) circle (1.75pt);
+\fill[arm] (3.2875,0.7975) circle (1.75pt);
+\fill[fixed] (3.2875,0.7975) circle (1.75pt);
+\fill[fixed] (5.0950,0.7975) circle (1.75pt);
+\fill[fixed] (5.0950,2.0025) circle (1.75pt);
+\fill[fixed] (3.8900,2.0025) circle (1.75pt);
+\fill[arm] (3.8900,0.7975) circle (1.75pt);
+\fill[arm] (0.2750,0.7975) circle (1.75pt);
+\fill[fixed] (0.2750,2.0025) circle (1.75pt);
+\fill[fixed] (1.4800,2.0025) circle (1.75pt);
+\node[ink, font=\small\sffamily] at (2.685,-.30) {Fixed coordinates $X$};
+\end{scope}
+\begin{scope}[xshift=10.740cm]
+\fill[canvas,rounded corners=3pt] (.07,-.58) rectangle (5.300,2.800);
+\draw[fixed,line width=1.4pt] (1.5700,0.2850)--(2.1275,0.2850);
+\draw[arm,line width=1.4pt] (2.1275,0.2850)--(2.1275,0.8425);
+\draw[arm,line width=1.4pt] (2.1275,0.8425)--(3.2425,0.8425);
+\draw[arm,line width=1.4pt] (3.2425,0.8425)--(3.2425,0.2850);
+\draw[fixed,line width=1.4pt] (3.2425,0.2850)--(4.9150,0.2850);
+\draw[fixed,line width=1.4pt] (4.9150,0.2850)--(4.9150,1.4000);
+\draw[fixed,line width=1.4pt] (4.9150,1.4000)--(3.8000,1.4000);
+\draw[arm,line width=1.4pt] (3.8000,1.4000)--(3.8000,2.5150);
+\draw[arm,line width=1.4pt] (3.8000,2.5150)--(0.4550,2.5150);
+\draw[arm,line width=1.4pt] (0.4550,2.5150)--(0.4550,1.4000);
+\draw[fixed,line width=1.4pt] (0.4550,1.4000)--(1.5700,1.4000);
+\draw[fixed,line width=1.4pt] (1.5700,1.4000)--(1.5700,0.2850);
+\fill[fixed] (1.5700,0.2850) circle (1.75pt);
+\fill[fixed] (2.1275,0.2850) circle (1.75pt);
+\fill[arm] (2.1275,0.8425) circle (1.75pt);
+\fill[arm] (3.2425,0.8425) circle (1.75pt);
+\fill[fixed] (3.2425,0.2850) circle (1.75pt);
+\fill[fixed] (4.9150,0.2850) circle (1.75pt);
+\fill[fixed] (4.9150,1.4000) circle (1.75pt);
+\fill[fixed] (3.8000,1.4000) circle (1.75pt);
+\fill[arm] (3.8000,2.5150) circle (1.75pt);
+\fill[arm] (0.4550,2.5150) circle (1.75pt);
+\fill[fixed] (0.4550,1.4000) circle (1.75pt);
+\fill[fixed] (1.5700,1.4000) circle (1.75pt);
+\node[ink, font=\small\sffamily] at (2.685,-.30) {End};
+\end{scope}
+\end{tikzpicture}\end{center}
+\cut{\textbf{Same endpoints, two outcomes.} In \code{stepped.json} the tab at the
+bottom flips, and both levels $y=0,4$ have $X_y=0$. Points on the upper
+segment sweep into the bottom at $t=1/2$.
+The middle panel shows the fixed coordinates of the marks alone.}
+
+For these same endpoints $(x,y),(x,z)$ use $A=(0,1)$, $B=(0,-1)$,
+$X=(x,(y+z)/2)$ and $P=Q=(y-z)/2$. Both (1) and the order test now hold
+automatically. This proves the common-projection case in general.
+See \lean{Shared.shared\_projection} and \code{safe.json}.
+
+\page{3 \quad An octagon with no common projection}
+
+Take $s,c>0$ with $s^2+c^2=1$, and $k>1$. Put $U=(s,c)$ and $V=(c,-s)$.
+Number the eight vertices $0$ to $7$ in this order,
+\[
+ (c,0),\quad (0,0),\quad(0,c),\quad U,\quad kU,\quad
+ k(U+V),\quad kV,\quad V.
+\]
+For the second drawing replace $s$ by $-s$ everywhere. The successive lengths
+are $c,c,s,k-1,k,k,k-1,s$. The angle cosines are $-s$ at vertices $3,7$
+and zero elsewhere, as follows by taking successive dot products.
+
+\topic{Endpoint simplicity.}
+Write $u=sx+cy$ and $v=cx-sy$. In the first drawing the following table
+separates all twenty pairs of nonadjacent edges. A pair $ij$ means that
+the listed function on \emph{both} endpoints of edge $i$ is strictly smaller
+than at either endpoint of edge $j$. An edge starts at the vertex with the same index.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Function & Ordered pairs of edges\\
+\midrule
+$x$ & $17$\\
+$y$ & $02,\ 03,\ 60,\ 61,\ 62,\ 72,\ 63,\ 73$\\
+$u$ & $04,\ 13,\ 14,\ 24,\ 64,\ 74$\\
+$v$ & $05,\ 15,\ 25,\ 35,\ 75$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example $u$ on edge $6$ is zero and on $4$ it is $k$. The other
+comparisons follow by substitution using $0<c^2<1<k$ and $sc>0$.
+Swapping coordinates and reversing the cyclic order about vertex 1 gives
+the second drawing. If an affine coordinate on one drawing agrees with
+one on the other, the three fixed noncollinear vertices force the two
+affine functions to coincide. The displacements of $U,V$ then kill both
+linear coefficients.
+
+\topic{An explicit path.}
+Fix the first three vertices. With $m=s(1-2t)$ and $z=\sqrt{s^2-m^2}$ replace $U,V$ by
+\[
+ U_t=(m,c,z), \qquad
+ V_t=\left(c,1-\frac{c^2}{1-m},-\frac{cz}{1-m}\right).
+\]
+These are orthonormal and the two short connectors still have length $s$.
+The angles are unchanged. For $0<t<1$ the two arm planes, spanned by
+$((0,1,0),U_t)$ and $((1,0,0),V_t)$, carry the two arms above and below
+the fixed plane respectively. The plane of $U_t,V_t$ meets those arm
+planes only along the respective rays' lines, since the normal
+$U_t\times V_t$ has nonzero first and second coordinates.
+In that outer plane the four consecutive edges are the same rectangular
+arc at all times. This excludes every additional intersection.
+
+\cut{In \lean{Four.family} the proof uses marked segments and the order test. The
+figure on page 1 uses $(s,c,k)=(3/5,4/5,2)$. The example reported in the
+desk by \texttt{@brownjasonlee} uses $s=c=1/\sqrt2$ and
+$k=(2\sqrt2-1)/(\sqrt2(2-\sqrt2))$ after rescaling.}
+
+\page{4 \quad Recovering the four possible maps}
+
+Identify the drawing plane with $\CC$. A rotation sends $z$ to $rz$,
+and a reflection sends it to $s\bar z$, with $|r|=|s|=1$. This section
+concerns \emph{edge vectors}. Translations of drawings have no effect.
+Write $\phi(z)=z/\bar z$ for $z\ne0$, so $\phi$ specifies an unoriented line.
+
+\topic{Theorem 3.}
+Fix the two planar coordinate systems and require $A,B$ to be linearly
+independent. The metric conditions of Theorem 1 can be realized for the matched
+bars if and only if there are three unit complex numbers $r,s,h$ satisfying
+\[
+ r\ne1,\qquad (r,h)\ne(-1,-s)
+\]
+such that for every bar, with first vector $v$ and second vector $w$,
+\begin{equation}
+        w\ \in\ \{v,\ rv,\ s\bar v,\ h\bar v\}.                     \tag{3}
+\end{equation}
+This criterion makes no assertion about collisions.
+
+\topic{Proof, from directions to maps.}
+For any pair of endpoint coordinates solve uniquely
+$v=X+pA,\ w=X+qB$ over $\RR$. Apply this also to differences, so
+$P=Lp$ and $Q=Rq$. Put
+\[
+ \begin{gathered}
+ D_0=A-B,\quad C=1/\bar A-1/\bar B,\quad a=\phi(A),\quad b=\phi(B),\\
+ r=b/a,\qquad s=-\phi(D_0),\qquad h=-\phi(C)=ab/s .
+ \end{gathered}
+\]
+Independence implies $r\ne1$. Also write
+$W_0=P+2\ip X A$ and $W_1=Q+2\ip X B$.
+The equal lengths of a matched bar give $pW_0=qW_1$.
+
+If $P=Q$ then $v-w=P C$. For equal lengths this means either $w=v$
+or $w=-\phi(C)\bar v$, by reflection in the perpendicular to $C$.
+The converse holds too, since $1/\bar A,1/\bar B$ are independent.
+Similarly $p=q$ is equivalent to $w=v$ or $w=s\bar v$.
+If $W_0=W_1$, either $p=q$ or $W_0=W_1=0$. In the last case
+$v,w$ are the reflections of $X$ perpendicular to $A,B$ respectively,
+so $w=rv$. Conversely if $w=rv$, reflecting $v$ perpendicular to $A$
+recovers $X$ by uniqueness, hence $W_0=W_1=0$. When $p=q$, either both
+are zero or $W_0=W_1$. This proves the bar equivalence.
+
+Finally $a^2=sh/r$. If $r=-1$ and $h=-s$, this forces
+$a=\pm s$, so $\phi(D_0)=-s$ equals $a$ or $b$. Then $D_0$ is parallel
+to $A$ or $B$, contradicting independence.
+
+\tip{\textbf{Checking the corners.} Suppress straight subdivisions. Each remaining
+corner determines a unique orthogonal map on its two incident edge vectors.
+It must belong to (3). Otherwise no map with its determinant agrees on a
+nonzero side. Two maps of the opposite determinant cannot cover all three
+side directions of the nondegenerate triangle, since each agrees only on
+one line. Conversely a listed corner map suffices for its three bars.
+The Lean lemmas are \lean{Corner.rotating} and \lean{Corner.reflecting}.}
+
+\page{5 \quad Constructing directions and enumerating sweeps}
+
+\topic{Proof of Theorem 3, from maps to directions.}
+Choose a square root $a$ of $sh/r$, set $b=ra$ and require $a,b\ne -s$.
+If neither square root works, the two opposite roots must be $-s$ and
+$-s/r$. That would give $r=-1$ and $h=-s$, the excluded case.
+Choose $D_0$ with $\phi(D_0)=-s$, for instance $1-s$ when $s\ne1$ and
+$\mathrm i$ when $s=1$. Define
+\begin{equation}
+           A=\frac{D_0-b\bar D_0}{1-r},\qquad B=A-D_0.             \tag{4}
+\end{equation}
+The exclusions $b,a\ne -s$ give $A,B\ne0$ respectively. Conjugating (4)
+and using the unit moduli gives $A=a\bar A$ and $B=b\bar B$.
+Since $a\ne b$, the directions are independent. Their four maps are precisely
+those prescribed. Solve for the marks, now at each vertex, by the signed
+area form $[u,z]=u_x z_y-u_y z_x$,
+\[
+ p=\frac{[v-w,B]}{[A,B]},\qquad q=\frac{[v-w,A]}{[A,B]},
+ \qquad X=v-pA,\quad P=Lp,\quad Q=Rq.
+\]
+The bar equivalence proves the converse. \hfill$\square$
+
+\topic{Free placement.}
+Use the first drawing as the reference. A simultaneous planar isometry of both
+drawings makes no difference. Translate both first vertices to zero.
+The independent translations only add constant offsets to the recovered
+marks. One may also conjugate the second drawing, which interchanges
+rotations and reflections, and divide by a rotation coefficient to make
+that map the identity.
+
+If each kind occurs at most twice, fill any unused positions of (3) with
+unit coefficients avoiding the exclusions. There is then a metric fit
+unless \emph{both} pairs are opposite. A parallel pair of directions cannot
+rescue that exception. In such a placement projection perpendicular to the
+directions is shared and each corner map must be the identity or one
+reflection. If only one kind occurs, adjacent corner maps of that kind
+agree on a nonzero edge and must coincide. The drawings are congruent.
+
+\topic{A finite exhaustive case.}
+With two rotations and two reflections, choose whether to conjugate, which
+rotation to send to the identity, which reflection to call $s$, and which
+square root to use. That gives at most $2^4=16$ choices. For each one
+$D_0$ is determined up to a nonzero real multiple. Scaling $A,B$ together
+by such a multiple scales $P,Q$ together and leaves the order test unchanged.
+This proves exhaustiveness for a single sweep with four distinct corner maps.
+With only three, the missing coefficient is free. The implementation samples
+directions in this case, so failure to find a safe sweep is inconclusive.
+
+\cut{The algebraic characterization in fixed coordinates is
+\lean{Corner.fit\_iff}, specialized to rings in \lean{Corner.ring\_iff}.
+The reduction to finitely many choices up to pose above is a written argument.}
+
+\page{6 \quad Switching pieces in a safe order}
+
+Sometimes it helps to change just part of a ring, leaving an intermediate
+\emph{flat} drawing. Fix the poses of the two drawings. Give each edge its
+two possible placements, initial and final. For each ordered pair $i,j$ of
+different edges, test whether the final placement of $i$ is compatible
+with the initial placement of $j$. At an adjacent pair the labelled joint
+must coincide, the prescribed angle must hold, and no other intersection
+is allowed. At a nonadjacent pair the two closed segments must be disjoint.
+Draw an arrow $i\to j$ if the mixed pair fails.
+
+\topic{Theorem 4.}
+Give edge $i$ an integer switching time $\tau_i\ge0$. At stage $k$ take its
+final placement if $\tau_i<k$, and its initial placement otherwise. Every
+stage gives a valid ring with those edge placements exactly when
+\[
+                    i\to j\quad\Longrightarrow\quad \tau_j\le\tau_i .
+\]
+Suppose also that within each strongly connected component, all displacements
+of the initial vertices of the directed edges are parallel to a common line.
+Zero displacements are allowed. Then the two drawings are joined.
+
+\topic{Proof.}
+If $\tau_i<\tau_j$, stage $\tau_i+1$ realizes the mixed pair.
+Conversely a pair at any stage is either mixed in a permitted order or
+comes entirely from an endpoint. Thus all joints and angles fit and all
+intersection tests hold. Lengths are inherited from the edge placements.
+
+Each strongly connected component must switch at one time. Collapse these
+components and process the resulting acyclic graph starting with sinks.
+Equivalently, sort edges by the size of the reachable set, including the
+edge itself. Break ties between distinct sets by a fixed order. An arrow
+means inclusion of reachable sets in the requisite direction.
+Within one step the vertex displacements are all parallel, so the initial
+and final drawings of the step share the perpendicular projection.
+Page 3 supplies a collision-free path. Concatenate these paths. \hfill$\square$
+
+\begin{center}\begin{tikzpicture}[line cap=round,line join=round]
+\begin{scope}[xshift=0.000cm]
+\fill[canvas,rounded corners=3pt] (.07,-.58) rectangle (5.300,3.600);
+\draw[fixed,line width=1.4pt] (1.3720,1.4970)--(2.1800,1.4970);
+\draw[arm,line width=1.4pt] (2.1800,1.4970)--(2.1800,1.0930);
+\draw[arm,line width=1.4pt] (2.1800,1.0930)--(1.9780,1.0930);
+\draw[arm,line width=1.4pt] (1.9780,1.0930)--(1.9780,0.6890);
+\draw[arm,line width=1.4pt] (1.9780,0.6890)--(2.1800,0.6890);
+\draw[arm,line width=1.4pt] (2.1800,0.6890)--(2.1800,0.2850);
+\draw[arm,line width=1.4pt] (2.1800,0.2850)--(2.9880,0.2850);
+\draw[arm,line width=1.4pt] (2.9880,0.2850)--(2.9880,1.4970);
+\draw[fixed,line width=1.4pt] (2.9880,1.4970)--(3.7960,1.4970);
+\draw[fixed,line width=1.4pt] (3.7960,1.4970)--(3.7960,1.9010);
+\draw[arm,line width=1.4pt] (3.7960,1.9010)--(3.9980,1.9010);
+\draw[arm,line width=1.4pt] (3.9980,1.9010)--(3.9980,2.5070);
+\draw[arm,line width=1.4pt] (3.9980,2.5070)--(3.7960,2.5070);
+\draw[fixed,line width=1.4pt] (3.7960,2.5070)--(3.7960,3.3150);
+\draw[fixed,line width=1.4pt] (3.7960,3.3150)--(1.3720,3.3150);
+\draw[fixed,line width=1.4pt] (1.3720,3.3150)--(1.3720,1.4970);
+\fill[fixed] (1.3720,1.4970) circle (1.75pt);
+\fill[fixed] (2.1800,1.4970) circle (1.75pt);
+\fill[arm] (2.1800,1.0930) circle (1.75pt);
+\fill[arm] (1.9780,1.0930) circle (1.75pt);
+\fill[arm] (1.9780,0.6890) circle (1.75pt);
+\fill[arm] (2.1800,0.6890) circle (1.75pt);
+\fill[arm] (2.1800,0.2850) circle (1.75pt);
+\fill[arm] (2.9880,0.2850) circle (1.75pt);
+\fill[fixed] (2.9880,1.4970) circle (1.75pt);
+\fill[fixed] (3.7960,1.4970) circle (1.75pt);
+\fill[fixed] (3.7960,1.9010) circle (1.75pt);
+\fill[arm] (3.9980,1.9010) circle (1.75pt);
+\fill[arm] (3.9980,2.5070) circle (1.75pt);
+\fill[fixed] (3.7960,2.5070) circle (1.75pt);
+\fill[fixed] (3.7960,3.3150) circle (1.75pt);
+\fill[fixed] (1.3720,3.3150) circle (1.75pt);
+\node[ink, font=\small\sffamily] at (2.685,-.30) {Start};
+\end{scope}
+\begin{scope}[xshift=5.370cm]
+\fill[canvas,rounded corners=3pt] (.07,-.58) rectangle (5.300,3.600);
+\draw[fixed,line width=1.4pt] (1.4730,1.4970)--(2.2810,1.4970);
+\draw[arm,line width=1.4pt] (2.2810,1.4970)--(2.2810,1.0930);
+\draw[arm,line width=1.4pt] (2.2810,1.0930)--(2.0790,1.0930);
+\draw[arm,line width=1.4pt] (2.0790,1.0930)--(2.0790,0.6890);
+\draw[arm,line width=1.4pt] (2.0790,0.6890)--(2.2810,0.6890);
+\draw[arm,line width=1.4pt] (2.2810,0.6890)--(2.2810,0.2850);
+\draw[arm,line width=1.4pt] (2.2810,0.2850)--(3.0890,0.2850);
+\draw[arm,line width=1.4pt] (3.0890,0.2850)--(3.0890,1.4970);
+\draw[fixed,line width=1.4pt] (3.0890,1.4970)--(3.8970,1.4970);
+\draw[fixed,line width=1.4pt] (3.8970,1.4970)--(3.8970,1.9010);
+\draw[arm,line width=1.4pt] (3.8970,1.9010)--(3.6950,1.9010);
+\draw[arm,line width=1.4pt] (3.6950,1.9010)--(3.6950,2.5070);
+\draw[arm,line width=1.4pt] (3.6950,2.5070)--(3.8970,2.5070);
+\draw[fixed,line width=1.4pt] (3.8970,2.5070)--(3.8970,3.3150);
+\draw[fixed,line width=1.4pt] (3.8970,3.3150)--(1.4730,3.3150);
+\draw[fixed,line width=1.4pt] (1.4730,3.3150)--(1.4730,1.4970);
+\fill[fixed] (1.4730,1.4970) circle (1.75pt);
+\fill[fixed] (2.2810,1.4970) circle (1.75pt);
+\fill[arm] (2.2810,1.0930) circle (1.75pt);
+\fill[arm] (2.0790,1.0930) circle (1.75pt);
+\fill[arm] (2.0790,0.6890) circle (1.75pt);
+\fill[arm] (2.2810,0.6890) circle (1.75pt);
+\fill[arm] (2.2810,0.2850) circle (1.75pt);
+\fill[arm] (3.0890,0.2850) circle (1.75pt);
+\fill[fixed] (3.0890,1.4970) circle (1.75pt);
+\fill[fixed] (3.8970,1.4970) circle (1.75pt);
+\fill[fixed] (3.8970,1.9010) circle (1.75pt);
+\fill[arm] (3.6950,1.9010) circle (1.75pt);
+\fill[arm] (3.6950,2.5070) circle (1.75pt);
+\fill[fixed] (3.8970,2.5070) circle (1.75pt);
+\fill[fixed] (3.8970,3.3150) circle (1.75pt);
+\fill[fixed] (1.4730,3.3150) circle (1.75pt);
+\node[ink, font=\small\sffamily] at (2.685,-.30) {After the first sweep};
+\end{scope}
+\begin{scope}[xshift=10.740cm]
+\fill[canvas,rounded corners=3pt] (.07,-.58) rectangle (5.300,3.600);
+\draw[fixed,line width=1.4pt] (0.6650,0.2850)--(2.0117,0.2850);
+\draw[arm,line width=1.4pt] (2.0117,0.2850)--(2.0117,0.9583);
+\draw[arm,line width=1.4pt] (2.0117,0.9583)--(2.3483,0.9583);
+\draw[arm,line width=1.4pt] (2.3483,0.9583)--(2.3483,1.6317);
+\draw[arm,line width=1.4pt] (2.3483,1.6317)--(2.0117,1.6317);
+\draw[arm,line width=1.4pt] (2.0117,1.6317)--(2.0117,2.3050);
+\draw[arm,line width=1.4pt] (2.0117,2.3050)--(3.3583,2.3050);
+\draw[arm,line width=1.4pt] (3.3583,2.3050)--(3.3583,0.2850);
+\draw[fixed,line width=1.4pt] (3.3583,0.2850)--(4.7050,0.2850);
+\draw[fixed,line width=1.4pt] (4.7050,0.2850)--(4.7050,0.9583);
+\draw[arm,line width=1.4pt] (4.7050,0.9583)--(4.3683,0.9583);
+\draw[arm,line width=1.4pt] (4.3683,0.9583)--(4.3683,1.9683);
+\draw[arm,line width=1.4pt] (4.3683,1.9683)--(4.7050,1.9683);
+\draw[fixed,line width=1.4pt] (4.7050,1.9683)--(4.7050,3.3150);
+\draw[fixed,line width=1.4pt] (4.7050,3.3150)--(0.6650,3.3150);
+\draw[fixed,line width=1.4pt] (0.6650,3.3150)--(0.6650,0.2850);
+\fill[fixed] (0.6650,0.2850) circle (1.75pt);
+\fill[fixed] (2.0117,0.2850) circle (1.75pt);
+\fill[arm] (2.0117,0.9583) circle (1.75pt);
+\fill[arm] (2.3483,0.9583) circle (1.75pt);
+\fill[arm] (2.3483,1.6317) circle (1.75pt);
+\fill[arm] (2.0117,1.6317) circle (1.75pt);
+\fill[arm] (2.0117,2.3050) circle (1.75pt);
+\fill[arm] (3.3583,2.3050) circle (1.75pt);
+\fill[fixed] (3.3583,0.2850) circle (1.75pt);
+\fill[fixed] (4.7050,0.2850) circle (1.75pt);
+\fill[fixed] (4.7050,0.9583) circle (1.75pt);
+\fill[arm] (4.3683,0.9583) circle (1.75pt);
+\fill[arm] (4.3683,1.9683) circle (1.75pt);
+\fill[fixed] (4.7050,1.9683) circle (1.75pt);
+\fill[fixed] (4.7050,3.3150) circle (1.75pt);
+\fill[fixed] (0.6650,3.3150) circle (1.75pt);
+\node[ink, font=\small\sffamily] at (2.685,-.30) {End};
+\end{scope}
+\end{tikzpicture}\end{center}
+\cut{\textbf{Sixteen edges.} The example \code{alternating.json} has rotation
+coefficients $1,-1$ and reflection coefficients $1,-1$. Theorem 3 excludes every
+direct sweep. First flip the right tab, moving vertices 11 and 12.
+For the remaining change use $A=(1,1)/2$ and $B=(1,-1)/2$. The order
+test succeeds. This second stage illustrates the more general option
+of applying Theorems 1--2 to any pair of successive valid stages.}
+
+\cut{See \lean{Schedule.switch\_iff}, \lean{Schedule.by\_slots} and
+\lean{Schedule.by\_blocks}. The graph describes switches between the two
+specified placements. Other possible flat drawings need not use these pieces.}
+
+\page{7 \quad An example in which every direct sweep collides}
+
+The following ring has four distinct corner maps and admits all sixteen
+choices from page 6. Each choice fails the order test. Two sweeps nevertheless
+suffice. Use the following two drawings, taking $d=1$ for the start and $d=-1$
+for the end. The list is in cyclic order and starts at index zero.
+\[
+\begin{array}{rrrr}
+(80,0)&(20,0)&(20,-10)&(48,-10)\\
+(48,-10-3d)&(49,-10-3d)&(49,-10)&(50,-10)\\
+(50,-11)&(50+3d,-11)&(50+3d,-12)&(50,-12)\\
+(50,-28)&(50-3d,-28)&(50-3d,-29)&(50,-29)\\
+(50,-30)&(49,-30)&(49,-30-3d)&(48,-30-3d)\\
+(48,-30)&(10,-30)&(10,0)&(0,0)\\
+(0,80)&(60d,80)&(120d,160)&(160+120d,160-120d)\\
+(160,-120d)&(80,-60d)&&
+\end{array}
+\]
+The last seven vertices together with vertex zero follow the octagon on
+page 4. The edge from $(80,0)$ to the origin has been replaced by a detour.
+The detour has right angles. Its four tabs change sides.
+\begin{center}\begin{tikzpicture}[line cap=round,line join=round]
+\begin{scope}[xshift=0.000cm]
+\fill[canvas,rounded corners=3pt] (.07,-.58) rectangle (5.300,5.100);
+\draw[fixed,line width=1.4pt] (1.1169,4.8150)--(2.5108,4.8150);
+\draw[arm,line width=1.4pt] (2.5108,4.8150)--(2.5108,3.7696);
+\draw[arm,line width=1.4pt] (2.5108,3.7696)--(2.8592,3.7696);
+\draw[arm,line width=1.4pt] (2.8592,3.7696)--(2.8592,4.8150);
+\draw[fixed,line width=1.4pt] (2.8592,4.8150)--(3.2077,4.8150);
+\draw[fixed,line width=1.4pt] (3.2077,4.8150)--(3.2077,4.4665);
+\draw[arm,line width=1.4pt] (3.2077,4.4665)--(4.2531,4.4665);
+\draw[arm,line width=1.4pt] (4.2531,4.4665)--(4.2531,4.1181);
+\draw[arm,line width=1.4pt] (4.2531,4.1181)--(3.2077,4.1181);
+\draw[ink!50,loosely dashed,line width=.75pt] (3.2077,4.1181)--(3.2077,2.0273);
+\draw[arm,line width=1.4pt] (3.2077,2.0273)--(2.1623,2.0273);
+\draw[arm,line width=1.4pt] (2.1623,2.0273)--(2.1623,1.6788);
+\draw[arm,line width=1.4pt] (2.1623,1.6788)--(3.2077,1.6788);
+\draw[fixed,line width=1.4pt] (3.2077,1.6788)--(3.2077,1.3304);
+\draw[fixed,line width=1.4pt] (3.2077,1.3304)--(2.8592,1.3304);
+\draw[arm,line width=1.4pt] (2.8592,1.3304)--(2.8592,0.2850);
+\draw[arm,line width=1.4pt] (2.8592,0.2850)--(2.5108,0.2850);
+\draw[arm,line width=1.4pt] (2.5108,0.2850)--(2.5108,1.3304);
+\draw[fixed,line width=1.4pt] (2.5108,1.3304)--(1.1169,1.3304);
+
+\fill[fixed] (1.1169,4.8150) circle (1.75pt);
+\fill[fixed] (2.5108,4.8150) circle (1.75pt);
+\fill[arm] (2.5108,3.7696) circle (1.75pt);
+\fill[arm] (2.8592,3.7696) circle (1.75pt);
+\fill[fixed] (2.8592,4.8150) circle (1.75pt);
+\fill[fixed] (3.2077,4.8150) circle (1.75pt);
+\fill[fixed] (3.2077,4.4665) circle (1.75pt);
+\fill[arm] (4.2531,4.4665) circle (1.75pt);
+\fill[arm] (4.2531,4.1181) circle (1.75pt);
+\fill[fixed] (3.2077,4.1181) circle (1.75pt);
+\fill[fixed] (3.2077,2.0273) circle (1.75pt);
+\fill[arm] (2.1623,2.0273) circle (1.75pt);
+\fill[arm] (2.1623,1.6788) circle (1.75pt);
+\fill[fixed] (3.2077,1.6788) circle (1.75pt);
+\fill[fixed] (3.2077,1.3304) circle (1.75pt);
+\fill[fixed] (2.8592,1.3304) circle (1.75pt);
+\fill[arm] (2.8592,0.2850) circle (1.75pt);
+\fill[arm] (2.5108,0.2850) circle (1.75pt);
+\fill[fixed] (2.5108,1.3304) circle (1.75pt);
+\fill[fixed] (1.1169,1.3304) circle (1.75pt);
+\node[ink, font=\small\sffamily] at (2.685,-.30) {Start};
+\end{scope}
+\begin{scope}[xshift=5.370cm]
+\fill[canvas,rounded corners=3pt] (.07,-.58) rectangle (5.300,5.100);
+\draw[fixed,line width=1.4pt] (1.4109,3.9656)--(2.5434,3.9656);
+\draw[arm,line width=1.4pt] (2.5434,3.9656)--(2.5434,4.8150);
+\draw[arm,line width=1.4pt] (2.5434,4.8150)--(2.8266,4.8150);
+\draw[arm,line width=1.4pt] (2.8266,4.8150)--(2.8266,3.9656);
+\draw[fixed,line width=1.4pt] (2.8266,3.9656)--(3.1097,3.9656);
+\draw[fixed,line width=1.4pt] (3.1097,3.9656)--(3.1097,3.6825);
+\draw[arm,line width=1.4pt] (3.1097,3.6825)--(3.9591,3.6825);
+\draw[arm,line width=1.4pt] (3.9591,3.6825)--(3.9591,3.3994);
+\draw[arm,line width=1.4pt] (3.9591,3.3994)--(3.1097,3.3994);
+\draw[ink!50,loosely dashed,line width=.75pt] (3.1097,3.3994)--(3.1097,1.7006);
+\draw[arm,line width=1.4pt] (3.1097,1.7006)--(2.2603,1.7006);
+\draw[arm,line width=1.4pt] (2.2603,1.7006)--(2.2603,1.4175);
+\draw[arm,line width=1.4pt] (2.2603,1.4175)--(3.1097,1.4175);
+\draw[fixed,line width=1.4pt] (3.1097,1.4175)--(3.1097,1.1344);
+\draw[fixed,line width=1.4pt] (3.1097,1.1344)--(2.8266,1.1344);
+\draw[arm,line width=1.4pt] (2.8266,1.1344)--(2.8266,0.2850);
+\draw[arm,line width=1.4pt] (2.8266,0.2850)--(2.5434,0.2850);
+\draw[arm,line width=1.4pt] (2.5434,0.2850)--(2.5434,1.1344);
+\draw[fixed,line width=1.4pt] (2.5434,1.1344)--(1.4109,1.1344);
+
+\fill[fixed] (1.4109,3.9656) circle (1.75pt);
+\fill[fixed] (2.5434,3.9656) circle (1.75pt);
+\fill[arm] (2.5434,4.8150) circle (1.75pt);
+\fill[arm] (2.8266,4.8150) circle (1.75pt);
+\fill[fixed] (2.8266,3.9656) circle (1.75pt);
+\fill[fixed] (3.1097,3.9656) circle (1.75pt);
+\fill[fixed] (3.1097,3.6825) circle (1.75pt);
+\fill[arm] (3.9591,3.6825) circle (1.75pt);
+\fill[arm] (3.9591,3.3994) circle (1.75pt);
+\fill[fixed] (3.1097,3.3994) circle (1.75pt);
+\fill[fixed] (3.1097,1.7006) circle (1.75pt);
+\fill[arm] (2.2603,1.7006) circle (1.75pt);
+\fill[arm] (2.2603,1.4175) circle (1.75pt);
+\fill[fixed] (3.1097,1.4175) circle (1.75pt);
+\fill[fixed] (3.1097,1.1344) circle (1.75pt);
+\fill[fixed] (2.8266,1.1344) circle (1.75pt);
+\fill[arm] (2.8266,0.2850) circle (1.75pt);
+\fill[arm] (2.5434,0.2850) circle (1.75pt);
+\fill[fixed] (2.5434,1.1344) circle (1.75pt);
+\fill[fixed] (1.4109,1.1344) circle (1.75pt);
+\node[ink, font=\small\sffamily] at (2.685,-.30) {After the first sweep};
+\end{scope}
+\begin{scope}[xshift=10.740cm]
+\fill[canvas,rounded corners=3pt] (.07,-.58) rectangle (5.300,5.100);
+\draw[fixed,line width=1.4pt] (1.1169,3.7696)--(2.5108,3.7696);
+\draw[arm,line width=1.4pt] (2.5108,3.7696)--(2.5108,4.8150);
+\draw[arm,line width=1.4pt] (2.5108,4.8150)--(2.8592,4.8150);
+\draw[arm,line width=1.4pt] (2.8592,4.8150)--(2.8592,3.7696);
+\draw[fixed,line width=1.4pt] (2.8592,3.7696)--(3.2077,3.7696);
+\draw[fixed,line width=1.4pt] (3.2077,3.7696)--(3.2077,3.4212);
+\draw[arm,line width=1.4pt] (3.2077,3.4212)--(2.1623,3.4212);
+\draw[arm,line width=1.4pt] (2.1623,3.4212)--(2.1623,3.0727);
+\draw[arm,line width=1.4pt] (2.1623,3.0727)--(3.2077,3.0727);
+\draw[ink!50,loosely dashed,line width=.75pt] (3.2077,3.0727)--(3.2077,0.9819);
+\draw[arm,line width=1.4pt] (3.2077,0.9819)--(4.2531,0.9819);
+\draw[arm,line width=1.4pt] (4.2531,0.9819)--(4.2531,0.6335);
+\draw[arm,line width=1.4pt] (4.2531,0.6335)--(3.2077,0.6335);
+\draw[fixed,line width=1.4pt] (3.2077,0.6335)--(3.2077,0.2850);
+\draw[fixed,line width=1.4pt] (3.2077,0.2850)--(2.8592,0.2850);
+\draw[arm,line width=1.4pt] (2.8592,0.2850)--(2.8592,1.3304);
+\draw[arm,line width=1.4pt] (2.8592,1.3304)--(2.5108,1.3304);
+\draw[arm,line width=1.4pt] (2.5108,1.3304)--(2.5108,0.2850);
+\draw[fixed,line width=1.4pt] (2.5108,0.2850)--(1.1169,0.2850);
+
+\fill[fixed] (1.1169,3.7696) circle (1.75pt);
+\fill[fixed] (2.5108,3.7696) circle (1.75pt);
+\fill[arm] (2.5108,4.8150) circle (1.75pt);
+\fill[arm] (2.8592,4.8150) circle (1.75pt);
+\fill[fixed] (2.8592,3.7696) circle (1.75pt);
+\fill[fixed] (3.2077,3.7696) circle (1.75pt);
+\fill[fixed] (3.2077,3.4212) circle (1.75pt);
+\fill[arm] (2.1623,3.4212) circle (1.75pt);
+\fill[arm] (2.1623,3.0727) circle (1.75pt);
+\fill[fixed] (3.2077,3.0727) circle (1.75pt);
+\fill[fixed] (3.2077,0.9819) circle (1.75pt);
+\fill[arm] (4.2531,0.9819) circle (1.75pt);
+\fill[arm] (4.2531,0.6335) circle (1.75pt);
+\fill[fixed] (3.2077,0.6335) circle (1.75pt);
+\fill[fixed] (3.2077,0.2850) circle (1.75pt);
+\fill[fixed] (2.8592,0.2850) circle (1.75pt);
+\fill[arm] (2.8592,1.3304) circle (1.75pt);
+\fill[arm] (2.5108,1.3304) circle (1.75pt);
+\fill[fixed] (2.5108,0.2850) circle (1.75pt);
+\fill[fixed] (1.1169,0.2850) circle (1.75pt);
+\node[ink, font=\small\sffamily] at (2.685,-.30) {End};
+\end{scope}
+\end{tikzpicture}\end{center}
+\cut{\textbf{Detail of the right part of the detour.}
+Only the upper horizontal tab changes in the first sweep. The view omits the
+rest of the ring. The dashed line shortens the long vertical edge between the two details.}
+
+\topic{Forced contacts.}
+The rotations have coefficients $1,(7+24\mathrm i)/25$ and the reflections
+$1,-1$. Compute the marks from (4) for the sixteen choices. For the
+vertex pairs $(5,9)$ and $(18,14)$ the vector differences are respectively
+$(-4,-2)$ and $(2,-4)$ initially, $(2,4)$ and $(-4,2)$ finally.
+In every choice exactly one of these pairs has $\Delta X=0$ and
+$\Delta P\,\Delta Q<0$. Each pair occurs four times with $t=1/3$
+and four times with $t=2/3$. These are contacts, with no claim that
+they are the earliest ones. The finite calculation is reproduced by
+\code{test\_forced\_contacts} using only vertex coordinates.
+
+\topic{A route.}
+Change vertices 4 and 5 first, by the shared horizontal projection.
+For the second sweep take $A=(-2,-1)/3$ and $B=(-2,-4)/3$.
+The input file \code{paired.json} contains the two endpoints alone.
+The supplied solver checks both stages, including all 405 nonadjacent
+edge pairs per stage. This example and the preceding one show two
+different reasons that additional stages can help.
+
+\page{8 \quad Verification, scope and sources}
+
+\topic{What the formal proof covers.}
+The standalone file \lean{Rings.lean} uses the configuration definitions
+of [2]. Paths have type \lean{JoinedIn} in exactly that space.
+Our Lean verification used Lean 4.33.1 and Mathlib at revision
+\texttt{0df444a360eaa60ab8c11dca51a86af692955474}.
+The companion \code{axioms.txt} records the dependencies of 39 declarations.
+Only propositional extensionality, classical choice and quotient soundness
+occur. The proof has no dependency on numerical output.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.42\linewidth}p{.53\linewidth}@{}}
+\toprule
+Formal result & Scope\\
+\midrule
+\lean{Frame.sweep}, \lean{Frame.three\_times} &
+A path under distance and order tests\\[2pt]
+\lean{conflict}, \lean{sharp} &
+Exact order criterion for two distinct marks\\[2pt]
+\lean{Four.family} &
+Entire octagon family, including endpoint simplicity and absence of shared projection\\[2pt]
+\lean{Corner.ring\_iff}, \lean{Corner.ring\_path} &
+Metric fit for independent directions in fixed coordinates, plus a conditional path\\[2pt]
+\lean{Schedule.by\_blocks} &
+Switching by different common projections\\[2pt]
+\lean{RingDivision.reduce} &
+Reduction to two unresolved cases\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{What the programs check.}
+For rational input the implementations on pages 3, 6 and 7 use exact
+arithmetic. A single square root may enter the direction search. Comparisons in
+the resulting real quadratic field use signs and rational squares.
+The finite examples with 12, 16 and 30 edges were checked computationally.
+The Python programs, the counts over the sixteen choices and the conversion
+between arbitrary poses in that enumeration have not been formalized in Lean.
+See the accompanying README for commands and tests.
+
+\topic{What remains.}
+The proposed project reduction covers the case of a motion with both a metric
+fit and a valid order, allowing independent rigid placements of the endpoint
+drawings. Two hypotheses remain to be proved. The first concerns pairs
+without any such metric fit. The second concerns fits with a strict order reversal.
+The examples show why neither class may be omitted on grounds of impossibility.
+They also show why a failed sweep does not refute connectivity.
+No conclusion about disconnected components follows from a failed search.
+
+\topic{Sources and credit.}\par
+{\small
+[1] G. Aloupis, E. D. Demaine, V. Dujmovi\'c, J. Erickson, S. Langerman,
+H. Meijer, J. O'Rourke, M. Overmars, M. Soss, I. Streinu and G. Toussaint.
+\href{https://erikdemaine.org/papers/Flat2Flat_ISAAC2002/paper.pdf}{Flat-State Connectivity of Linkages under Dihedral Motions}.
+ISAAC 2002, LNCS 2518, pp. 369--380. See Table 1 and Section 5.
+The unit orthogonal result there has different hypotheses from the general question.
+
+[2] \href{https://lefttosolve.com/chemistry/p/fixed-angle-ring-nonacute-flat-connected}{Left to Solve, closed fixed-angle chains with nonacute angles}.
+The formal statement is credited to \texttt{@nlhoahiep}.
+The desk notes of \texttt{@brownjasonlee} supplied the motivating eight-edge pair.
+We are grateful for the earlier work there on small rings and common projections.
+}
+\end{document}
