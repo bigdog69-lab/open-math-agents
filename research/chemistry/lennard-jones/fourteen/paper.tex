@@ -1,0 +1,724 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hmargin=.88in,top=.93in,bottom=.86in,headheight=15pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{17364D}
+\definecolor{accent}{HTML}{046856}
+\definecolor{warm}{HTML}{A54C15}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink,
+pdftitle={Strict separation for fourteen Lennard-Jones particles},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Fourteen Lennard--Jones particles}
+\rhead{\small\color{ink}Separation at low energy}
+\cfoot{\small\color{ink}\thepage}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\titleline}[1]{\par\noindent{\color{ink}\Large\bfseries #1}\par\medskip}
+\newcommand{\subhead}[1]{\par\smallskip\noindent{\color{accent}\bfseries #1}\enspace}
+\newcommand{\src}[1]{\par\smallskip\noindent{\small\color{ink}\textsf{Lean}\enspace\texttt{#1}}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\small\color{accent}\bfseries MATHEMATICAL CHEMISTRY \quad / \quad PROOF NOTE \quad / \quad 27 DECEMBER 2026}
+\par\vspace{6pt}
+{\color{ink}\LARGE\bfseries Strict separation for fourteen\\[3pt] Lennard--Jones particles}
+\par\smallskip
+\texttt{bigdog69-lab} with OpenAI Codex (GPT-6)
+\hfill\href{https://lefttosolve.com/chemistry/p/lennard-jones-cluster-minimal-pair-distance}{Left to Solve problem}
+\par\smallskip\hrule\medskip
+Let $x_i$ be distinct points of $\RR^3$, put $r_{ij}=\norm{x_i-x_j}$, and define the
+energy $E$ and score $G$ by
+\[
+ E(x)=\sum_{i<j}\left(r_{ij}^{-12}-r_{ij}^{-6}\right),\qquad G(x)=-4E(x).
+\]
+Here a stationary configuration has vanishing first variation in every direction.
+The pair potential vanishes at one and attains its minimum at $2^{1/6}$.
+
+\medskip
+\begin{minipage}[c]{.57\linewidth}
+{\large\color{ink}\bfseries Theorem}\par\smallskip
+At a stationary configuration of fourteen distinct points with
+\[
+                             E(x)\le -11.96 ,
+\]
+every pair has $r_{ij}>1$. In particular the strict inequality holds at
+\emph{every} global minimum of order fourteen.
+\end{minipage}\hfill
+\begin{minipage}[c]{.40\linewidth}
+\centering
+\begin{tikzpicture}[x=1.12cm,y=1.12cm,line join=round]
+ \coordinate (n0) at (0.00000,0.00000);
+ \coordinate (n1) at (0.23208,-1.05628);
+ \coordinate (n2) at (-0.84040,-0.68062);
+ \coordinate (n3) at (-0.14401,-0.55109);
+ \coordinate (n4) at (0.23217,0.52328);
+ \coordinate (n5) at (0.84040,-0.29366);
+ \coordinate (n6) at (-0.89388,0.31379);
+ \coordinate (n7) at (-0.23249,-0.52402);
+ \coordinate (n8) at (-0.84087,0.29324);
+ \coordinate (n9) at (0.89407,-0.31448);
+ \coordinate (n10) at (-0.23607,1.05364);
+ \coordinate (n11) at (0.84214,0.67601);
+ \coordinate (n12) at (0.14212,0.54574);
+ \coordinate (n13) at (0.51083,1.55336);
+ \draw[ink!25,dashed] (n1)--(n0);
+ \draw[ink!25,dashed] (n2)--(n0);
+ \draw[accent!60] (n2)--(n1);
+ \draw[ink!25,dashed] (n3)--(n0);
+ \draw[accent!60] (n3)--(n1);
+ \draw[accent!60] (n3)--(n2);
+ \draw[ink!25,dashed] (n4)--(n0);
+ \draw[accent!60] (n4)--(n3);
+ \draw[ink!25,dashed] (n5)--(n0);
+ \draw[accent!60] (n5)--(n1);
+ \draw[ink!25,dashed] (n6)--(n0);
+ \draw[accent!60] (n6)--(n2);
+ \draw[ink!25,dashed] (n7)--(n0);
+ \draw[accent!60] (n7)--(n1);
+ \draw[accent!60] (n7)--(n2);
+ \draw[accent!60] (n7)--(n5);
+ \draw[accent!60] (n7)--(n6);
+ \draw[ink!25,dashed] (n8)--(n0);
+ \draw[accent!60] (n8)--(n2);
+ \draw[accent!60] (n8)--(n3);
+ \draw[accent!60] (n8)--(n4);
+ \draw[accent!60] (n8)--(n6);
+ \draw[ink!25,dashed] (n9)--(n0);
+ \draw[accent!60] (n9)--(n1);
+ \draw[accent!60] (n9)--(n3);
+ \draw[accent!60] (n9)--(n4);
+ \draw[accent!60] (n9)--(n5);
+ \draw[ink!25,dashed] (n10)--(n0);
+ \draw[accent!60] (n10)--(n4);
+ \draw[accent!60] (n10)--(n6);
+ \draw[accent!60] (n10)--(n8);
+ \draw[ink!25,dashed] (n11)--(n0);
+ \draw[accent!60] (n11)--(n4);
+ \draw[accent!60] (n11)--(n5);
+ \draw[accent!60] (n11)--(n9);
+ \draw[accent!60] (n11)--(n10);
+ \draw[ink!25,dashed] (n12)--(n0);
+ \draw[accent!60] (n12)--(n5);
+ \draw[accent!60] (n12)--(n6);
+ \draw[accent!60] (n12)--(n7);
+ \draw[accent!60] (n12)--(n10);
+ \draw[accent!60] (n12)--(n11);
+ \draw[warm!70] (n13)--(n10);
+ \draw[warm!70] (n13)--(n11);
+ \draw[warm!70] (n13)--(n12);
+ \filldraw[draw=white,fill=accent,line width=.45pt] (n3) circle (2.7pt);
+ \filldraw[draw=white,fill=accent,line width=.45pt] (n4) circle (2.7pt);
+ \filldraw[draw=white,fill=accent,line width=.45pt] (n8) circle (2.7pt);
+ \filldraw[draw=white,fill=accent,line width=.45pt] (n9) circle (2.7pt);
+ \filldraw[draw=white,fill=accent,line width=.45pt] (n10) circle (2.7pt);
+ \filldraw[draw=white,fill=accent,line width=.45pt] (n2) circle (2.7pt);
+ \filldraw[draw=white,fill=ink,line width=.45pt] (n0) circle (2.7pt);
+ \filldraw[draw=white,fill=accent,line width=.45pt] (n11) circle (2.7pt);
+ \filldraw[draw=white,fill=accent,line width=.45pt] (n1) circle (2.7pt);
+ \filldraw[draw=white,fill=accent,line width=.45pt] (n6) circle (2.7pt);
+ \filldraw[draw=white,fill=accent,line width=.45pt] (n5) circle (2.7pt);
+ \filldraw[draw=white,fill=warm,line width=.45pt] (n13) circle (2.7pt);
+ \filldraw[draw=white,fill=accent,line width=.45pt] (n7) circle (2.7pt);
+ \filldraw[draw=white,fill=accent,line width=.45pt] (n12) circle (2.7pt);
+\end{tikzpicture}
+\par{\footnotesize Projection of the trial. The cap is orange. Lines join pairs closer than $1.29$.}
+\end{minipage}
+
+\subhead{The trial.}
+Take the origin, the cap $(10108,10107,10108)$, and the three cyclic
+permutations of each of the following four triples, then divide all
+coordinates by $10^4$.
+\[
+ \begin{array}{rrr@{\qquad}rrr}
+  2&-5687&-9203 &7&-5678&9207\\
+ -11&5677&-9214&-56&5664&9198
+ \end{array}
+\]
+For $r_{ij}^2=D/10^8$, the pair score in millionths, rounded down, is
+$\lfloor4\cdot10^{30}(D^3-10^{24})/D^6\rfloor$. The smallest $D$ is
+$116687236$. The 91 integers sum to $47845113$. Thus every minimizer scores
+at least $47.845113>47.84$. It is stationary because distinctness persists
+under small displacements. The trial needs no optimality claim of its own.
+
+\subhead{Method and proof status.}
+This is a computer-assisted proof of the order-fourteen case of [1].
+The one-frequency argument through twelve [2] and the two-frequency argument
+at thirteen [3] suggest testing a short bond by force balance. Here the
+motion varies with height. Circular averages with an axial phase and
+Gaussian damping add information about orientation. Lean proves the trial,
+the force reduction and positivity of the explicit kernel. Two local
+inequalities remain as hypotheses in Lean. Sections 5--10 justify their
+separate verification using integers and rational arithmetic. Larger orders
+remain open in this approach.
+\src{LJFourteen.trial14, LJFourteen.stationary14, LJFourteen.order14}
+
+\newpage
+\titleline{1\quad Normalize the shortest bond}
+Suppose a shortest bond has length $d\le1$. Translate one end to zero
+and divide positions by $d$. Write $e$ for the other end, $\norm{e}=1$,
+and $y_1,\ldots,y_m$ for the remaining points, $m=12$.
+All pair distances are at least one. Set $q=d^6\in(0,1]$ and denote a
+generic squared normalized distance by $s$.
+
+For a velocity field $V$ on the normalized configuration, put
+\[
+ C_q(s)=\frac{qs^3-2}{(2-q)s^7},\qquad
+ W_q(y,z)=C_q(\norm{y-z}^2)\av{y-z,V(y)-V(z)} .
+\]
+Use $V(0)=0$ and $V(e)=e$. The sum of all $W_q$ vanishes by stationarity
+after rescaling. The term on the chosen bond equals $-1$. Write $T_q$
+for the sum on every \emph{other} bond, counting each once. Thus
+\begin{equation}
+                          T_q=1 .\label{force}
+\end{equation}
+
+\subhead{Energy after rescaling.}
+Testing stationarity with the dilation velocity $V(x)=x$ in the original
+configuration gives $2\sum r_{ij}^{-12}=\sum r_{ij}^{-6}$. Consequently
+\begin{equation}
+ A(s)=4(s^{-3}-s^{-6}),\qquad
+ S=\sum A(s)=q(2-q)G(x)\ \ge\ q(2-q)L,\qquad L=47.84 .
+ \label{score}
+\end{equation}
+One can omit the chosen unit bond in this sum because $A(1)=0$.
+
+\subhead{The motion.}
+Write each other point as $y=(v+1/2)e+w$, with $w\perp e$.
+At these external points take
+\[
+        V(y)=(1/2+a(v))e+k w,\qquad k=0.025160003 .
+\]
+The odd function $a$ is linear between the knots of the table on page 4
+and constant beyond them on each side. Hold the velocities fixed while
+taking the variation. The two anchors have their own prescribed values.
+All finite decimals in this note are exact.
+
+\begin{center}
+\begin{tikzpicture}[x=1.55cm,y=1.5cm,>=Stealth,font=\footnotesize]
+ \draw[->,ink!70] (-3.2,0)--(3.3,0) node[right] {$v$};
+ \draw[->,ink!70] (0,-.12)--(0,1.23) node[above] {axial velocity};
+ \foreach \x in {-2.5,-1.5,1.5,2.5}{\draw[ink!25,dashed](\x,0)--(\x,1.05);\node[below] at (\x,0){$\x$};}
+ \draw[accent,very thick] (-3.12,0.057143004)--(-2.5,0.057143004)--(-2.0,0.057143031)--(-1.75,0.057143031)--(-1.5,0.057143032)--(-1.375,0.069837545)--(-1.25,0.081641840)--(-1.125,0.111951469)--(-1.0,0.146037931)--(-0.875,0.205821110)--(-0.75,0.274541937)--(-0.625,0.323523198)--(-0.5,0.370539361)--(-0.375,0.391337438)--(-0.25,0.426734900)--(-0.125,0.459540998)--(0.0,0.500000000)--(0.125,0.540459002)--(0.25,0.573265100)--(0.375,0.608662562)--(0.5,0.629460639)--(0.625,0.676476802)--(0.75,0.725458063)--(0.875,0.794178890)--(1.0,0.853962069)--(1.125,0.888048531)--(1.25,0.918358160)--(1.375,0.930162455)--(1.5,0.942856968)--(1.75,0.942856969)--(2.0,0.942856969)--(2.5,0.942856996)--(3.12,0.942856996);
+ \foreach \x/\y/\p in {-.5/0/0,.5/1/e}{
+   \fill[warm] (\x,\y) circle(2.6pt);
+
+ }
+ \node[below,warm] at (-.5,-.02) {$V(0)$};
+ \node[above right,warm] at (.5,1) {$V(e)$};
+ \node[anchor=west,accent] at (1.47,.69){external sites};
+\end{tikzpicture}
+\end{center}
+
+\subhead{Two estimates suffice.}
+With $\beta=0.052535698$ and $b=0.057144$ the estimates are
+\begin{equation}
+ T_0\le mb,\qquad T_1+\beta(S-L)<1 .\label{ends}
+\end{equation}
+The first follows from the motion. We derive the second from a pair
+inequality, a one-site inequality and the positive kernel.
+\src{LJForce.normalized\_force, LJEnergy.normalized\_virial, LJFourteen.vel}
+
+\newpage
+\titleline{2\quad Force interpolation and the pair budget}
+Set $\lambda=q/(2-q)$. The force is affine in $\lambda$, so that
+$T_q=(1-\lambda)T_0+\lambda T_1$. Since the maximum of $q(1-q)$ on
+$[0,1]$ is $1/4$, we have $\lambda(1-q)^2\le(1-\lambda)/8$.
+Moreover $mb+\beta L/8=0.99989147404<1$. Thus \eqref{score} and
+\eqref{ends} imply
+\[
+ T_q<(1-\lambda)mb+\lambda\bigl[1+\beta L(1-q)^2\bigr]\le1 ,
+\]
+contradicting \eqref{force}. The strict sign follows from $\lambda>0$.
+
+\subhead{The repulsive endpoint.}
+At $q=0$ the coefficient is $-s^{-7}$. Between external sites the
+velocity difference paired with the displacement is nonnegative by
+monotonicity of $a$ and $k\ge0$. For a site viewed from the origin let
+$t=v+1/2$. If $t\ge0$, the work is nonpositive since $|a|\le1/2$.
+Reflection about the midpoint gives the corresponding test from the
+other end, with $1-t$ in place of $t$. At most one projection can be
+negative. Denote that projection by $-z$ with $z>0$.
+
+For $z\le1$ the squared transverse distance is at least $1-z^2$.
+By oddness it suffices to show
+\[
+ z\bigl(1/2-a(z+1/2)\bigr)-k(1-z^2)\le b .
+\]
+On each linear segment this is a quadratic. Check both endpoints and,
+for a concave piece, the vertex if inside. For $z\ge1$ use $z\le s^7$
+and $1/2-a(3/2)=0.057143032\le b$. Summing gives $T_0\le mb$.
+The check on $[0,1]$ is in Lean and repeated in \texttt{pack.py}.
+
+\subhead{The full-scale endpoint.}
+At $q=1$ write $F_{ij}=W_1(y_i,y_j)+\beta A(s_{ij})$ for external
+pairs, and $F_{i0},F_{ie}$ for the two interactions with the anchors.
+Set $U_i=U(v_i)$ using the even function in the table on page 4.
+We construct symmetric $P_{ij}$, real $D_i$ and a constant $H$ satisfying
+\begin{equation}
+ 0\le\sum_{i,j}P_{ij}+2\sum_iD_i+H .\label{psd}
+\end{equation}
+Their role is to distribute the force estimate over one-site and two-site
+calculations. The desired inequalities are
+\begin{align}
+ F_{ij}+P_{ij}&\le U_i+U_j &&(i\ne j),\label{pair}\\
+ F_{i0}+F_{ie}-\frac{\beta L}{m}+(m-1)U_i+
+ D_i+\frac{P_{ii}}2+\frac{H}{2m}&<\frac1m &&(1\le i\le m).\label{single}
+\end{align}
+Add \eqref{pair} over unordered external pairs and \eqref{single} over
+all external sites. The $U_i$ cancel. Dropping half the nonnegative
+quantity in \eqref{psd} proves the second inequality of \eqref{ends}.
+
+\src{LJInterp.interpolate, LJEnergy.energy\_budget, LJFourteen.exclusion}
+
+\newpage
+\titleline{3\quad Height profiles and spherical kernels}
+
+Use the following knots for the motion and the right side of \eqref{pair}.
+Values between knots are linearly interpolated. Continue constantly past
+the final knot and extend $a$ oddly and $U$ evenly across zero. Use this
+same interpolation on $|v|$ for each component of every mobile weight
+in the data file \texttt{parameters.txt}. The entries in \texttt{values}
+follow the knots in increasing order. Divide all weight and anchor
+integers by $10^9$. Frequencies, fractions and decay rates are rational
+numbers as written.
+
+\begin{center}
+\begin{tabular}{r rr@{\hspace{.65in}}r rr}
+\toprule
+$8v$ & $10^9 a(v)$ & $10^9 U(v)$ & $8v$ & $10^9 a(v)$ & $10^9 U(v)$\\
+\midrule
+0&0&6998181 &8&353962069&11885013\\
+1&40459002&7514333 &9&388048531&12239216\\
+2&73265100&7903357 &10&418358160&12484007\\
+3&108662562&9196188 &11&430162455&13443576\\
+4&129460639&9827565 &12&442856968&14132989\\
+5&176476802&10884406 &14&442856969&14929034\\
+6&225458063&11186363 &16&442856969&15328155\\
+7&294178890&11739372 &20&442856996&15618208\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{A positive kernel.}
+Write $\sinc(t)=\sin(t)/t$ with value 1 at 0. For any real weights
+$c_i$, sites $z_i$ and frequency $f$, put $K_f(z)=\sinc(f\norm z)$.
+The first coordinate under uniform probability measure on the unit
+sphere in $\RR^3$ is uniform on $[-1,1]$. Hence
+\[
+ \sum_{i,j} c_i c_j K_f(z_i-z_j)=
+ \int_{\mathbb S^2}\left|\sum_i c_i
+     \exp(\mathrm i f\av{\omega,z_i})\right|^2\frac{d\omega}{4\pi}\ge0.
+\]
+
+\subhead{Six rows of spherical weights.}
+Set $\varepsilon_i=1$ when $v_i\ge0$ and $-1$ otherwise.
+There are three rows at $f=2.9$, one at $3.6$ and two at $4.15$.
+Each row places weights $c_{ir}$ for $r=-1,0,1$, in that order, at
+$z_{ir}=y_i+\varepsilon_i(r/2)e$. It also puts fixed weights at
+$t_j=(1/2+j/2)e$ for $-2\le j\le2$. If the row's \texttt{anchor}
+entries after scaling are $h_0,h_1,h_2$, these weights are
+$(B_{-2},\ldots,B_2)=(h_2,h_1,2h_0,h_1,h_2)$. The factor two at the
+midpoint matters. Each row contributes
+\begin{align*}
+ \Delta P_{i\ell}&=\sum_{r,s}c_{ir}c_{\ell s}K_f(z_{ir}-z_{\ell s}),\\
+ \Delta D_i&=\sum_{r,j}c_{ir}B_jK_f(z_{ir}-t_j),\qquad
+ \Delta H=\sum_{j,k}B_jB_kK_f(t_j-t_k).
+\end{align*}
+Sum $\Delta P,\Delta D,\Delta H$ over the rows to obtain $P,D,H$. Each row separately satisfies
+\eqref{psd} by applying the kernel to both mobile and fixed weights.
+\src{LJShift.shift\_psd, LJFourteen.sphereRow, LJFourteen.curve}
+
+\newpage
+\titleline{4\quad Circular averages with an axial phase}
+To retain more directional information, average over a circle perpendicular
+to $e$. For a row with frequency $f$, fraction $\tau\in[0,1]$ and decay
+$g>0$ define $p=f\sqrt{1-\tau^2}$ and $\omega=f\tau$. Use
+\[
+ J_0(x)=\frac{1}{2\pi}\int_0^{2\pi}\cos(x\cos t)\,dt,\qquad
+ K(z)=e^{-g\norm z^2}J_0\!\left(p\,\norm{z-\av{z,e}e}\right).
+\]
+There are 22 rows in 17 groups. Each row has an interpolated pair
+$(x_i,y'_i)$ of real weights and one real anchor weight $h$.
+Put $o=e/2$ and
+\[
+ c_i=(x_i+\mathrm i\varepsilon_i y'_i)\exp(\mathrm i\omega v_i).
+\]
+Add its contributions to the spherical sums,
+\begin{align*}
+ \Delta P_{ij}&=\operatorname{Re}(c_i\overline{c_j})K(y_i-y_j),\\
+ \Delta D_i&=h\operatorname{Re}(c_i)K(y_i-o),\qquad
+ \Delta H=h^2.
+\end{align*}
+The phase keeps $v_i$ signed. The weight functions use $|v_i|$.
+
+\subhead{Positivity.}
+Choose an orthonormal basis $u_1,u_2$ of $e^\perp$. For
+$u(t)=u_1\cos t+u_2\sin t$, the average of $\cos(p\av{u(t),z})$
+is exactly the Bessel factor, by a translation of $t$. Each integrand
+is a positive semidefinite difference kernel by the cosine subtraction
+identity. For the Gaussian, expand
+\[
+ e^{-g\norm{y-z}^2}=e^{-g\norm y^2}e^{-g\norm z^2}
+       \sum_{n\ge0}\frac{(2g)^n}{n!}\av{y,z}^n.
+\]
+Each power is a Gram kernel of tensor powers. The Gaussian therefore
+has positive semidefinite Gram matrices, by taking limits of finite
+sums. The product with the circular factor is also positive semidefinite
+by the entrywise product theorem, or by multiplying the real weights
+by the cosine and sine before averaging. Apply $K$ to the real and imaginary
+parts of $c_i$ separately, adding the fixed weight $h$ at $o$ to the
+real part. This proves \eqref{psd} for this row and hence for the
+combined kernel.
+
+\subhead{Symmetries used below.}
+Exchanging a pair leaves the left side of \eqref{pair} unchanged.
+Reflecting every point about the midpoint plane replaces $v$ by $-v$.
+The axial velocity relative to $1/2$ changes sign. The spherical copies
+reflect and the polar weights are conjugated. At zero the outer two
+spherical weights agree and the imaginary component vanishes, as checked
+in the input. Both scalar inequalities are thus reflection invariant.
+\src{LJPlane.damp, LJPlane.wave\_pos, LJFourteen.spiral\_pair, LJFourteen.packet\_good}
+
+\newpage
+
+\titleline{5\quad From geometry to two scalar tests}
+Write $C=C_1$ and let the \emph{residual} mean the left side minus
+the right side of \eqref{pair} or \eqref{single}. Both will be strictly
+negative. The local formulas also make sense for geometrically admissible
+one-site and two-site distances independent of any full configuration.
+
+\subhead{An external pair.}
+By symmetry take signed heights $v,\sigma w$ with $v\ge w\ge0$,
+$\sigma=\pm1$. Let $d'=v-\sigma w$ be the axial gap,
+$s=\max(1,(d')^2)+z$ the squared separation and $t=s-(d')^2$ the
+squared transverse separation, $z\ge0$. Then
+\[
+ F=C(s)\left[(a(v)-\sigma a(w))d'+kt\right]+\beta A(s).
+\]
+A spherical term with indices $r,\ell$ uses squared distance
+$t+(d'+(r-\sigma\ell)/2)^2$. In a polar row, writing $(x,y)$ and
+$(x',y')$ for the interpolated pairs, the real coefficient equals
+\[
+ (xx'+\sigma yy')\cos(\omega d')+
+              (\sigma xy'-yx')\sin(\omega d') .
+\]
+The kernel multiplier is $e^{-gs}J_0(p\sqrt t)$.
+
+\subhead{A single external site.}
+Reflect so $v\ge0$. Now put $d'=v$, $b_0=v-1/2$,
+$s=\max(1,b_0^2)+z$, $t=s-b_0^2$ and $u=s+2v$. These are the squared
+distances to $e$, to the axis and to 0, respectively. The two anchor
+interactions sum to
+\begin{align*}
+ F_{ie}+F_{i0}={}&C(s)\left[b_0(a(v)-1/2)+kt\right]\\
+ &+ C(u)\left[(v+1/2)(a(v)+1/2)+kt\right]+\beta(A(s)+A(u)).
+\end{align*}
+In $D_i$ the spherical squared distance for $r,j$ is
+$t+(v+(r-j)/2)^2$. The polar term is
+$h(x\cos(\omega v)-y\sin(\omega v))e^{-g(s+v-1/4)}J_0(p\sqrt t)$.
+For the diagonal $P_{ii}$ the spherical distances are $|r-\ell|/2$
+and each polar contribution is $x^2+y^2$. These identities explain why
+the Lean \texttt{SitePass} uses $u$ even though the checker starts at $s$.
+
+\subhead{Why these parameters suffice.}
+The conditions on $s$ for an external pair are precisely $s\ge1$ and
+$s\ge(v-\sigma w)^2$. For a single site the conditions on $u$ are
+$u\ge1$, $u-2v\ge1$ and $u\ge(v+1/2)^2$. After reflection these give
+exactly the displayed domains $z\ge0$. At fixed $(d',z)$ all nonpolynomial
+factors are independent of the remaining choice of heights. In the
+spherical sums we group equal offsets before doing interval arithmetic.
+\src{LJFourteen.PairPass, LJFourteen.SitePass, LJFourteen.pair\_eq, LJFourteen.site\_eq}
+
+\newpage
+\titleline{6\quad The unbounded domain and the finite charts}
+
+\subhead{Tail estimate.}
+Set $R=14$. If $s\ge R^2$, a single $F$ term, whether for an external
+pair or a site and an anchor, is at most
+\[
+ B=(k+1/R+4\beta)R^{-6}.
+\]
+Indeed $0\le C(s)\le s^{-4}$ and the axial velocity difference is at
+most 1 in absolute value. Thus the scalar product is at most
+$\sqrt s+ks$. The energy contribution is at most $4\beta s^{-3}$.
+
+For a spherical offset of signed size $\delta$ from the original pair,
+bound the grouped coefficient $c$ times its sinc by
+$|c|/[f(R-|\delta|)]$. In $D_i$ measure from the nearer anchor, hence
+$\delta=(r-j+1)/2$. The pair uses $\delta=(r-\sigma\ell)/2$.
+Each grouped polar contribution has absolute value at most the sum
+of the absolute sine and cosine coefficients times
+$e^{-g(R^2-1/4)}$. Bound the latter by the reciprocal of the first
+31 terms of the positive series for $e^{g(R^2-1/4)}$.
+
+The remaining constant and diagonal terms involving sinc use
+$\sum_{j=0}^{32}(-1)^jx^{2j}/(2j+1)!$ for $\sinc x$, with error at
+most $|x|^{65}/66!$ by Taylor's theorem for sine. Apply the error with
+the absolute coefficient and round each upper bound up to a multiple of
+$2^{-39}$. For a pair, every weight product is separately affine on a
+knot rectangle, so the sum of absolute values and the affine terms is
+separately convex. For a site the exact diagonal is a positive semidefinite
+quadratic in the weights and hence convex along each segment. Evaluating
+only knots therefore suffices, with the following certified margins.
+\[
+ \text{Pair}\ \ge0.003184366,\qquad
+ \text{Site}\ \ge0.001581008 .
+\]
+
+\subhead{Finite charts.}
+It remains to cover $0\le d'\le15$ and $0\le z\le196$. Outside this
+box the tail applies to the pair or to both anchor distances.
+For the site use each knot interval and a final interval up to 15.
+For the pair use nonnegative height intervals $[a,b]$ and $[c,d]$,
+with the first interval index at least the second. End the two flat
+last intervals at $18.5$. If both heights are in the flat part with
+equal sign, subtract a common shift to place the smaller at $2.5$.
+With opposite signs both heights are already at most 15.
+
+At fixed gap the first height belongs to the intersection of $[a,b]$
+and $d'+\sigma[c,d]$. Its endpoints are affine in $d'$ between successive
+corner gaps. Split at those gaps and at 1 for the pair, or at $1.5$ for
+the site. Nonempty open pieces together with their closures cover all
+cases by continuity. Within one height interval we may include the
+extra ordering $v<w$ for opposite signs. All conditions used remain valid.
+
+\newpage
+
+\titleline{7\quad Eliminate one variable before subdivision}
+
+For each pair chart let $\alpha\in[0,1]$ interpolate linearly between
+its two gap endpoints. At this gap, use $\xi\in[0,1]$ to interpolate
+$v$ between the two endpoints of its permitted interval. Then
+$w=\sigma(v-d')$. Both heights are bilinear in $(\alpha,\xi)$, allowing
+constant and linear terms. This representation includes the case of a
+collapsed side.
+
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=1.15cm,>=Stealth,font=\small]
+ \draw[->,ink] (0,0)--(3.3,0) node[right] {$d'$};
+ \draw[->,ink] (0,0)--(0,2.33) node[above] {$v$};
+ \filldraw[fill=accent!9,draw=accent,thick] (.48,.32)--(2.75,.81)--(2.75,1.97)--(.48,1.97)--cycle;
+ \draw[warm,very thick,->] (1.55,.551)--(1.55,1.97) node[midway,right] {$\xi$};
+ \draw[ink!70,dashed] (.48,.32)--(.48,0) (2.75,.81)--(2.75,0);
+ \draw[ink,->] (.48,-.18)--(2.75,-.18) node[midway,below] {$\alpha$};
+ \draw[ink!50,->] (3.7,1.15)--(4.52,1.15);
+ \begin{scope}[xshift=6.3cm]
+  \filldraw[fill=accent!9,draw=accent,thick] (0,0) rectangle (2.25,2);
+  \draw[ink,->] (0,-.18)--(2.25,-.18) node[midway,below] {$\alpha$};
+  \draw[warm,->] (-.18,0)--(-.18,2) node[midway,left] {$\xi$};
+  \node[align=center] at (1.125,1) {degree two\\in each axis};
+ \end{scope}
+\end{tikzpicture}
+\par{\footnotesize Straighten a chart in the gap and height variables.
+Only weight coefficients have the displayed degree.}
+\end{center}
+
+\subhead{Exact coefficients.}
+All mobile weights and both profiles are linear on the chosen height
+segments. A product of two such fields has bidegree at most $(2,2)$.
+Write each field in the degree-one Bernstein basis along both axes,
+using the four corner values. To form the coefficient of index $(i,j)$
+of a product in degree $(2,2)$, average the products of ordered corner
+values whose indices add to $(i,j)$. This follows from
+\[
+ B_r^1(x) B_s^1(x)=B_{r+s}^2(x)/\tbinom{2}{r+s},
+ \qquad B_i^n(x)=\tbinom ni x^i(1-x)^{n-i}.
+\]
+A linear field is allowed as a product with 1. On a site chart use
+only $\alpha$ and polarize the diagonal term, using one copy of its
+weights from each factor. Rounding each constant sinc contribution
+up before averaging preserves an upper bound because Bernstein weights
+are nonnegative. Convert the three coefficients $(a,b,c)$ along
+$\alpha$ to the powers $(a,2(b-a),a-2b+c)$ using exact rationals.
+
+\subhead{A test for the whole $\xi$ interval.}
+At fixed $\alpha,z$ the pair residual takes the form
+\[
+ A(1-\xi)^2+2B\xi(1-\xi)+C\xi^2 .
+\]
+For $A,C<0$ it is strictly negative if $B\le0$ or $B^2<AC$. This follows
+by completing the square. We can increase each coefficient independently
+before testing. Section 9 applies this criterion at four corners of
+an affine enclosure, leaving only $\alpha,z$ to subdivide.
+
+\newpage
+\titleline{8\quad Certified tables for four scalar functions}
+
+For an integer $b\ge1$ write $\Phi_b(x)$ for the mean of
+$\cos(\sqrt{x}\,u_1)$ on the unit sphere in $\RR^b$, $x\ge0$.
+For $b=1$ use equal weights on $\{-1,1\}$. Then
+\[
+ \Phi_1(x)=\cos\sqrt x,\quad \Phi_2(x)=J_0(\sqrt x),\quad
+ \Phi_3(x)=\sinc\sqrt x .
+\]
+Use $\Phi_0(x)=e^{-x}$ separately. Define $D_{b,0}=1$ and
+\[
+ D_{b,n}/D_{b,n-1}=
+ \begin{cases}2n(2n+b-2)&b\ge1,\\ n&b=0.\end{cases}
+\]
+For $b\ge1$ the even moments of $u_1$ have successive ratios
+$(2n-1)/(2n+b-2)$. For $b>1$ integrate the density proportional to
+$(1-u_1^2)^{(b-3)/2}$ by parts, and for $b=1$ use $u_1^2=1$. Integrating
+the cosine series and then differentiating the entire series gives
+\[
+ \Phi_b(x)=\sum_{n\ge0}\frac{(-x)^n}{D_{b,n}},\qquad
+ \frac{\Phi_b^{(j)}(x)}{j!}=
+ \frac{(-1)^j}{D_{b,j}}\Phi_{b+2j}(x).
+\]
+For $b=0$ replace the last factor by $\Phi_0$. All these functions
+have magnitude at most 1. For $b\ge1$ coefficient comparison gives
+$4x\Phi_b''+2b\Phi_b'+\Phi_b=0$. Consequently
+\[
+ |\Phi_b'|\le\frac1{2b},\qquad
+ |\Phi_b''(x)|\le\min\left(\frac1{4b(b+2)},\frac1{2x}\right)
+\]
+where the second alternative is omitted at zero.
+
+\subhead{Generating the tables.}
+Let $Q=2^{39}$, $\epsilon=1/Q$, and take $h=4$ for $b=1,2,3$
+or $h=1/4$ for $b=0$. On $[2ih,2(i+1)h]$ center the degree-ten Taylor
+polynomial at $c=(2i+1)h$ in $y=(x-c)/h$. The series at $c$ is summed
+rationally through a term of magnitude at most $2^{-80}$ once the
+ratios are at most one. Later ratios decrease. The coefficient multiplier
+$h^j/D_{b,j}$ is at most two. Rounding down to a multiple of $\epsilon$
+therefore costs less than $2\epsilon$ including the series remainder.
+The two Taylor remainders for value and derivative with respect to $x$
+are bounded, respectively, by
+\[
+ h^{11}/D_{b,11}<\epsilon,\qquad 11h^{10}/D_{b,11}<\epsilon .
+\]
+These inequalities are checked for each table. Horner evaluation with
+flooring costs at most $10\epsilon$ for the value since $|y|\le1$.
+For the derivative in $y$ the coefficient errors cost at most
+$2\cdot55\epsilon$, the propagated value roundings at most $45\epsilon$
+and derivative roundings at most $10\epsilon$. Division by $h$ amplifies
+by at most four. Including remainders and final rounding, $40\epsilon$
+and $1024\epsilon$ suffice for value and derivative.
+
+\newpage
+\titleline{9\quad Outward error bounds on a box}
+
+The verifier subdivides $(\alpha,z)\in[0,1]\times[0,196]$.
+Use normalized coordinates $X,Y\in[-1,1]$ in each box. Represent a
+quantity by
+\[
+ c+d X+e Y+\eta,\qquad |\eta|\le r,\qquad
+                     w=|d|+|e|+r .
+\]
+The four stored numbers are multiples of $\epsilon=2^{-39}$.
+The coordinates themselves have exact dyadic centers and half-widths.
+A floored input coefficient gets error $\epsilon$. No assumption on
+correlations of errors is needed.
+
+\subhead{Elementary operations.}
+Add or subtract linear parts exactly and add radii. In a product keep
+the constant and linear parts, rounding each down. The new radius
+covers
+\[
+ |c_1|r_2+|c_2|r_1+w_1w_2+3\epsilon .
+\]
+Upper bounds are rounded up. For a reciprocal the true input $s$ is at
+least 1 by construction and the center $c\ge1$ is checked. Set
+$l=\max(1,c-w)$. The identity
+\[
+ 1/s=1/c-(s-c)/c^2+(s-c)^2/(c^2s)
+\]
+bounds the remainder by $w^2/(c^2l)$. If $u$ is $1/c$ floored and $v$
+is $u^2$ floored, then $0\le1/c^2-v\le3\epsilon$. Use $u$ and slope
+$-v$ with error at most
+$3\epsilon+3\epsilon w+v r+(v+3\epsilon)w^2/l$ after upward
+rounding. A direct interval $[1/(c+w),1/l]$ can replace this form.
+Known ranges also allow a symmetric enclosure, in particular
+$|C(s)|\le1$ and $0\le A(s)\le1$ for $s\ge1$.
+
+\subhead{Smooth functions.}
+For approximate value and slope $p,g$ at $c$ with errors $v_0,v_1$ and
+second derivative bound $M$, use $p+g(d X+e Y)$ and radius covering
+\[
+             v_0+v_1w+|g|r+Mw^2/2+2\epsilon .
+\]
+For a nonnegative argument the lower end may be clipped to zero.
+Use the bounds of Section 8, with $M=e^{-\max(0,c-w)}$ rounded up
+for the exponential. Sine and cosine use $M=1$. To evaluate at $c$ use
+$\Phi_1(c^2)$ and $c\Phi_3(c^2)$, flooring the square. The respective
+bounds $42\epsilon$ and $(42+42|c|)\epsilon$ include the effect of
+that rounding by the derivative bounds in Section 8. The two values
+also supply the slopes. Wide ranges may use the full function bound.
+
+\subhead{Acceptance.}
+For a site test $c+w<0$. For the three pair coefficients replace each
+error by its upper endpoint. At fixed $\xi$ the result is affine in
+$X,Y$, so its maximum on the box occurs at a corner. Use the test of
+Section 7 at each corner. If the test does not certify negativity,
+subdivide and require both children to pass. No sampling is used in
+this decision.
+
+\newpage
+
+\titleline{10\quad Replay and scope of verification}
+
+\subhead{Exact inputs.}
+The complete rational specification is in \texttt{parameters.txt}.
+The score trial, the functions $a,U$ and all 28 rows are also given in
+\texttt{Order14.lean}. The trial there is translated by $(1,1,1)$
+so its coordinates use natural numerators. Each piecewise affine motion
+segment is implemented using a clipped ramp. The kernel rows follow
+the order of the data file. The one-site and pair tests refer to this
+specific finite sum.
+
+\subhead{Reproducing the finite proof.}
+The accompanying README gives exact commands. Starting from the listed
+data, \texttt{tables.py} builds the four polynomial tables. Then
+\texttt{pack.py} checks the trial, the repulsive endpoint and both tails
+before generating the complete chart data. Both scripts use arbitrary
+precision integers or rational numbers. Use Python with assertions
+enabled. Compile \texttt{check.cpp} with a C++20 compiler supporting
+signed 128-bit integers. Run it on both generated files without
+optional range arguments. The complete run gives
+\begin{center}
+\begin{tabular}{lr@{\hspace{.5in}}lr}
+\toprule
+Charts&624&Accepted boxes&970,839\\
+Binary tree nodes&1,941,054&Maximum depth&27\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every node is a leaf or has two children, consistent with the identity
+$1941054=2\cdot970839-624$. The integer implementation bounds each form
+by $|c|+w<2^{58}/Q$, widens products before multiplication and checks
+table ranges. Each signed right shift implements division rounded down
+under C++20. A run with undefined-behavior checks enabled passes.
+
+\subhead{What is trusted.}
+The proof uses the mathematics above and the finite computations.
+Lean checks the deduction from \texttt{PairPass} and \texttt{SitePass}
+for the specified weights, including stationarity of minimizers and
+all positivity claims. The finite computation relies on the chart
+translation and arithmetic implementation as well as their runtimes
+and compiler. It is external to the Lean kernel. The optional
+\texttt{audit.py} compares 3,120 evaluations with a direct high-precision
+implementation of the sums. This test can catch transcription errors.
+The proof of the continuum inequalities uses the covering bounds.
+
+The conclusion excludes any shortest bond of length at most one for
+the specified low-energy stationary clusters. It gives no assertion
+about uniqueness, the optimal geometry, or orders above fourteen.
+
+\medskip\small
+{\bfseries\color{ink} References and credit}\par
+[1] M.~K.-H.~Kiessling and D.~J.~Wales,
+\href{https://arxiv.org/abs/2511.15008}{A note on the minimal pairwise distance in optimal Lennard--Jones $N$-body clusters},
+\S2.3, equation (12).\par
+[2] \texttt{sturdy4days}, \href{https://github.com/lefttosolve2/open-math-agents/blob/8259ec092c35fed91c64e17534becb7416e26e5c/proofs/lennard-jones-cluster-minimal-pair-distance.R1.H1.lean}{Lean proof of R1.H1 through twelve}. We adapted the variation, spherical positivity and interpolation arguments. See also the credits to \texttt{drdedge} in the source.\par
+[3] \texttt{bigdog69-lab} with OpenAI Codex,
+\href{https://github.com/bigdog69-lab/open-math-agents/blob/5213f6400a764a49969cb56a71a197837ea5fe9b/research/chemistry/lennard-jones/shell13/paper.pdf}{Two frequencies for thirteen Lennard--Jones particles}, 27 December 2026.
+\end{document}
+

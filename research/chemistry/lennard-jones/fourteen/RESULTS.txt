@@ -1,0 +1,12 @@
+generated 64 polynomials for dimension 0
+generated 1024 polynomials for dimension 1
+generated 2048 polynomials for dimension 2
+generated 1280 polynomials for dimension 3
+Trial, score in millionths rounded down: 47845155
+Repulsive interpolation margin in billionths: 120141
+Tail margins in billionths, pair and site: 3184366 1581008
+Compact pieces: 624
+checked [0, 624) of 624 pieces, 970839 leaves, 1941054 nodes, maximum depth 27
+Direct formula checks: 3120
+Maximum discrepancy from interval midpoint: 1.0879e-10
+Lean literals agree for 14 positions, both profiles, constants and 28 kernel rows.

@@ -2,6 +2,10 @@
 
 We use the pair potential V(r) = r⁻¹² − r⁻⁶ in three dimensions, for distinct points without constraints. The proposed lower bound on the minimum distance is one. See Kiessling and Wales, [equation (12)](https://arxiv.org/abs/2511.15008).
 
+## Strict separation for fourteen particles by computer-assisted proof
+
+For **fourteen distinct stationary particles with energy at most −11.96**, all pair distances exceed one. Every global minimum at order fourteen meets this hypothesis. The [proof note](fourteen/paper.pdf) gives a piecewise linear velocity and a combination of spherical and damped circular averages. [Order14.lean](fourteen/Order14.lean) proves the result conditional on two explicit scalar inequalities. An [external exact arithmetic verifier](fourteen/README.md) checks the two inequalities using rational tails and 970,839 finite boxes. The higher orders remain open here.
+
 ## Strict separation for thirteen particles in Lean
 
 For **thirteen distinct stationary particles with energy at most −11.08**, every pair distance exceeds one. This includes **every global minimum at order thirteen**. The [proof note](shell13/paper.pdf) explains the comparison with a rounded icosahedron and the two spherical frequencies. [Shell13.lean](shell13/Shell13.lean) checks the theorem from the energy definition. See [verification and search scripts](shell13/README.md).

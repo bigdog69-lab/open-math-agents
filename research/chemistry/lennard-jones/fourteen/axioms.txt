@@ -1,0 +1,5 @@
+'LJFourteen.trial14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJFourteen.packet_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJFourteen.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJFourteen.stationary14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LJFourteen.order14' depends on axioms: [propext, Classical.choice, Quot.sound]
