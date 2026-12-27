@@ -2,6 +2,12 @@
 
 We use the pair potential V(r) = r⁻¹² − r⁻⁶ in three dimensions, for distinct points without constraints. The proposed lower bound on the minimum distance is one. See Kiessling and Wales, [equation (12)](https://arxiv.org/abs/2511.15008).
 
+## Strict separation for thirteen particles in Lean
+
+For **thirteen distinct stationary particles with energy at most −11.08**, every pair distance exceeds one. This includes **every global minimum at order thirteen**. The [proof note](shell13/paper.pdf) explains the comparison with a rounded icosahedron and the two spherical frequencies. [Shell13.lean](shell13/Shell13.lean) checks the theorem from the energy definition. See [verification and search scripts](shell13/README.md).
+
+This extends the [project proof through twelve by sturdy4days](https://github.com/lefttosolve2/open-math-agents/blob/8259ec092c35fed91c64e17534becb7416e26e5c/proofs/lennard-jones-cluster-minimal-pair-distance.R1.H1.lean). The all-size problem remains open here.
+
 ## Complete Lean proof through eight
 
 For any **stationary** cluster with 2 ≤ N ≤ 8 every pair distance exceeds one. The [five-page note](axial-eight/paper.pdf) explains how ten rational checks suffice. The [standalone proof](axial-eight/README.md) includes the first variation, continuous inequalities and finite table. See also the [three project files](../formal/lj-eight-batch/README.md).

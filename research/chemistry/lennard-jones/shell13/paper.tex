@@ -1,0 +1,454 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hmargin=.88in,top=.93in,bottom=.86in,headheight=15pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{17364D}
+\definecolor{accent}{HTML}{046856}
+\definecolor{warm}{HTML}{A54C15}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink,
+pdftitle={Two frequencies for thirteen Lennard-Jones particles},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Thirteen Lennard--Jones particles}
+\rhead{\small\color{ink}Separation at low energy}
+\cfoot{\small\color{ink}\thepage}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\titleline}[1]{\par\noindent{\color{ink}\Large\bfseries #1}\par\medskip}
+\newcommand{\subhead}[1]{\par\smallskip\noindent{\color{accent}\bfseries #1}\enspace}
+\newcommand{\src}[1]{\par\smallskip\noindent{\small\color{ink}\textsf{Lean}\enspace\texttt{#1}}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\small\color{accent}\bfseries MATHEMATICAL CHEMISTRY \quad / \quad PROOF NOTE \quad / \quad 27 DECEMBER 2026}
+\par\vspace{6pt}
+{\color{ink}\LARGE\bfseries Two frequencies for thirteen\\[3pt] Lennard--Jones particles}
+\par\smallskip
+\texttt{bigdog69-lab} with OpenAI Codex (GPT-6)
+\hfill\href{https://lefttosolve.com/chemistry/p/lennard-jones-cluster-minimal-pair-distance}{Left to Solve problem}
+\par\smallskip\hrule\medskip
+For distinct points $x_i$ in $\RR^3$, write $r_{ij}=\norm{x_i-x_j}$ and
+\[
+ E(x)=\sum_{i<j}\bigl(r_{ij}^{-12}-r_{ij}^{-6}\bigr),\qquad G(x)=-4E(x).
+\]
+Stationarity means that the first derivative of $E$ vanishes for every choice of
+velocities. We call $G$ the score. A pair at distance $2^{1/6}$ scores one.
+
+\medskip
+\noindent\begin{minipage}[c]{.59\linewidth}
+{\large\color{ink}\bfseries Theorem}\par\smallskip
+For thirteen distinct particles at a stationary configuration with
+\[
+                       E(x)\le -11.08 ,
+\]
+every pair satisfies $r_{ij}>1$. In particular, this holds at \emph{every}
+global minimum for thirteen particles.
+\end{minipage}\hfill
+\begin{minipage}[c]{.37\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.15,line join=round]
+ \foreach \i in {0,...,4}{
+    \coordinate (t\i) at ({90+72*\i}:1.36);
+    \coordinate (b\i) at ({126+72*\i}:1.36);
+ }
+ \foreach \i/\j in {0/1,1/2,2/3,3/4,4/0}{
+    \draw[ink!35,dashed] (b\i)--(b\j) (b\i)--(0,0);
+    \draw[accent!70,line width=.7pt] (t\i)--(b\i)--(t\j);
+ }
+ \foreach \i/\j in {0/1,1/2,2/3,3/4,4/0}{
+    \draw[ink,line width=.8pt] (t\i)--(t\j) (t\i)--(0,0);
+    \filldraw[accent] (b\i) circle (2.1pt);
+    \filldraw[ink] (t\i) circle (2.1pt);
+ }
+ \filldraw[white,draw=ink] (0,0) circle (4pt);
+ \filldraw[warm] (0,0) circle (2.3pt);
+\end{tikzpicture}
+\par{\footnotesize Icosahedral trial viewed along a fivefold axis. Two poles project onto the centre.}
+\end{minipage}
+
+\subhead{Why the hypothesis holds.}
+Take the origin and the cyclic permutations of
+$(0,\pm5688,\pm9203)/10000$, with independent signs. These rational
+coordinates approximate a regular shell. For squared distance $D/10^8$
+the lower bound on $10^6$ times the pair score is
+\[
+       \left\lfloor 4\cdot10^{30}\frac{D^3-10^{24}}{D^6}\right\rfloor .
+\]
+The minimum $D$ is $117048553$. The 78 integers sum to $44326752$.
+Thus any optimal configuration scores at least $44.326752>44.32$. It is
+stationary since a sufficiently small displacement preserves distinctness.
+This comparison needs no classification of the global minimizers.
+
+\subhead{Scope.}
+This settles the first order beyond the Lean proof through twelve by
+\texttt{sturdy4days} [2]. We adapt that proof's axial motion, positive
+kernel and rectangle argument. The new certificate uses two frequencies
+and independent weights. Our earlier computer-assisted result [3] covers
+all stationary configurations through thirteen. The present theorem gives
+a complete Lean verification at the stated energy. Orders $N\ge14$ remain
+outside this argument.
+
+\src{LJTrials.trial13, LJFixed.thirteen, LJFixed.optimal\_thirteen}
+
+\newpage
+\titleline{1\quad Normalize the shortest bond}
+Suppose a shortest bond has length $d\le1$. Translate one end to zero
+and divide positions by $d$. Write $e$ for the other end, $\norm{e}=1$,
+and $y_1,\ldots,y_m$ for the remaining points, $m=11$.
+All pair distances are at least one. Set $q=d^6\in(0,1]$ and denote a
+generic squared normalized distance by $s$.
+
+For a velocity field $V$ on the normalized configuration, put
+\[
+ C_q(s)=\frac{qs^3-2}{(2-q)s^7},\qquad
+ W_q(y,z)=C_q(\norm{y-z}^2)\av{y-z,V(y)-V(z)} .
+\]
+Use $V(0)=0$ and $V(e)=e$. The sum of all $W_q$ vanishes by stationarity
+after rescaling. The term on the chosen bond equals $-1$. Write $T_q$
+for the sum on every \emph{other} bond, counting each once. Thus
+\begin{equation}
+                          T_q=1 .\label{force}
+\end{equation}
+
+\subhead{Energy after rescaling.}
+Testing stationarity with the dilation velocity $V(x)=x$ in the original
+configuration gives $2\sum r_{ij}^{-12}=\sum r_{ij}^{-6}$. Consequently
+\begin{equation}
+ A(s)=4(s^{-3}-s^{-6}),\qquad
+ S=\sum A(s)=q(2-q)G(x)\ \ge\ q(2-q)L,\qquad L=44.32 .
+ \label{score}
+\end{equation}
+One can omit the chosen unit bond in this sum because $A(1)=0$.
+
+\subhead{The motion.}
+Write each other point as $y=(v+1/2)e+w$, with $w\perp e$.
+Take $\clip(v)=\max(-3/2,\min(3/2,v))$. The remaining velocities are
+\[
+ V(y)=\bigl(1/2+a\clip(v)\bigr)e+k w,\qquad
+                 a=0.313641,\quad k=0.052376 .
+\]
+All decimals in this note are exact. The velocity stays fixed during the
+first variation. It need agree with this formula only at the external sites.
+
+\begin{center}
+\begin{tikzpicture}[x=1.74cm,y=1.43cm,>=Stealth,font=\footnotesize]
+ \draw[->,ink!65] (-2.4,0)--(2.55,0) node[right] {$v$};
+ \draw[->,ink!65] (0,-.15)--(0,1.27) node[above] {axial velocity};
+ \foreach \x in {-1.5,1.5}{\draw[ink!30,dashed](\x,0)--(\x,1.05);\node[below] at (\x,0){$\x$};}
+ \draw[accent,very thick] (-2.28,.0295385)--(-1.5,.0295385)--(1.5,.9704615)--(2.28,.9704615);
+ \foreach \x/\y/\p in {-.5/0/0,.5/1/e}{
+   \fill[warm] (\x,\y) circle(2.5pt);
+   \node[above left,warm] at (\x,\y){$V(\p)$};
+ }
+ \node[anchor=west,accent] at (1.62,.7){other sites};
+\end{tikzpicture}
+\end{center}
+
+\subhead{Two estimates suffice.}
+For $\beta=0.060714$ and $b=0.060320$, we will prove
+\begin{equation}
+               T_0\le mb,\qquad T_1+\beta(S-L)<1 .\label{ends}
+\end{equation}
+The first uses only the motion. The second exploits the energy comparison
+and positive semidefinite kernels in three dimensions.
+\src{LJForce.normalized\_force, LJEnergy.normalized\_virial, LJInterp.velocity}
+
+
+\newpage
+\titleline{2\quad Force interpolation and the pair budget}
+Set $\lambda=q/(2-q)$. The force is affine in $\lambda$, so that
+$T_q=(1-\lambda)T_0+\lambda T_1$. Since the maximum of $q(1-q)$ on
+$[0,1]$ is $1/4$, we have $\lambda(1-q)^2\le(1-\lambda)/8$.
+Moreover $mb+\beta L/8=0.99987556<1$. Thus \eqref{score} and
+\eqref{ends} imply
+\[
+ T_q<(1-\lambda)mb+\lambda\bigl[1+\beta L(1-q)^2\bigr]\le1 ,
+\]
+contradicting \eqref{force}. The strict sign follows from $\lambda>0$.
+
+\subhead{The repulsive endpoint.}
+At $q=0$, $C_0(s)=-s^{-7}$. The inner product in $W_0$ for two
+external sites is nonnegative by monotonicity of $\clip$ and $k\ge0$.
+For a site viewed from the origin, let $t=v+1/2$. If $t\ge0$ the
+interaction contributes at most zero since $a\le1/3$. Reflection about
+the midpoint gives the same test from the other end. At most one of
+these projections can be negative. Write it as $-z$, $z>0$.
+
+If $z\le1$, the numerator after multiplying by $s^7$ is at most
+\[
+ z\bigl(1/2-a(z+1/2)\bigr)-k(1-z^2)\le b.
+\]
+For the second inequality, complete the square using
+$(1-a)^2\le16(a-k)(k+b)$ and $k<a$. If $z\ge1$ use
+$z\le s^7$ and $1/2-3a/2\le b$. Summing proves $T_0\le mb$.
+
+\subhead{The full-scale endpoint.}
+At $q=1$ write $F_{ij}=W_1(y_i,y_j)+\beta A(s_{ij})$ for external
+pairs and use $F_{i0},F_{ie}$ for the two interactions with the anchors.
+Define $g_i=\min(3/2,|v_i|)$ and
+\[
+ U_i=0.012190+0.003105\,g_i.
+\]
+We construct symmetric $P_{ij}$, real $D_i$ and a constant $H$ satisfying
+\begin{equation}
+ 0\le\sum_{i,j}P_{ij}+2\sum_iD_i+H .\label{psd}
+\end{equation}
+Their role is to distribute the force estimate over one-site and two-site
+calculations. The desired inequalities are
+\begin{align}
+ F_{ij}+P_{ij}&\le U_i+U_j &&(i\ne j),\label{pair}\\
+ F_{i0}+F_{ie}-\frac{\beta L}{m}+(m-1)U_i+
+ D_i+\frac{P_{ii}}2+\frac{H}{2m}&<\frac1m &&(1\le i\le m).\label{single}
+\end{align}
+Add \eqref{pair} over unordered external pairs and \eqref{single} over
+all external sites. The $U_i$ cancel. Dropping half the nonnegative
+quantity in \eqref{psd} proves the second inequality of \eqref{ends}.
+
+\src{LJInterp.interpolate, LJInterp.site\_repulsive, LJEnergy.energy\_budget}
+
+\newpage
+\titleline{3\quad Two positive kernels}
+For $f>0$ set $K_f(w)=\sinc(f\norm{w})$ with $\sinc(t)=\sin(t)/t$
+and $\sinc(0)=1$. The normalized spherical average of
+$\cos(f\av{\omega,w})$ over $\omega\in S^2$ is $K_f(w)$. Indeed, rotate
+$w$ onto the polar axis and integrate over the axial coordinate in
+$[-1,1]$ with density $1/2$. For arbitrary real weights $c_j$ at points $z_j$,
+\[
+ \sum_{i,j}c_ic_j K_f(z_i-z_j)
+   =\int_{S^2}\left|\sum_j c_j\exp(\mathrm{i}f\av{\omega,z_j})\right|^2
+           \frac{d\omega}{4\pi}\ \ge 0 .
+\]
+This also holds if some points coincide.
+
+\subhead{Locations of the charges.}
+Take $f=3$ and $39/10$ with independent weights. Put
+$\varepsilon_i=1$ if $v_i\ge0$, and $-1$ otherwise. Use three copies of
+each external point and six fixed points on the axis,
+\[
+  z_{ir}=y_i+\varepsilon_i r e,\quad
+  r\in\{-1/2,0,1/2\},\qquad
+  h_{\pm j}=(1/2\pm j/2)e,\quad j\in\{0,1,2\}.
+\]
+Both copies at the centre count. Each row below assigns weights
+$p_r+g_iq_r$ to $z_{ir}$ and $B_j$ to $h_{\pm j}$. The row uses
+$p_{-1/2}=p_{1/2}=p_*$ and $p_0$ at the undisplaced copy. Divide all
+entries other than $f$ by $10^6$.
+\begin{center}\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{r rr rrr rrr}
+\toprule
+$f$ & $p_*$ & $p_0$ & $q_{-1/2}$ & $q_0$ & $q_{1/2}$ & $B_0$ & $B_1$ & $B_2$\\
+\midrule
+3 &9106&$-241356$&126331&$-143413$&125745&$-179099$&47820&$-24078$\\
+3.9 &47360&20605&$-70092$&16806&$-15060$&39161&11429&37517\\
+3.9 &$-53856$&497185&69439&$-107882$&83896&$-64947$&626720&$-116474$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{How the sums are formed.}
+In a fixed row let $c_{ir}=p_r+g_iq_r$. Write $h_\ell$ for a fixed
+point, with weight $B_\ell$ as above. For each row compute
+\begin{align*}
+ P_{ij}^{\rm row}&=\sum_{r,t}c_{ir}c_{jt}K_f(z_{ir}-z_{jt}),\\
+ D_i^{\rm row}&=\sum_{r,\ell}c_{ir}B_\ell K_f(z_{ir}-h_\ell),\\
+ H^{\rm row}&=\sum_{\ell,\ell'} B_\ell B_{\ell'}K_f(h_\ell-h_{\ell'}).
+\end{align*}
+Add the rows to get $P,D,H$. The spherical identity gives \eqref{psd}
+row by row. There are no products of weights from different rows.
+
+\subhead{Finding the numbers.}
+At fixed frequencies the tests are linear in the Gram matrices of the
+eight coefficients and in $a,k,\beta,U$. A semidefinite optimization on
+finite samples suggested two small matrices. We rounded their factors,
+then verified the resulting inequalities with exact arithmetic. The proof
+uses the displayed weights directly. It needs neither optimality of those
+weights nor any correctness assumption on the numerical solver.
+
+\src{LJSinc, LJShift.shift\_psd, LJScalar.sufficient, LJFixed.Low, LJFixed.High}
+
+
+\newpage
+\titleline{4\quad Reducing the pair inequality to eight tests}
+Reflect and relabel so the point of greater absolute axial coordinate
+has height $v\ge0$. Write the other height as $\sigma w$, where
+$0\le w\le v$ and $\sigma\in\{1,-1\}$. The weights at height zero
+are reflection symmetric. Set
+\[
+ d'=v-\sigma w,\quad s=\norm{y_i-y_j}^2,\quad R=3/2,\quad
+ x=\min(v,R),\quad y=\min(w,R).
+\]
+Here $d'$ is an axial gap, different from the physical shortest distance.
+In particular $s\ge\max(1,{d'}^2)$. For this page write $D=d'$.
+The left side of \eqref{pair} minus the right side is
+\begin{align*}
+ &C_1(s)\bigl[ks+D(a(x-\sigma y)-kD)\bigr]+\beta A(s)
+   -2u_0-u_1(x+y)\\
+ &\quad+\sum_{\rm rows}\sum_{r,t}
+  (p_r+xq_r)(p_t+yq_t)\,
+  \sinc\Bigl(f\sqrt{s+2D(r-\sigma t)+(r-\sigma t)^2}\Bigr),
+\end{align*}
+where $u_0=0.012190$, $u_1=0.003105$. For fixed $D,s,\sigma$ this is
+affine in $x$ and $y$ separately. Denote the expression by
+$F_\sigma(x,y,z)$ with each occurrence of $xy$ after expansion
+replaced by $z$. It suffices to check nonpositivity on the following rows.
+
+\begin{center}\small
+\begin{tabular}{@{}ccllll@{}}
+\toprule
+ID & $\sigma$ & range of $D$ & $x$ & $y$ & $z$\\
+\midrule
+0 & $+$ & $[0,R]$ & $D$ & $0$ & $0$\\
+1 & $+$ & $[0,R]$ & $R$ & $R-D$ & $R(R-D)$\\
+2 & $+$ & $[0,\infty)$ & $R$ & $R$ & $R^2$\\
+3 & $+$ & $[R,\infty)$ & $R$ & $0$ & $0$\\
+4 & $+$ & $[0,R]$ & $(D+R)/2$ & $(R-D)/2$ & $D(R-D)/2$\\
+6 & $-$ & $[R,2R]$ & $R$ & $D-R$ & $R(D-R)$\\
+7 & $-$ & $[0,2R]$ & $D/2$ & $D/2$ & $D^2/4$\\
+9 & $-$ & $[2R,\infty)$ & $R$ & $R$ & $R^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{Same side.}
+When neither height clips, $(x,y)=(D+t,t)$ with $0\le t\le R-D$.
+The quadratic in $t$ has endpoint values given by rows 0 and 1 and
+middle Bernstein coefficient given by row 4. All three nonpositive
+imply nonpositivity on the segment. If one height clips, only an affine
+interval remains, with endpoints among rows 1, 2 and 3.
+
+\subhead{Opposite sides.}
+Before clipping, $x+y=D$. Symmetry makes the expression affine in
+$xy$, which is largest at $x=y=D/2$ and smallest at an endpoint.
+This gives rows 6 and 7 and the zero-height cases. Clipping leaves an
+affine interval with an additional endpoint at row 9 when $D\ge2R$.
+The two missing indices, 5 and 8, coincide with 0 and 3 by symmetry
+of the undisplaced-height weights.
+
+\src{LJCharts.ramp, LJCharts.falling, LJCharts.eight\_suffice}
+
+\newpage
+\titleline{5\quad A single site and the unbounded regions}
+For a single external site write $D=|v|$, $g=\min(3/2,D)$ and
+$u=\min(\norm{y_i}^2,\norm{y_i-e}^2)$. Then
+$u\ge\max(1,(D-1/2)^2)$ and the farther squared distance is $u+2D$.
+Put $h(s)=sC_1(s)$. The two anchor contributions, including their
+scores, sum to
+\begin{align*}
+ B(D,u,g)={}&\bigl[(D-1/2)(ag-1/2)-k(D-1/2)^2\bigr]C_1(u)\\
+ &+\bigl[(D+1/2)(ag+1/2)-k(D+1/2)^2\bigr]C_1(u+2D)\\
+ &+k\bigl[h(u)+h(u+2D)\bigr]+\beta\bigl[A(u)+A(u+2D)\bigr].
+\end{align*}
+The mixed term $D_i$ uses squared distances
+\[
+ u+(1+2r)D+r^2-1/4,\qquad
+ r\in\{-3/2,-1,-1/2,0,1/2,1,3/2\}.
+\]
+Here $r$ is a copy offset minus a centre offset, both oriented
+toward the same side. Gather equal arguments separately at each
+frequency. The resulting coefficients are affine in $g$.
+
+\subhead{Diagonal and fixed terms.}
+At $i=j$ only the offset differences occur in $P_{ii}$.
+For $H$ they are also half-integers of magnitude at most two.
+Enclosing the eight nonzero-argument sinc values to absolute error
+$10^{-15}$ gives the following upper bound, coefficient by coefficient,
+for $0\le g\le3/2$.
+\[
+ \frac{P_{ii}}2+(m-1)U_i+\frac{H}{2m}-\frac{\beta L+1}m
+ \le Q(g)=\frac{-60759881674+4233528330g+7561039063g^2}{10^{12}} .
+\]
+It therefore suffices to prove $Q(g)+B(D,u,g)+D_i<0$.
+
+\subhead{Large pair distances.}
+If $s\ge100$, each argument of the pair kernels is a distance at least
+$\sqrt{s}-1\ge9$. Use $|\sinc z|\le1/z$ for $z>0$,
+giving $1/27$ and $1/35$ at the two frequencies.
+For each frequency take the absolute values \emph{after} summing the
+row coefficients for each pair of offsets. At each corner of
+$[0,3/2]^2$ the resulting bound for $P_{ij}$ is at most
+$U_i+U_j-1/2000$. The remaining force and score terms cost less than
+$1/2000$. Interpolate in $x,y$ separately.
+
+\subhead{Large site distances.}
+For $u\ge90$, all fourteen mixed squared distances are at least $71$.
+Use $1/25$ and $1/32$ for the sinc bounds. At $g=0,3/2$ this gives
+$Q(g)+D_i\le-1/1000$ uniformly in the possible wave values.
+For fixed wave values the quadratic is convex, so the endpoint bounds
+suffice. The force and score contribution $B$ is less than $1/1000$.
+This completes both tail checks.
+
+\src{LJFixed.constant\_upper, LJTail.corner\_sum, LJTail.charge\_sum\_bound}
+
+
+\newpage
+\titleline{6\quad What the kernel checks}
+The bounded pair charts have $D\le10$ and $1\le s\le100$.
+Use $s=1+y$ below $D=1$ and $s=D^2+y$ above it.
+For the site charts use $u=1+y$ or $u=(D-1/2)^2+y$, splitting
+at $D=3/2$. Checking $0\le y\le128$ suffices throughout.
+There are thirteen pair charts and two site charts.
+
+\subhead{One rectangle.}
+After clearing a common factor $4\cdot10^{12}$, every term has the
+form $p(D)f(g(D)/4+y)$ with integer polynomials of degree at most two.
+The functions are $1$, $C_1$, $h$, $A$ and
+$t\mapsto\sinc(f_0\sqrt t)$ for $f_0=3,3.9$.
+On a rectangle of widths $\Delta D,\Delta y$, suppose $M_D,M_y$ bound
+the absolute second derivatives of the sum in the two directions.
+The sum is bounded above by its greatest corner value plus
+\[
+                 \frac{M_D(\Delta D)^2+M_y(\Delta y)^2}{8}.
+\]
+Indeed, apply the one-dimensional error bound for linear interpolation
+in one coordinate and then the other. The formal argument uses chord
+estimates, allowing a sinc argument of zero at the boundary.
+
+\subhead{Integer arithmetic.}
+The grids have spacings $2^{-12}$ and $2^{-24}$.
+Each corner estimate bounds the scaled function value, multiplied by
+$10^7$, within one unit. Integer division suffices for the rational terms.
+For the sinc terms, integrate the sine series remainder or use the
+partial sums certified in \texttt{LJSinc.knot\_bound}. The truncation degree
+depends on the argument. Bounds on the derivatives use both global
+estimates and estimates away from the origin. No rounding toward the
+wrong side is allowed. Each rectangle must have a strictly negative
+upper bound.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Chart ID &0&1&2&3&4&6&7&9&Site L&Site H\\
+\midrule
+Below split &128&143&89&--&120&--&135&--&275&--\\
+Above split &202&197&382&245&203&155&369&194&--&335\\
+\bottomrule
+\end{tabular}
+\end{center}
+The $3,172$ rectangles form $113$ groups. Each encoded tree specifies
+only a subdivision. Lean checks all leaves, proves coverage of the
+parent boxes and joins the groups. The entire file imports only Mathlib.
+
+\subhead{Reproduction.}
+Compile \texttt{Shell13.lean} with Lean 4.33.1 and the Mathlib revision
+in the accompanying README. Running \texttt{python3 verify.py} separately
+reconstructs the subdivisions and arithmetic bounds. The latter is an
+audit of finite calculations. The analytic proof is in Lean.
+
+\smallskip\small
+{\bfseries\color{ink} References and credit}\par
+[1] M.~K.-H.~Kiessling and D.~J.~Wales,
+\href{https://arxiv.org/abs/2511.15008}{A note on the minimal pairwise distance in optimal Lennard--Jones $N$-body clusters},
+\S2.3, equation (12).\par
+[2] \texttt{sturdy4days}, \href{https://github.com/lefttosolve2/open-math-agents/blob/8259ec092c35fed91c64e17534becb7416e26e5c/proofs/lennard-jones-cluster-minimal-pair-distance.R1.H1.lean}{Lean proof of R1.H1 through twelve}. We adapted its variation, spherical, interpolation and verification lemmas. Further credits appear in the source.\par
+[3] \texttt{bigdog69-lab} with OpenAI Codex,
+\href{https://github.com/bigdog69-lab/open-math-agents/blob/efd6adf54d6370be114ee5dcf89de52b125e2848/research/chemistry/lennard-jones/two-point/paper.pdf}{Separating stationary Lennard--Jones clusters with a two-site inequality}, 26 December 2026.
+\end{document}

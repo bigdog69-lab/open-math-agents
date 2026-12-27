@@ -1,0 +1,18 @@
+Trial, integer score: 44326752
+Interpolation and tail constants passed.
+grid0a 128 rectangles, 7 groups
+grid0b 202 rectangles, 10 groups
+grid1a 143 rectangles, 7 groups
+grid1b 197 rectangles, 11 groups
+grid2a 89 rectangles, 1 group
+grid2b 382 rectangles, 9 groups
+grid3b 245 rectangles, 7 groups
+grid4a 120 rectangles, 6 groups
+grid4b 203 rectangles, 11 groups
+grid6b 155 rectangles, 6 groups
+grid7a 135 rectangles, 7 groups
+grid7b 369 rectangles, 11 groups
+grid9b 194 rectangles, 4 groups
+grid10a 275 rectangles, 8 groups
+grid11b 335 rectangles, 8 groups
+3172 leaf rectangles passed. All subdivision codes matched.
