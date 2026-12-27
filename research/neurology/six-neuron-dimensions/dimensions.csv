@@ -1,0 +1,51 @@
+case,problem,odim,lower bound,certificate,witness,non-degenerate upper,non-degenerate witness,words,original ids
+A.1 (1),https://lefttosolve.com/neurology/p/neural-code-six-neurons-5max-1,3,sunflower,1 2 3 4,385878,3,385878,2346 145 456 12 13 45 46 1 2 3 ∅,FiveFac127
+A.1 (2),https://lefttosolve.com/neurology/p/neural-code-six-neurons-5max-2,2,helly,1 2 4,386347,,,1456 245 346 12 13 45 46 1 2 3 ∅,FiveFac170
+A.1 (3),https://lefttosolve.com/neurology/p/neural-code-six-neurons-5max-3,2,cycle,1 2 4 3,385878,2,385878,245 346 456 12 13 45 46 1 2 3 ∅,FiveFac171
+A.1 (4),https://lefttosolve.com/neurology/p/neural-code-six-neurons-5max-4,2,helly,1 2 5,C5-005,3,385983,2456 135 156 12 34 15 56 1 2 3 4 ∅,FiveFac211
+A.1 (5),https://lefttosolve.com/neurology/p/neural-code-six-neurons-5max-5,2,helly,2 3 4,C5-006,3,385983,2456 156 235 12 34 25 56 1 2 3 4 ∅,FiveFac216
+A.1 (6),https://lefttosolve.com/neurology/p/neural-code-six-neurons-5max-6,3,sunflower,1 2 3 6,386081,3,386081,2356 134 135 146 12 13 14 35 1 2 6 ∅,FiveFac282
+A.1 (7),https://lefttosolve.com/neurology/p/neural-code-six-neurons-5max-7,2,helly,1 2 3,386311,2,386311,2356 134 135 246 12 13 26 35 1 2 4 ∅,FiveFac288
+A.1 (8),https://lefttosolve.com/neurology/p/neural-code-six-neurons-5max-8,2,helly,1 2 4,385939,,,1456 134 135 246 12 13 14 15 46 1 2 ∅,FiveFac289
+A.1 (9),https://lefttosolve.com/neurology/p/neural-code-six-neurons-5max-9,2,helly,1 2 4,385939,2,385939,3456 134 135 246 12 13 34 35 46 1 2 3 ∅,FiveFac290
+A.1 (10),https://lefttosolve.com/neurology/p/neural-code-six-neurons-5max-10,3,hull,1 3 5 2 6,386309,,,134 135 256 346 12 13 34 1 2 5 6 ∅,FiveFac291
+A.2 (1),https://lefttosolve.com/neurology/p/neural-code-six-neurons-6max-1,2,helly,1 2 3,385939,,,145 246 456 12 13 23 45 46 1 2 3 ∅,SixFac13
+A.2 (2),https://lefttosolve.com/neurology/p/neural-code-six-neurons-6max-2,2,helly,1 2 3,386312,2,386312,3456 145 246 12 13 23 45 46 1 2 3 ∅,SixFac14
+A.2 (3),https://lefttosolve.com/neurology/p/neural-code-six-neurons-6max-3,2,helly,1 2 3,386321,,,235 256 456 12 13 14 25 56 1 2 3 4 ∅,SixFac90
+A.2 (4),https://lefttosolve.com/neurology/p/neural-code-six-neurons-6max-4,3,sunflower,1 2 4 56,386313,,,2456 156 235 12 13 14 25 56 1 2 3 4 ∅,SixFac99
+A.2 (5),https://lefttosolve.com/neurology/p/neural-code-six-neurons-6max-5,3,sunflower,1 2 3 5,386495,,,2345 2356 156 12 13 14 235 56 1 2 3 4 ∅,SixFac101
+A.2 (6),https://lefttosolve.com/neurology/p/neural-code-six-neurons-6max-6,2,helly,1 2 3,386315,,,3456 156 235 12 13 24 35 56 1 2 3 4 ∅,SixFac206
+A.2 (7),https://lefttosolve.com/neurology/p/neural-code-six-neurons-6max-7,3,sunflower,1 2 3 4,386392,,,2345 156 256 12 13 14 25 56 1 2 3 4 ∅,SixFac109
+A.2 (8),https://lefttosolve.com/neurology/p/neural-code-six-neurons-6max-8,2,helly,1 2 3,386318,,,235 256 456 12 13 24 25 56 1 2 3 4 ∅,SixFac207
+A.2 (9),https://lefttosolve.com/neurology/p/neural-code-six-neurons-6max-9,3,sunflower,2 1 4 5,386105,3,386105,1456 235 256 12 13 24 25 56 1 2 3 4 ∅,SixFac208
+A.2 (10),https://lefttosolve.com/neurology/p/neural-code-six-neurons-6max-10,2,helly,1 2 3,S2-386364,,,235 356 456 12 13 24 35 56 1 2 3 4 ∅,SixFac213
+A.3 (1),https://lefttosolve.com/neurology/p/neural-code-six-neurons-7max-1,2,helly,1 2 3,S2-386503,6,386317,146 156 246 12 13 23 45 16 46 1 2 3 4 5 ∅,SevenFac2
+A.3 (2),https://lefttosolve.com/neurology/p/neural-code-six-neurons-7max-2,2,helly,1 2 3,386319,,,145 146 245 346 12 13 23 14 45 46 1 2 3 ∅,SevenFac7
+A.3 (3),https://lefttosolve.com/neurology/p/neural-code-six-neurons-7max-3,2,helly,1 2 3,386320,,,145 146 156 245 12 13 23 14 15 16 45 1 2 3 ∅,SevenFac8
+A.3 (4),https://lefttosolve.com/neurology/p/neural-code-six-neurons-7max-4,2,helly,1 2 3,386323,,,145 146 245 256 12 13 23 14 25 45 1 2 3 6 ∅,SevenFac9
+A.3 (5),https://lefttosolve.com/neurology/p/neural-code-six-neurons-7max-5,3,sunflower,1 3 4 6,Petals,3,Petals,145 156 245 346 12 13 23 15 45 1 2 3 4 6 ∅,SevenFac11
+A.3 (6),https://lefttosolve.com/neurology/p/neural-code-six-neurons-7max-6,2,helly,1 2 3,S2-386322,,,145 156 246 456 12 13 23 15 45 46 56 1 2 3 5 ∅,SevenFac16
+A.3 (7),https://lefttosolve.com/neurology/p/neural-code-six-neurons-7max-7,3,sunflower,1 3 4 56,S3-386362,,,3456 145 156 246 12 13 23 15 45 46 56 1 2 3 5 ∅,SevenFac17
+A.3 (8),https://lefttosolve.com/neurology/p/neural-code-six-neurons-7max-8,2,helly,1 2 3,386365,,,145 245 346 456 12 13 23 45 46 1 2 3 ∅,SevenFac19
+A.3 (9),https://lefttosolve.com/neurology/p/neural-code-six-neurons-7max-9,2,helly,1 2 3,Triangle,2,Triangle,145 246 356 456 12 13 23 45 46 56 1 2 3 ∅,SevenFac20
+A.3 (10),https://lefttosolve.com/neurology/p/neural-code-six-neurons-7max-10,3,sunflower,1 3 4 56,386182,3,386182,3456 156 245 12 13 14 23 45 56 1 2 3 4 ∅,SevenFac76
+B.1 (1),https://lefttosolve.com/neurology/p/neural-code-six-neurons-triples-1,3,sunflower,1 4 5 6,386535,3,386535,123 124 126 135 456 12 13 4 5 6 ∅,Pure2D_5Fac11 FiveFac454
+B.1 (2),https://lefttosolve.com/neurology/p/neural-code-six-neurons-triples-2,2,helly,1 2 5,386466,,,123 124 135 156 245 246 12 13 15 24 5 6 ∅,Pure2D_6Fac44 SixFac1220
+B.1 (3),https://lefttosolve.com/neurology/p/neural-code-six-neurons-triples-3,2,helly,2 4 6,385983,,,123 124 135 145 236 356 456 12 13 14 15 23 35 36 45 56 1 3 5 ∅,Pure2D_7Fac157 SevenFac2471
+B.1 (4),https://lefttosolve.com/neurology/p/neural-code-six-neurons-triples-4,2,helly,1 3 4,S2-386243,2,S2-386243,123 124 126 145 156 234 356 456 12 14 15 16 23 24 45 56 1 2 3 5 ∅,Pure2D_8Fac201
+B.1 (5),https://lefttosolve.com/neurology/p/neural-code-six-neurons-triples-5,3,helly,1 2 3 4,386334,3,386334,123 124 126 134 136 145 234 256 345 12 13 14 16 23 24 26 34 45 1 2 3 4 5 ∅,Pure2D_9Fac275
+B.1 (6),https://lefttosolve.com/neurology/p/neural-code-six-neurons-triples-6,2,helly,2 3 4,S2-386334,2,S2-386334,123 124 125 126 134 135 156 245 346 356 12 13 14 15 16 24 25 34 35 36 56 1 2 3 5 ∅,Pure2D_10Fac163
+B.1 (7),https://lefttosolve.com/neurology/p/neural-code-six-neurons-triples-7,3,helly,1 3 4 6,386334,3,386334,123 124 125 126 134 135 136 146 156 245 346 12 13 14 15 16 24 25 34 36 46 1 2 3 4 6 ∅,Pure2D_11Fac4
+B.1 (8),https://lefttosolve.com/neurology/p/neural-code-six-neurons-triples-8,3,helly,1 2 3 5,386405,3,386405,123 124 125 135 145 156 235 236 246 256 345 356 12 13 14 15 23 24 25 26 35 36 45 56 1 2 3 5 6 ∅,Pure2D_12Fac189
+B.1 (9),https://lefttosolve.com/neurology/p/neural-code-six-neurons-triples-9,3,helly,1 2 3 4,386488,12,386275,123 124 126 134 135 136 145 234 235 245 345 346 356 12 13 14 15 16 23 24 25 34 35 36 45 1 2 3 4 5 ∅,Pure2D_13Fac22
+B.1 (10),https://lefttosolve.com/neurology/p/neural-code-six-neurons-triples-10,3,helly,1 2 3 5,386441,3,386441,123 124 125 126 135 136 146 156 235 236 245 256 345 356 12 13 14 15 16 23 24 25 26 35 36 45 56 1 2 3 5 6 ∅,Pure2D_14Fac32
+B.2 (1),https://lefttosolve.com/neurology/p/neural-code-six-neurons-quadruples-1,2,helly,2 4 5,385939,,,1234 1235 1246 1256 1345 123 124 125 126 134 135 12 13 ∅,Pure3D17 FiveFac674
+B.2 (2),https://lefttosolve.com/neurology/p/neural-code-six-neurons-quadruples-2,2,helly,2 4 5,C5-093,3,386182,1234 1235 1236 1256 1345 123 125 126 134 135 12 13 ∅,Pure3D18 FiveFac677
+B.2 (3),https://lefttosolve.com/neurology/p/neural-code-six-neurons-quadruples-3,3,helly,1 2 3 5,386496,,,1234 1236 1256 1345 2345 123 126 134 234 345 15 25 34 1 2 5 ∅,Pure3D20 FiveFac680
+B.2 (4),https://lefttosolve.com/neurology/p/neural-code-six-neurons-quadruples-4,infinite,rim,2 3 6 4 1 5,,,,1234 1236 1256 1345 2346 123 126 134 234 236 15 23 1 ∅,Pure3D21 FiveFac681
+B.2 (5),https://lefttosolve.com/neurology/p/neural-code-six-neurons-quadruples-5,2,helly,2 4 5,C5-096,3,386182,1234 1235 1256 1345 2356 123 125 134 135 235 256 13 25 ∅,Pure3D24 FiveFac686
+B.2 (6),https://lefttosolve.com/neurology/p/neural-code-six-neurons-quadruples-6,3,helly,1 3 4 5,386509,,,1234 1235 1236 1245 1456 2345 123 124 125 145 234 235 245 12 16 23 24 25 1 2 ∅,Pure3D30 SixFac1551
+B.2 (7),https://lefttosolve.com/neurology/p/neural-code-six-neurons-quadruples-7,infinite,rim,1 3 2 5 4 6,,,,1234 1235 1246 1256 1345 3456 123 124 125 126 134 135 345 12 13 46 56 4 5 6 ∅,Pure3D37 SixFac1562
+B.2 (8),https://lefttosolve.com/neurology/p/neural-code-six-neurons-quadruples-8,3,helly,1 2 4 5,386243,3,386243,1234 1235 1246 1256 1345 2345 123 124 125 126 134 135 234 235 345 12 13 23 34 35 3 ∅,Pure3D34 SixFac1559
+B.2 (9),https://lefttosolve.com/neurology/p/neural-code-six-neurons-quadruples-9,3,helly,1 2 4 5,386479,,,1234 1235 1246 1256 1345 2456 123 124 125 126 134 135 246 256 12 13 26 45 4 5 ∅,Pure3D36 SixFac1561
+B.2 (10),https://lefttosolve.com/neurology/p/neural-code-six-neurons-quadruples-10,2,helly,2 4 5,S2-386243,2,S2-386243,1234 1235 1236 1246 1256 1345 123 124 125 126 134 135 12 13 ∅,Pure3D38 SixFac1565

@@ -1,0 +1,122 @@
+{
+  "timestamp": "2026-12-27 15:56 UTC",
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "results": {
+    "RimRule.Defs": {
+      "file": "https://github.com/NotItsMe/rim-rule-lean/blob/05b1ac271e2b7190f6aa6fdfbd7fddc6b89c6156/RimRule/Defs.lean",
+      "blob": "c4e4e2d865108a9d2e3c708b959a9d4d1ca8e59a",
+      "sha256": "493ae5c698ab9cef6a8900a0d656936a133c48a4506b53466413c8a4807f1b08",
+      "imports": [],
+      "flags": [],
+      "ok": true,
+      "audit": []
+    },
+    "RimRule.Rim70.Data": {
+      "file": "https://github.com/NotItsMe/rim-rule-lean/blob/05b1ac271e2b7190f6aa6fdfbd7fddc6b89c6156/RimRule/Rim70/Data.lean",
+      "blob": "81e33bbb38376779fea52cbeabfeecc4863dc3b9",
+      "sha256": "8d40d25dcb58f8e8f600b2e29a85273c43177994c8694431a0ad2126670980b7",
+      "imports": [
+        "RimRule.Defs"
+      ],
+      "flags": [],
+      "ok": true,
+      "audit": []
+    },
+    "RimRule.CaseA": {
+      "file": "https://github.com/NotItsMe/rim-rule-lean/blob/05b1ac271e2b7190f6aa6fdfbd7fddc6b89c6156/RimRule/CaseA.lean",
+      "blob": "9940a5b6d3523ebd36b56c6c1a03c52661f77ab3",
+      "sha256": "47cb77cd1d414cee92048dec313bdd45cada2da6c686b52f8d89b42e7b170b3d",
+      "imports": [
+        "RimRule.Defs"
+      ],
+      "flags": [],
+      "ok": true,
+      "audit": []
+    },
+    "RimRule.Rockafellar": {
+      "file": "https://github.com/NotItsMe/rim-rule-lean/blob/05b1ac271e2b7190f6aa6fdfbd7fddc6b89c6156/RimRule/Rockafellar.lean",
+      "blob": "753e6dcfe6b696e8447227f26a68db76e9335f94",
+      "sha256": "b0fe0fb82389fbb0b8ecf7d6155dbe4a11078fb9eacc67b0b78a6e255763475f",
+      "imports": [],
+      "flags": [],
+      "ok": true,
+      "audit": []
+    },
+    "RimRule.CaseB": {
+      "file": "https://github.com/NotItsMe/rim-rule-lean/blob/05b1ac271e2b7190f6aa6fdfbd7fddc6b89c6156/RimRule/CaseB.lean",
+      "blob": "19cbbf31670c5d0da9046ea5d61919b3935efbe1",
+      "sha256": "3f5f6cab65608c1c2c0cf8dccf6efdc4bc94445e711e4e1021195a6ad368e10f",
+      "imports": [
+        "RimRule.CaseA",
+        "RimRule.Rockafellar"
+      ],
+      "flags": [],
+      "ok": true,
+      "audit": []
+    },
+    "RimRule.Census": {
+      "file": "https://github.com/NotItsMe/rim-rule-lean/blob/05b1ac271e2b7190f6aa6fdfbd7fddc6b89c6156/RimRule/Census.lean",
+      "blob": "cd173ec5107a4fa926501e310bb45bf3e80cff57",
+      "sha256": "9a939e477e654a7e388f513f66d29fe87691b060168ac5597e4893efad1cda56",
+      "imports": [
+        "RimRule.Defs"
+      ],
+      "flags": [],
+      "ok": true,
+      "audit": []
+    },
+    "RimRule.Theorem1a": {
+      "file": "https://github.com/NotItsMe/rim-rule-lean/blob/05b1ac271e2b7190f6aa6fdfbd7fddc6b89c6156/RimRule/Theorem1a.lean",
+      "blob": "380339ffeda2fe4f44ac91b8ed00c9948b8c5f2b",
+      "sha256": "da785cbd7c0150cd96f7fb7ed5333c3bb55334375c2fd43208ce7133560f2307",
+      "imports": [
+        "RimRule.CaseB",
+        "RimRule.Census"
+      ],
+      "flags": [],
+      "ok": true,
+      "audit": []
+    },
+    "RimRule.Main": {
+      "file": "https://github.com/NotItsMe/rim-rule-lean/blob/05b1ac271e2b7190f6aa6fdfbd7fddc6b89c6156/RimRule/Main.lean",
+      "blob": "fe2d0969e9600172e5086b3c97e2d12a59c6df92",
+      "sha256": "dfe4339882d52e6b0a502ed91fa06fd289b0f1612ba8e50b79748ab51bb9cf68",
+      "imports": [
+        "RimRule.CaseB",
+        "RimRule.Census",
+        "RimRule.Theorem1a"
+      ],
+      "flags": [],
+      "ok": true,
+      "audit": []
+    },
+    "RimRule.Rim70.Basic": {
+      "file": "https://github.com/NotItsMe/rim-rule-lean/blob/05b1ac271e2b7190f6aa6fdfbd7fddc6b89c6156/RimRule/Rim70/Basic.lean",
+      "blob": "b890bff5328e23b9db50c38a55e28bf5e2423493",
+      "sha256": "fdad126674e15015bec65d69f507093049d6b9402f4c81f59c2876d2d3b24a12",
+      "imports": [
+        "RimRule.Main",
+        "RimRule.Theorem1a"
+      ],
+      "flags": [],
+      "ok": true,
+      "audit": []
+    },
+    "RimRule.Rim70.Convex1": {
+      "file": "https://github.com/NotItsMe/rim-rule-lean/blob/05b1ac271e2b7190f6aa6fdfbd7fddc6b89c6156/RimRule/Rim70/Convex1.lean",
+      "blob": "8cda0309ffad00f845d9d0e315fd8dc4d5183dbd",
+      "sha256": "4948b5c46a8432df29564594edf5171a76ea7fb69275c35c5852796df62f619c",
+      "imports": [
+        "RimRule.Rim70.Data",
+        "RimRule.Rim70.Basic"
+      ],
+      "flags": [],
+      "ok": true,
+      "audit": [
+        "'RimRule.Rim70.FiveFac681.not_convex' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'RimRule.Rim70.SixFac1562.not_convex' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  }
+}
