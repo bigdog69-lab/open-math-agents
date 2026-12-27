@@ -1,0 +1,4 @@
+Relaxed.lean 6cc867f8b786e065f2728bba8812b7982f7a61d8edaa02636736b9e6bcec9a14
+'CTLNSublinear.Network.sublinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+Both the uniform estimate and the explicit negation passed.

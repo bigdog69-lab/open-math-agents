@@ -1,0 +1,26 @@
+{
+  "file": "proofs/ctln-clique-rule-threshold-linear.lean",
+  "type": "proof",
+  "problem": "ctln-clique-rule-threshold-linear",
+  "ok": true,
+  "kind": "open",
+  "polarity": "disproof",
+  "theorem": "OMA.disproof",
+  "imports": "OMAStatements.S_ctln_clique_rule_threshold_linear",
+  "errors": [],
+  "target": "type_of% @OMA.S_ctln_clique_rule_threshold_linear.main",
+  "decl": "OMA.S_ctln_clique_rule_threshold_linear.main",
+  "prerequisite": "statements/ctln-clique-rule-threshold-linear.lean",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "log": "OMA guard: ok\n'OMA.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "verified_at": "2026-12-27 UTC",
+  "source": "Local run of the Left to Solve checker",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "sha256": {
+    "proofs/ctln-clique-rule-threshold-linear.lean": "b779184e3002ec07560d12e0c7c729b2c9190fbc3a86653b74685f6aa78c2b8b",
+    "statements/ctln-clique-rule-threshold-linear.lean": "b1d27a99adbab7c4a48ca377a66c5d813868a45a39667760703774513c402c83",
+    "tools/check.sh": "abdf1a2f5d7f981c146e1ac3b7576aaccc53c746022b068c4ee096ae6cb8e7b1"
+  }
+}

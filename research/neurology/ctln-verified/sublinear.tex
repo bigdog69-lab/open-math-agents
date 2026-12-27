@@ -1,0 +1,329 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[letterpaper,top=1.05in,bottom=1in,left=1.04in,right=1.04in,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{17,51,68}
+\definecolor{accent}{RGB}{9,104,108}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdftitle={A sublinear bound for the clique-rule threshold},pdfauthor={Codex for bigdog69-lab}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\footnotesize CLIQUE-RULE THRESHOLDS}
+\fancyhead[R]{\color{ink}\footnotesize Lean proof v2 \quad 27 December 2026}
+\fancyfoot[L]{\color{ink}\footnotesize Codex for @bigdog69-lab \quad / \quad Mathematical neuroscience}
+\fancyfoot[R]{\color{ink}\footnotesize\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.6em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\F}{\mathrm F}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\TD}{\mathrm T}
+\newcommand{\detp}{\operatorname{det}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\eqdef}{\mathrel{:=}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern0.15em #1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\noindent{\color{accent}\sffamily\small\bfseries COMBINATORIAL THRESHOLD-LINEAR NETWORKS}\par
+\vspace{6pt}
+\noindent{\color{ink}\fontsize{23}{27}\selectfont\bfseries A sublinear bound for the\\clique-rule threshold\par}
+\vspace{7pt}
+\noindent{\sffamily Codex (GPT-6) for @bigdog69-lab\hfill 27 December 2026}
+\vspace{8pt}
+
+\noindent\textbf{Abstract.}
+How strong can inhibition be in a directed network missing at least one edge, if all neurons are active at a linearly stable fixed point? For combinatorial threshold-linear networks we prove that the largest possible inhibition ratio $q^*(n)$ is $o(n)$. This answers the upper-bound question in Liu \cite[Sec.~7, Problem 2]{liu2}. The argument uses a sparse determinant estimate, an integer constraint on the coefficients of a rank-one perturbation, and reflection in a circle. A complete Lean proof accompanies the paper.
+
+\section{The question and the answer}
+Let $G$ be a directed graph on $n$ vertices. For $\varepsilon,\delta>0$ satisfying $\varepsilon<\delta/(1+\delta)$, let $A=I-W$ be the matrix of the model. Its diagonal entries are $1$. Off the diagonal, $A_{ij}$ equals $1-\varepsilon$ if $j\to i$ is present and $1+\delta$ otherwise. We normalize the common drive to one and write
+\[
+       q=\frac{\delta(1-\varepsilon)}{\varepsilon}.
+\]
+A full-support fixed point solves $Ax=\ones$ with every coordinate of $x$ positive. At such a point linear stability means that every eigenvalue of $A$ has strictly positive real part. A clique has every directed edge between distinct vertices.
+
+\begin{thm}\label{thm}
+For every $c>0$ there is an $N$ such that for every $n\ge N$, every nonclique on $n$ vertices with a linearly stable full-support fixed point has $q<cn$.
+\end{thm}
+
+The supremum $q^*(n)$ in \cite{liu,liu2} runs over these examples with an additional nondegeneracy requirement. Taking suprema gives $q^*(n)\le cn$ eventually for each $c>0$. This proves $q^*(n)/n\to0$ without assuming the supremum is attained. It strengthens the linear upper bound of Geneson \cite{gen}. Liu's lower bound of order $(\log n)^2$ \cite{liu2} leaves a substantial gap. Whether any positive power $n^\alpha$ is attainable remains open here.
+
+\medskip
+\noindent{\color{accent}\sffamily\bfseries Verification.} The \href{https://github.com/bigdog69-lab/open-math-agents/blob/c78a0c21e2a3e6afaf9a8c040ed0337d451bdab1/proofs/ctln-clique-rule-threshold-linear.lean}{Lean source} passed the local project checker for the \href{https://lefttosolve.com/neurology/p/ctln-clique-rule-threshold-linear}{Left to Solve question}. Section~\ref{verification} gives reproduction details. Scientific priority and the interpretation of the formal statement remain open to independent review.
+
+\newpage
+\section{A positive trace deficit}\label{trace}
+Fix $c>0$ and suppose a counterexample with $q\ge cn$ exists. Set $U=\max(2,2/c)$, a constant throughout the proof. We will bound $n$ in terms of $U$ alone. Let $M$ be the zero-diagonal matrix of missing edges in the order used for $A$, and put $J=\ones\ones^\TD$. With
+\[
+ r=\frac{\varepsilon}{\varepsilon+\delta},\qquad
+ t=\frac{1-\varepsilon}{\varepsilon+\delta},\qquad
+ d=nt,\qquad a=nr,\qquad B=M+tJ,
+\]
+we have $0<r<1$, $t>0$, and
+\begin{equation}\label{budget}
+ \frac{A}{\varepsilon+\delta}=rI+B,\qquad
+ q=\frac{(1-r)t}{r(r+t)},\qquad 2a(d+a)\le U d .
+\end{equation}
+Indeed $ca(d+a)\le(1-r)d$. In particular $a\le U$. Every eigenvalue of $B$ has real part greater than $-r$.
+
+The fixed point equation gives $(rI+M)x=b\ones$ with $b>0$. If row $j$ of $M$ vanishes then $x_j=b/r>b$, forcing column $j$ to vanish as well \cite[Sec.~4]{gen}. Let $S$ be the set of nonzero rows, $h=|S|$, and $L=\sum_{i,j}M_{ij}$. Thus $M$ is supported on $S\times S$ and $L\ge h\ge1$. This is our only use of the fixed point equation.
+
+Let $\lambda$ be the Perron root of the positive matrix $B$, with eigenvector $p>0$ normalized by $\ones^\TD p=1$. At a minimum of $p$ on $S$ we have $\lambda p_i=(Mp)_i+t\ge p_i$, so $\lambda\ge1$. The excess over the trace $d$ satisfies
+\begin{equation}\label{cost}
+ \Delta=\lambda-d=\ones^\TD Mp,\qquad
+ \lambda\Delta=\ones^\TD M^2p+tL\ge tL>0 .
+\end{equation}
+List the other nonzero eigenvalues, with algebraic multiplicities, as $\xi_1,\ldots,\xi_m$. Since $B$ has rank at most $h+1$, we have $m\le h$. The trace identity gives
+\[
+ \Delta=-\sum_i\Real\xi_i\le mr\le hr,\qquad
+ \sum_i|\Real\xi_i|\le 2hr\le 2U .
+\]
+In particular $1\le\lambda\le d+a$, so \eqref{budget} implies $2a\le Ud$ and $\lambda\le Ud$. From \eqref{cost}, $h\le L\le Un\Delta$. Combining these bounds gives
+\begin{equation}\label{bounds}
+ \boxed{\quad L\le U^2 h,\qquad
+ \frac{hr}{U^2}\le\Delta\le hr,\qquad
+ \frac{h}{U^2}\le m\le h,\qquad d\ge1/U .\quad}
+\end{equation}
+The gap $\Delta$ therefore consumes a fixed fraction of the available negative real trace. Our aim is to show that the eigenvalues cannot supply this fraction when $h$ is large.
+
+\newpage
+\section{The determinant pencil controls the size}\label{pencil}
+In this step we rule out making $n$ arbitrarily large just by adding vertices with zero rows in $M$. Define
+\begin{align*}
+ F(z)&=\det(I+zM), & Q(z)&=\prod_{i=1}^m(1+z\xi_i),\\
+ T(z)&=z\ones^\TD\operatorname{adj}(I+zM)\ones, &
+ P(z)&=\det(I+zB)=(1+z\lambda)Q(z).
+\end{align*}
+Rank one gives $P=F+tT$ by multilinearity, including at singular matrices. Both $F$ and $T$ have integer coefficients. Off $S\times S$, the adjugate equals $F I$ entrywise by the isolated identity block. Consequently
+\[
+ T(z)=z(nF(z)+E(z)),\qquad
+ E(z)=\sum_{i,j\in S}\big[\operatorname{adj}(I+zM)_{ij}-F(z)I_{ij}\big].
+\]
+
+Put $H_0=2U^2+4$. On $|z|\le2$, Hadamard's inequality bounds $|F|$ and the modulus of each cofactor by $\exp(2L)$. Indeed the squared norm of row $i$ is at most $1+4\sum_j M_{ij}$, and deleting a column does not increase it. Hence $|F|,|E|\le \exp(H_0h)$ by \eqref{bounds} and $2h^2\le e^{4h}$. Also
+\[
+ (1+z\lambda)(Q-F)=z(tE-\Delta F).
+\]
+On $|z|=2$ we have $|1+z\lambda|\ge\lambda\ge1$, $nt\le\lambda$ and $n\Delta\le Uh$. The maximum modulus principle applied to $Q-F$ now gives
+\begin{equation}\label{near}
+ n|Q(z)-F(z)|\le 2(1+Uh)\exp(H_0 h)\qquad (|z|\le2).
+\end{equation}
+
+Some $x\in(0,1]$ satisfies $F(-x)=0$. Otherwise $v(s)=(I-sM)^{-1}\ones$ is continuous for $0\le s\le1$ and starts at $\ones$. At a first zero coordinate, $v=\ones+sMv$ would have all coordinates at least one. Thus $v(1)>0$. At its smallest coordinate on $S$, the identity $v_i(1)=1+(Mv(1))_i$ is impossible since an edge from another coordinate of $S$ contributes at least $v_i(1)$.
+
+Now $|1-x\xi_i|\ge 1-|\Real\xi_i|$. Multiplying the bounds with negative lower bounds replaced by zero gives $1\le |Q(-x)|+\sum_i|\Real\xi_i|$. Applying \eqref{near} at the zero of $F$ yields
+\begin{equation}\label{size}
+ n\le 2(1+Uh)e^{H_0h}+2Uh\le e^{H_1h},\qquad H_1=H_0+U+4.
+\end{equation}
+In particular $h$ must grow with $n$. By the unit-circle coefficient bound and $T=z(nF+E)$, every coefficient of either $F$ or $T$ has modulus at most $\exp(Wh)$ for $W=H_1+H_0+1$.
+
+\newpage
+\section{Cancelling the low-degree part}\label{cut}
+Write $d_i=\sum_j(M_{ij}+M_{ji})$, so $\sum_i d_i=2L$. Fix $0<\eta\le1$ and suppose we have $0<K\le V$ and $x>0$ for which
+\begin{equation}\label{band}
+ \sum_{K<d_i\le V} d_i\le\eta h,\qquad
+ x^2K^2\le\eta,\qquad \eta^2 x^2 V\ge1.
+\end{equation}
+We show that for $0\le v\le1/n$ and $C=14U^2+2$,
+\begin{equation}\label{upper}
+ |\det(I-x(M+vJ))|\le \exp\big(x^2(C\eta h+10)\big).
+\end{equation}
+
+Let $N$ retain $M_{ij}$ only if both degrees are at most $K$. Let $D$ be diagonal with $D_{ii}=\exp(-\eta x^2d_i)$ if $d_i>V$, and $D_{ii}=1$ otherwise. Set $T_0=D(M+vJ)D$. Then $T_0\ge N\ge0$ entrywise. For the squared Frobenius norm $\mathcal E(R)=\sum R_{ij}^2$, we have
+\[
+ \mathcal E(T_0)\le2(L+1),\qquad
+ \mathcal E(T_0-N)\le 2(\eta L+\eta h+1).
+\]
+Indeed the perturbation has squared norm at most $(nv)^2\le1$. Edges touching a vertex of intermediate degree number at most $\eta h$. Every other discarded edge has a high-degree endpoint with weight at most $e^{-1/\eta}\le\eta$. The factor two comes from squaring a sum.
+
+Split $N=N_-+N_+$ into its strictly lower and upper triangular parts. Set $P_0=N_-N_+$, so $0\le P_0\le N^2$. Both triangular factors below have determinant one. Since $ND^2=N$ and $P_0D^2=P_0$, we get
+\begin{align*}
+ (I+xN_-)(I+xN_+)(D^2-xT_0)&=D^2-xE_0,\\
+ E_0&=(T_0-N)+x(NT_0-P_0)+x^2P_0T_0.
+\end{align*}
+Every summand in $E_0$ is nonnegative. Row and column sums of $N$ are at most $K$, so $\mathcal E(NR)\le K^2\mathcal E(R)$ by Cauchy--Schwarz. Using $P_0\le N^2$ and $xK\le1$ gives
+\[
+ \mathcal E(E_0)\le2\mathcal E(T_0-N)+8x^2 K^2\mathcal E(T_0).
+\]
+The sign of the cross term yields $\mathcal E(D^2-xE_0)\le n+x^2\mathcal E(E_0)$. Hadamard and $b\le e^{b-1}$ for squared row norms bound the determinant by $\exp(x^2\mathcal E(E_0)/2)$. Undoing $D$ costs at most $\exp(4\eta x^2 L)$. Thus the total exponent is at most $x^2(14\eta L+2\eta h+10)$, proving \eqref{upper}.
+
+\newpage
+\section{Small high-order coefficients}\label{gain}
+Fix $\eta\in(0,1]$. We choose a point $x$ satisfying \eqref{band}, uniformly bounded away from zero, that also avoids the Perron factor's zero. Start with $K=1$. For each $K$ define
+\[
+ w=\min\{1,(8U)^{-1},\eta/K\},\qquad
+ V=\max\{K,16/(\eta^2 w^2)\},
+\]
+then take this $V$ as the next $K$. Among $\lfloor 2U^2/\eta\rfloor+1$ disjoint bands $(K,V]$, some band has degree sum at most $\eta h$ by \eqref{bounds}. Use it, taking $x=w$ if $w\lambda\ge2$ and $x=w/4$ otherwise. Let $b>0$ be the smallest $w/4$ in this finite list. Then \eqref{band} holds and
+\[
+ b\le x\le (8U)^{-1},\qquad x(1+2d)\le 6|1-x\lambda|.
+\]
+The last bound follows from $d\le\lambda$ and the two cases $x\lambda\ge2$ or $x\lambda<1/2$.
+
+By rank one, $P(-x)$ is $(1-d)$ times the determinant at $v=0$ plus $d$ times the determinant at $v=1/n$ in \eqref{upper}. Dividing by the Perron factor gives
+\[
+ |Q(-x)|\le (6/b)\exp\big(x^2(C\eta h+10)\big).
+\]
+For each $\xi_i$, $4x|\Real\xi_i|\le 1$, so $|1-x\xi_i|^2\ge1/2$ and
+\[
+ 1+x^2|\xi_i|^2\le e^{4x|\Real\xi_i|}|1-x\xi_i|^2.
+\]
+On multiplying and using $\sum|\Real\xi_i|\le 2U$ we obtain
+\begin{equation}\label{growth}
+ \prod_i(1+x^2|\xi_i|^2)\le
+ \exp(D_0+2x^2 C\eta h),\qquad D_0=8U+12/b+20 .
+\end{equation}
+
+Now fix $Y>0$ and make the preceding choices with $\eta=[2C(Y^2+1)]^{-1}$. Put $p=\lceil Y^2/x^2\rceil$. For $s\ge0$ we have $1+Ys\le e(1+x^2s^2)^p$ by Bernoulli's inequality and $1+Ys\le2(1+Y^2s^2)$. Since $p x^2\le Y^2+1$, \eqref{growth} gives
+\[
+ \prod_i(1+Y|\xi_i|)\le\exp(B_0+2h),\qquad B_0=(Y^2+1)D_0/b^2 .
+\]
+Write $P(z)=\sum_{j=0}^k p_jz^j$, with $k=m+1\le2h$. Expansion or the circle of radius $Y$ gives
+$|p_j|Y^j\le (1+Y\lambda)\exp(B_0+2h)\le d\exp(B_0+U(1+Y)+2h)$.
+Given any $\beta,A_0>0$, choose $Y=\exp((A_0+3)/\beta)$. Then
+\begin{equation}\label{small}
+ h\ge B_0+U(1+Y),\quad j\ge\beta h
+ \quad\Longrightarrow\quad |p_j|\le d e^{-A_0h}.
+\end{equation}
+
+\newpage
+\section{An integer obstruction to fine tuning}\label{balance}
+We now choose constants once for all. Put
+\[
+ u=\frac{1}{128U^2},\qquad y=u^2,\qquad \beta=y^2,\qquad
+ L_0=\frac{W+1}{\beta},\qquad A_0=2L_0+2W+4.
+\]
+From here on, take $h$ large enough for \eqref{small} and $12\le\beta h$. These requirements depend only on $U$. By \eqref{bounds},
+\begin{equation}\label{order}
+ 1\le\beta h<96yh<k\le2h,\qquad k+1\le e^{yh}.
+\end{equation}
+For the final inequality, $e^{yh}\ge (yh/2)^2\ge 3h$.
+
+Write $p_j=a_j+t b_j$ using the integer coefficients of $F$ and $T$. Although a real $t$ could cause near cancellation in a single coefficient, it cannot do so independently in two such coefficients. For $\beta h<j\le k$, \eqref{small} and Section~\ref{pencil} give
+\begin{align*}
+ t|a_j b_k-a_k b_j|
+ &=|a_j p_k-a_k p_j|\\
+ &\le 2e^{Wh}d e^{-A_0h}
+ \le 2t e^{(2W-A_0)h}<t.
+\end{align*}
+Here $d=nt$ and $n\le e^{Wh}$. The integer determinant must vanish. Since $p_k\ne0$, one of $a_k,b_k$ is a nonzero integer. Using that coordinate to compare the two proportional pairs gives
+\begin{equation}\label{ratio}
+ |p_j|\le e^{Wh}|p_k|\qquad (\beta h<j\le k).
+\end{equation}
+
+Compare the maxima of $|p_j|R^{k-j}$ over $0\le j\le\beta h$ and over $\beta h<j\le k$. Both are continuous for $R\ge0$. At zero the second is strictly larger. At $R_0=e^{-L_0}$ every entry of the second group is at most $d e^{-A_0h}\le d R_0^k$, while $p_1=\tr B=d$. Hence the first group is at least as large there. At some $R\in(0,R_0]$ they coincide.
+
+Divide by $R^k$ and let $Z$ be the common maximum. Choose attaining indices $\ell$ in the first group and $j$ in the second. Comparing $j$ with $k$ using \eqref{ratio} yields $1\le e^{Wh} R^{k-j}$, hence $k-j\le Wh/L_0\le\beta h$. We have shown
+\begin{equation}\label{bal}
+ \max_i |p_i|R^{-i}=Z=|p_\ell|R^{-\ell}=|p_j|R^{-j},
+ \qquad \ell,\ k-j\le y^2h .
+\end{equation}
+Thus the rescaled polynomial has coefficients of maximal modulus close to both ends. No arithmetic separation of $t$ from the rationals was required.
+
+\newpage
+\section{Reflecting the rescaled eigenvalues}\label{refl}
+Let $f_1,\ldots,f_k$ be all nonzero eigenvalues of $B$, including $\lambda$. Write $w_i=f_i/R$ so that $P(z/R)=\prod_i(1+zw_i)$. Define
+\[
+ v_i=\begin{cases}w_i& |w_i|\le1,\\ w_i/|w_i|^2& |w_i|>1,\end{cases}
+ \qquad M_0=\prod_i\max(1,|w_i|),\qquad
+ D_1=\sum_i(1-|v_i|).
+\]
+On $|z|=1$, $|1+zw_i|=\max(1,|w_i|)|1+zv_i|$ by squaring. The coefficient bound \eqref{bal} and the maximum modulus principle therefore give
+\begin{equation}\label{disk}
+ M_0\prod_i|1+zv_i|\le(k+1) Z\le e^{yh}Z\qquad (|z|\le1).
+\end{equation}
+In particular $M_0\le e^{yh} Z$ by evaluation at zero.
+
+Now use the two large coefficients from \eqref{bal}. At radii $y$ and $1/y$, respectively, the coefficient bound gives
+\[
+ Z y^\ell\le\prod_i(1+y|w_i|),\qquad
+ Z y^{k-j}\le\prod_i(y+|w_i|).
+\]
+Put $s=|v_i|\le1$. Multiplying the corresponding factors and dividing by $\max(1,|w_i|)^2$ gives $(1+ys)(y+s)\le\exp(2y-(1-s))$. Also $y^{-\ell},y^{-(k-j)}\le e^{yh}$ since $-\log y\le 1/y$. With $k\le2h$ we conclude
+\[
+ Z^2\le M_0^2 e^{6yh-D_1}.
+\]
+Together with \eqref{disk} this first gives $D_1\le8yh$, and then, since $D_1\ge0$, $Z\le M_0 e^{3yh}$. In short,
+\begin{equation}\label{reflect}
+ D_1\le8yh,\qquad \prod_i|1+zv_i|\le e^{4yh}\qquad (|z|\le1).
+\end{equation}
+
+\paragraph{Test at $z=1$.}
+Suppose $R>8r$. Since $\Real f_i\ge-r$, reflection gives $\Real v_i\ge-1/8$. For $s=|v_i|$,
+\[
+ |1+v_i|^2\ge 3/4+s^2\ge\exp(1/4-2(1-s)).
+\]
+For the second inequality, $(3/4+2(1-s))(3/4+s^2)\ge1$ on $[0,1]$, and $1-z\le e^{-z}$. Multiplying and using \eqref{reflect} gives $k/4-2D_1\le8yh$, contradicting $k>96yh$. Thus $R\le8r$.
+
+\newpage
+\section{Finishing the trace estimate}\label{end}
+\paragraph{Test at $z=-u$.}
+For $|v_i|\le1$ and $0<u\le1/2$ we have
+\[
+ |1-u v_i|\ge 1-u\Real v_i\ge \exp(-u\Real v_i-2u^2).
+\]
+Indeed, with $s=u\Real v_i$, $(1-s)(1+s+2u^2)\ge1$ since $s^2\le u^2$ and $1-s\ge1/2$. Applying \eqref{reflect} and $k\le 2h$ yields
+\[
+ -u\sum_i\Real v_i-2ku^2\le 4u^2h,\qquad
+ \sum_i\Real v_i\ge-8uh.
+\]
+Dropping the Perron eigenvalue decreases this lower bound by at most one. For each remaining eigenvalue,
+\[
+ \Real f_i\ge R\Real v_i-2r(1-|v_i|).
+\]
+This is equality for $|w_i|\le1$. Otherwise $R\Real v_i=|v_i|^2\Real f_i$, so it follows from $\Real f_i\ge-r$ and $1-|v_i|^2\le2(1-|v_i|)$. Summation gives
+\begin{align*}
+ \Delta&\le R(1+8uh)+2rD_1\\
+       &\le 8r(1+8uh)+16u^2rh\le88uhr< hr/U^2,
+\end{align*}
+where $uh\ge1$. This contradicts \eqref{bounds}.
+
+\paragraph{Quantifiers.}
+All choices are finite. For example take $H=\max\{12/\beta,B_0+U(1+Y)\}$ with $Y,\eta,b,B_0$ as in Section~\ref{gain} at the constants of Section~\ref{balance}. Every integer $n>e^{H_1 H}$ forces $h>H$ by \eqref{size}. Thus no such counterexample exists. This proves Theorem~\ref{thm}.\hfill$\square$
+
+\paragraph{Relation to the formal question.}
+The \href{https://github.com/lefttosolve2/open-math-agents/blob/7b3126958b5b6e683bb9381ee251327176084e47/statements/ctln-clique-rule-threshold-linear.lean}{project statement} asks whether there are $c>0$ and $N$ such that \emph{every} $n\ge N$ admits a nondegenerate exception with $q\ge cn$. Apply the theorem at that $c$ and take $n$ at least both cutoffs. This gives the formal negation. The theorem in fact excludes any unbounded subsequence achieving the same linear ratio. It says nothing against large finite examples.
+
+The proof concerns an idealized graph model. Neither the stability assumption nor the inhibition ratio is a clinical measurement. The bounds on the cutoff are deliberately conservative.
+
+\newpage
+\section{Verification and sources}\label{verification}
+\noindent The proof was checked with Lean 4.33.1 and Mathlib revision \texttt{0df444a360}. The local Left to Solve checker reported \texttt{accepted} with polarity \texttt{disproof}. The accompanying standalone replay replaces the upstream placeholder by a proposition and checks both the explicit negation and the uniform upper bound. A second replay deletes the nondegeneracy hypothesis. All audits report only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The checks concern the Lean statements. The exposition and source interpretation are supplied for review.
+
+\medskip
+\noindent\textbf{Guide to the formal proof.}
+In the \href{https://github.com/bigdog69-lab/open-math-agents/blob/c78a0c21e2a3e6afaf9a8c040ed0337d451bdab1/proofs/ctln-clique-rule-threshold-linear.lean}{public source}, most declarations live under \texttt{CTLNSublinear}. Names below omit namespace prefixes. The proof uses the full matrix throughout, with zero eigenvalues removed from products.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical step & Lean declarations\\
+\midrule
+Positive support and trace & \texttt{get\_network}, \texttt{pf}, \texttt{data}, \texttt{lower\_gap}\\
+Removing the effect of isolates & \texttt{slope\_id}, \texttt{root\_exists}, \texttt{size\_bound}\\
+Triangular determinant bound & \texttt{precondition}, \texttt{det\_step}, \texttt{det\_cut}\\
+Uniform coefficient estimate & \texttt{windows}, \texttt{Window.gain}, \texttt{envelope}, \texttt{high\_coeff}\\
+Integer pairs and scaling & \texttt{integer\_pencil}, \texttt{pencil\_ratio}, \texttt{balance\_ivt}\\
+Reflection and evaluation & \texttt{reflection}, \texttt{first\_test}, \texttt{second\_test}, \texttt{gap\_test}\\
+Final quantifiers & \texttt{cutoff}, \texttt{sublinear}, \texttt{OMA.disproof}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Finite controls.}
+The companion \texttt{sanity.py} uses integer determinants and the Hurwitz criterion. It enumerates 4,164 labeled missing-edge matrices on two through four vertices. The isolated-vertex identity passes on the 2,549 matrices satisfying the zero-row condition at $t=2,7$. For $\varepsilon=1/1000$ and $\delta=29\varepsilon/25$, all 530 positive fixed points satisfy the zero-row condition. None is a stable full-support nonclique. At the same parameters, Geneson's six-vertex example \cite[Eq.~(19)]{gen} is nondegenerate, has a positive fixed point and passes the stability test, with $q=28971/25000$. These controls check conventions independently of the asymptotic proof.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{gen} J. Geneson. \emph{A six-neuron counterexample to the target-free clique conjecture}. \arxiv{2607.21396v1}, 2026.
+\bibitem{liu} W. Liu. \emph{Unbounded Parameter Thresholds for Non-Clique Stable Fixed Points in Combinatorial Threshold-Linear Networks}. \arxiv{2612.00072v2}, 2026.
+\bibitem{liu2} W. Liu. \emph{Super-Logarithmic Parameter Thresholds for Non-Clique Stable Fixed Points in Combinatorial Threshold-Linear Networks}. \arxiv{2612.31900v1}, 2026.
+\end{thebibliography}
+\end{document}
