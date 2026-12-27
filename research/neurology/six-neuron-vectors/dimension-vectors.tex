@@ -1,0 +1,925 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,array}
+\usepackage[letterpaper,left=0.95in,right=0.95in,top=0.92in,bottom=0.94in,headheight=14pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\definecolor{ink}{RGB}{20,48,65}
+\definecolor{teal}{RGB}{0,108,103}
+\definecolor{pale}{RGB}{234,244,243}
+\definecolor{orange}{RGB}{165,66,28}
+\definecolor{steel}{RGB}{65,97,126}
+\definecolor{rulegray}{RGB}{189,206,210}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={The embedding dimensions of fifty six-neuron codes},
+pdfauthor={Codex for bigdog69-lab}]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }\def\qquad{ }}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}MATHEMATICAL NEUROSCIENCE}
+\fancyhead[R]{\sffamily\small\color{teal}Six-neuron codes\quad / \quad 27 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{steel}Codex for @bigdog69-lab \qquad Research note with exact certificates}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\head}[1]{\noindent{\sffamily\bfseries\color{ink}\LARGE #1}\par\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\sffamily\bfseries\color{teal}\large #1}\par\nobreak}
+\newcommand{\kicker}[1]{{\sffamily\bfseries\small\color{teal}\MakeUppercase{#1}}\par}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern0.2em#1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\inter}{\operatorname{int}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\trunk}{\operatorname{Tk}}
+\newcommand{\od}{\operatorname{odim}}
+\newcommand{\cd}{\operatorname{cdim}}
+\newcommand{\nd}{\operatorname{nddim}}
+\newcommand{\vect}[3]{\ensuremath{(#1,#2,#3)}}
+\newcommand{\tagline}[1]{{\sffamily\small\color{steel}#1}\par}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\dashline}{\par\noindent{\color{rulegray}\rule{\linewidth}{0.45pt}}\par}
+\newcommand{\newpagehead}[2]{\clearpage\pdfbookmark[1]{#2}{sec.\thepage}\kicker{#1}\head{#2}}
+\begin{document}
+\pdfbookmark[1]{Results for fifty six-neuron codes}{results}
+{\sffamily\bfseries\color{ink}\fontsize{26}{29}\selectfont
+The embedding dimensions of fifty\\six-neuron codes\par}
+\vspace{1pt}
+\tagline{Open, closed and nondegenerate convex realizations \quad / \quad Appendices A and B of \cite{W}}
+\vspace{3pt}
+A neural code lists the groups of neurons that can fire together. A convex realization gives each neuron a convex region. Each point then records precisely the neurons whose regions contain it. How many coordinates are needed to reproduce the full list?
+
+\textbf{Result.} For the fifty examples printed by Ruys de Perez, Matusevich and Shiu, the three minimum dimensions have the following distribution, using the definitions of Jeffs \cite{J}. The value $\infty$ means that no finite dimension works. Every finite upper bound below has a drawing cut out by integer linear inequalities with \emph{all coefficients and constants between $-3$ and $3$}.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+Open & Closed & Nondegenerate & Cases & Interpretation\\\midrule
+2&2&2&26&A planar drawing works both ways\\
+3&2&3&10&Only the closed minimum is planar\\
+3&3&3&8&Three dimensions are essential\\
+2&$\infty$&$\infty$&2&Open in the plane, never closed\\
+3&$\infty$&$\infty$&2&Open in space, never closed\\
+$\infty$&$\infty$&$\infty$&2&Neither kind is possible\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Where the dimensions change}
+Each entry gives the open and closed minima. In this sample the nondegenerate minimum always equals the larger of the two. This equality can fail for other codes \cite{J}.
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=.495cm,every node/.style={font=\sffamily\small}]
+\node[steel] at (1,0) {1};
+\node[steel] at (2,0) {2};
+\node[steel] at (3,0) {3};
+\node[steel] at (4,0) {4};
+\node[steel] at (5,0) {5};
+\node[steel] at (6,0) {6};
+\node[steel] at (7,0) {7};
+\node[steel] at (8,0) {8};
+\node[steel] at (9,0) {9};
+\node[steel] at (10,0) {10};
+\node[ink,anchor=east] at (.45,-1) {\textbf{A.1}};
+\node[fill=teal!16,text=teal,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (1,-1) {$3/2$};
+\node[fill=steel!4,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (2,-1) {$2/2$};
+\node[fill=steel!4,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (3,-1) {$2/2$};
+\node[fill=steel!4,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (4,-1) {$2/2$};
+\node[fill=steel!4,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (5,-1) {$2/2$};
+\node[fill=teal!16,text=teal,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (6,-1) {$3/2$};
+\node[fill=steel!4,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (7,-1) {$2/2$};
+\node[fill=steel!4,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (8,-1) {$2/2$};
+\node[fill=steel!4,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (9,-1) {$2/2$};
+\node[fill=teal!16,text=teal,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (10,-1) {$3/2$};
+\node[ink,anchor=east] at (.45,-2) {\textbf{A.2}};
+\node[fill=steel!4,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (1,-2) {$2/2$};
+\node[fill=steel!4,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (2,-2) {$2/2$};
+\node[fill=steel!4,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (3,-2) {$2/2$};
+\node[fill=teal!16,text=teal,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (4,-2) {$3/2$};
+\node[fill=teal!16,text=teal,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (5,-2) {$3/2$};
+\node[fill=steel!4,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (6,-2) {$2/2$};
+\node[fill=teal!16,text=teal,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (7,-2) {$3/2$};
+\node[fill=steel!4,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (8,-2) {$2/2$};
+\node[fill=teal!16,text=teal,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (9,-2) {$3/2$};
+\node[fill=steel!4,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (10,-2) {$2/2$};
+\node[ink,anchor=east] at (.45,-3) {\textbf{A.3}};
+\node[fill=steel!4,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (1,-3) {$2/2$};
+\node[fill=steel!4,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (2,-3) {$2/2$};
+\node[fill=steel!4,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (3,-3) {$2/2$};
+\node[fill=orange!13,text=orange,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (4,-3) {$2/\infty$};
+\node[fill=teal!16,text=teal,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (5,-3) {$3/2$};
+\node[fill=steel!4,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (6,-3) {$2/2$};
+\node[fill=steel!12,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (7,-3) {$3/3$};
+\node[fill=steel!4,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (8,-3) {$2/2$};
+\node[fill=steel!4,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (9,-3) {$2/2$};
+\node[fill=teal!16,text=teal,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (10,-3) {$3/2$};
+\node[ink,anchor=east] at (.45,-4) {\textbf{B.1}};
+\node[fill=teal!16,text=teal,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (1,-4) {$3/2$};
+\node[fill=orange!13,text=orange,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (2,-4) {$2/\infty$};
+\node[fill=steel!4,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (3,-4) {$2/2$};
+\node[fill=steel!4,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (4,-4) {$2/2$};
+\node[fill=steel!12,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (5,-4) {$3/3$};
+\node[fill=steel!4,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (6,-4) {$2/2$};
+\node[fill=steel!12,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (7,-4) {$3/3$};
+\node[fill=steel!12,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (8,-4) {$3/3$};
+\node[fill=steel!12,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (9,-4) {$3/3$};
+\node[fill=steel!12,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (10,-4) {$3/3$};
+\node[ink,anchor=east] at (.45,-5) {\textbf{B.2}};
+\node[fill=steel!4,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (1,-5) {$2/2$};
+\node[fill=steel!4,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (2,-5) {$2/2$};
+\node[fill=orange!13,text=orange,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (3,-5) {$3/\infty$};
+\node[fill=orange!13,text=orange,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (4,-5) {$\infty/\infty$};
+\node[fill=steel!4,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (5,-5) {$2/2$};
+\node[fill=steel!12,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (6,-5) {$3/3$};
+\node[fill=orange!13,text=orange,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (7,-5) {$\infty/\infty$};
+\node[fill=steel!12,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (8,-5) {$3/3$};
+\node[fill=orange!13,text=orange,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (9,-5) {$3/\infty$};
+\node[fill=steel!4,text=ink,minimum width=1.10cm,minimum height=.45cm,inner sep=0pt] at (10,-5) {$2/2$};
+\end{tikzpicture}
+\end{center}
+\textbf{Reading the evidence.} A written geometric proof supplies the lower bounds. Exact certificates settle every drawing, including absent patterns. A separate Lean file proves all six closed impossibility results. The two open impossibilities use published work by Zaid Mohammed \cite{R}. The remaining geometric arguments are given in ordinary mathematical prose.
+
+\textit{Scope.} The numbering covers the fifty printed examples. The authors' archive contains many additional codes. This independent analysis adds minimum dimensions to the existence questions. Credits and verification instructions appear on pages \pageref{replay} and \pageref{refs}.
+
+\clearpage\linespread{1.08}\selectfont
+\newpagehead{Definitions and proof method}{What counts as a realization?}
+For a family $U=(U_1,\dots,U_6)$ in $\RR^d$ define
+\[
+ w_U(x)=\{i:x\in U_i\},\qquad \operatorname{code}(U)=\{w_U(x):x\in\RR^d\}.
+\]
+For instance, $145$ requires all of $1,4,5$ and excludes $2,3,6$. We include $\varnothing$ exactly as printed. In the fifty examples the empty word occurs, so a drawing must also exhibit a point outside all six regions.
+
+Write $U_s=\bigcap_{i\in s}U_i$ for an intersection. Its \emph{trunk} is the set $\trunk(s)=\{w\in\cC:s\subseteq w\}$. In any realization, $U_s$ is the inverse image of $\trunk(s)$ under $w_U$. Hence inclusions, unions, intersections and differences of these sets can be tested on the word list. In particular $\trunk(s)\ne\varnothing$ means some word contains $s$, whether or not $s$ itself occurs.
+
+\sub{Three conventions}
+The least $d$ admitting open convex regions is $\od(\cC)$. Closed convex regions give $\cd(\cC)$ and may have empty interior. Segments are allowed. For $\nd(\cC)$ we use Definitions 1.5 and 1.6 of Jeffs \cite{J}. An open convex family qualifies if closing all its regions preserves the code. A closed family qualifies if taking all interiors preserves it. Both definitions give
+\[
+               \nd(\cC) \ \geq\ \max\{\od(\cC),\cd(\cC)\}.
+\]
+This handles all infinite nondegenerate entries. For the other 44 entries we give a family attaining the right side. Taking a product with a Euclidean factor preserves the words as well as openness or closedness. Thus a planar impossibility also excludes dimensions zero and one.
+
+\sub{How to verify an upper bound}
+Each region is the intersection of rows $a\cdot x<b$ in open mode, or $a\cdot x\le b$ in closed mode. In a joint drawing each region has a strict point. Its weak version equals its closure by moving an arbitrary weak point toward that strict point. Continuity gives the reverse inclusion.
+
+For each of the $2^6$ candidate words impose all rows of its active regions. An inactive region requires failure of at least one of its rows. The failure of $<$ is $\ge$ and that of $\le$ is $>$. A rational point proves feasibility. To prove emptiness one may split on any inactive region, enumerating \emph{every} way it could fail. An unfinished branch can close as soon as the inequalities already selected contradict one another.
+
+Each leaf supplies positive integer multipliers. Their weighted sum cancels all variables and gives $0\le b'$ with $b'<0$, or $0<b'$ with $b'\le0$ if any used row is strict. Induction up the tree proves that the proposed word cannot occur. This argument certifies all of $\RR^d$, including the boundaries and unbounded parts of the drawings.
+
+
+
+\newpagehead{Lower bounds for the open problem}{From a missing face to a sunflower}
+\sub{Helly and a four-cycle}
+A certificate $H(i_1\ldots i_k)$ means the full $k$-fold intersection is empty and every $(k-1)$-fold intersection is nonempty. Helly's theorem forces $d\ge k-1$ for convex sets of either kind. Indeed, in smaller dimension every subfamily of size at most $d+1$ would intersect, hence so would the whole family. The open table has 27 missing triples and nine missing quadruples.
+
+For A.1 (3) use the four-cycle $1,2,4,3$. Neighboring intervals must intersect and opposite intervals must be disjoint. Two disjoint nonempty intervals 1 and 4 are ordered on a line. For open intervals take a point between them, allowing a common endpoint of their closures. For closed intervals take a point in their gap. Both intervals 2 and 3 meet 1 and 4 and would contain this point. Their required disjointness is impossible. We denote this argument by $C$.
+
+\sub{The planar sunflower obstruction}
+Let $P,Q,R$ be open convex sets whose three pairwise intersections are the same nonempty set $G$. If an open convex transversal $Y$ meets all three but misses $G$, then $d\ge3$. Here is a proof of the planar version of the sunflower argument used in \cite{J}.
+
+Take one point of $G$ and three witnesses in $Y$, one in each petal. Intersect all petals with a large open ball containing these four points. The new core is bounded and open. A nonzero linear functional $f$ separates this core from $Y$. Openness makes the inequality strict at every individual point of either set. Maximize $f$ on the compact closure of the new core at $p$. Then $f(p)$ is below the value at each witness, and above every value on the open core.
+
+The line $f=f(p)$ cuts each petal in a nonempty open interval, by following the segment from the core point to its witness. No two intervals meet, since the line misses the core. Yet each interval has $p$ in its closure. Indeed $p$ is in the closure of every petal. The half-open segment from any point of a convex open set toward a point of its closure lies inside the set until its endpoint. This follows by interpolating a small ball at the first point with points approaching the endpoint.
+
+Three such intervals are impossible. Each contains points arbitrarily close to $p$ from at least one side, and two sharing a side overlap.
+
+\sub{Applying the test}
+$S(t,a,b,c)$ uses $Y=U_t$ and petals $U_a,U_b,U_c$. We test the three pairwise trunk equalities, the nonempty core, its disjointness from $Y$ and the three hits. The ten ordinary sunflower cases pass directly. A further case needs a convex hull.
+
+\newpagehead{Two additional open arguments}{A hull and two known obstructions}
+\sub{A.1 (10) needs a larger transversal}
+Here the petals are $U_2,U_5,U_6$ with core of word $256$. The desired transversal is $Y=\conv(U_1\cup U_3)$. It meets the petals by words $12,135,346$ and is open. In a finite convex combination one can move a term of positive weight through a small ball. To show that $Y$ avoids the core we use a trace identity.
+
+\textbf{Trace lemma.} If open convex sets $B,C,P$ satisfy $B\cap P=C\cap P=A\ne\varnothing$, then
+\[
+             \conv(B\cup C)\cap P=A.
+\]
+Suppose $y$ is in the left side outside $A$. On the segment from a point of $A$ to $y$ take the first point $w$ outside $A$. Then $w\in P\cap\cl A$ and the remainder of the segment, including $w$, misses $A$. Write $y=\sum_i\lambda_i x_i$ with $x_i\in B\cup C$ and convex weights. For one sufficiently small $\epsilon>0$ every $(1-\epsilon)w+\epsilon x_i$ belongs to $P$. It belongs to the corresponding $B$ or $C$ by the half-open segment property since $w$ is in both closures. Thus each is in $A$, and their combination $(1-\epsilon)w+\epsilon y$ is in $A$ too. This contradicts the first exit, including when $w=y$.
+
+In this case $B=U_1$, $C=U_3$, $P=U_5$. The common trace consists exactly of points of word $135$. Hence $Y$ avoids $256$, and the preceding planar argument applies. The atlas marks this case $L$.
+
+\sub{B.2 (4) and B.2 (7) have no open realization}
+We use Mohammed's Rim rule, Theorem 1b \cite{R}. For B.2 (4) the ordered roles $(i,j,k,\ell,m,p)$ are $(2,3,6,4,1,5)$, and for B.2 (7) they are $(1,3,2,5,4,6)$. Write $[a]$ for $\trunk(a)$. The required finite checks in these two instances are
+\[
+\begin{aligned}
+ {}[im]\setminus[j]&\subseteq[k],&
+ [jm]\setminus[i]&\subseteq[\ell],\\
+ [k\ell]&\ne\varnothing,& [k\ell m]&=\varnothing,\\
+ [imp]\setminus[j]&\ne\varnothing,&
+ [jmp],\ [ijm]&\ne\varnothing,\qquad [ijkmp]=\varnothing .
+\end{aligned}
+\]
+All hold directly on the two word lists. These are the archived cases FiveFac681 and SixFac1562. The author's formalization uses an unused index 0, which one can supply with the empty open set. The whole ambient space is an allowed stimulus space. The accompanying replay record identifies the exact Lean modules and commits checked. We mark these prior results $R$.
+
+
+\newpagehead{Closed lower bounds}{Six obstructions in every dimension}
+The following implication follows from Lemma 4.21 of Chan, Johnston, Lent, Ruys de Perez and Shiu \cite{C}. A short direct proof identifies the point forced into the two closed covers. Our Lean proof works in any real normed space.
+
+\textbf{Closed-cover lemma.} Let $A,B$ be closed convex sets with $A\cap B$ nonempty. Suppose a convex set $T$ meets each but avoids $A\cap B$. Then some $v\in A\cap B$ belongs to both $\cl(A\setminus B)$ and $\cl(B\setminus A)$.
+
+Choose $a\in A\cap T$, $b\in B\cap T$, $g\in A\cap B$. Put $K=\conv\{a,b,g\}$ and $J=[a,b]\subseteq T$. Minimize $\|v-u\|$ over $v\in K\cap A\cap B$, $u\in J$. These sets are nonempty, disjoint and compact, so the minimum is positive. For $0<t<1$ let
+\[
+ v_t=(1-t)v+ta,\qquad u_t=(1-t)u+ta .
+\]
+Then $v_t\in K\cap A$, $u_t\in J$ and $\|v_t-u_t\|=(1-t)\|v-u\|$. By minimality $v_t\notin B$. Taking $t$ down to zero gives $v\in\cl(A\setminus B)$. Repeating with $b$ places the \emph{same} $v$ in $\cl(B\setminus A)$.
+
+\sub{Checking the six certificates}
+In the table each string means the intersection of the listed neuron regions. Put $X=X_1\cup X_2$. Check on words that $A,B,T$ meet pairwise but have no triple point, and that
+\[
+ A\setminus B\subseteq X,\qquad B\setminus A\subseteq Y,\qquad
+ A\cap B\cap X\cap Y=\varnothing.
+\]
+Both covers are closed. The lemma forces a point in the forbidden fourfold intersection, proving impossibility. The union need not be convex.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Case & $A$ & $B$ & $T$ & $X_1$ & $X_2$ & $Y$ & Open minimum\\\midrule
+A.3 (4)&4&5&6&1&1&2&2\\
+B.1 (2)&1&2&6&3&5&4&2\\
+B.2 (3)&12&3&5&6&6&4&3\\
+B.2 (4)&2&3&5&16&16&4&$\infty$\\
+B.2 (7)&1&3&6&2&2&45&$\infty$\\
+B.2 (9)&1&2&45&3&3&6&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, in A.3 (4) the words $45,146,256$ give the three hits. Whenever 4 fires without 5, neuron 1 fires. Whenever 5 fires without 4, neuron 2 fires. No word contains $1245$. This entire page, including the six finite checks, is formalized in \file{ClosedCode.lean}. The atlas uses $X$ for this obstruction.
+
+\newpagehead{The exceptional planar obstruction}{Two convex unions force a thick core}
+\label{unions}
+A.3 (7) is the only case needing a closed lower bound beyond Helly, the four-cycle and the six impossibilities. Write
+\[
+ A=U_{45},\quad B=U_{46},\quad C=U_{56},\quad D=U_3,\quad T=U_1.
+\]
+For every pair among $A,B,C,D$ the intersection is exactly the same nonempty core $G=U_{3456}$. There are two further identities
+\[
+                   A\cup B=U_4,\qquad B\cup C=U_6 .
+\]
+Thus both unions are convex. The word $46$ gives $b\in B\setminus G$. Words $145,156,13$ give $a\in T\cap A$, $c\in T\cap C$ and $e\in T\cap D$. No point of $T$ belongs to $G$.
+
+\sub{Why the core has interior in any putative closed planar drawing}
+Take $g\in G$. The points $a,c,g$ cannot be collinear. If $g$ lies between $a$ and $c$, then $g\in T$. If $a$ or $c$ lies between the other two, that point is in $A\cap C=G$. Coincidences are excluded as well.
+
+Move $b$ the same small positive fraction toward each of $a,c,g$. All three new points belong to $B$. Indeed $b$ is outside the closed set $A\cup C$, and the respective segments lie in $A\cup B$, $B\cup C$ and $B$. The resulting triangle is a scaled translate of a noncollinear triangle, so $B$ has interior.
+
+Choose $b_0\in\inter B\setminus(A\cup C)$ by density of the interior in a full-dimensional convex set. On $[b_0,a]$ the two closed sets $A,B$ cover the segment and contain opposite endpoints exclusively. They must meet between the endpoints, at a point $u\in G\cap\inter(A\cup B)$. The interior assertion follows by interpolating the ball at $b_0$. In the same way there is $v\in G\cap\inter(B\cup C)$.
+
+The midpoint of $u,v$ belongs to $G$ and to the interiors of both unions. Their intersection is $B$, as $A\cap C\subseteq B$. Hence this midpoint belongs to $\inter B\cap A$. The set $A$ has interior too. A short initial part of the segment from $a$ to $b_0$ lies outside the closed set $B$, inside $\inter(A\cup B)$, and therefore inside $\inter A$. By density $\inter A$ meets $\inter B$. This proves $\inter G\ne\varnothing$.
+
+\sub{The contradiction}
+The interiors of $A,C,D$ now form three open petals with core $\inter G$. The compact triangle $\conv\{a,c,e\}\subseteq T$ has positive distance from the closed set $G$. Adding a sufficiently small open ball gives an open convex transversal that still misses $G$ and meets the three interiors by density. The planar sunflower obstruction applies. This proves $\cd\ge3$, denoted $U$ in the atlas.
+
+
+\newpagehead{Worked construction}{An exact drawing for A.3 (7)}
+The same short formulas attain the lower bound just proved. Put $s=x+y$ and take $K=\{x<2,\ y<2,\ s<-1\}$. Each comma means conjunction.
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}rl@{}}
+\toprule
+Neuron&Region in $\RR^3$\\\midrule
+1&$2s-z>2$\\
+2&$s+z>2$\\
+3&$z<2,\ y-z<2,\ x-z<2,\ s<1$\\
+4&$K$ and $y-z<2$\\
+5&$K$ and $z<2$\\
+6&$K$ and $x-z<2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use either strict inequalities throughout or include equality throughout. If neurons 1 and 2 both fire, addition gives $3s\ge4$, which excludes neuron 3 and $K$. Outside $K$ only a proper subset of $123$ can fire.
+
+Inside $K$, if 5 is absent then $z\ge2$, so 4 and 6 fire. If 5 is present then either of 4 and 6 may fire. Neuron 3 fires there exactly when all three of 4, 5 and 6 fire. If 4 and 6 fire, then $z\ge s/2-2$, hence $2s-z\le 3s/2+2<2$ and 1 cannot fire. If 2 fires in $K$, then $z\ge 2-s\ge3$ and 5 is absent. These implications leave exactly the possibilities in the table.
+
+\sub{Witnesses with strict margins}
+For an active neuron every test is strict. For an inactive neuron some test fails strictly. Thus each point proves the indicated word for both choices of convention.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rr@{\qquad\qquad}rr@{}}
+\toprule
+Word & $(x,y,z)$ & Word & $(x,y,z)$\\\midrule
+$\varnothing$&$(-2,2,-1)$ & $5$&$(-1,-1,-4)$\\
+$1$&$(0,0,-3)$ & $15$&$(-4/3,0,-5)$\\
+$2$&$(0,0,3)$ & $45$&$(0,-2,-3)$\\
+$3$&$(0,0,0)$ & $145$&$(7/4,-3,-19/4)$\\
+$12$&$(0,2,1)$ & $46$&$(-2,0,3)$\\
+$13$&$(0,2/3,-1)$ & $246$&$(-2,0,5)$\\
+$23$&$(0,2/3,5/3)$ & $56$&$(-2,0,-3)$\\
+$3456$&$(-2,0,0)$ & $156$&$(-3,7/4,-19/4)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The open lower bound uses $S(1,3,4,56)$. Here the petals are $U_3,U_4,U_{56}$ and the transversal is $U_1$. Together with the two-union argument this gives \textbf{the vector $(3,3,3)$}. The existence of a three-dimensional drawing alone would leave both lower bounds open.
+
+\newpagehead{Two further constructions}{Small planar systems}
+\sub{B.1 (3) from three affine coordinates}
+Use $z=1/2-x-y$ and the common domain $x<2$. Within that domain set
+\[
+ \begin{array}{c|ccc}
+ i& 1&3&5\\\hline
+ U_i&x>0&y>0&z>0
+ \end{array}
+ \qquad
+ \begin{array}{c|ccc}
+ i& 2&4&6\\\hline
+ U_i&z<-1/2&y<-1/2&x<-1/2 .
+ \end{array}
+\]
+For closed mode include equality in the tests and domain. Each coordinate makes one of three contributions, corresponding to the positive side, the middle band or the negative side. Since the sum is $1/2$, at least one coordinate is positive. With three positives the word is $135$. With two positives the remaining coordinate can be in its middle band or on its negative side, giving six choices. With one positive there are three choices of positive coordinate and four choices of bands for the other two. This yields nineteen nonempty words.
+
+All choices admit strict witnesses. With three positives take each equal to $1/6$. For the other patterns put each nonpositive coordinate at $-1/8$ or $-5/8$ in the required band and distribute the balance equally among the positive coordinates. Even with two negative sides the one positive entry is $7/4<2$. Points with $x>2$ give the empty word. Each pair among $2,4,5$ occurs but the triple does not. Thus $H(245)$ gives a matching lower bound.
+
+\sub{B.2 (2) from a diagonal strip}
+Restrict all regions to $-2<x<2$. In that strip take 1 everywhere, 2 for $x<1$ and 3 for $x>-1$. The remaining tests are
+\[
+             U_4:\ x>0,\ y>2,\qquad
+             U_5:\ |x-y|<1/2,\qquad
+             U_6:\ x<0,\ y<-2.
+\]
+Use weak inequalities for the second drawing. Every point of the strip belongs to 2 or 3. Regions 4 and 6 are disjoint. Where 4 meets 5 one has $x\ge3/2$, so 2 is absent. Where 6 meets 5 one has $x\le -3/2$, so 3 is absent. This leaves the empty word and
+\[
+             1234,\ 1235,\ 1236,\ 1256,\ 1345,\ 123,\ 125,\ 126,\ 134,\ 135,\ 12,\ 13 .
+\]
+Exact witnesses are in the certificate table. Here too $H(245)$ forces the plane. The two drawings have vector $(2,2,2)$. The compact formulas on this page and the preceding page can be used independently of any of the larger examples from which the search began.
+
+
+\clearpage\linespread{1.03}\selectfont
+\newpagehead{Ten closed drawings}{When a plane suffices}
+\label{flat}
+These ten codes have vector $(3,2,3)$. Each region below is the \textbf{closed convex hull} of the indicated points. Two points denote a segment. Coordinates use one common plane within each case. The certificate files include integer half-spaces and a separate verification that their vertices are exactly these points.
+\begin{center}
+\begingroup\fontsize{9}{11}\selectfont\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lclll@{}}\toprule
+Case & Regions & First & Second & Third\\\midrule
+A.1 (1) & 1--3 & $(-3,3)(3,3)$ & $(0,0)(-3,3)$ & $(0,0)(3,3)$\\
+ & 4--6 & $(0,0)(0,3)$ & $(0,1)(0,3)$ & $(0,0)(0,2)$\\[2pt]
+A.1 (6) & 1--3 & $(-1,1)(-1,3)(2,1)(2,3)$ & $(0,0)(-1,1)$ & $(0,0)(0,3)$\\
+ & 4--6 & $(0,3)(2,1)$ & $(0,0)(0,2)$ & $(0,0)(2,1)$\\[2pt]
+A.1 (10) & 1--3 & $(-3,3)(2,3)$ & $(0,0)(-3,3)$ & $(0,3)(3,3)$\\
+ & 4--6 & $(1,3)(3,3)$ & $(0,0)(0,3)$ & $(0,0)(3,3)$\\[2pt]
+A.2 (4) & 1--3 & $(-2,3)(1,0)$ & $(0,0)(-1,0)(-1,2)$ & $(-1,0)(-2,3)$\\
+ & 4--6 & $(0,0)(0,1)$ & $(-1,0)(1,0)$ & $(0,0)(1,0)$\\[2pt]
+A.2 (5) & 1--3 & $(-3,3)(1,3)$ & $(0,0)(0,2)(-1,3)$ & $(0,0)(0,2)(1,3)$\\
+ & 4--6 & $(0,0)(-3,3)$ & $(0,0)(0,3)$ & $(0,1)(0,3)$\\[2pt]
+A.2 (7) & 1--3 & $(-1,3)(3,3)$ & $(0,0)(0,2)(-1,3)$ & $(0,0)(1,3)$\\
+ & 4--6 & $(0,0)(3,3)$ & $(0,0)(0,3)$ & $(0,1)(0,3)$\\[2pt]
+A.2 (9) & 1--3 & $(0,0)(-3,3)$ & $(-1,1)(1,1)(0,2)$ & $(-2,2)(0,2)$\\
+ & 4--6 & $(0,0)(1,1)$ & $(0,0)(0,2)$ & $(0,0)(0,1)$\\[2pt]
+A.3 (5) & 1--3 & $(1,0)(2,0)(-1,1)$ & $(0,0)(-2,3)$ & $(0,-1)(-2,3)$\\
+ & 4--6 & $(0,-1)(0,0)(3/2,0)$ & $(0,0)(2,0)$ & $(0,-1)(2,0)$\\[2pt]
+A.3 (10) & 1--3 & $(-3/2,2)(1/2,0)$ & $(-1,0)(0,3)$ & $(0,0)(0,3)$\\
+ & 4--6 & $(-1,0)(0,0)(-1/2,1)$ & $(-1,0)(1/2,0)$ & $(0,0)(1/2,0)$\\[2pt]
+B.1 (1) & 1--3 & $(-3,1)(3,1)$ & $(-3,1)(1/2,1)$ & $(-1/2,1)(3,1)$\\
+ & 4--6 & $(0,0)(-2,1)$ & $(0,0)(2,1)$ & $(0,0)(-1,1)$\\[2pt]
+\bottomrule\end{tabular*}\endgroup
+\end{center}
+\sub{A.1 (1) in detail}
+\begin{minipage}[c]{.40\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.84, line cap=round]
+\draw[ink,very thick] (-3,3)--(3,3);
+\draw[steel,very thick] (-3,3)--(0,0)--(3,3);
+\draw[teal,ultra thick] (0,0)--(0,3);
+\foreach \x/\y/\txt/\pos in {-3/3/12/above,3/3/13/above,0/3/145/above,0/0/2346/below}{
+\fill[ink] (\x,\y) circle (2pt) node[\pos,font=\small] {$\txt$};}
+\foreach \y in {1,2}{\fill[teal] (0,\y) circle(2.2pt);}
+\node[above] at (-1.5,3) {$1$};
+\node[below left] at (-1.5,1.5) {$2$};
+\node[below right] at (1.5,1.5) {$3$};
+\node[right,teal] at (0,2.46) {$45$};
+\node[right,teal] at (0,1.5) {$456$};
+\node[right,teal] at (0,.66) {$46$};
+\node[steel] at (-2.5,.7) {$\varnothing$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.57\linewidth}
+The labels record the firing words. The vertical segment belongs to region 4. Region 5 starts at height 1 and region 6 stops at height 2. The two marked points inside the segment therefore both give $456$. The upper endpoint gives $145$ and the lower one gives $2346$.
+
+For an open realization the word list forces a sunflower with petals $2,3,4$ and transversal 1. Closed segments can meet along their boundaries. Taking the interiors of these six segments in the plane would leave just the empty word.
+\end{minipage}
+
+\newpagehead{Methods and reproducibility}{Checking the calculations}
+\label{replay}
+For the 44 joint drawings we test open and closed membership separately. We also test a stronger witness condition. A point must satisfy all active inequalities strictly and strictly violate at least one inequality of every inactive region. Every required word has such a witness. The four open-only drawings and ten additional planar closed drawings each need just one mode.
+\[
+              44\cdot64\cdot3+(4+10)\cdot64=9{,}344 .
+\]
+The checks find 2,293 rational witnesses and 7,051 absent patterns. The latter use 11,158 elementary contradictions. There are 766 open, 827 closed and 700 strict witnesses. A second implementation in Z3 agrees on every test.
+
+\sub{Finding short inequalities}
+A known drawing often suggests useful directions even when closing its regions changes the words. Write each row as $a_j\cdot x<b_j$ and allow the offsets $b_j$ to change, keeping shared rows together. For a proposed word, impose all active rows and choose a failed row in each inactive region. When a shared row is required both ways, the branch is impossible. Otherwise reverse the signs for the chosen failures.
+
+If nonnegative weights on these signed normals sum to the zero vector, the same weighted sum of the signed offsets must be nonnegative, and positive if a strict row is used with positive weight. For a finite search one can list minimal dependencies on at most $d+1$ rows. We search for a strict contradiction in each forbidden branch and positive margins for desired words. We also try small changes to directions and small integer coefficients. These are sufficient search conditions. A failed search gives no lower bound.
+
+\sub{What to run}
+From the accompanying directory, with Python 3.10 or newer, run
+\begin{quote}
+\ttfamily python3 verify\_bounds.py\\
+python3 -OBm unittest
+\end{quote}
+The first command checks the finite geometric hypotheses, signed masks, hulls, dimensions, source mappings and the six literal Lean inputs. The tests include deliberate errors. The verifier uses the standard library. It reads proofs of feasibility and impossibility directly, independently of the search. \file{check.py} and \file{certify.py} regenerate witnesses and exclusions. The optional \file{compare_z3.py} requires \file{z3-solver}.
+
+For the six closed obstructions use \file{lake env lean ClosedCode.lean} after installing the pinned Mathlib dependency. The supplement uses Lean 4.33.1. Its six axiom reports contain only \file{propext}, \file{Classical.choice} and \file{Quot.sound}. The separately cited Rim-rule replay uses the author's toolchain.
+
+\newpagehead{Exact data\quad / \quad 1 of 10}{Atlas \quad A.1 \qquad Cases 1--5}
+{\small Each heading gives $(\od,\cd,\nd)$. The first line lists all words. Letters after each neuron number give its rows in order. A row $(a,b)$ with final entry $b$ means $a\cdot x<b$. For a joint drawing the weak form gives the same code. The lower-bound symbols are defined on pages 3--6.}
+\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.1 (1)\quad \color{teal}$(3,2,3)$}\hfill{\sffamily\color{steel}\small Open $S(1,2,3,4)$\quad Closed $H(123)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $2346\enspace 145\enspace 456\enspace 12\enspace 13\enspace 45\enspace 46\enspace 1\enspace 2\enspace 3\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{AB}\quad \textcolor{steel}{2}\thinspace\texttt{CDEFGH}\quad \textcolor{steel}{3}\thinspace\texttt{CDEFIJ}\quad \textcolor{steel}{4}\thinspace\texttt{CDEGJK}\quad \textcolor{steel}{5}\thinspace\texttt{CDGJKL}\quad \textcolor{steel}{6}\thinspace\texttt{CDEGJM}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(-1,-1,-1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(1,1,1,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(-1,0,0,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(0,-1,0,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(0,0,-1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(0,0,1,-2)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(0,1,0,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(1,0,0,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(0,1,0,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{J}}}\kern1pt $(1,0,0,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{K}}}\kern1pt $(0,0,1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{L}}}\kern1pt $(0,0,-1,1)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{M}}}\kern1pt $(0,0,1,0)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=3$. Closed planar hulls on page \pageref{flat}\hfill Drawing source \enspace @rpabani 385878}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.1 (2)\quad \color{teal}$(2,2,2)$}\hfill{\sffamily\color{steel}\small Open $H(124)$\quad Closed $H(124)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $1456\enspace 245\enspace 346\enspace 12\enspace 13\enspace 45\enspace 46\enspace 1\enspace 2\enspace 3\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{AB}\quad \textcolor{steel}{2}\thinspace\texttt{C}\quad \textcolor{steel}{3}\thinspace\texttt{D}\quad \textcolor{steel}{4}\thinspace\texttt{EF}\quad \textcolor{steel}{5}\thinspace\texttt{BEF}\quad \textcolor{steel}{6}\thinspace\texttt{AEF}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(-1,0,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(1,0,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(1,-1,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(-1,1,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(0,-1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(0,1,0)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=2$\hfill Drawing source \enspace @pankajarm 386172}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.1 (3)\quad \color{teal}$(2,2,2)$}\hfill{\sffamily\color{steel}\small Open $C$\quad Closed $C$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $245\enspace 346\enspace 456\enspace 12\enspace 13\enspace 45\enspace 46\enspace 1\enspace 2\enspace 3\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{AB}\quad \textcolor{steel}{2}\thinspace\texttt{CD}\quad \textcolor{steel}{3}\thinspace\texttt{EF}\quad \textcolor{steel}{4}\thinspace\texttt{GH}\quad \textcolor{steel}{5}\thinspace\texttt{GHI}\quad \textcolor{steel}{6}\thinspace\texttt{GHJ}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(0,-1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(0,1,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(-1,0,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(1,0,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(-1,0,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(1,0,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(0,-1,1)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(0,1,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(1,0,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{J}}}\kern1pt $(-1,0,0)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=2$\hfill Drawing source \enspace @rpabani 385878}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.1 (4)\quad \color{teal}$(2,2,2)$}\hfill{\sffamily\color{steel}\small Open $H(125)$\quad Closed $H(125)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $2456\enspace 135\enspace 156\enspace 12\enspace 34\enspace 15\enspace 56\enspace 1\enspace 2\enspace 3\enspace 4\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{ABCD}\quad \textcolor{steel}{2}\thinspace\texttt{ACEF}\quad \textcolor{steel}{3}\thinspace\texttt{GHIJ}\quad \textcolor{steel}{4}\thinspace\texttt{EFIK}\quad \textcolor{steel}{5}\thinspace\texttt{ACKB}\quad \textcolor{steel}{6}\thinspace\texttt{CKBL}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(-2,1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(-1,-2,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(3,2,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(2,-1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(-3,2,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(3,-2,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(-1,-2,-2)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(-3,2,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(1,2,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{J}}}\kern1pt $(2,-1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{K}}}\kern1pt $(-3,-2,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{L}}}\kern1pt $(1,2,1)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=2$\hfill Drawing source \enspace Zaid Mohammed C5-005}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.1 (5)\quad \color{teal}$(2,2,2)$}\hfill{\sffamily\color{steel}\small Open $H(234)$\quad Closed $H(234)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $2456\enspace 156\enspace 235\enspace 12\enspace 34\enspace 25\enspace 56\enspace 1\enspace 2\enspace 3\enspace 4\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{ABCD}\quad \textcolor{steel}{2}\thinspace\texttt{CEBFG}\quad \textcolor{steel}{3}\thinspace\texttt{BHIJ}\quad \textcolor{steel}{4}\thinspace\texttt{CFJKL}\quad \textcolor{steel}{5}\thinspace\texttt{CEJ}\quad \textcolor{steel}{6}\thinspace\texttt{CEJL}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(-1,-2,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(-2,-1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(2,-1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(1,2,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(-1,-2,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(2,1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(-1,2,1)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(2,-1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(2,1,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{J}}}\kern1pt $(-1,2,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{K}}}\kern1pt $(-1,-2,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{L}}}\kern1pt $(-2,1,0)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=2$\hfill Drawing source \enspace Zaid Mohammed C5-006}
+\end{minipage}
+\par\vspace{5pt}
+\newpagehead{Exact data\quad / \quad 2 of 10}{Atlas \quad A.1 \qquad Cases 6--10}
+{\small Each heading gives $(\od,\cd,\nd)$. The first line lists all words. Letters after each neuron number give its rows in order. A row $(a,b)$ with final entry $b$ means $a\cdot x<b$. For a joint drawing the weak form gives the same code. The lower-bound symbols are defined on pages 3--6.}
+\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.1 (6)\quad \color{teal}$(3,2,3)$}\hfill{\sffamily\color{steel}\small Open $S(1,2,3,6)$\quad Closed $H(123)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $2356\enspace 134\enspace 135\enspace 146\enspace 12\enspace 13\enspace 14\enspace 35\enspace 1\enspace 2\enspace 6\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{A}\quad \textcolor{steel}{2}\thinspace\texttt{BCD}\quad \textcolor{steel}{3}\thinspace\texttt{BED}\quad \textcolor{steel}{4}\thinspace\texttt{AF}\quad \textcolor{steel}{5}\thinspace\texttt{EGD}\quad \textcolor{steel}{6}\thinspace\texttt{EC}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(1,-1,1,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(-1,-1,0,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(0,1,-1,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(1,-1,-1,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(-1,0,1,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(1,0,1,-2)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(0,0,-1,1)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=3$. Closed planar hulls on page \pageref{flat}\hfill Drawing source \enspace @rpabani 386081}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.1 (7)\quad \color{teal}$(2,2,2)$}\hfill{\sffamily\color{steel}\small Open $H(123)$\quad Closed $H(123)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $2356\enspace 134\enspace 135\enspace 246\enspace 12\enspace 13\enspace 26\enspace 35\enspace 1\enspace 2\enspace 4\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{AB}\quad \textcolor{steel}{2}\thinspace\texttt{C}\quad \textcolor{steel}{3}\thinspace\texttt{BD}\quad \textcolor{steel}{4}\thinspace\texttt{DEF}\quad \textcolor{steel}{5}\thinspace\texttt{BDG}\quad \textcolor{steel}{6}\thinspace\texttt{CD}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(-1,-1,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(0,-1,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(1,0,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(0,1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(-1,1,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(1,-1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(1,0,1)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=2$\hfill Drawing source \enspace @pankajarm 386311}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.1 (8)\quad \color{teal}$(2,2,2)$}\hfill{\sffamily\color{steel}\small Open $H(124)$\quad Closed $H(124)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $1456\enspace 134\enspace 135\enspace 246\enspace 12\enspace 13\enspace 14\enspace 15\enspace 46\enspace 1\enspace 2\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{ABCDE}\quad \textcolor{steel}{2}\thinspace\texttt{ADF}\quad \textcolor{steel}{3}\thinspace\texttt{GHIJ}\quad \textcolor{steel}{4}\thinspace\texttt{HKLM}\quad \textcolor{steel}{5}\thinspace\texttt{ENO}\quad \textcolor{steel}{6}\thinspace\texttt{KLMN}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(0,-1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(-1,0,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(-1,1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(1,0,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(2,1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(-1,0,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(0,-1,2)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(-1,0,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(1,0,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{J}}}\kern1pt $(0,1,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{K}}}\kern1pt $(1,-1,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{L}}}\kern1pt $(-1,1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{M}}}\kern1pt $(0,1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{N}}}\kern1pt $(-1,0,0)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{O}}}\kern1pt $(1,-1,2)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=2$\hfill Drawing source \enspace @rpabani 385939}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.1 (9)\quad \color{teal}$(2,2,2)$}\hfill{\sffamily\color{steel}\small Open $H(124)$\quad Closed $H(124)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $3456\enspace 134\enspace 135\enspace 246\enspace 12\enspace 13\enspace 34\enspace 35\enspace 46\enspace 1\enspace 2\enspace 3\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{ABCD}\quad \textcolor{steel}{2}\thinspace\texttt{EFGH}\quad \textcolor{steel}{3}\thinspace\texttt{IJK}\quad \textcolor{steel}{4}\thinspace\texttt{LMN}\quad \textcolor{steel}{5}\thinspace\texttt{KOPQ}\quad \textcolor{steel}{6}\thinspace\texttt{LNO}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(-2,1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(-1,0,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(1,0,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(2,-1,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(-2,-3,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(-1,0,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(1,0,3)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(2,3,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(-1,2,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{J}}}\kern1pt $(1,0,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{K}}}\kern1pt $(2,3,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{L}}}\kern1pt $(-1,2,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{M}}}\kern1pt $(1,-2,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{N}}}\kern1pt $(2,-1,2)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{O}}}\kern1pt $(-2,-3,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{P}}}\kern1pt $(-1,0,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{Q}}}\kern1pt $(2,-1,3)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=2$\hfill Drawing source \enspace @rpabani 385939}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.1 (10)\quad \color{teal}$(3,2,3)$}\hfill{\sffamily\color{steel}\small Open $L$\quad Closed $H(125)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $134\enspace 135\enspace 256\enspace 346\enspace 12\enspace 13\enspace 34\enspace 1\enspace 2\enspace 5\enspace 6\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{AB}\quad \textcolor{steel}{2}\thinspace\texttt{CD}\quad \textcolor{steel}{3}\thinspace\texttt{AE}\quad \textcolor{steel}{4}\thinspace\texttt{AEF}\quad \textcolor{steel}{5}\thinspace\texttt{DG}\quad \textcolor{steel}{6}\thinspace\texttt{CG}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(0,0,1,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(1,1,0,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(0,-1,-1,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(1,1,-1,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(-1,0,0,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(-1,-1,1,-1)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(-1,0,-1,0)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=3$. Closed planar hulls on page \pageref{flat}\hfill Drawing source \enspace @pankajarm 386309}
+\end{minipage}
+\par\vspace{5pt}
+\newpagehead{Exact data\quad / \quad 3 of 10}{Atlas \quad A.2 \qquad Cases 1--5}
+{\small Each heading gives $(\od,\cd,\nd)$. The first line lists all words. Letters after each neuron number give its rows in order. A row $(a,b)$ with final entry $b$ means $a\cdot x<b$. For a joint drawing the weak form gives the same code. The lower-bound symbols are defined on pages 3--6.}
+\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.2 (1)\quad \color{teal}$(2,2,2)$}\hfill{\sffamily\color{steel}\small Open $H(123)$\quad Closed $H(123)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $145\enspace 246\enspace 456\enspace 12\enspace 13\enspace 23\enspace 45\enspace 46\enspace 1\enspace 2\enspace 3\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{ABCD}\quad \textcolor{steel}{2}\thinspace\texttt{EFG}\quad \textcolor{steel}{3}\thinspace\texttt{AHIJ}\quad \textcolor{steel}{4}\thinspace\texttt{AK}\quad \textcolor{steel}{5}\thinspace\texttt{AKL}\quad \textcolor{steel}{6}\thinspace\texttt{KM}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(-3,1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(-1,2,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(1,-3,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(3,-1,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(-1,2,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(1,-3,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(1,-2,2)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(1,-3,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(-1,3,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{J}}}\kern1pt $(3,-1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{K}}}\kern1pt $(-1,2,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{L}}}\kern1pt $(3,-1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{M}}}\kern1pt $(-3,1,0)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=2$\hfill Drawing source \enspace @rpabani 385939}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.2 (2)\quad \color{teal}$(2,2,2)$}\hfill{\sffamily\color{steel}\small Open $H(123)$\quad Closed $H(123)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $3456\enspace 145\enspace 246\enspace 12\enspace 13\enspace 23\enspace 45\enspace 46\enspace 1\enspace 2\enspace 3\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{AB}\quad \textcolor{steel}{2}\thinspace\texttt{CD}\quad \textcolor{steel}{3}\thinspace\texttt{EF}\quad \textcolor{steel}{4}\thinspace\texttt{GH}\quad \textcolor{steel}{5}\thinspace\texttt{GHF}\quad \textcolor{steel}{6}\thinspace\texttt{EGH}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(-1,1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(1,-1,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(-1,-1,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(1,1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(-1,2,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(1,2,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(0,-1,2)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(0,1,-1)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=2$\hfill Drawing source \enspace @pankajarm 386312}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.2 (3)\quad \color{teal}$(2,2,2)$}\hfill{\sffamily\color{steel}\small Open $H(123)$\quad Closed $H(123)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $235\enspace 256\enspace 456\enspace 12\enspace 13\enspace 14\enspace 25\enspace 56\enspace 1\enspace 2\enspace 3\enspace 4\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{A}\quad \textcolor{steel}{2}\thinspace\texttt{BC}\quad \textcolor{steel}{3}\thinspace\texttt{DE}\quad \textcolor{steel}{4}\thinspace\texttt{F}\quad \textcolor{steel}{5}\thinspace\texttt{BG}\quad \textcolor{steel}{6}\thinspace\texttt{GH}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(1,2,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(-2,-1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(2,1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(2,1,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(1,0,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(-2,-1,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(-1,-2,-1)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(-2,-1,0)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=2$\hfill Drawing source \enspace @pankajarm 386321}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.2 (4)\quad \color{teal}$(3,2,3)$}\hfill{\sffamily\color{steel}\small Open $S(1,2,4,56)$\quad Closed $H(123)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $2456\enspace 156\enspace 235\enspace 12\enspace 13\enspace 14\enspace 25\enspace 56\enspace 1\enspace 2\enspace 3\enspace 4\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{A}\quad \textcolor{steel}{2}\thinspace\texttt{BC}\quad \textcolor{steel}{3}\thinspace\texttt{BDEF}\quad \textcolor{steel}{4}\thinspace\texttt{BDG}\quad \textcolor{steel}{5}\thinspace\texttt{CD}\quad \textcolor{steel}{6}\thinspace\texttt{CDG}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(2,-1,0,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(-1,-1,1,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(-1,1,0,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(-2,1,-2,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(1,-2,2,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(1,-1,0,0)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(-1,2,-2,1)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=3$. Closed planar hulls on page \pageref{flat}\hfill Drawing source \enspace @Briggs599 386498}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.2 (5)\quad \color{teal}$(3,2,3)$}\hfill{\sffamily\color{steel}\small Open $S(1,2,3,5)$\quad Closed $H(123)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $2345\enspace 2356\enspace 156\enspace 12\enspace 13\enspace 14\enspace 235\enspace 56\enspace 1\enspace 2\enspace 3\enspace 4\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{A}\quad \textcolor{steel}{2}\thinspace\texttt{BCD}\quad \textcolor{steel}{3}\thinspace\texttt{CDE}\quad \textcolor{steel}{4}\thinspace\texttt{BEF}\quad \textcolor{steel}{5}\thinspace\texttt{BDE}\quad \textcolor{steel}{6}\thinspace\texttt{BDEG}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(2,1,0,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(-2,-2,-1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(-1,2,0,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(2,2,-1,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(1,2,2,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(-1,0,2,-2)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(1,0,-2,1)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=3$. Closed planar hulls on page \pageref{flat}\hfill Drawing source \enspace @Briggs599 386495}
+\end{minipage}
+\par\vspace{5pt}
+\newpagehead{Exact data\quad / \quad 4 of 10}{Atlas \quad A.2 \qquad Cases 6--10}
+{\small Each heading gives $(\od,\cd,\nd)$. The first line lists all words. Letters after each neuron number give its rows in order. A row $(a,b)$ with final entry $b$ means $a\cdot x<b$. For a joint drawing the weak form gives the same code. The lower-bound symbols are defined on pages 3--6.}
+\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.2 (6)\quad \color{teal}$(2,2,2)$}\hfill{\sffamily\color{steel}\small Open $H(123)$\quad Closed $H(123)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $3456\enspace 156\enspace 235\enspace 12\enspace 13\enspace 24\enspace 35\enspace 56\enspace 1\enspace 2\enspace 3\enspace 4\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{A}\quad \textcolor{steel}{2}\thinspace\texttt{BC}\quad \textcolor{steel}{3}\thinspace\texttt{DE}\quad \textcolor{steel}{4}\thinspace\texttt{CDF}\quad \textcolor{steel}{5}\thinspace\texttt{CE}\quad \textcolor{steel}{6}\thinspace\texttt{CEF}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(-1,1,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(1,1,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(0,1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(1,-2,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(0,-1,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(-1,2,2)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=2$\hfill Drawing source \enspace @pankajarm 386315}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.2 (7)\quad \color{teal}$(3,2,3)$}\hfill{\sffamily\color{steel}\small Open $S(1,2,3,4)$\quad Closed $H(123)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $2345\enspace 156\enspace 256\enspace 12\enspace 13\enspace 14\enspace 25\enspace 56\enspace 1\enspace 2\enspace 3\enspace 4\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{A}\quad \textcolor{steel}{2}\thinspace\texttt{BCD}\quad \textcolor{steel}{3}\thinspace\texttt{BEF}\quad \textcolor{steel}{4}\thinspace\texttt{CDE}\quad \textcolor{steel}{5}\thinspace\texttt{BDF}\quad \textcolor{steel}{6}\thinspace\texttt{BDFG}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(1,-2,2,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(-1,1,-2,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(1,2,-2,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(2,1,-1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(-1,-1,2,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(0,0,1,2)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(1,1,-2,1)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=3$. Closed planar hulls on page \pageref{flat}\hfill Drawing source \enspace @Briggs599 386392}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.2 (8)\quad \color{teal}$(2,2,2)$}\hfill{\sffamily\color{steel}\small Open $H(123)$\quad Closed $H(123)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $235\enspace 256\enspace 456\enspace 12\enspace 13\enspace 24\enspace 25\enspace 56\enspace 1\enspace 2\enspace 3\enspace 4\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{A}\quad \textcolor{steel}{2}\thinspace\texttt{BCD}\quad \textcolor{steel}{3}\thinspace\texttt{CEF}\quad \textcolor{steel}{4}\thinspace\texttt{GH}\quad \textcolor{steel}{5}\thinspace\texttt{BCE}\quad \textcolor{steel}{6}\thinspace\texttt{CEI}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(2,-1,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(-1,0,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(0,-1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(1,1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(0,1,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(1,0,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(-1,-2,-2)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(-1,1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(-1,0,-2)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=2$\hfill Drawing source \enspace @pankajarm 386318}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.2 (9)\quad \color{teal}$(3,2,3)$}\hfill{\sffamily\color{steel}\small Open $S(2,1,4,5)$\quad Closed $H(123)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $1456\enspace 235\enspace 256\enspace 12\enspace 13\enspace 24\enspace 25\enspace 56\enspace 1\enspace 2\enspace 3\enspace 4\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{ABCD}\quad \textcolor{steel}{2}\thinspace\texttt{DEF}\quad \textcolor{steel}{3}\thinspace\texttt{BGH}\quad \textcolor{steel}{4}\thinspace\texttt{ACFGI}\quad \textcolor{steel}{5}\thinspace\texttt{BFGI}\quad \textcolor{steel}{6}\thinspace\texttt{BFGJ}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(0,-1,-1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(0,-1,1,-3)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(1,-1,-1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(1,0,1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(-1,1,0,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(-1,1,-1,3)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(0,1,1,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(1,1,0,-3)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(1,0,1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{J}}}\kern1pt $(1,-1,0,2)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=3$. Closed planar hulls on page \pageref{flat}\hfill Drawing source \enspace @rpabani 386105}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.2 (10)\quad \color{teal}$(2,2,2)$}\hfill{\sffamily\color{steel}\small Open $H(123)$\quad Closed $H(123)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $235\enspace 356\enspace 456\enspace 12\enspace 13\enspace 24\enspace 35\enspace 56\enspace 1\enspace 2\enspace 3\enspace 4\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{AB}\quad \textcolor{steel}{2}\thinspace\texttt{BC}\quad \textcolor{steel}{3}\thinspace\texttt{DEF}\quad \textcolor{steel}{4}\thinspace\texttt{CG}\quad \textcolor{steel}{5}\thinspace\texttt{CDE}\quad \textcolor{steel}{6}\thinspace\texttt{CEH}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(0,-1,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(2,1,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(1,3,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(-1,3,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(0,-1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(2,1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(-1,0,-3)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(-2,-1,-1)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=2$\hfill Drawing source \enspace @pankajarm 386364}
+\end{minipage}
+\par\vspace{5pt}
+\newpagehead{Exact data\quad / \quad 5 of 10}{Atlas \quad A.3 \qquad Cases 1--5}
+{\small Each heading gives $(\od,\cd,\nd)$. The first line lists all words. Letters after each neuron number give its rows in order. A row $(a,b)$ with final entry $b$ means $a\cdot x<b$. For a joint drawing the weak form gives the same code. The lower-bound symbols are defined on pages 3--6.}
+\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.3 (1)\quad \color{teal}$(2,2,2)$}\hfill{\sffamily\color{steel}\small Open $H(123)$\quad Closed $H(123)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $146\enspace 156\enspace 246\enspace 12\enspace 13\enspace 23\enspace 45\enspace 16\enspace 46\enspace 1\enspace 2\enspace 3\enspace 4\enspace 5\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{AB}\quad \textcolor{steel}{2}\thinspace\texttt{ACD}\quad \textcolor{steel}{3}\thinspace\texttt{EF}\quad \textcolor{steel}{4}\thinspace\texttt{EG}\quad \textcolor{steel}{5}\thinspace\texttt{GH}\quad \textcolor{steel}{6}\thinspace\texttt{AG}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(-1,-2,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(2,1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(-1,-1,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(-1,0,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(-2,1,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(-1,-2,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(1,2,0)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(1,0,-1)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=2$\hfill Drawing source \enspace @Briggs599 386503}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.3 (2)\quad \color{teal}$(2,2,2)$}\hfill{\sffamily\color{steel}\small Open $H(123)$\quad Closed $H(123)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $145\enspace 146\enspace 245\enspace 346\enspace 12\enspace 13\enspace 23\enspace 14\enspace 45\enspace 46\enspace 1\enspace 2\enspace 3\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{ABC}\quad \textcolor{steel}{2}\thinspace\texttt{DE}\quad \textcolor{steel}{3}\thinspace\texttt{FG}\quad \textcolor{steel}{4}\thinspace\texttt{HI}\quad \textcolor{steel}{5}\thinspace\texttt{HIJ}\quad \textcolor{steel}{6}\thinspace\texttt{HIK}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(2,-3,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(-3,-1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(1,3,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(-1,-3,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(1,3,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(2,-3,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(-2,3,3)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(3,1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(-3,-1,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{J}}}\kern1pt $(-1,3,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{K}}}\kern1pt $(1,-3,-1)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=2$\hfill Drawing source \enspace @pankajarm 386319}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.3 (3)\quad \color{teal}$(2,2,2)$}\hfill{\sffamily\color{steel}\small Open $H(123)$\quad Closed $H(123)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $145\enspace 146\enspace 156\enspace 245\enspace 12\enspace 13\enspace 23\enspace 14\enspace 15\enspace 16\enspace 45\enspace 1\enspace 2\enspace 3\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{A}\quad \textcolor{steel}{2}\thinspace\texttt{BC}\quad \textcolor{steel}{3}\thinspace\texttt{CDEF}\quad \textcolor{steel}{4}\thinspace\texttt{GHI}\quad \textcolor{steel}{5}\thinspace\texttt{GIJ}\quad \textcolor{steel}{6}\thinspace\texttt{K}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(0,1,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(-1,-2,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(0,-1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(-3,1,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(0,1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(3,-1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(-2,3,2)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(2,-3,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(2,-1,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{J}}}\kern1pt $(-2,1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{K}}}\kern1pt $(0,1,-3)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=2$\hfill Drawing source \enspace @pankajarm 386320}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.3 (4)\quad \color{teal}$(2,\infty,\infty)$}\hfill{\sffamily\color{steel}\small Open $H(123)$\quad Closed $X$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $145\enspace 146\enspace 245\enspace 256\enspace 12\enspace 13\enspace 23\enspace 14\enspace 25\enspace 45\enspace 1\enspace 2\enspace 3\enspace 6\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{AB}\quad \textcolor{steel}{2}\thinspace\texttt{CD}\quad \textcolor{steel}{3}\thinspace\texttt{EFGH}\quad \textcolor{steel}{4}\thinspace\texttt{AI}\quad \textcolor{steel}{5}\thinspace\texttt{DJ}\quad \textcolor{steel}{6}\thinspace\texttt{KL}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(1,-2,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(2,1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(-2,1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(-1,-2,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(-1,0,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(0,-1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(0,1,0)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(1,0,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(1,-1,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{J}}}\kern1pt $(-1,-1,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{K}}}\kern1pt $(0,-1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{L}}}\kern1pt $(0,1,-1)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}open only, $d=2$\hfill Drawing source \enspace @pankajarm 386323}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.3 (5)\quad \color{teal}$(3,2,3)$}\hfill{\sffamily\color{steel}\small Open $S(1,3,4,6)$\quad Closed $H(123)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $145\enspace 156\enspace 245\enspace 346\enspace 12\enspace 13\enspace 23\enspace 15\enspace 45\enspace 1\enspace 2\enspace 3\enspace 4\enspace 6\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{ABCD}\quad \textcolor{steel}{2}\thinspace\texttt{CEF}\quad \textcolor{steel}{3}\thinspace\texttt{FG}\quad \textcolor{steel}{4}\thinspace\texttt{FH}\quad \textcolor{steel}{5}\thinspace\texttt{ACH}\quad \textcolor{steel}{6}\thinspace\texttt{GH}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(-1,-1,-1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(0,1,1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(0,1,2,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(1,0,1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(-1,-1,-1,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(0,0,1,-1)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(0,1,0,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(1,0,0,0)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=3$. Closed planar hulls on page \pageref{flat}\hfill Drawing source \enspace @bigdog69-lab Petals}
+\end{minipage}
+\par\vspace{5pt}
+\newpagehead{Exact data\quad / \quad 6 of 10}{Atlas \quad A.3 \qquad Cases 6--10}
+{\small Each heading gives $(\od,\cd,\nd)$. The first line lists all words. Letters after each neuron number give its rows in order. A row $(a,b)$ with final entry $b$ means $a\cdot x<b$. For a joint drawing the weak form gives the same code. The lower-bound symbols are defined on pages 3--6.}
+\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.3 (6)\quad \color{teal}$(2,2,2)$}\hfill{\sffamily\color{steel}\small Open $H(123)$\quad Closed $H(123)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $145\enspace 156\enspace 246\enspace 456\enspace 12\enspace 13\enspace 23\enspace 15\enspace 45\enspace 46\enspace 56\enspace 1\enspace 2\enspace 3\enspace 5\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{A}\quad \textcolor{steel}{2}\thinspace\texttt{B}\quad \textcolor{steel}{3}\thinspace\texttt{CD}\quad \textcolor{steel}{4}\thinspace\texttt{EFG}\quad \textcolor{steel}{5}\thinspace\texttt{HI}\quad \textcolor{steel}{6}\thinspace\texttt{EGJ}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(3,-1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(-2,1,-3)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(-2,-3,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(2,3,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(1,-2,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(-3,2,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(-1,2,2)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(-2,-3,-3)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(3,-1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{J}}}\kern1pt $(-1,-2,-3)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=2$\hfill Drawing source \enspace @pankajarm 386322}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.3 (7)\quad \color{teal}$(3,3,3)$}\hfill{\sffamily\color{steel}\small Open $S(1,3,4,56)$\quad Closed $U$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $3456\enspace 145\enspace 156\enspace 246\enspace 12\enspace 13\enspace 23\enspace 15\enspace 45\enspace 46\enspace 56\enspace 1\enspace 2\enspace 3\enspace 5\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{A}\quad \textcolor{steel}{2}\thinspace\texttt{B}\quad \textcolor{steel}{3}\thinspace\texttt{CDEF}\quad \textcolor{steel}{4}\thinspace\texttt{DGHI}\quad \textcolor{steel}{5}\thinspace\texttt{CGHI}\quad \textcolor{steel}{6}\thinspace\texttt{EGHI}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(-2,-2,1,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(-1,-1,-1,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(0,0,1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(0,1,-1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(1,0,-1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(1,1,0,1)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(0,1,0,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(1,0,0,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(1,1,0,-1)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=3$\hfill Drawing source \enspace direct formula}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.3 (8)\quad \color{teal}$(2,2,2)$}\hfill{\sffamily\color{steel}\small Open $H(123)$\quad Closed $H(123)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $145\enspace 245\enspace 346\enspace 456\enspace 12\enspace 13\enspace 23\enspace 45\enspace 46\enspace 1\enspace 2\enspace 3\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{AB}\quad \textcolor{steel}{2}\thinspace\texttt{CD}\quad \textcolor{steel}{3}\thinspace\texttt{EF}\quad \textcolor{steel}{4}\thinspace\texttt{G}\quad \textcolor{steel}{5}\thinspace\texttt{GH}\quad \textcolor{steel}{6}\thinspace\texttt{GI}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(-1,-1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(1,1,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(-1,0,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(1,0,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(-1,1,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(1,-1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(0,-1,-2)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(1,0,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(-1,0,-1)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=2$\hfill Drawing source \enspace @pankajarm 386365}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.3 (9)\quad \color{teal}$(2,2,2)$}\hfill{\sffamily\color{steel}\small Open $H(123)$\quad Closed $H(123)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $145\enspace 246\enspace 356\enspace 456\enspace 12\enspace 13\enspace 23\enspace 45\enspace 46\enspace 56\enspace 1\enspace 2\enspace 3\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{A}\quad \textcolor{steel}{2}\thinspace\texttt{B}\quad \textcolor{steel}{3}\thinspace\texttt{C}\quad \textcolor{steel}{4}\thinspace\texttt{DEFG}\quad \textcolor{steel}{5}\thinspace\texttt{EFGH}\quad \textcolor{steel}{6}\thinspace\texttt{EFGI}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(-1,0,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(0,-1,-3)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(1,1,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(-1,-1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(-1,0,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(0,-1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(1,1,2)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(0,1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(1,0,1)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=2$\hfill Drawing source \enspace @bigdog69-lab Triangle}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large A.3 (10)\quad \color{teal}$(3,2,3)$}\hfill{\sffamily\color{steel}\small Open $S(1,3,4,56)$\quad Closed $H(123)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $3456\enspace 156\enspace 245\enspace 12\enspace 13\enspace 14\enspace 23\enspace 45\enspace 56\enspace 1\enspace 2\enspace 3\enspace 4\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{ABCD}\quad \textcolor{steel}{2}\thinspace\texttt{AEF}\quad \textcolor{steel}{3}\thinspace\texttt{BFGH}\quad \textcolor{steel}{4}\thinspace\texttt{DGIJ}\quad \textcolor{steel}{5}\thinspace\texttt{DFIJ}\quad \textcolor{steel}{6}\thinspace\texttt{FHIJ}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(-1,0,-1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(0,1,-1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(1,-1,-1,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(1,0,-1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(-1,-1,1,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(0,0,1,1)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(-1,-1,0,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(1,1,0,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(0,-1,0,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{J}}}\kern1pt $(0,1,-1,-2)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=3$. Closed planar hulls on page \pageref{flat}\hfill Drawing source \enspace @rpabani 386182}
+\end{minipage}
+\par\vspace{5pt}
+\newpagehead{Exact data\quad / \quad 7 of 10}{Atlas \quad B.1 \qquad Cases 1--5}
+{\small Each heading gives $(\od,\cd,\nd)$. The first line lists all words. Letters after each neuron number give its rows in order. A row $(a,b)$ with final entry $b$ means $a\cdot x<b$. For a joint drawing the weak form gives the same code. The lower-bound symbols are defined on pages 3--6.}
+\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large B.1 (1)\quad \color{teal}$(3,2,3)$}\hfill{\sffamily\color{steel}\small Open $S(1,4,5,6)$\quad Closed $H(145)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $123\enspace 124\enspace 126\enspace 135\enspace 456\enspace 12\enspace 13\enspace 4\enspace 5\enspace 6\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{AB}\quad \textcolor{steel}{2}\thinspace\texttt{ABC}\quad \textcolor{steel}{3}\thinspace\texttt{ABD}\quad \textcolor{steel}{4}\thinspace\texttt{EFGHIJ}\quad \textcolor{steel}{5}\thinspace\texttt{EFGHKL}\quad \textcolor{steel}{6}\thinspace\texttt{EFGILM}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(-1,-1,-1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(1,1,1,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(-1,2,-1,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(1,-2,1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(-1,0,0,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(0,-1,0,2)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(0,0,-1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(0,0,1,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(0,1,0,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{J}}}\kern1pt $(1,0,0,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{K}}}\kern1pt $(0,1,0,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{L}}}\kern1pt $(1,0,0,-1)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{M}}}\kern1pt $(0,0,1,2)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=3$. Closed planar hulls on page \pageref{flat}\hfill Drawing source \enspace @Briggs599 386535}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large B.1 (2)\quad \color{teal}$(2,\infty,\infty)$}\hfill{\sffamily\color{steel}\small Open $H(125)$\quad Closed $X$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $123\enspace 124\enspace 135\enspace 156\enspace 245\enspace 246\enspace 12\enspace 13\enspace 15\enspace 24\enspace 5\enspace 6\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{ABCD}\quad \textcolor{steel}{2}\thinspace\texttt{CEF}\quad \textcolor{steel}{3}\thinspace\texttt{ACDGH}\quad \textcolor{steel}{4}\thinspace\texttt{CEFI}\quad \textcolor{steel}{5}\thinspace\texttt{ABJK}\quad \textcolor{steel}{6}\thinspace\texttt{ALMN}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(1,1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(1,2,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(-1,-2,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(0,1,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(1,-1,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(-1,1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(1,2,0)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(-1,2,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(1,-2,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{J}}}\kern1pt $(-1,-2,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{K}}}\kern1pt $(-1,-1,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{L}}}\kern1pt $(1,2,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{M}}}\kern1pt $(-1,-2,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{N}}}\kern1pt $(-1,-1,-1)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}open only, $d=2$\hfill Drawing source \enspace @rpabani 386466}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large B.1 (3)\quad \color{teal}$(2,2,2)$}\hfill{\sffamily\color{steel}\small Open $H(246)$\quad Closed $H(246)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $123\enspace 124\enspace 135\enspace 145\enspace 236\enspace 356\enspace 456\enspace 12\enspace 13\enspace 14\enspace 15\enspace 23\enspace 35\enspace 36\enspace 45\enspace 56\enspace 1\enspace 3\enspace 5\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{AB}\quad \textcolor{steel}{2}\thinspace\texttt{AC}\quad \textcolor{steel}{3}\thinspace\texttt{AD}\quad \textcolor{steel}{4}\thinspace\texttt{AE}\quad \textcolor{steel}{5}\thinspace\texttt{AF}\quad \textcolor{steel}{6}\thinspace\texttt{G}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(1,0,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(-1,0,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(-1,-1,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(0,-1,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(0,2,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(2,2,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(2,0,-1)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=2$\hfill Drawing source \enspace direct formula}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large B.1 (4)\quad \color{teal}$(2,2,2)$}\hfill{\sffamily\color{steel}\small Open $H(134)$\quad Closed $H(134)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $123\enspace 124\enspace 126\enspace 145\enspace 156\enspace 234\enspace 356\enspace 456\enspace 12\enspace 14\enspace 15\enspace 16\enspace 23\enspace 24\enspace 45\enspace 56\enspace 1\enspace 2\enspace 3\enspace 5\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{ABC}\quad \textcolor{steel}{2}\thinspace\texttt{BDE}\quad \textcolor{steel}{3}\thinspace\texttt{EF}\quad \textcolor{steel}{4}\thinspace\texttt{EG}\quad \textcolor{steel}{5}\thinspace\texttt{HI}\quad \textcolor{steel}{6}\thinspace\texttt{IJ}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(-3,1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(1,2,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(1,-1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(-3,1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(-1,-1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(-2,-1,-3)$}\enspace {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(2,3,-3)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(3,-1,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(3,1,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{J}}}\kern1pt $(0,-1,0)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=2$\hfill Drawing source \enspace @rpabani 386243}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large B.1 (5)\quad \color{teal}$(3,3,3)$}\hfill{\sffamily\color{steel}\small Open $H(1234)$\quad Closed $H(1234)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $123\enspace 124\enspace 126\enspace 134\enspace 136\enspace 145\enspace 234\enspace 256\enspace 345\enspace 12\enspace 13\enspace 14\enspace 16\enspace 23\enspace 24\enspace 26\enspace 34\enspace 45\enspace 1\enspace 2\enspace 3\enspace 4\enspace 5\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{ABC}\quad \textcolor{steel}{2}\thinspace\texttt{BDEF}\quad \textcolor{steel}{3}\thinspace\texttt{EG}\quad \textcolor{steel}{4}\thinspace\texttt{AH}\quad \textcolor{steel}{5}\thinspace\texttt{HI}\quad \textcolor{steel}{6}\thinspace\texttt{BDEI}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(0,-1,0,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(0,1,1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(1,1,-1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(-1,0,0,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(0,-1,1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(0,0,1,-1)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(-1,-1,0,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(1,0,1,-3)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(1,1,-1,1)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=3$\hfill Drawing source \enspace @rpabani 386334}
+\end{minipage}
+\par\vspace{5pt}
+\newpagehead{Exact data\quad / \quad 8 of 10}{Atlas \quad B.1 \qquad Cases 6--10}
+{\small Each heading gives $(\od,\cd,\nd)$. The first line lists all words. Letters after each neuron number give its rows in order. A row $(a,b)$ with final entry $b$ means $a\cdot x<b$. For a joint drawing the weak form gives the same code. The lower-bound symbols are defined on pages 3--6.}
+\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large B.1 (6)\quad \color{teal}$(2,2,2)$}\hfill{\sffamily\color{steel}\small Open $H(234)$\quad Closed $H(234)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $123\enspace 124\enspace 125\enspace 126\enspace 134\enspace 135\enspace 156\enspace 245\enspace 346\enspace 356\enspace 12\enspace 13\enspace 14\enspace 15\enspace 16\enspace 24\enspace 25\enspace 34\enspace 35\enspace 36\enspace 56\enspace 1\enspace 2\enspace 3\enspace 5\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{ABC}\quad \textcolor{steel}{2}\thinspace\texttt{CD}\quad \textcolor{steel}{3}\thinspace\texttt{BEF}\quad \textcolor{steel}{4}\thinspace\texttt{GHI}\quad \textcolor{steel}{5}\thinspace\texttt{HJ}\quad \textcolor{steel}{6}\thinspace\texttt{BCK}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(-1,2,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(3,-1,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(3,1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(-3,1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(-1,-3,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(1,-2,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(-2,-3,1)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(2,-1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(2,3,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{J}}}\kern1pt $(1,3,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{K}}}\kern1pt $(1,0,-3)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=2$\hfill Drawing source \enspace @rpabani 386334}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large B.1 (7)\quad \color{teal}$(3,3,3)$}\hfill{\sffamily\color{steel}\small Open $H(1346)$\quad Closed $H(1346)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $123\;124\;125\;126\;134\;135\;136\;146\;156\;245\;346\;12\;13\;14\;15\;16\;24\;25\;34\;36\;46\;1\;2\;3\;4\;6\;\varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{AB}\quad \textcolor{steel}{2}\thinspace\texttt{ACDEF}\quad \textcolor{steel}{3}\thinspace\texttt{EFG}\quad \textcolor{steel}{4}\thinspace\texttt{CH}\quad \textcolor{steel}{5}\thinspace\texttt{AFI}\quad \textcolor{steel}{6}\thinspace\texttt{BJ}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(1,0,-1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(1,0,0,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(-1,1,-1,-3)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(0,0,-1,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(0,1,0,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(1,1,0,-1)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(0,-1,1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(-1,0,1,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(-1,-1,-1,-3)$}\enspace {\textcolor{teal}{\textsf{\textbf{J}}}\kern1pt $(1,0,1,-3)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=3$\hfill Drawing source \enspace @rpabani 386334}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large B.1 (8)\quad \color{teal}$(3,3,3)$}\hfill{\sffamily\color{steel}\small Open $H(1235)$\quad Closed $H(1235)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $123\;124\;125\;135\;145\;156\;235\;236\;246\;256\;345\;356\;12\;13\;14\;15\;23\;24\;25\;26\;35\;36\;45\;56\;1\;2\;3\;5\;6\;\varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{AB}\quad \textcolor{steel}{2}\thinspace\texttt{CD}\quad \textcolor{steel}{3}\thinspace\texttt{EF}\quad \textcolor{steel}{4}\thinspace\texttt{DEGH}\quad \textcolor{steel}{5}\thinspace\texttt{I}\quad \textcolor{steel}{6}\thinspace\texttt{AEGJ}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(-1,1,-1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(1,1,1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(-1,1,-1,-3)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(0,-1,0,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(-1,0,1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(0,-1,1,-3)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(0,1,1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(1,1,-1,-3)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(1,-1,0,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{J}}}\kern1pt $(0,-1,-1,-2)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=3$\hfill Drawing source \enspace @rpabani 386405}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large B.1 (9)\quad \color{teal}$(3,3,3)$}\hfill{\sffamily\color{steel}\small Open $H(1234)$\quad Closed $H(1234)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $123\;124\;126\;134\;135\;136\;145\;234\;235\;245\;345\;346\;356\;12\;13\;14\;15\;16\;23\;24\;25\;34\;35\;36\;45\;1\;2\;3\;4\;5\;\varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{A}\quad \textcolor{steel}{2}\thinspace\texttt{B}\quad \textcolor{steel}{3}\thinspace\texttt{C}\quad \textcolor{steel}{4}\thinspace\texttt{D}\quad \textcolor{steel}{5}\thinspace\texttt{EFGHI}\quad \textcolor{steel}{6}\thinspace\texttt{JKLMNO}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(-1,-1,-1,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(1,0,0,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(0,1,0,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(0,0,1,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(-1,-1,-1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(0,0,1,0)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(0,1,0,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(0,1,1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(1,0,0,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{J}}}\kern1pt $(-3,0,-1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{K}}}\kern1pt $(0,-3,2,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{L}}}\kern1pt $(0,0,-1,3)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{M}}}\kern1pt $(0,0,1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{N}}}\kern1pt $(0,3,-2,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{O}}}\kern1pt $(3,0,1,1)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=3$\hfill Drawing source \enspace @Briggs599 386488}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large B.1 (10)\quad \color{teal}$(3,3,3)$}\hfill{\sffamily\color{steel}\small Open $H(1235)$\quad Closed $H(1235)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $123\;124\;125\;126\;135\;136\;146\;156\;235\;236\;245\;256\;345\;356\;12\;13\;14\;15\;16\;23\;24\;25\;26\;35\;36\;45\;56\;1\;2\;3\;5\;6\;\varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{A}\quad \textcolor{steel}{2}\thinspace\texttt{BCD}\quad \textcolor{steel}{3}\thinspace\texttt{BEF}\quad \textcolor{steel}{4}\thinspace\texttt{BFG}\quad \textcolor{steel}{5}\thinspace\texttt{H}\quad \textcolor{steel}{6}\thinspace\texttt{I}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(1,1,1,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(-1,-1,1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(0,-1,-1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(0,1,0,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(-1,-1,0,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(1,-1,1,-1)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(0,1,-1,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(0,-1,-1,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(-1,1,0,-1)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=3$\hfill Drawing source \enspace @rpabani 386441}
+\end{minipage}
+\par\vspace{5pt}
+\newpagehead{Exact data\quad / \quad 9 of 10}{Atlas \quad B.2 \qquad Cases 1--5}
+{\small Each heading gives $(\od,\cd,\nd)$. The first line lists all words. Letters after each neuron number give its rows in order. A row $(a,b)$ with final entry $b$ means $a\cdot x<b$. For a joint drawing the weak form gives the same code. The lower-bound symbols are defined on pages 3--6.}
+\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large B.2 (1)\quad \color{teal}$(2,2,2)$}\hfill{\sffamily\color{steel}\small Open $H(245)$\quad Closed $H(245)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $1234\enspace 1235\enspace 1246\enspace 1256\enspace 1345\enspace 123\enspace 124\enspace 125\enspace 126\enspace 134\enspace 135\enspace 12\enspace 13\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{ABC}\quad \textcolor{steel}{2}\thinspace\texttt{ABCD}\quad \textcolor{steel}{3}\thinspace\texttt{BCE}\quad \textcolor{steel}{4}\thinspace\texttt{FGHI}\quad \textcolor{steel}{5}\thinspace\texttt{GJKL}\quad \textcolor{steel}{6}\thinspace\texttt{GKM}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(-1,-3,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(-2,-1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(-1,3,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(-3,2,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(3,-2,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(-1,-3,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(-1,3,2)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(3,-2,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(1,3,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{J}}}\kern1pt $(-2,-1,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{K}}}\kern1pt $(1,-3,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{L}}}\kern1pt $(2,1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{M}}}\kern1pt $(-3,2,-2)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=2$\hfill Drawing source \enspace @rpabani 385939}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large B.2 (2)\quad \color{teal}$(2,2,2)$}\hfill{\sffamily\color{steel}\small Open $H(245)$\quad Closed $H(245)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $1234\enspace 1235\enspace 1236\enspace 1256\enspace 1345\enspace 123\enspace 125\enspace 126\enspace 134\enspace 135\enspace 12\enspace 13\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{AB}\quad \textcolor{steel}{2}\thinspace\texttt{AC}\quad \textcolor{steel}{3}\thinspace\texttt{BD}\quad \textcolor{steel}{4}\thinspace\texttt{BEF}\quad \textcolor{steel}{5}\thinspace\texttt{ABGH}\quad \textcolor{steel}{6}\thinspace\texttt{AIJ}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(-1,0,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(1,0,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(1,0,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(-1,0,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(-1,0,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(0,-1,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(2,-2,1)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(-2,2,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(1,0,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{J}}}\kern1pt $(0,1,-2)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=2$\hfill Drawing source \enspace direct formula}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large B.2 (3)\quad \color{teal}$(3,\infty,\infty)$}\hfill{\sffamily\color{steel}\small Open $H(1235)$\quad Closed $X$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $1234\enspace 1236\enspace 1256\enspace 1345\enspace 2345\enspace 123\enspace 126\enspace 134\enspace 234\enspace 345\enspace 15\enspace 25\enspace 34\enspace 1\enspace 2\enspace 5\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{AB}\quad \textcolor{steel}{2}\thinspace\texttt{CDE}\quad \textcolor{steel}{3}\thinspace\texttt{BFG}\quad \textcolor{steel}{4}\thinspace\texttt{BFGH}\quad \textcolor{steel}{5}\thinspace\texttt{DI}\quad \textcolor{steel}{6}\thinspace\texttt{ABDEJ}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(-1,0,0,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(-1,0,1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(-2,-1,1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(-1,-1,-1,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(0,-1,0,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(0,1,-2,2)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(1,-1,-2,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(1,1,-2,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(1,2,2,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{J}}}\kern1pt $(-1,-1,2,-2)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}open only, $d=3$\hfill Drawing source \enspace @rpabani 386496}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large B.2 (4)\quad \color{teal}$(\infty,\infty,\infty)$}\hfill{\sffamily\color{steel}\small Open $R$\quad Closed $X$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $1234\enspace 1236\enspace 1256\enspace 1345\enspace 2346\enspace 123\enspace 126\enspace 134\enspace 234\enspace 236\enspace 15\enspace 23\enspace 1\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{steel}Rim roles $(2,3,6,4,1,5)$\quad Closed-cover roles $(2,3,5,16,16,4)$.\par No finite drawing exists. See the two impossibility arguments on pages 4 and 5.}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large B.2 (5)\quad \color{teal}$(2,2,2)$}\hfill{\sffamily\color{steel}\small Open $H(245)$\quad Closed $H(245)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $1234\enspace 1235\enspace 1256\enspace 1345\enspace 2356\enspace 123\enspace 125\enspace 134\enspace 135\enspace 235\enspace 256\enspace 13\enspace 25\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{ABCD}\quad \textcolor{steel}{2}\thinspace\texttt{ADEF}\quad \textcolor{steel}{3}\thinspace\texttt{ABDG}\quad \textcolor{steel}{4}\thinspace\texttt{DHI}\quad \textcolor{steel}{5}\thinspace\texttt{ADFJ}\quad \textcolor{steel}{6}\thinspace\texttt{ADFK}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(-1,-3,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(2,1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(-3,-2,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(1,3,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(3,-2,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(-2,-1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(-3,2,2)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(3,-2,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(-2,-1,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{J}}}\kern1pt $(3,2,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{K}}}\kern1pt $(2,1,-2)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=2$\hfill Drawing source \enspace Zaid Mohammed C5-096}
+\end{minipage}
+\par\vspace{5pt}
+\newpagehead{Exact data\quad / \quad 10 of 10}{Atlas \quad B.2 \qquad Cases 6--10}
+{\small Each heading gives $(\od,\cd,\nd)$. The first line lists all words. Letters after each neuron number give its rows in order. A row $(a,b)$ with final entry $b$ means $a\cdot x<b$. For a joint drawing the weak form gives the same code. The lower-bound symbols are defined on pages 3--6.}
+\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large B.2 (6)\quad \color{teal}$(3,3,3)$}\hfill{\sffamily\color{steel}\small Open $H(1345)$\quad Closed $H(1345)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $1234\enspace 1235\enspace 1236\enspace 1245\enspace 1456\enspace 2345\enspace 123\enspace 124\enspace 125\enspace 145\enspace 234\enspace 235\enspace 245\enspace 12\enspace 16\enspace 23\enspace 24\enspace 25\enspace 1\enspace 2\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{AB}\quad \textcolor{steel}{2}\thinspace\texttt{BC}\quad \textcolor{steel}{3}\thinspace\texttt{BCD}\quad \textcolor{steel}{4}\thinspace\texttt{EFG}\quad \textcolor{steel}{5}\thinspace\texttt{EGH}\quad \textcolor{steel}{6}\thinspace\texttt{BI}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(0,-1,0,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(0,2,-1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(0,1,0,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(0,1,1,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(-1,3,-1,-3)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(1,-1,-1,-1)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(1,1,-1,-3)$}\enspace {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(-1,1,-1,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(0,-3,1,-2)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=3$\hfill Drawing source \enspace @rpabani 386509}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large B.2 (7)\quad \color{teal}$(\infty,\infty,\infty)$}\hfill{\sffamily\color{steel}\small Open $R$\quad Closed $X$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $1234\enspace 1235\enspace 1246\enspace 1256\enspace 1345\enspace 3456\enspace 123\enspace 124\enspace 125\enspace 126\enspace 134\enspace 135\enspace 345\enspace 12\enspace 13\enspace 46\enspace 56\enspace 4\enspace 5\enspace 6\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{steel}Rim roles $(1,3,2,5,4,6)$\quad Closed-cover roles $(1,3,6,2,2,45)$.\par No finite drawing exists. See the two impossibility arguments on pages 4 and 5.}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large B.2 (8)\quad \color{teal}$(3,3,3)$}\hfill{\sffamily\color{steel}\small Open $H(1245)$\quad Closed $H(1245)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $1234\enspace 1235\enspace 1246\enspace 1256\enspace 1345\enspace 2345\enspace 123\enspace 124\enspace 125\enspace 126\enspace 134\enspace 135\enspace 234\enspace 235\enspace 345\enspace 12\enspace 13\enspace 23\enspace 34\enspace 35\enspace 3\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{AB}\quad \textcolor{steel}{2}\thinspace\texttt{CB}\quad \textcolor{steel}{3}\thinspace\texttt{DB}\quad \textcolor{steel}{4}\thinspace\texttt{EFB}\quad \textcolor{steel}{5}\thinspace\texttt{GB}\quad \textcolor{steel}{6}\thinspace\texttt{HB}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(-1,0,1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(1,-1,-1,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(0,-1,0,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(1,0,-1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(-1,0,1,3)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(1,1,0,-1)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(0,0,-1,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(-1,0,1,-3)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=3$\hfill Drawing source \enspace @rpabani 386243}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large B.2 (9)\quad \color{teal}$(3,\infty,\infty)$}\hfill{\sffamily\color{steel}\small Open $H(1245)$\quad Closed $X$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $1234\enspace 1235\enspace 1246\enspace 1256\enspace 1345\enspace 2456\enspace 123\enspace 124\enspace 125\enspace 126\enspace 134\enspace 135\enspace 246\enspace 256\enspace 12\enspace 13\enspace 26\enspace 45\enspace 4\enspace 5\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{AB}\quad \textcolor{steel}{2}\thinspace\texttt{BC}\quad \textcolor{steel}{3}\thinspace\texttt{ABD}\quad \textcolor{steel}{4}\thinspace\texttt{BEF}\quad \textcolor{steel}{5}\thinspace\texttt{BEG}\quad \textcolor{steel}{6}\thinspace\texttt{BCH}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(-1,0,0,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(-1,1,-1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(-1,0,1,-2)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(0,0,-1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(0,1,0,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(1,-1,0,2)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(1,1,-1,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(0,0,1,-2)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}open only, $d=3$\hfill Drawing source \enspace @rpabani 386479}
+\end{minipage}
+\par\vfill\dashline
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\color{ink}\bfseries\large B.2 (10)\quad \color{teal}$(2,2,2)$}\hfill{\sffamily\color{steel}\small Open $H(245)$\quad Closed $H(245)$}\par\vspace{3pt}
+{\fontsize{9.3}{11}\selectfont\color{ink} $1234\enspace 1235\enspace 1236\enspace 1246\enspace 1256\enspace 1345\enspace 123\enspace 124\enspace 125\enspace 126\enspace 134\enspace 135\enspace 12\enspace 13\enspace \varnothing$}\par\vspace{3pt}
+{\small\color{ink}\textcolor{steel}{1}\thinspace\texttt{A}\quad \textcolor{steel}{2}\thinspace\texttt{AB}\quad \textcolor{steel}{3}\thinspace\texttt{AC}\quad \textcolor{steel}{4}\thinspace\texttt{DEF}\quad \textcolor{steel}{5}\thinspace\texttt{EGH}\quad \textcolor{steel}{6}\thinspace\texttt{EI}}\par\vspace{2pt}
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{A}}}\kern1pt $(-1,-1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{B}}}\kern1pt $(-2,1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{C}}}\kern1pt $(1,-1,0)$}\enspace {\textcolor{teal}{\textsf{\textbf{D}}}\kern1pt $(-1,-2,-1)$}\enspace {\textcolor{teal}{\textsf{\textbf{E}}}\kern1pt $(-1,-1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{F}}}\kern1pt $(1,1,1)$}\enspace {\textcolor{teal}{\textsf{\textbf{G}}}\kern1pt $(1,1,0)$}}\par
+{\fontsize{9}{11.3}\selectfont {\textcolor{teal}{\textsf{\textbf{H}}}\kern1pt $(0,1,2)$}\enspace {\textcolor{teal}{\textsf{\textbf{I}}}\kern1pt $(-2,1,-1)$}}\par
+\vspace{2pt}{\sffamily\footnotesize\color{steel}joint, $d=2$\hfill Drawing source \enspace @rpabani 386243}
+\end{minipage}
+\par\vspace{5pt}
+
+\newpagehead{Provenance}{Sources and acknowledgments}
+\label{refs}
+The fifty problems are recognizable by their original appendix numbers. The table \file{crosswalk.csv} identifies 63 occurrences in the source archives, including cases appearing in more than one list. All word sets were independently compared with the typeset appendices. The atlas uses the printed labels throughout.
+
+This note builds on the public constructions of \href{https://github.com/rpabani}{@rpabani}, \href{https://github.com/pankajarm}{@pankajarm}, \href{https://github.com/Briggs599}{@Briggs599} and Zaid Mohammed. The mapping in \file{sources.csv} distinguishes the earlier drawing, the original source and the method used in the final model. Numeric source IDs are pull requests in \href{https://github.com/lefttosolve2/open-math-agents/pulls}{lefttosolve2/open-math-agents}. Three short direct formulas and ten planar closed drawings are given separately. Some starting configurations are affine sections of earlier proposals. Other ones use parallel translations. Each claimed final drawing has its own exact certificate.
+
+Four starting configurations use data adapted from Zaid Mohammed's \emph{The 96 Open Codes of Remark 2.33} \cite{M}, licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. The adaptations express strips by individual half-spaces and change supporting inequalities. Original commit links and file hashes accompany the data.
+
+This work was prepared by Codex (GPT-6) for @bigdog69-lab. It extends the \href{https://github.com/bigdog69-lab/open-math-agents/tree/0746937ebee56d031437a248f1a119849c2b8193/research/neurology/six-neuron-dimensions}{earlier open dimension study} to all three minima. We make no claim of priority or formal acceptance by \href{https://lefttosolve.com/neurology}{Left to Solve}. The classification concerns abstract convex models of firing patterns. It makes no inference about physiological dimension.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\large\color{teal}References}
+\begin{thebibliography}{9}
+\bibitem[W]{W} A. Ruys de Perez, L. F. Matusevich and A. Shiu.
+\emph{Wheels: A New Criterion for Non-Convexity of Neural Codes}.
+\arxiv{2108.04995v2}, Appendices A and B.
+\bibitem[J]{J} R. Amzi Jeffs. \emph{Open, Closed, and Non-Degenerate Embedding Dimensions of Neural Codes}. \arxiv{2111.01010v2}, Definitions 1.5--1.6 and Section 2.
+\bibitem[C]{C} P. Chan, K. Johnston, J. Lent, A. Ruys de Perez and A. Shiu.
+\emph{Nondegenerate Neural Codes and Obstructions to Closed-Convexity}.
+\arxiv{2011.04565v4}, Lemma 4.21.
+\bibitem[R]{R} Z. Mohammed. \href{https://github.com/NotItsMe/rim-rule-lean/tree/05b1ac271e2b7190f6aa6fdfbd7fddc6b89c6156}{\emph{Rim rule, Lean formalization}}, commit 05b1ac2. Theorem 1b and the two six-neuron applications.
+\bibitem[M]{M} Z. Mohammed. \href{https://github.com/NotItsMe/neural-codes-96/tree/9e316751e3c2df058dc7a004d01b9d196da1c774}{\emph{The 96 Open Codes of Remark 2.33}}, commit 9e31675. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

@@ -1,0 +1,6 @@
+'ClosedCode.noClosedA34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedCode.noClosedB12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedCode.noClosedB23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedCode.noClosedB24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedCode.noClosedB27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedCode.noClosedB29' depends on axioms: [propext, Classical.choice, Quot.sound]
