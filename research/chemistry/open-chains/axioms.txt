@@ -121,3 +121,8 @@
 'ChainLift.Plane.back_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ChainLift.Plane.agree_center' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ChainLift.Plane.six_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_fixed_angle_chain_flat_state_connected_R1.connect_by_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_fixed_angle_chain_flat_state_connected_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainLift.within_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_fixed_angle_chain_flat_state_connected_R1.reduce_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_fixed_angle_chain_flat_state_connected_R1.from_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
