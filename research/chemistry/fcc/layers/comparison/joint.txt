@@ -1,0 +1,7 @@
+Exhaustive size pairs for 1 <= p <= 48 and 0 <= q <= 3p: 3576
+Feasibility checks at each frontier and beyond: 632086
+Constructions verified by all pairwise distances: 2786
+p=10 q=6 e=19 r=17 feasible=True
+p=10 q=6 e=19 r=18 feasible=False
+p=10 q=6 e=18 r=18 feasible=True
+Large integer checks passed.

@@ -1,0 +1,588 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hmargin=.91in,top=.91in,bottom=.85in,headheight=15pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{18354D}
+\definecolor{accent}{HTML}{046856}
+\definecolor{warm}{HTML}{A54C15}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink,
+pdftitle={A triangular lattice suffices for contacts across two layers},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}A triangular lattice suffices for contacts across two layers}
+\rhead{\small\color{ink}Discrete geometry}
+\cfoot{\small\color{ink}\thepage}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\titleline}[1]{\par\noindent{\color{ink}\Large\bfseries #1}\par\medskip}
+\newcommand{\subhead}[1]{\par\smallskip\noindent{\color{accent}\bfseries #1}\enspace}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\area}{\mathcal A}
+\setlength{\parskip}{4.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\color{accent}\small LEFT TO SOLVE \quad/\quad DISCRETE GEOMETRY \quad/\quad RESEARCH NOTE}
+\par\vspace{5pt}
+{\fontsize{23}{26}\selectfont\bfseries\color{ink}A triangular lattice suffices for\\contacts across two layers\par}
+\smallskip
+{\small bigdog69-lab with OpenAI Codex \quad $\cdot$ \quad 27 December 2026\par}
+\medskip
+
+Put balls of diameter one in two horizontal layers separated by
+$\sqrt{2/3}$. Let $P,Q\subset\RR^2$ be the projections of their centers,
+$p=|P|>0$ and $q=|Q|$. Within each set the minimum distance is one, and
+between sets it is $\rho=1/\sqrt3$. Let $e$ count unordered unit pairs
+in $P$ and let $r$ count pairs in $P\times Q$ at distance $\rho$.
+
+\begin{center}
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=1.06,line cap=round]
+\coordinate (pt0) at (1.000000,1.732051);
+\coordinate (pt1) at (1.500000,2.598076);
+\coordinate (pt2) at (1.500000,0.866025);
+\coordinate (pt3) at (2.000000,1.732051);
+\coordinate (pt4) at (2.500000,2.598076);
+\coordinate (pt5) at (2.000000,0.000000);
+\coordinate (pt6) at (2.500000,0.866025);
+\coordinate (pt7) at (3.000000,1.732051);
+\coordinate (pt8) at (3.000000,0.000000);
+\coordinate (pt9) at (3.500000,0.866025);
+\coordinate (pt10) at (1.000000,1.154701);
+\coordinate (pt11) at (1.500000,2.020726);
+\coordinate (pt12) at (2.000000,1.154701);
+\coordinate (pt13) at (2.500000,2.020726);
+\coordinate (pt14) at (2.500000,0.288675);
+\coordinate (pt15) at (3.000000,1.154701);
+\draw[ink!66,line width=1.05pt] (pt1) -- (pt0);
+\draw[ink!66,line width=1.05pt] (pt2) -- (pt0);
+\draw[ink!66,line width=1.05pt] (pt3) -- (pt0);
+\draw[ink!66,line width=1.05pt] (pt3) -- (pt1);
+\draw[ink!66,line width=1.05pt] (pt3) -- (pt2);
+\draw[ink!66,line width=1.05pt] (pt4) -- (pt1);
+\draw[ink!66,line width=1.05pt] (pt4) -- (pt3);
+\draw[ink!66,line width=1.05pt] (pt5) -- (pt2);
+\draw[ink!66,line width=1.05pt] (pt6) -- (pt2);
+\draw[ink!66,line width=1.05pt] (pt6) -- (pt3);
+\draw[ink!66,line width=1.05pt] (pt6) -- (pt5);
+\draw[ink!66,line width=1.05pt] (pt7) -- (pt3);
+\draw[ink!66,line width=1.05pt] (pt7) -- (pt4);
+\draw[ink!66,line width=1.05pt] (pt7) -- (pt6);
+\draw[ink!66,line width=1.05pt] (pt8) -- (pt5);
+\draw[ink!66,line width=1.05pt] (pt8) -- (pt6);
+\draw[ink!66,line width=1.05pt] (pt9) -- (pt6);
+\draw[ink!66,line width=1.05pt] (pt9) -- (pt7);
+\draw[ink!66,line width=1.05pt] (pt9) -- (pt8);
+\draw[warm!95,dashed,line width=.85pt] (pt10) -- (pt0);
+\draw[warm!95,dashed,line width=.85pt] (pt10) -- (pt2);
+\draw[warm!95,dashed,line width=.85pt] (pt11) -- (pt0);
+\draw[warm!95,dashed,line width=.85pt] (pt11) -- (pt1);
+\draw[warm!95,dashed,line width=.85pt] (pt11) -- (pt3);
+\draw[warm!95,dashed,line width=.85pt] (pt12) -- (pt2);
+\draw[warm!95,dashed,line width=.85pt] (pt12) -- (pt3);
+\draw[warm!95,dashed,line width=.85pt] (pt12) -- (pt6);
+\draw[warm!95,dashed,line width=.85pt] (pt13) -- (pt3);
+\draw[warm!95,dashed,line width=.85pt] (pt13) -- (pt4);
+\draw[warm!95,dashed,line width=.85pt] (pt13) -- (pt7);
+\draw[warm!95,dashed,line width=.85pt] (pt14) -- (pt5);
+\draw[warm!95,dashed,line width=.85pt] (pt14) -- (pt6);
+\draw[warm!95,dashed,line width=.85pt] (pt14) -- (pt8);
+\draw[warm!95,dashed,line width=.85pt] (pt15) -- (pt6);
+\draw[warm!95,dashed,line width=.85pt] (pt15) -- (pt7);
+\draw[warm!95,dashed,line width=.85pt] (pt15) -- (pt9);
+\filldraw[fill=ink,draw=white,line width=.6pt] (pt0) circle [radius=4.8pt];
+\filldraw[fill=ink,draw=white,line width=.6pt] (pt1) circle [radius=4.8pt];
+\filldraw[fill=ink,draw=white,line width=.6pt] (pt2) circle [radius=4.8pt];
+\filldraw[fill=ink,draw=white,line width=.6pt] (pt3) circle [radius=4.8pt];
+\filldraw[fill=ink,draw=white,line width=.6pt] (pt4) circle [radius=4.8pt];
+\filldraw[fill=ink,draw=white,line width=.6pt] (pt5) circle [radius=4.8pt];
+\filldraw[fill=ink,draw=white,line width=.6pt] (pt6) circle [radius=4.8pt];
+\filldraw[fill=ink,draw=white,line width=.6pt] (pt7) circle [radius=4.8pt];
+\filldraw[fill=ink,draw=white,line width=.6pt] (pt8) circle [radius=4.8pt];
+\filldraw[fill=ink,draw=white,line width=.6pt] (pt9) circle [radius=4.8pt];
+\filldraw[fill=warm,draw=white,line width=.6pt] (pt10) circle [radius=3.45pt];
+\filldraw[fill=warm,draw=white,line width=.6pt] (pt11) circle [radius=3.45pt];
+\filldraw[fill=warm,draw=white,line width=.6pt] (pt12) circle [radius=3.45pt];
+\filldraw[fill=warm,draw=white,line width=.6pt] (pt13) circle [radius=3.45pt];
+\filldraw[fill=warm,draw=white,line width=.6pt] (pt14) circle [radius=3.45pt];
+\filldraw[fill=warm,draw=white,line width=.6pt] (pt15) circle [radius=3.45pt];
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.59\linewidth}
+{\bfseries\color{ink}Ten lower sites and six upper sites.}
+The solid edges give $e=19$. The dashed edges give $r=17$.
+The maximum of $e+r$ among all such pairs is 36. This size was
+outside the ranges settled in our earlier note.
+\end{minipage}
+\end{center}
+
+{\color{ink}\textbf{Theorem 1.}}
+There are sets $A,B$ of sizes $p,q$ on a triangular lattice and one fixed
+family of triangular holes, respectively, with \emph{at least $e$ internal
+contacts in $A$ and at least $r$ contacts across the layers}. The same
+$A$ works for every subset of $Q$, with $B$ chosen anew for its size.
+No contacts inside the upper layer are charged.
+
+In fact the set of simultaneously attainable lower bounds on the two
+counts has an integer description (page 9). The result gives the
+comparison called R2.H2 by drdedge in
+\href{https://github.com/lefttosolve2/open-math-agents/pull/376177}{the project reduction}.
+The reduction also asks for a comparison of arbitrary three-dimensional
+packings with stacks of layers. That separate step remains open.
+
+\subhead{Idea of proof.}
+Draw a second graph on $P$ by joining lower sites that contact the same
+upper site. Its edges can be longer than one. Yet the angles between
+incident edges are at least $60^\circ$. Peeling a boundary in the union of
+the two graphs controls the cost of providing enough upper sites.
+A different count of triangles at the boundary ensures enough upper sites
+with three contacts. A single triangular patch realizes both requirements.
+
+\subhead{Status.}
+This is a mathematical proof for review. The accompanying Lean work
+checks the lattice construction, the angle bound for the second graph
+and the numerical induction steps. We distinguish those checks from
+the geometric argument in the following pages.
+
+\newpage
+\titleline{1 \quad Two graphs on the lower layer}
+For $y\in Q$ let $d_y$ be its number of neighbors in $P$ at distance
+$\rho$. There are at most three, by the chord bound on the circle of
+radius $\rho$. Three must form an equilateral triangle of side one.
+The same facts hold with the layers reversed.
+
+Let $U$ join the unit pairs in $P$. Let $V$ join two distinct points of
+$P$ whenever both touch some $y\in Q$. A pair at distance $l\ge1$ has
+at most one such center. The two possible centers, if distinct, would
+be $\sqrt{4/3-l^2}<1$ apart. Put
+\[
+  F=\#\{y:d_y=3\},\qquad D=\#\{y:d_y=2\},\qquad
+  R=\sum_y\pos{d_y-1}=2F+D,
+\]
+where $z_+=\max(z,0)$. Write $s$ for the number of edges of $V$.
+Then $s=3F+D=F+R$. The $F$ selected triangles use disjoint triples of
+edges in each of $U,V$. We will use
+\[
+                   r\le\min(3p,3q,2q+F,q+R).                 \tag{1}
+\]
+
+\subhead{Angles.}
+Two incident edges of $U$ make an angle of at least $60^\circ$.
+The same is true for $V$. To see this, take the common endpoint as
+origin and let $a,b$ be the two unit directions. With one shared center
+the claim follows from the equilateral triangle. Otherwise let $y,z$
+be the two centers relative to the origin. Then
+$\norm y^2=\norm z^2=1/3$, $\norm{y-z}^2\ge1$ and
+$2a\cdot y,2b\cdot z\ge1$ since each equals a lower edge length.
+Expanding gives
+\[
+\begin{aligned}
+0&\le \norm{a+b-3(y+z)}^2+3\norm{a-b-(y-z)}^2\\
+ &\le 4+2\norm{a-b}^2-6\norm{y-z}^2.
+\end{aligned}
+\]
+Thus the unit directions have chord at least one.
+
+\subhead{The union.}
+All edges of $H=U\cup V$ have length in $[1,2/\sqrt3]$.
+A crossing would give a convex quadrilateral with two such diagonals.
+Some corner has angle at least $90^\circ$, forcing the opposite diagonal
+to have length at least $\sqrt2$. A site strictly inside a segment or
+two overlapping edges on one line are also impossible. Thus $H$ is a
+plane graph. For a mixed pair of lengths $1,l$ the cosine of the angle
+is at most $l/2\le1/\sqrt3$. In particular all the angles between
+incident rays in $H$ exceed $30^\circ$.
+
+When $x\in P$ touches $y$, the ray $xy$ differs by at most $30^\circ$
+from the direction to any other lower neighbor of $y$, by the same
+dot product calculation. It is at least $30^\circ$ away from every
+unit edge out of $x$, since the other endpoint is at least $\rho$
+from $y$. This last fact uses the separation \emph{between} the layers.
+
+\newpage
+\titleline{2 \quad Three area inequalities}
+Write $k_U=3p-e$, $k_V=3p-s$, and $k=\min(k_U,k_V)$. Define
+\[
+             f=p-F,\qquad g=2p-R,\qquad f+g=k_V .
+\]
+The following lemma couples these two numbers to the size of the
+configuration.
+
+{\color{ink}\textbf{Lemma 2.}}
+For each row of the table the parameters $K,X$ satisfy
+\[
+  K\ge3,\qquad 2K+3\le3X,\qquad
+  12p+3\pos{K-X}^2\le K^2+3.                                  \tag{2}
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Quantity controlled & Plane graph $G$ & $K$ & $X$\\
+\midrule
+Selected triangles & $U$ & $k_U$ & $2f+1$\\
+Selected triangles & $V$ & $k_V$ & $2f+1$\\
+Occupied anchors & $H$ & $k$ & $2g-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last row we also claim $2k_V+3\le3X$. In all cases $X$ is odd. We will prove the lemma by induction on $p$,
+keeping $Q$ fixed when restricting $P$ to a smaller set. Both graphs
+restrict to induced subgraphs, since a shared center remains available.
+
+\subhead{An arithmetic observation.}
+Call the last inequality of (2) the area bound. If it holds at
+$(K_0,X_0)$, it holds after raising $X_0$ to $X$ and raising
+$K_0$ to any $K$ with $2K\le3X+3$, provided $X$ is odd.
+First raise $X$, which can only help. The function
+\[
+        \area(K,X)=K^2+3-3\pos{K-X}^2
+\]
+is increasing up to $3X/2$ for nonnegative $K$ and fixed positive $X$.
+Past that point write
+\[
+        2\area(K,X)=3X^2+6-(2K-3X)^2.
+\]
+The hypothesis gives $24p\le3X^2+6$ even if $K_0<X$.
+Since $X^2\equiv1\bmod8$, we have $8p\le X^2-1$.
+This suffices up to $2K-3X=3$. The three extra units matter in the
+boundary argument.
+
+\subhead{Initial cases.}
+For $p=1$ we have $K=X=3$. For $p=2$, $F=0$ and $D\le1$,
+so $5\le K\le6$, $X\ge5$. These satisfy (2).
+For the first two rows at any size, $2K+3\le3X$ follows from the
+$3F$ distinct edges. The corresponding restriction for the last row
+will follow from the geometry.
+
+
+\newpage
+\titleline{3 \quad Separations and the outer cycle}
+Suppose that $G$ is disconnected or has a cut vertex. Cover its vertices
+by two proper nonempty subsets with intersection of size $a=0$ or $1$,
+respectively, and no edge between their differences. Use subscripts
+$1,2$ for the corresponding quantities. Then
+\[
+       p=p_1+p_2-a,\qquad K\ge K_1+K_2-3a.
+\]
+The inequality for the union uses the minimum of the two edge deficits.
+In the first two rows $F$ is additive, since each selected triple forms
+a clique in $G$. In the last row $R$ is additive too. Each upper site
+with at least two lower neighbors has them in a single part, and its
+possible single neighbor in the other part contributes zero there.
+Consequently $X=X_1+X_2-3$ for $a=1$. For $a=0$ the value is
+$X_1+X_2-1$ in the first two rows and $X_1+X_2+1$ in the last.
+The lower bound on $K$ and the restriction $2K+3\le3X$ follow from
+the induction hypotheses, using equality for $k_V$ and $K\le k_V$
+in the last row. The stronger bound on $k_V$ in that row follows by addition, subtracting the common vertex contribution.
+
+\subhead{Combining the areas.}
+Set $z_i=\pos{K_i-X_i}$, so $3z_i\le K_i-3$. It suffices by the
+arithmetic observation to use $K_0=K_1+K_2-3a$ in the area bound.
+For $a=1$, $\pos{K_0-X}\le z_1+z_2$ and
+\[
+         2(K_1-3)(K_2-3)-6z_1z_2\ge0 .
+\]
+Expanding this expression shows that
+$\area(K_0,X)\ge\area(K_1,X_1)+\area(K_2,X_2)-12$.
+For $a=0$, $\pos{K_0-X}\le z_1+z_2+1$ and
+\[
+          2K_1K_2\ge6z_1z_2+6(z_1+z_2)+6.
+\]
+This yields $\area(K_0,X)\ge\area(K_1,X_1)+\area(K_2,X_2)$.
+Thus all split cases follow.
+
+\subhead{The remaining graph.}
+Assume $p\ge3$ and $G$ is 2-connected. In a 2-connected plane graph
+the outer face has a simple cycle as its boundary. Write $B$ for the
+vertices of this cycle, $b=|B|$, and $\theta_x$ for its interior angles,
+including reflex angles. We use
+\[
+                  \sum_{x\in B}\theta_x=(b-2)180^\circ.           \tag{3}
+\]
+Every edge from $x$ to a neighbor other than the two cycle neighbors
+points strictly inside this sector. Write primes for the quantities
+on the core $P\setminus B$. We next prove
+\[
+          b\le K-3,\qquad K'\le K-6,\qquad X'\le X-6,           \tag{4}
+\]
+where the last two inequalities are needed only for nonempty core.
+
+\newpage
+\titleline{4 \quad Removing boundary sites}
+\subhead{Counting ordinary and shared edges.}
+Consider $W=G$ in either of the first two rows, or either of $W=U,V$
+for the union graph. At $x\in B$ count every incident edge of $W$ with
+weight one, except for sides of the boundary cycle, which have weight
+one half. The sum is at most $\theta_x/60^\circ$.
+
+Indeed, list the directions from one end of the sector to the other.
+Successive $W$ directions have gaps of at least $60^\circ$. At each end
+where the boundary side is absent from $W$, there is an additional
+gap of at least $30^\circ$ by the mixed-angle bound. This gives the
+claim whenever the list is nonempty, and the empty list contributes zero.
+
+\begin{center}
+\begin{minipage}{.42\linewidth}\centering
+\begin{tikzpicture}[scale=1]
+\fill[accent!8] (0,0)--(0:1.8) arc[start angle=0,end angle=150,radius=1.8]--cycle;
+\draw[ink,line width=1.4pt] (0,0)--(0:2.1);
+\draw[ink,line width=1.15pt] (0,0)--(60:2.1) (0,0)--(120:2.1);
+\draw[warm,dashed,line width=1.2pt] (0,0)--(150:2.1);
+\foreach \a/\text in {0/{$1/2$},60/{$1$},120/{$1$}}{
+\fill[ink] (\a:2.1) circle (2.8pt);
+\node at (\a:2.48) {\text};}
+\draw[accent] (0:.63) arc[start angle=0,end angle=150,radius=.63];
+\fill[ink] (0,0) circle(3pt) node[below] {$x$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.54\linewidth}
+\textbf{\color{ink}The angular estimate.}
+Solid rays belong to $W$. A missing side of $W$ still excludes a
+$30^\circ$ interval. The diagram shows the limiting gaps used for the
+estimate, with the other boundary ray dashed. The geometric mixed gap
+is strictly larger than the allowance.
+\end{minipage}
+\end{center}
+
+By (3) the sum over the boundary is at most $3b-6$. Each lost edge is
+counted at least once, including a chord whose two endpoints are on the
+cycle. Removing the $b$ sites therefore decreases the deficit
+$3p-|E(W)|$ by at least six. This applies also to the minimum of the
+two deficits. Moreover the ordinary degrees at boundary vertices sum
+to at most $4b-6$, since at most $b$ was discounted. The other degrees
+are at most six. Thus $3p-|E(W)|\ge b+3$, as required.
+
+\subhead{Selected triangles, first two rows.}
+Here every boundary ray belongs to $G$ and consecutive rays have
+separation at least $60^\circ$. At most $\theta_x/60^\circ-1$ incident
+rays are not sides of the cycle. If the core is nonempty then $b\ge4$.
+Indeed for $b=3$ all three angles must be $60^\circ$, leaving no
+ray to the core, contrary to connectedness.
+
+Every lost selected triangle uses at least two incidences of non-cycle
+edges at boundary vertices. With one boundary vertex take its two
+edges. With two, take the edges to the third vertex. With three, at
+least one edge is a chord, giving two incidences. No incidence can
+serve two selected triangles. Consequently
+\[
+       2(F-F')\le \sum_{x\in B}(\theta_x/60^\circ-1)=2b-6.
+\]
+This proves $f-f'\ge3$ and hence the last part of (4) for these rows.
+
+
+\newpage
+\titleline{5 \quad The cost of occupied anchors}
+We now work in the last row of Lemma 2. The boundary belongs to $H$.
+At $x\in B$, retain those incidences $xy$ with $y\in Q$ and $d_y\ge2$.
+Give each weight one, with a single exception. If $d_y=2$ and its two
+lower neighbors are consecutive on the outer cycle, give the incidence
+weight one half. Write $N$ for the number retained at $x$ and $l$ for
+the number with half weight. Since a pair shares at most one center,
+$l\le2$, with at most one such center per end of the sector. We claim
+\[
+                    N-l/2\le \theta_x/120^\circ+1/2.             \tag{5}
+\]
+
+\subhead{Proof of (5).}
+If $\theta_x\ge300^\circ$, use $N\le3$. Otherwise measure angles
+from one boundary ray, through the sector $[0,\theta_x]$.
+A full-weight direction lies in
+$[30^\circ,\theta_x-30^\circ]$. To check this, consider both cases.
+
+\begin{itemize}\setlength{\itemsep}{3pt}\setlength{\topsep}{2pt}
+\item If $d_y=3$, the directions from $x$ to the other two lower
+neighbors of $y$ lie in the sector. They differ by $60^\circ$ on
+their shorter arc. That arc stays in the sector since $\theta_x<300^\circ$.
+Its midpoint gives the direction to $y$.
+\item If $d_y=2$, the edge to the other lower neighbor is an internal
+ray of $V$, possibly a chord. The direction to $y$ differs by at most
+$30^\circ$ from it. At an end belonging to $V$ the edge has a gap of
+at least $60^\circ$. At an end belonging only to $U$ the gap exceeds
+$30^\circ$, so the direction stays inside, and cross-layer separation
+keeps it at least $30^\circ$ from that end.
+\end{itemize}
+
+A half-weight direction may extend $30^\circ$ beyond its own end.
+If $\theta_x\ge60^\circ$, all directions can thus be lifted to one
+interval of width $\theta_x-60^\circ+60^\circ l$. Since their gaps
+are at least $120^\circ$, this proves (5) for $N\ge1$. For $N=0$
+it is immediate. For $\theta_x<60^\circ$ only half weights are possible
+and both bounding rays cannot belong to $V$, proving (5) again.
+
+\subhead{Summing the weights.}
+Removing $B$ decreases each $\pos{d_y-1}$ by at most the number
+of its removed incidences when $d_y\ge2$. A half-weight pair loses
+exactly one, as both ends are removed. Therefore
+\[
+ R-R'\le \sum_{x\in B}(\theta_x/120^\circ+1/2)=2b-3 .
+\]
+It follows that $g-g'\ge3$. Finally, at least three angles are strictly
+below $180^\circ$ by (3) and positivity. Each has $N<3$ by (5).
+Every other vertex, including every core vertex, has at most three
+retained incidences. Hence $3F+2D\le3p-3$, or $k_V+3\le3g$,
+which supplies the remaining restriction in (2).
+
+\newpage
+\titleline{6 \quad Closing the induction}
+Suppose first the core is empty. We have $K\ge p+3$.
+The inequality $2K+3\le3X$ gives $3\pos{K-X}\le K-3$. Thus
+\[
+                \area(K,X)\ge K^2+3-(K-3)^2/3
+                         = 2K(K+3)/3 .
+\]
+This gives $12p$ or more if $K\ge9$ since $p\le K-3$.
+For $K=6,7,8$ the integral positive part is at most one, and
+$K^2+3-3\ge12(K-3)$. This covers every remaining case, since $p\ge3$.
+
+For a nonempty core use induction at $(K',X')$. By (4) we may raise
+$X'$ to $X-6$ and $K'$ to $K-6$, because
+$2(K-6)\le3(X-6)+3$. Our arithmetic observation gives
+\[
+ 12(p-b)\le\area(K-6,X-6)
+          =\area(K,X)-12(K-3).
+\]
+Now $b\le K-3$ proves the area bound, completing Lemma 2.
+
+\subhead{Choosing the two losses.}
+Use the first or second row of Lemma 2 according as $k=k_U$ or
+$k=k_V$. Its bound together with the third row gives
+\[
+ \begin{aligned}
+ 12p+3\pos{k-2f-1}^2&\le k^2+3,\\
+ 12p+3\pos{k-2g+1}^2&\le k^2+3.
+ \end{aligned}
+\]
+Since $k\le f+g$, choose
+\[
+         i=\max(k-g,\min(\floor{k/2},f)),\qquad j=k-i .
+\]
+Here $i,j\ge0$ with $i\le f$ and $j\le g$. If $f$ forces the split
+to the left of $\floor{k/2}$, then $j-i-1=k-2f-1>0$.
+If $g$ forces it to the right, $i+1-j=k-2g+1>0$.
+For the balanced split $i+1-j$ is zero for odd $k$ and one for even
+$k$. In the even case $12p\le k^2+3$ implies $12p\le k^2$ by
+divisibility by four. In every case we obtain
+\[
+ 12p+3(i+1-j)^2\le(i+j)^2+3
+ \quad\Longleftrightarrow\quad
+ \boxed{6p+i^2+j^2+3i\le4ij+3j.}                            \tag{6}
+\]
+The point of the three separate area bounds is that they yield one
+pair $(i,j)$ with
+\[
+         i+j\le3p-\max(e,s),\qquad p-i\ge F,\qquad 2p-j\ge R.
+\]
+We next turn these inequalities into a single patch of size $p$.
+
+\newpage
+\titleline{7 \quad Realizing the contacts}
+Take unit vectors $u,v$ meeting at $60^\circ$ and use integer coordinates
+in this basis. A second-layer point indexed by $b$ is shifted by $(u+v)/3$.
+Its three possible neighbors have indices $b,b+(1,0),b+(0,1)$. Indeed, for
+the difference $(x,y)$ of the lower and upper indices, twice the squared
+projected distance minus $2/3$ is
+\[
+          x(x-1)+y(y-1)+(x+y)(x+y-1)\ge0,
+\]
+with equality exactly at these offsets. The two layers are admissible.
+
+For a lower patch $A$ of size $p$ let $S,V_2,T$ count upper anchors
+having at least one, two and three occupied corners. Every lower site
+lies in three such triangles and each unit edge in exactly one. Hence
+\[
+        S+V_2+T=3p,\qquad e(A)=V_2+2T=3p+T-S.                 \tag{7}
+\]
+Choosing $q$ anchors in order of decreasing number of occupied corners,
+then padding with arbitrary unused sites, gives
+\[
+ \min(q,S)+\min(q,V_2)+\min(q,T)=\min(3q,2q+T,q+3p-S,3p).    \tag{8}
+\]
+
+\subhead{Lattice construction.}
+For any nonnegative integer $i,j$ satisfying (6) there is a patch with
+$T\ge p-i$ and $S\le p+j$. We recall the construction from our earlier
+note. Maximizing the right side of $6p\le4ij+3j-i^2-j^2-3i$ over
+one integer variable at a time gives $2p\le i(i+1)$ and $2p\le j(j-1)$.
+Consequently if $j>2i$, lower $j$ to $2i$. If $i>2j-3$, lower $i$
+to $2j-3$. Both changes preserve (6). Use the tightened values locally.
+
+Set $h=i+j$, $a=\floor{(h+1)/3}$, $b=\floor{(h+2)/3}$,
+$d=a+b-j$, $c=a+b-i-1$. Take the integer points of the crop
+\[
+       0\le x<a,\quad 0\le y<b,\quad d\le x+y\le a+b-2-c.
+\]
+For $h$ modulo three, direct substitution gives $0\le d<\min(a,b)$,
+$0\le c\le\min(a,b)$, $d+c+2\le a+b$ and
+$N=ab-\binom{d+1}2-\binom{c+1}2\ge p$. The full anchors include
+the crop $(a-1,b-1,d,\max(c-1,0))$. All occupied anchors shifted by
+$(1,1)$ fit in $(a+1,b+1,d+1,c)$. This gives $T\ge N-i$, $S\le N+j$.
+Remove sites of maximal $2x+y$ until $p$ remain. Each removal destroys
+at most one full anchor and eliminates its own anchor from the support.
+
+\subhead{Conclusion.}
+Use the values from page 7. Equations (7)--(8) give $e(A)\ge3p-k$
+and at least the right side of (1) across the layers. The latter also
+works for subsets of $Q$, since $F$ and $R$ cannot increase when sites
+are omitted from $Q$. This proves Theorem 1. \hfill$\square$
+
+
+\newpage
+\titleline{8 \quad An exact test for requested contact counts}
+For nonnegative integer targets $e_0,r_0$, a pair of arbitrary layers of
+sizes $p>0,q\ge0$ achieves both $e\ge e_0$ and $r\ge r_0$ precisely
+when there are integers $i,j\ge0$ with
+\[
+ \begin{gathered}
+ 6p+i^2+j^2+3i\le4ij+3j,\qquad i+j\le3p-e_0,\\
+ r_0\le\min(3p,3q,2q+p-i,q+2p-j).
+ \end{gathered}                                                   \tag{9}
+\]
+Necessity is Lemma 2 followed by the choice on page 7. Sufficiency
+follows from the construction on page 8. The proof thus gives both
+directions without a classification of maximizing configurations.
+
+\subhead{Example.}
+At $p=10,q=6$ we have $12p\le(i+j)^2+3$, hence $i+j\ge11$.
+To reach a total of 37 we need $e=19$ and $r=18$ since $r\le18$.
+Then $i+j=11$ and $i\le4$ by (9). But $|i+1-j|\ge2$, contradicting
+$120+3(i+1-j)^2\le124$. The choice $(i,j)=(5,6)$ gives 36. With $(i,j)=(4,8)$ one can also attain 36, this time with 18 internal and 18 cross contacts.
+
+\subhead{Computing only the total.}
+For a fixed $t$ the linear constraints on $i,j$ for the sum
+$e+r\ge t$ are given by
+\[
+ t+i+j\le\min(3p+3q,6p),\qquad
+ t+2i+j\le4p+2q,\qquad t+i+2j\le5p+q .
+\]
+Together with (6) these are equivalent to a two-test decision rule
+derived in the earlier note. In particular the maximum for arbitrary
+layers of sizes 102 and 106 is 564. The
+\href{https://github.com/bigdog69-lab/open-math-agents/tree/40bdc344dd1499bc3504db4116b99bf2e5245f2b/research/chemistry/fcc/layers}{earlier calculator, coordinates and lattice proof}
+can be used without modification.
+
+\subhead{Sources and credit.}
+The boundary argument adapts the removal of exterior sites in
+L. De Luca and G. Friesecke,
+\href{https://arxiv.org/abs/1605.00034}{Crystallization in two dimensions and a discrete Gauss--Bonnet theorem},
+Lemma 4.2, to the two graphs and the upper-site counts.
+We use the standard facts that a face of a 2-connected plane graph is
+bounded by a cycle and that a simple polygon has angle sum (3).
+
+The \href{https://lefttosolve.com/chemistry/p/truncated-octahedron-clusters-most-contacts}{root question}
+comes from C. Strachan, \href{https://arxiv.org/abs/2609.31331}{arXiv:2609.31331},
+Conjecture 2, formalized by vmancier. We thank drdedge for the local
+layer question and the ramp sums underlying the earlier lattice
+analysis. That note also adapted minimumnz's sector proof of
+Harborth's bound. The present boundary proof does not require the
+sector proof.
+\end{document}
+

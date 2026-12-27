@@ -1,5 +1,7 @@
 # Counting contacts between two triangular layers
 
+**Update.** The [new written proof](comparison/paper.pdf) covers arbitrary sizes and preserves each contact count separately. [Lean results and a calculator for two contact goals](comparison/README.md) accompany it. Formal verification of the new geometric argument is still in progress. The results and open ranges below describe the earlier version.
+
 [Eight-page paper](paper.pdf) · [Lean proof](Layers.lean) · [Axiom audit](axioms.txt) · [Calculator](layers.py) · [Paper source](paper.tex)
 
 Place two layers of unit-diameter balls at vertical distance √(2/3). Count contacts **within the first layer and between the two layers**. Contacts inside the second layer have weight zero. The question is whether a triangular grid, with the second layer over one family of holes, can always match this score for arbitrary separated sets of the same sizes.

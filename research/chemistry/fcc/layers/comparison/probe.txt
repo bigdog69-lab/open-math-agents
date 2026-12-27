@@ -1,0 +1,6 @@
+patches 12000
+attain lattice bound 569
+more shared than unit edges 165
+more unit than shared edges 10708
+a full triangle 6828
+All three area tests and the comparison passed.
