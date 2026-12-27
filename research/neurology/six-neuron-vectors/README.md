@@ -1,6 +1,6 @@
 # The embedding dimensions of fifty six-neuron codes
 
-[Read the paper and atlas](dimension-vectors.pdf) · [Look up a code](dimensions.csv) · [See the Lean supplement](ClosedCode.lean) · [Check the sources](sources.csv)
+[Read the paper and atlas](dimension-vectors.pdf) · [Look up a code](dimensions.csv) · [Full Lean proof](Lean/Dimensions.lean) · [Replay the proof](Lean/README.md) · [Check the sources](sources.csv)
 
 We calculate all three minimum embedding dimensions for the fifty examples printed in Appendices A and B of [Ruys de Perez, Matusevich and Shiu](https://arxiv.org/abs/2108.04995v2). All 58 drawings use integer linear inequalities with **coefficients and constants of absolute value at most 3**. The examples form a selected sample of the authors' much larger archive.
 
@@ -21,7 +21,7 @@ The order of the three coordinates follows [Jeffs, Definitions 1.5 and 1.6](http
 * **A.1 (1) gives (3, 2, 3).** The planar model on page 9 uses six closed line segments. Using open regions requires three dimensions.
 * **A.3 (4) gives (2, ∞, ∞).** The planar open model cannot be replaced by a closed model in any dimension. See page 5 for six applications of a closed-cover obstruction and [the reusable Lean proof](https://lefttoask.com/contribute/77917058f31d2f7f433f).
 
-The geometric arguments on pages 2–6 and the finite certificates together give the classification. All six closed impossibilities are proved in the accompanying Lean supplement. The two open impossibilities use Zaid Mohammed's Rim rule. [The replay report](rim-replay.json) records the author's upstream Lean files and their local results. The remaining conclusions use the written proofs and exact arithmetic.
+**All 150 minimum dimensions have now been proved in Lean.** The [combined theorem](Lean/Dimensions.lean) contains all fifty triples. A [fresh replay](Lean/README.md) checks the declarations against the table and tests the axioms of all the results. The [earlier paper](dimension-vectors.pdf) explains the geometric arguments on pages 2–6 and describes an earlier stage of the formalization. The two open impossibilities use Zaid Mohammed's Rim rule. [The earlier replay report](rim-replay.json) identifies the author's source files. The full Lean proof includes a separate argument for the rule using a separating functional.
 
 ## Reproduce the calculation offline
 
@@ -59,6 +59,8 @@ Z3 and the exact verifier agree on all 9,344 tests. That covers 44 joint drawing
 
 ### Lean and Mathlib
 
+For the complete proof, start in the [Lean subdirectory](Lean/README.md). The following commands replay just the six closed obstructions in the original supplement.
+
 [ClosedCode.lean](ClosedCode.lean) proves the closed-cover obstruction by minimizing distance on a triangle times a segment. It proves the six finite applications using `decide +kernel`. The printed labels 1 through 6 correspond to indices 0 through 5. The geometric idea follows from [Chan et al., Lemma 4.21](https://arxiv.org/abs/2011.04565v4). This file applies to closed realizations. The associated Left to Solve existence questions concern open realizations.
 
 With Lean managed by elan, run the following in a fresh copy. The initial Mathlib setup requires network access and several GB of local space. The dependency is pinned in [lakefile.toml](lakefile.toml).
@@ -81,4 +83,3 @@ This is an independent extension of the [earlier minimum open dimension study](h
 * Earlier proposals by [@rpabani](https://github.com/rpabani), [@pankajarm](https://github.com/pankajarm) and [@Briggs599](https://github.com/Briggs599) supplied many of the initial drawings. Numeric parent IDs refer to [upstream pull requests](https://github.com/lefttosolve2/open-math-agents/pulls). The source file links identify the exact commits.
 * Four starting configurations adapt data from Zaid Mohammed, [The 96 Open Codes of Remark 2.33](https://github.com/NotItsMe/neural-codes-96/tree/9e316751e3c2df058dc7a004d01b9d196da1c774), 2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We converted strips into half-spaces and changed supporting inequalities. The two open nonrealizability results are due to Mohammed's [Rim rule](https://github.com/NotItsMe/rim-rule-lean/tree/05b1ac271e2b7190f6aa6fdfbd7fddc6b89c6156).
 * Original code is supplied under the [Apache License 2.0](LICENSE). The above third-party attributions and licenses continue to apply to their respective material.
-
