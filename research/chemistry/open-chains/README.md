@@ -2,9 +2,9 @@
 
 **Theorem.** Take any number of unit-length edges with any prescribed sequence of angles in (0°, 90°]. Any two simple planar realizations can be joined by a continuous three-dimensional motion with all lengths and angles fixed and no self-intersection. This includes arbitrary mixtures of very sharp bends and right angles.
 
-**Six-edge theorem.** Arbitrary positive edge lengths and arbitrary bond angles in (0°, 180°] are allowed with at most **six** edges. The six-edge proof uses the Lean results through Theorem F plus the planar argument and independently replayable certificates for Theorem G. With any number of edges and acute or right angles, the lengths can rise weakly to a peak and fall weakly thereafter.
+**Six-edge theorem.** Arbitrary positive edge lengths and arbitrary bond angles in (0°, 180°] are allowed with at most **six** edges. The complete proof of this result is in Lean, including the four finite contradictions needed in Theorem G. With any number of edges and acute or right angles, the lengths can rise weakly to a peak and fall weakly thereafter.
 
-[Eighteen-page paper](paper.pdf) · [Lean proof of A–F](Chains.lean) · [Axiom audit](axioms.txt) · [LaTeX source](paper.tex) · [Left to Solve problem](https://lefttosolve.com/chemistry/p/fixed-angle-chain-flat-state-connected)
+[Eighteen-page paper](paper.pdf) · [Theorems A–F](Chains.lean) · [Theorem G](SixFlat.lean) · [Axiom audit](axioms.txt) · [LaTeX source](paper.tex) · [Left to Solve problem](https://lefttosolve.com/chemistry/p/fixed-angle-chain-flat-state-connected)
 
 Section 4 of [Aloupis, Demaine, Meijer, O'Rourke, Streinu and Toussaint, CCCG 2002](https://erikdemaine.org/papers/Flat2Flat_CCCG2002/paper.pdf) specifically mentions the unit-length acute case. This is a **partial result** for the broader unrestricted problem in [Aloupis et al., ISAAC 2002](https://erikdemaine.org/papers/Flat2Flat_ISAAC2002/paper.pdf). We make no priority claim. The proof concerns zero-thickness polygonal chains. It says nothing about minimum clearance for a physical chain of specified thickness.
 
@@ -49,7 +49,7 @@ Theorem E on page 9 reduces a six-edge problem to one motion. Label the five tur
 
 **Theorem G** on pages 13–16 covers every choice of the lengths and angles. When both relative signs occur, take a simple drawing of each class. In at least one drawing, a half-turn about one of the two middle edges produces a diagram in which all nonadjacent contacts lie strictly on one side of its axis. Theorem F gives the motion, even if the new planar diagram crosses itself.
 
-Suppose all four turns failed. Each outer tip would have to straddle the corresponding pivot axis with its neighbor. A change of terminal bend then places the two intersections of the alternatives on opposite extensions of the pivot edge. The paper reduces the possibilities to four impossible incidence patterns. The [clause generator](six_geometry.py) uses oriented areas with zeros allowed. Every actual obstruction would satisfy its clauses. A [small verifier](check_six.py) checks contradictions by reverse unit propagation. **The step from F to G is computer-assisted and has not been formalized in Lean in this version.**
+Suppose all four turns failed. Each outer tip would have to straddle the corresponding pivot axis with its neighbor. A change of terminal bend then places the two intersections of the alternatives on opposite extensions of the pivot edge. The paper reduces the possibilities to four impossible incidence patterns. The [clause generator](six_geometry.py) uses oriented areas with zeros allowed. Every actual obstruction would satisfy its clauses. A [small verifier](check_six.py) checks contradictions by reverse unit propagation. The formal proof in Lean checks all four contradictions as well as the reduction to them. It does not run any Python code or need an external solver.
 
 From this directory, Python 3.10 or newer with the standard library suffices. No solver, network or input data are needed beyond the four supplied certificates.
 
@@ -95,18 +95,28 @@ A lifted-turn witness gives the simple starting code, pivot index, and common si
 For an overlap witness, use the sign code, the zero-based pivot edge, two flags telling whether the first and last edges also turn, and the sign of the $y$ coordinate of all contacts with the pivot facing east. The independent double-rotation check in `spins.py` uses the example on page 10. Row 574 of the stress file is an exact touch that a floating-point screen can mistake for a valid drawing.
 
 
-## Reproduce the verification
+## Verify the formal proof
 
-The Lean source includes the configuration and flatness definitions from the [project statement by @nlhoahiep](https://github.com/lefttosolve2/open-math-agents/blob/bb5587a4a8c3bf4a3be63645775c225eb730ee87/statements/fixed-angle-chain-flat-state-connected.lean). It omits the open declaration. The proof checks arbitrary endpoint placements, lengths, angles, adjacent intersections, nonadjacent disjointness and continuity for all times.
+[Chains.lean](Chains.lean) includes the configuration and flatness definitions from the [project statement by @nlhoahiep](https://github.com/lefttosolve2/open-math-agents/blob/bb5587a4a8c3bf4a3be63645775c225eb730ee87/statements/fixed-angle-chain-flat-state-connected.lean). It omits the open declaration. The proof checks arbitrary endpoint placements, lengths, angles, adjacent intersections, nonadjacent disjointness and continuity for all times.
 
-Use Lean 4.33.1 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474). From the built Mathlib checkout, run
+Use Lean 4.33.1 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474). The seven source files compile in the order shown. Set `src` to the absolute path of this directory. From the built Mathlib checkout run
 
 ```sh
-lake env lean -j1 -DElab.async=false -DautoImplicit=false /path/to/Chains.lean
-sha256sum --check SHA256SUMS.txt  # from the directory containing this README
+set -eu
+src=/absolute/path/to/open-chains
+out=$(mktemp -d)
+export LEAN_PATH="$out${LEAN_PATH:+:$LEAN_PATH}"
+for f in Chains PlaneRules CaseFar CaseNear CaseBoth0 CaseBoth1 SixFlat
+do
+    lake env lean -j1 -DElab.async=false -DautoImplicit=false -R "$src" \
+        -o "$out/$f.olean" "$src/$f.lean"
+done
+(cd "$src" && sha256sum --check SHA256SUMS.txt)
 ```
 
-The final commands print the axiom dependencies for 92 declarations. The audit lists only propositional extensionality, classical choice and quotient soundness. The unrestricted conjecture remains open here.
+[PlaneRules.lean](PlaneRules.lean) proves the signed-area and separation lemmas. In each of [CaseFar](CaseFar.lean), [CaseNear](CaseNear.lean), [CaseBoth0](CaseBoth0.lean) and [CaseBoth1](CaseBoth1.lean), a `Witness` would give the points, orders, reflections, disjointness and contacts of a blocked diagram. The theorem `impossible` at the end of each file refutes the witness. The intermediate deductions are generated Lean terms, each checked by the kernel. The geometry is easiest to read in the opening definitions of those files and in [SixFlat.lean](SixFlat.lean).
+
+The final theorem `ChainLift.Plane.six_flat` takes arbitrary lengths `l : Fin 6 → ℝ` and angles `a : ℕ → ℝ`. It assumes only that the lengths are positive and the five bond angles lie in (0,π]. The conclusion `connects l a` is the original predicate on all pairs of simple flat states. The verification prints the axiom dependencies for 123 declarations, including the final theorem. The audit lists only propositional extensionality, classical choice and quotient soundness. The unrestricted conjecture remains open here.
 
 By **@bigdog69-lab with OpenAI Codex (GPT-6)**, 27 December 2026.
 

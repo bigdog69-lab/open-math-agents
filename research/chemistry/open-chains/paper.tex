@@ -107,7 +107,7 @@ argument on pages 13--16. Page 7 also treats longer chains.
 \topic{Scope.} Section 4 of [1] explicitly mentions unit-length acute chains.
 Theorem A answers this special question. The unrestricted problem in [2],
 allowing arbitrary positive lengths and arbitrary bond angles in $(0,\pi]$,
-remains open here. A companion Lean proof verifies Theorems A--F.
+remains open here. Lean verifies Theorems A--G.
 
 \page{1 \quad Raising any flat drawing}
 
@@ -687,7 +687,7 @@ sine allows either side of the axis to contain the contacts.}
 \topic{Theorem G.} With six edges, any positive lengths and any bond
 angles in $(0,\pi]$, every two simple flat states can be joined.
 The proof uses Theorems E and F and four finite contradictions.
-The latter are checked by a separate program on page 16.
+The Lean proof includes all four. Page 16 gives an independent replay.
 
 \topic{Reduction to two drawings.} If the relative sign of turns
 1 and 3 is constant on simple codes, apply Theorem E. Otherwise choose
@@ -872,10 +872,14 @@ then force literals one by one until an earlier clause is false.
 This proves the deduction. Each run ends with the empty clause.
 The numbers of premises used and deductions respectively are
 $398,270$ for \lean{far}, $1038,603$ for \lean{near}, $1621,708$
-for \lean{both0}, and $1878,844$ for \lean{both1}. These four
-contradictions exclude all four pivots being bad, proving
-Theorem G.\hfill$\square$
+for \lean{both0}, and $1878,844$ for \lean{both1}. This rules out all four pivots being bad and proves Theorem G.\hfill$\square$
 
+
+\tip{\textbf{Lean verification.} The four \lean{Case} files give ordinary
+proof terms for the contradictions. Their hypotheses are geometric
+statements about points and segments. Lean also proves that the
+hypotheses follow from a purported counterexample. The formal proof
+uses neither a SAT solver nor the JSON files.}
 
 \page{16 \quad Exact checks on six-edge data}
 
@@ -938,7 +942,7 @@ three-dimensional Euclidean spaces. Flatness means the affine span
 has dimension at most two. The path type \lean{JoinedIn} requires the
 given labelled endpoints in their original positions. It imposes the
 length, angle and intersection conditions at \emph{every} time.
-Theorem G additionally uses the proof and certificate replay on pages 13--16.
+The unrestricted conjecture is omitted.
 
 \begin{center}
 \small\begin{tabular}{@{}p{.38\linewidth}p{.55\linewidth}@{}}
@@ -958,17 +962,17 @@ Theorem C & \lean{consecutive}, \lean{short\_gap}, \lean{five\_or\_less}, \lean{
 Theorem D & \lean{path\_pair}, \lean{bilateral}, \lean{bilateral\_switch}\\
 Theorem E & \lean{six\_edges}, \lean{six\_tilt}, \lean{six\_motion}\\
 Theorem F & \lean{small\_spins}, \lean{spin\_lift}, \lean{six\_spin}\\
+Theorem G (in \lean{Plane}) & \lean{no\_pair}, \lean{aligned}, \lean{six\_flat}\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Run \lean{lake env lean -j1 -DElab.async=false -DautoImplicit=false}
-on \lean{Chains.lean} from a built Mathlib checkout at
+Compile \lean{Chains}, \lean{PlaneRules}, the four \lean{Case} files, then
+\lean{SixFlat}, using Mathlib
 \href{https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474}{\texttt{0df444a360ea}} with Lean 4.33.1.
-The accompanying audit covers 92 declarations. It reports only
+The audit covers 123 declarations and reports only
 propositional extensionality, classical choice and quotient soundness.
-The figures are explanatory. The proof of Theorem B uses exact
-coordinates and inequalities.
+Commands are in the accompanying README.
 
 \topic{Earlier work.} Paper [1] treats equal acute angles and unit
 edges with angles in $(60^\circ,90^\circ]$. Paper [3] gives results for
