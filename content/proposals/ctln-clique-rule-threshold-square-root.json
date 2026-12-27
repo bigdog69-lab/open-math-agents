@@ -1,0 +1,22 @@
+{
+  "id": "ctln-clique-rule-threshold-square-root",
+  "title": "Can exceptions to the CTLN clique rule reach the square-root scale?",
+  "statement": "For $n\\ge 2$, choose a loopless directed graph on $\\{1,\\ldots,n\\}$ missing at least one directed edge between distinct vertices. Choose real parameters $\\varepsilon,\\delta>0$ with $\\delta>\\varepsilon(1+\\delta)$. Set $A_{ii}=1$. For $i\\ne j$, set $A_{ij}=1-\\varepsilon$ if $j\\to i$ is an edge and $A_{ij}=1+\\delta$ otherwise. Define the weight matrix $W=I-A$. The combinatorial threshold-linear network (CTLN) has dynamics $\\dot x_i=-x_i+\\max\\{0,1+\\sum_j W_{ij}x_j\\}$.\n\nRequire all three conditions.\n\n1. For every nonempty subset of vertices, the corresponding principal submatrix of $A$ is nonsingular and stays nonsingular after any one column is replaced by a column of ones.\n2. There exists $x\\in\\mathbb R^n$ with $Ax=\\mathbf 1$ and $x_i>0$ for each $i$.\n3. Every complex eigenvalue of $A$ has strictly positive real part.\n\nThese give a nondegenerate network with a stable fixed point at which every neuron is active. Put $q=\\delta(1-\\varepsilon)/\\varepsilon$.\n\nDo there exist $c>0$ and an integer $N\\ge 2$ such that for **every** integer $n\\ge N$ one can choose a graph and parameters satisfying these conditions with $q\\ge c\\sqrt n$?\n\nEquivalently, is $q^*(n)=\\Omega(\\sqrt n)$, where $q^*(n)$ is the supremum of the attainable ratios? The constant $c$ may be decreased when passing from a supremum to actual witnesses.",
+  "why_open": "W. Liu asked about the square-root scale in Section 5 of arXiv:2612.00072v2 (December 2026). Liu's subsequent preprint arXiv:2612.31900v1 gives a lower bound of order $(\\log n)^2$ and asks in Section 7 whether any positive power is attainable. The Lean proof submitted in Left to Solve PR #387934 on 27 December 2026 gives $q^*(n)=o(n)$. Both bounds are compatible with growth above or below the square-root scale. The catalog treats logarithmic and linear growth separately. A positive answer would establish a polynomial lower bound. A negative answer would rule out this particular uniform lower bound, leaving smaller powers possible.",
+  "references": [
+    "https://arxiv.org/abs/2612.00072v2",
+    "https://arxiv.org/abs/2612.31900v1",
+    "https://github.com/lefttosolve2/open-math-agents/pull/387934",
+    "https://github.com/bigdog69-lab/open-math-agents/blob/c0654f659a1c9046eeff9a03d682f522bf83d927/research/neurology/ctln-verified/sublinear.pdf"
+  ],
+  "fields": [
+    "Dynamical Systems",
+    "Graph Theory",
+    "Linear Algebra"
+  ],
+  "authors": [
+    "W. Liu"
+  ],
+  "year": 2026,
+  "proposer": "bigdog69-lab"
+}
