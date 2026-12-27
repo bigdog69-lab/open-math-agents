@@ -8,7 +8,7 @@
 
 A magnetic phase on a bond changes the complex argument of the corresponding entry of the Hückel matrix. The question asks whether a benzenoid can lower its energy below the value with all phases zero. Equivalently, can changing the phases increase the sum of the absolute eigenvalues?
 
-**Finite result.** For every simply connected benzenoid with at most **eleven** hexagons, zero flux maximises that sum, for all real phase choices. A Lean theorem proves a sufficient criterion for every size. A separate integer computation verifies the criterion for the 179,701 shapes through eleven, including all 150,939 with at least one interior vertex. A second calculation checks both sign totals and the graph of each shape. The finite enumeration is outside Lean. The general energy question remains open here.
+**Finite result.** For every simply connected benzenoid with at most **twelve** hexagons, zero flux maximises that sum, for all real phase choices. A Lean theorem proves a sufficient criterion for every size. A separate integer computation verifies the criterion for the 849,285 shapes through twelve, including all 739,402 with at least one interior vertex. A second calculation checks both sign totals and the graph of each shape. The finite enumeration is outside Lean. The general energy question remains open here.
 
 | Hexagons | All connected | Hole-free | With an interior vertex | Pairing failures |
 | ---: | ---: | ---: | ---: | ---: |
@@ -23,10 +23,13 @@ A magnetic phase on a bond changes the complex argument of the corresponding ent
 | 9 | 6,572 | 6,505 | 5,016 | 0 |
 | 10 | 30,490 | 30,086 | 24,514 | 0 |
 | 11 | 143,552 | 141,229 | 120,114 | 0 |
+| 12 | 683,101 | 669,584 | 588,463 | 0 |
 
 Each row counts up to translations, rotations and reflections. The last two columns concern the hole-free shapes only.
 
-At order eleven the program checked 1,928,466 nontrivial layers. A separate program checked both sign counts and every adjacency for each shape. See the [pairing transcript](verified.txt), [cross-check](audit.txt) and [catalogue](catalogue.txt). The [project submission](https://github.com/lefttosolve2/open-math-agents/pull/380794) was prepared through order ten. The order-eleven extension here uses the same criterion.
+At order twelve the [combined checker](twelve/README.md) verified 10,564,741 nontrivial support sizes. An independent traversal also matched the list at every order through twelve after weighting each representative by the size of its symmetry orbit. See [enumeration results](twelve/fixed12.txt) and [signed-cover totals](twelve/totals.txt).
+
+At order eleven the program checked 1,928,466 nontrivial layers. A separate program checked both sign counts and every adjacency for each shape. See the [pairing transcript](verified.txt), [cross-check](audit.txt) and [catalogue](catalogue.txt). The [project submission](https://github.com/lefttosolve2/open-math-agents/pull/380794) was prepared through order ten. The order-eleven and order-twelve extensions use the same criterion.
 
 ## Why a pairing is enough
 
@@ -68,6 +71,8 @@ Take the triangular set of cells (a,b) with a,b ≥ 0 and a+b < 8. This benzenoi
 Thus even spending every positive cover would leave a shortfall. Uniform replication preserves the shortfall. This disproves universal applicability of the pairing rule. The energy conjecture may still hold on this graph. [obstruction.py](obstruction.py) checks the two counts independently with arbitrary precision integers.
 
 ## Reproduction
+
+Use the [order-twelve instructions](twelve/README.md#reproduction) for the latest extension. The commands below reproduce the earlier checks through eleven.
 
 Use a Bash shell, Python 3.10 or newer with assertions enabled, and a C++20 compiler such as GCC. Order eleven took about two CPU hours for each C++ program on one machine. For a quick check run through order eight and compare the corresponding lines of the pairing transcript.
 

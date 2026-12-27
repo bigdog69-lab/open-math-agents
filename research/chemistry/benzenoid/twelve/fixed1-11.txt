@@ -1,0 +1,113 @@
+interior 0 free 1 fixed 1
+orbit 1 shapes 1
+order 1 fixed_connected 1 fixed_hole_free 1 free_hole_free 1
+interior 0 free 1 fixed 3
+orbit 3 shapes 1
+order 2 fixed_connected 3 fixed_hole_free 3 free_hole_free 1
+interior 0 free 2 fixed 9
+interior 1 free 1 fixed 2
+orbit 2 shapes 1
+orbit 3 shapes 1
+orbit 6 shapes 1
+order 3 fixed_connected 11 fixed_hole_free 11 free_hole_free 3
+interior 0 free 5 fixed 29
+interior 1 free 1 fixed 12
+interior 2 free 1 fixed 3
+orbit 2 shapes 1
+orbit 3 shapes 2
+orbit 6 shapes 2
+orbit 12 shapes 2
+order 4 fixed_connected 44 fixed_hole_free 44 free_hole_free 7
+interior 0 free 12 fixed 99
+interior 1 free 6 fixed 60
+interior 2 free 3 fixed 21
+interior 3 free 1 fixed 6
+orbit 3 shapes 2
+orbit 6 shapes 10
+orbit 12 shapes 10
+order 5 fixed_connected 186 fixed_hole_free 186 free_hole_free 22
+interior 0 free 36 fixed 348
+interior 1 free 24 fixed 280
+interior 2 free 14 fixed 129
+interior 3 free 4 fixed 42
+interior 4 free 3 fixed 14
+orbit 2 shapes 1
+orbit 3 shapes 3
+orbit 4 shapes 1
+orbit 6 shapes 19
+orbit 12 shapes 57
+order 6 fixed_connected 814 fixed_hole_free 813 free_hole_free 81
+interior 0 free 118 fixed 1260
+interior 1 free 106 fixed 1242
+interior 2 free 68 fixed 726
+interior 3 free 25 fixed 276
+interior 4 free 10 fixed 105
+interior 5 free 3 fixed 30
+interior 6 free 1 fixed 1
+orbit 1 shapes 1
+orbit 2 shapes 1
+orbit 3 shapes 3
+orbit 4 shapes 1
+orbit 6 shapes 46
+orbit 12 shapes 279
+order 7 fixed_connected 3652 fixed_hole_free 3640 free_hole_free 331
+interior 0 free 411 fixed 4644
+interior 1 free 453 fixed 5436
+interior 2 free 329 fixed 3759
+interior 3 free 144 fixed 1710
+interior 4 free 67 fixed 720
+interior 5 free 21 fixed 246
+interior 6 free 9 fixed 69
+interior 7 free 1 fixed 6
+orbit 3 shapes 6
+orbit 6 shapes 96
+orbit 12 shapes 1333
+order 8 fixed_connected 16689 fixed_hole_free 16590 free_hole_free 1435
+interior 0 free 1489 fixed 17382
+interior 1 free 1966 fixed 23472
+interior 2 free 1601 fixed 18786
+interior 3 free 825 fixed 9804
+interior 4 free 396 fixed 4611
+interior 5 free 154 fixed 1812
+interior 6 free 55 fixed 609
+interior 7 free 15 fixed 160
+interior 8 free 4 fixed 27
+orbit 2 shapes 1
+orbit 3 shapes 7
+orbit 4 shapes 5
+orbit 6 shapes 214
+orbit 12 shapes 6278
+order 9 fixed_connected 77359 fixed_hole_free 76663 free_hole_free 6505
+interior 0 free 5572 fixed 65822
+interior 1 free 8395 fixed 100740
+interior 2 free 7652 fixed 90924
+interior 3 free 4518 fixed 54148
+interior 4 free 2340 fixed 27627
+interior 5 free 1018 fixed 12186
+interior 6 free 416 fixed 4769
+interior 7 free 123 fixed 1458
+interior 8 free 42 fixed 432
+interior 9 free 9 fixed 86
+interior 10 free 1 fixed 3
+orbit 2 shapes 4
+orbit 3 shapes 11
+orbit 4 shapes 5
+orbit 6 shapes 443
+orbit 12 shapes 29623
+order 10 fixed_connected 362671 fixed_hole_free 358195 free_hole_free 30086
+interior 0 free 21115 fixed 251655
+interior 1 free 35885 fixed 430308
+interior 2 free 36109 fixed 431448
+interior 3 free 24020 fixed 287838
+interior 4 free 13415 fixed 160131
+interior 5 free 6405 fixed 76662
+interior 6 free 2811 fixed 33405
+interior 7 free 1008 fixed 12030
+interior 8 free 333 fixed 3870
+interior 9 free 100 fixed 1164
+interior 10 free 26 fixed 249
+interior 11 free 2 fixed 24
+orbit 3 shapes 14
+orbit 6 shapes 973
+orbit 12 shapes 140242
+order 11 fixed_connected 1716033 fixed_hole_free 1688784 free_hole_free 141229

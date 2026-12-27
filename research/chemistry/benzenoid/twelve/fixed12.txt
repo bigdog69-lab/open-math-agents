@@ -1,0 +1,20 @@
+interior 0 free 81121 fixed 969819
+interior 1 free 152688 fixed 1832176
+interior 2 free 168318 fixed 2015844
+interior 3 free 124119 fixed 1489230
+interior 4 free 74985 fixed 897289
+interior 5 free 38727 fixed 464580
+interior 6 free 18306 fixed 218436
+interior 7 free 7375 fixed 88378
+interior 8 free 2713 fixed 32061
+interior 9 free 878 fixed 10476
+interior 10 free 279 fixed 3163
+interior 11 free 61 fixed 702
+interior 12 free 13 fixed 117
+interior 13 free 1 fixed 2
+orbit 2 shapes 3
+orbit 3 shapes 21
+orbit 4 shapes 21
+orbit 6 shapes 2058
+orbit 12 shapes 667481
+order 12 fixed_connected 8182213 fixed_hole_free 8022273 free_hole_free 669584

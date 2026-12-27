@@ -1,0 +1,5 @@
+part 0 all 223195 with_interior 196135 verified 223195 unresolved 0 nontrivial_layers 3520845 assignments 3902979050
+part 1 all 223195 with_interior 196140 verified 223195 unresolved 0 nontrivial_layers 3521540 assignments 3899511592
+part 2 all 223194 with_interior 196188 verified 223194 unresolved 0 nontrivial_layers 3522356 assignments 3901279770
+order 12 all 669584 with_interior 588463 verified 669584 unresolved 0 nontrivial_layers 10564741 assignments 11703770412
+orders 1 through 12, hole-free 849285 with interior 739402

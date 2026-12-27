@@ -1,0 +1,1 @@
+all 223195 with_interior 196140 verified 223195 unresolved 0 nontrivial_layers 3521540 assignments 3899511592

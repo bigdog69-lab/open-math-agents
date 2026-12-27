@@ -1,0 +1,8 @@
+order 1 all 1 with_interior 0 verified 1 unresolved 0 nontrivial_layers 0 assignments 0
+order 2 all 1 with_interior 0 verified 1 unresolved 0 nontrivial_layers 0 assignments 0
+order 3 all 3 with_interior 1 verified 3 unresolved 0 nontrivial_layers 1 assignments 1
+order 4 all 7 with_interior 2 verified 7 unresolved 0 nontrivial_layers 5 assignments 8
+order 5 all 22 with_interior 10 verified 22 unresolved 0 nontrivial_layers 46 assignments 131
+order 6 all 81 with_interior 45 verified 81 unresolved 0 nontrivial_layers 291 assignments 1764
+order 7 all 331 with_interior 213 verified 331 unresolved 0 nontrivial_layers 1795 assignments 24356
+order 8 all 1435 with_interior 1024 verified 1435 unresolved 0 nontrivial_layers 10585 assignments 337958
