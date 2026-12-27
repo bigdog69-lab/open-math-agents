@@ -2,9 +2,9 @@
 
 **Theorem.** Take any number of unit-length edges with any prescribed sequence of angles in (0°, 90°]. Any two simple planar realizations can be joined by a continuous three-dimensional motion with all lengths and angles fixed and no self-intersection. This includes arbitrary mixtures of very sharp bends and right angles.
 
-**Two extensions.** Arbitrary positive edge lengths and arbitrary angles in (0°, 180°] are allowed with at most five edges. With any number of edges and acute or right angles, the lengths can rise weakly to a peak and fall weakly thereafter.
+**Six-edge theorem.** Arbitrary positive edge lengths and arbitrary bond angles in (0°, 180°] are allowed with at most **six** edges. The six-edge proof uses the Lean results through Theorem F plus the planar argument and independently replayable certificates for Theorem G. With any number of edges and acute or right angles, the lengths can rise weakly to a peak and fall weakly thereafter.
 
-[Fourteen-page paper](paper.pdf) · [Formal proof](Chains.lean) · [Axiom audit](axioms.txt) · [LaTeX source](paper.tex) · [Left to Solve problem](https://lefttosolve.com/chemistry/p/fixed-angle-chain-flat-state-connected)
+[Eighteen-page paper](paper.pdf) · [Lean proof of A–F](Chains.lean) · [Axiom audit](axioms.txt) · [LaTeX source](paper.tex) · [Left to Solve problem](https://lefttosolve.com/chemistry/p/fixed-angle-chain-flat-state-connected)
 
 Section 4 of [Aloupis, Demaine, Meijer, O'Rourke, Streinu and Toussaint, CCCG 2002](https://erikdemaine.org/papers/Flat2Flat_CCCG2002/paper.pdf) specifically mentions the unit-length acute case. This is a **partial result** for the broader unrestricted problem in [Aloupis et al., ISAAC 2002](https://erikdemaine.org/papers/Flat2Flat_ISAAC2002/paper.pdf). We make no priority claim. The proof concerns zero-thickness polygonal chains. It says nothing about minimum clearance for a physical chain of specified thickness.
 
@@ -45,9 +45,31 @@ Theorem E on page 9 reduces a six-edge problem to one motion. Label the five tur
 * `spin_lift` proves Theorem F on page 12. After a flat half-turn, all contacts in the new diagram must lie strictly on one side of the pivot line. The proof turns the chain while lifted, avoiding contact. The move works at any length. By `six_spin`, finding one such move on edge 2 or 3 in any simple six-edge drawing proves connectivity for those data.
 * Pages 10 and 11 give additional motions by rotations. The one-sided contact test allows several simultaneous crossings in a hypothetical flat intermediate drawing. Overlapping the rotations keeps the actual chain simple.
 
-## Reproduce the finite calculations
+## Why six edges always work
 
-The [six-edge checker](six_edges.py) and its [geometry and interval routines](spins.py) use integer bounds on sine and cosine. The paper explains the checks and how the examples were selected. Every input row below passes one of the sufficient tests proved in Lean. The evaluation of the inequalities for individual rows is in Python. Pages 10 and 11 also give independent rotation arguments, which are unnecessary for the table. An unresolved row is inconclusive.
+**Theorem G** on pages 13–16 covers every choice of the lengths and angles. When both relative signs occur, take a simple drawing of each class. In at least one drawing, a half-turn about one of the two middle edges produces a diagram in which all nonadjacent contacts lie strictly on one side of its axis. Theorem F gives the motion, even if the new planar diagram crosses itself.
+
+Suppose all four turns failed. Each outer tip would have to straddle the corresponding pivot axis with its neighbor. A change of terminal bend then places the two intersections of the alternatives on opposite extensions of the pivot edge. The paper reduces the possibilities to four impossible incidence patterns. The [clause generator](six_geometry.py) uses oriented areas with zeros allowed. Every actual obstruction would satisfy its clauses. A [small verifier](check_six.py) checks contradictions by reverse unit propagation. **The step from F to G is computer-assisted and has not been formalized in Lean in this version.**
+
+From this directory, Python 3.10 or newer with the standard library suffices. No solver, network or input data are needed beyond the four supplied certificates.
+
+```sh
+python3 -B test_geometry.py
+python3 -B check_six.py
+```
+
+| Terminal choices after alignment | Certificate | Premises used | Deductions |
+| --- | --- | ---: | ---: |
+| Far tip changes | [far](far.rup.json) | 398 | 270 |
+| Near tip changes | [near](near.rup.json) | 1,038 | 603 |
+| Both change, outer with outer | [both0](both0.rup.json) | 1,621 | 708 |
+| Both change, outer with inner | [both1](both1.rup.json) | 1,878 | 844 |
+
+Each JSON proof contains a list of **one-based** clause numbers in the generated formula, then a list of deductions. Each deduction gives its literals and the **zero-based** indices for its propagation hints in the selected premises followed by the earlier deductions. The last clause must be empty. The proofs were obtained by trimming CaDiCaL LRAT traces and resolving the reduced instances. Nothing from the solver needs to be trusted. The [tests](test_geometry.py) include 5,184 pairs of segments, all 729 sign choices for the factors in the three-term rule, a need for both axes and checks that malformed certificates are refused.
+
+## Examples with explicit motions
+
+The sample files are independent of the universal result above. The [six-edge checker](six_edges.py) and its [geometry and interval routines](spins.py) use integer bounds on sine and cosine. The paper explains the checks and how the examples were selected. Every input row below passes one of the sufficient tests proved in Lean. The evaluation of the inequalities for individual rows is in Python. Pages 10 and 11 also give independent rotation arguments, which are unnecessary for the table. An unresolved row is inconclusive.
 
 | First certificate found | [First collection](sample.csv) | [Stress cases](stress.csv) |
 | --- | ---: | ---: |
@@ -75,7 +97,7 @@ For an overlap witness, use the sign code, the zero-based pivot edge, two flags 
 
 ## Reproduce the verification
 
-The single source file includes the configuration and flatness definitions from the [project statement by @nlhoahiep](https://github.com/lefttosolve2/open-math-agents/blob/bb5587a4a8c3bf4a3be63645775c225eb730ee87/statements/fixed-angle-chain-flat-state-connected.lean). It omits the open declaration. The proof checks arbitrary endpoint placements, lengths, angles, adjacent intersections, nonadjacent disjointness and continuity for all times.
+The Lean source includes the configuration and flatness definitions from the [project statement by @nlhoahiep](https://github.com/lefttosolve2/open-math-agents/blob/bb5587a4a8c3bf4a3be63645775c225eb730ee87/statements/fixed-angle-chain-flat-state-connected.lean). It omits the open declaration. The proof checks arbitrary endpoint placements, lengths, angles, adjacent intersections, nonadjacent disjointness and continuity for all times.
 
 Use Lean 4.33.1 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474). From the built Mathlib checkout, run
 

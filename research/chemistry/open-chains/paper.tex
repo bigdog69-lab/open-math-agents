@@ -100,9 +100,9 @@ Lengths have the same scale in both panels.}
 nonzero direction gives even weakly increasing vertex projections.
 This rules out keeping the whole chain monotone, even with a moving axis.
 
-\topic{Theorem C.} Every chain of at most five edges is flat-state
-connected, with no further restriction on lengths or angles. A local
-test on page 7 extends this result to longer chains.
+\topic{Theorems C and G.} Up to six edges any positive lengths and
+angles in $(0,\pi]$ work. The six-edge case uses a computer-assisted
+argument on pages 13--16. Page 7 also treats longer chains.
 
 \topic{Scope.} Section 4 of [1] explicitly mentions unit-length acute chains.
 Theorem A answers this special question. The unrestricted problem in [2],
@@ -531,8 +531,8 @@ and, if needed, a reflection of either list keeps its projection
 inequalities once we transform its supporting vector as well.
 
 \tip{This argument reduces six-edge connectivity to a single motion
-when both classes occur. It does not guarantee that the tests will
-find one for arbitrary data.}
+when both classes occur. On pages 13--16 we show that a lifted
+half-turn always supplies one in this case.}
 
 \page{9 \quad Joining particular flat drawings by rotations}
 
@@ -682,14 +682,207 @@ class on page 9. Lift $A$ too and apply Theorem E.\hfill$\square$
 \tip{This move avoids passing through $C$. Reversing the sign of the
 sine allows either side of the axis to contain the contacts.}
 
-\page{12 \quad Exact checks on six-edge data}
+\page{12 \quad All six-edge chains}
+
+\topic{Theorem G.} With six edges, any positive lengths and any bond
+angles in $(0,\pi]$, every two simple flat states can be joined.
+The proof uses Theorems E and F and four finite contradictions.
+The latter are checked by a separate program on page 16.
+
+\topic{Reduction to two drawings.} If the relative sign of turns
+1 and 3 is constant on simple codes, apply Theorem E. Otherwise choose
+two simple codes with opposite relative signs. Write the vertices as
+\[
+                  E,\ U,\ O,\ T,\ V,\ W,\ H .
+\]
+The two middle edges are $OT$ and $TV$. A pivot reflects one side of
+the chain in the line of an edge. Reflecting either side gives the
+same contact test up to a global reflection. Call a pivot bad if its
+result has nonadjacent contacts on both sides of its line. A contact
+on the line would persist in the original simple drawing and is
+impossible. By Theorem F it suffices to rule out all four pivots being
+bad. Assume they are. 
+
+\topic{Aligning the drawings.} Reverse the indexing of both chains
+if needed, then reflect the plane of one drawing if needed, so the
+codes agree at turns 2 and 3 and differ at turn 1. Indeed, after making
+turn 2 agree, exactly one neighbor disagrees. Reversal exchanges the
+neighbors and negates the signs. These rules work with freely assigned
+signs at straight turns as well. The test of a pivot depends only on
+the planar geometry.
+
+After rigid placement the two drawings share $O,T,V,W$. The second
+left neighbor $u$ is the reflection of $U$ in line $OT$. At the left
+tip there are two possibilities. The second tip is the reflection of
+$E$, or we first change $E$ to its reflection in $OU$ and then reflect
+in $OT$. On the right the second tip is $H$ or its reflection in
+$VW$. We say a tip \emph{changes} in the latter alternative on
+each side. If neither changes, the pivot at $OT$ already gives a
+simple drawing.
+
+\topic{Straddling.} In a bad pivot at $OT$ all contacts are between
+the two outer parts. The segment $OU$ lies to just one side.
+Thus $U,E$ are strictly on opposite sides of the axis, since both
+sides must occur. The crossing of $UE$ with the axis lies outside
+the closed segment $OT$ by simplicity. The same statements hold on
+the other drawing, and at $TV$ with $V,W,H$ in place of $O,U,E$.
+
+\tip{Every reflected contact is between one of the two edges on
+the short side of the pivot and one of the three on the long side.
+In particular no straight joint or tangency is lost by counting
+contacts instead of transverse crossings.}
+
+\page{13 \quad The two cases with one changed tip}
+
+Use lower case to denote points reflected in $OT$, except for $h$
+which denotes the second right tip. Juxtaposed letters denote closed
+segments. All contact requirements below are necessary, so extra
+possibilities admitted by a test cause no problem.
+
+\topic{Only the far tip changes (\lean{far}).} Call the intersection
+of $UE$ with the axis $I$. Simplicity gives $OU,UE$ disjoint from
+$WH$, and $Ou,ue$ disjoint from $Wh$. Reflecting the left side of
+the first drawing, all contacts must involve $WH$, since the other
+right edges already avoid $Ou,ue$ in the second drawing. The contacts
+on opposite sides imply $WH$ meets both $Ou\cup uI$ and $Ie$.
+Similarly $Wh$ meets both $OU\cup UI$ and $IE$. This is the first
+contradiction on page 16. In this test alone, the program uses the
+letter $T$ for $I$, since the original $T$ is unnecessary.
+
+\topic{Whenever the near tip changes.} Denote the alternate tip
+before reflection in $OT$ by $F$. The intersections of $UE$ and
+$UF$ with the axis are on opposite rays from $O$. Indeed both
+segments straddle, and reflection in $OU$ reverses the nonzero
+oriented area of $OUE$. The sign of this area determines the
+intersection ray because $U$ is off the axis. Neither segment hits
+$OT$. Exchanging the drawings and reflecting the picture if needed,
+write the intersections as $L,J$ in the order $L,O,T,J$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.11cm,y=.76cm,thick]
+\draw[ink!40] (-4.8,0)--(4.8,0);
+\draw[ink,line width=1.6pt] (0,0)--(1.68,0);
+\draw[arm] (0,0)--(0,1.45)--(-4,-.87);
+\draw[fixed] (0,0)--(0,-1.45)--(4,.87);
+\draw[arm,densely dashed] (0,0)--(0,-1.45)--(-4,.87);
+\draw[fixed,densely dashed] (0,0)--(0,1.45)--(4,-.87);
+\foreach \x/\y/\a/\t in {-4/-.87/left/E,-4/.87/left/e,4/.87/right/f,4/-.87/right/F,0/1.45/above/U,0/-1.45/below/u,-2.5/0/above/L,0/0/above left/O,1.68/0/below/T,2.5/0/above/J}{
+\fill[ink] (\x,\y) circle (1.65pt) node[\a,inner sep=3.5pt] {\small $\t$};}
+\end{tikzpicture}
+
+{\small Solid arms are the two starts. Dashed arms are their reflections.}
+\end{center}
+
+\topic{Only the near tip changes (\lean{near}).} The same right
+arc $TV,VW,WH$ misses $OU,UE,Ou,uf$. After the first reflection,
+it must therefore meet both $uL$ and $Le$. After the second it
+must meet $UJ$ and $JF$. Also $OT$ avoids $VW,WH$ and $TV$ avoids
+$WH$. These are the conditions of the second contradiction.
+
+\page{14 \quad Both tips change}
+
+Use a second set of labels for the right arc. Let $A,B$ be the two
+tips from $W$. By the same straddling argument at $TV$, their
+segments cross its line at $Q,P$ respectively, with order $Q,V,T,P$.
+Reflecting $W,A,B$ in line $TV$ gives $w,a,b$. Thus the mirror for
+lower case on the right is the \emph{right} axis. Use $(D,G)=(A,B)$
+or $(B,A)$ according as the first drawing uses $A$ or $B$. Write
+$d,g$ for the reflections and $M_D,M_G$ for the intersections
+($M_A=Q$, $M_B=P$).
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Drawing & Left & Middle & Right\\
+\midrule
+First & $EU, UO$ & $OT,TV$ & $VW, WD$\\
+Second & $fu, uO$ & $OT,TV$ & $VW, WG$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In each drawing the two outer parts are disjoint. Simplicity also
+separates $OT$ from $VW$, $WA$, $WB$, $UE$, $uf$ and $TV$ from
+$OU$, $UE$, $Ou$, $uf$, $WA$, $WB$. For each pivot the affected parts must meet
+on both sides of the axis. In each line of the next table, the
+union on the left must meet \emph{each} of the other two unions.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Stationary & Reflected, first side & Reflected, second side\\
+\midrule
+$TV\cup VW\cup WD$ & $Ou\cup uL$ & $Le$\\
+$TV\cup VW\cup WG$ & $OU\cup UJ$ & $JF$\\
+$OT\cup OU\cup UE$ & $Vw\cup wM_D$ & $M_Dd$\\
+$OT\cup Ou\cup uf$ & $Vw\cup wM_G$ & $M_Gg$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The contradictions \lean{both0} and \lean{both1} use these conditions
+for the respective orders $(A,B)$ and $(B,A)$. No restriction on the
+angle between the two axes is required.
+
+\tip{\textbf{Why keep both axes?} Take the following points in chain order.
+\[
+(10,-160),(-94,100),(0,0),(100,0),(169,25),(35,-81),(-59,25).
+\]
+Reflect each tip in its neighboring edge line and then reflect the
+right arc in $OT$. The two drawings are simple. The pivot on $OT$
+is bad for both. The contact pairs are $05,15$ for the first and
+$03,04$ for the second. See \lean{test\_geometry.py} for the exact check.}
+
+\page{15 \quad Four finite contradictions}
+
+\topic{Atoms.} Put $[abc]=\det(b-a,c-a)$. For each triple of distinct
+labels take two Boolean atoms for its two strict signs. Cyclic
+permutation preserves sign, reversal exchanges the atoms, and both
+cannot be true. Both false means zero. Use the noncollinear triples
+$OTU$ and, in the last two cases, $VTW$. Impose the stated orders
+and reflections. On an ordered line the consecutive and overall
+forward segments have the same signs against any point. A reflection
+reverses all strict signs in its labelled set.
+
+\topic{Intersections.} For two nondegenerate closed segments $ab,cd$,
+one separator is to have $c,d$ strictly on the same side of the line
+of $ab$, or conversely. Also try any $z$ among $O,T,U$ off the four
+labels. If all $[zij]$ for $i\in\{a,b\}$, $j\in\{c,d\}$ have the same
+strict sign, bilinear interpolation precludes an intersection.
+These tests suffice. With nonparallel directions, straddling both
+lines puts their intersection on both segments. For distinct parallel
+lines the first test works. For collinear disjoint segments choose
+$z$ off their line using noncollinearity of $OTU$. The four signs
+agree by the interval order. Require a separator for each disjoint
+pair. To require a contact between unions, select a pair with no
+separator.
+
+\topic{Constraints.} A nonzero term in either identity below requires
+a term of the opposite sign. The program uses just these consequences.
+\[
+ [bcd]+[adc]+[abd]+[acb]=0,\qquad
+ [zab][zcd]+[zac][zdb]+[zad][zbc]=0 .
+\]
+Both follow by expanding determinants. Thus any real obstruction
+would satisfy the corresponding clauses in \lean{six\_geometry.py}.
+
+\topic{Replay.} Run \lean{python3 -B check\_six.py}. Each deduction
+temporarily assumes all its literals false. The listed earlier clauses
+then force literals one by one until an earlier clause is false.
+This proves the deduction. Each run ends with the empty clause.
+The numbers of premises used and deductions respectively are
+$398,270$ for \lean{far}, $1038,603$ for \lean{near}, $1621,708$
+for \lean{both0}, and $1878,844$ for \lean{both1}. These four
+contradictions exclude all four pivots being bad, proving
+Theorem G.\hfill$\square$
+
+
+\page{16 \quad Exact checks on six-edge data}
 
 \topic{Scope.} We tested two disjoint, deliberately selected collections
 of integer data. Each row lists the five bond angles in degrees, then
 the six lengths. All rows passed sufficient conditions for connectivity
-of every pair of simple flat states. This is a finite calculation with
-a separate Python checker for the hypotheses of Theorems D--F. It gives no estimate of the probability of
-success on other distributions.
+of every pair of simple flat states. These calculations give explicit witnesses for Theorems D--F. Theorem G is independent of the samples.
 
 \begin{center}
 \small
@@ -736,7 +929,7 @@ strict crossings. Theorem F succeeds on a different, simple drawing.
 \lean{python3 six\_edges.py stress.csv}. Only the standard library is
 needed. The checker can also take eleven integers directly.
 
-\page{13 \quad Verification and sources}
+\page{17 \quad Verification and sources}
 
 \topic{What is checked.} The Lean file uses the definitions of
 \href{https://lefttosolve.com/chemistry/p/fixed-angle-chain-flat-state-connected}{the Left to Solve problem}
@@ -745,7 +938,7 @@ three-dimensional Euclidean spaces. Flatness means the affine span
 has dimension at most two. The path type \lean{JoinedIn} requires the
 given labelled endpoints in their original positions. It imposes the
 length, angle and intersection conditions at \emph{every} time.
-The unrestricted conjecture is omitted from the file.
+Theorem G additionally uses the proof and certificate replay on pages 13--16.
 
 \begin{center}
 \small\begin{tabular}{@{}p{.38\linewidth}p{.55\linewidth}@{}}
