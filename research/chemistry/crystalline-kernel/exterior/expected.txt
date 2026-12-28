@@ -1,0 +1,19 @@
+domain 0 chart 0 order 5  196993 leaves
+domain 0 chart 0 order >=7  775792 leaves
+domain 0 chart 1 order 5  1695294 leaves
+domain 0 chart 1 order >=7  635210 leaves
+domain 0 chart 2 order 5  154834 leaves
+domain 0 chart 2 order >=7  290877 leaves
+domain 1 chart 0 order 5  70469 leaves
+domain 1 chart 0 order >=7  266948 leaves
+domain 1 chart 1 order 5  165164 leaves
+domain 1 chart 1 order >=7  273537 leaves
+domain 1 chart 2 order 5  72704 leaves
+domain 1 chart 2 order >=7  80270 leaves
+domain 2 chart 0 order 5  15866 leaves
+domain 2 chart 0 order >=7  6316 leaves
+domain 2 chart 1 order 5  54368 leaves
+domain 2 chart 1 order >=7  7754 leaves
+domain 2 chart 2 order 5  65916 leaves
+domain 2 chart 2 order >=7  9362 leaves
+PASS  4837674 leaves across 18 charts

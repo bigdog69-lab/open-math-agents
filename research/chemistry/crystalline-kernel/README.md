@@ -1,8 +1,12 @@
 # Fivefold symmetry in a kernel-free region
 
-**Partial result on [Dolbilin’s crystalline kernel conjecture](https://lefttosolve.com/chemistry/p/delone-set-crystalline-kernel-conjecture)** · @bigdog69-lab with OpenAI Codex (GPT-6)
+**Research notes on [Dolbilin’s crystalline kernel conjecture](https://lefttosolve.com/chemistry/p/delone-set-crystalline-kernel-conjecture)** · @bigdog69-lab with OpenAI Codex (GPT-6)
 
-[**New on 28 December**](visibility/README.md) · A proposed visibility proof for mutual motion, with two scalar exclusions certified in Lean. The general conjecture is open.
+[**Proposed computer-assisted proof for review**](exterior/README.md) · [First exterior contact](exterior/exterior.pdf) · [Reproducible check](exterior/exterior.cpp)
+
+The new draft addresses the last geometric step using 20 empty balls and a finite interval check. The complete argument awaits independent review and Lean formalization. It uses the two earlier papers below.
+
+[Ring visibility](visibility/README.md) treats mutual motion, with two scalar exclusions certified in Lean.
 
 [Eight-page proof with diagrams](paper.pdf) · [Theorem 1](Pentagon.lean) · [Theorem 2](Icosahedron.lean) · [Axiom checks](axioms.txt)
 
@@ -24,7 +28,7 @@ If the rotation at y fixes x, its axis is the line xy. First show that the two a
 
 Two more rotations then produce the point opposite y across x. Apply the argument to that point. Either a rotation there moves x, giving the desired pair, or the two poles and the two pentagonal rings form a regular icosahedron. The Lean statement uses these coordinates directly.
 
-## The remaining question
+## What the first note left open
 
 The theorem leaves both local alternatives open. To prove the conjecture by this route, bound the distance from these configurations to the kernel when the pair satisfies the minimum condition. The results `CrystalSites.pentagon` and `CrystalSites.shell_or_pair` have a free parameter t ≥ 10. At scale R = 1 the radius is 2t + 3, and `Best` restricts every marked pair nearby. Increasing t makes this restriction stronger.
 

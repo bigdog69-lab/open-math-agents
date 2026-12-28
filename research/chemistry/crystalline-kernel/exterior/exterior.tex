@@ -1,0 +1,698 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hmargin=.86in,top=.87in,bottom=.84in,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153552}
+\definecolor{accent}{HTML}{066955}
+\definecolor{gold}{HTML}{AC4C12}
+\definecolor{air}{HTML}{F0F7F6}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink,
+pdftitle={First exterior contact and the crystalline kernel of a Delone set},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Crystalline kernels of Delone sets}
+\rhead{\small\color{ink}First exterior contact \enspace/\enspace Research draft}
+\cfoot{\small\thepage}
+\newcommand{\page}[1]{\newpage{\Large\sffamily\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\topic}[1]{\par\smallskip\noindent{\bfseries\color{accent}#1}\enspace}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\ct}{\mathsf c}
+\newcommand{\st}{\mathsf s}
+\newcommand{\norm}[1]{\lvert #1\rvert}
+\newcommand{\seed}{\sigma}
+\setlength{\parskip}{5.6pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\color{accent}\small LEFT TO SOLVE CHEMISTRY \quad/\quad RESEARCH DRAFT FOR REVIEW \quad/\quad 28 DECEMBER 2026\par}
+\vspace{8pt}
+{\fontsize{21}{25}\selectfont\bfseries\color{ink}First exterior contact and the crystalline kernel of a Delone set\par}
+\smallskip
+{\small bigdog69-lab with OpenAI Codex (GPT-6)\par}
+\medskip
+
+\topic{Proposed theorem.}
+Let $X\subset\RR^3$ have positive minimum separation and covering radius $R$.
+At a site $x\in X$ consider the rotations fixing $x$ and preserving
+$X\cap\overline B(x,2R)$. Call a rotation \emph{exceptional} if its
+order is outside $\{1,2,3,4,6\}$. The crystalline kernel $K$ consists of
+the sites admitting no exceptional rotation. We propose that every closed ball of
+radius
+\[
+                            (2\cdot10^9+30)R
+\]
+meets $K$. This would prove Conjecture 1 of Dolbilin [1]. No equivalence
+of the clusters is assumed. The constant is chosen to simplify the proof.
+
+\topic{The geometric step.}
+Two earlier notes [2,3] find an icosahedron of sites in a putative hole
+in $K$. The obstruction is that a site outside it need not see enough
+vertices to inherit the icosahedral orbit. We move twenty empty balls
+outward, one in each face direction. At first contact with a site off
+the six vertex lines we find a shell with three vertices visible from that site, one in each relevant direction. The exceptional rotation at
+the new site must keep all the known sites it moves out of all twenty
+open balls. We exclude these rotations using interval arithmetic and
+an exact argument at two exceptional configurations.
+
+\topic{What has been checked.}
+This is a computer-assisted argument for review. It uses the geometric
+arguments of [2,3], the Lean proofs described there, and a new C++20
+integer-interval check in \code{exterior.cpp}. The C++ check treats all
+parameter boxes, including boundaries. The identities of the last
+geometric case have a short optional symbolic check. The new geometric
+argument and the C++ program await independent review.
+The complete conjecture has no Lean proof in this submission.
+
+\begin{center}
+\begin{tikzpicture}[x=2.4cm,y=2.4cm,every node/.style={font=\small}]
+\fill[air] (1,0) circle (.72);
+\draw[accent,thick] (1,0) circle (.72);
+\draw[ink!50, -{Latex}] (0,0) -- (1.96,0) ;
+\draw[ink!50, -{Latex}] (0,0) -- (.86,.657) node[above left]{$v$};
+\draw[ink,densely dashed] (.3238349,.2473878) -- (1,0) node[midway,below]{$h$}
+-- (1.684761,.222492) node[midway,above]{$h$};
+\fill[ink] (0,0) circle (1.8pt) node[left]{$O$};
+\fill[ink] (1,0) circle (1.8pt) node[below]{$u$};
+\fill[accent] (.3238349,.2473878) circle (2pt) node[left]{$pv$};
+\fill[gold] (1.684761,.222492) circle (2pt) node[right]{$z$};
+\node[align=left,text width=7.25cm,anchor=west] at (2.32,0)
+{\textcolor{accent}{\textbf{One probe at first contact.}}\\[3pt]
+A planar section through a face normal and a vertex direction.
+The inner site $pv$ and a new site $z$ touch the same empty ball,
+so each is in the other's closed cluster. The other nineteen balls
+constrain where their rotated images can go.};
+\end{tikzpicture}
+\end{center}
+
+\topic{Reading guide.}
+Pages 2--5 reach first contact and establish its symmetries. Pages 6--8
+give the inequalities tested by the program. Pages 9--10 deal with the
+boxes that arithmetic alone leaves open. The final pages describe the
+verification and references.
+
+\page{1 \quad The shell in a putative hole}
+
+Write $L=2R$. Mark $x\to y$ if $y$ lies in the closed $L$-cluster of
+$x$ and some exceptional rotation there moves $y$. Since every bounded
+set contains only finitely many sites, such a rotation has finite order.
+Indeed some power fixes the moved point, and a nonidentity rotation
+fixes just its axis. At every exceptional site there is a marked edge.
+Given a unit vector $f$ perpendicular to the axis, take sites covering
+$x+(R+\epsilon)f$ and pass to a constant subsequence as
+$\epsilon\downarrow0$. The resulting site $x+w$ satisfies
+\[
+                         0<|w|^2\le L f\cdot w.             \tag{1}
+\]
+The same construction works for arbitrary unit $f$.
+
+Suppose the claimed ball about $o$ misses the kernel. Put $t=10^9$.
+Choose a marked pair minimizing $|x-o|+t|y-x|$ and put $d=|y-x|$.
+A site covering $o$ gives a competitor, so the minimizing sublevel is
+finite and $|x-o|\le(2t+1)R$. Every site within $20R$ of $x$ has an
+exceptional rotation, and
+\[
+                 t(d-|z-w|)\le |z-x|\quad(z\to w).          \tag{2}
+\]
+Thus, within $10d$ of $x$, a neighbor closer than $g d$,
+$g=0.9999999$, lies on every exceptional axis at that site.
+At $x$ itself the cutoff is $d$.
+
+\topic{Inputs from the two earlier notes.}
+These are the only previous results needed. The scale in [2] is
+$R=1$, obtained by dividing all distances by $R>0$.
+\begin{itemize}
+\setlength{\itemsep}{3pt}
+\item By [2, Theorem 2 and the marked-pair lemmas], the exceptional
+rotations at $x$ and at each tip of a minimizing pair have order five.
+There is either a minimizing pair with the reverse edge marked or
+a regular icosahedron of radius $d$ centered at $x$.
+\item If any minimizing pair from $x$ has the reverse edge marked,
+use [3, Theorem on page 1]. It gives a regular icosahedron of edge
+$d$ with $x$ a vertex. Every exceptional axis at each vertex is radial,
+and the star rotations have order five.
+\end{itemize}
+Treat the latter case first whenever it occurs. Otherwise choose one
+exceptional axis at $x$. Each vertex off this axis is the tip of a
+minimizing pair, hence has a radial axis of order five by the absence
+of a reverse marked edge. This accounts for at least ten vertices.
+
+The second input uses the radial bound on two neighbors of each
+moved point in a pentagonal orbit. If the neighbors themselves
+are out of range of one another, a covering site recovers the
+needed rotation at a second center on the same axis [3, pp.~4--7].
+The propagation around a face is a separate argument [3, pp.~8--9].
+This distinction is important since the present note uses visibility
+only after a whole shell has been found.
+
+In both cases write $O=0$ for the shell center, $\seed$ for its radius,
+and $\calV$ for its twelve unit directions. A site off the union of the
+lines $\RR v$ with $v\in\calV$ will be called an off-line site.
+
+\page{2 \quad Initial visibility}
+
+Write $\kappa=1/\sqrt5$ and $a=\sqrt{2-2\kappa}=1.05146\ldots$.
+Adjacent vertices have dot product $\kappa$ on the unit sphere.
+Let $\calU$ be the twenty unit outward face normals. Put
+\[
+     \alpha=\sqrt{(1+2\kappa)/3}=0.79465\ldots,\qquad
+     B=\sqrt{1-\alpha^2}=0.60706\ldots .
+\]
+Each $U\in\calU$ is the sum of its three vertices divided by $3\alpha$.
+For any unit $Q$, both $\max_v Q\cdot v$ and $\max_U Q\cdot U$ are at
+least $\alpha$. The latter is strict for an off-line direction.
+Indeed the faces of the unit icosahedron have support $\alpha$ and
+the dual dodecahedron with vertices $\calU$ has faces in the planes
+$v\cdot y=\alpha$. The inscribed balls give both inequalities and the
+tangencies give the equality directions.
+
+\topic{If $x$ is a vertex.}
+Here $a\seed=d\le L$. Any site of norm less than $\seed$ is within
+$\seed<g d$ of some vertex by the support bound. It must lie on
+its radial line. The origin is impossible since it would have
+noncollinear short neighbors. A site $bv$ with $0<b<\seed$
+would be seen by each adjacent vertex $\seed w$ at distance strictly
+less than $d$ (use $\seed^2+b^2-2\kappa b\seed$). Turning at
+$\seed w$ gives all the radius-$b$ neighbors of $w$. Repeating gives
+$b\calV$, since the neighbors of a vertex form a cycle and the edge
+graph is connected. Then $x$ moves a site at distance $<d$, impossible.
+
+\topic{If $x$ is the center.}
+Now $\seed=d$. Any nonzero interior site lies on the selected axis at
+$x$ by (2). If no pole of this axis belongs to $\calV$, a nearest
+vertex sees the site at distance $<d$ and is radial. Its orbit
+cannot lie on a line. If there are poles, use a nonpolar vertex
+with dot product $\kappa$ with the site's direction. This works
+whenever its distance to the site is at most $L$.
+
+We show $L\ge1.052d$ in the centered case. Otherwise use (1) at
+$x$ with $f\in\calU$ if there are no poles, and with $f$ perpendicular
+to the axis if there are poles. The site $w$ has
+$d\le |w|\le L$ and $f\cdot w/|w|>0.95$. A closest vertex, with
+cosine at least $\alpha$, is within $0.7d$ of $w$.
+It cannot be a pole since $B<0.95$. It is radial, forcing
+$w/|w|\in\calV$, impossible as $\max_v f\cdot v\le\max(\alpha,2\kappa)$.
+Now every nonzero interior site is excluded, since even the nonpolar
+distance above is at most $a d$.
+
+\topic{Why this is the useful threshold.}
+We have $a\seed\le L$ in both cases. This puts the five closest
+shell vertices to any vertex in its closed cluster. They are the
+vertices at angle $\arccos\kappa$ and form a regular pentagon.
+There may be many other sites in that cluster. We only need these
+five to test the direction of its exceptional axis.
+
+\page{3 \quad How a new shell acquires radial axes}
+
+Consider a shell $b\calV$ of sites, $ab\le L$. Suppose each vertex
+has an exceptional rotation. For this paragraph only, scale $b=1$.
+At $v$ the five adjacent sites $w$ are visible. If an exceptional axis
+is nonradial, take a power $A$ turning through $2\pi/N\le72^\circ$,
+where $N$ is the order. At least one $w$ is moved, so $N$ is finite.
+With $\delta=A^{-1}v-v$ and $\lambda=|\delta|$ we have
+$0<\lambda\le1.176$ and $v\cdot\delta=-\lambda^2/2$.
+For $y=v+A(w-v)$,
+\[
+ |y|^2=1+2\delta\cdot(w-v),\qquad
+ \min_w\delta\cdot(w-v)
+ \le (1-\kappa)\lambda^2/2
+    -2\kappa\cos(36^\circ)\lambda\sqrt{1-\lambda^2/4}<0 .
+\]
+The estimate uses the nearest of five azimuths to the direction
+opposite the transverse part of $\delta$. Thus some image is
+strictly inside. It is nonzero since $|y-v|=a>1$. The formula follows by writing
+$|v+A(w-v)|=|w+\delta|$ and using
+$|\delta|^2=-2\delta\cdot v$.
+
+\topic{Apply this first to $\seed\calV$.}
+The preceding page excludes such an image. All the axes are therefore
+radial. Every site on this sphere lies on the vertex lines since
+a nearest vertex is within $\sqrt{2-2\alpha}\,\seed<g d$.
+The radial rotations permute the five neighbors, hence have order five
+when exceptional. This also shows that whenever $ab\le L$ and
+one site $bv$ exists, the entire $b\calV$ exists. As on page 3,
+use the adjacent axes at $\seed w$, since
+$|\seed w-bv|\le a\max(b,\seed)\le L$.
+
+\topic{Apply it next to any such $b\calV$ with no off-line site of norm $\le b$.}
+Scale back to $b=1$ temporarily. The interior image would have
+to be $y=-\tau u$ for $u=v$ or a neighbor $u$ and
+$0.05<\tau\le1-2\kappa$. Indeed $|y-v|=a$ gives the two possible
+positive values $a-1$ and $1-2\kappa$ on the inward rays.
+On each outward ray through a neighbor the only positive root is
+one, while on the ray through $v$ itself it is $1+a$.
+By the preceding propagation the site $\tau v$ is present.
+Since $\delta=-w-\tau A^{-1}u$ we get
+\[
+ 1-\tau\le\lambda,\qquad
+ \lambda^2=2\kappa+2\tau u\cdot Av\le 2\kappa+2\tau\le1+\tau .
+\]
+The image $y'=v+(\tau-1)Av$ has
+$0.84^2< (1-\tau)^3\le|y'|^2=\tau^2+(1-\tau)\lambda^2\le1$.
+It must be on a vertex line. But its distance $1-\tau$ to $v$
+gives norm $\tau$ or $2-\tau$ on the line of $v$, and at most
+$\kappa+\sqrt{0.95^2-4/5}<0.77$ on any other line. This proves
+radiality. Again the ring of five gives order five.
+
+\page{4 \quad Moving twenty probes together}
+
+Return to the original scale. Every off-line site has norm
+$>\seed/\alpha$. Otherwise the support bound places it within
+$\sqrt{1/\alpha^2-1}\,\seed<g d$ of a vertex of $\seed\calV$,
+forcing it onto a line.
+
+Move the probes $qU$ with $U\in\calU$ from $q=0$ outward. Use the
+minimum distance over \emph{all} pairs of sites and probes. For
+$q\le\seed/(2\alpha)$, an off-line site at radius $r>\seed/\alpha$
+has distance at least $r-q$ and
+\[
+            (r-q)^2>\seed^2+q^2-2\alpha\seed q.
+\]
+For $q>R/B$ every probe is farther than $R$ from every vertex
+line, hence is covered off the lines. By local finiteness there is
+a first $q$ at which an off-line site attains the global minimum.
+In the bounded range under consideration we may take minima of
+finitely many continuous distance functions. At this first $q$ an
+on-line site still attains the same minimum $h$. We have
+$h<q$ by comparison with $\seed\calV$, so the site has some radius
+$p>0$. Maximizing the projection of a vertex over all probes gives
+\[
+              h^2=q^2+p^2-2\alpha pq=(q-\alpha p)^2+B^2p^2.
+\]
+In particular $h\le R$ and $ap\le aR/B<L$. Page 4 gives $p\calV$.
+The sites used for the new axes are in the exceptional region since
+$|O-x|\le L$, $p\le R/B$, and the off-line contact has norm
+$\le q+h\le R/B+R$.
+
+\topic{Normalize $q=1$ from here on.}
+Then $0<p<2\alpha$ and $B\le h<1$. All twenty open balls
+$B(U,h)$ are empty and each is supported by its three inner
+vertices at radius $p$. Write
+\[
+       m=\max(p,2\alpha-p),\qquad \ell=\min(p,2\alpha-p).
+\]
+Every off-line site $rQ$ has $r>m$. Indeed
+$F=\max_U Q\cdot U>\alpha$. If $r\le\alpha$, at the parameter
+$r/\alpha\le1$ the site is at distance strictly below $B r/\alpha$
+from a probe, beating every line. This contradicts first contact
+or the on-line tie at $1$. Thus $r>\alpha$ and
+\[
+           r^2-2\alpha r+1-h^2>r^2-2Fr+1-h^2\ge0.
+\]
+The roots of the left side are $\ell,m$. On the lines emptiness
+also forbids every radius strictly between $\ell$ and $m$.
+
+So the second argument on page 4 applies to $p\calV$.
+Every vertex has radial rotations through both signs of $72^\circ$.
+Crucially, this conclusion holds even if the first shell is much
+smaller than the covering radius.
+
+\page{5 \quad Sites seen by the contact}
+
+Take an off-line contact $z$ on the sphere about $u\in\calU$.
+Let $v_0,v_1,v_2$ be the unit vertices of its face in cyclic order.
+Thus $|z-u|=h$ and $|pv_i-u|=h$. All three sites are visible at $z$
+since $2h\le L$ in the rescaled units. Conversely these vertices
+see $z$. A turn through $72^\circ$ at $pv_i$ about its radial
+axis acts on $z$ by the linear rotation $R_i$ about $v_i$ at the origin.
+
+Let $\mathcal G$ be the group generated by these three rotations.
+All $Gz$, $G\in\mathcal G$, are sites. Indeed $G$ preserves the
+icosahedron, so given $Gz$ on the sphere about $Gu$ the rotations
+at the vertices $pGv_i$ give $GR_i^{\pm1}z$. Induct on word length.
+In particular $\mathcal G$ contains the turn $J$ of $120^\circ$
+about $u$, since with positive cyclic order $J=R_0R_1$
+(see the coordinates on page 9). This argument only transports the
+indicated sites. It assumes no global symmetry of $X$.
+
+\topic{Guaranteed neighbors.}
+Choose $v_0$ maximizing the dot product with $z$.
+It belongs to the chosen face by the chamber description on page 7.
+Both $J^{\pm1}z$ are visible at $z$, being on the same sphere about
+$u$. The two sites $R_0^{\pm1}z$ are visible as well, since
+\[
+ |R_0 z-z|\le 2\sin(36^\circ) B(1+h)<2h .
+\]
+Here $|z|\le 1+h$, its direction has cosine at least $\alpha$ with
+$v_0$, and $h\ge B$. When $z=(1+h)u$ the same holds for
+$R_i^{\pm1}z$ for all three indices.
+
+\topic{A necessary inequality for a rotation at $z$.}
+Any exceptional rotation there has finite order $N$ because it
+cannot fix all three inner neighbors. Let $n$ be its unit axis.
+For any visible site $Y$ and any $W\in\calU$ put
+\[
+ T=Y-z,\quad D=W-z,\quad g_0=(|Y-W|^2-h^2)/2,\quad
+ P=(T\times n)\cdot(D\times n),\quad Q=(T\times n)\cdot D .
+\]
+For each available turn $\theta$ and its negative, the two images
+must lie outside the open ball about $W$. Expanding gives
+\[
+                  g_0+(1-\cos\theta)P\ge|\sin\theta|\,|Q|. \tag{3}
+\]
+For a tight contact, $g_0=0$, using $\theta=2\pi/N$ gives
+$P\ge\cot(\pi/N)|Q|$. We can rescale $T$ by any positive factor in
+this homogeneous test. This matters near a vanishing chord.
+
+The key point is that the centers $W$ are fixed in (3) while $Y$
+rotates about $z$. For example each of the three inner vertices touches
+five empty balls. Taking all five inequalities for each of the three
+points gives fifteen restrictions on just one axis.
+
+
+\page{6 \quad A chamber with three parameters}
+
+At contact $u$ maximizes $U\cdot z$ because any larger value would
+violate emptiness. Its chamber is the cone on the three face vertices.
+The three inequalities against adjacent normals say exactly that the
+coefficients of $z$ in this basis are nonnegative. The vertex of
+largest coefficient maximizes the dot product with $z$. Indeed
+every vertex outside the face has dot product at most $\kappa$ with
+each face vertex.
+
+Write $c_0=\cos36^\circ$, $s_0=\sin36^\circ$, $f=B/\alpha$.
+Up to relabeling and reflection use
+\[
+  v_0=(0,0,1),\quad u=(B,0,\alpha),\qquad
+  v_{1,2}=(2\kappa c_0,\mp2\kappa s_0,\kappa).
+\]
+Either convention for the last two labels works since both turns
+are available. The program uses the positive transverse sign first.
+Write $z=\zeta(b,y,1)$, reflecting so $y\ge0$. Between the two
+edges at $v_0$ and with $v_0$ maximizing the dot product, we have
+\[
+      0\le b\le f,\qquad 0\le y\le\min(b\tan36^\circ,(f-b)\cot36^\circ).
+\]
+The second upper bound is the comparison with the higher of
+$v_1,v_2$ using $fc_0=(1-\kappa)/(2\kappa)$.
+
+\begin{center}
+\begin{tikzpicture}[x=11.8cm,y=6.2cm]
+\fill[air] (0,0)--(.5,.363271)--(.763932,0)--cycle;
+\fill[gold!8] (.5,0)--(.5,.363271)--(.763932,0)--cycle;
+\draw[ink,thick] (0,0)--(.5,.363271)--(.763932,0)--cycle;
+\draw[densely dashed,ink!65] (.5,0)--(.5,.363271);
+\draw[ink!50,-{Latex}] (-.06,0)--(.87,0) node[right]{$b$};
+\draw[ink!50,-{Latex}] (0,-.05)--(0,.41) node[above]{$y$};
+\foreach \a/\b in {0/0,.5/.363271,.763932/0}{\fill[ink] (\a,\b) circle (1.8pt);}
+\node[below,font=\small] at (0,0) {$v_0$};
+\node[below,font=\small] at (.763932,0) {$u$};
+\node[below,font=\small] at (.5,0) {$fc_0^2$};
+\node[above,font=\small] at (.5,.363271) {edge midpoint direction};
+\node[accent,font=\small] at (.343,.086) {domain 0};
+\node[gold,font=\small] at (.59,.085) {1};
+\end{tikzpicture}
+\end{center}
+Take $0\le x,k\le1$. In domain 0 use $b=fc_0^2 x$, and in domain 1
+use $b=f(1-s_0^2 x)$. Both have $y=fc_0s_0 xk$. The endpoint $x=0$
+is a vertex direction or the face center. The former is excluded,
+and we check the latter separately as domain 2.
+
+With $C=1+b^2+y^2$, $U_0=\alpha+Bb$, the sphere equation gives
+\[
+ \zeta=(U_0+\sqrt{\Delta})/C,\qquad
+ \Delta=U_0^2-Cp(2\alpha-p).
+\]
+Use the larger root since $|z|>m$ and the product of the two radii
+is $p(2\alpha-p)=m\ell$. We have $\alpha\le\zeta\le2$.
+For the lower bound insert $\alpha$ into the quadratic. The value is
+$-(p-\alpha)^2+\alpha^2(b^2+y^2)-2\alpha B b\le0$ since
+$b^2+y^2\le b f/c_0^2<2bf$ for $b>0$.
+
+\page{7 \quad The finite exclusion tests}
+
+For each chamber use $p\in[0,2\alpha]$. Parameterize $n$ by
+normalizing $(j,l,1)$ or a cyclic permutation, $-1\le j,l\le1$.
+These charts cover every unoriented axis. For $N=5$ use (3) with
+$72^\circ,144^\circ$. For $N\ge7$ we have
+\[
+ g_0+P\ \ge\ \cos(\pi/N)\sqrt{P^2+Q^2}
+               \ \ge\ 0.9009\sqrt{P^2+Q^2}.                \tag{4}
+\]
+Here $P,Q$ are the dot products on page 6. Take the available turn nearest a maximizing angle of
+$P\cos\theta+Q\sin\theta$. Its angular error is at most $\pi/N$.
+For tight contacts use $\cot(\pi/7)>2.076$. These bounds and
+$2\sin(\pi/7)<0.87$ follow by alternating Taylor bounds through
+degrees six and seven with $\pi<3.141593$.
+
+\topic{A cutoff for small $p$.}
+For $p\le0.48$ we require
+\[
+           \beta_N |z\times n|\ \ge\ 2(\alpha-p),
+           \quad \beta_5=1.176,\quad \beta_{N\ge7}=0.87.    \tag{5}
+\]
+Otherwise both shortest-turn images of each $pv_i$ have norm
+at most $p+\beta_N |z\times n|<m$. They lie on rays at radii at
+most $p$. For every face vertex $z\cdot v_i\ge\kappa |z|>p$
+by the positive cone description and $|z|>2\alpha-p$.
+Thus the closest site $pv_0$ of the three can only go to another
+radius-$p$ maximizing vertex. This follows by minimizing the squared
+distance along each ray up to radius $p$. There are at most three
+maximizers. Three distinct consecutive images cannot be equilateral
+as $N\ge5$. So $pv_0$ is fixed.
+
+The second closest direction is a neighbor of $v_0$ with closest
+azimuth to $z$ among the five. There are at most two such choices,
+both in the face. Indeed the direction of $z$ is strictly off
+the axis and lies between the two face azimuths. A nonneighbor has
+strictly smaller dot product by the cone description (the coefficient
+of $v_0$ is positive). Images of the second closest site cannot lie
+on the first ray up to radius $p$, having distance $ap>p$ to the
+fixed site. The same comparison forces the second site fixed.
+This is impossible since the line through the two sites has
+projection $\alpha p$ on $u$, and the projection of $z$ is
+$>\alpha m$.
+
+\topic{Contact lists.}
+For $pv_i$ test its five incident normals, then any other $W$ using
+$g_0=p(\alpha-v_i\cdot W)$. For $Y=Gz$ use the tight normal $Gu$
+and any other $W$ with $g_0=Y\cdot(Gu-W)$. Tests beyond the guaranteed
+neighbors on page 6 always check visibility explicitly.
+
+
+\page{8 \quad Two neighborhoods left for geometry}
+
+The interval check on pages 11--12 excludes every box except where
+the following tests apply. All remaining points have $N=5$,
+$h<0.64$ and $n$ close to a unit vertex $v$. Put $r=1+h$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Case & Location & Axis condition\\
+\midrule
+Noncentral & $0<|z-ru|<0.006$ & $|n-v|<0.023$\\
+Central & $z=ru$ & $|n-v|<0.031$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A central contact is on the face direction. We will first exclude
+every noncentral contact. In the central case an additional contact
+will then give a contradiction.
+
+\topic{Exact coordinates.}
+Set $\phi=(1+\sqrt5)/2$, $\rho=\sqrt{\phi+2}$.
+Choose the positive cyclic order
+\[
+ v_0=(0,1,\phi)/\rho,\quad v_1=(\phi,0,1)/\rho,\quad
+ v_2=(1,\phi,0)/\rho,\qquad u=(1,1,1)/\sqrt3 .
+\]
+Write $A=R_0$, $v_3=Av_2$, $C=R_{v_3}$ for positive $72^\circ$
+turns about the indicated vertices, and $W_i=R_{i-1}u$ (indices
+modulo three). The $W_i$ are normals across the edges opposite $v_i$.
+Up to a change of sign and a power of $J$, the nearby vertex $v$
+is either $v_0$ or $v_3$. Indeed there are three vertices with dot
+product $\alpha$ with $u$, three with dot product
+$\eta=(\phi-1)/(\rho\sqrt3)$, and their negatives.
+
+Put $\beta=\sqrt5/3=u\cdot W_i$ and $\lambda=\alpha-2\eta
+=0.41946\ldots$. The following four exact identities describe rotations about a point
+on the face axis. At height one, neighboring face centers are carried
+onto rays through vertices of the inner triangle.
+\[
+\begin{aligned}
+ u+A^2(W_0-u)&=\lambda v_2,&
+ u+A^{-2}(W_0-u)&=\lambda v_1,\\
+ u+C(W_0-u)&=\lambda v_1,&
+ u+C^{-1}(W_2-u)&=\lambda v_1.                              \end{aligned}\tag{6}
+\]
+For direct verification, with $b=\rho v$ the rotation through
+$72^\circ$ about $v$ has matrix
+\[
+ cI+(1-c)\,bb^{\mathsf T}/(\phi+2)+[b]_\times/2,\qquad
+ c=(\sqrt5-1)/4,\qquad [b]_\times w=b\times w .
+\]
+This gives $R_i v_{i+1}=v_{i+2}$ and $R_0R_1$ cyclically permuting
+the coordinates. Multiplication and $\phi^2=\phi+1$ give (6).
+A symbolic expansion is included as \code{identities.py}.
+
+\page{9 \quad Excluding both neighborhoods}
+
+The difference of rotations through the same angle $\theta$
+about unit directions $n,v$ has operator norm at most
+$(1-\cos\theta+|\sin\theta|)|n-v|\le2.5|n-v|$. Use Rodrigues'
+formula and $\|nn^{\mathsf T}-vv^{\mathsf T}\|=\sqrt{1-(n\cdot v)^2}$.
+The sites $R_{i-1}J^kz$, $0\le k<3$, lie within $0.006$ of
+$rW_i$ and are visible at $z$, since $|W_i-u|<0.714$ and
+$0.714r+0.012<2h$.
+
+\topic{Noncentral contact.}
+Take the three sites for $i=0$. They are noncollinear since
+$z$ is off the axis $u$. Apply the corresponding turn at $z$ from
+the left column of (6). The images are within
+\[
+  3\cdot0.006+2.5\cdot0.023\cdot0.714\cdot1.64 <0.086
+\]
+of $r\lambda v_j$, with $j=2$ or $1$. The first term allows for
+motion of the site and twice the motion of the rotation center.
+All images have norm $<\alpha$, hence lie on vertex lines. Only
+one line meets this neighborhood, since every other line has
+distance $2\kappa r\lambda>0.59$ from its center. Three noncollinear
+images give a contradiction.
+
+\topic{Central contact.}
+Use both turns in the appropriate row of (6), now with actual sites
+$rW_i$. The error is at most $2.5\cdot0.031\cdot0.714\cdot1.64<0.091$,
+so each image is on its stated ray with norm $<\alpha$. Dividing by
+$r$, its coefficient $s$ solves
+$1+s^2-2\alpha s=2-2\beta$, by distance to $u$. The roots
+are $\lambda$ and $2\alpha-\lambda>1$. Thus each correspondence
+holds exactly. The two differences between input and output
+are independent (a line meets a sphere in at most two points).
+Their common normal determines the axis, so $n=\pm v$.
+
+Emptiness at the image $r\lambda v_j$ implies
+$(1-\lambda^2)r(\phi-r)\ge0$ using
+$2(1-\alpha\lambda)=(1-\lambda^2)\phi$. For the opposite bound
+take $(G,i,d,e)=(A,0,1-\beta,0)$ or
+$(C,2,2/3,\alpha+\eta)$ respectively. Let $a=u-Gu$, $b=Gv_i$.
+The matrices on page 9 give
+$|a|^2=2d$, $a\cdot b=-e$, $a\cdot W_2=\phi d$ and
+$b\cdot W_2=\alpha-\phi e$. Hence the site $Y=ra+pb$ satisfies
+\[
+            (|Y-W_2|^2-h^2)/2=(r-\phi)(dr-ep)\ge0.
+\]
+The second factor is positive since $p\le\alpha+\sqrt{0.64^2-B^2}<1$
+and $r>1.6$.
+Thus $r=\phi$ and $Y$ is tied. Substituting the two roots
+$p=\alpha\pm\sqrt{h^2-B^2}$, respectively in $(0.678,0.680)$
+and $(0.910,0.912)$ in increasing order, gives $1.18<|Y|<1.50$ by
+$|Y|^2=2dr^2+p^2-2erp$. An on-line contact has norm $<1$
+and a central contact has norm $\phi$. Thus $Y$ is a noncentral
+off-line contact, already excluded.
+
+
+\page{10 \quad From the formulas to the verifier}
+
+All decisions in \code{exterior.cpp} are necessary conditions
+(3)--(5), the homogeneous tight test on page 6, the two neighborhoods
+on page 9, or direct violations of ball emptiness. For clarity, the variables named \code{b} and \code{a} in
+\code{fail} represent $P$ and $Q$ of (3). The sites used
+besides $p\calV$ are images under $J^{\pm1}$, $R_i^{\pm1}$,
+$R_i^{\pm1}J^{\pm1}$ and $R_0^kR_1R_0^j$ for $0\le j,k<5$.
+The program can omit tests without affecting soundness.
+\code{Region::exclude} returns true when an exclusion succeeds.
+
+\topic{Vanishing chords.}
+The displacement $(G-I)z$ for $G=J^{\pm1}$ can be divided by
+$\zeta x$ in domain 1 since $(f,0,1)$ is on its axis. Similarly
+divide $(R_0^{\pm1}-I)z$ by $\zeta x$ in domain 0. The factor
+$x$ is positive in both noncentral domains. Another scaling
+is used near $v_0$ in domain 0. Write $w=y/b=k\tan36^\circ$,
+$H=\zeta+p-2\alpha$ and $E=(1+w^2)\zeta b-2B$. Then
+\[
+    (\zeta-\alpha)^2-(p-\alpha)^2=-\zeta b E.
+\]
+When $E<0$, $H>0$ by $\zeta\ge\alpha$. Use
+$(-H,-wH,E)$ in place of $pv_0-z$ in the tight tests, multiplying
+the original vector by $H/(\zeta b)>0$.
+
+\topic{Tighter enclosures.}
+To reduce repeated-variable error, choose reference values
+$b',y',p'$ at the rounded midpoints, priming the quantities on page 7
+accordingly. The program checks $\Delta'\ge0$.
+Subtract the two quadratic equations to obtain
+\[
+\begin{split}
+(\zeta-\zeta')(\sqrt\Delta+\sqrt{\Delta'})
+  ={}&(b-b')\big[B(\zeta+\zeta')-\zeta\zeta'(b+b')\big]\\
+     &-(y-y')(y+y')\zeta\zeta'+(p-p')(p+p'-2\alpha).
+\end{split}
+\]
+Intersect the two enclosures for $\zeta$ when the denominator is
+bounded away from zero. For the raw axis vector $w$ and its midpoint
+$w'$ the difference in unit directions is bounded above by
+$|w-w'|/\min(|w|,|w'|)$, using the lower bound for $|w|$ on the box.
+
+\topic{The function \code{collide}.}
+Let $d_Y,d_z,d_n$ bound displacements from the indicated reference
+values. For a shortest fifth-turn the image $z+A_n(Y-z)$ differs
+from its reference by at most
+\[
+ d_Y+1.176d_z+(1-\cos72^\circ+\sin72^\circ)d_n |Y'-z'|.
+\]
+Expand the difference with $I-A_n$ on $z-z'$ and use page 10.
+If the reference image is inside a ball by more than this allowance,
+the box is impossible. For $Y=Gz$ take $d_Y=d_z$.
+
+\page{11 \quad Verification and scope}
+
+The intervals are closed, with integer endpoints in units of $2^{-26}$.
+Products round down and up by shifts in C++20. Reciprocals are taken
+only for positive lower endpoints. Each square root uses a floating
+estimate followed by an integer check of the floor. Every interval
+endpoint is bounded in magnitude by $2048$ in real units, and operands
+of a product by $42$, with runtime checks. Thus
+$42^2\cdot 2^{52}+2^{26}<2^{63}$ bounds signed products including
+the rounding increment. Squares and square-root products have the
+same protection. Failure of a check, excess depth or an indivisible
+unresolved interval aborts the verifier.
+
+A split duplicates its midpoint, so successful leaves exhaust the
+parent. Enclosed parameters on impossible boundaries may be included.
+In domains 0 and 1 the scaled tests apply to $x>0$ even when a box
+has left endpoint zero. Domain 2 addresses the face center separately.
+Compilation with GCC 14.2 on Linux and a single-threaded run took
+about three minutes. In the directory of the accompanying files run
+\begin{quote}
+\small\ttfamily
+g++ -std=c++20 -O3 exterior.cpp -o exterior\\
+./exterior > replay.txt \&\& diff -u expected.txt replay.txt\\
+python3 identities.py\quad{\normalfont (optional, requires SymPy)}
+\end{quote}
+The expected final line is
+\begin{center}\code{PASS \ \ 4837674 leaves across 18 charts}\end{center}
+The identity script expands the coordinates on pages 9--10.
+Neither program is a Lean proof. The geometric reduction to the
+tests, completeness of the contacts used, interval implementation
+and input from the two earlier notes are all open to scrutiny.
+
+\topic{Conclusion.}
+The checks exclude an exceptional axis at first contact by pages
+6--10. Such a contact must exist by page 5 inside any putative
+kernel-free ball from page 2. This contradiction gives the proposed
+bound on page 1. Uniform discreteness of the kernel follows by inclusion.
+
+\topic{Sources.}
+[1] N. Dolbilin, \href{https://arxiv.org/abs/2011.00558}{Local Groups in Delone Sets},
+Conjecture 1.
+[2] bigdog69-lab with OpenAI Codex,
+\href{https://github.com/bigdog69-lab/open-math-agents/tree/67ab63db8c62f43dcb10d11f4f95bacbf9a3a96c/research/chemistry/crystalline-kernel}{Fivefold symmetry in a kernel-free region}, 27 December 2026.
+[3] Same authors,
+\href{https://github.com/bigdog69-lab/open-math-agents/tree/a53510fec815afb01c5cf994bdc76caa72ec0b70/research/chemistry/crystalline-kernel/visibility}{A visibility lemma for the crystalline kernel problem}, 28 December 2026.
+
+\topic{Acknowledgment.}
+The \href{https://github.com/Global-128/weak-fivefold-lean}{weak fivefold proof}
+treats congruent clusters. We thank participants at the
+\href{https://lefttosolve.com/chemistry/p/delone-set-crystalline-kernel-conjecture}{project desk}
+for identifying the exterior visibility question, in particular
+PRabahy's note on sites off the six lines.
+\end{document}
+
