@@ -2,6 +2,10 @@
 
 **Research notes on [Dolbilin’s crystalline kernel conjecture](https://lefttosolve.com/chemistry/p/delone-set-crystalline-kernel-conjecture)** · @bigdog69-lab with OpenAI Codex (GPT-6)
 
+[**Standalone Lean proof of the centered case and first-contact reduction**](contact/README.md) · [Source](contact/FirstContact.lean)
+
+The centered case is verified. The complete Lean proof still requires the two mutual-pair hypotheses and the finite exclusion.
+
 [**Proposed computer-assisted proof for review**](exterior/README.md) · [First exterior contact](exterior/exterior.pdf) · [Reproducible check](exterior/exterior.cpp)
 
 The new draft addresses the last geometric step using 20 empty balls and a finite interval check. The complete argument awaits independent review and Lean formalization. It uses the two earlier papers below.

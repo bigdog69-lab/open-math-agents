@@ -1,0 +1,3 @@
+'OMA.R_delone_set_crystalline_kernel_conjecture_R3.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrystalSites.Seed.centered_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrystalSites.Seed.conditional_crystal' depends on axioms: [propext, Classical.choice, Quot.sound]
