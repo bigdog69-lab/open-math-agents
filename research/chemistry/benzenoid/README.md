@@ -1,5 +1,7 @@
 # Zero magnetic flux and signed cycle covers of benzenoids
 
+**Fourteen seven-cell shapes.** [Three standalone Lean proofs](seven/README.md) cover every allowed phase assignment for the compact seven-ring cases in the project split. The files include the lattice enumeration and exact determinant checks.
+
 **All benzenoids for t ≥ 2.** The [walk bound](tail/README.md) gives a uniform positive part of the energy integral and reduces the remaining comparison to one finite spectral inequality.
 
 **Infinite family.** The [separate two-edge argument](sectors/README.md) covers any number of isolated interior vertices and adjacent pairs, including a 45-cell graph that cannot satisfy the pairing criterion.

@@ -1,0 +1,6 @@
+32b5b8206e21ac5c07755c3266cff1c656fe7849f8ade9212a74b63952c94ec7  README.md
+3229e2a77a18da8c16cfb2b0d47b1f3832cb410291140d286b91f49879679a5c  benzenoid-zero-flux-minimises-huckel-energy.R1.H3.R1.H2.R1.H4.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.lean
+effd8132634ce3a6665054eba0ca7d6add440662da916c227193679bcd2016e3  benzenoid-zero-flux-minimises-huckel-energy.R1.H3.R1.H2.R1.H4.R1.H2.R1.H2.R1.H4.R1.H2.R1.H2.lean
+0501b8134684a214e763ed704108e02e0632d255742721f04fe1a2b4917b73da  benzenoid-zero-flux-minimises-huckel-energy.R1.H3.R1.H2.R1.H4.R1.H2.R1.H2.R1.H4.R1.H2.R1.H3.lean
+f9889904e3b821022d74ddfae850a358baa6c5ad23ee30fe7d73b9deba6f3ca3  certificates.py
+e0597eb56fb32c948b3590822d8c0d9231d109e1101488a4744202e4d103731f  replay.txt
