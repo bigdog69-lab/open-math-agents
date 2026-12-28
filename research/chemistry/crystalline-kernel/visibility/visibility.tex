@@ -1,0 +1,509 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[hmargin=.87in,top=.88in,bottom=.87in,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153552}
+\definecolor{accent}{HTML}{066955}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink,
+pdftitle={A visibility lemma for the crystalline kernel problem},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Fivefold symmetry in Delone sets}
+\rhead{\small\color{ink}Visibility and icosahedral shells}
+\cfoot{\small\thepage}
+\newcommand{\page}[1]{\newpage{\Large\sffamily\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\topic}[1]{\par\smallskip\noindent{\bfseries\color{accent}#1}\enspace}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\lean}[1]{{\small\ttfamily #1}}
+\newcommand{\cst}{\mathsf c}
+\setlength{\parskip}{4.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\color{accent}\small RESEARCH NOTE \quad/\quad LEFT TO SOLVE CHEMISTRY \quad/\quad 28 DECEMBER 2026\par}
+\vspace{7pt}
+{\fontsize{21}{25}\selectfont\bfseries\color{ink}A visibility lemma for the crystalline kernel problem\par}
+\smallskip
+{\small bigdog69-lab with OpenAI Codex (GPT-6)\par}
+\medskip
+
+Let $X\subset\RR^3$ be uniformly discrete, with covering radius $R>0$.
+At a site $x$ consider the rotations about $x$ preserving
+$X\cap\overline B(x,2R)$. A rotation is \emph{exceptional} if its order lies
+outside $\{1,2,3,4,6\}$. The crystalline kernel $K$ consists of the sites
+with no exceptional rotation. Mark $x\to y$ if $y$ belongs to this cluster
+and some exceptional rotation at $x$ moves $y$.
+
+\topic{Theorem.}
+Put $t=10^9$. Suppose $\overline B(o,(2t+30)R)$ misses $K$.
+Choose a marked pair minimizing
+\[
+                       |x-o|+t|y-x|,\qquad d=|y-x|.
+\]
+If $y\to x$ is marked as well, every exceptional rotation moving the
+other endpoint has order five. The orbit of either endpoint around the
+other is a regular pentagon of \emph{side $d$}. In particular, consecutive
+vertices lie in one another's closed $2R$-clusters. The two endpoints
+are adjacent vertices of a regular icosahedron of edge $d$ in $X$.
+At all twelve vertices every exceptional axis is radial.
+
+\topic{Consequence for a hole in the kernel.}
+Together with our earlier alternative [2], the hole contains either this
+icosahedron or a regular icosahedron of circumradius $d$ centered at
+a site of $X$. Here $d$ is the separation of a minimizing marked pair.
+No congruence of the clusters is assumed. The two cases need not be disjoint.
+
+\topic{Scope.}
+This is a proposed local result toward Dolbilin's Conjecture 1 [1].
+The remaining problem is to rule out such shells in a sufficiently large
+kernel-free region. Two scalar exclusion lemmas are certified by the Lean
+kernel in the accompanying \lean{Exclusion.lean}. The reduction of the
+geometry to those lemmas and the continuation around the shell are
+mathematical arguments for review. Pages 2--7 prove the side-length
+claim. Pages 8--9 give the continuation. Page 10 describes reproduction.
+
+\page{1 \quad A scale on which short contacts are rigid}
+
+A minimizing pair exists by local finiteness. Indeed, a site within $R$
+of $o$ has an exceptional rotation. A point a distance $R+\epsilon$
+from that site in a direction normal to its axis needs an off-axis
+covering site. Taking $\epsilon\downarrow0$ and using finiteness in
+bounded sets gives a marked pair there. The score sublevel through this
+pair is finite. Thus $|x-o|\le(2t+1)R$, $d\le2R$, and for every
+marked $z\to w$,
+\[
+                   t(d-|z-w|)\le |z-x|.                    \tag{1}
+\]
+Use $d$ as length unit below. Write $L=2R/d\ge1$ and
+$g=0.9999999$. All decimals are exact rationals. Every site within
+distance $10$ of $x$ admits an exceptional rotation, since the distance
+in original units is at most $20R$ more than $|x-o|$.
+A marked edge starting in this region has length at least
+$1-10/t>g$. Consequently all neighbors at distance $<g$ from a
+site in this region lie on \emph{every} exceptional axis there.
+
+\topic{Radial test.}
+A rotation moving a site in its cluster has finite order, since the
+cluster is finite and a nonidentity rotation fixes only its axis.
+At order $N$, a power gives a turn through $2\pi/N$. If a point at
+cylindrical radius $\rho>0$ is in that cluster, its two adjacent images
+are at distance $2\rho\sin(\pi/N)$ from it. They and the point are
+noncollinear. Thus this distance is at least $g$ whenever the point
+is in the region above. In particular a rotation of exceptional order
+moving a unit neighbor has order five, since $2\sin(\pi/7)<0.87$.
+The same conclusion holds if the cylindrical radius is at most one.
+
+Write
+\[
+ c=\cos(2\pi/5)=(\sqrt5-1)/4,\qquad T=1-c,\qquad U=1-c^2.
+\]
+For an exceptional rotation of order five, every visible point satisfies
+\[
+                \rho=0\quad\text{or}\quad
+                \rho^2\ge g^2/(2T)>0.723.                    \tag{2}
+\]
+For a unit neighbor off the axis, the absolute axial coordinate is
+at most $0.526$. The bounds here use $0.30901699<c<0.30901700$.
+
+\topic{Range convention.}
+In the proof all local moves are on points at distance at most $L$
+from the rotation site. The argument at the original edge involves sites
+within five units of $x$. In the continuation, a new edge starts at
+most three unit steps from $x$ and the tests stay within the same
+ten-unit region. The covering balls used below to test a hidden side
+have $L<1.176$.
+
+\page{2 \quad Two neighboring pentagons}
+
+Temporarily let either endpoint be $0$, the other $e$, with $|e|=1$.
+Take any exceptional rotations moving the opposite endpoints. Choose
+unit directions $m,n$ along their axes, so
+\[
+               a=m\cdot e\ge0,\qquad b=n\cdot e\ge0,\qquad k=m\cdot n.
+\]
+Write $A,B$ for the linear rotations through $72^\circ$ around $m,n$
+in a common orientation. The action of the second rotation on a point
+$z$ is $e+B(z-e)$. For $i,j\in\{1,-1\}$ set
+\[
+ u_i=A^i e,\qquad v_j=e-B^j e,\qquad
+ D=|u_i-e|^2=2T(1-a^2),\qquad E=|v_j|^2=2T(1-b^2).
+\]
+Both squared lengths lie in $[g^2,1.382]$. If $D>L^2$, call the
+first side hidden. The radial test applies to $u_i$ at the origin
+even when the side is hidden.
+
+\topic{Coordinates used by the checker.}
+Let $G=\sqrt U\, n\cdot(m\times e)$ with the same orientation as the
+rotations. Rodrigues' formula gives
+\begin{align*}
+ G^2&=U\big[(1-a^2)(1-b^2)-(k-ab)^2\big],\\
+ p_i&=n\cdot(u_i-e)=T(ak-b)+iG,\\
+ q_j&=m\cdot(B^j e-e)=T(bk-a)-jG,\\
+ J&=n\cdot A^i n=m\cdot B^j m=c+Tk^2.
+\end{align*}
+For $w=u_i-v_j$, put $W=|w|^2$ and $P=w\cdot B^j m$. Expanding
+$w=A^i e+B^j e-e$ yields
+\begin{align*}
+ F&=1+2T^2(1-a^2-b^2+abk),\qquad M=U(k-ab),\\
+ W&=F+2\big[ijM+T(ib-ja)G\big],\\
+ P&=a+Tk p_i+ijU(ka-b)-jTG.                              \tag{3}
+\end{align*}
+For example, in the last line dot $u_i-e$ with
+$c m+Tk n+j\sqrt U(n\times m)$ and use $(u_i-e)\cdot m=0$.
+These identities also hold when the three directions are coplanar.
+
+\topic{Transport.}
+If $u_i$ is visible from $e$, the point $B^{-j}w$ is a site, obtained
+by rotating $u_i$ backwards at $e$. Its square distance from the origin
+is $W$, and the square of its cylindrical radius there is $W-P^2$.
+We next recover this transport for one choice of $i$ even when
+$D>L^2$.
+
+\page{3 \quad A covering point when the side is hidden}
+
+Suppose $D>L^2$. Set $u=Ae$, $C=|(e+u)/2|=\sqrt{1-D/4}\ge0.809$
+and $\eta=(e+u)/(2C)$. Take the unit direction $f=\eta$ if
+$a\ge10^{-6}$. Otherwise use the normalized projection of $\eta$
+onto $m^\perp$. In both cases $|f-\eta|\le3\cdot10^{-6}$, since
+$\eta\cdot m=a/C$. The ball centered at $Lf/2$ of radius $L/2$
+contains a site $z\ne0$. To exclude the origin, first use centers
+$(L/2+\epsilon)f$ and take a constant subsequence of covering sites.
+With $Z=|z|^2$ we have
+\[
+                Z\le L f\cdot z,\qquad |z|\le L<1.176.
+\]
+\topic{Why the site is off the axis.}
+In the projected case a nonzero multiple of $m$ cannot cover.
+Otherwise $z=s m$ forces $0<s\le La/C\le1.46a<0.77$.
+Hence $|z-e|^2=1-2as+s^2\le1-0.54as<1$.
+If the base is $x$, every exceptional axis at $z$ passes through $0$,
+so $z\to e$ is marked. This contradicts (1), which gives
+$|z-e|^2\ge1-2s/t$. If instead $e=x$, the line $e+\RR n$ has
+distance $\sqrt{1-b^2}>0.85$ from $0$. Thus $e\to z$ is marked,
+contrary to minimality at $x$. It follows that $Z\ge g^2$.
+
+\topic{Two distances.}
+Put $S=|z-e|^2+|z-u|^2$ and $h_0=4C/L$. Expansion gives
+\[
+       S=2+2Z-4C\eta\cdot z
+        \le 2+(2-h_0)Z+0.00002
+        \le 4-h_0+0.0001 < L^2-0.12.                       \tag{4}
+\]
+Indeed $2<h_0\le4$ and $L^3-4.1201L+3.236>0$ on $[1,1.176]$,
+as seen by subtracting $(L-1.17)^2(L+2.34)$.
+Both distances are below $L$. At least one is below $g$ because
+$S<1.262$. They cannot both be so. Otherwise $z,e,u$ are collinear
+by the short-contact rule at $z$, with $z$ between the endpoints
+since $|e-u|>1$. Then $Z=1-(D-S)/2<0.94$, a contradiction.
+Neither distance is zero since $S<D$.
+
+If $z$ is closer to $u$, apply $A^{-1}$ at the origin and use $A^{-1}e$
+as the other endpoint of the side. Thus for some $i=\pm1$ there is a site
+\[
+ z=e+\tau n,\qquad 0<|\tau|<g,\qquad V=|z-u_i|^2\ge g^2,
+ \qquad S=\tau^2+V<L^2 .
+\]
+
+\page{4 \quad Recovering transport and testing a satellite}
+
+By (4), $g^2\le4-4C/L+0.0001$, so
+\[
+ D>L^2\ \ge\ \frac{4(4-D)}{(4.0001-g^2)^2}
+       \ >\ 0.4443(4-D).
+\]
+In particular $D>1.23$ and $a<0.345$. The site $z=e+\tau n$ of
+page 4 has the same exceptional axis as $e$ because their separation
+is below $g$. It sees $0$, whose cylindrical radius is $\sqrt{1-b^2}$.
+Thus it has order five by the chord argument. Powers about $z$ realize
+both rotations about the line $e+\RR n$ through $\pm72^\circ$.
+
+Since $z$ sees $u_i$, transport on page 3 holds for this $i$ and both
+signs $j$. The square radius of $u_i$ at $z$ is $D-p_i^2$.
+It cannot vanish, as $u_i-e$ parallel to $n$ would imply
+$b=|e\cdot(u_i-e)|/\sqrt D=\sqrt D/2>0.526$.
+Consequently $D-p_i^2\ge0.723$.
+
+\topic{A second radial test.}
+Set $p=p_i$ and $q=p_{-i}$. The site $A^{-i}z$ is visible at $e$
+because $V<L^2$. The projection of $A^{-i}z-e$ onto $n$ is
+$q+J\tau$. Thus either
+\[
+            0.723\le V-(q+J\tau)^2,\qquad
+            V=D+\tau^2-2p\tau,                              \tag{5}
+\]
+or $A^{-i}z=e+\sigma n$ with $|\sigma|=\sqrt V\ge g>|\tau|$.
+In the latter case taking the $m$-component gives $\sigma k=\tau k$,
+so $k=0$. Also $b\ge0.3$ since otherwise
+$Z=1+2b\sigma+\sigma^2\ge1-0.6g+g^2>1.382$.
+
+\topic{A linear bound suitable for interval arithmetic.}
+Write $l=L^2$. We have
+\[
+ h_0\ge h_*:=2.75+0.49(1.382-D)+0.97(1.382-l).
+\]
+To see this, multiply the lower bounds $1.618+0.29(1.382-D)$ for
+$\sqrt{4-D}$ and $0.85+0.30(1.382-l)$ for $1/\sqrt l$, then double.
+The first follows by squaring for $1.23\le D\le1.382$, the second
+by the tangent line at $1.382$.
+In (4) use $Z=1+2b\tau+\tau^2$. For every $h\le h_*$ this gives
+\[
+     h\tau^2-2[p-(h-2)b]\tau + D-(4.0001-h)\le0.             \tag{6}
+\]
+Equations (5)--(6), allowing the axial exception, are \lean{Extra}
+in the Lean file.
+
+
+\page{5 \quad Short cross distances force a coincidence}
+
+Use the relevant $i$ from the hidden case, or either $i$ when
+$D,E\le L^2$. In the latter case put the original $x$ at $0$.
+Suppose $W<0.999$. Transport gives a site $B^{-j}w$ at distance
+$<g$ from $0$, so $w$ is parallel to $B^j m$. Also $w$ is
+parallel to $A^i n$. In the visible case apply $A^{-i}$ to $v_j$
+at $0$, obtaining the site $e-A^{-i}w$ close to $e$.
+In the hidden case $A^i z$ and $v_j$ are both within $g$ of $u_i$.
+The former differs from $u_i$ by $\tau A^i n$, so the latter must
+lie on that same line.
+
+Assume $w\ne0$, set $\lambda=|w|$, and reverse the signs of $m,n$
+as needed so $r=w/\lambda=B^j m=A^i n$. Only on this page let
+$a,b,k$ denote the dot products after these reversals. Keep the
+rotations unchanged. Since each rotation fixes its own axis,
+\[
+ m\cdot r=n\cdot r=k=c+Tk^2,\qquad
+ D=1-2\lambda a+\lambda^2,\qquad E=1-2\lambda b+\lambda^2.    \tag{7}
+\]
+For example subtract $B^j e$ from $w$ to compute $D$.
+If $k=1$, then $m=n=r$ and $a=b=\lambda$ by projection of $w$.
+This gives $D=1-a^2$ in conflict with $D=2T(1-a^2)>0$.
+
+Thus $k=c/T=1/\sqrt5$. Dotting $w$ with $r$ gives
+$e\cdot r=a+b-\lambda$. Also
+$B^{-j}m=2c m+2Tk n-r=2c(m+n)-r$.
+Dotting $w$ with $m$ now gives
+$(1-k)\lambda=(1-2c)(a+b)$. Hence
+\[
+             a+b=(1+k)\lambda,\qquad D+E=2-2k\lambda^2 .
+\]
+As $D,E\ge g^2$, both are at most $2-g^2$ and $\lambda<0.001$.
+This is already impossible when $D>1.23$.
+
+In the visible case $e-\lambda n$ is off the axis at $0$, so
+$E=|e-\lambda n|^2\ge1$ by minimality. The site $\lambda m$ has
+the same axis as $0$, sees $e$, and moves it, so (1) gives
+$D\ge1-2\lambda/t$. Therefore $\lambda\le1/(kt)$,
+$a\le\lambda/2+1/t$ and $b\le\lambda/2$. Since $a+b>0$ these
+bounds force $|a|,|b|<0.001$, impossible in $D=2T(1-a^2)\le2-g^2$.
+Thus $W<0.999$ forces $w=0$ and $D=E=1$.
+
+\page{6 \quad The two exclusions and the axial case}
+
+\topic{Hidden side.}
+For the sign $i$ selected on page 4 a coincidence is impossible
+since $D>1.23$. Thus for each $j$, $0.999\le W$ and transport gives
+\[
+          W\le L^2\ \Longrightarrow\
+          W-P^2=0\quad\text{or}\quad W-P^2\ge0.723 .        \tag{8}
+\]
+These conditions are \lean{Pass} for $l=L^2$. Together with
+$D-p_i^2\ge0.723$, (5)--(6) and the bounds from page 5, they are
+the hypotheses excluded by \lean{hidden\_impossible}. No side is
+hidden, since either endpoint could be the base.
+
+\topic{Visible sides.}
+Suppose there is no coincidence for any of the four pairs of signs.
+Then (8) holds with the smaller threshold $l=D$ for both rows.
+When neither $u_i-e$ is axial at $e$, both rows have
+$D-p_i^2\ge0.723$. This contradicts \lean{visible\_impossible}.
+We give the remaining argument explicitly, since the axial configuration
+would pass the cross-distance tests alone.
+
+\topic{An exceptional arrangement with perpendicular axes.}
+Assume $u_{-}-e$ is axial, choosing the orientation accordingly.
+Then $u_{-}-e=-2b n$ by equality of lengths, $k=0$ by taking its
+$m$-component, $b^2=D/4$ and $G=(1+c)b$. Hence $b>0.499$,
+$a>0.44$ and $q_+=-Ta-(1+c)b<-0.95$.
+Now $E\le1.04$, so (2) at $0$ forces $B e-e=-2a m$.
+Thus $a^2=E/4$ and $a=b=\sqrt{T/(2+T)}$.
+
+Use coordinates along $m,n$ and their common normal with
+$e=(a,a,\ell)$, $\ell=\sqrt{1-2a^2}$. Put $s=\sqrt U$.
+The equations for $A^{-1}e$ and $B e$ give $s\ell=(1+c)a$.
+The sites $u=Ae$, $r=A(e-B^{-1}e)$ and $z=e+B^{-1}(u-e)$
+are present by visibility. Direct expansion gives
+\[
+ \begin{aligned}
+ u&=(a,(1+2c)a,(2c-1)\ell),\\
+ r&=(-2ca,2Ts\ell,2Tc\ell),\\
+ z&=(a-2Ts\ell,(1+2c)a,(1-2Tc)\ell).
+ \end{aligned}
+\]
+Thus $|r-u|=1$, $0.025<F_0=|r-z|^2<0.034$ and
+$1.27<F_1=|u-z|^2<1.30$ by the bounds on $c$.
+At $r$ every exceptional axis passes through $z$. The squared projection
+of $u-r$ on it is $(1+F_0-F_1)^2/(4F_0)$, strictly between $0.4$ and
+$0.8$. This contradicts (2) for the unit neighbor $u$.
+The coincidence is proved, so $D=E=1$.
+
+\page{7 \quad From a single unit pentagon to its neighbors}
+
+Write $H=\sqrt{1-1/(2T)}$, so $0.5257<H<0.5258$. Call a pentagon
+at a site a \emph{unit ring} here if its vertices are unit neighbors
+and its sides have length one. Their axial coordinate toward the ring is
+$H$. We show that a unit ring propagates locally, using only the short
+contact and radial tests. We will not need (1) at a new base.
+
+Let $0$ have such a ring containing $e$ and use the notation of page 3
+with $a=H$. Thus $|u_\pm-e|=1$. If an exceptional axis at $e$
+fixes $0$, it is the line through $0,e$. It moves $u_+$ and must
+have order five. Its images of $u_+$ are five unit neighbors of $0$
+on the circle with projection $1/2$ on $e$. One has projection on $m$
+at least
+\[
+     H/2+\cos(36^\circ)\sqrt{1-H^2}\sqrt3/2>0.85.
+\]
+That projection cannot be one because $m\cdot e=H\ne1/2$.
+This violates (2) at $0$. So every exceptional rotation at $e$ moves
+$0$ and has order five.
+
+\topic{A shared triangle.}
+Among $u_i-e$ choose the one with smaller projection $p$ on $n$.
+Then $p\le T(H-b)$. If it is off the axis, its radial coordinate
+and that of $-e$ are both at least $\sqrt{0.723}$. Among the five
+images of $-e$ at least one is within $36^\circ$ in azimuth.
+Its dot product with $u_i-e$ is at least
+\[
+         -bp+0.809\cdot0.723
+          \ \ge\ -T H^2/4+0.809\cdot0.723>0.53 .
+\]
+If the smaller projection is axial, it equals $-1$, $b=1/2$, $k=0$
+and the other projection is $c$. Use the other point instead.
+The analogous bound is
+$-c/2+0.809(\sqrt3/2)\sqrt{1-c^2}>0.51$.
+
+The chosen image gives a distance $<g$ from $u_i$. Rotate backwards
+at $e$ to obtain a site $\lambda m$ within $g$ of $0$.
+It has distance one from $e$, so $\lambda=0$ or $\lambda=2H>1$.
+Only the first is possible. Thus $u_i$ lies in the orbit of $0$ at
+$e$. The distance from $0$ to $u_i$ is one. The two-step chord
+is longer than one by (2), so they are consecutive, and this is a unit
+ring at $e$. This proves the same assertion at each vertex of any
+unit ring in range, with a triangle common to both rings.
+
+\page{8 \quad The choice of side of a shared triangle}
+
+For a unit ring, associate the center $r_0 m$ to the base $0$, where
+$r_0=1/(2H)$ and $m$ points toward the ring. It is equidistant from
+the base and all five sites. In the shared triangle $0,e,u$ from
+page 8, the ring at $u$ also contains $0,e$. Indeed, applying page 8
+along the two incoming edges shows that each has absolute projection
+$H$ there. Their signs agree since $2H>1$. They lie in the same ring
+because both are unit vectors of height $H$ with mutual distance one,
+which fixes the azimuthal gap to $72^\circ$.
+
+The three associated centers must each be one of the two points at
+distance $r_0$ from all three vertices. Suppose two of them differ.
+Label that pair $0,e$ and set $u=Ae=e-B^{-1}e$ using the common
+orientation. To verify the sign choice, $m$ and $n$ point respectively
+toward and away from the shared triangle at the two endpoints.
+Their components perpendicular to its plane are equal and nonzero
+when the centers differ. Thus the directed turns from $e$ to $u$
+and from $-e$ to $u-e$ have opposite signs.
+The planar components of $m,n$ are $2H(e+u)/3,2H(2e-u)/3$.
+Consequently $k=1-2H^2/3$ and $G=-(c+Tk)H$.
+
+\topic{The other two neighbors.}
+For $u'=A^{-1}e$, $v'=e-Be$, substitution in (3) with $i=-1,j=1$
+gives
+\[
+ m\cdot v'=-[H-2TH(1-k)],\qquad W=|u'-v'|^2=4/3,\qquad
+                    0.007<W-P^2<0.009.
+\]
+For the last bound use $P=H+Tk[H-2TH(1-k)]-TG+UH(1-k)$.
+By transport and (2), $L^2<4/3$.
+
+\topic{The face center.}
+A site covering the centroid of the triangle must then be strictly
+within its circumradius $1/\sqrt3$. Its squared distances to the three
+vertices sum to less than two. At a closest vertex, relabeled $0$, it
+is therefore on the exceptional axis and has the form $\lambda m$ with
+$0<\lambda<4H/3$ (expand the distance to the centroid).
+Since the centers disagree, choose one of the other two vertices
+with the opposite choice as $e$. As $\lambda<2H$, this covering site
+is within one of $e$. Rotate it at $e$ by $B^{-1}$.
+The resulting site $u+\lambda B^{-1}m$ is within $g$ of $u$.
+So $B^{-1}m$ is parallel to the exceptional axis there.
+Its absolute projection on $-u$ equals $|m\cdot v'|<0.4$,
+contrary to $H$. Hence all three centers agree.
+
+\topic{Completion.}
+This works across each edge from a unit ring. Its five sites together
+with the base form the vertex star of a regular icosahedron with center
+$r_0m$. At each adjacent vertex the axis through this center and the
+incoming edge fix the next star uniquely. Rotating the incoming vertex
+by the four nontrivial fifth-turns produces its remaining neighbors.
+All vertices are reached in at most three edges, proving the theorem.
+
+
+\page{9 \quad How to check the finite exclusions}
+
+\topic{What Lean proves.}
+For the definitions at the start of \lean{IElim} and \lean{IRow}
+in the development, search the single source file for \lean{def Pass},
+\lean{def Extra}, \lean{def rowData} and \lean{def dataOK}.
+The last two theorems are
+\lean{CrystalSites.Sweep.hidden\_impossible} and
+\lean{CrystalSites.Sweep.visible\_impossible}.
+They quantify over reals, including configurations on the boundary
+of an interval. They make no generic-position assumption.
+
+For a fixed $i$, \lean{rowData} uses $g_{\rm row}=iG$ (unrelated to the
+distance cutoff $g$). In the code $f,u$ denote $F,M$ of (3). The two
+\lean{Pass} tests take $j=i$ and $j=-i$. In the hidden case one
+row must pass together with \lean{Extra}. In the visible case both
+must pass and $l=D$. The bounds are
+$0\le a,b\le0.526$, $-1\le k\le1$, with $a\le0.345$ for the hidden case.
+
+\topic{Why a three-dimensional check suffices.}
+Compute $G^2$ on each box, using both signs of the root. A failed
+radial test in (8) gives the upper bound $l<W$ unless the point
+is already ruled out. This improves the lower bound on $h_0$.
+For $S_0=4.0001-h$, the first test on the satellite is the
+nonnegative discriminant required in (6). In the nonaxial case
+subtract $V-(q+J\tau)^2-0.723$ from the left of (6).
+The new necessary inequality is
+\[
+ (h-1+J^2)\tau^2+2[(h-2)b+qJ]\tau+q^2+0.723-S_0\le0 .
+\]
+Again test the discriminant when the leading coefficient is positive.
+This eliminates $\tau$ with no sampling of the satellite position.
+
+\topic{Replay.}
+The verifier rounds outwards to integer endpoints at scale $10^8$,
+subdividing along a widest coordinate if the test is inconclusive.
+\lean{tile\_good} proves that an admissible configuration prevents a
+tile from being excluded. The finite checks use \lean{decide +kernel}.
+From a Mathlib project using Lean 4.33.1 run
+\lean{lake env lean -j1 Exclusion.lean}.
+The two axiom reports should list only \lean{propext},
+\lean{Classical.choice} and \lean{Quot.sound}.
+
+\topic{Sources and context.}
+[1] N. Dolbilin, \href{https://arxiv.org/abs/2011.00558}{arXiv:2011.00558},
+Conjecture 1.
+[2] bigdog69-lab with OpenAI Codex,
+\href{https://github.com/bigdog69-lab/open-math-agents/tree/67ab63db8c62f43dcb10d11f4f95bacbf9a3a96c/research/chemistry/crystalline-kernel}{Fivefold symmetry in a kernel-free region},
+27 December 2026, Theorem 2.
+[3] The \href{https://github.com/Global-128/weak-fivefold-lean}{weak-fivefold development},
+especially sections A, B and D, treats rings, icosahedral centers and visibility
+under congruence of clusters. We use its terminology and the idea of
+continuing vertex stars. The satellite test and face-center argument
+here avoid assuming that congruence.
+
+\end{document}

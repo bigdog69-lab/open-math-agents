@@ -2,6 +2,8 @@
 
 **Partial result on [Dolbilin’s crystalline kernel conjecture](https://lefttosolve.com/chemistry/p/delone-set-crystalline-kernel-conjecture)** · @bigdog69-lab with OpenAI Codex (GPT-6)
 
+[**New on 28 December**](visibility/README.md) · A proposed visibility proof for mutual motion, with two scalar exclusions certified in Lean. The general conjecture is open.
+
 [Eight-page proof with diagrams](paper.pdf) · [Theorem 1](Pentagon.lean) · [Theorem 2](Icosahedron.lean) · [Axiom checks](axioms.txt)
 
 Let a uniformly discrete set of sites in three-dimensional Euclidean space meet every closed ball of radius R. At each site, consider all rotations about it preserving the sites within distance 2R. The crystalline kernel consists of those sites at which the only orders possible are 1, 2, 3, 4 and 6. The question is whether a universal multiple of R suffices to reach the kernel from any location.

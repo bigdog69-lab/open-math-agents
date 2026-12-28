@@ -1,0 +1,2 @@
+'CrystalSites.Sweep.hidden_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrystalSites.Sweep.visible_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
