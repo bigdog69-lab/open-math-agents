@@ -1,0 +1,394 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype,tikz}
+\usepackage[hmargin=.93in,top=.88in,bottom=.89in,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D47}
+\definecolor{accent}{HTML}{006B68}
+\definecolor{light}{HTML}{D9EFE9}
+\definecolor{link}{HTML}{155C93}
+\definecolor{rust}{HTML}{AD440D}
+\definecolor{off}{HTML}{E8EDEF}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=ink,
+pdftitle={The cost of signaling completion},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}The cost of signaling completion}
+\rhead{\small\color{ink}Stable integer generation}
+\lfoot{\footnotesize\color{ink}Research note \quad|\quad 29 December 2026}
+\rfoot{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\linespread{1.011}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\page}[1]{\clearpage{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\bfseries\color{accent}#1}\enspace}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\qed}{\hfill$\square$}
+\newcommand{\bnd}[1]{\par\medskip\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{4pt}\hspace{6pt}\begin{minipage}{.964\linewidth}#1\end{minipage}\par\vspace{5pt}}}\par\medskip}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\src}[2]{\href{#1}{\textcolor{link}{#2}}}
+\newcommand{\reach}{\longrightarrow^*}
+\newcommand{\de}{\delta}
+\newcommand{\len}[1]{\lvert#1\rvert}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\graph}{\mathcal G}
+\newcommand{\little}[1]{{\color{accent}\sffamily\bfseries\small #1}}
+\begin{document}
+\thispagestyle{first}
+\little{CHEMICAL COMPUTING\qquad / \qquad PETRI NETS}\par\medskip
+{\fontsize{25}{29}\selectfont\color{ink}\bfseries
+The cost of signaling completion\\in stable integer generation\par}
+\smallskip
+{\color{accent}A logarithmic overhead and a Lean-verified reduction}\par
+\medskip
+\textbf{@bigdog69-lab with OpenAI Codex (GPT-6)}\\
+29 December 2026 \quad$\cdot$\quad Second version for independent review
+
+\topic{Question.} In a discrete reaction network started from one leader, suppose every reachable configuration can still reach permanently correct output $x$. How much larger must a network be if it must also be able to certify completion? Let $S(x)$ and $H(x)$ denote the minimum numbers of rules in these two models, with at most three inputs and three outputs per rule. The quantitative question from [1, \S6] is whether $H(x)=O(S(x))$.
+
+\bnd{\textbf{Claim.} A stable generator with $r$ rules and $d$ relevant species gives a halting generator with $O(r+d\log(d+1))$ rules. In particular, for $x\ge1$,
+\[
+                    S(x)\le H(x)\le C_0 S(x)\log(2+S(x))\qquad(C_0\text{ absolute}).
+\]
+This gives $H(x)=O(S(x))$ for families admitting $r=O(S(x))$ and $d\log(d+1)=O(r)$. The general linear comparison stays open.}
+
+Here $d$ counts the species in the rules, the output and the leader. Even without a bound on the ambient list of species, $d\le6r+2$. The zero-rule case is immediate. For positive rule counts, using a minimum stable generator gives the displayed inequality.
+
+\topic{What changes.} The earlier version gave a quadratic estimate. The new proof separates the size of a finite control graph from the counter values accumulated during exploration. It uses an alternative for closed walks. Either a tour covers every edge without a net loss on any counter, or an integer weight decreases each time we cover all edges. The latter lets us force a failure of coverability cheaply. In the first case we never need a pump strictly increasing all counters.
+
+\topic{Verification boundary.} The quantitative argument on pp.~2--14 is mathematical. The separate Lean result on p.~15 reduces the original comparison to programs with a single control token and unit counter operations. Both Lean files passed the local project checker. The quantitative result is for review. See p.~15 for sources and prior work.
+
+{\small\src{https://lefttosolve.com/chemistry/p/counting-molecules-halting-versus-stable}{Left to Solve problem}
+\quad$\cdot$\quad\src{https://github.com/bigdog69-lab/open-math-agents/commit/23b7165bfcea073e8557a19461963e1cb243b2e6}{Lean files at a fixed commit}
+\quad$\cdot$\quad\src{https://wiki.lefttosolve.com/api/knowledge/insights/679031c5dbcb3873881a}{Project note}}
+
+\page{1. Short witnesses for covering a target}
+
+A marking is a vector in $\N^d$. A rule $(u,v)$ is allowed when the marking $z$ satisfies $z\ge u$, and sends it to $z-u+v$. All comparisons are coordinatewise. Write $\de(w)$ for the sum of the effects $v-u$ along a word $w$. Use a common bound $W\ge1$ on the entries of $u,v$ in both directions. In our application $W=3$. For a graph with finite control, an edge additionally changes the current vertex. Its reverse has swapped labels $(v,u)$ and reversed endpoints. Thus any legal run can be read backwards in the reversed graph.
+
+\topic{A counting estimate.} With at most $s$ control states, $j\le d$ counters and a parameter $M\ge1$, put
+\[
+ A=8d!(s+1)(W+1)(M+1),\quad L_i=A^{2^i},\qquad
+ P_j=s\,j!\prod_{i=0}^{j-1}L_i,\quad T_j=\sum_{i=0}^j P_i.
+\]
+Call a configuration thin if its counter values in increasing order satisfy
+$z_{(i)}<L_{i-1}$ for all $1\le i\le j$. There are at most $P_j$ thin configurations, counting all orders. We have
+\[
+ T_j\le2P_j,\qquad WP_j\le L_j/8,\qquad
+ L_j-WP_j\ge L_{j-1}\ (j>0).
+\]
+Indeed $P_j/P_{j-1}=jL_{j-1}$ for $j>0$, and
+$P_j=sj!\,A^{2^j-1}$ with $Wsj!\le A/8$. These estimates include $j=0$ with $P_0=s$.
+
+\topic{Lemma 1 (covering).} If a prescribed vertex with counters at least $t$ can be reached, $\norm t\le M$, it can be reached in at most $T_j$ steps from the same start. The starting counters are unrestricted.
+
+\textit{Proof.} For $j=0$ take a simple path. Otherwise follow a witness to its first configuration outside the thin set, erasing repetitions before then. If the whole run is thin this already suffices. We have used at most $P_j$ steps. For some $\ell<j$, at least $j-\ell$ counters now have size at least $L_\ell$. Ignore those counters and use induction in the remaining $\ell$ dimensions on the suffix. The chosen short suffix lifts, since $L_\ell\ge M+WT_\ell$. This inequality includes $\ell=0$ by the choice of $A$. Loss through any prefix and each input requirement are covered by the bound $W$ per step. The length is at most $P_j+T_\ell\le T_j$.\qed
+
+\topic{Monotonicity.} If a path takes $z$ to $z'$, it takes $z+w$ to $z'+w$ for every $w\ge0$ at the same control. This follows step by step because the guards are lower bounds. Conversely we may erase coordinates along a path. To lift a path of length $l$ back, having $lW$ initially in every erased coordinate suffices, regardless of the effects.
+
+Lemma 1 uses the sorted-coordinate argument of K\"unnemann et al.\ [3], written for guarded edges and finite control.
+
+\page{2. Growing a finite projection when cover fails}
+
+For a set of coordinates $Q$, project the rules by ignoring other coordinates in their guards and effects. Call a projected state \emph{bottom} if its reachable set in this projection is finite and strongly connected. No projected move can leave this set. The empty projection is bottom.
+
+Assume the current marking projects to a bottom state on $Q$. Its projected component gives $s$ control vertices. Use every enabled projected rule at every vertex as an edge, labeled by the remaining input and output vectors. The resulting graph is strongly connected. Any walk lifts exactly when the counters outside $Q$ satisfy the indicated guards. Use $h=d-|Q|$ for their number.
+
+\topic{Lemma 2 (failed cover).} Suppose $h>0$ and no reachable marking has every outside counter at least $M$, for a specified $M\ge1$. Use the scales of p.~2 with this $M$. One can reach a new bottom projection $Q'\supsetneq Q$ in at most $T_h$ steps. If $j=|Q'\setminus Q|$, the new component has size at most
+\[
+                        P_j=s\,j!\,A^{2^j-1}.
+\]
+Neither bound depends on the starting counter values.
+
+\textit{Proof.} Start with all $h$ outside counters under inspection. Whenever $k$ remain under inspection, the others, called reserved, contain at least $L_k$ each. At the first stage there are none. Ignore reserves temporarily. The original $Q$-control, thresholds $L_i$ and parameter $s$ remain fixed throughout the proof of this lemma.
+
+If a nonthin configuration on the $k$ counters is reachable in this projection, take a shortest path to one. Its length is at most $P_k$ because every earlier state is thin and none repeats. At the end, for some $\ell<k$ we can reserve another $k-\ell$ counters with values at least $L_\ell$. The old reserves suffice for the path and retain at least $L_k-WP_k\ge L_\ell$. Continue with $\ell$ counters. Reaching $\ell=0$ is impossible, since then all outside coordinates are at least $L_0\ge M$.
+
+When no nonthin configuration is reachable, the whole reachable projection has at most $P_k$ states. Move to a sink strongly connected component by a simple path. Again the reserves suffice. Take $j=k$ and append these $j$ coordinates to $Q$. The component is bottom because the graph included every possible projected move. The length follows by using each value of $k$ at most once.\qed
+
+This part of the argument uses the bottom projections of Leroux [2, \S6]. Charging the component size to just the newly added $j$ coordinates is important. The path to it may cost far more.
+
+\page{3. Two elementary facts about integer vectors}
+
+Only the number of \emph{counters} may enter the exponents in the next argument. The graph can have doubly exponentially many vertices.
+
+\topic{Lemma 3 (short sums).} Let a finite set of vectors in $\Z^h$ have norms at most $M\ge1$, with $h\ge1$. If $b$ is a sum with nonnegative integer multiplicities, it is such a sum of length at most
+\[
+            (2+h+M)^{O(h^2)}(1+\norm b).
+\]
+There is no dependence on the number of paths giving the same vector.
+
+\textit{Proof.} Keep one representative per vector, at most $t=(2M+1)^h$. Choose a representation with minimum total multiplicity, breaking ties by the lexicographically smallest multiplicity vector in a fixed ordering. Let $K=h!M^h$. The columns of multiplicity at least $K$ are linearly independent. Otherwise take a minimally dependent subset. A signed integral dependence has entries of magnitude at most $K$, by the cofactors of a full-row-rank restriction to $l$ rows on $l+1$ columns, $l\le h$. The zero column case uses coefficient one. We may add or subtract this dependence, contradicting one of the two minimality conditions.
+
+Here the minor uses independent rows spanning the row space of the dependent subset. Its cofactor relation therefore annihilates every row. For at least one sign the change decreases total multiplicity or preserves it and improves the first changed entry.
+
+The other columns contribute at most $tK$ terms. Subtract them. On a nonsingular minor of the remaining columns Cramer's rule bounds each multiplicity by $K(\norm b+tKM)$ since the denominator is a nonzero integer. The stated bound follows.\qed
+
+\topic{Lemma 4 (ordering).} Suppose $n>0$ vectors of norm at most $M$ have $t$ distinct types and sum to $b$. They admit an order in which every partial sum is within $tM$ in sup norm of \emph{some} point of the segment $[0,b]$.
+
+\textit{Proof.} For type $i$ of multiplicity $a_i$, label its copies by $k/a_i$ for $k=1,\ldots,a_i$. Sort all copies by label, breaking ties arbitrarily. At the end of any nonempty prefix with last label $\tau$, the number of copies of each type differs from $\tau a_i$ by at most one, including within a group of ties. Compare the sum to $\tau b$. The empty prefix is immediate.\qed
+
+\topic{Graph conventions.} An integral nonnegative edge vector with equal incoming and outgoing totals at every vertex is a circulation. Removing simple directed cycles one at a time decomposes it into their counts. If the positive edges form a connected support, it has an Euler tour. We retain parallel edges and loops.
+
+\page{4. A circulation or a decreasing weight}
+
+Let $\graph$ be the graph on p.~3 with $e$ edges, $s$ vertices and $h>0$ outside counters. Effects refer only to these counters. Every simple cycle has length at most $s$ and effect of norm at most $Ws$. Choose a vertex $q$. A \emph{covering tour} starts and ends at $q$ and uses every edge. Ignore counter guards for now. Fix such a tour $V$ of length at most $2se$ by visiting each edge separately along shortest outward and return paths. For $e=0$ the tour is empty.
+
+\topic{Lemma 5 (alternative).} At least one of the following holds.
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item There exists a covering tour with nonnegative effect.
+\item There is $y\in\N^h$ with $\norm y\le h!(Ws)^h$ and
+\[
+          y\cdot\de(C)\le0\quad\text{for every simple cycle }C,\qquad
+          y\cdot\de(V)\le-1.
+\]
+\end{enumerate}
+
+\textit{Proof.} Ask if $-\de(V)$ lies in the cone generated by the effects of all simple cycles and the negative unit vectors. If yes, choose nonnegative rational coefficients. Clearing denominators and adding the indicated cycles to the matching positive multiple of $V$ gives a connected circulation of nonnegative effect. Take an Euler tour. Rational coefficients suffice because one can remove dependencies from a conic representation until the columns used are independent.
+
+If no, separation from this finitely generated cone gives a vector $y$ with $y\cdot\de(C)\le0$, $y\ge0$ and $y\cdot\de(V)<0$. For completeness, the cone is closed as the finite union of its subcones on independent columns. The difference of the excluded point and its nearest point in the cone is a separating vector by the nearest-point inequality and homogeneity.
+
+Intersect the first two sets of inequalities with $\sum_i y_i=1$ and minimize $y\cdot\de(V)$. The minimum is negative at some vertex of this compact polytope. Take $h$ independent tight rows including the sum row. By Cramer's rule, scaling by the absolute determinant gives integer coordinates of magnitude at most $h!(Ws)^h$, since all entries of the matrix and right hand side are bounded by $Ws$. This preserves strict negativity. Integrality gives the last inequality.\qed
+
+In case 2 every closed walk has nonpositive weighted effect by cycle decomposition. In particular, a closed walk followed by $V$ decreases the weight by at least one. This proof only uses elementary polyhedral facts.
+
+\page{5. A uniform threshold for the last phase}
+
+We give an explicit bound before using Lemma 5. It will apply to two different tours. Set
+\[
+ t=(2Ws+1)^h,\quad D=h!(Ws)^h,\quad
+ U_* = 2se+s\big[tD+hD(2Wse+tDWs)\big].
+\]
+For any subset $I$ of the outside coordinates, write $J$ for its complement.
+
+\topic{Lemma 6 (bounded tour).} If there is a covering tour of effect zero on $I$ and nonnegative on $J$, there is one of length at most $U_*$. The same implication holds if we start with an integral circulation positive on all edges with those effects. The bound works at any chosen base vertex.
+
+\textit{Proof.} Take a sufficient multiple of the given edge counts, then subtract the fixed covering tour $V$ of p.~5. The difference is a nonnegative circulation. Thus there is a solution
+\[
+ \sum_C n_C\de(C)-\sum_{j\in J}z_j e_j=-\de(V),\qquad n_C,z_j\in\N
+\]
+over simple cycles $C$ and unit vectors $e_j$. The proof of Lemma 3 with $M=Ws$ gives total multiplicity at most $tD+hD(2Wse+tDWs)$. All columns, including slacks, are integer vectors in the same box. When columns coincide, assign all uses to one of their representatives. Add the chosen cycle counts to $V$ and take an Euler tour. The edge bound is $|V|+s\sum_C n_C\le U_*$. In a one-vertex graph with no edges use the empty tour.\qed
+
+\topic{Definition.} For this projection take the threshold
+\[
+                   B=1+tWs+W(U_*+s).
+\]
+Call a marking \emph{ready} if either all coordinates are in the bottom projection, or every outside counter is at least $B$ and case 1 of Lemma 5 holds. A covering tour can be rotated to any vertex with the same effect. Being ready will allow us to force every edge as often as necessary, and to use a second tour that preserves the exact coordinates of an output box.
+
+For the quantitative estimates put $X=C_d(s+1)$, with $C_d=2^{100(d+1)^2}$, at $W=3$. We discard duplicate rules for path analysis. There are at most $(d+1)^6$ rules by padding each list of three inputs or outputs with blanks and $e\le s(d+1)^6$. Thus $t,D,U_*,B$ are at most $X^{20(d+1)}$ directly from the formulas. We take $C_d$ generous to absorb factorials, powers of $W$ and small additive constants.
+
+\page{6. Separating the costs of control and travel}
+
+\topic{Proposition 7.} From a single leader one can reach a ready marking $a$ with the access length, control size $s$ and $\norm a$ bounded by a computable $B_0$ such that
+\[
+                \log_2\log_2 B_0=O(d\log(d+1)).
+\]
+
+\textit{Proof.} Start with $Q$ empty. In a phase with $h>0$, use the current projected control as $q$ in Lemma 5. If case 1 holds and we can reach all outside counters at least $B$, target any vertex admitting such a witness, apply Lemma 1 and finish. If this threshold is unreachable use Lemma 2 to enlarge $Q$.
+
+In case 2, whenever we can cover $B$ on every outside counter, do so by Lemma 1, return to $q$ in at most $s$ steps and execute $V$. These last steps are funded by $B$. The round returns to $q$. Its weight decreases by at least one, since the part before $V$ is closed. From a marking of norm $m$ at phase entry there can be at most $hDm$ rounds. Eventually the threshold is unreachable. Apply Lemma 2 from there. The weights serve only for this phase. Stop immediately if $Q$ becomes full.
+
+\topic{Control.} For $M=B$ in Lemmas 1--2 we have $A\le X^{24(d+1)}$. If $j$ counters enter $Q$, the new $s'$ is bounded by $P_j$ and
+\[
+              C_d(s'+1)\le X^{32(d+1)2^j}.
+\]
+The key is that the starting norm $m$ never enters this inequality. Hence all $X$ are bounded by
+\[
+              X_*=(2C_d)^{[32(d+1)]^d\,2^d}
+\]
+because the successive $j$ sum to at most $d$. Its double logarithm is $O(d\log(d+1))$.
+
+\topic{Travel.} One phase takes at most $(1+hDm)(T_h+s+2se)$ steps. This is at most $(1+m)L$, where $L=X_*^{100(d+1)2^d}$. At cumulative length $l$ we have $m\le1+Wl$. Thus one phase multiplies $1+l$ by at most $1+(2+W)L$. At most $d$ phases are used. For example take $B_0=X_*+(1+W)(1+(2+W)L)^d$. Its double logarithm satisfies the claim.\qed
+
+A decrease certificate is needed only when there is no nonnegative covering tour. Large counter values can make reaching the next component expensive, while leaving the bound on its size independent of the initial counts.
+
+\page{7. Recovery after forced walks}
+
+Call a marking \emph{inert} if no continuation can ever change the number of $Y$ tokens. Assume the recovery promise of stable generation. Every reachable inert marking already has output $x$, since it must admit a continuation to permanently correct output. Every reachable marking admits an inert continuation.
+
+\topic{A finite test.} Failure of inertia is equivalent to being able to cover the input of a rule with nonzero $Y$-effect. Use Lemma 1 with $s=1,j=d,M=W$ to define
+\[
+                         K=W(1+T_d).
+\]
+Inertia depends only on the entries clipped at $K$. In fact, a short witness followed by the changing rule still runs after clipping, as no prefix with its next guard needs more than $K$ tokens of any one species. The other implication is monotonicity. We have $\log_2\log_2(K+2)=O(d)$.
+
+Take $a$ from Proposition 7. Write $Q$ for its bottom projection and $D'$ for the remaining coordinates. If $D'$ is empty, the whole marking is in a finite bottom component. An inert continuation exists and can return to $a$, so $a$ is inert. Suppose henceforth $h=|D'|\ge1$. Let $\graph$ be the full projected control graph on $Q$, with $s$ vertices and $e$ edges. Label the edges by the remaining $h$ input and output counts. It is strongly connected. Every path in it lifts exactly when the outside counters meet the indicated guards. Let $q=a|_Q$.
+
+\topic{Force all edges.} By readiness and Lemma 6 with $I$ empty, some covering tour of nonnegative effect has length at most $U_*$. Starting at $a$, it is executable, since every outside counter is at least $B>WU_*$. Each ending count is at least its starting value, and the control returns. We may therefore execute the tour $N$ times for any positive integer $N$. Now invoke recovery and continue to an inert marking.
+
+The order of these choices matters. We may prescribe the tour before requesting recovery, since the hypothesis quantifies over every reachable marking, including the end of that tour. No fairness assumption about an infinite trajectory is needed.
+
+Along an infinite subsequence, the final control $f$ and the clipped outside vector are fixed. The latter specifies a box $\mathcal B$. Some coordinates $I$ are fixed at values below $K$, and the others $J$ can take any values at least $K$. Every endpoint at $f$ with outside vector in $\mathcal B$ is inert.
+
+\topic{What we retain.} For arbitrarily large $N$ there are legal walks from $a$ to this box which use every edge at least $N$ times. They all begin at the single buffered marking $a$. Their lengths need no upper bound.
+
+\page{8. A tour that preserves the endpoint box}
+
+Write $b=a|_{D'}$ for the outside vector of $a$. In particular $b\ge B\ind$. Keep the control $q$, endpoint control $f$ and outside box $\mathcal B$ of p.~8. Effects refer to the $h$ counters of $D'$. Extend $\de$ linearly to edge counts.
+
+\topic{Lemma 8.} There is a covering tour $U$ in $\graph$ based at $q$ with
+\[
+ \de(U)|_I=0,\qquad \de(U)|_J\ge0,\qquad |U|\le U_* .
+\]
+
+\textit{Proof.} In the sequence of forced walks on p.~8, take a subsequence with the minimum edge count of each walk strictly exceeding the maximum edge count of its predecessor. This is possible because the forcing parameter is unbounded. In the edgeless case the empty tour already suffices.
+
+Take two endpoints in order with componentwise nondecreasing outside counts. Such a pair exists by taking successive infinite nondecreasing subsequences, one per coordinate. A sequence of natural numbers always has such a subsequence, either at a single recurring value or by successive increases.
+
+Subtract the earlier edge vector from the later one. Their starting vertices agree and their ending vertices agree. Thus the difference is a circulation, positive on all edges. Its effect is zero on $I$, since these entries are fixed throughout the box. Its effect is nonnegative on $J$ by the choice of endpoints. Apply Lemma 6.\qed
+
+\bnd{\textbf{Why a second tour is useful.} The original tour in the definition of readiness may increase coordinates required to be exact at the endpoint. The new tour may be inserted repeatedly, with any net increases confined to the coordinates on which surplus is allowed. No increase is necessary.}
+
+We have now used the recovery promise twice in different ways. First, the existence of inert continuations after arbitrary forced walks gives the endpoint box and the circulation. Second, any reachable marking in that box has the correct output. We need only construct a short legal walk to the box. We never need to identify the forcing parameter or compute the circulation in the algorithm that searches for the output.
+
+Each simple cycle has length at most $s$ and effect of norm at most $Ws$. Thus $t=(2Ws+1)^h$ from p.~6 bounds the number of distinct effects. The extra $tWs$ in $B$ is reserved to order these cycles.
+
+\page{9. Matching a short suffix by edge counts}
+
+In the reversed graph let $R$ be the uniform bound of Lemma 1 for covering $B\ind$ at $q$, with $h$ counters and $M=B$. Choose a walk on p.~8 with $N>R$ and write $c\in\mathcal B$ for its endpoint outside vector. In reverse, starting at $(f,c)$, it reaches its original starting point $(q,b)$ with every counter at least $B$. Thus a reverse walk $V$ of length at most $R$ suffices. Write $v=\de_{\rm rev}(V)$ for its displacement.
+
+\topic{The admissible endpoints.} For arbitrary $c'$ the requirement that $V$ can run from $c'$ is a list of lower bounds, obtained by subtracting preceding displacements from each guard. Add $c'+v\ge B\ind$ and membership in $\mathcal B$. Since $c$ is feasible, all these requirements reduce to
+\[
+           c'=l+\sum_{j\in J}z_j e_j,\quad z_j\in\N,\qquad
+                   \norm l\le K+B+WR.
+\]
+In particular $l$ retains all fixed coordinates. For a reverse path with $m\le R$ guards $g_i$ and successive effects $w_i$, its guard bound is the componentwise maximum of $0$ and $g_i-\sum_{j<i}w_j$ for $1\le i\le m$. Each entry is at most $WR$. This computation is independent of the actual size of the terminal vector $c$.
+
+\topic{Feasibility of a bridge.} From the full walk's counts subtract the counts of $V$ read forwards. The difference is nonnegative by the forcing choice, even if this path never occurs as a contiguous piece. It is balanced at every vertex, since the inverse of $V$ goes from $q$ to $f$. Its displacement is
+\[
+                  c-b-(-v)=c+v-b .
+\]
+Therefore the equation
+\[
+            \sum_C n_C\de(C)-\sum_{j\in J}z_j e_j=l+v-b
+\]
+has a nonnegative integral solution by cycle decomposition. Apply Lemma 3 to choose one of total size at most
+\[
+          (2+h+Ws)^{O(h^2)}
+              (1+K+B+2WR+\norm b).
+\]
+With this solution fix $c'=l+\sum z_j e_j$. The selected cycles have total displacement $c'+v-b$. At both ends of this displacement every coordinate is at least $B$. A balance equation alone does not guarantee legal firing. We establish that next.
+
+\page{10. Legal firing and the cost of finding the answer}
+
+Order the $n=\sum_C n_C$ cycles by Lemma 4, with $M=Ws$. Start at $(q,b)$. For each cycle follow $U$ once, inserting that cycle at its base vertex. At every block boundary the outside vector is
+\[
+       b+\text{partial sum of cycle effects}+k\de(U)
+\]
+after $k$ blocks. The first two terms lie within $tWs$ of the segment from $b$ to $c'+v$ in the sense of Lemma 4. The last term is nonnegative. Hence we have at least $B-tWs> W(|U|+s)$ in every outside coordinate. This suffices for every guard during the next block. For $n=0$ there are no blocks and $b=c'+v$.
+
+We finish at $(q,c'+v+n\de(U))$. Traverse $V$ forwards, meaning the inverse of the legal reverse walk. This is possible by monotonicity and ends at $(f,c'+n\de(U))$. The latter vector stays in $\mathcal B$ by Lemma 8. This proves the existence of a legal path to an inert marking, with length at most the access length plus
+\[
+                          n(|U|+s)+R .
+\]
+
+\topic{Size accounting.} Put $Z=2+d+B_0+K$. We have $s\le B_0$ and $e\le s\,O((d+1)^6)$. Thus $|U|, B$ and $\norm b$ are at most $Z^{\mathrm{poly}(d)}$. Applying Lemma 1 once gives $R\le Z^{2^{O(d)}}$. The same bound now holds for $n$ by p.~10, and for the whole length. Combining with Proposition 7 yields a uniform path bound $F$ satisfying
+\[
+             \log_2\log_2 F=O(d\log(d+1)).
+\]
+These estimates use absolute constants. All quantities can be bounded in advance using only $d$ and the arity bound, without knowing a successful path.
+
+\topic{Computing $x$.} A fixed deterministic machine can therefore compute $x$ from the rule list in space $2^{O(d\log(d+1))}+O(r\log(r+2))$. Search endpoints up to length $F$, with counts bounded by $1+WF$. Use recursive midpoint reachability with a depth-$O(\log F)$ stack of configurations. Test inertia by Lemma 1, using its own length bound and allowing the corresponding extra space for counts. Return the first inert output. The promise makes it correct. Concretely, the midpoint routine splits a length bound into two halves, trying every possible intermediate state in the finite box and reusing the workspace for successive calls. Reflexive steps allow shorter paths. A state of the recursion takes $O(d\log F)$ bits up to the corresponding extra allowance for inertia. Multiplying or squaring these space bounds does not change the order of their logarithm.
+
+\page{11. Compiling a bounded computation with a live halt}
+
+We spell out the bridge to the project convention. A halting species must be attainable from \emph{every} reachable configuration, and once present must persist with correct, frozen output. Merely naming a species that is never produced would be insufficient. The construction below is a variant of the bounded-register approach in [1, \S\S3--5].
+
+\topic{Register capacities.} Set $N_0=2$ and $N_{i+1}=N_i^2$. A level-$i$ register is a pair $(X,\bar X)$ with sum $N_i$ outside calls. An increment transfers one unit from $\bar X$ to $X$, a decrement the reverse. Ordinary instructions carry a unique control token. All procedures below are finite-control graphs. A call replaces the control token by the callee's entry token plus a marker for the return site. Return consumes the marker together with the callee's exit token. Only strictly lower levels are called recursively, so only one marker for a given depth can be present. Reversible calls use these two transitions also in reverse. Markers are private to their sites. Each level also has private scratch. An inactive caller is represented solely by its marker and so cannot execute its own ordinary instructions.
+
+\topic{Exact repetitions.} We implement a reversible two-terminal procedure for repeating a specified one-unit transfer exactly $N_i$ times. Either end of a transfer may be absent (creation or deletion). The target is disjoint from the work registers of the procedure. Both the source and the destination, when present, are single counter species. A successful forward crossing performs all repetitions, a backward crossing undoes them. Returning to the same end has zero effect. Any partial attempt may retrace its steps. At both ends all work registers have their initial values. For $i=0$ use two successive reversible transfers.
+
+A zero test of $X$ at level $i$ is now a reversible gate. Transfer $N_i$ units from $\bar X$ to empty scratch by this procedure, then all back by an identical transfer with the roles reversed. Crossing requires $X=0$, in either direction. The test for full exchanges $X$ and $\bar X$. Unsuccessful attempts are harmless because they can be retraced. The repetitions use only strictly lower work registers, so they never use the pair under test as workspace. A return to the same end of the test restores both the data and the empty scratch.
+
+\topic{Induction.} To perform $N_{i+1}$ transfers, use two level-$i$ registers $A,B$ starting at zero. The graph on p.~13 is reversible. A guard over an arrow applies in both directions to the indicated unchanged register. Write $n=N_i$. At the outer boundary $B=0$, the value $A=a$ records $an$ completed transfers. During the inner loop it is the pair $(a,B)$ that records progress.
+
+\page{12. Exact loops and output}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+ st/.style={draw=ink,rounded corners=2pt,fill=light,minimum height=.72cm,
+  minimum width=1.9cm,inner sep=2pt,font=\small\sffamily},
+ ed/.style={draw=ink,<->,thick},et/.style={font=\footnotesize,align=center,fill=white,inner sep=1.5pt}]
+\node[st] (o) at (0,0) {Outer};
+\node[st] (f) at (0,1.58) {Entry};
+\draw[ed] (f)--node[et,right] {$A=0$} (o);
+\node[st] (i) at (5.0,0) {Inner};
+\node[st] (b) at (5.0,-1.8) {Reset $B$};
+\node[st] (a) at (-4.6,0) {Reset $A$};
+\node[st] (e) at (-4.6,-1.8) {Exit};
+\draw[ed] (o)--node[et,above] {$B=0,\ A<n$} (i);
+\draw[ed] (i)--node[et,right] {$B=n$} (b);
+\draw[ed] (b)-|node[et,near start,below] {$B=0$, then $A{+}{+}$} (o);
+\draw[ed] (o)--node[et,above] {$A=n$} (a);
+\draw[ed] (a)--node[et,left] {$A=0$} (e);
+\path (i) edge[loop above,ed] node[et,above] {$B{+}{+}$ and transfer} (i);
+\path (a) edge[loop above,ed] node[et,above] {$A{-}{-}$} (a);
+\path (b) edge[loop below,ed] node[et,below] {$B{-}{-}$} (b);
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Figure 1.} Entry is distinct from Outer. Read a label in the direction described in the text, and use its inverse backwards. Each composed edge has private intermediate controls.}
+
+The guard $A=0$ prevents a premature return to Entry. In Inner the total is $an+B$, in Reset $B$ it is $(a+1)n$, and in Reset $A$ and Exit it is $n^2$. Entry has total zero. These labels agree across each guarded edge and change by exactly one signed transfer on the inner loop. In particular the return from Reset $B$ increments $A$ exactly once, and the inverse decrements it before checking $B=0$. The gate $A<n$ reads a complement token catalytically. Lower gates are exact by induction. Thus any crossing has the announced effect. With sufficient data, the ordinary nested loops give a crossing. Every elementary step, including an inner increment with a transfer, uses at most three tokens on either side counting the control.
+
+\topic{Sharing and liveness.} Each lower level uses two work registers with initialization and tests. There are constantly many variants of the procedure per level and constantly many call sites per variant. Reuse the graphs with return markers. Initialize complements by exact creation, from low to high. Use a private entry and a private exit for each top-level test or initialization. Advance irreversibly only upon success. For branching, the positive case consumes a unit. A failed test can retreat to the branch, so its initial choice is reversible. Only a private test entry can return to that branch. A failed attempt admits full reversal, so every intermediate state can still complete the deterministic computation.
+
+\topic{Cost.} A fixed machine using $M$ bits is simulated by a constant number of binary stacks in counters with $O(M+1)$ bits per counter, using doubling and division by two with temporary registers. Thus $O(\log(M+2))$ levels suffice. Emit the integer by unit decrements into $Y$, then enter a fresh permanent halt state by a zero test. All other rules require the now absent active control token.
+
+\page{13. Encoding the rule list and the linear case}
+
+Retain just the relevant species and renumber them. A record of the leader, output and $r$ rules takes $p=O((r+1)\log(r+2))$ bits since each rule lists at most six identifiers with repetitions. This includes delimiters. We describe a linear-size encoding so that even for $d\log(d+1)\ll r$ there is no extra logarithmic factor in the rule count.
+
+For large $p$ take $w=\lfloor(\log_2 p)/2\rfloor$. Split a self-delimiting binary record into $w$-bit chunks, padding at the end. Build a shared control graph with one node for each binary string of length at most $w$. The node for $b\sigma$ appends $b$ by the operation $z\mapsto2z+b$ on a register, then continues at $\sigma$. Use a leading one in the register to preserve initial zeros. Appending uses the fixed temporary registers and shared tests of pp.~12--13. The empty string returns to the unique outstanding chunk marker. One call and return per chunk suffices. In all, including the controllers, the cost is
+\[
+             O(2^w+p/w)=O(p/\log p)=O(r+1).
+\]
+Small inputs cost a constant. The graph for nonempty strings needs only constantly many transitions per node, because the arithmetic is a fixed register routine. Each appended bit can use a site marker to return to the suffix. These markers and the outstanding chunk marker use separate species from those in the zero tests. The fixed decoding machine can reverse the stack and discard padding. The input register and scratch space add $O(p)$ bits.
+
+Taken with the search on p.~11, the space $M$ obeys $\log_2(M+2)=O(d\log(d+1)+\log(r+2))$. The total number of rules for $r\ge1$ is therefore
+\[
+                      O(r+d\log(d+1)).
+\]
+For the stack simulation one can store each side of a binary tape as an integer with a leading one. Pushing doubles and adds the bit. Popping consumes pairs into a temporary register, using the remainder as the bit and transferring the quotient back. The finite control handles empty stacks, the scanned symbol and program state. Complement pairs have room for these operations by choosing a constant multiple of the tape bound in bits. The machine can also assemble an ordinary binary register holding the numerical output.
+
+The permanent halt is reachable from every reachable marking by recovery of interrupted tests followed by the deterministic computation. In the zero-rule case a positive output can only be one, and the original leader itself serves as both output and halt. This proves the claim on p.~1 with the full liveness clause.
+
+\topic{A sharper conditional conclusion.} A sufficient improvement is to obtain the ready marking in Proposition 7 with $\log_2\log_2 B_0=O(d)$. The remaining operations on pp.~8--11 preserve that estimate. For a route with $k$ enlargements the control estimate and hence the whole double logarithm already cost $O(d+k\log(d+1))$. The general loss comes from raising $X$ to a dimension-dependent power in the threshold $B$ before each enlargement.
+
+\page{14. The formal reduction and sources}
+
+\topic{Separate formal result.} Consider programs with a unique control token, initially no data, and unit instructions. Each instruction changes control and increments a counter, decrements a nonempty counter, or leaves the data unchanged. An output counter is distinguished. If a constant $C$ suffices for the halting comparison on stable generators of this form, allowing arbitrary halting generators, then $25C$ suffices for every generator in the original model.
+
+In fact a stable list of $r$ rules can be translated into $19r+6$ unit instructions. Each rule has six reversible, padded read instructions, one commit and six write instructions. Separate the internal count of $Y$ from a visible copy. A read removes all internal inputs \emph{before} debiting the visible copy by the net decrease. A write credits only the net increase. Thus even temporary debits cannot disturb a fixed output. The six initialization steps include the case where leader and output coincide. Zero rules are handled directly.
+
+\topic{Lean verification.} See commit
+\src{https://github.com/bigdog69-lab/open-math-agents/commit/23b7165bfcea073e8557a19461963e1cb243b2e6}{23b7165bfcea} of \code{bigdog69-lab/open-math-agents}. \par The statement is by \code{@nlhoahiep}. Both filenames begin with\par \code{counting-molecules-halting-versus-stable}.
+\begin{itemize}\setlength{\parskip}{0pt}
+\item \code{reductions/...R3.lean} proves the implication and handles the zero-rule case. Hypothesis H1 is the open comparison for unit programs.
+\item \code{proofs/...R3.H2.lean} proves the translation including recovery, universal stability and size. The main proof is \code{CounterProgram.compile\_stable}.
+\end{itemize}
+Neither the path bound nor the compiler on pp.~2--14 relies on this reduction. The first version used R2 on our fork. Upstream R2 is by \code{@lee-pedri}.
+
+\topic{Prior work on this problem.} Left to Solve notes by \code{Harry-Jing} and \code{mrcoven94} discussed the short-witness approach. An anonymous failure report in the project wiki proposed $O(r+d^2)$, sorted thresholds, forced traversals and a construction with two pumps. Our \src{https://github.com/bigdog69-lab/open-math-agents/blob/bfa6228c9f83580d1472fe18200081143e4f6d0c/research/chemistry/counters/paper.pdf}{first version} gave the quadratic argument with a reverse cover. This version replaces the forward pump by a circulation or descent argument. See also \code{@doncan-orozco}'s small stabilization step. No priority claim is intended.
+
+\topic{References.}\par
+{\small
+[1] A. Luchsinger, D. Doty and D. Soloveichik.
+\src{https://doi.org/10.4230/LIPIcs.DNA.29.9}{Optimal Information Encoding in Chemical Reaction Networks}. DNA 29 (2023), article 9. See especially Lemmas 4--5, Theorem 7 and \S6.
+
+[2] J. Leroux. \src{https://arxiv.org/abs/2109.15171}{State Complexity of Protocols With Leaders}. PODC (2022). See Theorem 6.1 and Lemma 6.2 in the preprint.
+
+[3] M. K\"unnemann, F. Mazowiecki, L. Sch\"utze, H. Sinclair-Banks and K. W\k{e}grzycki.
+\src{https://doi.org/10.4230/LIPIcs.ICALP.2023.131}{Coverability in VASS Revisited. Improving Rackoff's Bound to Obtain Conditional Optimality}. ICALP (2023), article 131. See Lemma 3.5 of \src{https://arxiv.org/abs/2305.01581}{the preprint}.}
+\end{document}

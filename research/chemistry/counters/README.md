@@ -1,5 +1,7 @@
 # The cost of signaling completion
 
+**Update.** The [second version](overhead/README.md) gives a proposed logarithmic overhead with a new circulation argument. It also contains the separate formal reduction renumbered R3. This page preserves the original quadratic argument.
+
 [Question on Left to Solve](https://lefttosolve.com/chemistry/p/counting-molecules-halting-versus-stable) · [Research note (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Reproducible checks](checks.txt)
 
 **Partial result, 29 December 2026.** A stable generator of a positive integer can recover to correct permanent output from every reachable marking. A halting generator must also be able to produce a persistent signal of completion from every such marking. The question asks if the latter costs at most a constant factor more rules.
