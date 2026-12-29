@@ -1,0 +1,51 @@
+All rows match the pinned PDF.
+A 22
+B 10
+C 20
+D 15
+E 5
+F 3
+G 6
+H 4
+I 6
+axis 106
+known 1
+Distinct primitive arrows 42
+2 arrows, tested / positive flux / retained 0 0 0
+3 arrows, tested / positive flux / retained 27 1 0
+4 arrows, tested / positive flux / retained 1994 493 104
+Exact set match 104 families
+Numbered list {'A': 22, 'B': 10, 'C': 20, 'D': 15, 'E': 5, 'F': 3, 'G': 6, 'H': 4, 'I': 6, 'known': 1}
+Additional families {'J': 5, 'K': 6, 'L': 1}
+Family identities verified for both flux rays {'A': 22, 'B': 10, 'C': 20, 'D': 15, 'E': 5, 'F': 3, 'G': 6, 'H': 4, 'I': 6, 'J': 5, 'K': 6, 'L': 1}
+A: cubic, damping and residues
+B: two kernels
+C: pole decomposition and Hopf boundary
+D: first strip and Abel coefficient
+D: shifted quartic w w + 1 terms 235 minimum 1
+D: shifted quartic w + 1 1 terms 233 minimum 1
+E: equal damping levels and derivative
+F, G, J: three strips
+H: first coordinate and Dulac multiplier
+H: both oblique coordinates and interval bounds
+I: two projections, trace, sign tests and equal levels
+General strip, profile equations and speed identities
+quartet 2 side 0 region 0 positive coefficients 1526
+quartet 2 side 0 region 1 positive coefficients 1527
+quartet 2 side 1 region 0 positive coefficients 2157
+quartet 2 side 1 region 1 positive coefficients 2156
+quartet 1 side 0 region 0 positive coefficients 1532
+quartet 1 side 0 region 1 positive coefficients 1532
+quartet 1 side 1 region 0 positive coefficients 2077
+quartet 1 side 1 region 1 positive coefficients 2161
+quartet 2/3 side 0 region 0 positive coefficients 1532
+quartet 2/3 side 0 region 1 positive coefficients 1532
+quartet 2/3 side 1 region 0 positive coefficients 2077
+quartet 2/3 side 1 region 1 positive coefficients 2161
+quartet 1/2 side 0 region 0 positive coefficients 1532
+quartet 1/2 side 1 region 0 positive coefficients 2075
+six 2 x slope 3036 y slope 1036
+six 1 x slope 3044 y slope 1036
+six 1/2 x slope 3044 y slope 1036
+six 1/4 x slope 3044 y slope 1036
+stable 30 204 911
