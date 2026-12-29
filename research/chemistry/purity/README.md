@@ -6,9 +6,21 @@ $$
 1-f_k\ \ge\ \frac{1-f_1}{20000}\ \ge\ 0.
 $$
 
-The argument and the integer certificates below give a computer-assisted proof. They cover the two exceptions isolated together in H1 of [proposed reduction #373864](https://github.com/lefttosolve2/open-math-agents/pull/373864) for [the balanced cut](https://lefttosolve.com/p/fermionic-k-body-purity-slater-maximal.R1.H2). The [full conjecture](https://lefttosolve.com/chemistry/p/fermionic-k-body-purity-slater-maximal) for arbitrary $N,k$ remains open here. These files are independent of the project's Lean checker.
+The argument and the integer certificates below give a computer-assisted proof. They cover the two exceptions isolated together in H1 of [proposed reduction #373864](https://github.com/lefttosolve2/open-math-agents/pull/373864) for [the balanced cut](https://lefttosolve.com/p/fermionic-k-body-purity-slater-maximal.R1.H2). The [full conjecture](https://lefttosolve.com/chemistry/p/fermionic-k-body-purity-slater-maximal) for arbitrary $N,k$ remains open here. This is a public proof package. An upstream submission needs a live target.
 
-**Verification.** In this directory run the following with Python 3.9 or newer. The check uses only the standard library and exact integers and fractions.
+## Lean verification of the purity bounds
+
+The theorem [JointAquila.two_cases](Joint.lean) proves $f_{16}\le1$ at $N=32$ and $f_{17}\le1$ at $N=34$ in every allowed orbital dimension. Lean 4.33.1 checked the complete file, including the integer arithmetic, with [the three standard axioms](axioms.txt). The stronger stability estimate in the table below is checked by the independent Python verifier. The Lean theorem proves the requested purity bounds.
+
+Start from the [project version containing the parent](https://github.com/lefttosolve2/open-math-agents/tree/3f5e588ca45b148bd19c83c9d835fdd261021993). In the project's Lean environment with that reduction built, use the following command.
+
+```sh
+lake env lean -j1 -DElab.async=false -DautoImplicit=false Joint.lean
+```
+
+The only import is `OMAReductions.R_fermionic_k_body_purity_slater_maximal_R1`. Unlike the numerical search, the proof never depends on solver accuracy. It packs signed coefficients into natural numbers, checks their permutation sums and signs, and then applies the joint physical contraction identities. No unmerged reduction is required.
+
+**Independent verification.** In this directory run the following with Python 3.9 or newer. The check uses only the standard library and exact integers and fractions.
 
 ```sh
 python3 verify.py N32.json N34.json
