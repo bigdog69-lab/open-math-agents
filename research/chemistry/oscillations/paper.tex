@@ -1,0 +1,156 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype}
+\usepackage[hmargin=.96in,top=.9in,bottom=.88in,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{193549}
+\definecolor{accent}{HTML}{087261}
+\definecolor{light}{HTML}{D9EFE9}
+\definecolor{link}{HTML}{125D99}
+\definecolor{rust}{HTML}{AB4D13}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=ink,
+pdftitle={Two separate positive limit cycles with seven reactions},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Two separate positive limit cycles with seven reactions}
+\rhead{\small\color{ink}Mass action}
+\lfoot{\footnotesize\color{ink}Research note \quad|\quad 29 December 2026}
+\rfoot{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\linespread{1.045}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\newcommand{\page}[1]{\clearpage{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\bfseries\color{accent}#1}\enspace}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\pair}[2]{\mathrel{\mathop{\rightleftarrows}\limits^{#1}_{#2}}}
+\newcommand{\note}[1]{\par\smallskip{\color{accent}\vrule width 2pt}\hspace{7pt}%
+\begin{minipage}{.966\linewidth}#1\end{minipage}\par\smallskip}
+\newcommand{\F}{\mathcal F}
+\newcommand{\cross}[2]{[#1,#2]}
+\newcommand{\arr}[1]{\xrightarrow{\,#1\,}}
+\begin{document}
+\thispagestyle{first}
+{\small\sffamily\bfseries\color{accent}REACTION NETWORKS \enspace / \enspace PLANAR DYNAMICS\par}
+\smallskip
+{\fontsize{22}{25}\selectfont\bfseries\color{ink}Two separate positive limit cycles\\[2pt]with seven reactions\par}
+{\small\color{ink}\texttt{@bigdog69-lab} with OpenAI Codex (GPT-6) \quad$\cdot$\quad Proof proposed for review\par}
+\medskip
+
+\note{\textbf{Theorem.} A quadratic mass-action system on two species with seven reactions and at most three molecules per product complex has two isolated periodic orbits in the open positive quadrant with disjoint interiors. One surrounds $(1,1)$ and the other $(2,3)$.}
+
+\topic{The network.}
+Use concentrations $x,y$ of species $X,Y$. Put the positive integer rate constants above the arrows. Each reaction with source $aX+bY$ contributes the product of its rate constant, $x^ay^b$ and its vector of net changes in molecule counts.
+\[
+\begin{array}{lll}
+\varnothing\arr{38} X & X\arr{67}\varnothing & X+Y\arr{320}\varnothing\\[4pt]
+2X\arr{225}3X & 2X\arr{192}2X+Y\\[4pt]
+2Y\arr{124}X+2Y & 2Y\arr{128}3Y
+\end{array}
+\]
+Thus the velocity $F=(P,Q)$ is
+\begin{align*}
+\dot x=P(x,y)&=38-67x+225x^2-320xy+124y^2,\\
+\dot y=Q(x,y)&=192x^2-320xy+128y^2=64(x-y)(3x-2y).
+\end{align*}
+The two lines $Q=0$ give $P(x,x)=(x-1)(29x-38)$ and $P(x,3x/2)=(x-2)(24x-19)$. The other two equilibria are $(38/29,38/29)$ and $(19/24,19/16)$.
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{annuli.pdf}
+\end{center}
+\vspace{-.5em}
+{\small\color{ink}\textbf{Figure 1.} Each shaded annulus traps a cycle. The outlines are the supplied rational polygons. The two plots use different scales. The entire left enclosure has $y<3/2$ and the entire right one has $y>3/2$. Time reversal preserves the periodic orbits as sets.\par}
+
+\topic{Scope.}
+Goel [1] exhibited eight reactions and deduced a lower bound of five using [2]. The construction narrows the range in his Open Question 7.2 to five through seven. Whether five or six suffice remains open in this argument.
+\page{Checking the four polygonal boundaries}
+For each marked equilibrium $c$ we work in the time direction $G=\sigma F$ given below. Write $I$ and $O$ for the closed regions bounded by its inner and outer polygons. Vertices in \code{answer.json} are integer pairs divided by $D=10^{14}$. Each list runs counterclockwise and closes back to its first vertex.
+\begin{center}
+\begin{tabular}{@{}llcccl@{}}
+\toprule
+ & $c$ & $\sigma$ & Inner edges & Outer edges & Bounds on $O$\\
+\midrule
+A & $(1,1)$ & $-1$ & 216 & 216 & $4/5 < x < 13/10,\quad 0<y<3/2$\\
+B & $(2,3)$ & $+1$ & 453 & 453 & $x>0,\quad y>3/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\topic{Geometry.}
+Write $[u,v]=u_1v_2-u_2v_1$. The first checker tests that for each oriented edge, all other vertices and the center are strictly to its left. The distinct vertices therefore form a simple convex polygon, with the center inside. Every inner vertex is strictly left of every outer edge, so $I\subset\operatorname{int}O$. The bounds in the table follow from vertex comparisons. The list of equilibria on page 1 now shows $c$ is the only zero in $O$.
+
+\topic{Crossings.}
+Use integer coordinates $a,b$ for consecutive vertices on either polygon. Let $E=b-a$, $C=Dc$, and write $\F_D(a)=D^2F(a/D)$, with $\F_0$ the homogeneous quadratic part of $F$. For $0\le t\le1$, quadratic interpolation gives
+\begin{align*}
+ A&=\F_D(a), \quad Z=\F_D(b), \quad B=A+Z-\F_0(E),\\
+ \F_D(a+tE)&=(1-t)^2 A + t(1-t) B + t^2 Z.
+\end{align*}
+We absorb the usual factor of two in the middle coefficient. Set $h=\sigma$ on the outer polygon and $h=-\sigma$ on the inner polygon. For each edge the three integers
+\[
+  h[E,A],\qquad h[E,B],\qquad h[E,Z]
+\]
+are strictly positive. The three weights in the expansion are nonnegative, and at least one is positive at every point. This proves strict crossing into $O$ and out of $I$ in the chosen time direction, including both ends of every edge.
+
+\topic{Forward invariance.}
+Let $K=O\setminus\operatorname{int} I$. At each boundary point the vector points strictly into $K$. At a vertex the two incident tests hold simultaneously, so the forward trajectory immediately enters the interior and the backward trajectory immediately leaves $K$. This excludes a first hit from the interior. A solution starting anywhere in $K$ thus stays in its interior at every strictly positive time. Compactness and smoothness give existence for all forward times.
+
+\topic{Why check more?}
+The trapping argument already implies periodic motion by the Poincar\'e--Bendixson theorem. To prove isolation as well, we certify a strict angular direction throughout the punctured outer regions and use a return map.
+\page{From rotation to isolated periodic orbits}
+\topic{A test on each outer sector.}
+For an outer edge $a,b$ let $U=a-C$, $V=b-C$ and $W=(1-t)U+tV$. The point $(C+\rho W)/D$ runs through the triangle from $c$ to the edge for $0\le \rho,t\le1$. Since $\F_D(C)=0$,
+\[
+ \frac{[\rho W,\F_D(C+\rho W)]}{\rho^2}
+    = [W,D\,DF(c)W]+\rho[W,\F_0(W)]\qquad(\rho>0).
+\]
+Here $DF(c)$ denotes the derivative matrix. After multiplication by $\sigma$, this expression has the sign of the angular velocity for $G$ about $c$. Its dependence on $\rho$ is affine, so check $\rho=1$ and the limit as $\rho\downarrow0$.
+
+At the edge use the coefficient triple $(A,B,Z)$ on page 2. For the limit use $(J_1,J_1+J_2,J_2)$ where
+\[
+ J_1=A-\F_0(U)=D\,DF(c)U,\qquad J_2=Z-\F_0(V)=D\,DF(c)V.
+\]
+For either triple $(L,M,N)$, taking the determinant with $W$ gives the four coefficients
+\[
+ [U,L],\qquad [U,M]+[V,L],\qquad
+ [U,N]+[V,M],\qquad [V,N]
+\]
+in the basis $(1-t)^3,\ t(1-t)^2,\ t^2(1-t),\ t^3$. In every sector all four multiplied by $\sigma$ are strictly negative, for both triples. The triangles cover $O$. Thus $G$ rotates strictly clockwise throughout $O\setminus\{c\}$.
+
+\topic{One turn.}
+On the compact annulus $K$ the clockwise angular speed has a positive minimum. A fixed ray from $c$ cuts $K$ in a closed radial interval $[r_-,r_+]$ with $r_->0$. Starting on this interval, every trajectory completes one clockwise turn in bounded time. Denote the returning radius by $T(r)$. Forward invariance with strict entry gives
+\[
+ r_- < T(r)<r_+\qquad(r_-\le r\le r_+).
+\]
+The map is real analytic on a neighborhood of the interval. Indeed, use clockwise angle as independent variable. The resulting scalar equation for radius has analytic right-hand side wherever radius and clockwise speed are positive. Each solution on one turn is compactly contained in this open set, so analytic dependence applies also near the endpoints. Uniqueness for the scalar equation makes $T$ strictly increasing.
+
+\topic{Isolation.}
+The displacement $T(r)-r$ has opposite signs at the endpoints, hence an interior zero. Analyticity and the endpoint signs imply that each zero is isolated. Each fixed radius returns after one turn and gives a nonconstant periodic orbit. A strictly increasing interval map has no periodic points of higher period. Thus any sufficiently nearby periodic orbit, being entirely inside $K$, would meet the ray at another fixed radius nearby. This is impossible. The orbit winds once around $c$. The two outer regions are disjoint and changing the time direction preserves isolation. This proves the theorem. \hfill$\square$
+\page{Construction and reproduction}
+\topic{Finding the field.}
+The mixed reaction removes one molecule of each species. This lets one rate set both mixed coefficients. With the seven arrows on page 1 fixed, prescribing two zeros and trace zero at both gives six homogeneous linear conditions on seven rates. The positive solution for the two chosen points, scaled to make the mixed rate 320, gives the field at $\lambda=0$ in
+\[
+ P_\lambda=36-64x+224x^2-320xy+124y^2+\lambda(x-1)(x-2),
+ \qquad Q_\lambda=Q.
+\]
+The perturbation keeps both equilibria. At $(1,1)$ the trace and determinant are $-\lambda$ and $512+64\lambda$. At $(2,3)$ they are $+\lambda$ and $3584+128\lambda$. We took $\lambda=1$. These data suggest where to look for the cycles. The proof relies only on the final field and rational polygons.
+
+\topic{Finding candidate boundaries.}
+Write $H=DF(c)-\tfrac12\operatorname{tr}(DF(c))\,\mathrm{Id}$, $\omega=\sqrt{\det H}$. Use $u=x-c_1$ and $v=-(H_{11}u+H_{12}(y-c_2))/\omega$. In polar coordinates $(r,\theta)$ of $(u,v)$ we sought periodic graphs $w=\log r$ by adding a constant $\kappa$ to $dw/d\theta=\dot r/(r\dot\theta)$ and solving for equal prescribed endpoint values. We used starting radii $0.04,0.21$ for A and $0.06,0.41$ for B. Common ray directions and the two radii on each ray were rounded separately to multiples of $10^{-7}$. This gives the common denominator $10^{14}$. We removed intermediate rays while preserving the strict edge tests.
+
+\topic{Reproducing the proof.}
+Run \code{python3 verify.py} and \code{python3 independent.py} beside \code{answer.json}. Both use only the standard library and exact arithmetic. The first checks the hulls, all 4,014 edge coefficients and 5,352 angular coefficients. The second reconstructs velocities directly from the reactions and checks endpoints and any interior minimum of each signed quadratic. It checks the two equilibrium lines by interpolation and uses the following radial test in place of convex hulls.
+
+Consecutive displacement vectors have positive determinant, so the angle increases by less than $\pi$ per edge. Exactly one upward crossing of the horizontal line through $c$ gives one turn. Inner and outer vertices lie in pairs on common rays with the outer one farther out. Each successive pair of triangles is therefore strictly ordered along every intermediate ray. This proves simplicity and nesting.
+
+The optional Lean 4 file \code{Enclosures.lean} checks the radial, crossing and rotation inequalities for the displayed field by kernel computation. \code{prove.py} compares its input with the JSON. The geometric and differential-equation arguments are written proofs.
+
+\smallskip\hrule\medskip
+{\small
+[1] D. Goel. \emph{Three or more positive limit cycles in a planar quadratic mass-action system surround the same equilibrium}. \href{https://doi.org/10.5281/zenodo.25529639}{Version 5 (2026)}, Open Question 7.2.
+
+[2] M. Banaji, B. Boros and J. Hofbauer. \emph{Bifurcations in planar, quadratic mass-action networks with few reactions and low molecularity}. \href{https://arxiv.org/abs/2406.13451}{arXiv:2406.13451}.
+
+\href{https://lefttosolve.com/chemistry/p/two-separate-limit-cycles-seven-reactions}{Left to Solve question} \quad$\cdot$\quad
+\href{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/oscillations}{Exact polygons, verification programs and proof source}.\par}
+\end{document}
