@@ -1,0 +1,9 @@
+Python 3.12.14 and python-flint 0.9.0
+python3 mixed.py linked/*.json.gz
+
+OK 11-5-24.json.gz: p=11, q=5, M=24, bound=63/11, 121 PSD tests, 17 mixed terms, 3 vanishing coefficients.
+OK 11-7-24.json.gz: p=11, q=7, M=24, bound=224/33, 158 PSD tests, 19 mixed terms, 13 vanishing coefficients.
+OK 11-9-24.json.gz: p=11, q=9, M=24, bound=63/11, 183 PSD tests, 21 mixed terms, 37 vanishing coefficients.
+OK 13-5-24.json.gz: p=13, q=5, M=24, bound=56/11, 122 PSD tests, 19 mixed terms, 37 vanishing coefficients.
+OK 13-7-24.json.gz: p=13, q=7, M=24, bound=56/11, 159 PSD tests, 21 mixed terms, 83 vanishing coefficients.
+OK 9-9-24.json.gz: p=9, q=9, M=24, bound=245/33, 158 PSD tests, 19 mixed terms, 3 vanishing coefficients.

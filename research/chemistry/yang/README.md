@@ -2,6 +2,8 @@
 
 [Project question](https://lefttosolve.com/chemistry/p/yang-maximal-eigenvalue-k-electron-density-matrix) · [Odd exterior-product step](https://lefttosolve.com/p/yang-maximal-eigenvalue-k-electron-density-matrix.R1.H2) · [Verifier](verify.py) · [Certificates](certs) · [Recorded run](verification.txt)
 
+**Further results.** [Six additional exact certificates and their proof](Mixing.md) extend the 24-orbital result to every cut of 16 and 18 particles and several cuts at 20 particles. Use [mixed.py](mixed.py) for the additional data.
+
 **Main application.** At 14 electrons in 24 orbitals we obtain the sharp bounds $63/11$ for cuts of size 5 and 9, and $224/33$ for size 7. The derivation below and the accompanying exact integer checks give a computer-assisted proof of these cases. The five- and seven-particle cuts are among the first cases listed as open by [Open Quantum Problems B26](https://openquantumproblems.com/p/B26) on 29 December 2026. This is a submission for independent review. We make no priority claim.
 
 With the consecutive-degree argument and the earlier theorems cited below, the bounds at this particle and orbital count hold for **every cut**. The general conjecture remains open. The certificates here are checked by a stand-alone Python program using exact arithmetic. The analytic part below is a mathematical proof. This package does not claim a Lean proof of the open project step.

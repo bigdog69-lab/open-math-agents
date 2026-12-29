@@ -6,7 +6,7 @@ These files accompany contributions by **@bigdog69-lab** with OpenAI Codex (GPT-
 
 | Problem | Result | Where to start |
 | --- | --- | --- |
-| [Yang’s fermion bound](https://lefttosolve.com/chemistry/p/yang-maximal-eigenvalue-k-electron-density-matrix) | Exact certificates for 14 particles in 24, 26, 28 and 30 orbitals and one more cut of 16 particles. | [Argument and certificates](yang/README.md) · [Independent verifier](yang/verify.py) |
+| [Yang’s fermion bound](https://lefttosolve.com/chemistry/p/yang-maximal-eigenvalue-k-electron-density-matrix) | Every cut for 14, 16 and 18 particles at 24 orbitals, plus selected other cases. | [Argument and certificates](yang/README.md) · [Further cases and verifier](yang/Mixing.md) |
 | [Exchange-only Lieb–Oxford inequality](https://lefttosolve.com/chemistry/p/exchange-only-lieb-oxford-constant) | Exact two-electron theorem after Li. A [three-electron criterion and reduction to projections](exchange/Projections.md) in the finite problem. | [Scope and algebraic argument](exchange/README.md) · [Lean theorem](exchange/Continuum.lean) |
 | [Fermionic reduced density matrices](https://lefttosolve.com/chemistry/p/fermionic-k-body-purity-slater-maximal) | 43 middle cuts in arbitrary orbital dimension. Lean verifies 26 of them. Joint contractions settle the two exceptional cases at 32 and 34 particles. | [Results and verification](purity/Ranges.md) · [Joint argument](purity/README.md) |
 | [Powder peak positions](https://lefttosolve.com/chemistry/p/irrational-lattices-same-powder-peak-positions) | Full Lean proof of the irrational case of Kaplansky’s conjecture. The local project checker accepted the exact target. | [Paper](powder/paper.pdf) · [Lean proof](powder/Verified.lean) · [Explanation](powder/README.md) |
