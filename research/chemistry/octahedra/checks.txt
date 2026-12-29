@@ -1,0 +1,33 @@
+Verification on 29 December 2026
+Python 3.12.14, NumPy 2.3.5
+g++ (Debian 14.2.0-19) 14.2.0
+
+$ python3 verify.py coefficients.txt
+Integral 303999999999573 value at origin 9018911637188/9
+Fourier OK degree 21 depth 13 boxes 65989
+Physical OK cells, immediate, boxes, depth, tetrahedra, depth [2247, 1703, 44842, 7, 808, 18]
+Upper bound 288605172390016/303999999999573 approximately 0.9493591197053335
+
+$ g++ -std=c++20 -O3 -Wall -Wextra independent.cpp -lgmpxx -lgmp -o independent
+$ ./independent coefficients.txt
+Integral 303999999999573, 216 times f(0) 216453879292512
+Bound 288605172390016/303999999999573
+Physical OK, 2247 cells, 1308 with positive entries, 94 simplices. Visited 39142 boxes, depth 21
+Fourier OK, visited 345967 boxes, depth 37
+Exact checks passed
+
+Local tools/check.sh using project files at d4bf16ca8808bf761075ec03f18e059c05ff3f99
+The new reduction was staged locally for the check of Layers.lean.
+
+Reduction.lean
+Project path  reductions/regular-octahedra-densest-packing-18-19.R1.H1.R1.lean
+SHA-256  a9a156db68813d893933357c191a30652f4d28f4a58a4b766b811e0d3fb712f9
+Local result  accepted
+kernel accepted; axioms within propext, Classical.choice, Quot.sound
+
+Layers.lean
+Project path  proofs/regular-octahedra-densest-packing-18-19.R1.H1.R1.H1.lean
+SHA-256  d4eafc1c2218efb3002e1d0b02f138aa5746431b1b1c94a674c1fc877c52dc3c
+Local result  accepted
+kernel accepted; axioms within propext, Classical.choice, Quot.sound
+
