@@ -1,0 +1,27 @@
+Verification on 29 December 2026
+Python 3.12.14
+
+$ python3 checks.py
+OK  thresholds and phase bounds in 648 cases
+OK  clipping, 101500 comparisons, maximum backward depth 2
+OK  signed cycle ordering, 53989 prefixes including 24843 ties
+OK  reverse guards, endpoint box and inverse path, 40960 comparisons
+OK  abstract reversible clock, 616 boundary tests and 8 negative controls
+OK  elementary reversible reactions, 199020 states across 72 components
+
+Local tools/check.sh for the separate unit counter reduction and simulation
+Project snapshot 3ebc4396f6216bf9b448895f901e1daf9529c11b
+UnitProgram.lean was checked with the new reduction in place locally.
+
+Reduction.lean
+Project path  reductions/counting-molecules-halting-versus-stable.R2.lean
+SHA-256  7ab4b7f3b6c2379e48fe6ba85a45220302db57f96a1fac6b3e1d4de8bde8b869
+Local result  accepted
+kernel accepted; axioms within propext, Classical.choice, Quot.sound
+
+UnitProgram.lean
+Project path  proofs/counting-molecules-halting-versus-stable.R2.H2.lean
+SHA-256  8a6abd0c91c25fb75368f190c2dfec47be334ec4466e370b2c835fabf63ad8a4
+Local result  accepted
+kernel accepted; axioms within propext, Classical.choice, Quot.sound
+
