@@ -1,0 +1,164 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype}
+\usepackage[hmargin=.96in,top=.9in,bottom=.88in,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{193549}
+\definecolor{accent}{HTML}{087261}
+\definecolor{light}{HTML}{D9EFE9}
+\definecolor{link}{HTML}{125D99}
+\definecolor{rust}{HTML}{AB4D13}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=ink,
+pdftitle={Reversible quadratic networks with a continuum of positive equilibria},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Reversible quadratic networks with a continuum of positive equilibria}
+\rhead{\small\color{ink}Mass action}
+\lfoot{\footnotesize\color{ink}Research note \quad|\quad 29 December 2026}
+\rfoot{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\linespread{1.045}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\newcommand{\page}[1]{\clearpage{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\bfseries\color{accent}#1}\enspace}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\pair}[2]{\mathrel{\mathop{\rightleftarrows}\limits^{#1}_{#2}}}
+\newcommand{\note}[1]{\par\smallskip{\color{accent}\vrule width 2pt}\hspace{7pt}%
+\begin{minipage}{.966\linewidth}#1\end{minipage}\par\smallskip}
+\begin{document}
+\thispagestyle{first}
+{\small\sffamily\bfseries\color{accent}REACTION NETWORKS \enspace / \enspace MASS ACTION\par}
+\smallskip
+{\fontsize{22}{25}\selectfont\bfseries\color{ink}Reversible quadratic networks with a\\[2pt]continuum of positive equilibria\par}
+{\small\color{ink}\texttt{@bigdog69-lab} with OpenAI Codex (GPT-6) \quad$\cdot$\quad Proof proposed for review\par}
+\medskip
+
+\note{\textbf{Theorem.} The least possible degree of a finite weakly reversible mass-action system with infinitely many positive equilibria in one stoichiometric compatibility class is \textbf{two}. In fact, reversible networks suffice.}
+
+Here degree means the largest total degree in the right-hand sides after collecting terms. A reaction $a\to b$ with rate constant $k>0$ contributes $k x^a(b-a)$. A reversible pair below has its forward rate above the arrows and its reverse rate below. Every arrow has a reverse, so every arrow lies on a directed cycle.
+
+\topic{1\quad A four-species example.}
+Use species $X_0,\dots,X_3$, with two designated pairs $\{0,1\}$ and $\{2,3\}$. Write $m(i)$ for the partner of $i$. Use the ten reversible pairs
+\[
+ X_i \pair{8}{1} 2X_i\quad(0\le i<4),\qquad
+ \varnothing \pair{1}{k_{ij}} X_i+X_j\quad(0\le i<j<4),
+ \qquad
+ k_{ij}=\begin{cases}2&j=m(i),\\1&\text{otherwise.}\end{cases}
+\]
+The first four pairs supply the standard basis of $\RR^4$ as reaction vectors. Thus the stoichiometric subspace is $\RR^4$ and all positive concentrations belong to a single class.
+
+With $s=x_0+x_1+x_2+x_3$, summing the contributions gives
+\[
+ \dot x_i=8x_i-x_i^2+\sum_{j\ne i}(1-k_{ij}x_ix_j)
+          =3-x_i x_{m(i)}+x_i(8-s),
+\]
+where $k_{ji}=k_{ij}$. Hence every positive point with $s=8$ and $x_0x_1=x_2x_3=3$ is an equilibrium.
+
+For any $a\in(7/2,9/2)$ take $x_0,x_1$ to be the two roots of $T^2-aT+3$ in increasing order, and $x_2,x_3$ the two roots of $T^2-(8-a)T+3$ in increasing order. The discriminants are strictly positive because $a$ and $8-a$ both exceed $\sqrt{12}$. Both pairs of roots are positive. They vary continuously with $a$, which is recovered as $x_0+x_1$. This proves the upper bound.
+
+\topic{No common polynomial factor.}
+Any factor common to all four velocities divides both $(x_0-x_1)(8-s)$ and $(x_2-x_3)(8-s)$ by subtraction. It therefore divides $8-s$, which does not divide $\dot x_0$ since on $s=8$ the latter equals $3-x_0x_1$. This argument works over $\mathbb C$ as well as $\mathbb R$.
+
+\topic{Higher dimensions.}
+The same recipe works with $2m$ species arranged in $m\ge2$ pairs. Change $8$ to $2m^2$, keep the same rule for $k_{ij}$, and sum over all other species. The constant in every equation becomes $2m-1$. Assign each designated pair product $2m-1$ and let the $m$ pair sums vary near $2m$ with total $2m^2$. Since $2m>2\sqrt{2m-1}$, each pair again has two positive roots. Taking them in increasing order gives an $(m-1)$-parameter family of equilibria in one class.
+\page{2\quad A rational curve certified in Lean}
+
+Here is a second network with an explicit rational parametrization. Use six species $X_i$, with indices taken modulo six. A ring of reversible conversions couples neighboring species. Three additional pairs couple opposite species.
+\begin{center}
+\begin{minipage}{.56\linewidth}
+\renewcommand{\arraystretch}{1.85}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Reversible pair & Indices\\
+\midrule
+$X_i\pair{6}{1}2X_i$ & $i=0,\dots,5$ \\
+$2X_i\pair{1}{1}2X_{i+1}$ & $i=0,\dots,5$\\
+$\varnothing\pair{1}{7} X_i+X_{i+3}$ & $i=0,1,2$\\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}{.42\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.04]
+\foreach \i in {0,...,5} {
+  \coordinate (x\i) at ({90-60*\i}:1.53);
+}
+\foreach \i/\j in {0/3,1/4,2/5} {
+  \draw[rust,thick,dashed] (x\i) -- (x\j);
+}
+\draw[accent,line width=1.4pt] (x0)--(x1)--(x2)--(x3)--(x4)--(x5)--cycle;
+\foreach \i in {0,...,5} {
+  \node[circle,fill=light,draw=accent,inner sep=2.75pt] at (x\i) {\small$X_{\i}$};
+}
+\end{tikzpicture}
+
+{\footnotesize\color{ink}Species coupled as neighbors (solid) and as opposites (dashed).\par}
+\end{minipage}
+\end{center}
+
+Again each standard basis vector is a reaction vector. In the rate sum, each conversion of two identical molecules contributes a factor of two to the change in count. Combining the fifteen pairs gives
+\[
+ \dot x_i=1+6x_i-5x_i^2-7x_i x_{i+3}
+                     +2x_{i-1}^2+2x_{i+1}^2 .
+\]
+
+\topic{The cancellation.}
+Consider the affine plane
+\[
+ x=(1+u,1+v,1+v-u,1-u,1-v,1+u-v).
+\]
+For adjacent offsets $a=x_i-1,\ b=x_{i+1}-1$ one has $x_{i-1}=1+a-b$ and $x_{i+3}=1-a$. The change $(a,b)\mapsto(b,b-a)$ preserves $a^2-ab+b^2$. Substituting gives
+\[
+ \begin{aligned}
+ \dot x_i
+ &=1+6(1+a)-5(1+a)^2-7(1-a^2)+2(1+a-b)^2+2(1+b)^2\\
+ &=4(a^2-ab+b^2)-1=4(u^2-uv+v^2)-1 .
+ \end{aligned}
+\]
+The entire ellipse $4(u^2-uv+v^2)=1$ is stationary. Since $3u^2+(u-2v)^2=1$ on this ellipse, the absolute value of the first offset is at most $1/\sqrt3$. Cyclic permutation gives the same bound for all six. Thus every concentration is strictly positive.
+
+\topic{Rational parametrization.}
+For any $t\in\RR$ set
+\[
+ u=\frac{t^2-1}{2(t^2-t+1)},\qquad
+ v=\frac{t^2-2t}{2(t^2-t+1)} .
+\]
+The denominator is positive. Direct substitution gives the ellipse identity and $v=t(u-1/2)$. When $u\ne1/2$ the ratio $v/(u-1/2)$ recovers $t$. When $u=1/2$ the first formula forces $t=2$. Hence the parametrization is injective. The file \code{answer.json} lists all thirty directed arrows and the corresponding six rational functions.
+\page{3\quad Why degree one cannot work}
+
+\topic{Cancellation cannot hide a higher degree.}
+Consider a finite weakly reversible network with positive rate constants. Discard isolated vertices, and suppose at least one arrow remains. Let $m$ be the largest molecularity $|a|=\sum_i a_i$ of any complex. Choose a linear functional $L$ close enough to the coordinate sum that its maximum over complexes is attained uniquely, at a complex $a$ of molecularity $m$. This is possible by a generic small perturbation on a finite set.
+
+The complex $a$ has an outgoing arrow, since every arrow lies on a directed cycle. The coefficient of $x^a$ in the vector field is
+\[
+ c_a=\sum_{a\to b} k_{ab}(b-a).
+\]
+All summands have strictly negative image under $L$, so $c_a\ne0$. Therefore the degree after cancellation is exactly $m$.
+
+\topic{Uniqueness in a class.}
+If the degree is at most one, all active complexes are among $\varnothing,X_1,\dots,X_n$. Assign activity $1$ to the empty complex and $x_i$ to $X_i$. At equilibrium the weighted incoming and outgoing activities balance at each $X_i$. They also balance at $\varnothing$ if present, since the net balances over all vertices sum to zero.
+
+Let $x,y$ be two positive equilibria in the same class. Write $r_a=x^a/y^a$ at each active complex. Multiplying the balance for $y$ at $a$ by $r_a$ and subtracting it from the balance for $x$ gives
+\[
+ 0=\sum_{b\to a} k_{ba}y^b(r_b-r_a).
+\]
+Take $a$ maximizing $r_a$ in a connected component of the underlying undirected graph. All incoming neighbors have the same ratio. Every component is strongly connected by weak reversibility, so the ratio is constant throughout that component.
+
+If the component contains the empty complex, its ratio is $1$. Otherwise the total concentration of its species is fixed within a class, since every reaction vector preserves that total. Positivity again forces the common ratio to be $1$. Unused species are fixed in their class. Thus $x=y$, including when the network has no arrows. Degree two is minimal. \hfill$\square$
+
+\topic{Relation to earlier examples.}
+Boros, Craciun and Yu [1] asked for the minimum degree after giving a degree-four example. Kriebel [2] subsequently gave a three-species reversible cubic family with a positive ellipse. That earlier result already meets the degree-at-most-three existence target. The two quadratic constructions here answer the minimum-degree question. We make no priority claim and do not minimize the number of species, complexes, reactions or the deficiency.
+
+\smallskip\hrule\medskip
+{\small
+[1] B. Boros, G. Craciun and P. Y. Yu. \emph{Weakly reversible mass-action systems with infinitely many positive steady states}. SIAM J. Appl. Math. 80 (2020), 1936--1946. \href{https://arxiv.org/abs/1912.10302}{arXiv:1912.10302}, Example 4.3 and \S5.
+
+[2] A. Kriebel. \emph{A four-parameter family of reversible three-species mass-action continua without a common factor}. \href{https://doi.org/10.5281/zenodo.21753997}{Zenodo 21753997}, version 2 (2026), \S\S2--3 and 9.
+
+\href{https://lefttosolve.com/chemistry/p/infinite-steady-states-degree-three}{Left to Solve problem} \quad$\cdot$\quad
+\href{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/equilibria}{Both reaction lists, integer checker and Lean proof of the six-species example}.\par}
+\end{document}

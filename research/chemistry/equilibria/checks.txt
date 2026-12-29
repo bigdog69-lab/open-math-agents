@@ -1,0 +1,21 @@
+Python 3.12.14
+
+python3 check.py
+answer.json 30 directed reactions, all reversed, maximum degree <= 2, rank 6
+Six positive rational functions for every real parameter.
+Nonconstant. All 30 coefficients of the cleared velocities vanish.
+four.json 20 directed reactions, all reversed, maximum degree <= 2, rank 4
+Four equations have the stated pair-product and total-sum form.
+Both positive-root discriminants stay strictly positive on (7/2, 9/2).
+
+Lean check of Continuum.lean and Audit.lean
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'QuadraticContinuum.positive_rates' depends on axioms: [propext]
+'QuadraticContinuum.distinct_complexes' depends on axioms: [propext]
+'QuadraticContinuum.full_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticContinuum.on_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticContinuum.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticContinuum.velocity_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticContinuum.injective_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticContinuum.infinitely_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuadraticContinuum.infinitely_many : ∃ p, (∀ (i : Species), 0 < p i) ∧ (steadyInClass p).Infinite
