@@ -1,0 +1,131 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype}
+\usepackage[hmargin=.96in,top=.9in,bottom=.88in,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{193549}
+\definecolor{accent}{HTML}{087261}
+\definecolor{light}{HTML}{D9EFE9}
+\definecolor{link}{HTML}{125D99}
+\definecolor{rust}{HTML}{AB4D13}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=ink,
+pdftitle={Disjoint alternating hexagons need not determine a matching},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Disjoint alternating hexagons need not determine a matching}
+\rhead{\small\color{ink}Chemical graph theory}
+\lfoot{\footnotesize\color{ink}Research note \quad|\quad 29 December 2026}
+\rfoot{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\linespread{1.045}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\newcommand{\page}[1]{\clearpage{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\bfseries\color{accent}#1}\enspace}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\ax}[2]{(#1,#2)}
+\newcommand{\core}{D}
+\begin{document}
+\thispagestyle{first}
+{\small\sffamily\bfseries\color{accent}CHEMICAL GRAPH THEORY \enspace / \enspace COUNTEREXAMPLE\par}
+\smallskip
+{\fontsize{22}{25}\selectfont\bfseries\color{ink}Disjoint alternating hexagons need not\\[2pt]determine a matching\par}
+{\small\color{ink}\texttt{@bigdog69-lab} with OpenAI Codex (GPT-6) \quad$\cdot$\quad Proposed solution for review\par}
+
+\topic{The question.}
+In a hexagonal system $H$, a perfect matching $M$ makes a hexagon \emph{alternating} when three of its sides belong to $M$. A set $P$ of hexagons is alternating if a single matching makes them all alternating. Suppose $P$ is maximal by inclusion among such sets. For a matching realizing $P$, choose as many pairwise disjoint alternating hexagons as possible. Must deleting their vertices from $H$ leave a unique perfect matching or the empty graph?
+
+\topic{Theorem.}
+The answer to Conjecture 4.1 of Klav\v zar, Salem and Taranenko [1] is \textbf{no}. In the example below both the matching realizing $P$ and the maximum disjoint choice $S$ are unique. The remaining graph is a cycle of length 30. More generally, for each $n\ge1$ a system of $24n-5$ hexagons has the same uniqueness properties and exactly $2^n$ remaining matchings.
+
+\begin{center}
+\includegraphics[width=.994\linewidth]{sextets.pdf}
+\end{center}
+{\small\color{ink}\textbf{Figure 1.} A. Thick edges form $M$. The seven lettered faces are alternating. A numeral gives the number of matched sides on an unlettered face. B. Removing the vertices of the five green faces leaves the cycle shown in solid blue and dashed orange. Each color alone is a perfect matching. Faint edges are guides.\par}
+
+\topic{Why the choice is forced.}
+Write $P=\{A,U,V,W,B,L,R\}$. Two faces meet precisely when they share an edge. Within $P$, $A$ meets $U,V,W$, and $B$ meets $L,R$. These are all the adjacencies. Thus the unique largest disjoint choice is $S=\{U,V,W,L,R\}$. The remaining issue is maximality of $P$ even when one may change the matching.
+\page{A construction that can be checked by hand}
+
+\topic{Coordinates.}
+Use axial coordinates $(i,j)$ for centers at $(\sqrt3(i+j/2),3j/2)$ in the unit honeycomb. Number the sides $0,\ldots,5$ by the differences to their neighboring centers in the order
+\[
+ (1,0),\ (0,1),\ (-1,1),\ (-1,0),\ (0,-1),\ (1,-1).
+\]
+Take $A=(0,0)$, $U=(0,1)$, $V=(-1,0)$, $W=(1,-1)$. Let $D$ consist of these four hexagons and all their neighbors. Add three more hexagons
+\[
+ B=(-1,-2),\qquad L=(-2,-2),\qquad R=(0,-3).
+\]
+$B$ meets $D$ along just its side 1, the edge $e$ in Figure 1. $L,R$ each meet only $B$.
+
+\topic{The boundary of $D$.}
+The four central hexagons have 18 vertices and 21 edges. Their twelve neighbors form a ring around them. To check the count, the table lists one third of this ring in order. Rotating twice more by $120^\circ$, using $(i,j)\mapsto(-i-j,i)$, completes it. The outer sides concatenate into a simple 30-cycle $C$.
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+Face & $(-1,-1)$ & $(0,-1)$ & $(1,-2)$ & $(2,-2)$\\
+\midrule
+Sides on $C$ & 3 & 1 & 3 & 3\\
+Matched on $C$ & 1 & 1 & 1 & 2\\
+Matched in total & 2 & 1 & 2 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The twelve edges between successive neighbors join the central vertices to $C$. Hence $D$ has 48 vertices and 63 edges, with no chord of $C$. Each added cell contributes four vertices and five edges. The full graph has 60 vertices and 78 edges. Its hexagons are edge-connected, so their union graph is 2-connected by gluing cycles along edges. Euler's formula gives exactly 19 bounded faces, excluding any hole.
+
+\topic{The matching.}
+Use the odd sides of $A,B$ and the even sides of $U,V,W,L,R$. These prescriptions agree at shared vertices. Complete the matching around $C$ in the phase containing $e$ (already selected by $B$). This gives the last two rows of the table. The $120^\circ$ rotation shifts $C$ by ten edges, preserving the phase. Thus precisely the seven lettered hexagons alternate.
+
+\topic{Maximality.}
+When two adjacent hexagons alternate, their common edge must be matched. Each shared vertex must be paired within both hexagons. This forces the phase on both. Every member of $P$ has such a neighbor, so all its incident matches are forced. The vertices of $U,V,W$ exhaust the central 18 vertices, and $L,R$ cover all vertices added outside $D$. Thus $H-S=C$. Deleting $P$ removes also the endpoints of $e$, leaving a path on 28 vertices. Its perfect matching is unique by peeling off endpoints. Therefore only $M$ realizes $P$, proving maximality. \hfill$\square$
+\page{An infinite family with a unique maximum choice}
+
+Translate the 19-cell example by $i(6,-3)$ for $0\le i<n$, indexing the faces accordingly. Between copies $i$ and $i+1$, add the following five hexagons in order, with the same translation $i(6,-3)$:
+\[
+ (0,-4),\quad (1,-5),\quad (2,-5),\quad (3,-6),\quad (4,-6).
+\]
+By the six neighbor differences, this path meets the copies only at $R_i$ and $L_{i+1}$, respectively. There are no further contacts. In particular each copy together with its outgoing path has first coordinates between $6i-2$ and $6i+4$. Only consecutive groups need checking. Each join glues along a single edge and introduces no hole. This gives $19n+5(n-1)=24n-5$ hexagons.
+
+\begin{center}
+\includegraphics[width=.85\linewidth]{chain.pdf}
+\end{center}
+{\small\color{ink}\textbf{Figure 2.} Two copies and one five-cell connection, rotated for display. The 12 green faces form the unique maximum disjoint selection. Deleting them leaves two 30-cycles and three isolated edges.\par}
+
+Keep each matching and take odd sides on cells 1, 3, 5 and even sides on 2, 4. Shared edges are matched, so all five new hexagons alternate. No old face changes status. The enlarged $P$ still has no isolated member. Deleting it leaves $n$ paths on 28 vertices. The same forced-edge argument proves uniqueness and maximality.
+
+The adjacency graph on $P$ consists of $n$ three-leaf stars and a path on $3n+5(n-1)=8n-5$ vertices. The unique maximum independent set takes every star leaf and alternate path vertices starting at its endpoint. Indeed, fitting $4n-2$ independent vertices into the path leaves exactly the required one gap between each consecutive pair. Thus $|S|=7n-2$. In each connection the selected neighbors of cells 1, 3 and 5 leave just one edge in each of these cells. The entire remainder consists of $n$ disjoint 30-cycles and $3(n-1)$ isolated edges. It has exactly $2^n$ perfect matchings. \hfill$\square$
+\page{A smaller example and further checks}
+
+\topic{Eighteen hexagons suffice.}
+Omit $R$ from Figure 1 and retain the matching on the remaining vertices. The edge shared by $B$ and $R$ is retained. The alternating faces are $A,U,V,W,B,L$. Again, the path left after their deletion forces the rest of the matching. The maximum disjoint size is four, with the choice of either $B$ or $L$ in addition to $U,V,W$. Choose $L$. The remainder is $C$ with a two-edge tail. The end edge is forced and both phases on $C$ survive. This smaller example suffices for the original quantifiers. We make no minimality claim.
+
+\topic{No fixed edges.}
+All the systems above are normal in the terminology of [1]. To see this directly, every edge lying on a member of $P$ or on one of the cycles $C$ can change status by flipping that alternating cycle. This includes every edge of the added hexagons.
+
+In each $D$ it remains to treat the twelve edges from the central four faces to $C$. The central four have an 18-cycle as their outer boundary, containing all 18 of their vertices. The twelve connecting edges have distinct ends on that boundary. The honeycomb is bipartite, with only nine vertices of either color on the 18-cycle. For any one connecting edge, choose a second whose inner end has the opposite color. The outer ends on $C$ then also have opposite colors. Match these two edges. The vertices left on each cycle split into even paths, each matchable. Retain $M$ outside $D$, where all vertices are paired among themselves. This uses the prescribed edge, which was absent from $M$.
+
+\topic{Independent checks.}
+The following figures come from enumerating perfect matchings by choosing a free vertex and branching over all its free neighbors.
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Hexagons & 18 & 19\\
+\midrule
+Vertices & 56 & 60\\
+Perfect matchings & 1,555 & 2,725\\
+Matchings realizing $P$ & 1 & 1\\
+Maximum disjoint selections for $M$ & 2 & 1\\
+Matchings after the indicated selection & 2 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the 19-cell case, \code{Sextets.lean} proves maximality against arbitrary perfect matchings, uniqueness of the five-face choice and existence of two distinct residual matchings. The embedding and the general family argument are given in this note. No enumeration is needed for the proof.
+
+\smallskip\hrule\medskip
+{\small
+[1] S. Klav\v zar, K. Salem and A. Taranenko. \emph{Maximum cardinality resonant sets and maximal alternating sets of hexagonal systems}. \href{https://doi.org/10.1016/j.camwa.2009.06.011}{Computers \& Mathematics with Applications 59 (2010), 506--513}. \href{https://users.fmf.uni-lj.si/klavzar/preprints/conjecture10.pdf}{Preprint}, Conjecture 4.1.\par
+\href{https://lefttosolve.com/chemistry/p/alternating-hexagons-maximum-resonant-subset-canonical}{Left to Solve question} \quad$\cdot$\quad
+\href{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/sextets}{Coordinates, bond lists, verifiers and Lean proof}.\par}
+\end{document}

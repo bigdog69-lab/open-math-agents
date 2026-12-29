@@ -1,0 +1,50 @@
+Python 3.12.14
+All three JSON files reproduced exactly.
+python3 verify.py answer.json small.json pair.json family100.json
+answer.json 19 hexagons, 60 vertices, 78 edges
+All 30 pairs forced by the 7 alternating faces.
+Maximum disjoint size 5 with 1 optimal selection(s).
+Remaining perfect matchings 2
+PASS
+small.json 18 hexagons, 56 vertices, 73 edges
+All 28 pairs forced by the 6 alternating faces.
+Maximum disjoint size 4 with 2 optimal selection(s).
+Remaining perfect matchings 2
+PASS
+pair.json 43 hexagons, 138 vertices, 180 edges
+All 69 pairs forced by the 19 alternating faces.
+Maximum disjoint size 12 with 1 optimal selection(s).
+Remaining perfect matchings 4
+PASS
+family100.json 2395 hexagons, 7782 vertices, 10176 edges
+All 3891 pairs forced by the 1195 alternating faces.
+Maximum disjoint size 698 with 1 optimal selection(s).
+Remaining perfect matchings 1267650600228229401496703205376
+PASS
+python3 exhaust.py
+No fixed edges.
+answer.json 2725 perfect matchings, 1 preserves P, 1 optimal selection(s), 2 residual matchings.
+PASS
+No fixed edges.
+small.json 1555 perfect matchings, 1 preserves P, 2 optimal selection(s), 2 residual matchings.
+PASS
+Both diagrams reproduced exactly.
+All four pages recompiled and checked.
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+lean -s 65536 -o Sextets.olean Sextets.lean
+LEAN_PATH=. lean -s 65536 Audit.lean
+FixedSextets.counterexample :
+  H.length = 19 ∧
+    H.Nodup ∧
+      Perfect V M ∧
+        List.filter (alt M) H = P ∧
+          (∀ (m : Point → Point), Perfect V m → respects m → ∀ (f : Point), f ∈ H → alt m f = true → f ∈ P) ∧
+            S.Sublist P ∧
+              (List.flatMap corners S).Nodup ∧
+                S.length = 5 ∧
+                  (∀ (T : List Point), T.Sublist P → (List.flatMap corners T).Nodup → T.length < 5 ∨ T = S) ∧
+                    Perfect after M ∧ Perfect after N ∧ witness ∈ after ∧ M witness ≠ N witness
+'FixedSextets.prescribed_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedSextets.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedSextets.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedSextets.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
