@@ -55,28 +55,28 @@ Write \(U\) for the region covered and \(B_R\) for the open Euclidean ball of ra
 \bnd{\textbf{Theorem 1.}\enspace Every such packing satisfies
 \[
  \limsup_{R\to\infty}\frac{\vol(U\cap B_R)}{\vol B_R}
- \ \le\ \frac{162289861475580}{171000000000023}
- \ <\ 0.949063518.
+ \ \le\ \frac{486582793934310}{513000000007541}
+ \ <\ 0.948504472.
 \]
 The bound is uniform in the centre of the ball. No periodicity is required.}
 
 \begin{center}
 \begin{tikzpicture}[x=.86cm,y=1cm,font=\small]
 \draw[off,line width=7pt] (0,0) -- (13,0);
-\draw[accent,line width=7pt] (0,0) -- (7.079,0);
-\foreach \j/\c in {0/ink,7.079/accent,13/rust}{
+\draw[accent,line width=7pt] (0,0) -- (4.744,0);
+\foreach \j/\c in {0/ink,4.744/accent,13/rust}{
  \draw[\c,thick] (\j,-.18)--(\j,.18);
 }
 \node[anchor=west,ink] at (-.17,.48){\(18/19\)};
-\node[anchor=west,ink] at (-.17,-.5){Lattice example};
-\node[anchor=east,accent] at (7.28,.48){\(0.949063518\)};
-\node[anchor=east,accent] at (7.28,-.5){Theorem 1};
+\node[anchor=west,ink] at (-.17,-.5){Lattice};
+\node[anchor=center,accent] at (4.744,.48){\(0.948504472\)};
+\node[anchor=center,accent] at (4.744,-.5){Theorem 1};
 \node[anchor=east,rust] at (13.24,.48){\(0.950481232\)};
 \node[anchor=east,rust] at (13.24,-.5){Houlberg};
 \end{tikzpicture}
 \end{center}
 
-This removes more than \(45.54\%\) of the interval between Minkowski's lattice example and the bound in Houlberg's December 2026 formalization. The conjectured optimum is \(18/19\). The unrestricted question allowing different orientations also remains open.
+This removes more than \(63.50\%\) of the interval between Minkowski's lattice example and the bound in Houlberg's December 2026 formalization. The conjectured optimum is \(18/19\). The unrestricted question allowing different orientations also remains open.
 
 \topic{Two routes.}Theorem 1 is computer-assisted. It follows from a compactly supported cubic spline with integer weights. Two exact programs check the same data using different polynomial constructions. The approach uses the linear programming bound of Cohn and Elkies and follows Shuo Zhang's use of splines for a different body, the cuboctahedron. We supply new coefficients for the regular octahedron.
 
@@ -91,7 +91,7 @@ Fix \(a=9\) by scaling. Let \(I\) be the indicator of \([-1/2,1/2]\) and \(B=I*I
   0 & u\ge2 .
  \end{cases}
 \]
-In \code{coefficients.txt} each row \(i,j,k,c\) specifies the common integer \(c_v=c\) for all signed permutations of \((i,j,k)\). Unlisted values are zero. There are 1,838 rows with \(24\ge i\ge j\ge k\ge0\) and \(i+j+k\le40\). Define
+In \code{coefficients.txt} each row \(i,j,k,c\) specifies the common integer \(c_v=c\) for all signed permutations of \((i,j,k)\). Unlisted values are zero. There are 2,857 rows with \(28\ge i\ge j\ge k\ge0\) and \(i+j+k\le47\). Define
 \[
  f(t)=\sum_{v\in\Z^3}c_v\prod_{\ell=1}^3 B(t_\ell-v_\ell),
  \qquad M(\xi)=\sum_{v\in\Z^3}c_v e^{2\pi\mathrm{i}v\cdot\xi}.
@@ -122,19 +122,19 @@ Thus the bilinear form with kernel \(f(x-y)\) obeys Cauchy--Schwarz, by applying
 \page{2 \quad Passing to arbitrary packings}
 Let \(J=\int_{\R^3}f\). The integral of \(B\) is one, and at integers \(6B\) takes the values \(1,4,1\) at \(-1,0,1\). Consequently the sums in the table give
 \[
- J=\sum_v c_v=1026000000000138,\qquad
- 216 f(0)=216386481967440 .
+ J=\sum_v c_v=1026000000015082,\qquad
+ 216 f(0)=216259019526360 .
 \]
 Each centre pair is at \(\ell^1\) distance at least 18. Otherwise the midpoint belongs to both interiors. Hence a bounded ball contains finitely many centres, by equivalence of norms and compactness of the closed ball.
 
 \topic{A finite window.}Only centres in \(\overline{B}_{R+9}\) can contribute to the covered volume in \(B_R\). Let \(\sigma\) be the counting measure on these \(N\) centres.
-By (B) its kernel energy is at most \(Nf(0)\). Since \(f\) vanishes outside \([-26,26]^3\subset B_{46}\), its integral against Lebesgue measure \(\lambda\) restricted to \(B_{R+55}\), viewed from any of these centres, is \(J\).
+By (B) its kernel energy is at most \(Nf(0)\). Since \(f\) vanishes outside \([-30,30]^3\subset B_{52}\), its integral against Lebesgue measure \(\lambda\) restricted to \(B_{R+61}\), viewed from any of these centres, is \(J\).
 The mixed energy is therefore \(NJ\).
 
 For any point of \(B_{R+9}\) the same integral is \(J\), and on the remaining shell it is bounded above by \(\|f\|_{L^1}\). This gives
 \[
  \iint f(x-y)\,\dd\lambda(x)\,\dd\lambda(y)
- \ \le\ J\vol B_{R+9}+\|f\|_{L^1}\big(\vol B_{R+55}-\vol B_{R+9}\big).
+ \ \le\ J\vol B_{R+9}+\|f\|_{L^1}\big(\vol B_{R+61}-\vol B_{R+9}\big).
 \]
 Cauchy--Schwarz bounds \((NJ)^2\) by \(Nf(0)\) times the right hand side.
 Divide by \(NJ^2\vol B_R\) when \(N>0\). The resulting estimate for \(N/\vol B_R\) also holds for \(N=0\). As \(R\) tends to infinity, the shell term divided by \(\vol B_R\) vanishes. Thus
@@ -151,7 +151,7 @@ Every copy has volume \(4\cdot 9^3/3=972\). Multiplying by 972 yields the fracti
 \topic{Common principle.}On a unit interval the Bernstein polynomials
 \(\binom{d}{i}u^i(1-u)^{d-i}\) are nonnegative and sum to one. The same holds for products on a cube or multinomial analogues on a simplex. Nonnegative coefficients certify nonnegativity. Midpoint subdivision uses only averages, by the binomial theorem. In particular, moving vertex \(i\) half way to \(j\) replaces a simplex control of multi-index \(r\) by the average of controls \(r-k e_i+k e_j\) with weights \(2^{-r_i}\binom{r_i}{k}\). Starting with integer lower bounds and rounding every average downward preserves a lower bound for every new coefficient. Each successful check terminates with a finite cover.
 
-\topic{Frequency.}Put \(X_i=\cos(2\pi\xi_i)\). For every distinct ordering of the unsigned triple \(p\), its contribution to \(M\) is \(c_p\prod_j (2-\mathbf1_{p_j=0})T_{p_j}(X_j)\), with \(T_q\) the Chebyshev polynomial. The degree in each variable is at most \(d=24\). With \(X=2u-1\), the coefficient of index \(i\) for \(T_q(X)\) in degree \(d\) is
+\topic{Frequency.}Put \(X_i=\cos(2\pi\xi_i)\). For every distinct ordering of the unsigned triple \(p\), its contribution to \(M\) is \(c_p\prod_j (2-\mathbf1_{p_j=0})T_{p_j}(X_j)\), with \(T_q\) the Chebyshev polynomial. The degree in each variable is at most \(d=28\). With \(X=2u-1\), the coefficient of index \(i\) for \(T_q(X)\) in degree \(d\) is
 \[
  \binom di^{-1}\sum_{k=0}^{\min(i,q)}
        (-1)^{q-k}\binom{2q}{2k}\binom{d-q}{i-k}.
@@ -159,7 +159,7 @@ Every copy has volume \(4\cdot 9^3/3=972\). Multiplying by 972 yields the fracti
 This follows by taking the real part of \((\sqrt u+\mathrm{i}\sqrt{1-u})^{2q}\) and multiplying by \((u+(1-u))^{d-q}\).
 The Python program uses this formula and orders the three cosine variables by symmetry. The C++ program uses the recurrence for \(T_q\), converts from powers, and checks the whole cube.
 
-\topic{Physical space.}Use sign changes and permutations to take coordinates nonnegative and integer cell origins \(i\ge j\ge k\). Only origins up to 25 are needed. The polynomial on each cell has degree \(\le 3\) per variable. Set \(n=18-i-j-k\). In local coordinates \(u,v,w\in[0,1]\) we need \(-f\ge0\) on \(u+v+w\ge n\). For \(n\le0\) this is the entire cube. For \(n\ge3\) the interior is irrelevant. Continuity from neighbouring cells covers the remaining corners.
+\topic{Physical space.}Use sign changes and permutations to take coordinates nonnegative and integer cell origins \(i\ge j\ge k\). Only origins up to 29 are needed. The polynomial on each cell has degree \(\le 3\) per variable. Set \(n=18-i-j-k\). In local coordinates \(u,v,w\in[0,1]\) we need \(-f\ge0\) on \(u+v+w\ge n\). For \(n\le0\) this is the entire cube. For \(n\ge3\) the interior is irrelevant. Continuity from neighbouring cells covers the remaining corners.
 When \(n=2\) the region is the tetrahedron at \((1,1,1)\) cut off by the plane of sum two. For \(n=1\) add the octahedron between the two cutting planes. Python divides it along one diagonal into four tetrahedra and checks barycentric polynomials of degree nine.
 
 C++ instead ranks the fractional parts of \(u,u+v,u+v+w\). For each order parametrize the sorted values by \((abc,ab,a)\) with \(a,b,c\in[0,1]\). Take successive differences, adding one at each descent. The sum is the last fractional part plus the number of descents. Thus retain orders with at least \(n\) descents, taking closures. This covers the required region by continuity. The resulting polynomials have degree at most nine in each variable. Exact rational interpolation at ten nodes per variable therefore suffices before subdivision.
@@ -231,11 +231,11 @@ python3 verify.py coefficients.txt
 g++ -std=c++20 -O3 independent.cpp -lgmpxx -lgmp -o independent
 ./independent coefficients.txt
 \end{verbatim}
-Both programs should print the fraction on page 1. The Python program reports 67,067 frequency boxes. The C++ program reports 352,863. The latter covers all orderings and bisects one dimension at a time. Both check 3,102 spatial cells up to symmetry. Full output is in \code{checks.txt}.
+Both programs should print the fraction on page 1. The Python program reports 67,703 frequency boxes. The C++ program reports 345,005. The latter covers all orderings and bisects one dimension at a time. Both check 4,786 spatial cells up to symmetry. Full output is in \code{checks.txt}.
 
 \topic{Arithmetic.}The Python program uses arbitrary precision for the initial frequency conversion. The certificate weights have absolute value below \(2^{41}\). Multiplying the spatial spline by 216 gives integer tensor controls of magnitude below \(216\cdot2^{41}\). The positive change to simplex controls before division has row sum at most \(9!/(3!2!2!2!)=7560\). Even this product fits in signed 64 bits. Subdivision uses sums of two controls in the cube, and weights of total at most 512 on a simplex. The C++ program uses arbitrary precision for the initial transformations and explicitly bounds the inputs to integer bisection. Keep assertions enabled.\par\smallskip
 The weight table has SHA-256 digest\par
-{\scriptsize\ttfamily 5d5ac4f9dc1a4d09c45f5218d32ec13a207b357144a4e2acc7550cc57690d354}\par
+{\scriptsize\ttfamily d38b255e0346be016fada19f7aeb585cb0c7a057bdad42862a294fa608a649e7}\par
 
 \topic{The Lean files.}The checked \code{Reduction.lean} proves sufficiency of the two finite cases for the precise ball-limsup definition of the
 \sref{https://lefttosolve.com/chemistry/p/regular-octahedra-densest-packing-18-19}{Left to Solve question}. The checked \code{Layers.lean} proves the first case for integer codes by summing endpoint inequalities. The original statement was formalized by @nlhoahiep. The translative subproblem is due to @derek1403. Neither file takes the numerical bound as a premise.
