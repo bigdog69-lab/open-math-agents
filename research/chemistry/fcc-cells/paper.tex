@@ -1,0 +1,357 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype,tikz}
+\usepackage[hmargin=.93in,top=.88in,bottom=.89in,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153347}
+\definecolor{accent}{HTML}{086B63}
+\definecolor{light}{HTML}{D9EFE9}
+\definecolor{link}{HTML}{155C93}
+\definecolor{rust}{HTML}{AD440D}
+\definecolor{off}{HTML}{E8EDEF}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=ink,
+pdftitle={Perimeter bounds for FCC cells},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Perimeter bounds for FCC cells}
+\rhead{\small\color{ink}Spheres and lattice tilings}
+\lfoot{\footnotesize\color{ink}Research note \quad|\quad 29 December 2026}
+\rfoot{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\linespread{1.005}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\newcommand{\page}[1]{\clearpage{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\bfseries\color{accent}#1}\enspace}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\qed}{\hfill$\square$}
+\newcommand{\bnd}[1]{\par\medskip\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{4pt}\hspace{6pt}\begin{minipage}{.964\linewidth}#1\end{minipage}\par\vspace{5pt}}}\par\medskip}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\HHH}{\mathsf H}
+\newcommand{\Per}{\operatorname{Per}}
+\newcommand{\sqroot}{\operatorname{sqrt}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\fc}{\mathrm{FCC}}
+\newcommand{\pc}{q(\fc)}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\len}[1]{\left\lVert#1\right\rVert}
+\newcommand{\sm}[1]{{\small #1}}
+\newcommand{\vol}{\operatorname{vol}}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+{\small\sffamily\bfseries\color{accent}GEOMETRIC ANALYSIS \quad / \quad LATTICE FOAMS}
+\par\medskip
+{\fontsize{24}{27}\selectfont\bfseries\color{ink}Perimeter bounds for FCC cells\\[2pt]around touching unit spheres\par}
+{\small\color{ink}\texttt{@bigdog69-lab} with OpenAI Codex (GPT-6)\quad $\cdot$\quad 29 December 2026\par}\par\medskip
+Fix a lattice $\Lambda\subset\R^3$ of shortest length two. Write $q(\Lambda)$ for the infimum of De Giorgi perimeter among its measurable fundamental domains containing a unit ball, up to null sets. Each cell counts its whole boundary. Cesaroni and Novaga ask whether $q(\Lambda)\ge\pc$ always holds [1].
+
+\bnd{\textbf{An explicit nonconvex competitor.} A polyhedral FCC cell gives
+\[
+               \pc < 16.95835647 .
+\]
+Thus any lattice beating FCC must have covolume $V$ in the strict interval
+\[
+                 4\sqrt2<V<6.566735.
+\]
+It has an ordered basis of lengths $2\le b\le c<2.219648$, with first length exactly two. The comparison inside this interval remains open.}
+
+\begin{center}
+\begin{tikzpicture}[scale=4.45,line cap=round,line join=round]
+\begin{scope}
+  \clip (-.5,-.5) rectangle (.5,.5);
+  \fill[light] (-.5,-.5) rectangle (0,.5);
+  \fill[blue!12] (0,-.5) rectangle (.5,.5);
+  \foreach \d in {1,-1}{
+    \begin{scope}[yscale=\d]
+      \foreach \e in {1,-1}{
+        \begin{scope}[xscale=\e]
+          \fill[orange!18] (0,.5) -- (0,0) -- (.5,.5) -- cycle;
+        \end{scope}
+      }
+    \end{scope}
+  }
+  \foreach \u/\v in {1/0,-1/0,0/1,0/-1}{
+    \filldraw[fill=white,fill opacity=.78,draw=gray!70,line width=.42pt] (\u,\v) circle[radius=.707106781];
+  }
+  \foreach \d in {1,-1}{
+    \foreach \e in {1,-1}{
+      \begin{scope}[xscale=\e,yscale=\d]
+        \draw[ink,line width=1.06pt] (0,0) -- (.5,.5);
+      \end{scope}
+    }
+  }
+  
+\end{scope}
+\draw[ink!65] (-.5,-.5) rectangle (.5,.5);
+\foreach \x/\y/\lab in {-.395/0/{-x},.395/0/{+x},0/.40/{+y},0/-.40/{-y}}
+  \node[font=\footnotesize,text=ink] at (\x,\y) {$\lab$};
+\node[font=\small\bfseries,text=ink] at (0,-.59) {Rhombic cell};
+\end{tikzpicture}\hspace{.9cm}\begin{tikzpicture}[scale=4.45,line cap=round,line join=round]
+\begin{scope}
+  \clip (-.5,-.5) rectangle (.5,.5);
+  \fill[light] (-.5,-.5) rectangle (0,.5);
+  \fill[blue!12] (0,-.5) rectangle (.5,.5);
+  \foreach \d in {1,-1}{
+    \begin{scope}[yscale=\d]
+      \foreach \e in {1,-1}{
+        \begin{scope}[xscale=\e]
+          \fill[orange!18] (0,.5) -- (0,0.0983972) -- (0.0095941,0.1040132) -- (0.0195695,0.1100237) -- (0.0299167,0.1164368) -- (0.0406246,0.1232598) -- (0.0516861,0.1304989) -- (0.0630969,0.1381594) -- (0.0748558,0.1462459) -- (0.086963,0.1547624) -- (0.0994206,0.1637121) -- (0.1122312,0.1730977) -- (0.1253984,0.1829218) -- (0.1389261,0.1931867) -- (0.1528191,0.2038945) -- (0.1670824,0.2150477) -- (0.181722,0.2266489) -- (0.1967444,0.2387013) -- (0.2121574,0.2512086) -- (0.2279697,0.2641753) -- (0.2441917,0.2776072) -- (0.2608354,0.2915108) -- (0.2779145,0.3058945) -- (0.2954455,0.3207679) -- (0.3134475,0.3361424) -- (0.331943,0.3520312) -- (0.3509592,0.3684498) -- (0.3705293,0.3854156) -- (0.390697,0.4029486) -- (0.4115264,0.4210712) -- (0.433143,0.4398085) -- (0.4558623,0.4591881) -- (0.4783847,0.4792407) -- (0.5,0.5) -- cycle;
+        \end{scope}
+      }
+    \end{scope}
+  }
+  \foreach \u/\v in {1/0,-1/0,0/1,0/-1}{
+    \filldraw[fill=white,fill opacity=.78,draw=gray!70,line width=.42pt] (\u,\v) circle[radius=.707106781];
+  }
+  \foreach \d in {1,-1}{
+    \foreach \e in {1,-1}{
+      \begin{scope}[xscale=\e,yscale=\d]
+        \draw[ink,line width=1.06pt] (0,0.0983972) -- (0.0095941,0.1040132) -- (0.0195695,0.1100237) -- (0.0299167,0.1164368) -- (0.0406246,0.1232598) -- (0.0516861,0.1304989) -- (0.0630969,0.1381594) -- (0.0748558,0.1462459) -- (0.086963,0.1547624) -- (0.0994206,0.1637121) -- (0.1122312,0.1730977) -- (0.1253984,0.1829218) -- (0.1389261,0.1931867) -- (0.1528191,0.2038945) -- (0.1670824,0.2150477) -- (0.181722,0.2266489) -- (0.1967444,0.2387013) -- (0.2121574,0.2512086) -- (0.2279697,0.2641753) -- (0.2441917,0.2776072) -- (0.2608354,0.2915108) -- (0.2779145,0.3058945) -- (0.2954455,0.3207679) -- (0.3134475,0.3361424) -- (0.331943,0.3520312) -- (0.3509592,0.3684498) -- (0.3705293,0.3854156) -- (0.390697,0.4029486) -- (0.4115264,0.4210712) -- (0.433143,0.4398085) -- (0.4558623,0.4591881) -- (0.4783847,0.4792407) -- (0.5,0.5);
+      \end{scope}
+    }
+  }
+  \draw[rust,line width=2pt] (0,-0.0983972) -- (0,0.0983972);
+\end{scope}
+\draw[ink!65] (-.5,-.5) rectangle (.5,.5);
+\foreach \x/\y/\lab in {-.395/0/{-x},.395/0/{+x},0/.40/{+y},0/-.40/{-y}}
+  \node[font=\footnotesize,text=ink] at (\x,\y) {$\lab$};
+\node[font=\small\bfseries,text=ink] at (0,-.59) {Modified cell};
+\end{tikzpicture}
+\end{center}
+{\small\color{ink}Sections through an octahedral void, perpendicular to the $z$ axis. The pale circular caps belong to the protected balls. The red segment cuts a new face shared by the two $x$ cells. The right panel samples the certified mesh.}\par\medskip
+The rhombic dodecahedron has area $12\sqrt2\approx16.970563$. Its failure to minimize perimeter and the idea of replacing the junction go back to the discussion of Plateau's laws and Kelvin's construction in [1, \S5]. Our contribution is a quantitative construction on the original FCC lattice, together with exact checks. Lean verifies a complementary restriction on competitors using the flat cell, sharp isoperimetry and lattice reduction.
+
+
+\page{1\quad A deformation that keeps the unit balls}
+
+Work first at length scale $1/\sqrt2$. The centres are the integer triples of even sum, of covolume two. The protected balls have radius $1/\sqrt2$. Partition space into unit cubes centred at all integer triples. Give each even cube to its own centre. An odd cube has six adjacent even centres. In coordinates $(x,y,z)$ relative to this odd centre put
+\[
+           t=\max(|y|,|z|),\qquad s=\min(|y|,|z|),\qquad H=1/2 .
+\]
+On the triangle $0\le s\le t\le H$ choose a Lipschitz function $F(t,s)$ with
+\[
+        0\le F(t,s)\le t,\quad F(H,s)=H,\quad
+        F(t,s)^2+(1-t)^2+s^2\ge1/2.                         \tag{1}
+\]
+Give $|x|>F(t,s)$ to the $x$ neighbour of the corresponding sign. For $|x|<F(t,s)$ use the signed transverse coordinate of largest magnitude. Ignore ties on interfaces. When $F=0$ the two $x$ neighbours meet directly.
+
+\topic{Why it tiles.} At an outer face the assignment agrees almost everywhere with the adjacent even cube. Translation by the even-sum lattice carries each assignment to the corresponding assignment at the new cube. Thus one bounded cell and all its translates fill space without overlap in volume.
+
+\topic{Why it protects the spheres.} Inside the odd cube only its six neighbours can have a ball present, by coordinate distances. For $F=t$ this is nearest-centre assignment, so every ball is protected. Decreasing $F$ only transfers territory from a transverse cell to an $x$ cell. Every transferred point has squared distance at least $F^2+(1-t)^2+s^2$ to its nearest transverse centre. This proves the assertion by (1). Inside an even cube all other centres are at least $1/\sqrt2$ away.
+
+\topic{Area count.} Let $T$ denote the triangle and $I$ the interface area per odd cube, counting each interface once. For our surfaces the graph area formula gives
+\[
+ I=8\!\int_{T\cap\{F=0\}}\!\!1
+  +16\!\int_{T\cap\{F>0\}}\!\sqrt{1+|\nabla F|^2}
+  +8\sqrt2\int_0^H F(t,t)\,\dd t .                         \tag{2}
+\]
+There are eight transverse sectors. Over the contact region there is one face, elsewhere two. Four vertical walls over the diagonals have height $2F(t,t)$. The seams have area zero. One odd cube occurs per lattice point. Counting the interfaces on both sides and restoring the physical length multiplies $I$ by four. For these piecewise smooth cells De Giorgi perimeter agrees with surface area.
+
+
+\page{2\quad A comparison using just two line segments}
+
+Suppose $F(t,s)=f(t)$, zero on $[0,b]$ and positive afterwards. Conditions (1) require $0\le b\le B=1-1/\sqrt2$ and $f(t)\ge\psi(t)$ on $[B,H]$, where
+\[
+ \psi(t)=\sqrt{1/2-(1-t)^2}.
+\]
+We also require $f(H)=H$ and $f(t)\le t$. Formula (2) becomes
+\[
+ I(f)=4b^2+\int_b^H\left(16t\sqrt{1+f'(t)^2}+8\sqrt2\, f(t)\right)\dd t.       \tag{3}
+\]
+The reference function $f(t)=t$ gives $I=3\sqrt2$.
+
+\topic{A calculation by hand.} Take $b=1/16$. Join the following points by straight lines and put $f(t)=t$ after the last one.
+\[
+                 (1/16,0),\qquad(1/8,3/32),\qquad (7/16,7/16).
+\]
+The slopes are $3/2$ and $11/10$. On the second segment $f^2+(1-t)^2$ decreases to $130/256>1/2$, since $(11/10)f\le(11/10)(7/16)<1-7/16$. On the first segment $t<B$. After the last point, $t^2+(1-t)^2\ge1/2$. Thus (1) holds.
+
+On a segment between $(u,v)$ and $(t,w)$, the two integral terms in (3) contribute
+\[
+        8(t+u)\sqrt{(t-u)^2+(w-v)^2}+4\sqrt2\,(v+w)(t-u).
+\]
+Adding the central square and the unchanged outer part yields
+\bnd{\[
+        4I(f)=\frac{1+3\sqrt{13}+9\sqrt{221}+89\sqrt2}{16}
+                    < 16.96726748 < 12\sqrt2 .
+\]}
+This gives a strict improvement with an elementary radical expression. All centres and sphere contacts stay fixed.
+
+\topic{The remaining freedom.} The best profile depending only on $t$ gives $4I$ just above $16.96311334$. We derive this restricted minimum on the next page. Allowing the interface to depend on $s$ as well gives an explicit competitor of still smaller area, as shown in Section 4.
+
+
+\page{3\quad Optimality in the one-profile class}
+
+Put $r=\sqrt2$, $c=1/r$, $\alpha=\sqrt3/2-c$. For $0<b\le B$ let $L$ be the larger root of $rL(H-L)=\alpha b$. Then $L>0.4>B$. Define
+\[
+ q_b(t)=\begin{cases}c+\alpha b/t & b\le t\le L,\\ r(1-t)& L\le t\le H.\end{cases}
+ \qquad g_b=\frac{q_b}{\sqrt{1-q_b^2}} .
+\]
+The two expressions for $q_b$ agree at $L$. The tangent inequality
+$\sqrt{1+v^2}\ge\sqrt{1-q_b^2}+q_bv$ is sharp at $v=g_b$.
+
+Integrate $16tq_b f'$ by parts in (3). The coefficient $8r-16(tq_b)'$ of $f$ vanishes before $L$ and is nonnegative afterwards. Replace $f$ by its lower obstacle $\psi$ there. Since $\psi'=g_b$ after $L$, the lower bound is
+\begin{align*}
+ D(b)={}&4b^2+16\int_b^L t\sqrt{1-q_b^2}\,\dd t +16Lq_b(L)\psi(L)\\
+       &+\int_L^H \big(16t\sqrt{1+\psi'^2}+8r\psi\big)\,\dd t .
+\end{align*}
+Equality holds if $f'=g_b$ up to $L$ and $f=\psi$ from $L$ on. The pieces match precisely when $E(b)=\psi(L)-\int_b^L g_b(t)\,\dd t=0$.
+
+\topic{Finding the minimum.} Differentiation gives $D'(b)=16\alpha E(b)$. The lower endpoint cancels since $q_b(b)=\sqrt3/2$. The terms containing $L'$ cancel by tangency and $(tq_b)'=c$ on the left. Since $g_b(t)$ on the first piece is a function of $t/b$, we obtain
+\[
+ \frac{\dd}{\dd b}\frac{E(b)}b
+   =\frac{L\psi'(L)-\psi(L)}{b^2}
+   =\frac{H-L}{b^2\psi(L)}>0 .
+\]
+The interval check gives $E(0.07)<0<E(0.09)$. The unique zero $b_*$ minimizes $D$, including the continuous limit $D(0)=3r$ obtained with $q_0=c$. The matching function is admissible. Its slopes are at least one, so $f\le t$. On $[B,L]$, $\alpha b_*\le rt(H-t)$ implies $g_{b_*}\le\psi'$. Integration backwards gives $f\ge\psi$.
+
+\topic{Certified value.} At $b_*\approx0.07873745222$ and $L\approx0.48162918796$,
+\[
+            16.96311334329031070975 < 4D(b_*) < 16.96311334329031070976 .
+\]
+This lower endpoint is valid only in the class specified in Section 2.
+
+
+\page{4\quad The two-variable polyhedral construction}
+
+For the sharper example, set $m=240$ and $n=384$. Use rays $s=(j/m)t$ for $0\le j\le m$. On each ray place vertices at strictly increasing $t_{ij}>0$, $0\le i\le n$, with $t_{nj}=H$. The height $x_{ij}=F(t_{ij},s_{ij})$ is zero on the first arc and positive elsewhere. Take $F=0$ inside the first arc. Connect adjacent arcs by straight segments along the rays. In each quadrilateral split along the diagonal from $(i+1,j)$ to $(i,j+1)$ in index coordinates. Interpolate affinely on each triangle.
+
+The resulting projected wedges fill $T$. Indeed, each segment joining successive rays separates the origin from every segment farther out on those two rays, by testing the endpoints in the corresponding half-plane. Each quadrilateral is convex, since the two radial edges lie on supporting lines as well. The check includes orientation of every projected triangle.
+
+\topic{Sphere clearance.} The values $0\le x\le t$ at vertices and $x=H$ at the outer edge extend by linearity. To prove (1), it suffices that
+\[
+                       t-x\le 2(H-t)^2+s^2,
+\]
+since $t+x\le1$ and $t^2+(1-t)^2=1/2+2(H-t)^2$. In a triangle let $l$ and $a$ be the minima of $H-t$ and $s$. The checker tests the stronger affine estimate
+\[
+                 t-x\le 2l(2(H-t)-l)+a(2s-a)
+\]
+at its three vertices. The difference between the two right sides is a sum of squares. The zero-height polygon lies inside $t<B$ by the checked first-arc bound $b_j<0.11$.
+
+\topic{Area.} Write $b_j=t_{0j}$, $u_i=t_{im}$ and $v_i=x_{im}$. For every lifted triangle $\tau$ let $N_\tau$ be the cross product of two successive edge vectors. Evaluating (2) exactly gives
+\[
+ 4I=\frac{16}m\sum_{j<m} b_jb_{j+1}
+     +32\sum_\tau\len{N_\tau}
+     +16\sqrt2\sum_{i<n}(v_i+v_{i+1})(u_{i+1}-u_i).
+\]
+The rational data are in \code{surface.json}. Integer square roots give
+\[
+       16.9583564675285609 < 4I < 16.9583564675285610.
+\]
+An independent check assembles the faces of a whole cell by symmetry, tests the closest point of each triangle against the ball, and recovers signed volume two before scaling. Section 8 gives the commands.
+
+
+\page{5\quad A short basis for every competitor}
+
+Take a basis $u_0,u_1,u_2$ of the lattice minimizing the sum of its lengths. It exists by finiteness in bounded balls. Reorder and change signs so the squared lengths $A,B,C$ are increasing in the weak sense and the inner products with the first vector are nonnegative. Write
+\[
+ 2\langle u_0,u_1\rangle=A x,\qquad 2\langle u_0,u_2\rangle=A y,\qquad
+ 2\langle u_1,u_2\rangle=B z .
+\]
+Replacing a column by itself plus an integer combination of the other two cannot shorten it. This gives $0\le x,y\le1$, $|z|\le1$, and, from $u_2+u_1-u_0$,
+\[
+                         A(x+y-1)\le B(1+z) .
+\]
+
+\topic{A scalar inequality.} We claim
+$A(x^2+y^2-xyz)+Bz^2\le A+B$.
+If $x+y\le1$, the parenthesis is at most $(x+y)^2$. Otherwise set $v=x+y-1\in[0,1]$. Since $xy\ge v$, the parenthesis is at most $1+v^2-zv$. For $z\ge0$, $A(v^2-zv)\le B(1-z)$. For $z\le0$, use
+\[
+                 Av^2-z(Av-Bz)\le Av-zB\le B .
+\]
+This proves the claim. Multiply by $AB$ and use $(C-B)A^2(1-x^2)\ge0$ in the Gram determinant to obtain
+\[
+           4V^2\ge 4ABC-A^2 C-A B^2\ge 4(12C-16)\ge128 .
+\]
+For the second inequality, decreasing $A$ to 4 and then $B$ to 4 decreases the polynomial, by its partial derivatives on $4\le A\le B\le C$.
+
+\topic{The equality case.} Equality $V^2=32$ forces $A=B=C=4$ and $x^2+y^2+z^2-xyz=2$. If $z\ge0$, replace each square by its base. The result is at most two since $x+y\le1+xy$ and $xy(1-z)\le1-z$. Hence $x,y,z$ are endpoints. If $z<0$, put $w=-z$. Then $x+y+w\le2$. For $s$ among $x,y,w$, sum $s(1-s)\ge xyw(1-s)$. This forces equality throughout, hence endpoints again. In fact an interior $s$ gives strictness, as the other two cannot both equal one.
+
+The off-diagonal entries are therefore either all two or two have absolute value two and one is zero. In the latter case write the basis as $a,b,c$ with $b\perp c$ and choose signs so $a\cdot b=2$, $a\cdot c=-2$. Replace $c$ by $a+c$. The new Gram matrix is the FCC one, proving congruence.
+
+
+\page{6\quad Sharp isoperimetry for measurable cells}
+
+For a finite-volume null-measurable set $D$ put $V=|D|$. The project's perimeter is the supremum of $\int_D\dv\phi$ over compactly supported $C^1$ fields of norm at most one. We outline our Lean proof of $36\pi V^2\le\Per(D)^3$, using a regularized form of triangular transport.
+
+Fix $a>0$ with $a^3 V<36\pi$. Choose a compact $K\subset D$. By outer regularity choose a smooth, compactly supported $f$ between zero and one, equal to one on $K$, with mass $M$ satisfying $a^3M<36\pi$. Integrate the third coordinate of $f$ to get $m_2(x_1,x_2)$, and integrate the second coordinate of $m_2$ to get $m_1(x_1)$. Put $m_0=M$, $m_3=f$. For $\delta>0$ let
+\[
+ r_i=\frac{\delta/2+\int_{-\infty}^{x_i} m_i(x_1,\ldots,x_{i-1},t)\,\dd t}
+           {m_{i-1}+\delta},\qquad i=1,2,3 .
+\]
+Each $r_i$ is $C^1$, lies strictly between zero and one, and has diagonal derivative $m_i/(m_{i-1}+\delta)$. In Lean, shifting each line integral to a fixed half-line permits differentiation under the integral with a local compact majorant.
+
+Define $R(t)=\sqrt{1-t^2}$. Take $u,v\in(-1,1)$ given by
+\[
+ r_1=\frac12+\frac{3u-u^3}4,\qquad
+ r_2=\frac12+\frac{\arcsin v+vR(v)}{\pi}.
+\]
+Each inverse has positive derivative. The field
+$\phi=(u,R(u)v,R(u)R(v)(2r_3-1))$ has norm at most one. Its diagonal derivatives are nonnegative. Their product yields, by arithmetic-geometric means,
+\[
+   (\dv\phi)^3\ge
+       \frac{36\pi\,m_1m_2 f}{(M+\delta)(m_1+\delta)(m_2+\delta)}.
+\]
+Both marginals are strictly positive on $K$. Compactness gives $\dv\phi\ge a$ there for sufficiently small $\delta$. Everywhere else $\dv\phi\ge0$.
+
+Multiply by a smooth compact cutoff between zero and one, equal to one on $K$ and with gradient norm at most $\eps$. The product has divergence at least $a\,1_K-\eps$. Hence $\Per(D)\ge a|K|-\eps V$. Let $\eps$ decrease to zero, take compact cores approaching the volume of $D$, and let $a$ increase to the threshold when $V>0$. The case $V=0$ is immediate.
+
+
+\page{7\quad Consequences for the open comparison}
+
+\topic{The exact FCC model.} The columns $\sqrt2(1,1,0)$, $\sqrt2(1,0,1)$ and $\sqrt2(0,1,1)$ generate the scaled even-sum lattice. The existence of a nearest point gives a translate in
+\[
+        R=\{x\in\R^3:\ |x_i|+|x_j|\le\sqrt2\text{ for }i\ne j\}
+\]
+by testing the signed pair moves. Two points of $R$, one interior, cannot differ by a nonzero lattice vector. Indeed, after division by $\sqrt2$ that difference would be an integer triple of even sum, with every pairwise sum of absolute values strictly below two. The boundary is null and $R$ contains the unit ball.
+
+\topic{A reference estimate in Lean.} Given a test field $\phi$, the map $x\mapsto x+t\phi(x)$ is injective for small $t>0$ by the global derivative bound. Its image of $R$ lies in $(1+t)R$ by the ball containment and convexity. Integrate the Jacobian and compare the coefficients of $t$ at zero to get
+\[
+         \int_R\dv\phi\le3|R|=12\sqrt2.
+\]
+The resulting bound permits the formal volume cutoff $V^2<96\sqrt2/\pi$ for any lattice beating FCC. The lower endpoint in Section 5 is also excluded. Linear isometries transport fundamental domains and their balls and conjugate the derivatives of the transported test fields. Invariance of trace and Lebesgue measure thus gives the same perimeter comparison.
+
+\topic{Using the sharper example.} Every tile has volume $V=|\det(u_0,u_1,u_2)|$. If $q(\Lambda)<\pc$, the infimum definition gives a single admissible cell of perimeter $P<\pc$. It need not minimize. Sections 4--6 give
+\[
+ 32<V^2\le\frac{P^3}{36\pi}<\frac{16.95835647^3}{36\pi},
+ \qquad 12C-16\le V^2 .
+\]
+Thus $V<6.566735$ and $\sqrt C<2.219648$. Even the flat cutoff gives $C<5$. Write any shortest vector $w$ in the reduced basis. Replacing column $i$ by $w$ multiplies the determinant by its integer coefficient $k_i$. Hadamard's inequality gives $k_i^2V^2\le4\cdot5^2<4V^2$. Thus $|k_i|\le1$. A nonzero coefficient allows a unimodular replacement, which proves the first basis length equals two.
+
+This leaves a bounded range of lattice bases. The lower comparison must still allow arbitrary cells. The result of [2] applies to parallelohedra.
+
+
+\page{8\quad Verification and scope}
+
+\topic{Polyhedral bound.} Run \code{python3 surface.py} and \code{python3 flux.py} with assertions enabled. Both use the standard library. The first verifies the mesh and (1), then sums radicals by (2). The second counts the faces at one lattice centre. At an axial neighbour the relevant graph in one sector is $(1-x,t,s)$. At a transverse neighbour it is $(x,1-t,s)$. The whole cell has 16 copies of each sector, 16 central fan sectors and eight diagonal walls. The second check tests the distance to every triangle, sums the areas and integrates the signed volume using tetrahedra. Its count, including reflected copies, is $5\,908\,216$ triangles.
+
+The mesh was found by minimizing polyhedral area with limited-memory BFGS and bounds on vertex heights. The data freeze the rational vertices. Neither check needs the optimizer.
+
+\topic{One-profile minimum.} Run \code{python3 radial.py} with \code{python-flint}. For verification set $a=\sqrt2\alpha b$, $h=2\alpha b$, $u=t-a$ and $R=\sqrt{u^2-h^2}$. The primitives of $g_b$ and $t\sqrt{1-q_b^2}$ on the first piece are
+\[
+ R+2a\log(u+R),\qquad \frac{c}2\left(uR-h^2\log(u+R)\right).
+\]
+With $w=1-L$ and $p=\psi(L)$ the final integral in $D$ equals
+\[
+   8\sqrt2\left(\frac54\arctan\frac{w-p}{w+p}+(1+w/2)p-5/8\right).
+\]
+The script brackets the unique zero of $E$ and encloses $4D$ by ball arithmetic. The estimate in Section 4 is independent of this calculation.
+
+\topic{Lean audit.} The files \code{FCCTransport.lean}, \code{FCCReference.lean} and \code{FCCWindow.lean} cover Sections 5--7 through the flat cutoff. The combined theorem \code{window} gives necessary conditions on any counterexample. Its axiom list contains only propositional extensionality, classical choice and quotient soundness. The stronger area estimate uses the geometric proof and integer verification above. The accompanying README distinguishes the formal scope and provides reproduction commands.
+
+\topic{Sources.} A. Cesaroni and M. Novaga.\\
+\sm{[1] \href{https://arxiv.org/abs/2407.07534}{\emph{Minimal periodic foams with fixed inradius}}, arXiv:2407.07534, \S5.\\
+{}[2] \href{https://arxiv.org/abs/2610.13975}{\emph{The rhombic dodecahedral conjecture}}, arXiv:2610.13975, Theorem 1.1.}
+\end{document}

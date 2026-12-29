@@ -1,0 +1,55 @@
+Verification on 29 December 2026
+Python 3.12.14, python-flint 0.9.0 (radial.py only)
+
+$ python3 surface.py
+184320 triangles per sector, grid 384 by 240
+Area lies in [16.9583564675285609, 16.9583564675285610].
+PASS  FCC upper bound below 16.95835647
+PASS  volume threshold 6.566735 and reduced length threshold 2.219648
+
+$ python3 flux.py
+PASS  whole cell, 5908216 triangles with multiplicities
+PASS  signed volume 2 before scaling, 4 sqrt(2) after scaling
+PASS  all triangles outside the open ball
+PASS  area between 16.95835 and 16.95835647
+
+$ python3 radial.py
+b [0.07873745222015651054656830177259078 +/- 2.48e-36]
+L [0.481629187956828464759731570742674418 +/- 4.20e-37]
+full area [16.9631133432903107097513277995921041 +/- 9.67e-35]
+threshold volume [6.5694976131503253976550299071346140 +/- 9.16e-35]
+longest reduced column [2.2203284083138809109970548659043416 +/- 1.78e-35]
+flat [16.970562748477140585620264690516376942836062504523376878120156855888790 +/- 3.03e-70]
+two straight pieces [16.967267475216498557888502136403574168405972265848241949745231821382702 +/- 3.52e-70]
+PASS  enclosures for the single-profile minimum and the two-segment example
+
+Direct Lean 4.33.1 audit of standalone modules
+
+'OMA.FCCTransport.sharp_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FCCReference.fundamental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FCCReference.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FCCGeometry.reduced_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FCCGeometry.minimum_congruent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FCCGeometry.transport_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FCCGeometry.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Local tools/check.sh using project files at e18623c0cb4eaae74a9aff16cc6ce9914c412b8b
+The reduction was staged locally to check the first two steps.
+
+File  Reduction.lean
+Project path  reductions/least-surface-cells-around-unit-spheres-fcc.R1.lean
+SHA-256  9476870d89aae7e19c0cfdbd58880336f5b1e9d5bd9e7e7d9d3b017c4ac79bc8
+Local result  accepted
+kernel accepted; axioms within propext, Classical.choice, Quot.sound
+
+File  Isoperimetry.lean
+Project path  proofs/least-surface-cells-around-unit-spheres-fcc.R1.H1.lean
+SHA-256  0550dfee9d7427014d24e8f1b587e74a3d65546ade20a76bd7b3aa093def7cd9
+Local result  accepted
+kernel accepted; axioms within propext, Classical.choice, Quot.sound
+
+File  Reference.lean
+Project path  proofs/least-surface-cells-around-unit-spheres-fcc.R1.H2.lean
+SHA-256  019e168fab8e279aec3ed0b9d4dedfc90dc22a94386996c35449c91ae2e8d368
+Local result  accepted
+kernel accepted; axioms within propext, Classical.choice, Quot.sound
