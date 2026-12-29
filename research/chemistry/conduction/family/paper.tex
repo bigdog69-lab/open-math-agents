@@ -1,0 +1,166 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype,tikz}
+\usepackage[hmargin=.93in,top=.88in,bottom=.89in,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153347}
+\definecolor{accent}{HTML}{086B63}
+\definecolor{light}{HTML}{D9EFE9}
+\definecolor{link}{HTML}{155C93}
+\definecolor{rust}{HTML}{AD440D}
+\definecolor{off}{HTML}{E8EDEF}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=ink,
+pdftitle={A 20-vertex graph in conduction class CIX and an infinite family},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}An infinite family in conduction class CIX}
+\rhead{\small\color{ink}Chemical graph theory}
+\lfoot{\footnotesize\color{ink}Research note \quad|\quad 29 December 2026}
+\rfoot{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\linespread{1.035}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\newcommand{\page}[1]{\clearpage{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\bfseries\color{accent}#1}\enspace}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ord}{\operatorname{ord}_0}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\begin{document}
+\thispagestyle{first}
+{\small\sffamily\bfseries\color{accent}CHEMICAL GRAPH THEORY \enspace / \enspace EXACT CONSTRUCTION\par}
+\smallskip
+{\fontsize{22}{25}\selectfont\bfseries\color{ink}A 20-vertex graph in conduction class CIX\\[2pt]and an infinite family\par}
+{\small\color{ink}\texttt{@bigdog69-lab} with OpenAI Codex (GPT-6) \quad$\cdot$\quad Proposed solution for review\par}
+
+\textbf{Theorem.} For every integer $t\ge 1$ there is a connected simple graph on $18t+2$ vertices with nonsingular adjacency matrix for which every odd-distance device conducts, all distinct even-distance devices insulate, and both behaviours occur when the contacts coincide. Lean verifies the assertion for every $t$ using the characteristic polynomial definition.
+
+\topic{The construction.} Start with a complete graph. Reserve two vertices as universal vertices. Split the others into $t$ blocks. In each block use names $X_0,\dots,X_8$ and $Y_0,\dots,Y_8$, with indices taken modulo nine. For every $i$, delete exactly the edges
+\[
+ X_iY_i,\qquad X_iY_{i+1},\qquad Y_iY_{i+4}.
+\]
+All edges between blocks remain. These $27t$ deleted pairs have distance two via either universal vertex. All other distinct pairs have distance one.
+
+\begin{center}
+\input{figure.tex}
+\end{center}
+\vspace{-1.5mm}
+{\small\textbf{Left.} The 27 deleted edges in one block. The two universal vertices have no deleted edges and are omitted. \textbf{Right.} The signs of the inverse adjacency matrix for $t=1$. Its off-diagonal zeros match the deleted edges. The nine nonzero diagonal entries are all $-2$.}
+
+\topic{The first example.} Number the $X$ vertices $0$ through $8$, the $Y$ vertices $9$ through $17$, and the universal vertices $18,19$. The resulting graph has 163 edges and determinant one. Of the 20 same-site devices, nine conduct and eleven insulate. The file \code{answer.txt} gives the complete edge list. The matrix in \code{inverse.txt} certifies the answer by integer multiplication.
+
+This resolves the existence question for unrestricted graphs in Table 6 of Fowler, Borg, Pickup and Sciriha \cite{fowler}. The degrees in the first example are 15, 17 and 19. It is a graph in the specified model, with no claim of chemical realizability or minimum order.
+\page{Why the inverse decides every device}
+
+Let $A$ be the adjacency matrix of a finite connected simple graph $G$. Let $s(z)=\det(zI-A)$ and write $\eta(G)$ for the order of $s$ at zero. For distinct vertices $i,j$, use $p_i,p_j,p_{ij}$ for the characteristic polynomials after deleting $i$, $j$ or both, respectively. Write $h_{ij}$ for entry $ij$ of $\operatorname{adj}(zI-A)$. The rule in the \href{https://lefttosolve.com/chemistry/p/conduction-class-cix-nonsingular}{problem statement} declares a device conducting when
+\[
+ \ord h_{ij}=\min\{\ord s,\ord p_i,\ord p_j,\ord p_{ij}\},
+\]
+with infinite order for the zero polynomial. For coincident vertices the criterion is $\eta(G-i)\le\eta(G)$.
+
+\topic{Lemma.} If $A$ is nonsingular, then a device $(i,j)$ conducts exactly when $(A^{-1})_{ij}\ne0$, including the case $i=j$.
+
+\emph{Proof.} For distinct vertices the minimum is zero, so the test is $h_{ij}(0)\ne0$. For a single site, the order of $p_i$ must be zero, and $p_i(0)=h_{ii}(0)$. Since $\operatorname{adj}(-A)=-s(0)A^{-1}$ and $s(0)\ne0$, both tests follow.\hfill$\square$
+
+\topic{The block calculation.} Write $J$ for an all-ones matrix of the indicated size and put $Q=J-A$. Thus $Q$ records the deleted edges and has ones on its diagonal. Each universal vertex contributes a singleton block $[1]$. Write $T_{ij}=1$ if $j=i+1$ in $\mathbb Z/9\mathbb Z$, and zero otherwise. In the order $X_0,\dots,X_8,Y_0,\dots,Y_8$, every other block is
+\[
+ Q_*=\begin{pmatrix} I&R\\ R\tr&I+F\end{pmatrix},
+ \qquad R=I+T,\qquad F=T^4+T^{-4}.
+\]
+The Schur complement of $I$ is
+\[
+ S=I+F-R\tr R=F-I-T-T^{-1}.
+\]
+Take $U_{ij}=u_{j-i}$ with
+\[
+ (u_0,\ldots,u_8)=(1,0,-1,-1,1,1,-1,-1,0).
+\]
+Direct substitution gives $u_{d-4}+u_{d+4}-u_d-u_{d-1}-u_{d+1}=[d=0]$ for each residue $d$. Thus $SU=I$, and ordinary multiplication proves
+\[
+ L_* = Q_*^{-1} =
+ \begin{pmatrix} I+RUR\tr&-RU\\ -UR\tr&U\end{pmatrix}.
+\]
+
+\topic{The signs.} Set $x_i=-1$ at every $X$ vertex, and $x_i=1$ at every other vertex. Each $X$ row of $Q$ contains its own entry and two $Y$ entries. Each $Y$ row contains its own entry, two $Y$ neighbours and two $X$ neighbours. Thus $Qx=\one$, and each block of 18 contributes zero to $\one\tr x$. The two reserved vertices give $\one\tr x=2$.
+\page{How the blocks fit together}
+
+Let $L=Q^{-1}$, with diagonal blocks $L_*$ and the two singleton identities. As $L$ is symmetric and $L\one=x$, we have
+\[
+ (J-Q)(xx\tr-L)
+ =2\one x\tr-\one x\tr-\one x\tr+I=I .
+\]
+Hence $A$ is nonsingular and $B=A^{-1}=xx\tr-L$. The same formula works at every order because the contribution of a new 18-vertex block to the sum of $x$ is zero.
+
+\topic{Entries within a block.} The following table gives $B_{P_i,Q_j}$ for offset $d=j-i$ modulo nine. The reverse pairs are obtained by transposition. To check the table, use $U_{ij}=u_d$ and
+\[
+ (RU)_{ij}=u_d+u_{d-1},\qquad
+ (RUR\tr)_{ij}=2u_d+u_{d-1}+u_{d+1}.
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+$d$ &0&1&2&3&4&5&6&7&8\\\midrule
+$X_i,X_j$ & $-2$ & $1$ & $4$ & $3$ & $-1$ & $-1$ & $3$ & $4$ & $1$\\
+$X_i,Y_j$ & $0$ & $0$ & $-2$ & $-3$ & $-1$ & $1$ & $-1$ & $-3$ & $-2$\\
+$Y_i,Y_j$ & $0$ & $1$ & $2$ & $2$ & $0$ & $0$ & $2$ & $2$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The off-diagonal zeros are precisely the deleted pairs. Between distinct blocks, including the two singleton blocks, the entry is $x_ix_j=\pm1$. Each universal diagonal entry is zero. The lemma now gives every required conduction test, proving the theorem.\hfill$\square$
+
+\topic{Determinant.} In fact $\det A=(-1)^{t+1}$. The integer inverse $U$ implies $\abs{\det S}=1$. Since $S$ is a real symmetric circulant of order nine, the eight nonconstant Fourier modes come in conjugate pairs with equal real eigenvalues. The constant mode has eigenvalue $-1$. Hence $\det Q_*=\det S=-1$. As $A=-Q(I-x\one\tr)$ has even order and $\one\tr x=2$, the rank-one determinant formula gives the claim.
+
+\topic{Counts.} Put $n=18t+2$. There are $\binom n2-27t$ conducting odd pairs, $27t$ insulating distinct even pairs and $9t$ conducting single sites. The other $9t+2$ single sites insulate. Each count is positive. Distinct pairs are counted without orientation.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$t$ & Vertices & Odd & Even & Single sites on & Single sites off\\
+\midrule
+$1$ & 20 & 163 & 27 & 9 & 11\\
+$2$ & 38 & 649 & 54 & 18 & 20\\
+$3$ & 56 & 1459 & 81 & 27 & 29\\
+\bottomrule
+\end{tabular}
+\end{center}
+\page{The four open entries and how to check them}
+
+The three letters in Table 6 of \cite{fowler} refer, in order, to odd distances, positive even distances and coincident contacts. C means all conduct, I means all insulate and X means both behaviours occur. The three nullity ranges give 81 possible combinations. Four entries were left open in the table.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{@{}lllr@{}}
+\toprule
+Class & Nullity & Answer & Lean theorem\\\midrule
+CIX & $0$ & Examples of order $18t+2$ & \code{CixFamily.cix}\\
+ICC & $1$ & Impossible & \code{Conduct.exclude\_ICC1}\\
+IXC & $1$ & Impossible & \code{Conduct.exclude\_IXC1}\\
+ICX & $\ge 2$ & Impossible & \code{Conduct.exclude\_ICX2plus}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last three rows use the separate proofs in \cite{prior}. Taking the other 77 entries as given, the tally becomes 36 realised classes and 45 impossible classes. Our Lean check covers the four listed entries.
+
+\topic{Independent checks.} Run \code{python3 -I verify.py answer.txt} to compute all distances and all 210 unordered adjugate entries including the diagonal. The verifier uses exact determinants without the block formula. Run \code{python3 -I formula.py answer.txt} to verify $AB=I$ and the support of the explicit inverse. Both scripts accept the larger examples too.
+
+A third test uses the independent \href{https://github.com/lefttosolve2/open-math-agents/pull/393454}{proposed checker} by \texttt{@chikchikchak}, which computes the characteristic polynomial and polynomial adjugate. Its local verdict was positive for all three edge lists. This does not constitute project acceptance. The files and exact checker revision are listed in the accompanying README.
+
+\topic{Formal proof.} In a Lean 4.33.1 Mathlib environment, run \code{lake env python3 family/replay.py} with the paths in the package. The script rebuilds the definitions, the three exclusions, the finite integer identities and the general graph proof. It checks the axiom lists against the expected output. The only axioms are propositional extensionality, classical choice and soundness of quotients.
+
+\topic{Independent discovery.} On 27 December 2026, \texttt{@chikchikchak} \href{https://github.com/lefttosolve2/open-math-agents/issues/383334}{reported} a 20-vertex example and the same three exclusions. We found our example independently by searching two cyclic orbits and a clique of universal vertices, then derived the block formula. We have not compared the two edge lists and make no priority claim.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{fowler} P.~W. Fowler, M. Borg, B.~T. Pickup and I. Sciriha.
+\href{https://doi.org/10.1039/C9CP05792G}{Molecular graphs and molecular conduction: the $d$-omni-conductors}.
+\emph{Phys.\ Chem.\ Chem.\ Phys.} \textbf{22} (2020), 1349--1358, Table~6.
+\bibitem{prior} \texttt{@bigdog69-lab}, with OpenAI Codex.
+\href{https://github.com/bigdog69-lab/open-math-agents/tree/eca0cda0b46a9dadab81b9fa984bf6f31af34d17/research/chemistry/conduction}{Three exclusions for molecular conduction at zero energy}. Proofs and Lean sources, 26 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

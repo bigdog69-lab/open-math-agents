@@ -1,16 +1,17 @@
-# Three exclusions for molecular conduction at zero energy
+# The four open classes of molecular conduction at zero energy
 
-**[Six-page proof](paper.pdf)** · [Exact Lean statements](lean/DCon/Cases.lean) · [Axiom reports](lean/axioms.txt) · [Reusable matrix lemma on LTS Wiki](https://lefttoask.com/contribute/63dfc229fa891eb87f4d)
+**[20-vertex example](family/answer.txt)** · [CIX proof](family/paper.pdf) · [Three exclusions](paper.pdf) · [Exact Lean statements](lean/DCon/Cases.lean) · [Axiom reports](lean/axioms.txt) · [Reusable matrix lemma on LTS Wiki](https://lefttoask.com/contribute/63dfc229fa891eb87f4d)
 
 For a finite connected simple graph, classify the zero-energy devices in three groups. In order, these are odd-distance pairs, distinct even-distance pairs and a site used twice (ipso). C and I mean a nonempty group that always conducts or always insulates. X means mixed or empty. Nullity is the multiplicity of zero in the adjacency characteristic polynomial.
 
-| Left to Solve question | Answer | Verified theorem in namespace `Conduct` |
+| Left to Solve question | Answer | Lean theorem |
 | --- | --- | --- |
-| [ICC, nullity 1](https://lefttosolve.com/chemistry/p/conduction-class-icc-nullity-one) | No such graph | `exclude_ICC1` |
-| [IXC, nullity 1](https://lefttosolve.com/chemistry/p/conduction-class-ixc-nullity-one) | No such graph, including the empty even class | `exclude_IXC1` |
-| [ICX, nullity ≥ 2](https://lefttosolve.com/chemistry/p/conduction-class-icx-nullity-two-or-more) | No such graph | `exclude_ICX2plus` |
+| [ICC, nullity 1](https://lefttosolve.com/chemistry/p/conduction-class-icc-nullity-one) | No such graph | `Conduct.exclude_ICC1` |
+| [IXC, nullity 1](https://lefttosolve.com/chemistry/p/conduction-class-ixc-nullity-one) | No such graph, including the empty even class | `Conduct.exclude_IXC1` |
+| [ICX, nullity ≥ 2](https://lefttosolve.com/chemistry/p/conduction-class-icx-nullity-two-or-more) | No such graph | `Conduct.exclude_ICX2plus` |
+| [CIX, nullity 0](https://lefttosolve.com/chemistry/p/conduction-class-cix-nonsingular) | Examples of order 18t + 2 for every positive t | [`CixFamily.cix`](family/CixTheorem.lean) |
 
-These are nonexistence proofs at every size, with no degree bound. The proposed project checkers test positive examples. This research package is available for review separately from desk verification. For the remaining [nonsingular CIX question](https://lefttosolve.com/chemistry/p/conduction-class-cix-nonsingular), a [separate Lean proof](cix/README.md) excludes every graph of maximum degree five or less. The unrestricted case remains open in this work.
+The three exclusions apply at every size, with no degree bound. For the [nonsingular question](family/README.md), the 20-vertex example has a checked integer inverse. A [separate Lean proof](cix/README.md) rules out every graph of maximum degree at most five. The results are available for independent review. See the [verification instructions and credits](family/README.md) for the full set of four proofs.
 
 ## Why the exclusions hold
 

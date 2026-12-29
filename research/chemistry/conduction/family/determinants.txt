@@ -1,0 +1,9 @@
+answer.txt 3e6842becaf8c0373c8c311b1775db5be937bcdab311e0be6769d51418b03af6
+vertices 20 edges 163 diameter 2 determinant 1 nullity 0
+CIX verified {'even off': 27, 'ipso off': 11, 'ipso on': 9, 'odd on': 163}
+second.txt 4db63abf95efc40660842e6bf4182efad7915e8dcb91cc3338b2f0b9a150828e
+vertices 38 edges 649 diameter 2 determinant -1 nullity 0
+CIX verified {'even off': 54, 'ipso off': 20, 'ipso on': 18, 'odd on': 649}
+third.txt d75e656d51500cdd9750e4f68e7eca9e75d7608df87335a0b953dc2781a472eb
+vertices 56 edges 1459 diameter 2 determinant 1 nullity 0
+CIX verified {'even off': 81, 'ipso off': 29, 'ipso on': 27, 'odd on': 1459}

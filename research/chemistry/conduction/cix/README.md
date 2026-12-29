@@ -2,7 +2,7 @@
 
 **[Proof with diagrams](paper.pdf)** · [Problem](https://lefttosolve.com/chemistry/p/conduction-class-cix-nonsingular) · [Axioms](axioms.txt) · [Reusable Lean theorem on LTS Wiki](https://lefttoask.com/contribute/7d8aa4d24116e810d89a)
 
-A finite connected simple graph of nullity zero in class CIX must have a vertex with at least six neighbours. This excludes all chemical graphs of maximum degree three and all graphs of maximum degree four or five, at any order. The case of unrestricted degree remains open in this work.
+A finite connected simple graph of nullity zero in class CIX must have a vertex with at least six neighbours. This excludes all chemical graphs of maximum degree three and all graphs of maximum degree four or five, at any order. For unrestricted degree, a [later proof](../family/README.md) constructs examples for every order 18t + 2 with t positive.
 
 Here odd-distance devices conduct, distinct even-distance devices insulate and ipso devices have mixed behaviour. If A is the adjacency matrix, let B be its inverse. The proof uses only the support pattern at distances one and two after translating the polynomial device tests. At the boundary between ipso behaviours the graph induced by the neighbours of the insulating vertex has a full-support null vector summing to one. With at most five neighbours, the equations force a square and an isolated vertex. Two negative weights on consecutive corners force an induced octahedron. Its opposite vertices would be indistinguishable to the adjacency matrix unless each has a different fifth neighbour. The equations at these neighbours force zero diagonal entries on the entire octahedron, a contradiction.
 

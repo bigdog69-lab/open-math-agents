@@ -1,0 +1,3 @@
+'CixFamily.cix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CixFamily.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CixFamily.size' depends on axioms: [propext, Classical.choice, Quot.sound]

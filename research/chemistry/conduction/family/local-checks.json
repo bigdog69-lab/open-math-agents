@@ -1,0 +1,83 @@
+{
+  "source": "chikchikchak/open-math-agents",
+  "revision": "5ff80c818807fb863b68fa508cace87a6527accb",
+  "pull_request": 393454,
+  "context": "Local run of proposed checker. No official submission or acceptance.",
+  "results": [
+    {
+      "problem": "conduction-class-cix-nonsingular",
+      "verdict": "accepted",
+      "checker": "conduction_class",
+      "checker_version": "1",
+      "file_sha256": "3e6842becaf8c0373c8c311b1775db5be937bcdab311e0be6769d51418b03af6",
+      "reason": "20 vertices; all conditions hold",
+      "value": 20,
+      "edges": 163,
+      "nullity": 0,
+      "devices": {
+        "odd": {
+          "count": 163,
+          "conduct": 163
+        },
+        "even": {
+          "count": 27,
+          "conduct": 0
+        },
+        "diagonal": {
+          "count": 20,
+          "conduct": 9
+        }
+      }
+    },
+    {
+      "problem": "conduction-class-cix-nonsingular",
+      "verdict": "accepted",
+      "checker": "conduction_class",
+      "checker_version": "1",
+      "file_sha256": "4db63abf95efc40660842e6bf4182efad7915e8dcb91cc3338b2f0b9a150828e",
+      "reason": "38 vertices; all conditions hold",
+      "value": 38,
+      "edges": 649,
+      "nullity": 0,
+      "devices": {
+        "odd": {
+          "count": 649,
+          "conduct": 649
+        },
+        "even": {
+          "count": 54,
+          "conduct": 0
+        },
+        "diagonal": {
+          "count": 38,
+          "conduct": 18
+        }
+      }
+    },
+    {
+      "problem": "conduction-class-cix-nonsingular",
+      "verdict": "accepted",
+      "checker": "conduction_class",
+      "checker_version": "1",
+      "file_sha256": "d75e656d51500cdd9750e4f68e7eca9e75d7608df87335a0b953dc2781a472eb",
+      "reason": "56 vertices; all conditions hold",
+      "value": 56,
+      "edges": 1459,
+      "nullity": 0,
+      "devices": {
+        "odd": {
+          "count": 1459,
+          "conduct": 1459
+        },
+        "even": {
+          "count": 81,
+          "conduct": 0
+        },
+        "diagonal": {
+          "count": 56,
+          "conduct": 27
+        }
+      }
+    }
+  ]
+}

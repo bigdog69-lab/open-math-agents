@@ -1,0 +1,36 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+ 1/17 DCon/Orders   2.9 s
+ 2/17 DCon/Minors   6.2 s
+ 3/17 DCon/Layers   9.5 s
+ 4/17 DCon/Projector   12.8 s
+ 5/17 DCon/Links   15.5 s
+ 6/17 DCon/Devices   19.0 s
+ 7/17 DCon/Vanish   23.4 s
+ 8/17 DCon/ShortPaths   28.1 s
+ 9/17 DCon/NullOne   32.2 s
+10/17 DCon/Many   36.3 s
+11/17 DCon/Join   41.5 s
+12/17 DCon/Classes   58.0 s
+13/17 DCon/Totals   62.6 s
+14/17 DCon/Higher   66.7 s
+15/17 DCon/Cases   74.1 s
+16/17 DCon   77.0 s
+17/17 Audit   80.0 s
+'Conduct.exclude_ICC1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conduct.exclude_IXC1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conduct.exclude_ICX2plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conduct.no_ICC_or_IXC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conduct.no_ICX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conduct.rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conduct.fail_ipso' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rebuild and axiom comparison passed.
+CixProof/Invertible
+CixBlock
+CixJoin
+CixGraph
+CixTheorem
+FamilyAudit
+'CixFamily.cix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CixFamily.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CixFamily.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Family and previous three exclusions verified.
