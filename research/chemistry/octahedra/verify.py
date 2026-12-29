@@ -122,6 +122,9 @@ def frequency(entries):
         V = V.transpose(1, 2, 0) @ T.T
     denom = D[:, None, None] * D[None, :, None] * D[None, None, :]
     V = V // denom
+    # Divide all lower coefficients by one positive power of two, rounding down.
+    while V.min() <= -LIMIT or V.max() >= LIMIT:
+        V = V // 2
     assert -LIMIT < V.min() and V.max() < LIMIT
     a, b = tensor_check(V.astype(np.int64), ordered=True, label="frequency")
     print("Fourier OK", "degree", m, "depth", a, "boxes", b, flush=True)
@@ -209,7 +212,7 @@ def tetra_check(v, tet, edges, label):
 
 
 def physical(entries):
-    """Certify -216 f >= 0 in the positive octant with coordinate sum >= 12."""
+    """Certify -216 f >= 0 in the positive octant with coordinate sum >= 18."""
     m = max(p[0] for p in entries)
     T = np.array([[1, 4, 1, 0], [0, 4, 2, 0], [0, 2, 4, 0], [0, 1, 4, 1]], dtype=np.int64)
     tet = list(tetrahedra())
@@ -224,7 +227,7 @@ def physical(entries):
     for i in range(m+2):
         for j in range(i+1):
             for k in range(j+1):
-                n = 12-i-j-k
+                n = 18-i-j-k
                 if n >= 3:
                     continue
                 stats[0] += 1
@@ -256,7 +259,7 @@ def verify(path):
     print("Integral", n, "value at origin", v, flush=True)
     frequency(entries)
     physical(entries)
-    upper = 288*v/n
+    upper = 972*v/n
     print("Upper bound", upper, "approximately", float(upper), flush=True)
 
 

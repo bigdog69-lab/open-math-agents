@@ -3,14 +3,16 @@
 **The [paper](paper.pdf) gives the proof.** For arbitrary translates of a regular octahedron in three dimensions, the limiting upper fraction covered in Euclidean balls is at most
 
 $$
-\frac{288605172390016}{303999999999573}<0.949359120.
+\frac{162289861475580}{171000000000023}<0.949063518.
 $$
 
-This certificate closes more than 36% of the gap between the upper bound [0.950481232](https://github.com/joangorting/ainders-octahedron-translative-palomar/tree/00c02be3c95cd070de739cb606ba8c74fc795bd7) cited by the project and the achievable 18/19. I make no priority claim. The sharp bound is still open for general translations. The [full problem](https://lefttosolve.com/chemistry/p/regular-octahedra-densest-packing-18-19) also allows rotations.
+This certificate closes more than 45% of the gap between the upper bound [0.950481232](https://github.com/joangorting/ainders-octahedron-translative-palomar/tree/00c02be3c95cd070de739cb606ba8c74fc795bd7) cited by the project and the achievable 18/19. I make no priority claim. The sharp bound is still open for general translations. The [full problem](https://lefttosolve.com/chemistry/p/regular-octahedra-densest-packing-18-19) also allows rotations.
+
+The [earlier certificate](https://github.com/bigdog69-lab/open-math-agents/tree/69306277216421ae8327e2cb56aa4906a87c4bce/research/chemistry/octahedra) used a coarser grid and gave 0.949359120. Both sign checks have been repeated with the finer grid.
 
 ## Reproduce the new upper bound
 
-The inputs are the [1,209 integer rows](coefficients.txt) and either program. One row gives the common weight of all distinct signed permutations of a vector. The support is bounded by a coordinate maximum of 21 and a sum of absolute coordinates of 34. The octahedron has radius six. The sign checks are exact, and both programs compute the bound as a fraction. No optimizer or network access is needed.
+The inputs are the [1,838 integer rows](coefficients.txt) and either program. One row gives the common weight of all distinct signed permutations of a vector. The support is bounded by a coordinate maximum of 24 and a sum of absolute coordinates of 40. The octahedron has radius nine. The sign checks are exact, and both programs compute the bound as a fraction. No optimizer or network access is needed.
 
 With Python 3.10 or newer and NumPy installed, or a C++20 compiler and GNU MP development libraries, run the corresponding commands below. Use a temporary build directory for the executable if needed. Keep assertions enabled.
 
@@ -26,7 +28,7 @@ g++ -std=c++20 -O3 independent.cpp -lgmpxx -lgmp -o independent
 * [independent.cpp](independent.cpp) uses a power recurrence, full frequency cube coverage, cumulative coordinates for boundary cells, and rational interpolation.
 * [checks.txt](checks.txt) records the output. The physical counts differ internally because the programs subdivide different regions. The two geometric sign conditions and the coefficient table are the same.
 
-The construction draws on Shuo Zhang's [spline certificate for the cuboctahedron](https://github.com/SRestia/translative-tetrahedron-packing/tree/fbceaca466b7f8a57058e972477b9610c3a46e8e). We constructed the coefficients and wrote the verification programs for the octahedron. To search, use signed permutation orbits of integer translates of the tensor product of centred cubic splines. Normalize the sum of weights to 304. Minimize the spline value at zero subject to sign constraints on sampled frequencies and exterior points. Refine local extrema, add their inequalities and repeat. Rounding produces candidate integer weights. The proof starts with the integer weights. In particular it uses the actual integral, which differs slightly from the ideal normalization scaled by a trillion.
+The construction draws on Shuo Zhang's [spline certificate for the cuboctahedron](https://github.com/SRestia/translative-tetrahedron-packing/tree/fbceaca466b7f8a57058e972477b9610c3a46e8e). We constructed the coefficients and wrote the verification programs for the octahedron. To search, use signed permutation orbits of integer translates of the tensor product of centred cubic splines. Normalize the sum of weights to 1026. Minimize the spline value at zero subject to sign constraints on sampled frequencies and exterior points. Refine local extrema, add their inequalities and repeat. Rounding produces candidate integer weights. The proof starts with the integer weights. In particular it uses the actual integral, which differs slightly from the ideal normalization scaled by a trillion.
 
 ## A sharp finite theorem in Lean
 

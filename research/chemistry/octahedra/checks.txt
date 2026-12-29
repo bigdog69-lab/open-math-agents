@@ -3,17 +3,17 @@ Python 3.12.14, NumPy 2.3.5
 g++ (Debian 14.2.0-19) 14.2.0
 
 $ python3 verify.py coefficients.txt
-Integral 303999999999573 value at origin 9018911637188/9
-Fourier OK degree 21 depth 13 boxes 65989
-Physical OK cells, immediate, boxes, depth, tetrahedra, depth [2247, 1703, 44842, 7, 808, 18]
-Upper bound 288605172390016/303999999999573 approximately 0.9493591197053335
+Integral 1026000000000138 value at origin 9016103415310/9
+Fourier OK degree 24 depth 13 boxes 67067
+Physical OK cells, immediate, boxes, depth, tetrahedra, depth [3102, 2729, 26905, 7, 1078, 16]
+Upper bound 162289861475580/171000000000023 approximately 0.949063517400925
 
 $ g++ -std=c++20 -O3 -Wall -Wextra independent.cpp -lgmpxx -lgmp -o independent
 $ ./independent coefficients.txt
-Integral 303999999999573, 216 times f(0) 216453879292512
-Bound 288605172390016/303999999999573
-Physical OK, 2247 cells, 1308 with positive entries, 94 simplices. Visited 39142 boxes, depth 21
-Fourier OK, visited 345967 boxes, depth 37
+Integral 1026000000000138, 216 times f(0) 216386481967440
+Bound 162289861475580/171000000000023
+Physical OK, 3102 cells, 1658 with positive entries, 195 simplices. Visited 26344 boxes, depth 19
+Fourier OK, visited 352863 boxes, depth 39
 Exact checks passed
 
 Local tools/check.sh using project files at d4bf16ca8808bf761075ec03f18e059c05ff3f99

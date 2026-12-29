@@ -63,7 +63,7 @@ void input(const string &filename) {
                 value += Z(a)*(i?1:4)*(j?1:4)*(k?1:4);
         }
     assert(value>0 && sum>0);
-    Rat bound(4*value,3*sum);
+    Rat bound(9*value,2*sum);
     bound.canonicalize();
     cout << "Integral " << sum << ", 216 times f(0) " << value << endl;
     cout << "Bound " << bound << endl;
@@ -198,7 +198,7 @@ void space() {
     calls=deepest=0;
     int cells=0, tested=0, simplices=0;
     for(int i=0;i<=width+1;i++) for(int j=0;j<=i;j++) for(int k=0;k<=j;k++) {
-        int need=12-i-j-k;
+        int need=18-i-j-k;
         if(need>=3) continue;
         cells++;
         Coeff q;
