@@ -2,6 +2,8 @@
 
 [Project question](https://lefttosolve.com/chemistry/p/yang-maximal-eigenvalue-k-electron-density-matrix) · [Odd exterior-product step](https://lefttosolve.com/p/yang-maximal-eigenvalue-k-electron-density-matrix.R1.H2) · [Verifier](verify.py) · [Certificates](certs) · [Recorded run](verification.txt)
 
+**Twenty-two particles in 30 orbitals.** [All cuts](TwentyTwo.md) follow by combining exact certificates for the 7, 9 and 11 cuts with the third- and fifth-cut results of Gallardo Loya and Nie and the consecutive-degree bound. The two orders at the 9 and 13 split have different certificates. The earlier cases through 20 particles overlap [Nie’s December 27 preprint](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/4ece08a46c35581eef1a54de09f5b86ccdadc497).
+
 **Twenty particles.** [The two central bounds](Twenty.md) hold in every even dimension. Seventeen new fixed-size certificates and one polynomial identity give every cut in each of 28, 30, 32, 34 and 36 orbitals, along with several further cases.
 
 **Twenty-four orbitals.** [Every cut for every even particle count in 24 orbitals](TwentyFour.md) now follows. For the remaining 5 and 15 split the new four-slot certificate gives the sharp value $216/55$. It uses the established 9 and 11 split.

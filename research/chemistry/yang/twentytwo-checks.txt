@@ -1,0 +1,14 @@
+Python 3.12.14 and python-flint 0.9.0
+The mixed.py runs cleared the memoized kernel cache periodically. All assertions remained enabled.
+
+python3 batchmixed.py linked/15-7-30.json.gz
+OK 15-7-30.json.gz: p=15, q=7, M=30, bound=150/13, 219 PSD tests, 23 mixed terms, 37 vanishing coefficients.
+
+python3 mixed.py linked/9-13-30.json.gz
+OK 9-13-30.json.gz: p=9, q=13, M=30, bound=2100/143, 200 PSD tests, 19 mixed terms, 0 vanishing coefficients.
+
+python3 mixed.py linked/13-9-30.json.gz
+OK 13-9-30.json.gz: p=13, q=9, M=30, bound=2100/143, 248 PSD tests, 23 mixed terms, 13 vanishing coefficients.
+
+python3 mixed.py linked/11-11-30.json.gz
+OK 11-11-30.json.gz: p=11, q=11, M=30, bound=2268/143, 243 PSD tests, 23 mixed terms, 3 vanishing coefficients.
