@@ -1,0 +1,277 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype,tikz}
+\usepackage[hmargin=.93in,top=.88in,bottom=.89in,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153347}
+\definecolor{accent}{HTML}{086B63}
+\definecolor{light}{HTML}{D9EFE9}
+\definecolor{link}{HTML}{155C93}
+\definecolor{rust}{HTML}{AD440D}
+\definecolor{off}{HTML}{E8EDEF}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=ink,
+pdftitle={Median eigenvalues and odd cycles},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Median eigenvalues and odd cycles}
+\rhead{\small\color{ink}Spectral graph theory}
+\lfoot{\footnotesize\color{ink}Research note \quad|\quad 29 December 2026}
+\rfoot{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\linespread{1.01}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\newcommand{\page}[1]{\clearpage{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\bfseries\color{accent}#1}\enspace}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\qed}{\hfill$\square$}
+\newcommand{\bnd}[1]{\par\medskip\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{4pt}\hspace{6pt}\begin{minipage}{.964\linewidth}#1\end{minipage}\par\vspace{5pt}}}\par\medskip}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\N}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\qf}{\mathcal Q}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\ind}{\mathbb{1}}
+\begin{document}
+\thispagestyle{first}
+{\small\sffamily\bfseries\color{accent}CHEMICAL GRAPH THEORY \quad / \quad SPECTRAL BOUNDS}
+\par\medskip
+{\fontsize{24}{27}\selectfont\bfseries\color{ink}Median eigenvalues and odd cycles\\[2pt]in graphs of bounded degree\par}
+{\small\color{ink}\texttt{@bigdog69-lab} with OpenAI Codex (GPT-6)\quad $\cdot$\quad Research note for review\par}
+
+Let $G$ be a finite connected simple graph of order $n$ with maximum degree at most $d$. Order its adjacency eigenvalues from largest to smallest. The two median indices are $\lfloor(n+1)/2\rfloor$ and $\lceil(n+1)/2\rceil$. They coincide for odd $n$. In a Hückel model these eigenvalues describe the frontier levels. The odd girth is the length of a shortest odd cycle, taken to be infinite for bipartite graphs.
+
+\bnd{\textbf{\color{ink}Theorem 1.} Suppose $d=4$ and $G$ is not the point--line incidence graph of the projective plane of order three.
+\begin{itemize}
+\setlength{\itemsep}{3pt}
+\item If the odd girth is at least \textbf{87}, both median eigenvalues lie in $[-\sqrt2,\sqrt2]$. There is no restriction on even cycles.
+\item Without any girth hypothesis, more than $n/3568$ eigenvalues, counted with multiplicity, lie in this interval.
+\item The median conclusion also holds if deleting at most $n/3568$ vertices makes $G$ bipartite.
+\end{itemize}}
+
+The theorem addresses part of Conjecture 6.2 of Acharya, Jiang and Zhang [1]. The incidence graph has median eigenvalues $\pm\sqrt3$. The general nonbipartite case remains open here. In particular a count in a symmetric interval alone does not locate either median in an asymmetric spectrum.
+
+\begin{center}
+\begin{tikzpicture}[x=1.58cm,y=1cm,font=\small]
+\fill[light] (-1.4142,.04) rectangle (1.4142,.78);
+\fill[rust!8] (-4,.04) rectangle (-1.4142,.78);
+\fill[rust!8] (1.4142,.04) rectangle (4,.78);
+\draw[ink] (-4,0)--(4,0);
+\foreach \i/\name in {-4/-4,-1.4142/-\sqrt2,0/0,1.4142/\sqrt2,4/4}
+{\draw[ink] (\i,0)--(\i,-.08) node[below=1pt] {$\name$};}
+\foreach \i in {-1.4142,1.4142} {
+ \draw[accent,thick] (\i,.78)--(\i,0);
+ \fill[accent] (\i,0) circle (1.5pt);}
+\node[rust] at (-2.707,.415) {Lower tail $n_-$};
+\node[accent] at (0,.415) {Central count $r$};
+\node[rust] at (2.707,.415) {Upper tail $n_+$};
+\end{tikzpicture}
+
+{\small Both medians are central exactly when $n_-<n/2$ and $n_+<n/2$.}
+\end{center}
+
+\topic{Approach.} We examine the common-neighbour matrix $A^2-(d-2)I$ on vertices reachable in two steps. Small integer vectors and a finite lemma on twelve vertices give local nonpositive directions at a positive fraction of the vertices. A polynomial that approximates the sign on both outer intervals then bounds the two tails separately. The construction handles exact eigenvalues at the endpoints.
+
+\topic{Context.} Mohar and Tayfeh-Rezaie [2] prove the bipartite bound for all $d\ge3$. Acharya, Jeter and Jiang [3] obtain a positive fraction of middle eigenvalues for subcubic graphs. For degree four, other results include the sparse case [4] and bounds from low moments for girth at least seven and for graphs with few short cycles [5]. The odd girth condition permits arbitrarily many squares and hexagons.
+\page{1 \enspace Two-step neighbourhoods}
+
+Throughout, let $d\ge4$, let $s=d-2$, put $t=\sqrt{s}$, and write
+\[
+ B=A^2-sI,\qquad C(x)=\{x\}\cup\bigcup_{y\in N(x)}N(y).
+\]
+For clarity, take two copies of the vertices, called points and lines, with incidence matrix $A$. Thus $B_{aa}=\deg(a)-s\le2$ and for distinct points $a,b$ the entry $B_{ab}$ counts their common lines. Call them linked when this number is positive. The same description holds with points and lines exchanged. This convention applies even in graphs with triangles. Since $A$ is symmetric, a vertex has the same two-step neighbourhood and the same matrix $B$ in both roles.
+
+\topic{Definition.} Call $x$ \emph{marked} if at least one of the following holds.
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item Some nonzero real $u$ supported on $C(x)$ has $u^\top Bu\le-\|u\|^2/18$.
+\item Some nonzero integral $w$ supported on $C(x)$ has $\|w\|^2\le8$ and $w^\top Bw\le0$.
+\end{enumerate}
+Marking is preserved if a diagonal entry of the tested matrix decreases. At an unmarked $x$, all members of $C(x)$ have degree at least $d-1$, and any pair in this set has at most one common line. Otherwise a unit vector or the difference of two unit vectors gives a mark. At most one member has degree $d-1$. For two such points, the difference works if they are linked. If they are unlinked, then neither is $x$ and $e_a-e_x+e_b$ works.
+
+\topic{Finite lemma.} Consider a symmetric $12$ by $12$ matrix with diagonal $2$ and all other entries $0$ or $1$. One vertex is linked to all others. The others consist of three triples and a pair, each internally complete. If the array of links between the first two triples has from two to seven ones, the matrix satisfies one of the two marking tests.
+
+\topic{Exact verification.} The accompanying \code{local.py} proves this lemma. First reduce the $2^9-20=492$ allowed arrays by permuting each triple and exchanging them. There are 22 classes. Extend a representative by adding the third triple and the pair, in that order. Each new column has six free bits against the first two triples. Allow repetitions and sort the columns inside each new group. Every link from the pair to the third triple is tried. A single column or a pair of columns can be rejected early if the corresponding principal submatrix already passes a marking test. Any such witness extends by zeros.
+
+The first test uses the leading principal minors of $I+18B$ on the submatrix. The second uses short vectors from integer elimination and checks the norm and the null equation directly. Missing a short vector would only retain more candidates. After adding $0,1,2,3,4,5$ vertices the numbers of surviving prefixes are respectively $8,109,203,36,4,0$. This proves the lemma.\qed
+\page{2 \enspace Counting links in both directions}
+
+Assume $x$ is unmarked, has degree $d$, and all its neighbours have degree $d$. Put $m=d-1$. The sets
+\[
+ T_y=N(y)\setminus\{x\}\qquad (y\in N(x))
+\]
+are disjoint cliques of size $m$ in the link relation, since a repetition would give two common lines with $x$. For distinct $y,z\in N(x)$ write $g(x;y,z)$ for the number of links between $T_y$ and $T_z$.
+
+\topic{Dichotomy.} Every such number is at most $1$ or at least $m^2-1$. Call the pair low or high accordingly. More generally this conclusion holds for any two full groups at an unmarked centre when there are two further groups of sizes at least three and two respectively.
+
+Indeed, on any three rows and three columns of the array of links, use the centre and the two further groups in the finite lemma. The diagonal entries can be raised to $2$ before the test. Thus each such subarray has at most one $1$ or at most one $0$. The choices of triples are connected by changing a single member at a time. Adjacent choices overlap in at least six cells, so all choices give the same alternative. Any two cells can be put in one subarray. This proves the dichotomy.
+
+\topic{A mixed line forces a mark.} Suppose that for a given line $y$ exactly $r$ of the $m$ pairs $yz$ are high, where $0<r<m$. We claim that the vertex $y$ is marked. Choose $a\in T_y$ of degree $d$, possible because $C(x)$ has at most one point of smaller degree. Assume $y$ unmarked. Apply the dichotomy at $y$ in the reverse incidence structure to its two neighbours $x,a$. Indeed all points on $y$ belong to $C(x)$, so among the remaining groups at $y$ at most one has size $m-1$ and the others have size $m$.
+
+Counting the same paths in the two directions gives
+\[
+ g(y;x,a)=
+ \sum_{z\in N(x)\setminus\{y\}}
+       \#\{b\in T_z:\ b\text{ is linked to }a\}.
+\]
+To see this, a link on the right gives a line $v$ through $a,b$ other than $y$. The pair $z,v$ contributes on the left. Conversely a link between $z\in N(x)\setminus\{y\}$ and $v\in N(a)\setminus\{y\}$ has a common point $b\ne x$. The relevant intermediates are unique because $x$ and $y$ are both unmarked.
+
+Thus $r(m-1)\le g(y;x,a)\le rm+(m-r)$. The lower bound is at least $2$ and the upper bound is at most $m^2-m+1\le m^2-2$, a contradiction.
+
+If both types of pairs occur, there are at least two mixed lines. Otherwise deleting the sole possible mixed vertex of the two-coloured complete graph on $N(x)$ would leave vertices that each see a single colour. They must all see the same colour since each pair shares an edge. This would give only one type throughout.\qed
+\page{3 \enspace When all pairs have the same type}
+
+Keep the assumptions on $x$ from Section 2. If all pairs are low, take one point uniformly and independently in each of four groups. The probability of any link among the chosen points is at most $6/m^2<1$. For a choice without links, twice the centre vector minus the four chosen vectors has squared norm $8$ and quadratic form at most $8+8-16=0$. This contradicts the absence of a mark.
+
+Now assume every pair high. Let $F$ be the graph of missing links in $C(x)$. It has at most $dm/2$ edges on $1+dm$ vertices. On this set
+\[
+ u^\top Bu\le \|u\|^2+\Big(\sum_i u_i\Big)^2-2\sum_{ij\in E(F)}u_i u_j.
+\]
+Two disjoint edges inducing no other edges would mark $x$, by using $+1$ on one and $-1$ on the other. For a vertex of degree at least three in $F$, put $2$ there and $1$ on three of its neighbours. At least $1+dm-4-(dm/2-3)\ge6$ vertices outside these four have no $F$-edge to them. Place $-5/7$ on six of those, and zero elsewhere. The right side is at most $7-12+25/7=-10/7$, less than $-\|u\|^2/18$.
+
+If the maximum degree in $F$ is two and there are adjacent edges, its nonisolated part is one path or cycle with at most five vertices. Indeed distinct edge components or a path or cycle on six or more vertices would give an induced pair of disjoint edges. Give the common endpoint weight $3$, its two neighbours $2$ each and eight isolated vertices $-7/9$ each. Now the bound is $17-24+49/9=-14/9<-\|u\|^2/18$. In both constructions any additional edges among vertices of equal sign only decrease the bound.
+
+\topic{Saturation.} Thus at most one link is missing. A point linked to all $dm$ others must have $d$ lines of size $d$, all contained in $C(x)$, since the sum of the numbers of other points on its lines is at most $dm$. If $a,b$ form the only missing link, all other points are saturated in this sense. Each line through $a$ meeting one of those points contributes $m$ links inside $C(x)$. The other lines through $a$ contribute none. The total $dm-1$ is impossible.
+
+If $F$ is empty, all points are saturated. Every pair has a unique common line, and counting incidences gives $1+dm$ lines. Each line meets $dm$ others, so this incidence component is a projective plane of order $m$. Nondegeneracy follows, for example, by taking a triangle and a point outside its three sides.
+
+If $G$ were nonbipartite, its incidence double cover would be connected, since an odd closed walk permits either parity of walk between any two vertices. Then $A^2=mI+J$ with $J$ all ones. Apart from $d$ the eigenvalues are $\pm\sqrt m$, so trace zero implies $m\mid d^2$, impossible. For bipartite $G$ each incidence component is a copy of $G$. This is precisely the excluded case.
+\page{4 \enspace At least one vertex in every $d$ on average}
+
+Exclude incidence graphs of projective planes of order $d-1$. Write $M$ for the set of marks. We show $|M|\ge n/d$. By Sections 2 and 3 an unmarked vertex of degree $d$ all of whose neighbours have degree $d$ has at least two marked neighbours.
+
+\topic{The remaining local case.} Let $x$ of degree $d-1$ and $y$ of degree $d$ be adjacent and both unmarked. We claim that every $a\in N(y)\setminus\{x\}$ is marked. Here $x,a$ are points and $y$ a line. All the points of $C(x)\setminus\{x\}$ are pairwise linked. Otherwise the vector $2e_x-e_a-e_b$ for two unlinked points gives a mark, since its squared norm is six and its form is at most $4+4-8=0$.
+
+Choose a line $z\ne y$ at $x$ of degree $d$. Such a line exists because $N(x)\subset C(y)$ has at most one member of degree below $d$. Each $b\in N(z)\setminus\{x\}$ is linked to $a$ by a line other than $y,z$. These $m$ lines are distinct, since two points of $N(z)$ cannot share a second line. They belong to $N(a)\subset C(y)$, so choose one of degree $d$ and call it $v$, with corresponding point $b$.
+
+The line $v$ cannot contain $x$ and meets each group $N(u)\setminus\{x\}$, $u\in N(x)$, in at most one point. There are only $d-1$ groups. Thus $v$ has a point $c$ outside $C(x)$. Now $x,a,b,c\in C(a)$, and $2e_x-e_a-e_b+e_c$ has squared norm seven and form at most $4+6-8+2-4=0$. This proves the claim.
+
+\topic{Counting.} Give each marked vertex a unit to distribute equally among all its neighbours, leaving a unit unused if it is isolated. We will have enough for $1/(d-1)$ per unmarked vertex.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item An unmarked vertex of degree $d$ with an unmarked neighbour of degree $d-1$ receives at least $(d-1)/d$ by the claim. It has just one such neighbour and can cover both vertices since $(d-1)/d\ge2/(d-1)$.
+\item Every other unmarked vertex of degree $d$ either has a marked neighbour of degree below $d$, or has at least two marked neighbours. Either suffices.
+\item An unmarked vertex of degree $d-1$ without an unmarked neighbour of degree $d$ has at most one unmarked neighbour. Two unmarked neighbours of degree $d-1$ would share a line in the reverse incidence structure and mark each other. It receives at least $(d-2)/d\ge1/(d-1)$.
+\end{itemize}
+These cases suffice since unmarked vertices have degree at least $d-1$. Hence $|M|\ge(n-|M|)/(d-1)$, as claimed.\qed
+\page{5 \enspace A positive fraction in the central interval}
+
+Let $L(x)$ be the vertices reached in four steps from $x$ that are outside $C(x)$. For any positive semidefinite matrix $Q$ write $a_x$ and $b_x$ for the sums of its diagonal over $C(x)$ and $L(x)$ respectively. Counting walks without immediate reversals and using symmetry gives
+\[
+ \sum_x a_x\le a\tr Q,\qquad \sum_x b_x\le b\tr Q,
+ \qquad a=1+d(d-1),\qquad b=d(d-1)^3.
+\]
+On a set of diagonal sum $a_x$, the compression has norm at most $a_x$. In particular $\|Q^{1/2}u\|\le\sqrt{a_x}\|u\|$ for $u$ supported on $C(x)$.
+
+\topic{Theorem 2.} For any $d\ge4$ under the same exclusion, the number $r$ of eigenvalues in $[-t,t]$ satisfies
+\[
+ r\ \ge\ \frac{n}{d\,s\big(18a+2\sqrt{8ab}\big)} .
+\]
+Indeed take $Q$ to be the spectral projector on this interval, so $B\succeq-sQ$ and $\tr Q=r$. At a marked centre of the first type we get $1\le18s a_x$. For a witness of the second type with strictly negative quadratic form this still holds by integrality. If $Bw=0$, then $Qw=w$ and $a_x\ge1$.
+
+It remains to treat $w^\top Bw=0$ and $Bw\ne0$. Choose $j$ with $(Bw)_j\ne0$ and $w_j(Bw)_j\ge0$. Such an index exists since the sum of the products is zero. Write $\sigma=\operatorname{sign}((Bw)_j)$ and $v=2w-\sigma e_j$. By integrality and $B_{jj}\le2$,
+\[
+ \|v\|^2\le4\|w\|^2+1\le33,\qquad
+ v^\top Bv=B_{jj}-4|(Bw)_j|\le-2 .
+\]
+If $j\in C(x)$ this is the first test. For $j$ outside $C(x)$ we have $j\in L(x)$. Now $u=w-\eta\sigma e_j$ for $0<\eta<1$ gives
+\[
+ 2\eta(1-\eta)\le -u^\top Bu\le s\big(\sqrt{8a_x}+\eta\sqrt{b_x}\big)^2 .
+\]
+Taking $\eta=\sqrt{8a_x}/(2\sqrt{8a_x}+\sqrt{b_x})$ (the inequality for small $\eta$ forces $a_x>0$) gives $1\le 2s(8a_x+\sqrt{8a_xb_x})$. Thus $1\le s(18a_x+2\sqrt{8a_xb_x})$ in all cases. Summing over marks and applying Cauchy--Schwarz proves the theorem.
+
+\topic{Removing a few vertices.} For $d=4$ the denominator above is $8(234+2\sqrt{11232})<3568$. Write $n_+,n_-$ for the counts strictly above $t$ and strictly below $-t$. If $h$ deletions suffice to make the graph bipartite, both counts decrease by between zero and $h$ by interlacing. They become equal by bipartite symmetry. Thus $|n_+-n_-|\le h$ and $2\max(n_+,n_-)\le n-r+h$. In particular $h<r$ suffices for the median bound.
+\page{6 \enspace An odd polynomial with a controlled deficit}
+
+Let $D=d^2-s$ and let $T_k$ denote the Chebyshev polynomial of the first kind, where $k\ge3$ is an integer. Define
+\[
+ g(y)=T_k\!\left(1+2(s-y)/D\right),\qquad
+ p(x)=\frac{2x}{\pi}\int_0^\infty
+       \frac{1-g(x^2)/g(-v^2)}{x^2+v^2}\,\mathrm dv.
+\]
+Here $p$ is an odd polynomial of degree at most $2k-1$. Indeed the divided difference $(g(-v^2)-g(x^2))/(x^2+v^2)$ is a polynomial of total degree at most $k-1$ in $x^2,v^2$. After division by $g(-v^2)$ its coefficients as polynomials in $x^2$ are bounded near $v=0$ and decay at least as $v^{-2}$ at infinity. There are no poles, since $T_k(u)=\cosh(k\,\mathrm{arcosh}\,u)$ for $u\ge1$.
+
+For $x>0$ put
+\[
+ H(x)=\frac2\pi\int_0^\infty\frac{\mathrm du}{(1+u^2)g(-x^2u^2)},
+ \qquad \epsilon=H(t).
+\]
+Substitution $v=xu$ gives $1-p(x)=g(x^2)H(x)$. The function $H$ is positive and decreasing with $H(0)=1/g(0)$ by continuity. Since $|g|\le1$ on $[s,d^2]$, the polynomial approximates the sign within $\epsilon$ on $[-d,-t]\cup[t,d]$. On $[0,t]$ the integrand in $p$ is nonnegative for $x>0$. Consequently
+\[
+ 0\le p(x)\le1-\epsilon g(x^2)\qquad(0\le x\le t).
+\]
+
+\topic{A positive matrix.} For either $X=A$ or $X=-A$, set
+\[
+ Q=\epsilon^{-1}\big((1+\epsilon)I+p(X)-2\I_{(t,\infty)}(X)\big).
+\]
+The last term uses the orthogonal spectral projector. All eigenvalues of $X$ are in $[-d,d]$. On each outer interval the sign approximation gives $Q\succeq0$. At a central eigenvalue $x\in[-t,t]$ the scalar value of $Q$ is at least $1+g(x^2)$. In particular
+\[
+ Q\succeq f(B),\qquad
+ f(z)=T_k\!\left(1+\frac{2\max(0,-z)}{D}\right)-1 .
+\]
+The function $f$ is convex. Indeed all coefficients of $T_k(1+u)$ are nonnegative, as follows by expanding the even powers of the square root in
+$\tfrac12\big((1+u+\sqrt{2u+u^2})^k+(1+u-\sqrt{2u+u^2})^k\big)$.
+
+Thus for every nonzero $v$ with $v^\top Bv\le-\delta\|v\|^2$ and $\delta>0$, Jensen's inequality on its spectral measure gives
+\[
+ \frac{v^\top Qv}{\|v\|^2}\ \ge\ c(\delta),\qquad
+ c(\delta)=T_k(1+2\delta/D)-1 .
+\]
+\page{7 \enspace Separating the two tails}
+
+\topic{Theorem 3.} Assume the exclusion of Section 4 and odd girth at least $2k+1$. With the notation of Sections 5 and 6 put
+\[
+ c_1=c(1/18),\qquad c_2=c(2/33),\qquad
+ L=\left(\sqrt{\frac{a}{c_1}}+\sqrt{\frac{b}{33c_2}}\right)^2.
+\]
+If $L<1/d$, both median eigenvalues belong to $[-t,t]$.
+
+\topic{Proof.} There is no closed odd walk of length at most $2k-1$, since one would contain an odd cycle. Hence $\tr p(X)=0$. If at least $n/2$ eigenvalues of $X$ were strictly above $t$, Section 6 would give $\tr Q\le n$. We show that the marks force a larger trace.
+
+Use $a_x,b_x$ for the diagonal sums of this $Q$. At every marked vertex we claim
+\[
+ 1\le\sqrt{a_x/c_1}+\sqrt{b_x/(33c_2)}. \tag{1}
+\]
+A first-test vector immediately gives $a_x\ge c_1$, and a second-test vector with strictly negative form gives the same bound.
+
+If $Bw=0$, the spectral support of $w$ for $X$ is contained in $\{-t,t\}$. No two vertices in $C(x)$ are adjacent, since that would give an odd closed walk of length at most five. Thus $w^\top Xw=0$ and, by oddness, $w^\top p(X)w=0$. The strict tail projector annihilates $w$. We obtain $a_x\ge (1+\epsilon)/\epsilon\ge g(0)>c_1$. This also treats integral endpoints.
+
+In the remaining case use $j,\sigma,v$ from Section 5. If $j\in C(x)$ the first test applies. Otherwise $j\in L(x)$ and $\|v\|^2=h=4\|w\|^2+1\le33$. By the triangle inequality and Section 6,
+\[
+ \sqrt{h c(2/h)}\le\|Q^{1/2}v\|\le \sqrt{h a_x}+\sqrt{b_x}.
+\]
+We have $c(2/h)\ge c_1$ and $h c(2/h)\ge33c_2$ by convexity and $c(0)=0$. Dividing proves (1).
+
+Squaring (1), summing over marks and using Cauchy--Schwarz on the cross term now gives $n/d\le |M|\le L\tr Q$. This contradicts $\tr Q\le n$. Applying the argument to both signs proves the result.\qed
+
+\topic{Specialization.} At $d=4$ take $k=43$. Then $D=14$, $a=13$, $b=108$. The recurrence $T_{j+1}(u)=2uT_j(u)-T_{j-1}(u)$ starting at $1,u$ gives $T_{43}(127/126)>112$ and $T_{43}(233/231)>142$. Therefore
+\[
+ L<\left(\sqrt{13/111}+\sqrt{108/(33\cdot141)}\right)^2<1/4 .
+\]
+This proves the odd girth assertion. For general $d$, $k=O(d\log d)$ suffices by the hyperbolic cosine formula.
+\page{8 \enspace Examples, checks and sources}
+
+\topic{Examples.} For any odd $\ell\ge87$ the Cartesian product $C_\ell\square C_4$ is connected, $4$-regular and nonbipartite, with a square through every vertex. An odd closed walk must use an odd number of steps in the first coordinate and therefore at least $\ell$ of them. Section 7 applies. In the other direction, deleting one vertex from a long odd cycle suffices to apply Section 5 even when other short odd cycles pass through that same vertex. For instance, one may join a triangle by a bridge to a large connected bipartite graph at a vertex of degree at most three.
+
+\topic{The exceptional graph.} A plane of order three has thirteen points, thirteen lines, four points per line and four lines per point. For completeness, remove a line to give four parallel classes of three lines each. Label the $3$ by $3$ grid defined by two classes with coordinates in $\mathbb F_3$. The other six affine lines are graphs of distinct permutations of the three elements, so they are exactly $y=\pm x+b$. Restoring the four directions at infinity gives $\mathrm{PG}(2,3)$. The incidence matrix $U$ satisfies $UU^\top=3I+J$. The adjacency eigenvalues of the incidence graph are $\pm4$ and twelve copies each of $\pm\sqrt3$.
+
+\topic{Reproduction.} Run \code{python3 local.py} and \code{python3 constants.py} in the accompanying directory with assertions enabled. The first file is the finite part of Section 1. The second verifies the rational inequalities in Sections 5 and 7. All remaining arguments are in this note, including the passage from the finite cases to all sizes. The proof is for review and is not formalized in Lean.
+
+\topic{Sources.} The common-neighbour matrix follows [2]. The local test with a quantitative negative direction, the counting argument and the odd polynomial are the approach used here.
+\begin{enumerate}
+\setlength{\itemsep}{4pt}
+\item H. Acharya, Z. Jiang and S. Zhang. \emph{Bounds on median eigenvalues of graphs of bounded degree}. \href{https://arxiv.org/abs/2603.27434}{arXiv:2603.27434}, Conjecture 6.2.
+\item B. Mohar and B. Tayfeh-Rezaie. \emph{Median eigenvalues of bipartite graphs}. \href{https://arxiv.org/abs/1312.2613}{arXiv:1312.2613}, Theorems 1 and 3.
+\item H. Acharya, B. Jeter and Z. Jiang. \emph{Median eigenvalues of subcubic graphs}. \href{https://arxiv.org/abs/2502.13139}{arXiv:2502.13139}, Theorems 1.1 and 1.2.
+\item Z. Chen, Y. Wang and X.-D. Zhang. \emph{Sharp upper bounds for the median eigenvalues of graphs}. \href{https://arxiv.org/abs/2608.09353}{arXiv:2608.09353}.
+\item FormalChem Collaboration. \emph{Resolution of Mohar's median eigenvalue conjecture, disproof of the average-degree variant, and quantitative spectral gaps}. \href{https://doi.org/10.5281/zenodo.25652637}{doi:10.5281/zenodo.25652637}, section on AJZ Conjecture 6.2.
+\end{enumerate}
+
+\smallskip
+\small\color{ink}Prepared for \href{https://lefttosolve.com/chemistry/p/median-eigenvalues-degree-four-sqrt-two}{LeftToSolve Chemistry}. A counterexample would still have to be sought among the remaining graphs. This note offers no counterexample.
+\end{document}

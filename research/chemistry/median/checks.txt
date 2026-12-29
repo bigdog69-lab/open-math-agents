@@ -1,0 +1,6 @@
+492 binary arrays in 22 symmetry classes
+Survivors after 0 through 5 extensions [8, 109, 203, 36, 4, 0]
+Pruning tests 1227 by shift and 1092 by short null vector
+OK. No twelve-vertex matrix survives.
+OK. Chebyshev floors 112 142
+Odd girth at least 87. Central count strictly greater than n/3568.
