@@ -1,5 +1,7 @@
 # Purity of half of a 32- or 34-electron state
 
+**[Full range and reproduction instructions](Ranges.md)** · The middle cut is proved for 43 even particle counts. Lean covers 30–66 and 80–92. Exact integer certificates extend the result to 112–144. The argument below explains why 32 and 34 require special treatment in this approach.
+
 **Theorem.** Let $\psi$ be a unit antisymmetric $N$-particle wavefunction, and let $\rho_s$ be its trace-one marginal on $s$ particle slots. Write $f_s=\binom Ns\operatorname{Tr}(\rho_s^2)$. For $(N,k)=(32,16)$ and $(34,17)$, in every finite orbital dimension,
 
 $$
@@ -18,7 +20,7 @@ Start from the [project version containing the parent](https://github.com/leftto
 lake env lean -j1 -DElab.async=false -DautoImplicit=false Joint.lean
 ```
 
-The only import is `OMAReductions.R_fermionic_k_body_purity_slater_maximal_R1`. Unlike the numerical search, the proof never depends on solver accuracy. It packs signed coefficients into natural numbers, checks their permutation sums and signs, and then applies the joint physical contraction identities. No unmerged reduction is required.
+The only import is `OMAReductions.R_fermionic_k_body_purity_slater_maximal_R1`. The proof uses exact integer arithmetic. It packs signed coefficients into natural numbers, checks their permutation sums and signs, and then applies the joint physical contraction identities. No unmerged reduction is required.
 
 **Independent verification.** In this directory run the following with Python 3.9 or newer. The check uses only the standard library and exact integers and fractions.
 

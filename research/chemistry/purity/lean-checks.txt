@@ -1,0 +1,14 @@
+Lean 4.33.1, one thread, Elab.async=false, autoImplicit=false.
+All 17 modules listed in Ranges.md compiled successfully.
+
+FParameters.lean  'FermionJoint.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+FDual.lean  'FermionJoint.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+FCert32.lean  'FermionJoint.case32' depends on axioms: [propext, Classical.choice, Quot.sound]
+FCert34.lean  'FermionJoint.case34' depends on axioms: [propext, Classical.choice, Quot.sound]
+FMain.lean  'OMA.R_fermionic_k_body_purity_slater_maximal_R1_H2_R3.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+FMain.lean  'FermionJoint.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+FSingle.lean  'JointAquila.simple_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+FAll.lean  'finite1' depends on axioms: [propext, Classical.choice, Quot.sound]
+FAll.lean  'finite2' depends on axioms: [propext, Classical.choice, Quot.sound]
+FAll.lean  'finite3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bind.lean  'FermionJoint.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
