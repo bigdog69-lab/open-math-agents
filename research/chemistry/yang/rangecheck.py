@@ -1,10 +1,11 @@
 """Exact polynomial identity for a family of ambient dimensions.
 
-Uses full symmetric tensor kernels at two or three parameter values.
-See Range.md and Sixteen.md for the degree bounds before interpolation.
+Uses full symmetric tensor kernels at two to four parameter values.
+See Range.md, Sixteen.md and Eighteen.md for the degree bounds before interpolation.
 The independent tests run with Python 3.10+ and python-flint.
 """
 import gzip
+from decimal import Decimal
 from collections import defaultdict
 from verify import (Path, sys, json, comb, prod, lcm, fac, fmpz_mat, ctx, D,
                     kernel, all_tables, read_poly, transpose_cross, squash, yang, F)
@@ -57,7 +58,7 @@ def masks(raw,e,m,h,d):
         if h == -1:
             assert a == margins
         else:
-            assert a[2] <= 2 and all(x<=y for x,y in zip(a,margins))
+            assert a[2] <= 3 and all(x<=y for x,y in zip(a,margins))
         out.append((tuple(s),tuple(r),a))
     assert len({(sum(s),sum(r)) for s,r,a in out}) == 1
     return out
@@ -131,7 +132,9 @@ def factors(p,q,d):
 
 def check(path):
     with gzip.open(path,'rt',encoding='utf-8') as f:
-        obj = json.load(f)
+        # Some entries exceed Python's default decimal digit threshold.
+        # Decimal parses integers exactly and keeps this change local.
+        obj = json.load(f, parse_int=lambda s: int(Decimal(s)))
     p,q,d = obj['p'],obj['q'],obj['d']
     assert all(type(k) is int for k in (p,q,d)) and d>=2*p+q
     U,V = factors(p,q,d)
@@ -143,7 +146,7 @@ def check(path):
     # last diagonal entry is bounded by its auxiliary last-color count.
     height = max([1]+[s[2]+sum(r)-r[2]+e
                       for h,e,shift,c,raw,*_ in tests if h != -1 for s,r in raw])
-    assert height in (1,2)
+    assert height in (1,2,3)
     cap = fac(d+2*height)**6
     scale = fac(height)  # Clear the denominators of Lagrange interpolation.
     total = defaultdict(lambda:defaultdict(int))
@@ -169,9 +172,12 @@ def check(path):
             basis = [(scale,)]
         elif height == 1:
             basis = [(1,-1),(0,1)]
-        else:
+        elif height == 2:
             # Twice the Lagrange basis on 0,1,2 in increasing powers.
             basis = [(2,-3,1),(0,4,-2),(0,-1,1)]
+        else:
+            # Six times the Lagrange basis on 0,1,2,3.
+            basis = [(6,-11,6,-1),(0,18,-15,3),(0,-9,12,-3),(0,2,-3,1)]
         for step,poly in enumerate(basis):
             for k,values in pull(group,h,m,d+2*step,cap):
                 for t,v in values.items():

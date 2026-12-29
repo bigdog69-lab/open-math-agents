@@ -1,0 +1,46 @@
+Python 3.12.14 and python-flint 0.9.0
+
+python3 mixed.py linked/9-9-24.json.gz
+OK 9-9-24.json.gz: p=9, q=9, M=24, bound=245/33, 158 PSD tests, 19 mixed terms, 3 vanishing coefficients.
+
+python3 mixed.py linked/9-9-26.json.gz
+OK 9-9-26.json.gz: p=9, q=9, M=26, bound=980/99, 161 PSD tests, 19 mixed terms, 0 vanishing coefficients.
+
+python3 mixed.py linked/11-7-24.json.gz
+OK 11-7-24.json.gz: p=11, q=7, M=24, bound=224/33, 158 PSD tests, 19 mixed terms, 13 vanishing coefficients.
+
+python3 mixed.py linked/11-7-26.json.gz
+OK 11-7-26.json.gz: p=11, q=7, M=26, bound=98/11, 168 PSD tests, 19 mixed terms, 3 vanishing coefficients.
+
+python3 mixed.py linked/11-7-28.json.gz
+OK 11-7-28.json.gz: p=11, q=7, M=28, bound=1568/143, 171 PSD tests, 19 mixed terms, 0 vanishing coefficients.
+
+python3 mixed.py linked/13-5-24.json.gz
+OK 13-5-24.json.gz: p=13, q=5, M=24, bound=56/11, 122 PSD tests, 19 mixed terms, 37 vanishing coefficients.
+
+python3 mixed.py linked/13-5-26.json.gz
+OK 13-5-26.json.gz: p=13, q=5, M=26, bound=70/11, 137 PSD tests, 19 mixed terms, 13 vanishing coefficients.
+
+python3 mixed.py linked/13-5-28.json.gz
+OK 13-5-28.json.gz: p=13, q=5, M=28, bound=98/13, 147 PSD tests, 19 mixed terms, 3 vanishing coefficients.
+
+python3 mixed.py linked/13-5-30.json.gz
+OK 13-5-30.json.gz: p=13, q=5, M=30, bound=112/13, 150 PSD tests, 19 mixed terms, 0 vanishing coefficients.
+
+python3 rangecheck.py range/9-9-28.json.gz
+Checking color -1 with 13218 ordered pairs of modes.
+Checking color 0 with 13404 ordered pairs of modes.
+Checking color 2 with 5191 ordered pairs of modes.
+OK 9-9-28.json.gz: p=9, q=9, all d=28+2t for integer t>=0, 793 positive tests, 38 mixing weights, checked coefficients through degree 6.
+
+python3 rangecheck.py range/11-7-30.json.gz
+Checking color -1 with 9077 ordered pairs of modes.
+Checking color 0 with 24960 ordered pairs of modes.
+Checking color 2 with 5259 ordered pairs of modes.
+OK 11-7-30.json.gz: p=11, q=7, all d=30+2t for integer t>=0, 963 positive tests, 76 mixing weights, checked coefficients through degree 8.
+
+python3 rangecheck.py range/13-5-32.json.gz
+Checking color -1 with 3708 ordered pairs of modes.
+Checking color 0 with 50043 ordered pairs of modes.
+Checking color 2 with 7301 ordered pairs of modes.
+OK 13-5-32.json.gz: p=13, q=5, all d=32+2t for integer t>=0, 997 positive tests, 95 mixing weights, checked coefficients through degree 9.
