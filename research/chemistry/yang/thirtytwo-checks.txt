@@ -1,0 +1,35 @@
+Python 3.12.14 and python-flint 0.9.0
+Exact arithmetic with the cofactor reduction and the spectral comparisons in Spectral.md.
+
+python3 sector32.py sector/9-15-32.json.gz
+OK 9-15-32.json.gz: p=9, q=15, M=32, bound=220/13, 211 PSD tests, 34 spectral terms, 0 comparisons, 0 vanishing coefficients.
+
+python3 sector32.py sector/11-13-32.json.gz
+OK 11-13-32.json.gz: p=11, q=13, M=32, bound=252/13, 271 PSD tests, 41 spectral terms, 0 comparisons, 3 vanishing coefficients.
+
+python3 sector32.py sector/11-15-32.json.gz
+OK 11-15-32.json.gz: p=11, q=15, M=32, bound=192/13, 284 PSD tests, 41 spectral terms, 0 comparisons, 13 vanishing coefficients.
+
+python3 sector32.py sector/13-13-32.json.gz
+OK 13-13-32.json.gz: p=13, q=13, M=32, bound=1008/65, 320 PSD tests, 48 spectral terms, 0 comparisons, 37 vanishing coefficients.
+
+python3 sector32.py sector/11-17-32.json.gz
+OK 11-17-32.json.gz: p=11, q=17, M=32, bound=9, 285 PSD tests, 41 spectral terms, 0 comparisons, 37 vanishing coefficients.
+
+python3 sector32.py sector/13-15-32.json.gz
+OK 13-15-32.json.gz: p=13, q=15, M=32, bound=48/5, 333 PSD tests, 48 spectral terms, 0 comparisons, 83 vanishing coefficients.
+
+python3 sector32.py sector/9-17-32.json.gz
+OK 9-17-32.json.gz: p=9, q=17, M=32, bound=165/13, 209 PSD tests, 34 spectral terms, 2 comparisons, 3 vanishing coefficients.
+
+python3 sector32.py sector/9-19-32.json.gz
+OK 9-19-32.json.gz: p=9, q=19, M=32, bound=55/7, 199 PSD tests, 34 spectral terms, 2 comparisons, 13 vanishing coefficients.
+
+python3 sector32.py sector/7-17-32.json.gz
+OK 7-17-32.json.gz: p=7, q=17, M=32, bound=165/13, 123 PSD tests, 27 spectral terms, 2 comparisons, 0 vanishing coefficients.
+
+python3 sector32.py sector/7-19-32.json.gz
+OK 7-19-32.json.gz: p=7, q=19, M=32, bound=880/91, 123 PSD tests, 27 spectral terms, 2 comparisons, 0 vanishing coefficients.
+
+python3 sector32.py sector/7-21-32.json.gz
+OK 7-21-32.json.gz: p=7, q=21, M=32, bound=44/7, 120 PSD tests, 27 spectral terms, 2 comparisons, 3 vanishing coefficients.
