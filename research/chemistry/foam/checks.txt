@@ -1,0 +1,35 @@
+Verification on 29 December 2026
+Python 3.12.14, python-flint 0.9.0 (second check only)
+
+$ python3 vcur.py
+PASS   BCC trial perimeter < 5.3062760204
+PASS   sector infimum > 5.3062760195
+
+$ python3 moments.py
+PASS   monomial upper bound
+PASS   monomial sector lower bound
+
+Direct Lean 4.33.1 audit of the flat proof and its parent reduction
+
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoamCap.reference_perimeter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoamCap.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_one_cell_foam_body_centred_cubic_optimal_R1.many_directions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_one_cell_foam_body_centred_cubic_optimal_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Local tools/check.sh using project files at 5dbb27f8dfc57d233462bae894222767de141b4d
+The reduction was staged locally to check its first step.
+
+File  Reduction.lean
+Project path  reductions/one-cell-foam-body-centred-cubic-optimal.R1.lean
+SHA-256  5ac1aa461234f612111dc9c23bb8cf81503b494eb02c1f5dfeaee1f8f840058c
+Local result  accepted
+kernel accepted; axioms within propext, Classical.choice, Quot.sound
+
+File  Flat.lean
+Project path  proofs/one-cell-foam-body-centred-cubic-optimal.R1.H1.lean
+SHA-256  8d76a9161ed6fa7568d8ba097c891833ed1341bc58ae0ef12f985d753605a19b
+Local result  accepted
+kernel accepted; axioms within propext, Classical.choice, Quot.sound

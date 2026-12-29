@@ -1,0 +1,309 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype,tikz}
+\usepackage[hmargin=.93in,top=.88in,bottom=.89in,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153347}
+\definecolor{accent}{HTML}{086B63}
+\definecolor{light}{HTML}{D9EFE9}
+\definecolor{link}{HTML}{155C93}
+\definecolor{rust}{HTML}{AD440D}
+\definecolor{off}{HTML}{E8EDEF}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=ink,
+pdftitle={A curved cell for the BCC lattice},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}A curved cell for the BCC lattice}
+\rhead{\small\color{ink}Geometry of foams}
+\lfoot{\footnotesize\color{ink}Research note \quad|\quad 29 December 2026}
+\rfoot{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\linespread{1.005}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\newcommand{\page}[1]{\clearpage{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\bfseries\color{accent}#1}\enspace}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\qed}{\hfill$\square$}
+\newcommand{\bnd}[1]{\par\medskip\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{4pt}\hspace{6pt}\begin{minipage}{.964\linewidth}#1\end{minipage}\par\vspace{5pt}}}\par\medskip}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\HHH}{\mathsf H}
+\newcommand{\Per}{\operatorname{Per}}
+\newcommand{\sqroot}{\operatorname{sqrt}}
+\newcommand{\area}{\operatorname{area}}
+\begin{document}
+\thispagestyle{first}
+{\small\sffamily\bfseries\color{accent}GEOMETRIC ANALYSIS \quad / \quad ONE-CELL FOAMS}
+\par\medskip
+{\fontsize{24}{27}\selectfont\bfseries\color{ink}A curved cell for the\\[2pt]body-centred cubic lattice\par}
+{\small\color{ink}\texttt{@bigdog69-lab} with OpenAI Codex (GPT-6)\quad $\cdot$\quad 29 December 2026\par}
+
+How small can the area of a single cell be if its lattice translates tile space? Fix volume one and count each face in full. Write $p(\Lambda)$ for the infimum of De Giorgi perimeter over measurable fundamental domains of the lattice $\Lambda$.
+
+\bnd{\textbf{A rigorous trial cell.} For the body-centred cubic lattice of covolume one,
+\[
+                    p(\mathrm{BCC}) < 5.3062760204 .
+\]
+The same calculation locates the infimum $I$ of a paired surface problem, allowing folds in the patches, within
+\[
+               5.3062760195 < I < 5.3062760204 .
+\]
+The lower bound requires the boundary pattern on page 2. It does not give a lower bound for arbitrary fundamental domains.}
+
+\begin{minipage}[c]{.403\linewidth}
+\centering
+\begin{tikzpicture}[scale=2.79,line join=round]
+\filldraw[draw=ink,fill=light,line width=.59pt] (0.58961,0.06726) -- (0.99345,-0.23840) -- (0.58961,-0.81814) -- (0.18577,-0.51247) -- cycle;
+\draw[ink!55,line width=.33pt] (0.58961,-0.37544) -- (0.58961,0.06726);
+\draw[ink!55,line width=.33pt] (0.58961,-0.37544) -- (0.99345,-0.23840);
+\draw[ink!55,line width=.33pt] (0.58961,-0.37544) -- (0.58961,-0.81814);
+\draw[ink!55,line width=.33pt] (0.58961,-0.37544) -- (0.18577,-0.51247);
+\filldraw[draw=ink,fill=ink!19,line width=.59pt] (-0.80769,-0.71677) -- (-1.10249,-0.08635) -- (-0.80769,0.16863) -- (-0.51288,-0.46179) -- cycle;
+\filldraw[draw=ink,fill=off,line width=.59pt] (-0.40384,0.74836) -- (-0.29481,1.07312) -- (0.40384,1.02243) -- (0.29481,0.69768) -- cycle;
+\filldraw[draw=ink,fill=accent!17,line width=.59pt] (-0.51288,-0.46179) -- (-0.80769,0.16863) -- (-0.40384,0.74836) -- (0.29481,0.69768) -- (0.58961,0.06726) -- (0.18577,-0.51247) -- cycle;
+\draw[ink!55,line width=.33pt] (-0.10904,0.11795) -- (-0.51288,-0.46179);
+\draw[ink!55,line width=.33pt] (-0.10904,0.11795) -- (-0.80769,0.16863);
+\draw[ink!55,line width=.33pt] (-0.10904,0.11795) -- (-0.40384,0.74836);
+\draw[ink!55,line width=.33pt] (-0.10904,0.11795) -- (0.29481,0.69768);
+\draw[ink!55,line width=.33pt] (-0.10904,0.11795) -- (0.58961,0.06726);
+\draw[ink!55,line width=.33pt] (-0.10904,0.11795) -- (0.18577,-0.51247);
+\filldraw[draw=ink,fill=ink!10,line width=.59pt] (-1.10249,-0.08635) -- (-0.99345,0.23840) -- (-0.58961,0.81814) -- (-0.29481,1.07312) -- (-0.40384,0.74836) -- (-0.80769,0.16863) -- cycle;
+\filldraw[draw=ink,fill=accent!10,line width=.59pt] (0.29481,0.69768) -- (0.40384,1.02243) -- (0.80769,0.71677) -- (1.10249,0.08635) -- (0.99345,-0.23840) -- (0.58961,0.06726) -- cycle;
+\filldraw[draw=ink,fill=ink!26,line width=.59pt] (0.58961,-0.81814) -- (0.29481,-1.07312) -- (-0.40384,-1.02243) -- (-0.80769,-0.71677) -- (-0.51288,-0.46179) -- (0.18577,-0.51247) -- cycle;
+\filldraw[fill=accent!85,draw=accent] (-0.10904,0.11795) -- (0.18577,-0.51247) -- (0.38769,-0.22261) -- cycle;
+\filldraw[fill=rust!85,draw=rust] (0.58961,-0.37544) -- (0.18577,-0.51247) -- (0.38769,-0.22261) -- cycle;
+\draw[fill=white,draw=ink,line width=.7pt] (-0.10904,0.11795) circle (1.4pt) node[above left,inner sep=1.7pt,text=ink]{\small$H$};
+\draw[fill=white,draw=ink,line width=.7pt] (0.18577,-0.51247) circle (1.4pt) node[below left,inner sep=1.7pt,text=ink]{\small$A$};
+\draw[fill=white,draw=ink,line width=.7pt] (0.38769,-0.22261) circle (1.4pt) node[above right,inner sep=1.7pt,text=ink]{\small$B$};
+\draw[fill=white,draw=ink,line width=.7pt] (0.58961,-0.37544) circle (1.4pt) node[right,inner sep=1.7pt,text=ink]{\small$C$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.566\linewidth}
+\textbf{Where the gain comes from}\par
+The flat truncated octahedron has area\[
+3(1+2\sqrt 3)/4^{2/3}\simeq5.314740.
+\]
+Its faces meet at the wrong angles for equilibrium. Moving their common edges lets the hexagons bend while the squares stay in their planes.\par
+The drawing shows the original tile. One \textcolor{accent}{\textbf{hexagon sector}} $HAB$ and one \textcolor{rust}{\textbf{square sector}} $CAB$ meet at the edge that moves. Their areas have different multiplicities in the full cell.
+\end{minipage}
+
+\topic{Scope.} Kelvin proposed a curved cell in 1887. Our contribution is an explicit polynomial deformation and a matching flux bound with two short arithmetic checks. We make no claim of a new numerical record. Cesaroni and Novaga prove optimality of the flat truncated octahedron among parallelohedra. Since a convex lattice tile is a parallelohedron up to its boundary, the strict improvement excludes all convex competitors. The comparison across all lattices with arbitrary measurable tiles remains open.
+
+{\footnotesize\color{ink}The accompanying Lean proof verifies the flat comparison in the project convention. The curved construction and its lower bound use the mathematical argument here and integer certificates.}
+
+\page{1\quad The paired surface problem}
+Work first at covolume four. The lattice $\Lambda_0$ consists of the integer triples whose coordinates all have the same parity. Its Voronoi cell is
+\[
+ P=\{(x,y,z)\in[-1,1]^3:\ |x|+|y|+|z|\le3/2\}.
+\]
+Indeed, the axial vectors of length two and the eight sign vectors give these planes. They imply every other bisector inequality. For even coordinates, $2|k|\le k^2$ for each coordinate $k$. For odd ones, start from a sign vector and use $2(|k|-1)\le k^2-1$. Scaling lengths by $4^{-1/3}$ gives the lattice and volumes of the question.
+
+\topic{Two sectors.} Put $H=(1,1,1)/2$, $A=(1,1/2,0)$, $B=(1,1/4,1/4)$ and $C=(1,0,0)$. There are twelve copies of $HAB$ per hexagon and eight copies of $CAB$ per square. Use affine coordinates on space
+\begin{equation}
+ X(u,v,w)=\left(\frac{1+u+v}2,\ \frac12-\frac v4+w,\
+               \frac12-\frac u2-\frac v4+w\right).
+ \tag{1}
+\end{equation}
+The triangle $T=\{u,v\ge0,\ u+v\le1\}$ at $w=0$ maps to $HAB$ in that order. In particular, $A$ corresponds to $(1,0)$.
+
+\topic{Admissible pairs.} Take any two piecewise smooth parametrized disks $\HH,\QQ$ with the following boundaries. Allow self-intersections, and count area with multiplicity. The common arc joins $A$ to a point $B'=(1,b,b)$, with $b$ free.
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\topsep}{2pt}
+\item The hexagon patch follows $H\to A$ on the fixed segment, $A\to B'$ in the plane $x=1$, then $B'\to H$ in the plane $y=z$.
+\item The square patch follows $C\to A$ on the fixed segment, the same arc $A\to B'$, then $B'\to C$ on the line $x=1,\ y=z$.
+\end{itemize}
+We require only piecewise $C^1$ maps on finite subdivisions with compatible traces. Neither monotonicity of the free arcs nor injectivity of the projected interiors is needed. Define
+\begin{equation}
+ I=4^{-2/3}\inf_{\HH,\QQ}\big(96\,\area(\HH)+48\,\area(\QQ)\big).
+ \tag{2}
+\end{equation}
+We also bound the infimum over the smaller class of actual tiles assembled with these sector symmetries and matching interfaces. Any lower bound for (2) applies to such a tile with embedded faces meeting only along seams. A trial pair need not extend to a tile, so we verify that separately.
+
+\page{2\quad A periodic deformation without overlaps}
+Take the degree-16 polynomial $f$ in Section 5. It vanishes on $v=0$ and obeys
+\begin{equation}
+       |f|\le1/50,\qquad |f_u|,|f_v|\le1/20\qquad\text{on }T .
+ \tag{3}
+\end{equation}
+Move $X(u,v,0)$ to $X(u,v,f(u,v))$. The arc $AB$ in the plane $x=1$ becomes the arc $A B'$ given by $v=1-u$. Fill the square sector by straight segments from $C$ to this arc, using linear interpolation of the displacement from zero at $C$.
+
+\topic{Matching all copies.} On the positive hexagon, sort coordinates in decreasing order. Where the middle coordinate is at most $1/2$, the resulting sector is $HAB$. Its reflection by
+\[
+              R(x,y,z)=(1-z,1-y,1-x)
+\]
+fills the remaining sorted sector. Extend the map equivariantly under $R$ and permutations. On the shared segment $HA$ the displacement vanishes. On $HB$ it preserves $y=z$, so the two copies agree. The third kind of edge, shared by two hexagons, is the image of $AB$ under $R$ and permutations. Its points remain in their original coordinate plane.
+
+Obtain all faces by signed permutations, using the square construction on each square. Adjacent patches agree by the boundary conditions. Across each square, translation agrees with reflection in its plane since the square stays planar. On the positive hexagon the map commutes with $X\mapsto(1,1,1)-X$, the composition of $R$ with a permutation. Consequently the displacement on that face agrees with the translated displacement from the opposite face. The other hexagons follow by symmetry.
+
+\topic{An injectivity check.} Extend the displacement from the faces linearly on rays from the cell centre and then periodically. In a cone over either sector the displacement is a fixed vector of norm $\sqrt 2$ times $\lambda f(U/\lambda,V/\lambda)$, where the linear forms are
+\[
+\begin{array}{c|ccc}
+ &\lambda&U&V\\ \hline
+ HAB & 2(x+y+z)/3 & 2(y-z) & 2x-\lambda-U\\
+ CAB & 2(y+z) & 2(y-z) & 4z
+\end{array}
+\]
+For $CAB$ the formula also applies along the line $\lambda=0$ by continuity. In both rows $\|\nabla\lambda\|,\|\nabla U\|\le3$ and $\|\nabla V\|\le4$. Since $u+v\le1$, the derivative of the displacement has norm at most
+$\sqrt2\,(3\cdot 7/100+7/20)<1$.
+The estimate extends across seams by continuity and subdivision of line segments. The identity plus this periodic displacement is bi-Lipschitz and onto by the contraction mapping theorem. Thus it takes the original tiling to a tiling by translates with the same covolume. The piecewise smooth boundary has the usual surface area as perimeter.
+
+\begin{center}
+\begin{minipage}[c]{.47\linewidth}
+\centering
+\begin{tikzpicture}[x=5.75cm,y=.127cm]
+\foreach \b in {8,16}{\draw[ink!20] (0,\b)--(1,\b) node[pos=0,left,ink,font=\scriptsize]{\b};}
+\fill[light] (0,0) -- (0.00000,16.31463) -- (0.01563,16.31122) -- (0.03125,16.30100) -- (0.04688,16.28396) -- (0.06250,16.26010) -- (0.07813,16.22941) -- (0.09375,16.19188) -- (0.10938,16.14749) -- (0.12500,16.09623) -- (0.14063,16.03809) -- (0.15625,15.97303) -- (0.17188,15.90105) -- (0.18750,15.82210) -- (0.20313,15.73618) -- (0.21875,15.64324) -- (0.23438,15.54325) -- (0.25000,15.43617) -- (0.26563,15.32197) -- (0.28125,15.20061) -- (0.29688,15.07204) -- (0.31250,14.93621) -- (0.32813,14.79308) -- (0.34375,14.64258) -- (0.35938,14.48467) -- (0.37500,14.31928) -- (0.39063,14.14634) -- (0.40625,13.96580) -- (0.42188,13.77757) -- (0.43750,13.58158) -- (0.45313,13.37776) -- (0.46875,13.16601) -- (0.48438,12.94624) -- (0.50000,12.71837) -- (0.51563,12.48229) -- (0.53125,12.23790) -- (0.54688,11.98509) -- (0.56250,11.72374) -- (0.57813,11.45372) -- (0.59375,11.17492) -- (0.60938,10.88717) -- (0.62500,10.59035) -- (0.64063,10.28428) -- (0.65625,9.96881) -- (0.67188,9.64374) -- (0.68750,9.30890) -- (0.70313,8.96407) -- (0.71875,8.60904) -- (0.73438,8.24358) -- (0.75000,7.86743) -- (0.76563,7.48033) -- (0.78125,7.08197) -- (0.79688,6.67202) -- (0.81250,6.25009) -- (0.82813,5.81578) -- (0.84375,5.36862) -- (0.85938,4.90808) -- (0.87500,4.43359) -- (0.89063,3.94449) -- (0.90625,3.44002) -- (0.92188,2.91928) -- (0.93750,2.38105) -- (0.95313,1.82360) -- (0.96875,1.24427) -- (0.98438,0.63876) -- (1.00000,0.00000) -- cycle;
+\draw[accent,line width=1.1pt] plot coordinates {(0.00000,16.31463) (0.01563,16.31122) (0.03125,16.30100) (0.04688,16.28396) (0.06250,16.26010) (0.07813,16.22941) (0.09375,16.19188) (0.10938,16.14749) (0.12500,16.09623) (0.14063,16.03809) (0.15625,15.97303) (0.17188,15.90105) (0.18750,15.82210) (0.20313,15.73618) (0.21875,15.64324) (0.23438,15.54325) (0.25000,15.43617) (0.26563,15.32197) (0.28125,15.20061) (0.29688,15.07204) (0.31250,14.93621) (0.32813,14.79308) (0.34375,14.64258) (0.35938,14.48467) (0.37500,14.31928) (0.39063,14.14634) (0.40625,13.96580) (0.42188,13.77757) (0.43750,13.58158) (0.45313,13.37776) (0.46875,13.16601) (0.48438,12.94624) (0.50000,12.71837) (0.51563,12.48229) (0.53125,12.23790) (0.54688,11.98509) (0.56250,11.72374) (0.57813,11.45372) (0.59375,11.17492) (0.60938,10.88717) (0.62500,10.59035) (0.64063,10.28428) (0.65625,9.96881) (0.67188,9.64374) (0.68750,9.30890) (0.70313,8.96407) (0.71875,8.60904) (0.73438,8.24358) (0.75000,7.86743) (0.76563,7.48033) (0.78125,7.08197) (0.79688,6.67202) (0.81250,6.25009) (0.82813,5.81578) (0.84375,5.36862) (0.85938,4.90808) (0.87500,4.43359) (0.89063,3.94449) (0.90625,3.44002) (0.92188,2.91928) (0.93750,2.38105) (0.95313,1.82360) (0.96875,1.24427) (0.98438,0.63876) (1.00000,0.00000)};
+\draw[ink] (0,18)--(0,0)--(1,0);
+\node[below,font=\small] at (0,0) {$B'$};
+\node[below,font=\small] at (1,0) {$A$};
+\node[below,font=\small,ink] at (.5,0) {$u$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.49\linewidth}
+{\small\textbf{\color{ink}Displacement of the common edge.}
+The curve gives $1{,}000\,f(u,1-u)$ for our trial cell. Both $y$ and $z$ move by the same amount. At $B$ each increases by about $0.0163$ before volume scaling, while the vertex $A$ stays fixed.}
+\end{minipage}
+\end{center}
+
+
+\page{3\quad A common boundary term}
+Orient $\HH$ by $H,A,B'$ and $\QQ$ by $C,A,B'$. On $AB'$ put
+\[
+                   J=\int_{B'\to A} w\,\dd u .
+\]
+The coordinate $u=2(y-z)$ runs from 0 to 1, possibly with reversals. The square patch projects to the $yz$-plane with signed area
+\begin{equation}
+ \int_{\QQ}\dd y\wedge\dd z
+     = \frac12\int_{\partial\QQ}(y\,\dd z-z\,\dd y)
+     = \frac1{16}+\frac12J.                                   \tag{4}
+\end{equation}
+The two radial segments contribute zero. On the common arc, $y-z=u/2$ and $y+z=1/2+2w$. Integration by parts uses $w=0$ at $A$ and $u=0$ at $B'$. Actual area dominates (4), with equality for the planar trial sector.
+
+\topic{Area in affine coordinates.} Write $D,E,G$ for the coefficients of $\dd u\wedge\dd v,\dd u\wedge\dd w,\dd w\wedge\dd v$ in an oriented parameter chart. Taking the cross product in (1) gives eight times the area density as
+\begin{equation}
+           \sqrt{2D^2+(D-4E)^2+32(G-E)^2}.                    \tag{5}
+\end{equation}
+For a graph $w=f(u,v)$ the triple is $(1,f_v,f_u)$. With the multiplicities in (2), the unscaled area of our tile equals
+\begin{equation}
+ A_f=3+24\int_0^1 f(t,1-t)\,\dd t+
+  12\int_T\sqrt{2+(1-4f_v)^2+32(f_u-f_v)^2}\,\dd u\,\dd v.    \tag{6}
+\end{equation}
+
+\topic{A hand-checkable improvement.} Even $f=v/80$ satisfies (3). In this case the integrand is constant and $A_f=3+12/80+6\sqrt{3-8/80+48/80^2}$. Dividing by $4^{2/3}$ gives less than $5.311$ by squaring and cubing positive numbers. This simpler polyhedral trial already improves on the convex optimum.
+
+\topic{The dual polynomial.} Take $\psi=u/2+h$ on $T$ where $h$ vanishes for $u=0$ and for $u+v=1$. Put
+\[
+         p=\psi_u-\psi_v,\quad a=\psi_v,\quad
+         K=p+\sqrt{2-2p^2-a^2}.
+\]
+The second coefficient list in Section 5 ensures
+\begin{equation}
+             49/100\le p\le59/100,\qquad |a|\le21/100.          \tag{7}
+\end{equation}
+Pair the vector $(\sqrt2D,D-4E,4\sqrt2(G-E))$ with the unit vector
+$((K-p)/\sqrt2,p,a/\sqrt2)$. Cauchy--Schwarz bounds (5) from below by
+\[
+          KD+4\big(aG-(p+a)E\big).
+\]
+This is the pullback density of $K\,\dd u\wedge\dd v+4\,\dd w\wedge\dd\psi$.
+Its boundary term cancels $J$ in (4).
+
+\page{4\quad Why folds cannot evade the lower bound}
+A surface may leave the prism over $T$. We first extend the supporting inequality so the projection can be arbitrary. Set $r=u,\ s=u+v$ and write $\Psi(r,s)=\psi(r,s-r)$ on $0\le r\le s\le1$. Then $\Psi_r=p$ and $\Psi_s=a$. Define the continuous extension
+\[
+ \widetilde\Psi(r,s)=
+ \begin{cases}
+   \Psi(r,\max(r,s)) & 0\le r\le1,\ s\le1,\\
+   r/2               & \text{otherwise}.
+ \end{cases}
+\]
+This gives zero on $r=0$ and $r/2$ on $s=1$. The extension is Lipschitz. On the region just below $s=r$ its two derivatives are $p+a$ and zero evaluated on that edge. The absolute value of the first derivative there is at most $4/5$ by (7).
+
+Return to $(u,v)$, extending $K$ by zero outside $T$. The inequality
+\begin{equation}
+       \frac{(K-p)^2}{2}+p^2+\frac{a^2}{2}\le1                 \tag{8}
+\end{equation}
+holds almost everywhere with the extended derivatives. In the added regions $a=0$, and $\tfrac32(4/5)^2<1$. Mollify the extended $\psi$ and $K$ in the plane with the same smooth probability kernel. By convexity, (8) holds everywhere for their smoothed versions $\psi_\epsilon,K_\epsilon$ and corresponding derivatives. This also handles patches whose projections stay on a seam for positive area.
+
+\topic{Projection.} For every $\epsilon>0$,
+\[
+       \int_{\HH}K_\epsilon\,\dd u\wedge\dd v
+             =\int_T K_\epsilon\,\dd u\,\dd v .
+\]
+Indeed a smooth two-form in the plane has a primitive. The three projected boundary arcs lie in the three side lines of $T$, with the prescribed endpoints. Integrating a one-form along any one line depends only on the endpoints. This proves the equality by Stokes, allowing backtracking or folds.
+
+\topic{Flux.} Also $\int_{\HH}\dd w\wedge\dd\psi_\epsilon=\int_{\partial\HH}w\,\dd\psi_\epsilon$. Integrate by parts around the boundary and use uniform convergence of $\psi_\epsilon$ there. In the limit the segment $HA$ has $w=0$, the last arc has $\psi=0$ and the common arc has $\psi=u/2$. Hence the limit is $-J/2$. The other integral converges by bounded convergence on $T$. We obtain
+\[
+ 8\,\area(\HH)\ \ge\ \int_T K\,\dd u\,\dd v-2J .
+\]
+Adding (4) with the multiplicities from (2) proves the lower estimate
+\begin{equation}
+             L_\psi=3+12\int_T K\,\dd u\,\dd v \ \le\ 4^{2/3}I. \tag{9}
+\end{equation}
+
+\page{5\quad Arithmetic behind the interval}
+Both polynomials use the same triangular Bernstein basis of degree $d=16$,
+\[
+  B_{ij}=\frac{d!}{i!j!(d-i-j)!}u^iv^j(1-u-v)^{d-i-j}.
+\]
+The small text file \code{coeff16.json} lists integer numerators over $10^{10}$ in increasing $i$ then increasing $j$. The primal list represents $f$ and includes the indices with $j>0$. The dual list represents $h$ and includes $i>0,\ i+j<d$. All omitted coefficients are zero. This enforces the required boundary values. We chose the coefficients by minimizing (6) and maximizing (9) numerically, then rounded. The proof uses only the resulting integers.
+
+\topic{Pointwise bounds.} For a list $c$ the $u$-derivative has entries $d(c_{i+1,j}-c_{ij})$ in degree $d-1$, and similarly for $v$. Raising degree from $n-1$ to $n$ replaces each coefficient by
+\[
+       \big(i c_{i-1,j}+j c_{i,j-1}+(n-i-j)c_{ij}\big)/n.
+\]
+As the basis is nonnegative and sums to one, extrema of these coefficient lists bound the polynomial. The checkers use degrees 30 and 26 for (3) and (7).
+
+\topic{Radicals.} For either radicand $S$ put $t=S/b^2-1$ and let $c_k=\binom{1/2}k$. Taylor's theorem gives the global upper bound
+$\sqrt S\le b\sum_{k=0}^{9}c_k t^k$ for $S>0$ because the tenth derivative is negative. For the lower bound, (7) gives $|t|\le\delta<1$ with the constants below. The absolute binomial coefficients decrease from $k=1$ onwards. Thus the same polynomial plus $b\,c_{10}t^{10}/(1-\delta)$ bounds $\sqrt S$ from below.
+\[
+\begin{array}{lccc}
+  \toprule
+  \text{Checker} & b\ \text{in (6)} & b\ \text{in (9)} & \delta\\
+  \midrule
+  \texttt{vcur.py} &17/10&59/50&1/8\\
+  \texttt{moments.py}&169/100&119/100&1/4\\ \bottomrule
+\end{array}
+\]
+The first checker substitutes $u=x,\ v=(1-x)y$ with Jacobian $1-x$. Through order $k$ the integrand has degree at most $30k+1$ in each variable. The code verifies the rational quadrature weights on every monomial up to that degree. The second checker expands in monomials and uses $\int_Tu^iv^j=i!j!/(i+j+2)!$. Both compare cubes using $(4^{2/3})^3=16$.
+
+\bnd{\small Both checks certify $16\,(5.3062760195)^3<L_\psi^3\le A_f^3<16\,(5.3062760204)^3$ using integer and rational arithmetic. See \code{checks.txt} for run details.}
+
+
+\page{6\quad What the formal proofs cover}
+The project uses $\Per(D)=\sup_\varphi\int_D\operatorname{div}\varphi$ for compactly supported $C^1$ fields of norm at most one. The files below use this definition directly. Each passed the local Lean kernel and axiom checks with the project tools.
+
+\topic{The flat trial cell.} Let $\sigma=4^{-1/3}$. The file \code{Flat.lean} proves the reference step in \code{Reduction.lean}. The proof uses a half-open box to select the axial faces. Overlap can occur only on a null shell. For $a<b<2a$ and $a>0$, the volume of the intersection of the box of radius $a$ and the octahedron of taxicab radius $b$ is
+\[
+     V(a,b)=\tfrac43\big(b^3-3(b-a)^3\big).
+\]
+Opposite caps translate to the two halves of an octahedron. The lattice covolume fixes the volume constant. For small positive $t$ the perturbation $x\mapsto x+t\varphi(x)$ is injective. Its image has volume at most $V(\sigma+t,3\sigma/2+\sqrt3t)$. The integral of the signed Jacobian bounds the volume from below. Comparing right derivatives at zero gives
+\[
+           p(\mathrm{BCC})\le3(1+2\sqrt3)\sigma^2 < 16/3.
+\]
+
+\topic{Arbitrary cells.} For a fundamental domain $D$ of a unit-covolume lattice $\Lambda$, choose finitely many $v_i\in\Lambda\setminus\{0\}$ and $a_i\ge0$. The formal reduction proves
+\[
+ \left\|\sum_i z_i a_i v_i\right\|\le1\ \ \text{for all }|z_i|\le1
+       \quad\Longrightarrow\quad \Per(D)\ge2\sum_i a_i .
+\]
+For each $v_i$ a large compact subset of $D$ misses its translate. A smooth function between $-1$ and $1$ separates the two sets. The mean value theorem applied to its translated integral gives a directional derivative integral arbitrarily close to two from below. Choose the shifts separately and combine the tests using $a_i v_i$. The norm condition makes the combined field admissible.
+
+For example any lattice containing a nonzero vector of length at most $3/8$ is excluded. With the curved trial area $B=5.3062760204$ the same argument excludes length at most $2/B$. The remaining comparison for general cells on other lattices is unresolved.
+
+{\footnotesize
+\textbf{References and project.}
+W.~Thomson, \href{https://doi.org/10.1080/14786448708628135}{On the division of space with minimum partitional area} (1887).
+D.~Weaire and R.~Phelan, \href{https://doi.org/10.1080/09500839408241577}{A counter-example to Kelvin's conjecture on minimal surfaces} (1994).
+A.~Cesaroni and M.~Novaga, \href{https://arxiv.org/abs/2609.02384v3}{The truncated octahedron minimizes surface area among parallelohedra of equal volume} (2026), especially Open Problem 6.4.
+\href{https://lefttosolve.com/chemistry/p/one-cell-foam-body-centred-cubic-optimal}{Left to Solve chemistry, one-cell foam}, statement by \texttt{@nlhoahiep}.}
+\end{document}
