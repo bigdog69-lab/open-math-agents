@@ -1,0 +1,30 @@
+Lean 4.33.1 with the project Mathlib. -j1 -DElab.async=false -DautoImplicit=false
+
+Projections.lean compiled
+Obstruction.lean compiled
+CheckProjections.lean compiled
+
+'OMA.R_exchange_only_lieb_oxford_constant_R1_H2_R1.quadrature_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_exchange_only_lieb_oxford_constant_R1_H2_R1.polarize_7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_exchange_only_lieb_oxford_constant_R1_H2_R1.cubic_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_exchange_only_lieb_oxford_constant_R1_H2_R1.projector_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_exchange_only_lieb_oxford_constant_R1_H2_R1.three_frame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_exchange_only_lieb_oxford_constant_R1_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExchangeExample.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Local project verdict on reductions/exchange-only-lieb-oxford-constant.R1.H2.R1.lean = accepted
+OMA guard: ok
+
+python3 example.py
+Rank 3 on 252 sites. Every row has score 126/5 < 507/20.
+The nonnegative Gram inequality fails by 126/625.

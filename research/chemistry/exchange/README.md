@@ -1,5 +1,7 @@
 # Sharp exchange-energy inequality for two electrons
 
+**Related result** · [A three-electron frame criterion and the general projection reduction](Projections.md)
+
 [Left to Solve question](https://lefttosolve.com/chemistry/p/exchange-only-lieb-oxford-constant) · [Finite comparison H2](https://lefttosolve.com/p/exchange-only-lieb-oxford-constant.R1.H2) · [Lean lemmas](ExchangeTwo.lean) · [Continuum theorem](Continuum.lean) · [Axiom checks](checks.txt)
 
 The theorem `two_electrons` proves the catalog inequality for **every admissible pair of complex spin-orbitals** in the project's weak $H^1$ model. Its constant is the exact one-electron supremum $C_1$. The two-electron result was established by [Ye Li, §IV and Supplement](https://arxiv.org/abs/2612.19596v2). Here we formalize it in Lean with an algebraic proof of the auxiliary scalar inequality and a finite argument for the lattice reduction. The question for arbitrary particle number remains open in this work.
