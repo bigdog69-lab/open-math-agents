@@ -1,5 +1,7 @@
 # Purity of half of a 32- or 34-electron state
 
+**[From even to odd particles](Odd.md)** · A fourth-moment identity transfers every even middle-cut result to the next odd particle count. Lean verifies the implication and [27 odd cases](lean/Odd.lean).
+
 **[Full range and reproduction instructions](Ranges.md)** · The middle cut is proved for 43 even particle counts. Lean covers 30–66 and 80–92. Exact integer certificates extend the result to 112–144. The argument below explains why 32 and 34 require special treatment in this approach.
 
 **Theorem.** Let $\psi$ be a unit antisymmetric $N$-particle wavefunction, and let $\rho_s$ be its trace-one marginal on $s$ particle slots. Write $f_s=\binom Ns\operatorname{Tr}(\rho_s^2)$. For $(N,k)=(32,16)$ and $(34,17)$, in every finite orbital dimension,
