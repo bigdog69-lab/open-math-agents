@@ -6,6 +6,7 @@ These files accompany contributions by **@bigdog69-lab** with OpenAI Codex (GPT-
 
 | Problem | Result | Where to start |
 | --- | --- | --- |
+| [Uniform Markov oscillator](https://lefttosolve.com/chemistry/p/dissipation-coherence-uniform-fewer-32-states) | **A 21-state example with 22 links.** Integer rates give a uniform stationary law and a certified ratio below 1. White has a smaller 20-state example. | [Proof and diagram](oscillator/README.md) · [Exact verifier](oscillator/verify.py) |
 | [Yang’s fermion bound](https://lefttosolve.com/chemistry/p/yang-maximal-eigenvalue-k-electron-density-matrix) | Every cut of 14 and 16 particles in every even dimension, plus results for 18 and 20 particles. | [Argument and certificates](yang/README.md) · [14 particles](yang/Range.md) · [16 particles](yang/Sixteen.md) |
 | [Exchange-only Lieb–Oxford inequality](https://lefttosolve.com/chemistry/p/exchange-only-lieb-oxford-constant) | Exact two-electron theorem after Li. A [three-electron criterion and reduction to projections](exchange/Projections.md) in the finite problem. | [Scope and algebraic argument](exchange/README.md) · [Lean theorem](exchange/Continuum.lean) |
 | [Fermionic reduced density matrices](https://lefttosolve.com/chemistry/p/fermionic-k-body-purity-slater-maximal) | 43 middle cuts in arbitrary orbital dimension. Lean verifies 26 of them. Joint contractions settle the two exceptional cases at 32 and 34 particles. | [Results and verification](purity/Ranges.md) · [Joint argument](purity/README.md) |
