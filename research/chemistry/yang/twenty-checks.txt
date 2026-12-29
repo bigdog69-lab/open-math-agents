@@ -1,0 +1,58 @@
+Python 3.12.14 and python-flint 0.9.0
+
+python3 mixed.py linked/11-9-26.json.gz
+OK 11-9-26.json.gz: p=11, q=9, M=26, bound=98/11, 198 PSD tests, 21 mixed terms, 13 vanishing coefficients.
+
+python3 mixed.py linked/11-9-28.json.gz
+OK 11-9-28.json.gz: p=11, q=9, M=28, bound=1764/143, 208 PSD tests, 21 mixed terms, 3 vanishing coefficients.
+
+python3 mixed.py linked/11-9-30.json.gz
+OK 11-9-30.json.gz: p=11, q=9, M=30, bound=2268/143, 211 PSD tests, 21 mixed terms, 0 vanishing coefficients.
+
+python3 mixed.py linked/13-7-26.json.gz
+OK 13-7-26.json.gz: p=13, q=7, M=26, bound=84/11, 181 PSD tests, 21 mixed terms, 37 vanishing coefficients.
+
+python3 mixed.py linked/13-7-28.json.gz
+OK 13-7-28.json.gz: p=13, q=7, M=28, bound=1470/143, 196 PSD tests, 21 mixed terms, 13 vanishing coefficients.
+
+python3 mixed.py linked/13-7-30.json.gz
+OK 13-7-30.json.gz: p=13, q=7, M=30, bound=168/13, 206 PSD tests, 21 mixed terms, 3 vanishing coefficients.
+
+python3 mixed.py linked/13-7-32.json.gz
+OK 13-7-32.json.gz: p=13, q=7, M=32, bound=1008/65, 209 PSD tests, 21 mixed terms, 0 vanishing coefficients.
+
+python3 mixed.py linked/13-7-34.json.gz
+OK 13-7-34.json.gz: p=13, q=7, M=34, bound=18, 209 PSD tests, 21 mixed terms, 0 vanishing coefficients.
+
+python3 mixed.py linked/13-7-36.json.gz
+OK 13-7-36.json.gz: p=13, q=7, M=36, bound=693/34, 209 PSD tests, 21 mixed terms, 0 vanishing coefficients.
+
+python3 mixed.py linked/15-5-28.json.gz
+OK 15-5-28.json.gz: p=15, q=5, M=28, bound=90/13, 148 PSD tests, 21 mixed terms, 37 vanishing coefficients.
+
+python3 mixed.py linked/15-5-30.json.gz
+OK 15-5-30.json.gz: p=15, q=5, M=30, bound=108/13, 163 PSD tests, 21 mixed terms, 13 vanishing coefficients.
+
+python3 mixed.py linked/15-5-32.json.gz
+OK 15-5-32.json.gz: p=15, q=5, M=32, bound=48/5, 173 PSD tests, 21 mixed terms, 3 vanishing coefficients.
+
+python3 mixed.py linked/15-5-34.json.gz
+OK 15-5-34.json.gz: p=15, q=5, M=34, bound=54/5, 176 PSD tests, 21 mixed terms, 0 vanishing coefficients.
+
+python3 mixed.py linked/15-5-36.json.gz
+OK 15-5-36.json.gz: p=15, q=5, M=36, bound=405/34, 176 PSD tests, 21 mixed terms, 0 vanishing coefficients.
+
+python3 mixed.py linked/15-5-38.json.gz
+OK 15-5-38.json.gz: p=15, q=5, M=38, bound=220/17, 176 PSD tests, 21 mixed terms, 0 vanishing coefficients.
+
+python3 mixed.py linked/15-5-40.json.gz
+OK 15-5-40.json.gz: p=15, q=5, M=40, bound=264/19, 176 PSD tests, 21 mixed terms, 0 vanishing coefficients.
+
+python3 mixed.py linked/15-5-42.json.gz
+OK 15-5-42.json.gz: p=15, q=5, M=42, bound=1404/95, 176 PSD tests, 21 mixed terms, 0 vanishing coefficients.
+
+python3 rangecheck.py range/11-9-32.json.gz
+Checking color -1 with 19484 ordered pairs of modes.
+Checking color 0 with 36660 ordered pairs of modes.
+Checking color 2 with 8241 ordered pairs of modes.
+OK 11-9-32.json.gz: p=11, q=9, all d=32+2t for integer t>=0, 964 positive tests, 42 mixing weights, checked coefficients through degree 7.

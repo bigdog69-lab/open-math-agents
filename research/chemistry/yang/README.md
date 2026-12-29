@@ -2,6 +2,8 @@
 
 [Project question](https://lefttosolve.com/chemistry/p/yang-maximal-eigenvalue-k-electron-density-matrix) · [Odd exterior-product step](https://lefttosolve.com/p/yang-maximal-eigenvalue-k-electron-density-matrix.R1.H2) · [Verifier](verify.py) · [Certificates](certs) · [Recorded run](verification.txt)
 
+**Twenty particles.** [The two central bounds](Twenty.md) hold in every even dimension. Seventeen new fixed-size certificates and one polynomial identity give every cut in each of 28, 30, 32, 34 and 36 orbitals, along with several further cases.
+
 **Twenty-four orbitals.** [Every cut for every even particle count in 24 orbitals](TwentyFour.md) now follows. For the remaining 5 and 15 split the new four-slot certificate gives the sharp value $216/55$. It uses the established 9 and 11 split.
 
 **Eighteen particles.** [Every cut in every even dimension](Eighteen.md) follows from three polynomial identities covering the 9 and 9, 11 and 7, and 13 and 5 splits, together with fixed-dimension checks and earlier results. The proof uses auxiliary degrees one, two and three.
