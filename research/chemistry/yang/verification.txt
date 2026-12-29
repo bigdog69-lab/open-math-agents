@@ -1,0 +1,12 @@
+Python 3.12.14 and python-flint 0.9.0
+python3 verify.py certs/*.json
+
+OK 7-7-24.json: p=7, q=7, M=24, bound=224/33, 95 PSD tests, 344 nonzero symmetric entries.
+OK 7-7-26.json: p=7, q=7, M=26, bound=84/11, 95 PSD tests, 344 nonzero symmetric entries.
+OK 7-7-28.json: p=7, q=7, M=28, bound=1200/143, 95 PSD tests, 344 nonzero symmetric entries.
+OK 7-7-30.json: p=7, q=7, M=30, bound=825/91, 95 PSD tests, 344 nonzero symmetric entries.
+OK 9-5-24.json: p=9, q=5, M=24, bound=63/11, 98 PSD tests, 390 nonzero symmetric entries.
+OK 9-5-26.json: p=9, q=5, M=26, bound=70/11, 98 PSD tests, 390 nonzero symmetric entries.
+OK 9-5-28.json: p=9, q=5, M=28, bound=90/13, 98 PSD tests, 390 nonzero symmetric entries.
+OK 9-5-30.json: p=9, q=5, M=30, bound=675/91, 98 PSD tests, 390 nonzero symmetric entries.
+OK 9-7-24.json: p=9, q=7, M=24, bound=245/33, 133 PSD tests, 570 nonzero symmetric entries.
