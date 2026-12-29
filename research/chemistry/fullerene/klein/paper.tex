@@ -1,0 +1,148 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype,tikz}
+\usepackage[hmargin=.93in,top=.88in,bottom=.89in,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153347}
+\definecolor{accent}{HTML}{086B63}
+\definecolor{light}{HTML}{D9EFE9}
+\definecolor{link}{HTML}{155C93}
+\definecolor{rust}{HTML}{AD440D}
+\definecolor{off}{HTML}{E8EDEF}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=ink,
+pdftitle={Even frustration from three orbits of four pentagons},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}A symmetry obstruction to odd frustration}
+\rhead{\small\color{ink}Chemical graph theory}
+\lfoot{\footnotesize\color{ink}Research note \quad|\quad 29 December 2026}
+\rfoot{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\linespread{1.035}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\newcommand{\page}[1]{\clearpage{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\bfseries\color{accent}#1}\enspace}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\F}{\varphi}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cage}{\mathrm{C}_{42}}
+\begin{document}
+\thispagestyle{first}
+{\small\sffamily\bfseries\color{accent}CHEMICAL GRAPH THEORY \quad / \quad FULLERENES}
+\par\smallskip
+{\fontsize{23}{26}\selectfont\bfseries\color{ink}Even frustration from three orbits\\[2pt]of four pentagons\par}
+{\small\color{ink}\texttt{@bigdog69-lab} with OpenAI Codex (GPT-6)\quad $\cdot$\quad Research note for review\par}
+
+Bašić and Fowler [1, Conjecture 47] ask whether a 42-vertex cage is the only nut fullerene of odd bipartite edge frustration. A nut has a one-dimensional adjacency kernel with no zero in a spanning vector. We give an obstruction that does not require the nut condition.
+
+\medskip
+\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\vspace{4pt}\hspace{6pt}\begin{minipage}{.964\linewidth}
+\textbf{\color{ink}Theorem.} Suppose a group of order four preserves the dual distances between the twelve pentagons and acts freely on them. Then the edge frustration is even. In particular, the presence of three mutually perpendicular half-turn symmetries rules out a counterexample at any order.
+\end{minipage}\par\vspace{5pt}}}
+
+\topic{An exact formula.} More generally let twelve sites have symmetric, integer pair costs invariant under a free action of a group $H$ of order four. Label them $A_x,B_x,C_x$ for $x\in H$. The three orbits are the rows, and translating every label preserves costs. Write the costs within the rows at nonzero differences as $a_i,b_i,c_i$, and write
+\[
+   p_i=d(B_x,C_{x+i}),\qquad q_i=d(C_x,A_{x+i}),\qquad
+   r_i=d(A_x,B_{x+i}).
+\]
+Set $a=\min a_i$, $b=\min b_i$, $c=\min c_i$. Choose the origins of $B,A$ relative to $C$ so that $p_0=\min p_i$ and $q_0=\min q_i$. Write $p=p_0$, $q=q_0$, $r=\min r_i$, and use a prime to denote a minimum over nonzero differences only.
+
+The minimum perfect matching cost is $2K$, where
+\[
+\boxed{\begin{aligned}
+K=\min\{&a+b+c,\quad a+2p,\quad b+2q,\quad c+2r,\\
+ &p'+q+r_0,\quad p+q'+r_0,\quad p+q+r'\}.
+\end{aligned}}
+\]
+The formula needs no triangle inequality. We prove it on the next page.
+
+\topic{Scope.} In the House of Graphs list through 250 vertices [2,3], the symmetry test covers 166 of 173 nut fullerenes. The other seven admit short individual certificates. Together these recover the known parity counts. They leave the general uniqueness question open.
+\par\medskip
+{\small\color{link}\href{https://lefttosolve.com/chemistry/p/nut-fullerene-odd-frustration-only-c42}{Project question}\quad$\cdot$\quad\href{https://lefttoask.com/contribute/9125ff9f8b1ff8c7817c}{Lean proof of the normalized Klein four formula}\quad$\cdot$\quad\href{https://houseofgraphs.org/meta-directory/nut}{Census data}}
+
+\page{Why seven quantities suffice}
+
+\topic{Upper bounds.} Translation by a nonzero group element is two transpositions or a four-cycle. In either case we can choose two of its directed edges covering all four labels exactly once. This realizes $2(a+b+c)$ within rows. Pairing one row internally and matching the other two by a cheapest translation gives the next three bounds.
+
+For the fifth bound take a nonzero difference attaining $p'$. For each of its two chosen label pairs $x\to y$, use $B_xC_y$, $C_xA_x$ and $A_yB_y$. The figure shows both pairs for the Klein group, with difference $1$ in bitwise XOR notation. Cycling the rows gives the other two bounds.
+\begin{center}
+\begin{tikzpicture}[x=1.57cm,y=.70cm,font=\small]
+\foreach \x in {0,1,2,3}{
+ \fill[off,rounded corners=3pt] (\x-.26,-.41) rectangle (\x+.26,2.41);
+ \node[color=ink] at (\x,2.81) {$\x$};}
+\foreach \y/\letter in {0/C,1/A,2/B}{\node[font=\bfseries\small,color=ink] at (-.56,\y) {\letter};}
+\foreach \x/\y in {0/1,2/3}{
+ \draw[line width=1.7pt,color=rust] (\x,2)--(\y,0);
+ \draw[line width=1.7pt,color=accent] (\x,1)--(\x,0) (\y,1)--(\y,2);}
+\foreach \x in {0,1,2,3}
+ \foreach \y in {0,1,2}{\fill[ink] (\x,\y) circle (2.45pt);}
+\draw[rust,line width=1.7pt] (3.75,1.65)--(4.13,1.65);
+\node[anchor=west] at (4.22,1.65) {Two edges of cost $p'$};
+\draw[accent,line width=1.7pt] (3.75,.7)--(4.13,.7);
+\node[anchor=west] at (4.22,.7) {Two each of costs $q$ and $r_0$};
+\end{tikzpicture}
+\end{center}
+\topic{Lower bound.} Put $D=\max(0,K-p-q-r)$ and $L=K-D$. Every inter-row pair with unequal labels costs at least its row-pair minimum plus $D$. This is immediate for $D=0$. For $D>0$, $K\le p+q+r'$ forces $r'>r$, so $r_0=r$. Now apply the last three inequalities defining $K$.
+
+Choose real row potentials $U,V,W$ of sum $L$ with
+\[
+ L-2p\le U\le a-D,\qquad L-2q\le V\le b-D,\qquad
+ L-2r\le W\le c-D.
+\]
+Each interval is nonempty by the second through fourth bounds. The lower endpoints sum to at most $L$ since $L\le p+q+r$. For $D=0$ the first bound controls the sum of the upper endpoints. For $D>0$, adding $K\le a+2p$, $K\le b+2q$, $K\le c+2r$ gives $L+3D\le a+b+c$. Thus the upper endpoints sum to at least $L$ as required.
+
+Twice the cost of each edge covers its two site potentials, plus $2D$ when the labels differ. For instance $V+W=L-U\le2p$. Each label occurs three times, so at least two matching edges must join unequal labels. Summation gives twice the cost at least $4L+4D=4K$. \hfill$\square$
+
+\page{From pentagon distances to carbon cages}
+
+A fullerene is a finite 3-connected cubic plane graph whose faces are pentagons and hexagons. Euler's formula gives exactly twelve pentagons. Its bipartite edge frustration $\F$ is the fewest edges one must delete to obtain a bipartite graph.
+
+\topic{The dual metric.} Minimize the number of monochromatic edges over vertex two-colourings. Around each face there are evenly many colour changes. Thus the duals of the monochromatic edges have odd degree precisely at the pentagons. Conversely such a dual edge set prescribes a consistent colouring since the facial boundaries span the cycle space of a connected plane graph. The set decomposes into trails pairing the odd vertices and possibly some cycles. Conversely a pairing gives a suitable dual edge set by taking the symmetric difference of shortest paths. Hence $\F$ equals the minimum pairing cost in dual distance [4].
+
+A nonidentity orientation-preserving involution cannot fix a pentagon. Its restriction to the boundary would have to be a rotation of order dividing both two and five. Fixing the boundary pointwise forces it to fix the whole map by propagation across edges. A group generated by half-turns about perpendicular axes therefore acts freely on the pentagons. The theorem applies.
+
+\topic{The other seven cases.} For each pentagon give it weight two if it has no pentagonal neighbour and one otherwise. Twice every pair distance covers its endpoint weights. For $s$ isolated pentagons this gives $\F\ge 6+s/2$. At equality, a pair must be two adjacent pentagons or two isolated ones at distance two. If the graph of these tight pairs has an odd component, equality is impossible.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Cage & $s$ & $6+s/2$ & Odd set size & $\F$ & Distances of a witness\\
+\midrule
+42, no.\ 1 & 0 & 6 & 7 & \textbf{7} & $1,1,1,1,1,2$\\
+44, no.\ 1 & 0 & 6 & --- & 6 & $1,1,1,1,1,1$\\
+52, no.\ 1 & 2 & 7 & 1 & 8 & $1,1,1,1,2,2$\\
+60, no.\ 1 & 2 & 7 & 1 & 8 & $1,1,1,1,2,2$\\
+60, no.\ 4 & 4 & 8 & --- & 8 & $1,1,1,1,2,2$\\
+82, no.\ 1 & 6 & 9 & 3 & 10 & $1,1,2,2,2,2$\\
+160, no.\ 1 & 8 & 10 & --- & 10 & $1,1,2,2,2,2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Cages use vertex count and one-based index within the corresponding House of Graphs nut file, so the first row is the spiral isomer 42:12. The explicit matching witnesses and odd sets are in \code{OtherCages.lean}. Altogether one cage in the sample has odd frustration.
+
+\page{Checks, scope and sources}
+
+\topic{Lean.} In \code{KleinFour.lean}, the sites are pairs in $\{0,1,2,3\}\times\{0,1,2\}$. The first coordinate is a Klein group element under XOR. The second selects the row. A perfect matching is a list of edges whose endpoints form a permutation of the twelve sites, with distinct endpoints on each edge. The theorem \code{Klein.matching\_formula} proves the seven-term expression after normalization. The theorem \code{Klein.invariant\_minimum} proves evenness directly from symmetry and invariance, including the choice of origins.
+
+The file \code{RotationTables.lean} applies the formula to 166 tables. The seven remaining distance tables are checked by \code{OtherCages.lean} using \code{Isolated.lean}. All thirteen audited declarations depend only on subsets of the standard Lean axioms of propositional extensionality, choice and quotient soundness. The cyclic group case of the argument on page 2 is on paper only.
+
+\topic{An independent finite check.} In the Klein case an edge type records the unordered row pair and the XOR of the endpoint labels. For each of the $11\cdot9\cdot7\cdot5\cdot3=10{,}395$ pairings, \code{decomp.py} checks that the vector of type multiplicities is an average of vectors whose entries are all even. The program finds 2,310 distinct vectors, 165 all-even vectors, 10,011 decompositions using two terms and 384 using four. Linear cost then gives an all-even vector of no greater cost, proving evenness independently of the formula.
+
+\topic{Connection to the data.} Python reads the 23 planar-code files with pinned hashes, traces the faces, tests symmetries, computes distances and checks the table conversion. These steps, the duality argument and the completeness of the original census lie outside the Lean verification. The archival sample belongs to [2,3]. The new result is the structural obstruction and its proof. For comparison our earlier efficient-open-domination argument covered 156 of the 173 examples. The present 166 include all 156.
+
+\topic{Sources and reproducibility.}
+{\small\raggedright
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item N. Bašić and P. W. Fowler, \emph{Bipartite edge frustration of nut graphs: proofs and constructions}, \href{https://arxiv.org/abs/2610.15679}{arXiv:2610.15679}, Table 4, Figure 4 and Conjecture 47.
+\item K. Coolsaet, P. W. Fowler and J. Goedgebeur, \emph{Generation and properties of nut graphs}, \href{https://arxiv.org/abs/1709.04254}{arXiv:1709.04254}.
+\item \href{https://houseofgraphs.org/meta-directory/nut}{House of Graphs, nut graphs among fullerenes}. Inputs retrieved 26 December 2026.
+\item T. Došlić and D. Vukičević, \emph{Computing the bipartite edge frustration of fullerene graphs}, \href{https://doi.org/10.1016/j.dam.2006.12.003}{Discrete Applied Mathematics} (2007).
+\end{enumerate}
+The accompanying directory provides \code{replay.py}, the five Lean files, generators, labels and an axiom report. Reproduction instructions are in \code{README.md}.}
+\end{document}

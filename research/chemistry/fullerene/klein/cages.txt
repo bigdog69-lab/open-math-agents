@@ -1,0 +1,21 @@
+42 1 7 none -
+44 1 6 none -
+48 2 6 rotations 4 6 3 5 5 6 5
+52 1 8 none -
+52 2 8 rotations 7 4 5 4 4 5 4
+60 1 8 none -
+60 4 8 none -
+82 1 10 none -
+84 3 10 rotations 5 5 6 8 7 8 7
+120 4 8 rotations 4 7 7 8 10 10 9
+144 2 8 rotations 4 10 7 9 11 12 11
+156 5 10 rotations 5 8 7 10 11 11 10
+160 1 10 none -
+192 1 8 rotations 4 10 9 9 14 13 12
+204 19 10 rotations 5 9 12 10 14 14 13
+216 8 8 rotations 4 9 12 11 15 14 14
+240 6 8 rotations 4 11 12 9 14 14 15
+Totals
+other none 7
+other rotations 10
+two-level rotations 156

@@ -1,0 +1,6 @@
+Pairings 10395
+Distinct edge multiplicity vectors 2310
+Distinct even vectors 165
+Averages of two 10011
+Averages of four 384
+Verified 10395

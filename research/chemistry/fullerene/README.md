@@ -2,6 +2,8 @@
 
 [**Read the proof**](paper.pdf) · [Left to Solve question](https://lefttosolve.com/chemistry/p/nut-fullerene-odd-frustration-only-c42) · [Lean lemma on the project wiki](https://lefttoask.com/contribute/6d4a51ec5c8fe199406b) · [Axiom audit](axioms.txt)
 
+> **Further result.** [A symmetry theorem](klein/README.md) proves even frustration whenever a group of order four acts freely on the pentagons and preserves their dual distances. This covers all 156 examples below and ten more in the same sample. [Read the proof](klein/paper.pdf) and see the [seven remaining tables](klein/OtherCages.lean).
+
 **A partial answer at all orders.** Let G be a fullerene with a set D such that every vertex has exactly one neighbour in D, including the vertices in D. Equivalently there is an adjacency zero mode with entry 1 off D and −2 on D. Its twelve pentagons group into four triples. Each triple has a centre and two ends. Let d be the smallest dual distance between ends from different triples. The minimum number of edges that must be deleted to make G bipartite is **4 + 2d**.
 
 Consequently any nut fullerene with odd frustration has ratio of largest to smallest absolute null-vector entry **strictly greater than two**. In the [House of Graphs](https://houseofgraphs.org/meta-directory/nut) list through 250 vertices this argument covers 156 of the 173 nuts. The 42-vertex example and 16 other nuts fall outside this family. The existence of a second odd-frustration nut is still open here.

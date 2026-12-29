@@ -1,0 +1,7 @@
+42 1 isolated 0 bound 6 odd set [0, 1, 2, 4, 5, 7, 8] minimum 7
+44 1 isolated 0 bound 6 odd set [] minimum 6
+52 1 isolated 2 bound 7 odd set [0] minimum 8
+60 1 isolated 2 bound 7 odd set [0] minimum 8
+60 4 isolated 4 bound 8 odd set [] minimum 8
+82 1 isolated 6 bound 9 odd set [5, 7, 8] minimum 10
+160 1 isolated 8 bound 10 odd set [] minimum 10
