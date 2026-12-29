@@ -1,0 +1,260 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype}
+\usepackage[hmargin=.96in,top=.87in,bottom=.88in,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{193549}
+\definecolor{accent}{HTML}{087261}
+\definecolor{link}{HTML}{125D99}
+\definecolor{light}{HTML}{EBF5F2}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=ink,
+pdftitle={No buffered quartic has four positive ovals},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}No buffered quartic has four positive ovals}
+\rhead{\small\color{ink}Real algebraic curves}
+\lfoot{\footnotesize\color{ink}Research note \quad|\quad 29 December 2026}
+\rfoot{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\linespread{1.045}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\newcommand{\page}[1]{\clearpage{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\bfseries\color{accent}#1}\enspace}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\RP}{\mathbb{RP}^2}
+\newcommand{\HH}[1]{H_{#1}}
+\newcommand{\signrow}[1]{\textsf{#1}}
+\newcommand{\linkto}[2]{\href{#1}{#2}}
+\newcommand{\gap}{\hspace{.6em}}
+\newcommand{\note}[1]{\par\smallskip{\color{accent}\vrule width 2pt}\hspace{7pt}%
+\begin{minipage}{.966\linewidth}#1\end{minipage}\par\smallskip}
+\begin{document}
+\thispagestyle{first}
+{\small\sffamily\bfseries\color{accent}REACTION NETWORKS \enspace / \enspace REAL ALGEBRAIC CURVES\par}
+\smallskip
+{\fontsize{22}{25}\selectfont\bfseries\color{ink}No buffered quartic has four positive ovals\par}
+{\small\color{ink}\texttt{@bigdog69-lab} with OpenAI Codex (GPT-6) \quad$\cdot$\quad Proof proposed for review\par}
+\medskip
+A quartic $h(y,z)$ is \emph{buffered} if its degree-four homogenization $f(x,y,z)$ has positive coefficients on all twelve monomials missing at least one variable. The three coefficients of $x^2yz,xy^2z,xyz^2$ are unrestricted. Call a compact component of $h=0$ on which $\nabla h$ never vanishes a \emph{positive oval} if it lies entirely in $y,z>0$.
+
+\note{\textbf{Theorem.} A buffered real quartic has at most three positive ovals. A smooth quartic with rational coefficients attains three.}
+
+This gives a negative answer in degree four to Problem $2^*$ of Plesa, Erban, Gasull and Craciun [1]. Their broader Problem 2 concerns the number of algebraic limit cycles in reversible chemical systems. The obstruction here applies to one proposed construction and leaves that broader question open.
+
+\topic{Why three is attainable.}
+Put $s=y+z$, $p=yz$ and take
+\[
+ h=1000(p-s-3)^2+Q(s)-p/4,\qquad Q(s)=(s+21)(s-6)(s-7)^2.
+\]
+On each axis the coefficients in ascending order are $2826,8499,713,1,1$. The degree-four part is $(y+z)^4+1000y^2z^2$, strictly positive off the origin. Thus the curve is compact and all twelve signs hold.
+
+\begin{center}
+\includegraphics[width=.956\linewidth]{ovals.pdf}
+\end{center}
+\vspace{-1ex}
+{\small\color{ink}The three positive ovals lie close to $yz=y+z+3$ (dashed). The right plot uses $yz-y-z-3$ as the vertical coordinate to show their widths. Dots mark negative samples. These plots play no role in the proof.\par}
+
+\topic{Proof strategy.}
+The next page verifies the example, including a fourth oval outside the positive quadrant. For the upper bound, we turn four hypothetical positive ovals into three singular points by adding squares of conics. A restriction to a hyperbola controls their positions. Three explicit polynomial sign certificates then contradict the boundary coefficients. The final calculation uses exact integers.
+\page{1\quad A sharp example and the exterior sign}
+
+\topic{Regularity of the example.}
+Complete the square in $p$ and restrict separately to the diagonal. Write
+\[
+ \begin{aligned}
+ h&=1000(p-s-3-1/8000)^2+D(s),\\
+ D(s)&=Q(s)-(s+3)/4-1/64000,\\
+ E(s)&=h(s/2,s/2)=1000(s^2/4-s-3)^2+Q(s)-s^2/16 .
+ \end{aligned}
+\]
+Both auxiliary quartics have four distinct real roots. Direct substitution gives the following alternating signs.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Sign & $+$ & $-$ & $+$ & $-$ & $+$ \\
+\midrule
+Sample $s$ for $D$ & $-22$ & $6$ & $13/2$ & $7$ & $8$\\
+Sample $s$ for $E$ & $-6$ & $-2$ & $0$ & $6$ & $13/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Away from $y=z$, the map $(y,z)\mapsto(s,p)$ is locally invertible. A singular zero would have $p=s+3+1/8000$ and $D(s)=D'(s)=0$. On the diagonal a singular zero would give $E(s)=E'(s)=0$. Both possibilities are excluded.
+
+\topic{Separating the negative regions.}
+At $(3,3),(2,5),(5,2)$ the values of $h$ are $-9/4,-5/2,-5/2$. The axes are strictly positive. The entire line $s=13/2$ is positive by $D(13/2)>0$. The diagonal is positive for $s\ge13/2$, since all four roots of $E$ precede $13/2$. These barriers put the three samples in separate components of $\{h<0\}$, each bounded with its closure in the positive quadrant.
+
+Each such component has at least one boundary oval. Along a regular oval there is a connected collar on the negative side, so distinct negative components cannot share a boundary oval. A fourth negative component contains $(-1,-1)$, where $h=-49249/4$. It lies outside the positive quadrant and supplies a fourth oval. The upper bound below shows that exactly three ovals are positive.
+
+\topic{Set-up for the upper bound.}
+Suppose some buffered quartic has four positive ovals. We regard the affine chart as $x=1$, so $h(y,z)=f(1,y,z)$. We may assume its projective homogenization is smooth over $\mathbb C$. Indeed, small perturbations preserve the twelve signs and the four compact regular ovals, by the implicit function theorem in disjoint thin tubular neighborhoods. Smooth projective quartics are dense in real coefficient space since the discriminant is a nonzero polynomial, as witnessed by the Fermat quartic.
+
+A smooth plane quartic has genus three. Harnack's inequality [3] gives at most four components in $\RP$, so these ovals exhaust its real locus. They bound compact disks inside the positive quadrant. No two disks are nested. Otherwise a generic line meeting the interior of the inner one and the interior of a third disk would have at least six distinct intersections with the curve. This is impossible for a quartic without a line component.
+
+The four closed disks $D_i$ are therefore disjoint. The exterior in $\RP$ is connected and contains the coordinate vertices, so $f>0$ there. The sign reverses at each regular oval, giving $f<0$ inside each disk. A degree-four form has a well-defined sign on projective points.
+\page{2\quad From four disks to three singular points}
+
+\topic{A conic misses at least two disks.}
+Let $q=\alpha yz+\beta zx+\gamma xy$ be a nonzero form. In the positive projective triangle use reciprocal coordinates $(X,Y,Z)=(1/x,1/y,1/z)$. The equation $q=0$ becomes a line. If it meets this triangle we can permute coordinates and write it as
+\[
+ Z=A X+B Y,\qquad A,B\ge0,\qquad A+B>0.
+\]
+First let $A,B>0$ and parametrize the positive part by
+$Z=1,\ X=t/A,\ Y=(1-t)/B$ for $0<t<1$.
+
+The fourth derivative of $f/(xyz)^2$ along this line is strictly positive. Indeed, the three pure powers contribute positive multiples of
+\[
+ \frac{(1-t)^2}{t^2},\qquad
+ \frac{t^2}{(1-t)^2},\qquad t^2(1-t)^2 .
+\]
+The first has fourth derivative $24(5-2t)/t^6$, the second follows by reflection, and the last has fourth derivative $24$. Each cubic-linear term, such as $x^3y$, contributes a positive multiple of a polynomial of degree at most three, or of $(1-t)^j/t$ or its reflection with $j=1,2$. In the rational terms, division leaves a linear or constant polynomial plus $1/t$ or $1/(1-t)$. All these fourth derivatives are nonnegative. The remaining terms are quadratic or lower in $t$.
+
+If one of $A,B$ vanishes, fix $Z=1$ and the other constrained coordinate. Vary the free coordinate $t>0$. The same expression is a polynomial of degree at most two plus positive multiples of $1/t$ and $1/t^2$.
+
+In either case Rolle's theorem bounds the zeros by four, counted with multiplicity. The positive arc leaves every compact subset of the positive triangle at both ends. Meeting the interior of a disk uses at least two zeros, one to enter and one to leave. A contact without entry has multiplicity at least two. Distinct disks use disjoint zeros, proving the claim.
+
+\topic{Raising three minima.}
+Work in the original affine chart $x=1$, starting with $f$. Add terms $\lambda q^2$ with $\lambda\ge0$. This preserves strict boundary positivity, since the only boundary terms added are nonnegative multiples of $y^2z^2,z^2x^2,x^2y^2$. The exterior stays positive, and all four original boundaries stay nonnegative.
+
+While fewer than three disk minima are zero, choose two disks including all those with zero minimum. Mark a zero minimizer in each of the latter and a negative point in each other chosen disk. The two linear constraints on three coefficients give a nonzero $q$ vanishing at both marks. It misses the other two closed disks by the claim above, applied to the \emph{original} curve.
+
+The two chosen minima retain their zero or negative status. On the other two disks $q^2$ has a strictly positive lower bound, so both minima eventually become positive. By continuity in $\lambda$, stop the first time one reaches zero. All four minima are then nonpositive, and the number equal to zero has increased. After at most three steps there are at least three such disks.
+
+Every disk minimum equal to zero is also a local minimum in the plane, since the exterior stays positive and the other disks are disjoint. Thus the resulting form $H$ has three distinct positive singular points, by Euler's identity. No assumption about their multiplicities is needed.
+\page{3\quad Locating the singular points on a hyperbola}
+
+Three singular points cannot be collinear. The restriction to their line would vanish identically by multiplicity, although the line meets a coordinate axis outside the disks, where $H>0$. No two points have the same ratio of any two coordinates. Otherwise fix those two coordinates at their common positive values after rescaling. The univariate quartic in the third coordinate would have two distinct double positive roots, contradicting positivity of both the leading and cubic coefficients.
+
+For a pair of points, choose $x$ as the coordinate giving the median of their three coordinatewise ratios. This is a permutation of the homogeneous variables. At the three points write $(x,y,z)=(1,U_i,V_i)$. For the chosen pair the $U$ and $V$ differences have opposite signs. By noncollinearity we can interpolate $UV$ as an affine function of $U,V$ at the points. Thus
+\[
+ (U_i-u)(V_i-v)=d,\qquad t_i=U_i-u,\qquad V_i=v+d/t_i.
+\]
+Indeed $d\ne0$, since $U=u$ and $V=v$ together could cover at most two points. Put
+\[
+ g(t)=t^4 H(1,u+t,v+d/t)
+     =\prod_{i=1}^3(t-t_i)^2\, R(t),\qquad R(t)=A t^2+B t+C.
+\]
+This is a polynomial of degree eight with double zeros at the $t_i$ by singularity. Denote coefficients by subscripts on $H$. Then $A=H_{y^4}>0$ and $C=d^4H_{z^4}/(t_1t_2t_3)^2>0$. On expanding the product, the coefficients of $t^7$ and $t$ are $B-2A\sum_i t_i$ and $(t_1t_2t_3)^2(B-2C\sum_i 1/t_i)$ respectively. Matching these with the substitution into $H$ gives
+\begin{equation}
+\label{eq:pole}
+\begin{aligned}
+ B/A &= 2\big(\textstyle\sum_i U_i-u\big)
+           +(H_{xy^3}+vH_{y^3z})/H_{y^4},\\
+ dB/C &= 2\big(\textstyle\sum_i V_i-v\big)
+           +(H_{xz^3}+uH_{yz^3})/H_{z^4}.
+\end{aligned}
+\end{equation}
+
+\topic{All the $t_i$ have the same sign.}
+Suppose they have both signs. Then $u,v$ are strictly between the respective coordinate extremes. Both right sides of \eqref{eq:pole} are positive, hence $B,d>0$. Choose $T=t_i>0$ and $t_j<0$. We get
+\[
+ B/A>2(T+U_j),\qquad B/C>2(1/T+V_j/d).
+\]
+In particular $AT/B+C/(BT)<1$, so $R(-T)<0$. Since $g(-T)\le0$ and $H$ is strictly positive outside the disks, both $u-T$ and $v-d/T$ must be positive.
+
+At $t=-u$ and $t=-d/v$ one coordinate vanishes, giving $R>0$ there. Thus
+\[
+ \begin{aligned}
+ 1&< Au/B+C/(Bu)<\frac{u}{2(T+U_j)}+\frac{T}{2u},\\
+ 1&< Ad/(vB)+Cv/(dB)<\frac{d}{2vT}+\frac{v}{2(d/T+V_j)}.
+ \end{aligned}
+\]
+The last term on the first line and the first fraction on the second are each below $1/2$. Hence $T+U_j<u$ and $d/T+V_j<v$. Multiplication gives $(u-U_j)(v-V_j)>d$, a contradiction.
+
+Now $V_i-V_j=-d(U_i-U_j)/(t_it_j)$. The pair chosen at the start forces $d>0$.
+\page{4\quad Conics through the points}
+
+Positive diagonal rescaling of $y,z$ preserves all boundary signs. Multiplying both coordinates by $1/\sqrt d$ normalizes $d=1$. We now have
+\[
+  (1,u+\epsilon\tau,v+\epsilon/\tau),\qquad
+  \tau\in\{a,b,c\},\quad a,b,c>0,\quad \epsilon\in\{1,-1\}.
+\]
+The three parameters are distinct. We can still replace $(u,v,\tau)$ by $(\lambda u,v/\lambda,\lambda\tau)$ for $\lambda>0$, or swap $y,z$ while replacing $(u,v,\tau)$ by $(v,u,1/\tau)$.
+
+\topic{One immediate exclusion.}
+Suppose $\epsilon=1$, $u,v\ge0$ and $uv\le1$. Equation \eqref{eq:pole}, applied after rescaling, gives $B/A>2a$ and $B/C>2/a$, so $R(-a)<0$. Then $H(1,u-a,v-1/a)\le0$. Both coordinates must be positive, contradicting $uv\le1$.
+
+\topic{A basis.}
+Let $S=a+b+c$, $T=ab+bc+ca$, $K=abc$, $s=y-ux$ and $r=z-vx$. Consider
+\[
+ \begin{aligned}
+ F_1 &= s^2-\epsilon Ssx+Tx^2-\epsilon Krx,\\
+ F_2 &= Kr^2-\epsilon Trx+Sx^2-\epsilon sx,\\
+ F_3 &= sr-x^2.
+ \end{aligned}
+\]
+At the parametrized point these give $P(\tau)/\tau,-P(\tau)/\tau^2,0$ respectively, with $P(t)=(t-a)(t-b)(t-c)$. At $x=0$ they give $y^2,Kz^2,yz$, so they are independent.
+
+The space of conics through three noncollinear points has dimension three, and the six products of basis elements, including squares, span the quartics singular there. Indeed, send the three points to the coordinate vertices. The conics have basis $xy,xz,yz$ and the possible quartic monomials are precisely the six products of these. Returning to the original coordinates and changing conic basis preserves the span. In particular $H$ belongs to the span of the six columns below.
+
+\topic{Seven boundary coefficients suffice.}
+For a list of seven monomials form the $7\times6$ matrix $M$ of their coefficients in
+\[
+ F_1^2,\quad F_1F_2,\quad F_1F_3,\quad F_2^2,\quad F_2F_3,\quad F_3^2
+\]
+in this order. Choose the ordered monomials according to the following three cases.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Case & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+A & $x^4$ & $y^4$ & $x^3y$ & $x^3z$ & $y^3z$ & $z^3y$ & $y^2z^2$\\
+B & $x^4$ & $y^4$ & $x^3y$ & $y^3x$ & $z^3x$ & $z^3y$ & $x^2y^2$\\
+C & $z^4$ & $x^3z$ & $y^3x$ & $y^3z$ & $z^3x$ & $z^3y$ & $x^2z^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Set $w_i=(-1)^i\det M_{\widehat i}$ for $i=1,\ldots,7$, deleting row $i$. Expanding a determinant with a repeated column gives $w^\mathsf{T} M=0$. The seven selected coefficients of $H$ are strictly positive and belong to the column span of $M$. Thus it suffices to show that all seven $w_i$ have the same strict sign.
+\page{5\quad The three sign certificates}
+
+The following substitutions cover every remaining case. Take $p,q,t>0$ throughout. Use $h>0$ in A and B, and $h\ge0$ in C. These letters now denote free scalar parameters.
+
+\topic{A.}\enspace If $\epsilon=1$ and $u,v\ge0$, we have $uv>1$. Normalize $u=1$, giving
+\[
+ (a,b,c,u,v)=(p,q,t,1,1+h).
+\]
+
+\topic{B.}\enspace If $\epsilon=-1$, order $a<b<c$ and scale to $a=1$. Positivity of the three points requires $u>c$ and $v>1$. Thus
+\[
+ (a,b,c,u,v)=(1,1+p,1+p+q,1+p+q+t,1+h).
+\]
+
+\topic{C.}\enspace If $\epsilon=1$ and at least one shift is negative, take $u<0$. If both shifts are negative, choose the orientation so $|v|ab\le |u|$. Interchanging $y,z$ replaces $a,b$ by $1/a,1/b$ and reverses this comparison, so this is always possible. The comparison is preserved by the remaining diagonal scaling. Normalize $u=-1$. Now $a,b,c>1$ and $abv\ge-1$, hence
+\[
+ (a,b,c,u,v)=\big(1+p,1+q,1+t,-1,(h-1)/(ab)\big).
+\]
+
+\topic{Exact expansion.}
+For each row deletion compute the cofactor first in $\mathbb Z[a,b,c,u,v]$. Make the stated substitutions. In C clear the denominator by multiplying by $(ab)^{D_i}$, where $D_i=\deg_v w_i$ before substitution. The following table records the common sign of every nonzero coefficient and the number of monomials left in each polynomial.
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lcrrrrrrr@{}}
+\toprule
+Case & Sign & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+A & $+$ & 275 & 417 & 336 & 387 & 908 & 964 & 461\\
+B & $-$ & 242 & 2149 & 586 & 1533 & 251 & 602 & 993\\
+C & $+$ & 1887 & 324 & 343 & 715 & 1264 & 184 & 744\\
+\bottomrule
+\end{tabular}
+\end{center}
+In C each polynomial has a nonzero term independent of $h$. Thus even at $h=0$ the signs are strict. This contradicts the positive coefficients of $H$ in every case and proves the theorem. \hfill$\square$
+
+\topic{Reproduction.}
+Run \code{python3 verify.py} with stock Python 3.9 or later to reproduce the table and the row identities. An independent calculation, \code{direct.py}, uses \code{python-flint} to substitute first, set $x=ab$ in C and $x=1$ otherwise, and sum all $6!$ signed products for each determinant. This scales each row by a positive factor. The file \code{example.py} checks the sharpness arithmetic. The geometric argument above requires separate mathematical review.
+
+\smallskip\hrule\medskip
+{\small
+[1] T. Plesa, R. Erban, A. Gasull and G. Craciun. \emph{From Algebraic Curves to Chemical Limit Cycles}. \linkto{https://arxiv.org/abs/2611.40065}{arXiv:2611.40065v1}, \S\S5--6. See Definitions 5.3--5.4 and Problem $2^*$.
+
+[2] H. C. Jung. \emph{More limit cycles in reversible planar chemical systems of every degree $n\ge5$}. \linkto{https://doi.org/10.5281/zenodo.25619850}{Zenodo 25619850}. The abstract records earlier restrictions on quartic slices and products of ellipses, and leaves the four-oval question open.
+
+[3] A. Harnack. \emph{Über die Vieltheiligkeit der ebenen algebraischen Kurven}. Math. Ann. 10 (1876), 189--199.
+
+\linkto{https://lefttosolve.com/chemistry/p/buffered-m-curve-degree-four}{Left to Solve chemistry question}\quad$\cdot$\quad
+\linkto{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/quartic}{Paper, source and exact checks on GitHub}.
+\par}
+\end{document}
