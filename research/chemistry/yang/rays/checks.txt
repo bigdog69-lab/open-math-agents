@@ -1,0 +1,96 @@
+Python 3.12.14, python-flint 0.9.0, NumPy 2.3.5
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 verify.py 11-11.json.gz 9-13.json.gz 7-15.json.gz
+
+Checking 11-11.json.gz
+  fixed Fischer tests regenerated
+ready 11 11 0 1785 504 17.17
+  inversion at 34
+  inversion at 39
+  inversion at 44
+  inversion at 49
+  inversion at 54
+  complementary slot 0 regenerated
+Reconstructed 192 blocks on 504 variables. Annihilator identities passed.
+Map width 1466 plus 1. Degree 16
+Exact residual and positive weights: 0 to 1/8
+Exact residual and positive weights: 1/8 to 1/4
+Exact residual and positive weights: 1/4 to 3/8
+Exact residual and positive weights: 3/8 to 7/16
+Exact residual and positive weights: 7/16 to 1/2
+Exact residual and positive weights: 1/2 to 9/16
+Exact residual and positive weights: 9/16 to 5/8
+Exact residual and positive weights: 5/8 to 3/4
+Exact residual and positive weights: 3/4 to 13/16
+Exact residual and positive weights: 13/16 to 7/8
+Exact residual and positive weights: 7/8 to 15/16
+Exact residual and positive weights: 15/16 to 1
+Gram bound: checking 33 Bernstein coefficients before subdivision
+  passed at subdivision depth 3
+  passed at subdivision depth 3
+  passed at subdivision depth 2
+  passed at subdivision depth 2
+  passed at subdivision depth 2
+Gram lower bound passed on 5 intervals, singular value >= 2^-13
+PASS 11 11 at every even dimension >= 34
+Checking 9-13.json.gz
+  fixed Fischer tests regenerated
+ready 9 13 0 1164 318 4.88
+  inversion at 34
+  inversion at 39
+  inversion at 44
+  inversion at 49
+  inversion at 54
+  complementary slot 0 regenerated
+Reconstructed 156 blocks on 318 variables. Annihilator identities passed.
+Map width 870 plus 1. Degree 15
+Exact residual and positive weights: 0 to 1/8
+Exact residual and positive weights: 1/8 to 1/4
+Exact residual and positive weights: 1/4 to 3/8
+Exact residual and positive weights: 3/8 to 1/2
+Exact residual and positive weights: 1/2 to 5/8
+Exact residual and positive weights: 5/8 to 3/4
+Exact residual and positive weights: 3/4 to 7/8
+Exact residual and positive weights: 7/8 to 1
+Gram bound: checking 31 Bernstein coefficients before subdivision
+  passed at subdivision depth 3
+  passed at subdivision depth 3
+  passed at subdivision depth 2
+  passed at subdivision depth 2
+  passed at subdivision depth 2
+Gram lower bound passed on 5 intervals, singular value >= 2^-11
+PASS 9 13 at every even dimension >= 34
+Checking 7-15.json.gz
+  fixed Fischer tests regenerated
+ready 7 15 0 540 144 1.28
+  inversion at 34
+  inversion at 39
+  inversion at 44
+  inversion at 49
+  inversion at 54
+  complementary slot 0 regenerated
+ready 7 15 2 540 144 1.12
+  inversion at 34
+  inversion at 39
+  inversion at 44
+  complementary slot 2 regenerated
+Reconstructed 148 blocks on 144 variables. Annihilator identities passed.
+Map width 468 plus 1. Degree 12
+Exact residual and positive weights: 0 to 1/8
+Exact residual and positive weights: 1/8 to 1/4
+Exact residual and positive weights: 1/4 to 3/8
+Exact residual and positive weights: 3/8 to 1/2
+Exact residual and positive weights: 1/2 to 5/8
+Exact residual and positive weights: 5/8 to 3/4
+Exact residual and positive weights: 3/4 to 7/8
+Exact residual and positive weights: 7/8 to 1
+Gram bound: checking 25 Bernstein coefficients before subdivision
+  passed at subdivision depth 3
+  passed at subdivision depth 3
+  passed at subdivision depth 3
+  passed at subdivision depth 3
+  passed at subdivision depth 3
+  passed at subdivision depth 3
+  passed at subdivision depth 3
+  passed at subdivision depth 3
+Gram lower bound passed on 8 intervals, singular value >= 2^-9
+PASS 7 15 at every even dimension >= 34

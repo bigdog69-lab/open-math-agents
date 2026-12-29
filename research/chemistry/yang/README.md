@@ -2,6 +2,8 @@
 
 [Project question](https://lefttosolve.com/chemistry/p/yang-maximal-eigenvalue-k-electron-density-matrix) · [Odd exterior-product step](https://lefttosolve.com/p/yang-maximal-eigenvalue-k-electron-density-matrix.R1.H2) · [Verifier](verify.py) · [Certificates](certs) · [Recorded run](verification.txt)
 
+**Twenty-two particles in every even dimension.** [Three uniform certificates](TwentyTwoParticles.md) · [Ten-page PDF](Yang22.pdf) · [Verifier and integer data](rays). The splits 9+13, 11+11 and 7+15 are covered from 34 orbitals upward. Combining the finite cases, work of Gallardo Loya and Nie, and the methods of Kuprel gives every cut at this particle count. The case of unrestricted particle number remains open.
+
 **All cuts through 32 orbitals.** [Eleven more certificates](ThirtyTwo.md) settle the remaining cuts for 24, 26 and 28 particles in 32 orbitals. In particular the exact bound for the 13 and 15 split is 48/5. The note gives the order needed to use the comparisons between cuts. The general question remains open.
 
 **All cuts through 30 orbitals.** For even particle numbers in even dimensions through 30, and for 22 particles in 32 orbitals, [the Yang value follows at every cut](Thirty.md). This combines established theorems with our exact odd-cut certificates. The [spectral argument](Spectral.md) uses two positive decompositions of the same list of contractions. A cofactor identity reduces the cost of replay. The [20-particle supplement](TwentySix.md) adds a four-slot proof at 26 orbitals and a polynomial certificate at the 7 and 13 split. The general problem remains open.
