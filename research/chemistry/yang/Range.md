@@ -25,7 +25,7 @@ Use both compressed files linked above, [rangecheck.py](rangecheck.py) and [veri
 
 ~~~sh
 sha256sum --check SHA256SUMS.txt
-python3 rangecheck.py range/*.json.gz
+python3 rangecheck.py range/7-7-24.json.gz range/9-5-24.json.gz
 ~~~
 
 [The recorded output](range-checks.txt) gives the last coefficient tested for each identity. No tolerance, optimization library or matrices from the search code enter the verification. At 24 orbitals the values are $63/11$ and $224/33$, respectively. The [fixed-size checks](README.md#cases-checked-directly) for the first four sizes use separately obtained certificates.
@@ -40,13 +40,13 @@ The intuition is that only one slot changes size when we add orbitals to the com
 
 Consider unit maximizers $x,y$ of degrees $(p,q)=(9,5)$ or $(7,7)$ for the squared exterior norm $F=\|x\wedge y\|^2$. For $(9,5)$ use
 
-$
+$$
 U(t)=15(t+6)(t+7),\qquad V(t)=(t+10)(t+11).
-$
+$$
 
 For $(7,7)$ use
 
-$
+$$
 U(t)=20(t+6)(t+7)(t+8),\qquad V(t)=(t+9)(t+10)(t+11).
 $$
 

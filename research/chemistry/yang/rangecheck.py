@@ -1,7 +1,7 @@
 """Exact polynomial identity for a family of ambient dimensions.
 
-Uses the full symmetric tensor kernels at the first two parameter values.
-The affine dependence of each constant-vector test is proved in Range.md.
+Uses full symmetric tensor kernels at two or three parameter values.
+See Range.md and Sixteen.md for the degree bounds before interpolation.
 The independent tests run with Python 3.10+ and python-flint.
 """
 import gzip
@@ -57,7 +57,7 @@ def masks(raw,e,m,h,d):
         if h == -1:
             assert a == margins
         else:
-            assert a[2] <= 1 and all(x<=y for x,y in zip(a,margins))
+            assert a[2] <= 2 and all(x<=y for x,y in zip(a,margins))
         out.append((tuple(s),tuple(r),a))
     assert len({(sum(s),sum(r)) for s,r,a in out}) == 1
     return out
@@ -139,14 +139,19 @@ def check(path):
     grid,tests,mix = obj['grid'],obj['tests'],obj['mix']
     assert type(grid) is int and grid>0
     common = lcm(*(test[3] for test in tests),*(entry[3] for entry in mix))
-    # Any residual factorial divides (d+2)! in each color.
-    cap = fac(d+2)**6
+    # In a complemented test, a mode's differentiated degree in the
+    # last diagonal entry is bounded by its auxiliary last-color count.
+    height = max([1]+[s[2]+sum(r)-r[2]+e
+                      for h,e,shift,c,raw,*_ in tests if h != -1 for s,r in raw])
+    assert height in (1,2)
+    cap = fac(d+2*height)**6
+    scale = fac(height)  # Clear the denominators of Lagrange interpolation.
     total = defaultdict(lambda:defaultdict(int))
     strict = False
     for i,j,shift,c,low,extra in mix:
         assert all(type(k) is int and k>=0 for k in (i,j,shift,c,low,extra))
         assert i in (1,2) and j<=min(m[0],m[i]) and c>0
-        w = (low*grid+extra)*(common//c)*cap
+        w = (low*grid+extra)*(common//c)*cap*scale
         assert w>0
         if j==shift==0:
             strict = True
@@ -159,13 +164,20 @@ def check(path):
     grams = poly_grams(tests,grid,common,m,d)
     for h,group in sorted(grams.items()):
         print(f"Checking color {h} with {len(group)} ordered pairs of modes.",flush=True)
-        for step in ([0] if h==-1 else [0,1]):
+        if h == -1:
+            # A direct test has no growing residual power.
+            basis = [(scale,)]
+        elif height == 1:
+            basis = [(1,-1),(0,1)]
+        else:
+            # Twice the Lagrange basis on 0,1,2 in increasing powers.
+            basis = [(2,-3,1),(0,4,-2),(0,-1,1)]
+        for step,poly in enumerate(basis):
             for k,values in pull(group,h,m,d+2*step,cap):
                 for t,v in values.items():
-                    if step==0:
-                        total[k][t] += v
-                    if h!=-1:
-                        total[k+1][t] += (2*step-1)*v
+                    for j,w in enumerate(poly):
+                        if w:
+                            total[k+j][t] += w*v
     for k,vec in sorted(total.items()):
         assert not squash(vec), f"nonzero coefficient at degree {k}"
     print(f"OK {path.name}: p={p}, q={q}, all d={d}+2t for integer t>=0, "

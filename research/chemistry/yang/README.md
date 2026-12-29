@@ -2,7 +2,9 @@
 
 [Project question](https://lefttosolve.com/chemistry/p/yang-maximal-eigenvalue-k-electron-density-matrix) · [Odd exterior-product step](https://lefttosolve.com/p/yang-maximal-eigenvalue-k-electron-density-matrix.R1.H2) · [Verifier](verify.py) · [Certificates](certs) · [Recorded run](verification.txt)
 
-**All even dimensions.** [The fourteen-particle theorem](Range.md) proves the bound for all cuts of 14 particles. Two polynomial certificates cover every even dimension from 24 upward at cuts 5 and 7. The proof combines them with earlier results and supplies an [independent exact checker](rangecheck.py).
+**Sixteen particles.** [Every cut in every even dimension](Sixteen.md) follows from two parameterized identities, fixed-size checks, and earlier results. The second identity uses a larger family of positive tests. The new fixed-size data also cover every cut of 18 particles at 26 orbitals.
+
+**Fourteen particles.** [The fourteen-particle theorem](Range.md) proves the bound for all cuts of 14 particles. Two polynomial certificates cover every even dimension from 24 upward at cuts 5 and 7. The proof combines them with earlier results and supplies an [independent exact checker](rangecheck.py).
 
 **Further results.** [Six additional exact certificates and their proof](Mixing.md) extend the 24-orbital result to every cut of 16 and 18 particles and several cuts at 20 particles. Use [mixed.py](mixed.py) for the additional data.
 
