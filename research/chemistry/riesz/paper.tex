@@ -1,0 +1,370 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype,tikz}
+\usepackage[hmargin=.93in,top=.88in,bottom=.89in,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D47}
+\definecolor{accent}{HTML}{006B68}
+\definecolor{light}{HTML}{D9EFE9}
+\definecolor{link}{HTML}{155C93}
+\definecolor{rust}{HTML}{AD440D}
+\definecolor{off}{HTML}{E8EDEF}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=ink,
+pdftitle={Sliding triangular layers},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Sliding triangular layers}
+\rhead{\small\color{ink}Inverse-power crystallization}
+\lfoot{\footnotesize\color{ink}Research note \quad|\quad 29 December 2026}
+\rfoot{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\linespread{1.00}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\page}[1]{\clearpage{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\bfseries\color{accent}#1}\enspace}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\qed}{\hfill$\square$}
+\newcommand{\bnd}[1]{\par\medskip\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{4pt}\hspace{6pt}\begin{minipage}{.964\linewidth}#1\end{minipage}\par\vspace{5pt}}}\par\medskip}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\ho}{\mathcal H}
+\newcommand{\fc}{\mathrm{FCC}}
+\newcommand{\al}{\alpha}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\tri}{\Lambda}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sref}[2]{\href{#1}{\textcolor{link}{#2}}}
+\begin{document}
+\thispagestyle{first}
+{\sffamily\bfseries\small\color{accent} CRYSTALLIZATION \quad / \quad THREE DIMENSIONS}\par\medskip
+{\fontsize{24}{28}\selectfont\bfseries\color{ink}
+Sliding triangular layers under\\inverse-power repulsion\par}
+\smallskip
+{\color{ink}\sffamily @bigdog69-lab with OpenAI Codex (GPT-6) \quad / \quad 29 December 2026}\par
+\medskip
+Take a triangular lattice of spacing one with basis \(a_1=(1,0)\) and \(a_2=(1/2,\sqrt3/2)\). Write \(\tri=\Z a_1+\Z a_2\), \(A=\sqrt3/2\), and \(u=(a_1+a_2)/3\). The holes of the lattice are \(\ho=(u+\tri)\cup(-u+\tri)\).
+
+Stack layers \((x_i+\tri)\times\{z_i\}\), \(i\in\Z\). The gaps \(h_i=z_{i+1}-z_i\) and the slips \(x_{i+1}-x_i\bmod\tri\) are periodic with a common period. A horizontal drift over a period is allowed. Put \(h=\av{h_i}\), the mean over one period.
+
+\bnd{\textbf{Theorem.}\enspace Suppose \(h_i\ge 2/3\) for every \(i\). At fixed \(h\), for every real \(s>3\), the least mean interaction energy per particle for \(r^{-s}\) occurs exactly at
+\[
+ h_i=h,\qquad x_{i+1}-x_i\equiv \sigma u\pmod\tri\quad\text{for all }i,
+ \qquad \sigma=1\text{ or }-1\text{ fixed}.
+\]
+Thus one of the two uniform ABC stackings wins, even against arbitrary continuous slides and variations in the gaps.}
+
+\begin{center}
+\begin{tikzpicture}[x=.88cm,y=.78cm,font=\small]
+\foreach \dy/\dx/\co in {0/0/ink,1.14/.23/rust,1.98/.8/rust,2.95/.67/rust}{
+ \draw[off,thick] (-.3,\dy)--(5.25,\dy);
+ \foreach \a in {0,...,4}{\fill[\co] (\a+\dx,\dy) circle (2pt);}
+}
+\draw[ink,->,thick] (5.65,1.5)--(7.25,1.5);
+\foreach \dy/\dx/\lab in {0/0/A,.983/.333/B,1.966/.667/C,2.95/0/A}{
+ \draw[light,thick] (7.7,\dy)--(12.95,\dy);
+ \foreach \a in {0,...,4}{\fill[accent] (8+\a+\dx,\dy) circle (2pt);}
+ \node[accent,anchor=west] at (12.96,\dy) {\lab};
+}
+\node[ink] at (2.38,-.58) {Variable gaps and slips};
+\node[accent] at (10.35,-.58) {Equal gaps, fixed slip};
+\end{tikzpicture}
+\end{center}
+The picture shows one lattice phase. At \(h=\sqrt{2/3}\) the minimizer is the face-centred cubic lattice. The theorem is independent of any three-dimensional lattice optimality theorem. A corollary on page 7 uses Luo and Wei to compare different \(h\) at fixed density. Pages 9--10 give a separate finite bracket with a vanishing error for the minimum energy among arbitrary periodic configurations. Its precise value remains open.
+
+
+\page{1 \quad The two costs of a change in stacking}
+
+For a separation \(d>0\) and an in-plane translation \(x\), let
+\[
+ V_d(x)=\sum_{p\in\tri}(d^2+|p-x|^2)^{-\al},\qquad \al=s/2>3/2.
+\]
+With \(d_{i,k}=\sum_{j=0}^{k-1}h_{i+j}\), the mean energy is
+\[
+ E=\sum_{0\ne p\in\tri}|p|^{-s}
+       +2\sum_{k\ge1}\av{ V_{d_{i,k}}(x_{i+k}-x_i)}.
+\]
+We count every neighbour of a fixed particle, with no factor of one half. All series converge absolutely. Indeed \(V_d(x)=O(d^{2-s})\) uniformly for \(d\ge1\), by counting planar points in discs of radii \(d,2d,4d,\ldots\). A period of length \(P\) gives \(P\) sites and cell volume \(PAh\).
+
+\topic{Rounding the slips.}Choose periodic \(\sigma_i\in\{1,-1\}\) and errors \(e_i\) with
+\[
+ x_{i+1}-x_i\equiv\sigma_i u+e_i,\qquad
+ |e_i|=\operatorname{dist}(x_{i+1}-x_i,\ho).
+\]
+A slip has a continuous error and a choice of sign. We estimate them separately.
+
+\begin{enumerate}
+\item The first-neighbour loss is quadratic in \(|e_i|\). We show that this loss more than covers the total possible gain from adding the same error to all longer intervals crossing that gap.
+\item With every slip rounded, two layers agree in phase precisely when the intervening signs sum to zero modulo three. A change of sign forces an extra coincidence two steps apart. This costs more than can be gained from all coincidences it may avoid three or more steps apart.
+\item After the signs agree, strict convexity of the vertical interaction selects constant gaps.
+\end{enumerate}
+
+\topic{Heat representation.}For \(t>0\) set
+\[
+ \Theta_t(x)=\sum_{p\in\tri}e^{-t|p-x|^2},\qquad
+ V_d(x)=\frac{1}{\Gamma(\al)}\int_0^\infty t^{\al-1} e^{-d^2t}\Theta_t(x)\,\dd t.
+\]
+This follows by nonnegative integration. The points \(0,\pm u\) are stationary for \(\Theta_t\) by threefold rotational symmetry. We need estimates valid for every \(t\), since \(\al\) has no upper bound.
+
+
+\page{2 \quad The Fourier estimate for \(0<t\le6\)}
+
+Let \(c=4\pi^2/3\), \(q=e^{-c/t}\), \(P_t=\pi/(At)\). For \(x=x_1a_1+x_2a_2\), Poisson summation gives
+\[
+ \Theta_t(x)=P_t\sum_{m,n\in\Z} q^{N(m,n)}
+      \cos(2\pi(mx_1+nx_2)),\qquad N=m^2-mn+n^2.
+\]
+The squared dual length is \(4N/3\). Let \(r_j\) count the vectors with \(N=j\). Then \(r_1=r_3=6,\ r_2=0,\ r_j\le6j\) for \(j\ge1\). Indeed \(|m|\le 2\sqrt{j/3}\) with at most two choices for \(n\) per \(m\), enough for \(j\ge2\).
+
+\topic{The first shell.}Set \(r=\operatorname{dist}(x,\ho)\). By inversion and translation take \(x\) in the triangle with vertices \(0,a_1,a_2\). Let \(a,b,l\) be its barycentric coordinates with \(a\) the largest. By symmetry the first shell's excess over the hole value, divided by \(P_t q\), is
+\[
+ L=3+2(\cos 2\pi a+\cos 2\pi b+\cos 2\pi l)
+   =1+4\cos^2\pi a-4\cos\pi a\cos\pi(b-l).
+\]
+For \(a\le1/2\), \(L\ge(1-2\cos\pi a)^2\ge3\pi^2(a-1/3)^2\) by concavity of cosine on \([0,\pi/2]\). The squared distance to the centroid is \(\frac12((a-1/3)^2+(b-1/3)^2+(l-1/3)^2)\le3(a-1/3)^2\), since the three deviations sum to zero and each is at most \(a-1/3\). For \(a\ge1/2\), \(\cos\pi(b-l)\ge-\cos\pi a\), hence
+\[
+ L\ge1+8\cos^2\pi a\ge1+32(a-1/2)^2,\quad
+ r^2\le 1/12+(a-1/2)^2
+\]
+using \(b^2+l^2\le(1-a)^2\). Thus \(L\ge\pi^2r^2\) in both cases.
+
+\topic{Other shells.}If \(3\nmid j\) then \(j\equiv(m+n)^2\equiv1\bmod3\). Every sixfold orbit has minimum at the holes. Indeed three vectors at angles \(120^\circ\) sum to zero, so the orbit sum plus three has the form \(|1+e^{iX}+e^{-iY}|^2\), zero at a hole. For every shell and any stationary phase \(z=0,\pm u\), a shift \(v\) can lower the shell sum by at most \(c j r_j|v|^2\). This follows from Taylor's inequality and the isotropic second moment of the shell, \(\sum_G(G\cdot v)^2=(2j/3)r_j|v|^2\). Its gradient vanishes at \(z\).
+
+For \(q<9/80\), summing gives the bounds below. The scalar estimates are on page 8.
+\[
+ \Theta_t(x)-\Theta_t(u)\ge6P_t q r^2,\qquad
+ \Theta_t(z+v)-\Theta_t(z)\ge-88P_t q|v|^2. \tag{1}
+\]
+
+
+\page{3 \quad The direct estimate for \(t\ge6\)}
+
+Here we show
+\[
+ \Theta_t(x)-\Theta_t(u)\ge\tfrac12 e^{-t/3}r^2,\qquad
+ \Theta_t(z+v)-\Theta_t(z)\ge-2t|v|^2. \tag{2}
+\]
+For the second bound, the directional second derivative in any unit direction is at least \(-2t\Theta_t\). Poisson summation gives \(\Theta_t(x)\le\Theta_t(0)\le1+6e^{-t}/(1-e^{-t})^2<2\). Apply Taylor's inequality at \(z\).
+
+\topic{The three vertices.}Use the elementary triangle of page 3. Write \(R=1/\sqrt3\), \(\rho=|x-u|\ge r\), \(a=tR\rho\). The contribution of its vertices divided by \(e^{-t/3}\) is
+\[
+ e^{-t\rho^2}\sum_{j=0}^2 e^{2a\cos(\theta+2\pi j/3)},
+\]
+where \(\theta\in[0,\pi/3]\) measures the angle from the nearest vertex direction. At fixed \(\rho>0\) this expression decreases with \(\theta\). The three cosines \(y_j\) are the roots of \(4y^3-3y=\cos(3\theta)\). In the interior the derivative of the sum with respect to \(\cos(3\theta)\) is
+\[
+ \frac{a}{2}\sum_j\frac{e^{2ay_j}}{\prod_{l\ne j}(y_j-y_l)}>0
+\]
+by the positive second divided difference of the exponential. Use continuity at the endpoints.
+
+If \(0<\rho\le R/2\), the minimum is at \(\theta=\pi/3\). Put \(F(a)=\log((2e^a+e^{-2a})/3)\). Since \(F(0)=F'(0)=0\) and \(F''(a)=18e^{3a}/(2e^{3a}+1)^2\) decreases for \(a\ge0\), \(F(a)/a^2\) decreases. Using \(a\le t/6\) gives
+\[
+ F(a)\ge(2-12\log(3/2)/t)t\rho^2\ge\tfrac76t\rho^2.
+\]
+The normalized excess over three is therefore at least \(t\rho^2/2\).
+
+If \(\rho\ge R/2\), increase the angle to the triangle edge. At distance \(b\le1/2\) from its midpoint the two end vertices alone give \(2e^{t/12}e^{-tb^2}\cosh(tb)\ge2e^{t/12}\). Indeed \(\log\cosh(t\sqrt y)\) is concave in \(y\ge0\) since \(\tanh w/w\) decreases. At \(y=0\) equality holds. At \(1/4\) use \(\log\cosh(t/2)\ge t/2-\log 2\ge t/4\). The excess is at least \(1/4\ge3\rho^2/4\).
+
+\topic{The tail.}The other points have squared distances \(j+1/3\) from \(u\), since \(|ma_1+na_2-u|^2-1/3=m^2+mn+n^2-m-n\) is integral and only the three nearest vertices attain zero. For integer \(j\ge1\), there are at most \(10j\) per shell. Their distance from zero is at most \(\sqrt{3j}\), giving at most \(4\sqrt j+1\) first coordinates and two second coordinates each. Threefold symmetry and Jensen bound their contribution below by \(e^{-t\rho^2}\) times its central value. The normalized loss is at most \(10t e^{-t}\rho^2/(1-e^{-t})^2<\rho^2/6\). This proves (2), including \(\rho=0\).
+
+
+\page{4 \quad Why adjacent layers control every slip}
+
+Write \(b=2/3\). For \(a\ge b\), define two positive numbers \(L(a)\) and \(B(a)\) by integrating the coefficients in (1) and (2) against \(t^{\al-1}e^{-a^2t}\dd t/\Gamma(\al)\). Thus
+\[
+ V_a(x)-V_a(u)\ge L(a)\operatorname{dist}(x,\ho)^2,\qquad
+ V_a(z+v)-V_a(z)\ge-B(a)|v|^2\quad (z=0,\pm u).
+\]
+In particular \(B\) decreases. The estimate that allows nonuniform gaps is
+\bnd{\[
+ L(a)>\sum_{k\ge2}k^2 B(a+(k-1)b)\qquad(a\ge b).
+ \tag{3}
+\]}
+
+\topic{For \(t\ge6\).}Use \((a+(k-1)b)^2-a^2\ge(k^2-1)b^2\). Consecutive terms of the sum starting at \(k=2\) below have ratio at most \((9/4)e^{-5b^2t}<1/5\). It suffices that
+\[
+ 2t\sum_{k\ge2} k^2 e^{-(k^2-1)b^2t}
+ \le10t e^{-4t/3} < \tfrac12 e^{-t/3}.
+\]
+
+\topic{For \(0<t<6\).}At \(\al=3/2\) the common weight, up to a constant, is \(w_a(t)=t^{-1/2}e^{-c/t-a^2t}\). Put
+\[
+ I(a)=\int_0^\infty w_a(t)\,\dd t=\frac{\sqrt\pi}{a}e^{-2a\sqrt c},
+ \qquad J(a)=\int_0^6 w_a(t)\,\dd t .
+\]
+The Gaussian identity follows by setting \(t=y^2\), averaging the resulting integral with its transform by \(y\mapsto\sqrt c/(ay)\), then substituting \(ay-\sqrt c/y\).
+
+The ratio of the weighted sum to the single weight on \((0,6)\) can only decrease for larger \(\al\). Indeed the new density factor \(t^{\al-3/2}\) increases, while each ratio \(w_{a+(k-1)b}/w_a\) decreases. Integrate the product of the two opposite differences at \(t,t'\) to obtain the assertion.
+
+The fraction \(J(a)/I(a)\) increases in \(a\) by the same argument applied to two decreasing factors. Indeed the interval indicator and change of weight both decrease. On page 8 we verify \(J(b)/I(b)>1/3\), \(J(1)/I(1)>1/2\). Put \(\eta=e^{-2b\sqrt c}<1/125\). Since \(a/(a+(k-1)b)\le3/5\) when \(b\le a\le1\),
+\[
+ \sum_{k\ge2} k^2\frac{J(a+(k-1)b)}{J(a)}
+ \le \max\{3\cdot3/5,2\}\sum_{k\ge2}k^2\eta^{k-1}<2/30.
+\]
+As \(88\cdot2/30<6\), the small-\(t\) comparison follows. This proves (3).
+
+
+\page{5 \quad Rounding, then removing sign reversals}
+
+\topic{Continuous slips.}Replace each slip by \(\sigma_i u\) and keep its height \(h_i\). Denote the resulting energy by \(E_{\rm round}\). Modulo \(\tri\), every sum of rounded slips is \(0\) or \(\pm u\). For a block of \(k\) successive gaps the gain from the original errors over this rounded value is at most
+\[
+ B(d_{i,k})\left|\sum_{j=0}^{k-1} e_{i+j}\right|^2
+ \le k\sum_{j=0}^{k-1} B(h_{i+j}+(k-1)b)|e_{i+j}|^2 .
+\]
+On averaging over starts each error occurs \(k\) times, including multiplicity when \(k\) exceeds the period. For \(k=1\) we have instead a cost of at least \(L(h_i)|e_i|^2\). Therefore
+\[
+ \frac{E-E_{\rm round}}2\ge
+ \av{\left(L(h_i)-\sum_{k\ge2} k^2B(h_i+(k-1)b)\right)|e_i|^2}\ge0.
+\]
+By (3) equality forces every error to vanish.
+
+\topic{Sign reversals.}Let \(G(d)=V_d(0)-V_d(u)\). Only frequencies with \(3\nmid N\) survive in this difference. Each has weight \(3/2\) times a positive integral. For a fixed such \(N\), set \(t=(\sqrt{cN}/d)e^w\) in
+\[
+ \int_0^\infty t^{\al-2}e^{-cN/t-d^2t}\,\dd t
+ =\left(\frac{\sqrt{cN}}d\right)^{\al-1}
+ \int_{\R} e^{(\al-1)w-2d\sqrt{cN}\cosh w}\,\dd w .
+\]
+Thus \(0<G(d+l)\le e^{-2\sqrt c\, l}G(d)\) for \(l\ge0\). This exchange of the sum and integral uses nonnegative terms.
+
+Compare to all signs positive at the same heights, of energy \(E_+\). At separation two, each reversal \(i\), where \(\sigma_i\ne\sigma_{i+1}\), costs \(G(d_{i,2})\) in the forward sum. A saving is possible only for \(k\ge3\) divisible by three. Its interval contains a reversal, as otherwise the rounded phases agree. For any reversal inside it, the saving is bounded by \(\eta^{k-2}G(d_{i,2})\), since the remaining \(k-2\) gaps contribute at least \((k-2)b\). Charge the bound to every reversal the interval contains. Allowing all lengths in this upper bound, each reversal occurs in \(k-1\) such positions. Consequently
+\[
+ \frac{E_{\rm round}-E_+}2\ge
+ \left(1-\sum_{k\ge3}(k-1)\eta^{k-2}\right)
+ \av{\mathbf1_{\sigma_i\ne\sigma_{i+1}}G(d_{i,2})}.
+\]
+The factor is positive. Equality requires constant sign. Either constant sign has the same energy by inversion.
+
+
+\page{6 \quad The vertical comparison}
+
+\topic{Convexity.}For every fixed \(x\), the function \(d\mapsto V_d(x)\) is strictly convex on \([2/3,\infty)\). To see this, differentiate the heat integral twice and set \(v=d^2t\). Up to a positive constant the second derivative equals
+\[
+ \int_0^\infty v^{\al-1} e^{-v}(2v-1)
+ \frac{\Theta_{v/d^2}(x)}{P_{v/d^2}}\,\dd v .
+\]
+Differentiation is justified locally by the Gaussian tail at infinity and the bound \(\Theta_t(x)=O(1/t)\) near zero. On \(0<v\le2\) we have \(t\le9/2\) and \(q<1/18\). The normalized heat factor differs from one by at most \(6q/(1-q)^2<2/5\). Elsewhere it is positive.
+
+Pull out \((1/2)^{\al-3/2}\) as a lower bound on the positive part's extra power and an upper bound on the negative part's extra power. It suffices to check
+\[
+ \frac35\int_1^2 (2v-1)e^{-2}\,\dd v
+ =\frac6{5e^2}
+ >
+ \frac75\int_0^{1/2}(1-2v)v^{1/2}\,\dd v
+ =\frac{14}{75\sqrt2}.
+\]
+The inequality follows from \(e^2<8\) and \(\sqrt2>7/5\).
+
+\topic{Completing the proof.}In \(E_+\), at each fixed \(k\) the shift equals \(ku\bmod\tri\), independent of the starting site. The mean distance equals \(kh\). By strict convexity the mean contribution is at least \(V_{kh}(ku)\). Already at \(k=1\) equality requires constant gaps. Summing over \(k\) and using page 6 proves the theorem. \qed
+
+\topic{Fixed density corollary.}Allow uniform rescaling of any stack in the theorem to density one. For each \(h\), the winning stack is a Bravais lattice with basis \((a_1,0),(a_2,0),(u,h)\), up to reflection. Hence by Luo and Wei, Theorem 1.2, with exponent \(s/2\), the FCC lattice minimizes energy over all these rescaled stacks. This last comparison uses their theorem as an external result.
+
+Indeed \(h_*=\sqrt{2/3}\) gives FCC. The primitive Gram matrix has diagonal one and off-diagonal entries \(1/2\), as for the vectors \((1,1,0),(1,0,1),(0,1,1)\) divided by \(\sqrt2\). If \(h>h_*\), rescaling produces a shorter intralayer distance than in density-one FCC. If \(2/3\le h<h_*\), there is a shorter interlayer distance, since \((h^2+1/3)^{1/2}h^{-1/3}\) increases strictly for \(h>1/\sqrt6\). Thus the equality case forces \(h=h_*\).
+
+
+\page{7 \quad Explicit constants}
+
+The following estimates can be reproduced using \code{constants.py} with Python's standard library. The program uses rational arithmetic throughout.
+
+\topic{Small heat parameters.}Let \(S_j(z)=\sum_{n\ge j}n^2z^{n-1}\). Then
+\[
+ S_j(z)=z^{j-1}\left(\frac{j^2}{1-z}
+       +\frac{2jz}{(1-z)^2}+\frac{z(1+z)}{(1-z)^3}\right).
+\]
+For \(t\le6\), \(q\le e^{-2\pi^2/9}<z=9/80\). In the lower estimate for (1) only shells with \(3\mid N\) can cost anything after the first shell. The shell counts on page 3 give
+\[
+ \pi^2-c(18z^2+6S_6(z))>6,\qquad
+ c(6+18z^2+6S_4(z))<88 .
+\]
+Also \(e^{-2b\sqrt c}<1/125\), \(S_2(1/125)<1/30\) and
+\(\sum_{k\ge3}(k-1)125^{2-k}=(1-1/125)^{-2}-1<1/50\).
+
+\topic{The integral fractions.}At \(b=2/3\) the exponent \(c/t+b^2t\) is convex. On \([3,4]\) it is below \(5.73\) and on \([4,6]\) below \(5.07\), by the endpoint values. Hence
+\[
+ J(b)\ge2(2-\sqrt3)e^{-5.73}+2(\sqrt6-2)e^{-5.07}
+ >\frac{0.53}{310}+\frac{0.89}{160}
+ >\frac13\frac{1.78\cdot1.5}{125}>\frac{I(b)}3.
+\]
+At \(a=1\), for \(6\le t\le10\) use \(e^{-c/t}\le e^{-c/10}<3/10\). Then
+\[
+ I(1)-J(1)<\tfrac12\cdot\tfrac3{10}e^{-6}+e^{-10}
+ <\frac3{8000}+\frac1{20000}<\frac{1.7}{3000}<\tfrac12 I(1).
+\]
+Here \(I(1)=\sqrt\pi e^{-2\sqrt c}\) and \(e^{2\sqrt c}<1500\).
+
+\topic{How to check the decimals.}The program encloses \(\pi\) by the alternating series in Machin's formula. For \(x>0\) it bounds \(e^x\) below by a finite Taylor polynomial and above by adding a geometric bound on the omitted positive terms. All square-root bounds follow by squaring. One can also check the symbolic arguments independently of the program using these margins.
+
+
+\page{8 \quad Finite bounds without a layer assumption}
+
+Let \(F_s\) denote the infimum of the mean energy at density one over \emph{all} three-dimensional periodic configurations. Here is a separate way of bounding \(F_s\) by a finite optimization. It needs no condition on the cell, the number of sites, or the minimum distance of a competitor.
+
+Set \(p=1+s/3\), \(C=26(1+1/(s-3))\), \(U=pC\), \(D=(U/2)^{1/s}\). Then \(0<F_s\le C\) with the strict lower bound justified below. The simple cubic lattice gives the upper bound since its sup-norm shell of radius \(j\) contains \(24j^2+2\) points and \(\sum j^{2-s}\le1+1/(s-3)\).
+
+Take an integer \(k\) large enough that \(\delta=\sqrt3/k<1/D\). Form
+\[
+ Q=[0,k)^3,\quad \mathcal G=Q\cap k^{-1}\Z^3,\quad
+ W(S)=\sum_{\substack{x,y\in S\\x\ne y}}(|x-y|+\delta)^{-s}.
+\]
+The sum is ordered. Use only subsets of this finite grid to compute
+\[
+ M(\lambda)=\max_{S\subseteq\mathcal G}\big(\lambda |S|-W(S)\big),
+ \qquad L_k=\max_{0\le\lambda\le U}\left(\lambda-\frac{M(\lambda)}{k^3}\right).
+\]
+This last maximization only needs endpoints and crossings of finitely many lines. For rational \(s\) all quantities in this optimization are algebraic.
+
+\bnd{\textbf{Finite bracket.}\enspace With
+\[
+ \rho=D^{-1}-\delta,\quad
+ a_k=\left(\frac{1-\delta D}{1+1/k}\right)^s,\quad
+ B_k=\frac{2592s}{(s-3)\rho^6 k}\sum_{j=1}^k j^{3-s},
+\]
+one has
+\[
+ 0\le L_k\le F_s\le\min\!\left\{C,\,\frac{L_k+B_k}{a_k}\right\}.
+\]}
+
+The number of subsets is \(2^{k^6}\), making direct enumeration prohibitive even at modest scales. The point of the bracket is an explicit error for the whole class of periodic sets. As \(k\to\infty\), \(F_s-L_k\le (1-a_k)C+B_k\) has order at most \(k^{3-s}\) for \(3<s<4\), \((1+\log k)/k\) at four and \(1/k\) above four.
+
+For positivity, average the number of particles in a uniformly translated cube of side two. Its mean is eight. By Jensen the mean number of ordered distinct pairs is at least 56. Each such pair contributes at least \((2\sqrt3)^{-s}\). As in the next page's averaging argument this gives \(F_s\ge7(2\sqrt3)^{-s}\).
+
+
+\page{9 \quad Proof of the finite bracket}
+
+\topic{Lower bound by averaging.}Translate a density-one periodic configuration uniformly modulo its period lattice. If \(n\) is the number of particles inside \(Q\), then \(\mathbb E n=k^3\). The expectation of the sum of their full site energies is \(k^3 E\). Indeed integrating the indicator of \(Q\) over a period cell and summing over its translates gives \(\operatorname{vol}(Q)\) for each site orbit. Interactions within \(Q\) alone have expected sum at most \(k^3 E\).
+
+Round each particle in \(Q\) down coordinatewise to the grid. Each displacement between two particles changes by at most \(\delta\). Use the same weight as in \(W\) for each ordered pair of distinct labels, including \(\delta^{-s}\) if the two rounded points coincide. The rounded sum is a lower bound on the actual one. If there are repetitions, deleting one copy increases the score \(\lambda n-W\), since \(2\delta^{-s}>U\). Thus the score is at most \(M(\lambda)\) even for a multiset. Averaging gives \(k^3E\ge\lambda k^3-M(\lambda)\). Use \(\lambda=0\) for nonnegativity.
+
+\topic{An upper bound via repetition.}For a maximizing subset \(S\) in \(M(\lambda)\), removing a point cannot increase the score, so every pair satisfies \(2(|x-y|+\delta)^{-s}\le\lambda\le U\). Thus \(S\) has separation at least \(\rho\), and its rounded interaction sum \(W\) is at least \((1-\delta D)^s\) times its ordinary internal sum.
+
+Repeat \(S\) with period \(k+1\) in all three directions. The separation remains at least \(\rho<1\). At a site \(x\) of depth \(u\) from the boundary of \(Q\), all external images are at distance at least \(1+u\). For \(R\ge1\), disjoint balls of radius \(\rho/2\) give at most \((1+2R/\rho)^3\le27R^3/\rho^3\) sites within \(R\). Integration against \(s R^{-s-1}\dd R\) bounds the external contribution at \(x\) by \(27s(1+u)^{3-s}/((s-3)\rho^3)\).
+
+At most \(96 k^2/\rho^3\) sites have \(j\le u<j+1\). Their balls fit into six expanded slabs of total volume at most \(6(1+\rho)(k+\rho)^2\le48k^2\), and each ball has volume greater than \(\rho^3/2\). The sum of the external contributions is at most \(k^3 B_k\).
+
+Put \(v=|S|/k^3\). By scaling the repeated configuration to density one,
+\[
+ W(S)/k^3\ge a_k F_s v^p-B_k\ge a_k F_s(1+p(v-1))-B_k.
+\]
+The first inequality follows from the full site energy lower bound \(F_s(|S|/(k+1)^3)^{s/3}\), and also holds for the empty set. The second uses convexity. Taking \(\lambda=p a_k F_s\le U\) gives \(L_k\ge a_kF_s-B_k\), as required. \qed
+
+
+\page{10 \quad Scope and related work}
+
+\topic{Relation to the project question.}The \sref{https://lefttosolve.com/chemistry/p/inverse-power-repulsion-fcc-best-crystal}{Left to Solve question} asks about all density-one periodic configurations. Here all layers must share a triangular lattice, and the lower bound on each gap is relative to that lattice's spacing. Neither hypothesis is known for all competitors. The comparison therefore settles a restricted family only. The finite bracket on pages 9--10 applies without these hypotheses and does not identify the minimizer.
+
+\topic{Earlier comparisons.}Bétermin and Petrache, \sref{https://arxiv.org/abs/1607.08716}{Dimension reduction techniques for the minimization of theta functions on lattices}, Theorem 1.1, compare periodic sequences of a finite set of shifts in the Gaussian problem. Their result includes the FCC versus HCP comparison for every Gaussian parameter. The project \sref{https://lefttosolve.com/p/inverse-power-repulsion-fcc-best-crystal/agent.txt}{team notes} include a 26 December 2026 argument by @seionwon for the inverse-power comparison among close-packed Barlow sequences. The estimate for changes of sign on page 6 adapts that argument. Here the shifts may vary in the full two-dimensional torus, and the heights may also vary.
+
+Luo and Wei, \sref{https://arxiv.org/abs/2609.17356}{On Sarnak--Strömbergsson conjecture}, Theorem 1.2, give the Bravais comparison used on page 7. See also Bétermin, Šamaj and Travěnec, \sref{https://arxiv.org/abs/2107.14020}{Three-dimensional lattice ground states for Riesz and Lennard-Jones type energies}, for numerical comparisons, and \sref{https://github.com/david44hello/paper_3d-steep-lennard-jones-crystallization/tree/d5d303e6e65b792b425a052719964e1565bc12f3}{Goel, Theorem 1.3}, for a result at sufficiently large exponents with explicit external hypotheses.
+
+\topic{A separate Lean reduction.}Two accompanying files address the general multisite step, independent of the layered theorem. In the rational reduction by @remuonageru, let \(B\) be the period basis, \(|\det B|=m\), and take \(m\) rational sites distinct modulo \(B\Z^3\). For all sufficiently divisible integers \(k\) we can write \(BA=kI\) with \(A\) integral. Every translated orbit has \(k^3/m\) representatives in \([0,k)^3\), by the index of \(A\Z^3\). They all lie on the \(1/k\) grid.
+
+Dropping the interactions outside the cube bounds the mean internal energy by the periodic energy. Thus it suffices to bound from below the sum of internal interactions over every subset of \(k^3\) points among these \(k^6\) grid sites, for a suitable \(k\) for each finite FCC sum and each required divisor. That lower bound remains open. Lean checks the count and the implication. The analytic proof on pages 1--10 is a written argument for review.
+
+\medskip
+{\small\color{ink}Original text, proofs and code by @bigdog69-lab with OpenAI Codex (GPT-6), December 2026. No priority claim is intended.}
+\end{document}
