@@ -1,0 +1,198 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype}
+\usepackage[hmargin=.96in,top=.9in,bottom=.88in,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{193549}
+\definecolor{accent}{HTML}{087261}
+\definecolor{light}{HTML}{D9EFE9}
+\definecolor{link}{HTML}{125D99}
+\definecolor{rust}{HTML}{AB4D13}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=ink,
+pdftitle={Positive topological entropy in the chemical system CS16},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Positive topological entropy in the chemical system CS16}
+\rhead{\small\color{ink}Chemical dynamics}
+\lfoot{\footnotesize\color{ink}Research note \quad|\quad 29 December 2026}
+\rfoot{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\linespread{1.045}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\newcommand{\page}[1]{\clearpage{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\bfseries\color{accent}#1}\enspace}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\pair}[2]{\mathrel{\mathop{\rightleftarrows}\limits^{#1}_{#2}}}
+\newcommand{\note}[1]{\par\smallskip{\color{accent}\vrule width 2pt}\hspace{7pt}%
+\begin{minipage}{.966\linewidth}#1\end{minipage}\par\smallskip}
+\newcommand{\F}{\mathcal F}
+\newcommand{\cross}[2]{[#1,#2]}
+\newcommand{\arr}[1]{\xrightarrow{\,#1\,}}
+\newcommand{\secmap}{\mathcal P}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\Vert#1\right\Vert_\infty}
+\newcommand{\fl}{\Phi}
+\begin{document}
+\thispagestyle{first}
+{\small\sffamily\bfseries\color{accent}CHEMICAL DYNAMICS \enspace / \enspace COMPUTER-ASSISTED PROOF\par}
+\smallskip
+{\fontsize{22}{25}\selectfont\bfseries\color{ink}Positive topological entropy in the\\[2pt]chemical system CS16\par}
+{\small\color{ink}\texttt{@bigdog69-lab} with OpenAI Codex (GPT-6) \quad$\cdot$\quad Proof proposed for review\par}
+\medskip
+
+\note{\textbf{Theorem.} For the flow $\fl_t$ of
+\[
+ \dot x=7/25-xy+yz,\qquad \dot y=y(x-1),\qquad \dot z=z(1-y),
+\]
+there is a nonempty compact invariant set $K\subset (0,\infty)^3$ on which all solutions exist for all real times and $h_{\rm top}(\fl_1|_K)\ge 0.00689$, with natural logarithms.}
+
+Plesa and Sprott [1] reported numerical evidence of chaos for this system. The five reactions are $\varnothing\to X$ at rate $7/25$ and $X+Y\to 2Y$, $Y+Z\to X+Y$, $Y\to\varnothing$, $Z\to 2Z$ at unit rates. We keep these constants exactly.
+
+\topic{Two ways back.}
+On $\Sigma=\{y=1,\ 0<x<1,\ z>0\}$ consider the next downward crossing of $y=1$. We give 29 disjoint parallelograms $B_0,\ldots,B_{28}$ on $\Sigma$. In the sense of the covering test on page 2 the return map admits both routes
+\[
+ B_0\longrightarrow B_0,\qquad
+ B_0\longrightarrow B_{28}\longrightarrow B_{27}\longrightarrow\cdots
+   \longrightarrow B_1\longrightarrow B_0.
+\]
+The short route takes less than $12.51$ units of time. The long route takes less than $361.50$. Every two-sided succession of these choices occurs.
+
+\begin{center}
+\includegraphics[width=.994\linewidth]{returns.pdf}
+\end{center}
+\vspace{-.6em}
+{\small\color{ink}\textbf{Figure 1.} A. Numerical section data with selected transitions between box centers in orange. The numbers label their sources. B. Actual boxes in coordinates relative to the center of $B_0$. The arrow illustrates a crossing of both targets. The proof uses full-dimensional enclosures.\par}
+
+\topic{Evidence.}
+The rational data in \code{answer.json} pass two checks. One uses differential equation defects and the other uses power series bounds. Neither assumes that the observed attractor is hyperbolic or that typical trajectories follow these routes.
+\page{Coverings and a compact set of trajectories}
+\topic{Section coordinates.}
+All data for a box use the denominator $10^{18}$. Its center $(X,Z)$, exit vector $(u,w)$ and entry vector $(v,0)$ give the closed set
+\[
+ B=\left\{(X+u\alpha+v\beta,\,1,\,Z+w\alpha)\,\middle|\,
+           -1\le\alpha,\beta\le1\right\},\qquad w,v>0.
+\]
+Every box has $0<x<1/2$ and $z>0$. Their closed $z$ intervals are pairwise disjoint. The return time and return map $\secmap$ are defined and continuous on every box by the tests on pages 4--5. All return times lie between 8 and 17.
+
+\topic{What an arrow guarantees.}
+Write $(X,Z,u,w,v)$ for the target data. For every point of the source with image $(x',1,z')$, the first test is
+\[
+ H=\frac{|w(x'-X)-u(z'-Z)|}{wv}<1.
+\]
+The second test puts the two source faces $\alpha=-1,+1$ on opposite sides of the target. On one face $z'<Z-w$, and on the other $z'>Z+w$. Either orientation is allowed. Call the lower bound for $|z'-Z|/w$ on these faces the reach. All 30 arrows satisfy both tests.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Verification & Time steps & Upper bound for $H$ & Lower bound for reach\\
+\midrule
+Differential defects (Python) & 2,737 & 0.066576 & 1.240559\\
+Series majorant (C++) & 16,340 & 0.021 & 1.24\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Following a word.}
+A path joining the two exit faces within the source has an image subpath joining the two exit faces within the target. Indeed, the target coordinate $\alpha'=(z'-Z)/w$ crosses $[-1,1]$ while $|\beta'|=H<1$. Take the first hit of the far endpoint and the last hit of the near endpoint before it. Restrict the original path to that subinterval. Beginning with a straight crossing and iterating this restriction realizes every finite directed path.
+
+Let $B$ now denote the union of the boxes. For any bi-infinite directed word, the constraints on a tuple in $B^{\mathbb Z}$ that its $i$th point belong to the prescribed box and map to the next are closed. Every finite collection has a realization by the path argument. Compactness therefore gives a full orbit of section points. Allowing all admissible words still gives a closed set of tuples, since the graph is finite. Its projection $C$ at index zero is compact and satisfies $\secmap C=C$.
+
+\topic{Flow saturation.}
+Set $K=\{\fl_t(p):p\in C,\ 0\le t\le \tau(p)\}$, with $\tau$ the first return time. This is compact by continuity. Each trajectory extends both ways by concatenating its section segments, with no accumulation of return times. Uniqueness gives invariance for all real times. Positivity holds throughout each forward segment. Indeed $y,z$ solve scalar linear equations along the orbit, and $\dot x+yx=7/25+yz>0$.
+\page{Why the flow has positive entropy}
+The box graph has spectral radius greater than one. Its positive eigenvalue $\lambda>1$ solves $\lambda^{29}=\lambda^{28}+1$, using an eigenvector with entries $\lambda^{-i}$ for $0\le i\le28$. To quantify entropy for the \emph{time-one map} we count words using the actual upper bounds on elapsed time.
+
+\topic{Separation at unequal return times.}
+A trajectory starting in $C$ has successive downward crossings exactly at its section times. The gaps are greater than 8, and each crossing has $\dot y=x-1<-1/2$. The boxes have strictly positive mutual distance. Choose $\delta\in(0,1/4)$ so small that in a time window of radius $\delta$ around any crossing, $\dot y<-1/3$ and the flow on $K$ moves each point by less than one third of the minimum inter-box distance. These choices are uniform by compactness.
+
+There is then an $\epsilon>0$ with the following property. If two trajectories starting in $C$ stay within $\epsilon$ of each other for $0\le t\le L$, each downward crossing of either trajectory at $0<t\le L-\delta$ has a matching crossing of the other within $\delta$ in the same box. Indeed, at the ends of the time window the first trajectory has $y-1$ of opposite signs, with modulus at least $\delta/3$. Sufficient closeness preserves these signs and the strict negativity of $\dot y$ in the window. The motion and distance bounds force the box labels to agree.
+
+The pairing preserves order and is unique by the gap bound. Starting together on the section at time zero, the lists must therefore agree by index through any crossing for which both times are at most $L-1$. An extra earlier crossing on either list would itself have a match. Uniform continuity of $(p,t)\mapsto\fl_t(p)$ on $K\times[0,1]$ gives a fixed $\epsilon_0>0$ such that closeness within $\epsilon_0$ at all integer times from zero through $\lceil L\rceil$ implies the required continuous-time closeness.
+
+\topic{Counting distinct orbits.}
+Charge each short choice $a=12.51$ and each long choice $b=361.50$. For a positive integer $m$, form the binary tree from $B_0$ by stopping each word when its total charge first reaches $m$. It is finite. Put $s=689/100000$. Rational arithmetic gives
+\[
+ e^{-sa}+e^{-sb}
+ \ \ge\ \sum_{k=0}^{15}\frac{(-sa)^k+(-sb)^k}{k!}
+ \ >\ 1.00026.
+\]
+The bound follows from the sign of the Taylor remainder. Giving a word of charge $d$ the weight $e^{-sd}$, every split increases total weight. Each leaf weighs at most $e^{-sm}$, so there are at least $e^{sm}$ leaves.
+
+Extend each leaf in both directions by short loops and choose a realizing point in $B_0$. Distinct leaves first disagree after a common prefix of charge less than $m$. Their next crossings occur before $m+a$, one in $B_0$ and the other in $B_{28}$. The separation argument with $L=m+14$ gives a set separated at scale $\epsilon_0$ during the first $m+15$ iterates. Taking the logarithmic growth rate proves the theorem, subject to the finite checks below. \hfill$\square$
+\page{Validated time steps by differential defects}
+Here is the justification of \code{verify.py}. All bounds use the maximum norm. Arithmetic in the program stores a real quantity as an integer times $\varepsilon=10^{-36}$. Every scalar ceiling in a bound is outward. We use the same letter for a stored quantity and its real value below.
+
+\topic{State representation.}
+At each step the enclosure is a center $c$ plus a sum $\sum_j U_j\theta_j$, $|\theta_j|\le1$. The first two coefficients are the original box coordinates $\alpha,\beta$ throughout. The two initial generators are $(u,0,w)$ and $(v,0,0)$. Subsequent generators enclose errors. Let $r=\max_i\sum_j |U_{j,i}|$, so the initial perturbation $\xi$ from $c$ satisfies $\norm{\xi}\le r$.
+
+\topic{Local Taylor polynomials.}
+For a step of length $h$ use $t\in[0,1]$ and $p(t)=A(t)+B(t)\xi$ with $A_0=c,\ B_0=\mathrm{Id}$. For $0\le k<N=30$, form the coefficients by
+\[
+ A_{k+1}=\frac h{k+1}[t^k]F(A),\qquad
+ B_{k+1}=\frac h{k+1}[t^k]DF(A)B.
+\]
+Here $F$ is the field on page 1 and $[t^k]$ denotes coefficient extraction. Use the previously stored coefficients and round each new scalar down to the grid. For example, $(xy)_k=\sum_{i=0}^k x_i y_{k-i}$. The derivative of this convolution gives the columns of $B$.
+
+Put $a_i=\norm{A_i}$, $b_i=r\sum_{j=1}^3\norm{B_i e_j}$, with $e_j$ the standard basis. The defect $\norm{p'-hF(p)}$ is at most
+\begin{align*}
+ R={}&\varepsilon\,\frac{N(N+1)}2(1+3r)\\
+ &+h\left(a_N+b_N+2\left(\sum_i b_i\right)^2
+   +2\!\!\sum_{\substack{0\le i,j\le N\\ i+j\ge N}}
+       (a_i a_j+a_i b_j+b_i a_j)\right).
+\end{align*}
+The first line sums the rounding errors after differentiation. The second includes the degree-$N$ linear term, all terms quadratic in $\xi$, and the unrepresented high coefficients of the constant and first-order products. The factors two allow for the two quadratic terms in the first component. This is an estimate of the residual of the actual rounded polynomial.
+
+\topic{Continuation and transport.}
+Take $E=3R$ and $\rho=\sum_{i=1}^N a_i+\sum_{i=0}^N b_i+E$. On the cube about $c$ of radius $\rho$, a Lipschitz constant for $F$ is $L=\max(4M,1+2M)$ with $M=\norm c+\rho$, by the Jacobian row sums. Require $hL\le3/2$. While the solution stays in the cube, Gronwall bounds its distance from $p$ by $R\int_0^1 e^{3s/2}\,ds<3R$. This strict margin closes the bound by continuation for the full step.
+
+The next center is $A(1)$. Multiply each generator by $B(1)$, rounding its entries down once. Append three coordinate generators of size $E+m\varepsilon$ where $m$ is the old generator count. This retains the dependence on the original exit faces.
+\page{Locating the first return and testing a crossing}
+\topic{Crossing order.}
+For each box the table supplies a nominal time $T$. Integrate from zero to exactly $T$. If a step enclosure might meet $y=1$, require the entire $x$ interval to lie strictly to one side of 1. Otherwise subdivide. Such a step allows only an upward crossing if $x>1$, only a downward one if $x<1$. List the possible directions in time order, omitting steps disjoint from $y=1$ and collapsing consecutive identical signs. Both programs require the list to be down, up, down. The last step must have $x<1$ throughout.
+
+\topic{Time correction.}
+Let the final center be $(a,b,c)$, with component radii $r_x,r_y,r_z$. Put $r=\max(r_x,r_y+|b-1|,r_z)$. The first program takes $\eta$ just larger than $2(r_y+|b-1|)/(1-a)$ and checks
+\[
+ 0<a<0.6,\quad 0<c<0.25,\quad q=r+2\eta<0.01,\quad
+ \eta<\text{length of last step}.
+\]
+In the cube of radius $q$ about $(a,1,c)$, the speed is less than 2 and $\dot y<-(1-a)/2$. By continuation both ways from $T$, this cube contains the solution for $|t-T|\le\eta$. The signs of $y-1$ at $T-\eta,T+\eta$ are strictly positive and negative, respectively. Thus there is exactly one crossing in the bracket.
+
+It is the first downward crossing after zero. A second downward crossing before the bracket would require an upward crossing both before it and between it and $T-\eta$, contrary to the direction list. Every hit is transverse. The implicit function theorem gives continuous first return time and map on each box. The program uses $T+\eta$ for the upper bound on the return time and $T-\eta$ for the lower bound.
+
+\topic{Corrected coordinates.}
+Write $(x_T,y_T,z_T)$ for the point at $T$, and put $d=(a-c-7/25)/(1-a)$. The function $x-d(y-1)$ has zero derivative at $(a,1,c)$. The first two components of the field change by at most $3q$ on the cube, and $|\dot z|\le(c+q)q$. For the return $(x',1,z')$ this gives
+\begin{align*}
+ |x'-x_T+d(y_T-1)|&\le 3(1+|d|)q\eta,\\
+ |z'-z_T|&\le(c+q)q\eta .
+\end{align*}
+Apply the affine correction to the center and generators, allowing one grid unit for each rounding. Append the indicated errors. For the height test, bound a linear form on the resulting sum by its absolute central value plus the sum of absolute generator contributions.
+
+For reach, subtract from the absolute $z$ component of the first generator the absolute center offset from $Z$ and all other absolute $z$ contributions. A result greater than $w$ forces opposite strict inequalities on the two faces, since the first coefficient is exactly $\pm1$ there.
+\page{Independent verification by a power series bound}
+\code{majorant.cpp} uses a different local estimate, with $N=32$ and grid $\varepsilon=10^{-30}$. For a step let $M=\max(1,\norm c)$ and $r$ be the perturbation radius on page 4. Require $24hM\le1$, $r<1/3$ and $3h(M+r)\le1/6$.
+
+\topic{Majorant.}
+Expand the exact flow from $c+\xi$ in normalized time. In the coefficient of time degree $j$, take absolute values of the monomial coefficients in $\xi$ and replace each $\xi_i$ by a single variable $s$. Componentwise the resulting polynomial is bounded coefficient by coefficient by
+\[
+ U_j(s)=(M+s)\big(3h(M+s)\big)^j.
+\]
+This holds at $j=0$. In the recurrence the sum of two quadratic products is bounded by twice the convolution of $U$ with itself. A linear term is bounded by another convolution since $U_0=M+s$ has constant term at least one. The constant inflow fits the same allowance at order zero. The scalar recursion is exactly that of $u'=3hu^2$. This proves the estimate and gives convergence on the full step.
+
+Keep degrees through $N$ in time and through one in the initial perturbation. The omitted time tail is at most $2(M+r)6^{-(N+1)}$. All terms of degree at least two in $\xi$ sum to at most $3hr^2/(1-3h(M+r))^3\le6hr^2$, by expanding $(M+s)/(1-3h(M+s))$ in $s$.
+
+\topic{Rounding.}
+The exact constant and derivative coefficients have moduli at most $M$ and 1, respectively, using $U_j(0)$ and $U_j'(0)$. Inductively the stored coefficients have errors at most $2\varepsilon$ and $4\varepsilon$ per entry. For one product the constant error is at most $5M\varepsilon$. For one differentiated product it is at most $14M\varepsilon$, by the two terms of the product rule. There are at most two products per component and one linear term. The number of convolution summands cancels the order divisor. Multiplication by $h\le1/(24M)$ followed by truncation with error at most $\varepsilon$ gives the stated induction. Thus $16(N+1)\varepsilon$ suffices for the accumulated local rounding of the affine polynomial.
+
+The second checker uses these bounds for the step and its tube, propagates generators and takes $\eta$ just above $3(r_y+|b-1|)$ with $a<1/2$. It bounds the target height directly by the change in $w(x-X)-u(z-Z)-wd(y-1)$, allowing also for truncation of $wd$. In detail, write $\beta$ for that truncation. At $(a,1,c)$ the derivative of the form using $\beta$ has modulus at most $\varepsilon$. Throughout the cube it is bounded by $\varepsilon+3q(w+|u|+|\beta|)$ by page 5. Both programs check the same rational parallelograms.
+
+\smallskip\hrule\medskip
+{\small
+[1] T. Plesa and J. C. Sprott. \emph{Simple chemical systems with chaos}. \href{https://doi.org/10.1063/5.0323112}{Chaos (2026)}, \href{https://arxiv.org/abs/2601.02787}{arXiv:2601.02787}, system CS16. A separate \href{https://github.com/lefttosolve2/open-math-agents/pull/354468}{proposal by FatManLean} concerns CS9.
+
+\href{https://lefttosolve.com/chemistry/p/chem-chaos-proof-cs16}{Left to Solve question} \quad$\cdot$\quad
+\href{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/cs16}{Certificate, both verification programs, logs and source}.\par}
+\end{document}

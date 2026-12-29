@@ -1,0 +1,96 @@
+Python 3.12.14
+g++ (Debian 14.2.0-19) 14.2.0
+
+python3 verify.py
+29 pairwise disjoint boxes on y=1, crossing downwards.
+ 0 ->  0   height <=  7948/1000000   reach >= 1797676/1000000   time <= 12504165/1000000
+ 0 -> 28   height <= 66576/1000000   reach >= 3293476/1000000   time <= 12504165/1000000
+ 1 ->  0   height <=  4490/1000000   reach >= 1240559/1000000   time <= 12504167/1000000
+ 2 ->  1   height <=  2834/1000000   reach >= 1450166/1000000   time <= 9209084/1000000
+ 3 ->  2   height <=  6946/1000000   reach >= 1367784/1000000   time <= 15366398/1000000
+ 4 ->  3   height <= 46689/1000000   reach >= 1248306/1000000   time <= 11278386/1000000
+ 5 ->  4   height <=  7399/1000000   reach >= 1338540/1000000   time <= 13269784/1000000
+ 6 ->  5   height <=  6080/1000000   reach >= 1298188/1000000   time <= 12138029/1000000
+ 7 ->  6   height <=  3873/1000000   reach >= 1285934/1000000   time <= 12709728/1000000
+ 8 ->  7   height <=  3301/1000000   reach >= 1370055/1000000   time <= 12397961/1000000
+ 9 ->  8   height <=  2202/1000000   reach >= 1311861/1000000   time <= 12561603/1000000
+10 ->  9   height <=  1787/1000000   reach >= 1376461/1000000   time <= 12473838/1000000
+11 -> 10   height <=  1216/1000000   reach >= 1322618/1000000   time <= 12520385/1000000
+12 -> 11   height <=  1019/1000000   reach >= 1401373/1000000   time <= 12495549/1000000
+13 -> 12   height <=   694/1000000   reach >= 1326911/1000000   time <= 12508758/1000000
+14 -> 13   height <=   951/1000000   reach >= 1811923/1000000   time <= 12501720/1000000
+15 -> 14   height <=   949/1000000   reach >= 1811354/1000000   time <= 12505467/1000000
+16 -> 15   height <=   950/1000000   reach >= 1811659/1000000   time <= 12503472/1000000
+17 -> 16   height <=   949/1000000   reach >= 1811497/1000000   time <= 12504534/1000000
+18 -> 17   height <=   949/1000000   reach >= 1811583/1000000   time <= 12503968/1000000
+19 -> 18   height <=   949/1000000   reach >= 1811537/1000000   time <= 12504269/1000000
+20 -> 19   height <=   949/1000000   reach >= 1811562/1000000   time <= 12504109/1000000
+21 -> 20   height <=   949/1000000   reach >= 1811549/1000000   time <= 12504194/1000000
+22 -> 21   height <=   949/1000000   reach >= 1811556/1000000   time <= 12504149/1000000
+23 -> 22   height <=   949/1000000   reach >= 1811552/1000000   time <= 12504173/1000000
+24 -> 23   height <=   949/1000000   reach >= 1811554/1000000   time <= 12504160/1000000
+25 -> 24   height <=   949/1000000   reach >= 1811553/1000000   time <= 12504167/1000000
+26 -> 25   height <=   949/1000000   reach >= 1811553/1000000   time <= 12504163/1000000
+27 -> 26   height <=   949/1000000   reach >= 1811553/1000000   time <= 12504165/1000000
+28 -> 27   height <=   949/1000000   reach >= 1811553/1000000   time <= 12504164/1000000
+All 30 coverings passed in 2737 validated steps.
+Maximum normalized height <= 66576 / 1000000
+Minimum normalized reach >= 1240559 / 1000000
+Full circuit time <= 361498697 / 1000000
+Sum of weights >= 1000265 / 1000000
+PASS. The accompanying argument gives time-one entropy >= 0.00689.
+
+g++ -O3 -std=c++17 -Wall -Wextra -pedantic majorant.cpp -lgmpxx -lgmp -o majorant
+python3 table.py > boxes.dat
+./majorant < boxes.dat
+0 -> 28  reach >= 3416099 ppm, height <= 20975 ppm
+0 -> 0  reach >= 1812315 ppm, height <= 2504 ppm
+1 -> 0  reach >= 1247488 ppm, height <= 1914 ppm
+2 -> 1  reach >= 1454811 ppm, height <= 754 ppm
+3 -> 2  reach >= 1368628 ppm, height <= 4067 ppm
+4 -> 3  reach >= 2017250 ppm, height <= 12037 ppm
+5 -> 4  reach >= 1342741 ppm, height <= 3077 ppm
+6 -> 5  reach >= 1321380 ppm, height <= 1741 ppm
+7 -> 6  reach >= 1290821 ppm, height <= 1287 ppm
+8 -> 7  reach >= 1377384 ppm, height <= 978 ppm
+9 -> 8  reach >= 1315475 ppm, height <= 697 ppm
+10 -> 9  reach >= 1379904 ppm, height <= 548 ppm
+11 -> 10  reach >= 1324793 ppm, height <= 388 ppm
+12 -> 11  reach >= 1403262 ppm, height <= 317 ppm
+13 -> 12  reach >= 1328176 ppm, height <= 221 ppm
+14 -> 13  reach >= 1813677 ppm, height <= 301 ppm
+15 -> 14  reach >= 1813093 ppm, height <= 301 ppm
+16 -> 15  reach >= 1813406 ppm, height <= 301 ppm
+17 -> 16  reach >= 1813240 ppm, height <= 301 ppm
+18 -> 17  reach >= 1813329 ppm, height <= 301 ppm
+19 -> 18  reach >= 1813281 ppm, height <= 301 ppm
+20 -> 19  reach >= 1813307 ppm, height <= 301 ppm
+21 -> 20  reach >= 1813293 ppm, height <= 301 ppm
+22 -> 21  reach >= 1813300 ppm, height <= 301 ppm
+23 -> 22  reach >= 1813296 ppm, height <= 301 ppm
+24 -> 23  reach >= 1813299 ppm, height <= 301 ppm
+25 -> 24  reach >= 1813297 ppm, height <= 301 ppm
+26 -> 25  reach >= 1813298 ppm, height <= 301 ppm
+27 -> 26  reach >= 1813298 ppm, height <= 301 ppm
+28 -> 27  reach >= 1813298 ppm, height <= 301 ppm
+PASS. 30 coverings, 16340 steps. Full circuit <= 361498698/1000000.
+
+python3 test.py ./majorant
+Python rejected wrong system
+Python rejected wrong direction
+Python rejected missing loop
+Python rejected missing common scale
+Python rejected inexact input
+Python rejected overlap
+GMP rejected overlap
+Python rejected wrong time
+GMP rejected wrong time
+Python rejected misassigned target
+GMP rejected misassigned target
+GMP rejected missing data
+GMP rejected unexpected data
+Python refused to run with assertions disabled.
+Rejection tests passed.
+
+OPENBLAS_NUM_THREADS=1 python3 discover.py candidate.json
+Search reproduced answer.json byte for byte on the test machine.
