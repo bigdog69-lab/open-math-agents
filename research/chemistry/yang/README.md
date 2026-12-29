@@ -2,6 +2,8 @@
 
 [Project question](https://lefttosolve.com/chemistry/p/yang-maximal-eigenvalue-k-electron-density-matrix) · [Odd exterior-product step](https://lefttosolve.com/p/yang-maximal-eigenvalue-k-electron-density-matrix.R1.H2) · [Verifier](verify.py) · [Certificates](certs) · [Recorded run](verification.txt)
 
+**Twenty-four orbitals.** [Every cut for every even particle count in 24 orbitals](TwentyFour.md) now follows. For the remaining 5 and 15 split the new four-slot certificate gives the sharp value $216/55$. It uses the established 9 and 11 split.
+
 **Sixteen particles.** [Every cut in every even dimension](Sixteen.md) follows from two parameterized identities, fixed-size checks, and earlier results. The second identity uses a larger family of positive tests. The new fixed-size data also cover every cut of 18 particles at 26 orbitals.
 
 **Fourteen particles.** [The fourteen-particle theorem](Range.md) proves the bound for all cuts of 14 particles. Two polynomial certificates cover every even dimension from 24 upward at cuts 5 and 7. The proof combines them with earlier results and supplies an [independent exact checker](rangecheck.py).

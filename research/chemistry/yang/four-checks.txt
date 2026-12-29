@@ -1,0 +1,16 @@
+Python 3.12.14 and python-flint 0.9.0
+
+python3 mixed.py linked/11-9-24.json.gz
+OK 11-9-24.json.gz: p=11, q=9, M=24, bound=63/11, 183 PSD tests, 21 mixed terms, 37 vanishing coefficients.
+
+python3 fourcheck.py case24.json.gz
+Rebuilding four-slot Fischer tests on (5,5,5,4).
+  20 of 63 blocks rebuilt.
+  40 of 63 blocks rebuilt.
+  60 of 63 blocks rebuilt.
+Rebuilding four-slot Fischer tests on (20,5,5,5).
+  20 of 66 blocks rebuilt.
+  40 of 66 blocks rebuilt.
+  60 of 66 blocks rebuilt.
+Rebuilding the three-slot tests.
+OK case24.json.gz, degrees 5 and 15, 24 orbitals, bound 216/55. 326 positive tests and two positive scalar weights. 483 independent table variables before 19 merge equations.
