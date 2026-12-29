@@ -1,0 +1,17 @@
+Python 3.12.14 and python-flint 0.9.0
+For the mixed runs, the kernel cache was cleared periodically. All assertions remained enabled.
+
+python3 mixed.py linked/11-9-26.json.gz
+OK 11-9-26.json.gz: p=11, q=9, M=26, bound=98/11, 198 PSD tests, 21 mixed terms, 13 vanishing coefficients.
+
+python3 four26.py case26.json.gz
+OK case26.json.gz, degrees 5 and 15, 26 orbitals, bound 60/11. 505 positive tests and two positive scalar weights. 877 independent table variables before 25 merge equations.
+
+python3 blockrange.py range/13-7-38.json.gz
+OK 13-7-38.json.gz: p=13, q=7, all d=38+2t for integer t>=0, 1361 positive tests, 105 mixing weights, checked coefficients through degree 9.
+
+python3 mixed.py linked/15-5-44.json.gz
+OK 15-5-44.json.gz: p=15, q=5, M=44, bound=78/5, 176 PSD tests, 21 mixed terms, 0 vanishing coefficients.
+
+python3 mixed.py linked/15-5-46.json.gz
+OK 15-5-46.json.gz: p=15, q=5, M=46, bound=180/11, 176 PSD tests, 21 mixed terms, 0 vanishing coefficients.

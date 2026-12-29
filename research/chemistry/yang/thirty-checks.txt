@@ -1,0 +1,50 @@
+Python 3.12.14 and python-flint 0.9.0
+The direct and reduced routes use the same exact Gram, complement and symmetry checks.
+
+python3 mixed.py linked/9-15-30.json.gz
+OK 9-15-30.json.gz: p=9, q=15, M=30, bound=150/13, 208 PSD tests, 19 mixed terms, 3 vanishing coefficients.
+
+python3 spectral.py sector/7-15-32.json.gz
+OK 7-15-32.json.gz: p=7, q=15, M=32, bound=192/13, 123 PSD tests, 27 spectral terms, 2 comparisons, 0 vanishing coefficients.
+python3 spectral.py --direct sector/7-15-32.json.gz
+OK 7-15-32.json.gz: p=7, q=15, M=32, bound=192/13, 123 PSD tests, 27 spectral terms, 2 comparisons, 0 vanishing coefficients.
+
+python3 spectral.py sector/9-13-32.json.gz
+OK 9-13-32.json.gz: p=9, q=13, M=32, bound=252/13, 200 PSD tests, 34 spectral terms, 0 comparisons, 0 vanishing coefficients.
+python3 spectral.py --direct sector/9-13-32.json.gz
+OK 9-13-32.json.gz: p=9, q=13, M=32, bound=252/13, 200 PSD tests, 34 spectral terms, 0 comparisons, 0 vanishing coefficients.
+
+python3 spectral.py sector/11-11-32.json.gz
+OK 11-11-32.json.gz: p=11, q=11, M=32, bound=3024/143, 246 PSD tests, 41 spectral terms, 0 comparisons, 0 vanishing coefficients.
+python3 spectral.py --direct sector/11-11-32.json.gz
+OK 11-11-32.json.gz: p=11, q=11, M=32, bound=3024/143, 246 PSD tests, 41 spectral terms, 0 comparisons, 0 vanishing coefficients.
+
+python3 spectral.py sector/7-17-30.json.gz
+OK 7-17-30.json.gz: p=7, q=17, M=30, bound=825/91, 123 PSD tests, 27 spectral terms, 2 comparisons, 0 vanishing coefficients.
+python3 spectral.py --direct sector/7-17-30.json.gz
+OK 7-17-30.json.gz: p=7, q=17, M=30, bound=825/91, 123 PSD tests, 27 spectral terms, 2 comparisons, 0 vanishing coefficients.
+
+python3 spectral.py sector/11-13-30.json.gz
+OK 11-13-30.json.gz: p=11, q=13, M=30, bound=168/13, 261 PSD tests, 41 spectral terms, 0 comparisons, 13 vanishing coefficients.
+python3 spectral.py --direct sector/11-13-30.json.gz
+OK 11-13-30.json.gz: p=11, q=13, M=30, bound=168/13, 261 PSD tests, 41 spectral terms, 0 comparisons, 13 vanishing coefficients.
+
+python3 spectral.py sector/7-19-30.json.gz
+OK 7-19-30.json.gz: p=7, q=19, M=30, bound=550/91, 120 PSD tests, 27 spectral terms, 2 comparisons, 3 vanishing coefficients.
+python3 spectral.py --direct sector/7-19-30.json.gz
+OK 7-19-30.json.gz: p=7, q=19, M=30, bound=550/91, 120 PSD tests, 27 spectral terms, 2 comparisons, 3 vanishing coefficients.
+
+python3 spectral.py sector/9-17-30.json.gz
+OK 9-17-30.json.gz: p=9, q=17, M=30, bound=675/91, 199 PSD tests, 34 spectral terms, 2 comparisons, 13 vanishing coefficients.
+python3 spectral.py --direct sector/9-17-30.json.gz
+OK 9-17-30.json.gz: p=9, q=17, M=30, bound=675/91, 199 PSD tests, 34 spectral terms, 2 comparisons, 13 vanishing coefficients.
+
+python3 spectral.py sector/11-15-30.json.gz
+OK 11-15-30.json.gz: p=11, q=15, M=30, bound=108/13, 269 PSD tests, 41 spectral terms, 0 comparisons, 37 vanishing coefficients.
+python3 spectral.py --direct sector/11-15-30.json.gz
+OK 11-15-30.json.gz: p=11, q=15, M=30, bound=108/13, 269 PSD tests, 41 spectral terms, 0 comparisons, 37 vanishing coefficients.
+
+python3 spectral.py sector/13-13-30.json.gz
+OK 13-13-30.json.gz: p=13, q=13, M=30, bound=112/13, 298 PSD tests, 48 spectral terms, 0 comparisons, 83 vanishing coefficients.
+python3 spectral.py --direct sector/13-13-30.json.gz
+OK 13-13-30.json.gz: p=13, q=13, M=30, bound=112/13, 298 PSD tests, 48 spectral terms, 0 comparisons, 83 vanishing coefficients.
