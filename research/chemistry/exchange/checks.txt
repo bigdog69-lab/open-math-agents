@@ -1,0 +1,26 @@
+Lean 4.33.1 with the project Mathlib. -j1 -DElab.async=false -DautoImplicit=false
+
+OMAStatements/S_exchange_only_lieb_oxford_constant.lean compiled
+OMAReductions/R_exchange_only_lieb_oxford_constant_R1.lean compiled
+Sobolev.lean compiled
+ExchangeTwo.lean compiled
+Continuum.lean compiled
+
+'OMA.R_exchange_only_lieb_oxford_constant_R1_H2_R1.li_six_powers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_exchange_only_lieb_oxford_constant_R1_H2_R1.soft_coulomb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_exchange_only_lieb_oxford_constant_R1_H2_R1.cp_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_exchange_only_lieb_oxford_constant_R1_H2_R1.qubit_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_exchange_only_lieb_oxford_constant_R1_H2_R1.lattice_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_exchange_only_lieb_oxford_constant_R1_H2_R1.two_electrons' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
