@@ -1,0 +1,11 @@
+Python 3.12.14 and python-flint 0.9.0
+python3 rangecheck.py range/*.json.gz
+
+Checking color -1 with 3798 ordered pairs of modes.
+Checking color 0 with 5366 ordered pairs of modes.
+Checking color 2 with 2099 ordered pairs of modes.
+OK 7-7-24.json.gz: p=7, q=7, all d=24+2t for integer t>=0, 485 positive tests, 24 mixing weights, checked coefficients through degree 6.
+Checking color -1 with 2162 ordered pairs of modes.
+Checking color 0 with 3369 ordered pairs of modes.
+Checking color 2 with 2021 ordered pairs of modes.
+OK 9-5-24.json.gz: p=9, q=5, all d=24+2t for integer t>=0, 782 positive tests, 90 mixing weights, checked coefficients through degree 8.
