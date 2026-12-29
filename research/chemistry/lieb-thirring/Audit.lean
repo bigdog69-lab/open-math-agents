@@ -1,0 +1,6 @@
+import Overlap
+#print axioms OMA.R_lieb_thirring_semiclassical_gamma_one_three_dimensions_R1.main
+#print axioms OMA.R_lieb_thirring_semiclassical_gamma_one_three_dimensions_R1.share_bound
+#print axioms OMA.R_lieb_thirring_semiclassical_gamma_one_three_dimensions_R1.single_of_scalar
+#print axioms OMA.R_lieb_thirring_semiclassical_gamma_one_three_dimensions_R1.many_of_mixed
+#print axioms OMA.R_lieb_thirring_semiclassical_gamma_one_three_dimensions_R1.remaining

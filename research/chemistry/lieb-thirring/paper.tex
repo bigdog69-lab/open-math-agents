@@ -1,0 +1,296 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype,tikz}
+\usepackage[hmargin=.93in,top=.88in,bottom=.89in,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153347}
+\definecolor{accent}{HTML}{086B63}
+\definecolor{light}{HTML}{D9EFE9}
+\definecolor{link}{HTML}{155C93}
+\definecolor{rust}{HTML}{AD440D}
+\definecolor{off}{HTML}{E8EDEF}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=ink,
+pdftitle={One bound state in three dimensions},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}One bound state in three dimensions}
+\rhead{\small\color{ink}Spectral inequalities}
+\lfoot{\footnotesize\color{ink}Research note \quad|\quad 29 December 2026}
+\rfoot{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\linespread{1.005}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\newcommand{\page}[1]{\clearpage{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\bfseries\color{accent}#1}\enspace}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\qed}{\hfill$\square$}
+\newcommand{\bnd}[1]{\par\medskip\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{4pt}\hspace{6pt}\begin{minipage}{.964\linewidth}#1\end{minipage}\par\vspace{5pt}}}\par\medskip}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\LT}{L_{\gamma,3}}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\disk}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\lab}[1]{\par\smallskip{\color{ink}\bfseries#1}\enspace}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\begin{document}
+\thispagestyle{first}
+{\small\sffamily\bfseries\color{accent}MATHEMATICAL PHYSICS \quad / \quad LIEB--THIRRING INEQUALITIES}
+\par\medskip
+{\fontsize{24}{27}\selectfont\bfseries\color{ink}One bound state in three dimensions\\[2pt]and a test for orbital overlap\par}
+{\small\color{ink}\texttt{@bigdog69-lab} with OpenAI Codex (GPT-6)\quad $\cdot$\quad Research note for review\par}
+
+The sharp three-dimensional Lieb--Thirring conjecture at exponent one asks whether
+\[
+  \sum_{E_j<0}|E_j|\ \le\ \frac{1}{15\pi^2}\int_{\R^3} V_-^{5/2},
+  \qquad V_-=\max(-V,0),
+\]
+for the negative eigenvalues of $-\Delta+V$, counted with multiplicities. We quantify the margin when one keeps only the lowest eigenvalue. We use that margin to exclude many-orbital counterexamples with little overlap. The general conjecture remains open.
+
+\bnd{\textbf{One-bound-state result.} Let $\LT^{(1)}$ be the optimal constant for $|E_1|^\gamma$ with denominator $\int V_-^{\gamma+3/2}$, taking the numerator to be zero in the absence of a negative eigenvalue. Write $\RR(\gamma)=\LT^{(1)}/\LT^{\cl}$. We obtain
+\[
+ 0.92842166266542177394 < \RR(1) < 0.92842166266542177396.
+\]
+The unique crossing $\RR(\gamma_*)=1$ lies in
+\[
+ 0.86268921906805200608 < \gamma_* < 0.86268921906805200609.
+\]
+The crossing concerns the one-bound-state constant only.}
+
+\topic{What this excludes.}
+For $d_0=6\pi^2$ the scalar kinetic constant exceeds $(21/20)(3/5)d_0^{2/3}$. Consider a test on finitely many disjoint cells, with total orbital mass $u_k$, volume $w_k$ and calibrated depth $b_k^2$ given by $w_k b_k^3=d_0 u_k$. Choose one orbital per cell. If these choices carry at least $34/35$ of the total attraction $\sum b_k^2u_k$, the test passes. This is a weighted condition on the family as a whole. A different orbital may be chosen in each cell.
+
+\topic{Evidence and scope.}
+The analytic argument uses the classical variational characterization and uniqueness of the radial solution. A validated shooting calculation gives the two enclosures. An independent integer calculation proves the margin needed for the overlap test. The included Lean files prove the finite-cell reduction and the transfer from an explicit scalar hypothesis to the overlap criterion. The radial calculation and the classical analytic inputs are outside Lean.
+
+\topic{Prior work.}
+Frank, Gontier and Lewin [1] proved strict monotonicity and reported the crossing numerically near $0.8627$. We give reproducible enclosures of this quantity and the rank-one ratio at the exponent in the \href{https://lefttosolve.com/chemistry/p/lieb-thirring-semiclassical-gamma-one-three-dimensions}{Left to Solve question}. No priority claim is made.
+
+\page{1 \quad From the optimal constant to a mass}
+Fix $\gamma>0$, put $q=\gamma+3/2$ and $\beta=2/(q-1)$. For the exponents certified here, $1<\beta\le3/2$. The variational problem has a positive radial optimizer $Q$ which, after dilation and multiplication by a constant, solves
+\[
+  -\Delta Q+Q=Q^{1+\beta},\qquad Q\in H^1(\R^3).
+  \tag{1}
+\]
+We use the classical sharp interpolation result and the uniqueness theorem of Kwong [1--3]. The solutions are centered at the origin. Write $M=\int Q^2$, $A=\int|\nabla Q|^2$, $P=\int Q^{2+\beta}$.
+
+\topic{Normalization.}
+If the bottom eigenvalue is $-e<0$, the potential $e^{-1}V(x/\sqrt e)$ has bottom eigenvalue $-1$ and the integral of its negative part to power $q$ equals $e^{-\gamma}\int V_-^q$. At energy $-1$, H\"older's inequality gives
+\[
+ \|V_-\|_q\ \ge\ 
+ \inf_{0\ne f\in H^1}
+ \frac{\|\nabla f\|_2^2+\|f\|_2^2}{\|f\|_{2+\beta}^2}
+ =\frac{A+M}{P^{2/(2+\beta)}}.
+\]
+Here $2q/(q-1)=2+\beta$, and we have used the normalized eigenfunction as a trial function in the quotient. The infimum is attained at $Q$. Indeed this quotient is the inhomogeneous form of the sharp interpolation problem, obtained by optimizing the length scale. Testing (1) against $Q$ gives $A+M=P$. Equality is attained for $V=-Q^\beta$, which has $Q$ as its positive ground state. Thus $\int V_-^q\ge P$ since $q\beta=2+\beta$, and equality holds at the indicated potential.
+
+The Pohozaev identity, equivalently differentiation of the action under spatial dilation, gives $A/2+3M/2=3P/(2+\beta)$. It follows that $P=q M/\gamma$. With the usual phase-space normalization,
+\[
+ L^{\cl}_{\gamma,3}=\frac{\Gamma(\gamma+1)}{(4\pi)^{3/2}\Gamma(\gamma+5/2)},
+ \qquad
+ \boxed{\displaystyle
+ \RR(\gamma)=\frac{(4\pi)^{3/2}\Gamma(\gamma+5/2)}{\Gamma(\gamma+1)}
+             \frac{\gamma}{qM}.} \tag{2}
+\]
+
+\topic{The scalar kinetic inequality.}
+At $\gamma=1$, (2) simplifies to $6\pi^2/M$. The corresponding sharp Gagliardo--Nirenberg inequality is
+\[
+ \int|\nabla f|^2\left(\int |f|^2\right)^{2/3}
+   \ge \frac35 M^{2/3}\int |f|^{10/3}. \tag{3}
+\]
+Here $A=3M/2$, $P=5M/2$, and equality holds for $Q$. This also holds for complex $f$ by the modulus inequality $|\nabla |f||\le|\nabla f|$ almost everywhere. The weak gradients in the project statement give the usual Sobolev energy by uniqueness almost everywhere.
+
+\bnd{It suffices for the overlap argument to show $\RR(1)<929/1000$. Indeed $929^2\cdot21^3<1000^2\cdot20^3$, so (3) then has constant greater than $(21/20)(3/5)(6\pi^2)^{2/3}$. Page 5 proves this using integer arithmetic alone for the numerical part.}
+
+\page{2 \quad Certifying the shooting bracket}
+Set $u(r)=Q(x)$ for $r=|x|$, $v=ru$, $b=v'$. For an initial value $a>1$ solve
+\[
+ u''+\frac2r u'=u-u^{1+\beta},\quad u(0)=a,\quad u'(0)=0,
+ \qquad v''=v(1-u^\beta).
+ \tag{4}
+\]
+Use the regular branch at zero. It is analytic there by the construction on the next page. Continue while $u>0$. The energy
+\[
+ \mathcal E(r)=\frac12 u'^2+\frac{u^{2+\beta}}{2+\beta}-\frac12 u^2,
+ \qquad \mathcal E'(r)=-\frac2r u'^2
+\]
+bounds $u$ and $u'$ on this branch. Consequently a finite endpoint can only occur at a zero. Its derivative must be negative, by uniqueness for the nonsingular equation at that point, using the extension $u|u|^\beta$.
+
+\topic{Two disjoint open events.}
+A shot attaining negative energy at a positive value cannot hit zero, since at a zero its energy is nonnegative. A shot with $v+b<0$ while positive must hit zero in finite time. Indeed, from any such radius $r$, variation of constants gives
+\[
+ v(r+s)= v(r)\cosh s+b(r)\sinh s
+       -\int_0^s \sinh(s-t)v(r+t)u(r+t)^\beta\,\dd t.
+\]
+The first two terms sum to a negative value for large $s$ and the integral is nonnegative until the first zero. Attaining negative energy before a zero and crossing zero are both open in $a$ by continuous dependence and transversality. The checks give one event at each end of an interval. By connectedness some $a$ in that interval has neither event.
+
+\topic{Identifying the separating solution.}
+For this $a$, $u$ stays positive with $\mathcal E\ge0$. As long as $u>1$, $(r^2u')'<0$. A first stationary point after descending to $u\le1$ would have negative energy. Thus $u$ decreases strictly. Its limit must be zero. A limit $>1$ or strictly between $0$ and $1$ makes $(r^2u')'$ eventually of one sign with magnitude bounded below by a positive multiple of $r^2$. A limit of $1$ contradicts $\mathcal E\ge0$ since then $|u'|$ stays bounded below.
+
+\topic{Bounding the tail.}
+At $R$ with $u(R)<1$, set $c=(1-u(R)^\beta)^{1/2}$. On $[R,\infty)$ we have $c^2v\le v''\le v$. The same variation of constants at any such point gives $-v\le b\le-cv$. A violation of the lower bound forces a zero. For the upper bound, $b>-cv$ would give exponential growth by comparison with $y''=c^2 y$, contradicting $v=o(r)$. Integration gives
+\[
+  \frac{v(R)^2}{2}\le\int_R^\infty v^2\,\dd r\le\frac{v(R)^2}{2c}.
+  \tag{5}
+\]
+These bounds also imply $Q\in H^1$. Uniqueness in (1) now identifies the shot. Integrating an interval of starting values through $R$ therefore encloses $M=4\pi\int_0^\infty v^2\,\dd r$.
+
+\page{3 \quad Interval arithmetic and the radial solution}
+The first checker, \code{radial.py}, uses Arb real balls at 208-bit working precision. Every decimal input denotes an exact rational enclosed on conversion. The center $a_0$ for each row is listed below. The lower and upper shots start at $a_0\mp10^{-25}$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+$\gamma$ & $a_0$\\ \midrule
+$1$ & $4.19172333510810672580663657154$\\
+$0.86268921906805200608$ & $4.2045247737187834905566598101$\\
+$0.86268921906805200609$ & $4.2045247737187834905553279552$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Origin.}
+On $|r|\le1/4$ work in the closed ball $|u-a|\le1$ of analytic functions continuous on the closed disk. The map
+\[
+ u\ \longmapsto\ a+r^2\int_0^1 (s-s^2)\big[u(rs)-u(rs)^{1+\beta}\big]\,\dd s
+\]
+is the radial integral equation. Here $2<a<5$ and the branch through positive reals is analytic on the ball of values. The map preserves the ball and contracts it, since
+$(6+6^{5/2})/96<1$ and $(1+(5/2)6^{3/2})/96<1$. Its fixed point is even and $|u|<6$. If $u=\sum u_j r^{2j}$ then
+\[
+ u_0=a,\qquad (2j+2)(2j+3)u_{j+1}=u_j-[u^{1+\beta}]_j .
+\]
+For $K$ terms at $r_0=1/32$ put $x=(4r_0)^2=1/64$. Cauchy's estimates give absolute tail bounds for $v,b,I=\int_0^r v^2$ respectively
+\[
+ \frac{6r_0x^K}{1-x},\quad
+ 6x^K\left(\frac{2K+1}{1-x}+\frac{2x}{(1-x)^2}\right),\quad
+ \frac{36r_0^3x^K}{1-x}.
+\]
+Here $K=32$. The last estimate uses the series of $u^2$, bounded by $36$ on the disk.
+
+\topic{Positive radii.}
+At center $r$, subscripts now denote powers of the increment. Take $v_0=v$, $v_1=b$, $u_{-1}=0$, $z=u^\beta$. The recurrence is
+\[
+ u_j=(v_j-u_{j-1})/r,\qquad
+ (j+1)(j+2)v_{j+2}=v_j-\sum_{i=0}^j v_i z_{j-i}.
+\]
+For $z=u^p$ both here and at the origin we use $z_0=u_0^p$ and
+$ju_0z_j=\sum_{i=1}^j((1+p)i-j)u_i z_{j-i}$, obtained from $uz'=pu'z$.
+
+\topic{Rigorous remainder.}
+The step $h$ is at most $\min(1/32,r/16)$. While $0<v(s)<2v(r)$, $|v''(s)|\le F=2v(r)(1+(2v(r)/r)^\beta)$. The checker verifies $h(|b(r)|+hF)<v(r)$ with outward rounding. This prevents a first exit and gives boxes for $b,v$ on the entire step. Applying the recurrence to those boxes and $[r,r+h]$ encloses the order-32 Lagrange remainders for $v,b,I$ via $v_{32}$, $33v_{33}$ and $[v^2]_{31}/32$, each multiplied by $h^{32}$.
+
+\page{4 \quad Two checks of the numerical margin}
+For all three exponents on page 4, the lower shot has $\mathcal E(31)<-10^{-30}$, and the upper shot has $v(20)+b(20)<-10^{-19}$. The full interval of starting values is advanced to $R=16$ and (5) encloses the tail. The checker verifies
+\[
+ 63.7831157844025807097 < M\big|_{\gamma=1} <
+ 63.7831157844025807099 .
+\]
+Equation (2) gives the ratio interval on page 1. At the lower crossing endpoint $\RR-1>10^{-21}$ and at the upper one $\RR-1<-10^{-21}$. Theorem 3 of [1] puts the unique crossing between them.
+
+\topic{Independent calculation at exponent one.}
+The checker \code{dyadic.py} uses only integer operations, intervals on the grid $2^{-184}\mathbb Z$ and checked integer cube roots. It starts at $4.191723335$ and $4.191723336$. It checks negative energy for the lower shot at radius $14$ and $v+b<0$ for the upper shot at $9$. For the entire bracket the integral through $6$ suffices.
+
+At the origin take $K=20$ in the preceding estimates. Compute $z=u^{1/3}$ by equating coefficients in $z^3=u$, dividing by $3z_0^2$ at positive orders. Then $u^{4/3}=uz$. At a positive center $r$, let $v_0$ and $b_0$ be the current values. Set $R=16h\le r/4$, $B=3\sup|v_0|/2$, $U=B/(r-R)$. The checker verifies
+\[
+ R|b_0|+\tfrac12R^2B(1+U^{4/3})< v_0/2,\qquad
+ \tfrac12R^2(1+\tfrac73 U^{4/3})<1 .
+\]
+These give an analytic solution on the disk $|s-r|\le R$ by contraction in $|v(s)-v_0|\le v_0/2$ using the twice-integrated equation (4). Both $v(s)$ and $s$ have positive real part, so the analytic power of $v(s)/s$ through the real axis is well defined. The derivative in $v$ of the force is bounded by $1+(7/3)U^{4/3}$.
+
+Write $N=20$. For the series of $v$, $b$ and $v^2$ through degree $N-1$, Cauchy's estimates and $h/R=1/16$ bound the errors in the two endpoint values and the integrated square by
+$2B/16^N$, $(2N+4)B/(R\,16^N)$ and $2hB^2/16^N$. The middle estimate sums the differentiated geometric series.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Radius $r$ & 1 & 2 & 3 & 4 & 5 & 6\\\midrule
+Lower & 2.373483 & 4.586224 & 5.006037 & 5.066035 & 5.074234 & 5.075346\\
+Upper & 2.373484 & 4.586225 & 5.006038 & 5.066036 & 5.074235 & 5.075347\\\bottomrule
+\end{tabular}\\[-1pt]
+\footnotesize Enclosures of $\int_{1/32}^r v^2\,\dd s$ for the full initial bracket.
+\end{center}
+In particular, $M>4\pi\cdot5.075$. From $\pi<355/113$ we get $\RR(1)<3\pi/(2\cdot5.075)<929/1000$. This coarser check requires no numerical estimate of the tail.
+
+\begin{center}
+\begin{tikzpicture}[x=19cm,y=1cm,font=\footnotesize]
+\draw[ink!40] (0,0)--(.60,0);
+\foreach \x/\val in {0/4.5,.1/4.6,.2/4.7,.3/4.8,.4/4.9,.5/5.0,.6/5.1}
+  {\draw[ink!45] (\x,.06)--(\x,-.06) node[below,ink] {$\val$};}
+\draw[rust,dashed] (.212389,-.05)--(.212389,.67);
+\node[above,rust] at (.212389,.67) {Threshold $3\pi/2$};
+\foreach \x/\val in {.086224/2,.506037/3,.575346/6}
+  {\fill[accent] (\x,0) circle(2.4pt);
+   \node[above,accent] at (\x,.09) {$r=\val$};}
+\end{tikzpicture}
+
+{\footnotesize The integral lower bound through radius $3$ already passes the semiclassical threshold.}
+\end{center}
+
+\page{5 \quad How much mass must the orbitals share?}
+Take a finite orthonormal family $\phi_i\in H^1(\R^3,\mathbb C)$ with density $\rho=\sum_i|\phi_i|^2$ and energy $T=\sum_i\int|\nabla\phi_i|^2$. The sharp kinetic inequality dual to the requested bound is $K_{\cl}\int\rho^{5/3}\le T$, with $K_{\cl}=(3/5)d_0^{2/3}$, $d_0=6\pi^2$. We use its finite-cell version. Write $S$ for the active indices of the family. For disjoint measurable cells $E_k$ of finite volume $w_k$, set
+\[
+ m_{ki}=\int_{E_k}|\phi_i|^2,\quad
+ u_k=\sum_{i\in S}m_{ki},\quad w_k b_k^3=d_0 u_k,\quad b_k\ge0.
+\]
+Null cells contribute zero. Put $W=\sum_k w_k b_k^5=d_0\sum_k b_k^2u_k$.
+
+\topic{Cell optimization.}
+For any well of depth $t^2$, $t\ge0$, and $wb^3=d_0 u$,
+\[
+ 5d_0 t^2u-2wt^5\ \le\ 3wb^5.
+ \tag{6}
+\]
+The gap equals $w(b-t)^2(2t^3+4bt^2+6b^2t+3b^3)$. Thus the desired finite estimate is $3W\le5d_0T$. Conversely, the original variational inequality at $V=-\sum_k b_k^2\mathbf1_{E_k}$ implies this estimate by the calibration identity. Only sufficiency is needed in the Lean reduction.
+
+\topic{An overlap test.}
+Select a member $p(k)\in S$ in each cell. Define
+$A_p=d_0\sum_k b_k^2m_{k,p(k)}$. Apply (6) pointwise with $w=1$, $u=|\phi_{p(k)}(x)|^2$, and $t=b_k$. Integrating over the cells, which are disjoint, yields
+\[
+ 5A_p-2W \le 3d_0^{5/3}\sum_{i\in S}\int|\phi_i|^{10/3}
+       \le \frac{20}{21}\,5d_0T ,
+\]
+using (3) and the verified scalar margin. If $35A_p\ge34W$, then the left side is at least $(20/7)W$, giving $3W\le5d_0T$.
+
+\bnd{A failing calibrated family must therefore satisfy
+\[
+ \sum_k b_k^2\max_{i\in S} m_{ki}
+ < \frac{34}{35}\sum_k b_k^2 u_k .
+\]
+A single orbital captures all the mass. For two orbitals the lesser mass in each cell, weighted by $b_k^2$, must account in aggregate for more than $1/35$ of the total attraction.}
+
+\topic{A related continuous test.}
+Even without selecting cells, (3) yields the desired kinetic bound whenever $\sum_i\int|\phi_i|^{10/3}\ge(20/21)\int\rho^{5/3}$. A violation must fail this condition in every orthonormal basis of the same subspace, since $\rho$ and $T$ are unchanged by unitary mixing.
+
+\page{6 \quad Returning to the project statement}
+\topic{Passing to general potentials.}
+For $V\in L^{5/2}$ use nonnegative simple functions $s_n$ approaching $\sqrt{V_-}$ from below almost everywhere, with a measurable representative understood. Their nonzero fibers are disjoint sets of finite measure since $\int s_n^5\le\int V_-^{5/2}<\infty$. Testing with $t$ equal to the fiber value in (6) and using the cell estimate gives
+\[
+ -\frac{1}{15\pi^2}\int V_-^{5/2}
+ \le -\frac{1}{15\pi^2}\int s_n^5
+ \le \sum_i\left(\int|\nabla\phi_i|^2-\int s_n^2|\phi_i|^2\right).
+\]
+For integrable products, replace each negative potential term on the right by its maximum with $\int V|\phi_i|^2$. This can only raise the right side. Dominated convergence with majorant $|V||\phi_i|^2$ gives the requested limit. The maximum also covers Lean's convention for an undefined Bochner integral, which gives zero. In that branch the maximum is identically zero. In the actual three-dimensional Sobolev setting all these products are integrable.
+
+\topic{Reducing a failure.}
+Choose an inclusion-minimal failing subfamily for the same partition, allowing any nonnegative slopes, then optimize those slopes by (6). The empty family cannot fail. If the energy of orbital $j$ were at least $\sum_k b_k^2m_{kj}$, deleting $j$ while keeping the slopes could only increase the violation. Each active orbital must therefore bind strictly. Moreover, for each nontrivial split of the indices, at least one cell must see positive mass on both sides. Otherwise give each well to its supporting side, allocating unused cells arbitrarily. The two objectives add and a proper subfamily fails.
+
+\topic{What remains.}
+The zero-orbital case is immediate. For nonempty families the Lean theorem \code{main} in \code{Reduction.lean} proves sufficiency of the single and connected many-orbital estimates. In \code{Overlap.lean}, \code{single\_of\_scalar} and \code{many\_of\_mixed} use the explicit hypothesis \code{Scalar} from (3) with the factor $21/20$. Theorem \code{remaining} reduces the full target to \code{Scalar} and \code{Mixed}. The latter is still open. The assumption \code{Mixed} asks for the cell estimate on strictly bound, inseparable families of size at least two that also fail the $34/35$ test. It is possible for such families to arise even if the conjecture is true. The test provides a necessary condition for violation.
+
+\smallskip
+{\color{ink}\large\bfseries Sources and reproduction}\par
+\small
+[1] R.~L. Frank, D. Gontier and M. Lewin, \href{https://arxiv.org/abs/2002.04964}{The nonlinear Schr\"odinger equation for orthonormal functions II}, Commun. Math. Phys. 384 (2021), 1783--1828. See Theorem 3, Figure 1 and section 2.
+
+[2] M.~K. Kwong, Uniqueness of positive solutions of $\Delta u-u+u^p=0$ in $\R^n$, Arch. Rational Mech. Anal. 105 (1989), 243--266.
+
+[3] M.~I. Weinstein, \href{https://doi.org/10.1007/BF01208265}{Nonlinear Schr\"odinger equations and sharp interpolation estimates}, Commun. Math. Phys. 87 (1983), 567--576.
+
+[4] L. Schimmer, \href{https://arxiv.org/abs/2203.06051}{The state of the Lieb--Thirring conjecture}, section 2. The Lean question was formalized by \texttt{@nlhoahiep}. See \code{README.md} for the pinned sources and both checks.
+\end{document}

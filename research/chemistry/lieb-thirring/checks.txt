@@ -1,0 +1,60 @@
+Local reproduction  ·  29 December 2026
+
+$ python3 dyadic.py
+Lower shot has negative energy at 14.
+Upper shot has v+b negative at 9.
+r 1 I lower/upper in millionths 2373483 2373484
+r 2 I lower/upper in millionths 4586224 4586225
+r 3 I lower/upper in millionths 5006037 5006038
+r 4 I lower/upper in millionths 5066035 5066036
+r 5 I lower/upper in millionths 5074234 5074235
+r 6 I lower/upper in millionths 5075346 5075347
+Integral on [1/32,6] exceeds 5075346 / 1000000.
+OK. Ratio < 929/1000. Kinetic improvement > 21/20.
+
+$ python3 radial.py
+gamma 1 E_low(31) [-7.978e-29 +/- 5.29e-33] v_high(20)+b_high(20) [-5.0585e-18 +/- 6.75e-23]
+mass [63.78311578440258070980 +/- 6.74e-21] ratio [0.9284216626654217739502 +/- 5.30e-23]
+gamma 0.86268921906805200608 E_low(31) [-7.24e-29 +/- 1.17e-32] v_high(20)+b_high(20) [-5.75e-18 +/- 2.97e-21]
+mass [49.08170818115169004929 +/- 2.89e-21] ratio [1.0000000000000000000043 +/- 5.20e-23]
+gamma 0.86268921906805200609 E_low(31) [-7.241e-29 +/- 7.55e-33] v_high(20)+b_high(20) [-5.751e-18 +/- 8.41e-22]
+mass [49.08170818115169005030 +/- 4.31e-21] ratio [0.9999999999999999999984 +/- 5.90e-23]
+OK. All shots, mass bounds and comparisons verified.
+
+Repeat with tighter parameters.
+$ sed -e 's/ctx.prec = 208/ctx.prec = 256/' -e 's/^K = 32/K = 40/' -e 's/^N = 32/N = 36/' -e 's/step = min(16/step = min(8/' radial.py | python3
+gamma 1 E_low(31) [-7.9784412e-29 +/- 4.45e-37] v_high(20)+b_high(20) [-5.0585149e-18 +/- 1.36e-26]
+mass [63.78311578440258070980 +/- 6.52e-21] ratio [0.9284216626654217739502 +/- 4.98e-23]
+gamma 0.86268921906805200608 E_low(31) [-7.2395646e-29 +/- 3.95e-37] v_high(20)+b_high(20) [-5.7524024e-18 +/- 2.41e-26]
+mass [49.08170818115169004929 +/- 2.71e-21] ratio [1.0000000000000000000043 +/- 4.83e-23]
+gamma 0.86268921906805200609 E_low(31) [-7.2410225e-29 +/- 3.08e-37] v_high(20)+b_high(20) [-5.7512812e-18 +/- 1.52e-26]
+mass [49.08170818115169005030 +/- 4.12e-21] ratio [0.9999999999999999999984 +/- 5.52e-23]
+OK. All shots, mass bounds and comparisons verified.
+
+Lean 4.33.1
+Project statement SHA-256, formal-conjectures revision and output of Audit.lean
+47d91dd893fb0e61882056891853af3c1e194177044777ac18be4ee301996a38
+9097e2f90e66d2f6244209cb1c07f7120d17ec53
+'OMA.R_lieb_thirring_semiclassical_gamma_one_three_dimensions_R1.main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_lieb_thirring_semiclassical_gamma_one_three_dimensions_R1.share_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_lieb_thirring_semiclassical_gamma_one_three_dimensions_R1.single_of_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_lieb_thirring_semiclassical_gamma_one_three_dimensions_R1.many_of_mixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_lieb_thirring_semiclassical_gamma_one_three_dimensions_R1.remaining' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+Local result from tools/check.sh on reductions/lieb-thirring-semiclassical-gamma-one-three-dimensions.R1.lean
+Reduction SHA-256 43e28b1d6b04bdaec60bd8d3fef54b2d6e0504c15797a4771d1bc7566d37e75a
+Verdict accepted
+OMA guard: ok
+'OMA.R_lieb_thirring_semiclassical_gamma_one_three_dimensions_R1.main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
