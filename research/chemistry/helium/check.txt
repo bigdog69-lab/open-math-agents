@@ -1,0 +1,28 @@
+Python 3.12.14
+python-flint 0.9.0
+PASS positive norm intervals 1 depth 0 lower numerator / 10^12 999982199881
+PASS gradient intervals 1 depth 0 lower numerator / 10^12 210000000000
+PASS direct intervals 1 depth 0 lower numerator / 10^12 375000000000
+PASS trial energy intervals 1 depth 0 lower numerator / 10^12 419998891
+PASS overlap intervals 1 depth 0 lower numerator / 10^12 1438936179
+PASS gap intervals 1 depth 0 lower numerator / 10^12 2386866731
+PASS residual intervals 1 depth 0 lower numerator / 10^12 6852019707
+PASS radial norm intervals 1 depth 0 lower numerator / 10^12 2440360479
+PASS higher norm intervals 1 depth 0 lower numerator / 10^12 359764795
+PASS radial low intervals 1 depth 0 lower numerator / 10^12 220598082
+PASS higher low intervals 1 depth 0 lower numerator / 10^12 10793190756
+Bernstein SHA-256 91ee21611ba73afb4c89954047bffc681c7d02d74ccd6c75fd835bfd5989717c
+PASS scalar implications
+PASS all real t in [0,1/2]
+PASS 1 degree 6 minimum (floored times 10^12) 999982199881
+PASS 2 degree 6 minimum (floored times 10^12) 210000000000
+PASS 3 degree 12 minimum (floored times 10^12) 375000000000
+PASS 4 degree 13 minimum (floored times 10^12) 419998891
+PASS 5 degree 6 minimum (floored times 10^12) 1438936179
+PASS 6 degree 13 minimum (floored times 10^12) 2386866731
+PASS 7 degree 32 minimum (floored times 10^12) 6852019707
+PASS 8 degree 26 minimum (floored times 10^12) 2440360479
+PASS 9 degree 14 minimum (floored times 10^12) 359764795
+PASS 10 degree 19 minimum (floored times 10^12) 220598082
+PASS 11 degree 7 minimum (floored times 10^12) 10793190756
+Bernstein SHA-256 91ee21611ba73afb4c89954047bffc681c7d02d74ccd6c75fd835bfd5989717c

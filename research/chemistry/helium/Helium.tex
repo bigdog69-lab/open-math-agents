@@ -1,0 +1,675 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,longtable,array,amsmath,amssymb,booktabs,graphicx,microtype,tikz}
+\usepackage[hmargin=.93in,top=.88in,bottom=.89in,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D47}
+\definecolor{accent}{HTML}{006B68}
+\definecolor{light}{HTML}{D9EFE9}
+\definecolor{link}{HTML}{155C93}
+\definecolor{rust}{HTML}{AD440D}
+\definecolor{off}{HTML}{E8EDEF}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=ink,
+pdftitle={Uniqueness of the helium Hartree--Fock ground state},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Uniqueness of the helium Hartree--Fock ground state}
+\rhead{\small\color{ink}Two electrons}
+\lfoot{\footnotesize\color{ink}Research note \quad|\quad December 2026}
+\rfoot{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\linespread{1.083}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{.9em}
+\newcommand{\tightlist}{\setlength{\itemsep}{4pt}\setlength{\parskip}{2pt}}
+\newcommand{\subtitle}[1]{\par\medskip{\color{accent}\bfseries\large #1\par}\smallskip}
+\newcommand{\pagetitle}[1]{\clearpage{\color{ink}\bfseries\Large #1\par}\smallskip}
+\newcommand{\panel}[1]{\par\medskip\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{5pt}\hspace{7pt}\begin{minipage}{.964\linewidth}#1\end{minipage}\par\vspace{6pt}}}\par\medskip}
+\newcommand{\compact}{\fontsize{10.9}{13.15}\selectfont\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\regular}{\normalsize\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}}
+\newcommand{\bodytext}{\fontsize{12.5}{17.0}\selectfont\setlength{\parskip}{7.6pt}\setlength{\abovedisplayskip}{10.3pt}\setlength{\belowdisplayskip}{10.3pt}}
+\newcommand{\prooftext}{\fontsize{11.8}{15.1}\selectfont\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}}
+\usepackage{mathtools}
+\newcommand{\head}[1]{\pagetitle{#1}\qtext}
+\newcommand{\sub}[1]{\subtitle{#1}}
+\newcommand{\qtext}{\fontsize{12.25}{17.5}\selectfont\setlength{\parskip}{7.7pt}\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\smallq}{\fontsize{11.6}{15.5}\selectfont\setlength{\parskip}{5.2pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dmin}{\rho}
+\newcommand{\length}{D}
+\newcommand{\EE}{\mathfrak E}
+\newcommand{\llb}{\mathcal L}
+\newcommand{\bba}{\mathcal A}
+
+\newcommand{\refs}[1]{\href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/helium/#1}{\texttt{#1}}}
+\newcommand{\done}{\hfill\ensuremath{\square}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{I}
+\newcommand{\ve}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cc}[1]{\overline{#1}}
+\newcommand{\ud}{\mathrm d}
+\newcommand{\la}{\lambda}
+\newcommand{\qs}{Q_{\!q}}
+\newcommand{\ps}{Q_{\!p}}
+\newcommand{\Hs}{\mathsf H}
+\newcommand{\ra}{\varepsilon}
+\newcommand{\pp}{p\otimes p}
+\newcommand{\pzero}{p_{\uparrow}\wedge p_{\downarrow}}
+\newcommand{\w}{\widehat}
+\newcommand{\ee}[1]{\exp(-#1)}
+\newcommand{\linkh}{https://lefttosolve.com/chemistry/p/helium-hartree-fock-ground-state-unique}
+\newcommand{\firstres}{\textsc{Theorem}}
+\begin{document}
+\thispagestyle{first}\regular
+{\sffamily\bfseries\color{accent}\small MATHEMATICAL CHEMISTRY \hfill RESEARCH NOTE}
+\par\vspace{5pt}
+{\fontsize{22.9}{25.6}\selectfont\bfseries\color{ink}Uniqueness of the Hartree--Fock\\ground state of helium and its ions\par}\vspace{4pt}
+{\large\color{accent}A uniform gap for unrestricted spinors at every real $Z\ge 2$\par}
+{\small @bigdog69-lab with OpenAI Codex \hfill 30 December 2026\par}
+\vspace{3pt}\hrule\vspace{10.3pt}
+\qtext
+We consider the continuum, nonrelativistic two-electron atom with a fixed
+point nucleus. Let $h_Z=-\Delta/2-Z/|x|$ in atomic units. For orthonormal
+spinors $\varphi,\psi\in H^1(\R^3;\C^2)$ put
+\[
+  \Psi=\varphi\wedge\psi
+   =2^{-1/2}(\varphi\otimes\psi-\psi\otimes\varphi),\qquad
+  \Hs_Z=h_{Z,1}+h_{Z,2}+|x_1-x_2|^{-1}.
+\]
+The Hartree--Fock energy is $\ip{\Psi}{\Hs_Z\Psi}$ in the form sense.
+
+\panel{\textbf{Theorem.} For every real $Z\ge 2$ there is a unit spatial
+orbital $p_Z\in H^1(\R^3;\C)$ such that, writing
+$\Psi_Z=(p_Z\uparrow)\wedge(p_Z\downarrow)$, every such determinant satisfies
+\[
+ \ip{\Psi}{\Hs_Z\Psi}-\ip{\Psi_Z}{\Hs_Z\Psi_Z}
+ \ \ge\ \frac{Z^2}{1000}\big(1-|\ip{\Psi_Z}{\Psi}|^2\big).
+\]
+Thus the unique occupied space at the minimum is
+$p_Z\otimes\C^2$. The normalized spatial orbital is unique up to phase.}
+
+\sub{Why the last few percent matter}
+The bare hydrogenic spectrum gives a lower bound away from a reference
+product. At $Z=2$ the resulting uniform allowance is too small for the
+exchange estimate used here. We keep the extra cost above the first two
+hydrogen levels. Exchange on the low levels is especially small, and a
+weighted operator bound combines the two estimates without a loss from
+their cross terms.
+
+A trial orbital localizes every restricted minimizer. Only the trial orbital
+has to be radial. Eleven polynomial inequalities certify the entire charge
+range with rational arithmetic. The proof then compares the reference
+shell with \emph{every} determinant, including ones that mix both spin
+coordinates in each occupied orbital.
+
+\smallskip
+{\small\color{ink}\textbf{Status.} Proposed proof for
+\href{\linkh}{Left to Solve chemistry 72}. The exact finite checks are supplied
+with source. The analytic argument is a written proof awaiting review.
+Section 11 matches it to the project's scalar reduction by @Katsurado.\par}
+
+\head{1\quad Units, forms and two hydrogen levels}
+Use the unitary map $f\mapsto Z^{-3/2} f(\,\cdot\,/Z)$ on each orbital.
+Divide energies by $Z^2$ and set $t=Z^{-1}\in (0,1/2]$. In these units
+\[
+ h=-\tfrac12\Delta-|x|^{-1},\qquad
+ \Hs=h_1+h_2+t V,\qquad V(x,y)=|x-y|^{-1}.
+\]
+Inner products are linear in their second variable. We use $\ip{u}{hv}$
+for the polarized form on $H^1$. Spatial operators act on spin coordinates
+as the identity. Unless specified otherwise, norms of functions are in $L^2$.
+
+\sub{A translated Coulomb bound}
+For $u\in H^1(\R^3)$ and every $a\in\R^3$,
+\[
+ \int \frac{|u(x)|^2}{|x-a|}\,\ud x\le \ve{u}\ve{\nabla u}.
+ \tag{1}
+\]
+Indeed, expand the nonnegative integral of
+$|\nabla u+c(x-a)u/|x-a||^2$ for real $c$ and minimize in $c$. The
+divergence is $2/|x-a|$. Smooth approximation and Fatou's lemma extend
+the inequality to $H^1$. This also gives $h\ge-1/2$ and
+$h\ge -\Delta/4-1$ as forms.
+
+\sub{Keeping the third-level gap}
+Let $e(x)=e^{-|x|}/\sqrt{\pi}$ and $\Pi=|e\rangle\langle e|$. Let $L$ be
+the spectral projector of $h$ on the $n=1,2$ shells, and $R=I-L$. Then
+\[
+ h\ \ge\ -\tfrac18 I-\tfrac38\Pi+\delta R,\qquad
+ \delta=\tfrac{5}{72}. \tag{2}
+\]
+This uses the standard hydrogen spectrum $-1/(2n^2)$, with one radial
+mode for each $0\le\ell<n$ and each angular index, and continuous spectrum
+starting at zero. The first three energies are $-1/2,-1/8,-1/18$.
+The five modes in $L$ are given explicitly in Section 7.
+
+All tensor inequalities below hold on finite sums of $H^1$ products, which
+suffice throughout. For example, (2) on the first variable follows by
+expanding the second variable in an orthonormal basis of its finite span.
+Equation (1) ensures finiteness of the direct Coulomb terms for products,
+and Cauchy--Schwarz handles the cross terms.
+
+\head{2\quad A real square root of the Coulomb form}
+Write $D$ for the \emph{bilinear} pairing and $\mathcal T$ for the linear map
+\[
+ D(a,b)=\iint\frac{a(x)b(y)}{|x-y|}\,\ud x\,\ud y,\qquad
+ (\mathcal T a)(z)=\pi^{-3/2}\int\frac{a(x)}{|z-x|^2}\,\ud x .
+\]
+For the densities used here we have
+\[
+ D(a,b)=\int (\mathcal T a)(z)(\mathcal T b)(z)\,\ud z,\qquad
+ D(\cc a,a)=\ve{\mathcal T a}^{\,2}. \tag{3}
+\]
+
+\sub{Normalization and absolute convergence}
+For $x\ne y$, write $1/(AB)=\int_0^1 [uA+(1-u)B]^{-2}\ud u$ with
+$A=|z-x|^2$, $B=|z-y|^2$. Completing the square in $z$ and integrating
+in spherical coordinates gives
+\[
+ \int_{\R^3}\frac{\ud z}{|z-x|^2|z-y|^2}
+ =\int_0^1\frac{\pi^2\,\ud u}{\sqrt{u(1-u)}\,|x-y|}
+ =\frac{\pi^3}{|x-y|}.
+\]
+Here $\int_{\R^3} (|z|^2+c^2)^{-2}\ud z=\pi^2/c$ for $c>0$.
+Tonelli's theorem gives the first identity of (3) for nonnegative
+densities, allowing infinity.
+
+Take $f\in H^1$, $u\in L^2$. Using $2ab\le a^2+b^2$ with
+$a=|f(x)u(y)|$ and $b=|u(x)f(y)|$, we obtain
+\[
+ \ve{\mathcal T(|fu|)}^2
+ \le D(|f|^2,|u|^2)
+ \le \ve{f}\ve{\nabla f}\ve{u}^2. \tag{4}
+\]
+The last step is (1). Thus $\mathcal T(\cc f u)$ exists almost everywhere
+and has the same bound on its squared norm. Cauchy--Schwarz on the
+transformed absolute values justifies (3) by Fubini for all finite linear
+combinations of these densities. The real kernel commutes with conjugation.
+
+\panel{We use positivity on real density differences and an \emph{unconjugated}
+product for the mixed matrix element of two determinants. Keeping both
+identities in (3) is essential for complex spinors.}
+
+\head{3\quad Existence in the restricted problem}
+For any spatial $w\in H^1$ let $J_w(x)=\int |w(y)|^2/|x-y|\,\ud y$,
+$D_w=D(|w|^2,|w|^2)$, and
+\[
+ E(w)=2\ip{w}{hw}+tD_w,\qquad F_w=h+tJ_w .
+\]
+For unit $w$, $E(w)$ is the energy of $(w\uparrow)\wedge(w\downarrow)$.
+We first minimize $E$ subject to $\ve{w}=1$.
+
+\sub{Compactness and recovery of the mass}
+A minimizing sequence is bounded in $H^1$ by (1) and positivity of $D_w$.
+Pass to a weak limit $p$, taking a subsequence converging locally in $L^2$
+and almost everywhere by Rellich compactness. The nuclear integral converges.
+Indeed on any fixed ball apply Cauchy--Schwarz to the difference of squared
+moduli with Hardy's inequality $\ve{w/|x|}\le2\ve{\nabla w}$ for both
+functions. Outside radius $A$ the integral is bounded by $1/A$. Fatou's
+lemma for $D$ and weak lower semicontinuity give $E(p)\le\inf_{\|w\|=1}E(w)$.
+
+Write $m=\ve p^2\le1$. If $m<1$, use the unit trial
+$w=(|p|^2+(1-m)e^2)^{1/2}$. The Sobolev chain rule for the Euclidean
+norm gives $|\nabla w|^2\le |\nabla p|^2+(1-m)|\nabla e|^2$ almost
+everywhere. As $\ip e{he}=-1/2$, $J_e\le 1$ by (1) and
+$D_e=5/8$ by radial integration, we get
+\[
+ E(w)-E(p)\le(1-m)\left[-1+2tm+\tfrac58 t(1-m)\right]<0 .
+\]
+This contradicts the infimum. Thus a minimizer exists.
+
+\sub{A product identity}
+For \emph{any} normalized minimizer $p$, variation in real and imaginary
+directions gives $\ip p{F_p f}=\la_p\ip p f$ for every $f\in H^1$, where
+$\la_p=\ip p{F_p p}$. Write $s(f)=\ip p f$, $\ps f=f-s(f)p$ and
+$A_p f=\sqrt t\,\mathcal T(\cc p\,\ps f)$. Expanding both factors and using
+this equation gives
+\[
+ \ip{\pp}{\Hs(f\otimes g)}
+ = E(p)s(f)s(g)+\int (A_p f)(A_p g). \tag{5}
+\]
+In fact both terms with just one factor perpendicular to $p$ vanish by
+the variational equation. With two such factors only $tV$ contributes,
+which is (3).
+
+\head{4\quad Control of two partial contractions}
+Set $\beta=1/16$, $\ra=1/1000$ and $B=\beta I+\delta R$ with $\delta$
+from (2). In Sections 6--10 we will prove the following three bounds for
+every restricted minimizer.
+\[
+ E(p)\le-\tfrac{143}{200},\quad
+ |\ip e p|\ge\tfrac{982}{1000},\quad
+ \ve{A_p u}^2\le\ip u{Bu}\quad(u\perp p). \tag{6}
+\]
+
+\sub{A two-particle estimate}
+Let $G$ be a finite sum of spatial $H^1$ products with $G\perp\pp$.
+Write $u=(I\otimes\langle p|)G$, $v=(\langle p|\otimes I)G$ for its
+partial inner products. Both are perpendicular to $p$. We claim
+\[
+ \ip G{(\Hs-E(p)-\ra)G}\ \ge\
+ \ve{A_p u}^2+\ve{A_p v}^2 . \tag{7}
+\]
+Indeed, $\Pi_1+\Pi_2\le I+\Pi_1\Pi_2$ since the projections commute.
+Also $|\ip{e\otimes e}G|^2\le (1-|\ip e p|^4)\ve G^2$ by projecting
+$e\otimes e$ off $\pp$. Dropping $t V\ge0$ and applying (2) gives
+\[
+ \ip G{\Hs G}\ge
+ \left[-\tfrac58-\tfrac38(1-|\ip e p|^4)\right]\ve G^2
+ +\delta\ip G{(R_1+R_2)G}.
+\]
+By (6) the bracket exceeds $E(p)+\ra+\beta$, as
+\[
+ \tfrac{143}{200}-\tfrac58-\tfrac38(1-(982/1000)^4)
+ >\tfrac{1}{1000}+\tfrac1{16}.
+\]
+The vectors $u\otimes p$ and $p\otimes v$ are orthogonal projections
+of $G$ into two mutually orthogonal subspaces. In particular
+$\ve u^2+\ve v^2\le\ve G^2$. Applying the contractions to $R_1G$ and
+$R_2G$ gives $\ve{Ru}^2\le\ve{R_1 G}^2$ and
+$\ve{Rv}^2\le\ve{R_2 G}^2$. This proves (7) via (6).
+
+\panel{The estimate applies in each ordered spin channel separately. The
+two costs on the right will exactly cover the coupling to the reference
+shell. No sign condition on the orbitals enters this step.}
+
+\head{5\quad Unrestricted spin and equality}
+Write $p_\sigma=p\otimes|\sigma\rangle$ and $\Psi_0=\pzero$.
+Make a singular value decomposition of the $2\times 2$ overlap matrix
+of $(p_\uparrow,p_\downarrow)$ with $(\varphi,\psi)$. A common spin
+rotation preserves the energy and the reference determinant up to phase.
+A unitary change of occupied basis also changes the determinant only by
+a phase. In these coordinates
+\[
+ \varphi=a p_\uparrow+u,\qquad \psi=b p_\downarrow+v,\qquad
+ 0\le a,b\le1,\qquad u_\sigma,v_\sigma\perp p.
+\]
+Then $\ip{\Psi_0}\Psi=ab$ and $G=\Psi-ab\Psi_0$ satisfies
+$G_{\sigma\tau}\perp\pp$ in every spin channel.
+
+\sub{Contractions and coupling}
+The second-variable contraction of $G_{\sigma\tau}$ with $p$ is
+\[
+ 2^{-1/2}\big(b\,\mathbf1_{\tau=\downarrow}u_\sigma
+                  -a\,\mathbf1_{\tau=\uparrow}v_\sigma\big).
+\]
+The first-variable contraction is its negative with $\sigma,\tau$
+interchanged. Summing (7) over the four ordered spin channels therefore
+yields
+\[
+ \ip G{(\Hs-E(p)-\ra)G}\ge
+ C:= b^2\sum_\sigma\ve{A_p u_\sigma}^2+
+     a^2\sum_\sigma\ve{A_p v_\sigma}^2 .
+\]
+Only the two opposite-spin channels enter $\ip{\Psi_0}{\Hs G}$. The two
+factors $1/\sqrt2$ give $1/2$ in each channel, and (5) gives
+\[
+ \ip{\Psi_0}{\Hs G}
+ =\int \left[(A_p u_\uparrow)(A_p v_\downarrow)
+      -(A_p v_\uparrow)(A_p u_\downarrow)\right].
+\]
+Cauchy--Schwarz and twice the inequality
+$2abxy\le b^2x^2+a^2y^2$ give $2ab|\ip{\Psi_0}{\Hs G}|\le C$.
+
+\sub{The global comparison}
+Since $\ve G^2=1-a^2b^2$ and $\ip{\Psi_0}{\Hs\Psi_0}=E(p)$, expansion gives
+\[
+ \ip\Psi{\Hs\Psi}-E(p)
+ =\ip G{(\Hs-E(p))G}+2ab\re\ip{\Psi_0}{\Hs G}
+ \ge\ra(1-a^2 b^2).
+\]
+This includes $ab=0$. Equality of the two energies forces $a=b=1$, hence
+$u=v=0$. Returning to physical units proves the theorem subject to (6).
+Any two normalized spatial functions generating this space are proportional
+by a scalar of modulus one. \done
+
+\head{6\quad Localizing all restricted minimizers}
+For a real unit trial $q$ define
+\[
+ \la=\ip q{F_q q},\quad \eta=\ve{(F_q-\la)q},\quad
+ o=|\ip e q|^2,\qquad g=-\tfrac18-\la-\tfrac38(1-o).
+\]
+The radial trial of Section 9 has $hq\in L^2$ and satisfies
+\[
+\begin{gathered}
+ \ve{\nabla q}\le 11/10,\quad D_q\le1,\quad E(q)\le-143/200,\\
+ \sqrt o\ge983/1000,\qquad g\ge 9/100,\qquad 3000\eta\le g.
+\end{gathered} \tag{8}
+\]
+Since $\la\ge-1/2$, we have $g\le 3/8$ and $\eta\le1/8000$.
+
+\sub{The residual controls the true minimizer}
+For any minimizer $p$, direct expansion gives
+\[
+ 0\ge E(p)-E(q)=2(\ip p{F_qp}-\la)
+             +tD(|p|^2-|q|^2,|p|^2-|q|^2).
+\]
+By (3), $\ip p{F_q p}\le\la$. Align the phase of $p$ so $p=a q+x$
+with $a\ge0$ and $x\perp q$. Write $b=\ve x$, so $a^2+b^2=1$.
+As $|\ip e x|^2\le (1-o)b^2$, (2) and $F_q\ge h$ yield
+\[
+ g b^2\le\ip x{(F_q-\la)x}
+ \le -2a\re\ip x{(F_q-\la)q}\le 2b\eta .
+\]
+It follows that $b\le1/1500$ and
+$\ve{p-q}=\sqrt{2(1-a)}\le\sqrt2\,b<1/1000$.
+Thus $|\ip e p|\ge982/1000$ and $E(p)\le E(q)$ as needed in (6).
+
+\sub{Gradient control}
+Using (1) gives $\ve{\nabla x}^2/4-b^2\le\ip x{F_q x}\le 2b\eta$,
+where we used $\la<0$. Hence
+\[
+ \ve{\nabla(p-q)}\le 2\sqrt{b^2+2b\eta}+\tfrac{11}{10}b^2
+ <\tfrac{2}{1000}. \tag{9}
+\]
+Only $q$ is known explicitly. Neither radiality nor pointwise bounds for
+$p$ have been assumed.
+
+\head{7\quad Exchange on the two low shells}
+Let $S=\sqrt t\,\mathcal T(\cc q\,\qs\,\cdot\,)$, with
+$\qs=I-|q\rangle\langle q|$. We prove the two estimates
+\[
+ \ve S^2\le\tfrac1{10},\qquad \ve{S L}^2\le\tfrac9{400}. \tag{10}
+\]
+In this section these are operator norms on $L^2(\R^3)$. By (3),
+$S^*S=t\qs K\qs$, where $K$ has kernel $q(x)q(y)/|x-y|$.
+
+\sub{Angular decomposition}
+Use spherical harmonics orthonormal for the \emph{probability} measure
+$\ud\omega/(4\pi)$, so radial integration uses $4\pi r^2\,\ud r$.
+In each copy of angular momentum $\ell$ the kernel of $K$ for that
+radial measure is
+\[
+ q(r)q(s)\,\frac{\min(r,s)^\ell}{(2\ell+1)\max(r,s)^{\ell+1}}.
+ \tag{11}
+\]
+Indeed the Legendre generating function expands $|x-y|^{-1}$ at fixed
+unequal radii. The addition theorem with the indicated normalization
+contributes $1/(2\ell+1)$. Equal radii form a null set. The expansion
+can first be integrated against fixed harmonics for $r\ne s$ and then
+radially by absolute integrability from (4). Only the radial block
+$\ell=0$ is changed by $\qs$.
+
+\sub{A Hilbert--Schmidt bound for each block}
+Put $\rho(r)=4\pi r^2 q(r)^2$, $J=J_q=\int\rho(s)/\max(r,s)\,\ud s$,
+$U=\iint \rho(r)\rho(s)/\max(r,s)^2\,\ud r\,\ud s$.
+For $\ell=0$ the squared Hilbert--Schmidt norm of the compressed block is
+\[
+ A_0=U-2\int\rho J^2+D_q^2.
+\]
+This follows by taking $q$ as the first basis vector and removing its row
+and column. Their squared lengths both equal $\ve{Kq}^2=\int\rho J^2$,
+and the common entry is $D_q$. For every $\ell\ge1$ the squared norm
+is at most $A_1=U/9$ by (11). Consequently
+$\ve S^2\le t\max_i\sqrt{A_i}$.
+
+\head{7\quad Exchange on the two low shells \hfill{\small continued}}
+Write $q(r)=Q(r)/\sqrt{\pi N}$, $N=\int_0^\infty 4r^2 Q(r)^2\,\ud r$.
+For a real radial density $a$ put
+\[
+ [a]_{i,j}=\int_0^\infty\int_0^\infty
+ a(r)a(s)\min(r,s)^i\max(r,s)^j\,\ud r\,\ud s .
+\]
+The five low hydrogen modes have radial factors $H_j/\sqrt{\pi n_j}$
+and the angular normalization of (11). Their data are
+\begin{center}
+\begin{tabular}{ccclcc}
+\toprule
+$j$ & Shell & $\ell$ & $H_j(r)$ & $n_j$ & Multiplicity\\
+\midrule
+1 & $1s$ & 0 & $e^{-r}$ & 1 & 1\\
+2 & $2s$ & 0 & $(2-r)e^{-r/2}$ & 32 & 1\\
+3 & $2p$ & 1 & $r e^{-r/2}$ & 96 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+Define $a_j=4r^2QH_j$, $c_j^*=\int a_j$ and
+$f_j=a_j-c_j^*\rho$ for $j=1,2$. Here $c_j^*$ denotes a real number.
+The transition density for mode $j=1,2$ after projection by $\qs$,
+including the radial measure, is $f_j/\sqrt{N n_j}$. Thus the trace of
+the radial block of $L\qs K\qs L$ is
+\[
+ B_0=\frac{[f_1]_{0,-1}}{N n_1}+\frac{[f_2]_{0,-1}}{N n_2}.
+\]
+The three angular blocks left by $L$ each have only one radial mode.
+Each compression is the scalar
+\[
+ B_1=\frac{[a_3]_{1,-2}}{3N n_3}.
+\]
+Positivity from (3) bounds the radial operator norm by its trace. Taking
+the maximum over the orthogonal blocks gives
+$\ve{SL}^2\le t\max(B_0,B_1)$. In particular there is no multiplicity
+factor of three in this bound.
+
+\panel{It suffices for (10) to verify $t^2 A_i\le1/100$ and
+$t B_i\le9/400$ for $i=0,1$. Section 10 certifies all four inequalities
+using just rational operations.}
+
+\head{8\quad Passing from the trial to the minimizer}
+Recall $B=\beta I+\delta R$ with $\beta=1/16$ and $\delta=5/72$. The
+smallness on the first two hydrogen levels improves the estimate on
+the full space. Since $L+R=I$,
+\[
+ B^{-1}=\frac{I+(\delta/\beta)L}{\beta+\delta}.
+\]
+Using (10) and the identity $SL S^*=(SL)(SL)^*$, we obtain
+\[
+ \begin{aligned}
+ \ve{S B^{-1/2}}^2
+  &=\ve{S B^{-1} S^*}\\
+  &\le\frac{\ve S^2+(\delta/\beta)\ve{SL}^2}{\beta+\delta}\\
+  &\le \frac{1/10+(\delta/\beta)(9/400)}{\beta+\delta}
+   =\frac{18}{19} < (98/100)^2.
+ \end{aligned} \tag{12}
+\]
+This is the step that uses the additional spectral gap. A bound on $\ve S$
+alone would give $(1/10)/\beta=8/5$ for the squared norm.
+
+\sub{Controlling the change of projection}
+Take $u\perp p$ and align the phase of $p$ as in Section 6. Then
+\[
+ t^{-1/2}(A_p u-Su)=
+   \mathcal T((\cc p-\cc q)u)+\ip q u\,\mathcal T(|q|^2).
+\]
+Use (4), $\ip q u=\ip{q-p}u$, (8) and (9). After division by $\sqrt t$
+the error in norm is at most
+\[
+ \left(\sqrt{\ve{p-q}\ve{\nabla(p-q)}}+
+        \ve{p-q}\sqrt{D_q}\right)\ve u
+ \le \frac{\sqrt2+1}{1000}\ve u <\frac1{400}\ve u
+\]
+for $u\ne0$. Since $B\ge\beta I$ and $t\le1/2$ we have
+$\sqrt{t/\beta}/400<1/100$. By (12),
+\[
+ \ve{A_p u}\le(98/100+1/100)\ve{B^{1/2}u}.
+\]
+The norm is unchanged by the phase choice. This proves the last part of
+(6) once the trial bounds have been certified. \done
+
+\head{9\quad An explicit trial for the whole charge interval}
+Let $u=6t$ and let $l_j(u)=\prod_{0\le i\le3,\ i\ne j}(u-i)/(j-i)$.
+Use the following finite sum and the normalization of Section 7.
+\[
+ Q(r)=\sum_k d_k(t)e^{-kr/8},\qquad
+ d_k(t)=10^{-9}\sum_{j=0}^3 C_{kj}l_j(6t),\qquad
+ q(r)=\frac{Q(r)}{\sqrt{\pi N}}.
+\]
+The table entries are integers. They specify the trial exactly. The
+trial was selected by fitting restricted orbitals, but no convergence
+property of that fit is used.
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{rrrrr}
+\toprule
+$k$ & $C_{k0}$ & $C_{k1}$ & $C_{k2}$ & $C_{k3}$\\
+\midrule
+4 & 0 & 2685084 & 2571410 & -3030308 \\
+5 & 0 & -38138314 & -42428684 & 97037046 \\
+6 & 0 & 197462351 & 433198251 & 399240472 \\
+8 & 1000000000 & 946175795 & 447886311 & 32253255 \\
+10 & 0 & -536048651 & -277522261 & 198787361 \\
+12 & 0 & 431684704 & 329726541 & 16419603 \\
+16 & 0 & -130401017 & -37996767 & 137545315 \\
+20 & 0 & 121431148 & 71723946 & -41964074 \\
+24 & 0 & -52048489 & -34539529 & 9803608 \\
+32 & 0 & 2334618 & -757292 & -5822390 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{All radial integrals are rational operations}
+For $\alpha>0$ and integer $j\ge0$, integration by parts gives
+\[
+ I_j(\alpha)=\int_0^\infty r^j e^{-\alpha r}\,\ud r
+ =\frac{j!}{\alpha^{j+1}},\qquad
+ \int_x^\infty r^j e^{-\alpha r}\,\ud r
+ =e^{-\alpha x}\sum_{i=0}^j \frac{j! x^i}{i!\,\alpha^{j-i+1}} .
+\]
+Split the double integrals at $r=s$ and apply these formulas twice.
+In particular $J(r)=r^{-1}\int_0^r\rho(s)\,\ud s+\int_r^\infty
+\rho(s)/s\,\ud s$. Also
+\[
+ h e^{-\alpha r}=\big((\alpha-1)/r-\alpha^2/2\big)e^{-\alpha r}.
+\]
+There is no point mass in this Laplacian since the first radial derivative
+is bounded at zero. Squaring the residual gives at worst $r^{-2}$, which
+the radial measure cancels. The trial is in the operator domain of $h$.
+
+\head{10\quad The rational certificate}
+Set $X=2t\in[0,1]$. Each entry $P$ below is a polynomial in $X$ after
+clearing powers of $N$. The first row establishes $N>0$. For each row let
+$b_0,\ldots,b_{32}$ be the degree-32 Bernstein coefficients, so that
+\[
+ P(X)=\sum_{j=0}^{32}b_j\binom{32}{j}X^j(1-X)^{32-j}.
+\]
+The last column gives $\lfloor 10^{12}\min_j b_j\rfloor$. The basis
+functions are nonnegative and sum to one.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{llrr}
+\toprule
+ & Polynomial $P$ & Degree & Lower numerator\\
+\midrule
+1 & $N$ & 6 & $999\,982\,199\,881$\\
+2 & $N(121/100-\|\nabla q\|^2)$ & 6 & $210\,000\,000\,000$\\
+3 & $N^2(1-D_q)$ & 12 & $375\,000\,000\,000$\\
+4 & $N^2(-143/200-E(q))$ & 13 & $419\,998\,891$\\
+5 & $N(o-(983/1000)^2)$ & 6 & $1\,438\,936\,179$\\
+6 & $N^2(g-9/100)$ & 13 & $2\,386\,866\,731$\\
+7 & $N^5(g^2-3000^2\eta^2)$ & 32 & $6\,852\,019\,707$\\
+8 & $N^4(1/100-t^2 A_0)$ & 26 & $2\,440\,360\,479$\\
+9 & $N^2(1/100-t^2 A_1)$ & 14 & $359\,764\,795$\\
+10 & $N^3(9/400-t B_0)$ & 19 & $220\,598\,082$\\
+11 & $N(9/400-t B_1)$ & 7 & $10\,793\,190\,756$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Degree bounds}
+$Q$ has degree at most three in $X$, and $N$, $N\rho$ and $NJ$ at
+most six. The numerators of $\la$, $E(q)$ and $g$ over $N^2$ have
+degree at most 13. Hence $N^2(h+tJ-\la)Q$ has degree at most 16 and its
+squared radial norm with measure $4r^2\,\ud r$ is $N^5\eta^2$.
+For the low radial modes $N f_j$ has degree at most nine. Substitution
+in Section 7 gives the bounds in the remaining rows.
+
+All 363 coefficients are strictly positive. Rows 1--7 prove (8) and rows
+8--11 prove (10). This completes (6) and hence the theorem. \done
+
+\head{11\quad The scalar test on the project}
+The question on \href{\linkh}{Left to Solve} asks about integers
+$2\le Z\le34$. Its energy formula follows by expanding the normalized
+wedge. Summing the pointwise square over both spin indices gives half
+the difference of the density product and the squared matrix kernel
+summed over spins. Orthonormality reduces the one-body terms to the
+sum of the two one-body energies.
+
+\sub{A direct check of the second hypothesis}
+The reduction by @Katsurado uses a scalar inequality on differences of
+products. Here is how (5) and (7) prove that inequality. Work first in
+scaled units. Take $W=f\otimes g-h'\otimes k$ with arbitrary spatial
+$H^1$ factors. Put $z=s(f)s(g)-s(h')s(k)$ and $G=W-z\,p\otimes p$.
+Then $G\perp\pp$. With $M(f,g)=\int(A_p f)(A_p g)$ we obtain
+\[
+\begin{aligned}
+ &\ip W{(\Hs-E(p)-\ra)W}\\
+ &\ \ge -\ra |z|^2+2\re\big(\cc z[M(f,g)-M(h',k)]\big)\\
+ &\qquad+\ve{s(g)A_p f-s(k)A_p h'}^2
+             +\ve{s(h')A_p k-s(f)A_p g}^2.
+\end{aligned}
+\]
+Indeed, (5) supplies the cross term. In (7) the map $A_p$ kills $p$,
+so both contractions can be computed on $W$. A sign in the second
+one disappears on taking the squared norm.
+
+\sub{Witnesses in the original units}
+Return to physical coordinates, denoting the restricted minimizer by $P$,
+its energy by $E_Z(P)$ and its orthogonal complement projector by $Q_P$.
+The witnesses $r,q,T$ of the project's H2 are
+\[
+\begin{aligned}
+ r &= Z^2/1000,\qquad T f=\mathcal T(\cc P\,Q_P f),\\
+ q(f,g)&=\ip f{h_Z g}-\tfrac12(E_Z(P)+r)\ip f g .
+\end{aligned}
+\]
+The pairing of two physical $T$ images equals $Z$ times the scaled
+Coulomb pairing, hence $Z^2$ times the pairing of the $A_p$ images.
+The left side expands into the shifted one-body terms and the Coulomb
+integral of $|W|^2$ in H2. Section 3 gives H1 independently.
+
+\head{12\quad Verification and context}
+\sub{How to reproduce the finite proof}
+Run the following commands in the directory containing the source files.
+Use Python 3.10 or later with assertions enabled. The second command
+requires the optional \texttt{python-flint} package.
+\begin{center}
+\begin{tabular}{ll}
+\refs{verify.py} & \texttt{python3 verify.py}\\
+\refs{independent.py} & \texttt{python3 independent.py}
+\end{tabular}
+\end{center}
+
+The first implementation uses only the standard library. It evaluates the
+cleared expressions at $X=i/32$ for $0\le i\le32$. By the degree bounds
+these exact values determine the polynomials. Newton differences give the
+power coefficients $a_j$. The Bernstein coefficients are
+$b_i=\sum_{j\le i}a_j\binom{i}{j}/\binom{32}{j}$. The script checks the
+Bernstein evaluation against every input value.
+
+The second implementation works directly in $\mathbb Q[X]$. It integrates
+the inner radius first and expands the low-mode projections. For each
+row it takes the ordinary coefficients of
+$(1+Y)^{32} P(Y/(1+Y))$ and divides by the corresponding binomial
+coefficients. Both programs produce the same SHA-256 digest of the 363
+rational numbers in row order. See \refs{check.txt} for the outputs.
+The sign tests themselves use exact arithmetic throughout.
+
+\sub{Context and credit}
+Marcel Griesemer and Fabian Hantsch,
+\href{https://arxiv.org/abs/1012.5179}{\emph{Unique Solutions to
+Hartree--Fock Equations for Closed Shell Atoms}}, prove the two-electron
+closed-shell conclusion for $Z\ge35$. Their hydrogenic energies use a
+different unit. Hugh G.\ A.\ Burton,
+\href{https://arxiv.org/abs/2101.02445}{\emph{Hartree--Fock Critical
+Nuclear Charge in Two-Electron Atoms}}, studies symmetry breaking
+numerically at small charge. We make no claim below $Z=2$.
+
+The project statement credits @nlhoahiep. The
+\href{https://github.com/lefttosolve2/open-math-agents/pull/397304}{scalar
+reduction by @Katsurado} suggested controlling the two contractions
+through the same Coulomb map. The argument here supplies quantitative
+estimates and gives a direct spinor proof as well. The accompanying finite
+checks do not formalize the infinite-dimensional analysis in Lean.
+\end{document}
