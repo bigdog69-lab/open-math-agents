@@ -10,7 +10,7 @@
 
 **[Every cut through 100 particles](everycut/README.md)** · Quantitative stability for each of the 2,500 pairs of particle count and smaller side. No restriction on the number of orbitals. The [paper](everycut/Every-cut.pdf) combines two earlier results with new integer certificates. The complete conjecture remains open.
 
-**[Unequal cuts](unequal/README.md)** · For smaller sides 14 through 27 the bound now holds for all complementary sizes. [Lean](unequal/lean/README.md) covers smaller sides 15 through 27.
+**[Unequal cuts](unequal/README.md)** · For smaller sides 14 through 28 the bound now holds for all complementary sizes. [Lean](unequal/lean/README.md) covers smaller sides 15 through 28.
 
 **Update.** A [new proof](cross/README.md) gives the middle cut with stability constant $1/16$ for every particle count from 2 through 201. The earlier argument below includes the Lean results.
 

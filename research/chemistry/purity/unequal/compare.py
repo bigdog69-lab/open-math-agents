@@ -82,11 +82,13 @@ def main():
     if not __debug__:
         raise RuntimeError("Run without -O")
     root = Path(__file__).resolve().parent
-    for k, start in [[15,18],[16,19],[17,21],[18,23],[19,24],[20,25],[21,28],[22,30],[23,33],[24,37],[25,41],[26,60],[27,74]]:
+    for k, start in [[15,18],[16,19],[17,21],[18,23],[19,24],[20,25],[21,28],[22,30],[23,33],[24,37],[25,41],[26,60],[27,74],[28,73]]:
         file = 'Offset' if k in (15, 16) else ('Larger' if k<24 else 'Verified')+str(k)
         code = (root / 'lean' / (file+'.lean')).read_text()
         if k == 27:
             code = (root / 'lean' / 'Points27.lean').read_text() + '\n' + code
+        if k == 28:
+            code = (root / 'lean' / 'Points28.lean').read_text() + '\n' + code
         for a in range(k+2, start+1):
             compare(root, code, k, a, a < start)
     print('All Lean payloads agree.')
