@@ -1,0 +1,8 @@
+'PurityVariation.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PurityVariation.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PurityVariation.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PurityVariation.orbital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PurityVariation.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PurityVariation.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PurityVariation.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PurityVariation.least' depends on axioms: [propext, Classical.choice, Quot.sound]
