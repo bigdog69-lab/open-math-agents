@@ -1,0 +1,737 @@
+Python 3.12.14, python-flint 0.9.0, NumPy 2.3.5, SciPy 1.17.0
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+
+python3 join28.py
+Verified 19-9.json.gz 14057914 bytes
+
+python3 coverage28.py
+
+13-15.json.gz from dimension 36 uses [(3, 25), (3, 13)]
+21-7.json.gz from dimension 40 uses []
+Channel -1 pairs 2212
+  2212 pairs reduced to 510
+  d=36 processed 48 of 510
+Channel 0 pairs 4502
+  4502 pairs reduced to 534
+  d=36 processed 48 of 534
+Channel 2 pairs 2273
+  2273 pairs reduced to 528
+  d=36 processed 48 of 528
+OK 7-21-36.json.gz: p=7, q=21, M=36, bound=1001/68, 123 PSD tests, 27 spectral terms, 2 comparisons, 0 vanishing coefficients.
+7-21-36.json.gz uses [(13, 15), (7, 15)]
+Channel -1 pairs 2212
+  2212 pairs reduced to 510
+  d=38 processed 48 of 510
+Channel 0 pairs 4507
+  4507 pairs reduced to 534
+  d=38 processed 48 of 534
+Channel 2 pairs 2278
+  2278 pairs reduced to 528
+  d=38 processed 48 of 528
+OK 7-21-38.json.gz: p=7, q=21, M=38, bound=1001/51, 123 PSD tests, 27 spectral terms, 2 comparisons, 0 vanishing coefficients.
+7-21-38.json.gz uses [(13, 15), (7, 15)]
+11-17.json.gz from dimension 36 uses [(7, 21), (7, 11)]
+19-9.json.gz from dimension 40 uses []
+Channel -1 pairs 7675
+  7675 pairs reduced to 1180
+  d=36 processed 48 of 1180
+  d=36 processed 1008 of 1180
+Channel 0 pairs 15047
+  15047 pairs reduced to 1204
+  d=36 processed 48 of 1204
+  d=36 processed 1008 of 1204
+Channel 2 pairs 7727
+  7727 pairs reduced to 1198
+  d=36 processed 48 of 1198
+  d=36 processed 1008 of 1198
+OK 9-19-36.json.gz: p=9, q=19, M=36, bound=715/34, 212 PSD tests, 34 spectral terms, 2 comparisons, 0 vanishing coefficients.
+9-19-36.json.gz uses [(11, 17), (9, 11)]
+Channel -1 pairs 7675
+  7675 pairs reduced to 1180
+  d=38 processed 48 of 1180
+  d=38 processed 1008 of 1180
+Channel 0 pairs 15052
+  15052 pairs reduced to 1204
+  d=38 processed 48 of 1204
+  d=38 processed 1008 of 1204
+Channel 2 pairs 7732
+  7732 pairs reduced to 1198
+  d=38 processed 48 of 1198
+  d=38 processed 1008 of 1198
+OK 9-19-38.json.gz: p=9, q=19, M=38, bound=1001/34, 212 PSD tests, 34 spectral terms, 2 comparisons, 0 vanishing coefficients.
+9-19-38.json.gz uses [(11, 17), (9, 11)]
+PASS four finite certificates and all comparison dependencies
+
+cd uniform
+g++ -std=c++17 -O3 -fPIC -shared triangle.cpp -o libtri.so
+g++ -std=c++17 -O3 -mavx512ifma -fPIC -shared lower.cpp -o liblower.so
+g++ -std=c++17 -O3 -mavx512ifma compare28.cpp -o compare28
+./compare28
+PASS 205766 scalar and IFMA dot products
+
+python3 twentyeight.py --fast 13-15.json.gz
+
+Checking 13-15.json.gz
+  fixed Fischer tests regenerated
+ready 13 15 0 3619 995 37.95
+  inversion at 42
+  inversion at 47
+  inversion at 52
+  inversion at 57
+  inversion at 62
+  inversion at 67
+  complementary slot 0 regenerated
+Reconstructed 287 blocks on 995 variables. Annihilator identities passed.
+Map width 3131 plus 1. Degree 20
+Exact residual and positive weights: 0 to 1/16
+Exact residual and positive weights: 1/16 to 1/8
+Exact residual and positive weights: 1/8 to 3/16
+Exact residual and positive weights: 3/16 to 1/4
+Exact residual and positive weights: 1/4 to 5/16
+Exact residual and positive weights: 5/16 to 3/8
+Exact residual and positive weights: 3/8 to 7/16
+Exact residual and positive weights: 7/16 to 1/2
+Exact residual and positive weights at dimension 36
+Exact residual and positive weights at dimension 38
+Exact residual and positive weights at dimension 40
+Exact residual and positive weights at dimension 42
+Exact residual and positive weights at dimension 44
+Exact residual and positive weights at dimension 46
+Exact residual and positive weights at dimension 48
+Exact residual and positive weights at dimension 50
+Exact residual and positive weights at dimension 52
+Exact residual and positive weights at dimension 54
+Exact residual and positive weights at dimension 56
+Grid exponent 32
+Compressed Gram. Checking 41 controls at dimension 995
+  passed interval 0 at subdivision depth 5
+  passed interval 1 at subdivision depth 5
+  passed interval 2 at subdivision depth 5
+  passed interval 3 at subdivision depth 5
+  passed interval 2 at subdivision depth 4
+  passed interval 3 at subdivision depth 4
+  passed interval 2 at subdivision depth 3
+  passed interval 3 at subdivision depth 3
+  passed interval 4 at subdivision depth 3
+  passed interval 5 at subdivision depth 3
+  passed interval 12 at subdivision depth 4
+  passed interval 13 at subdivision depth 4
+  passed interval 14 at subdivision depth 4
+  passed interval 15 at subdivision depth 4
+Gram lower bound passed on 14 intervals, singular value >= 2^-17
+PASS 13 15 at every even dimension >= 36
+
+python3 twentyeight.py 21-7.json.gz
+
+Checking 21-7.json.gz
+  fixed Fischer tests regenerated
+ready 21 7 0 2090 553 13.81
+  inversion at 50
+  inversion at 55
+  inversion at 60
+  inversion at 65
+  inversion at 70
+  inversion at 75
+  complementary slot 0 regenerated
+Reconstructed 262 blocks on 553 variables. Annihilator identities passed.
+Map width 1491 plus 1. Degree 24
+Exact residual and positive weights: 0 to 1/16
+Exact residual and positive weights: 1/16 to 1/8
+Exact residual and positive weights: 1/8 to 5/32
+Exact residual and positive weights: 5/32 to 3/16
+Exact residual and positive weights: 3/16 to 7/32
+Exact residual and positive weights: 7/32 to 1/4
+Exact residual and positive weights: 1/4 to 9/32
+Exact residual and positive weights: 9/32 to 5/16
+Exact residual and positive weights: 5/16 to 21/64
+Exact residual and positive weights: 21/64 to 11/32
+Exact residual and positive weights: 11/32 to 3/8
+Exact residual and positive weights: 3/8 to 13/32
+Exact residual and positive weights: 13/32 to 7/16
+Exact residual and positive weights: 7/16 to 15/32
+Exact residual and positive weights: 15/32 to 1/2
+Exact residual and positive weights at dimension 40
+Exact residual and positive weights at dimension 42
+Exact residual and positive weights at dimension 44
+Exact residual and positive weights at dimension 46
+Exact residual and positive weights at dimension 48
+Exact residual and positive weights at dimension 50
+Exact residual and positive weights at dimension 52
+Exact residual and positive weights at dimension 54
+Grid exponent 34
+Compressed Gram. Checking 49 controls at dimension 553
+  passed interval 0 at subdivision depth 8
+  passed interval 1 at subdivision depth 8
+  passed interval 2 at subdivision depth 8
+  passed interval 3 at subdivision depth 8
+  passed interval 2 at subdivision depth 7
+  passed interval 3 at subdivision depth 7
+  passed interval 4 at subdivision depth 7
+  passed interval 5 at subdivision depth 7
+  passed interval 6 at subdivision depth 7
+  passed interval 7 at subdivision depth 7
+  passed interval 8 at subdivision depth 7
+  passed interval 9 at subdivision depth 7
+  passed interval 10 at subdivision depth 7
+  passed interval 11 at subdivision depth 7
+  passed interval 12 at subdivision depth 7
+  passed interval 13 at subdivision depth 7
+  passed interval 7 at subdivision depth 6
+  passed interval 8 at subdivision depth 6
+  passed interval 9 at subdivision depth 6
+  passed interval 10 at subdivision depth 6
+  passed interval 11 at subdivision depth 6
+  passed interval 12 at subdivision depth 6
+  passed interval 13 at subdivision depth 6
+  passed interval 14 at subdivision depth 6
+  passed interval 15 at subdivision depth 6
+  passed interval 16 at subdivision depth 6
+  passed interval 17 at subdivision depth 6
+  passed interval 18 at subdivision depth 6
+  passed interval 19 at subdivision depth 6
+  passed interval 20 at subdivision depth 6
+  passed interval 21 at subdivision depth 6
+  passed interval 22 at subdivision depth 6
+  passed interval 23 at subdivision depth 6
+  passed interval 48 at subdivision depth 7
+  passed interval 49 at subdivision depth 7
+  passed interval 50 at subdivision depth 7
+  passed interval 51 at subdivision depth 7
+  passed interval 52 at subdivision depth 7
+  passed interval 53 at subdivision depth 7
+  passed interval 54 at subdivision depth 7
+  passed interval 55 at subdivision depth 7
+  passed interval 56 at subdivision depth 7
+  passed interval 57 at subdivision depth 7
+  passed interval 58 at subdivision depth 7
+  passed interval 59 at subdivision depth 7
+  passed interval 60 at subdivision depth 7
+  passed interval 61 at subdivision depth 7
+  passed interval 124 at subdivision depth 8
+  passed interval 125 at subdivision depth 8
+  passed interval 126 at subdivision depth 8
+  passed interval 127 at subdivision depth 8
+  passed interval 128 at subdivision depth 8
+  passed interval 129 at subdivision depth 8
+  passed interval 130 at subdivision depth 8
+  passed interval 131 at subdivision depth 8
+  passed interval 132 at subdivision depth 8
+  passed interval 133 at subdivision depth 8
+  passed interval 134 at subdivision depth 8
+  passed interval 135 at subdivision depth 8
+  passed interval 136 at subdivision depth 8
+  passed interval 137 at subdivision depth 8
+  passed interval 138 at subdivision depth 8
+  passed interval 139 at subdivision depth 8
+  passed interval 140 at subdivision depth 8
+  passed interval 141 at subdivision depth 8
+  passed interval 142 at subdivision depth 8
+  passed interval 143 at subdivision depth 8
+  passed interval 144 at subdivision depth 8
+  passed interval 145 at subdivision depth 8
+  passed interval 146 at subdivision depth 8
+  passed interval 147 at subdivision depth 8
+  passed interval 148 at subdivision depth 8
+  passed interval 149 at subdivision depth 8
+  passed interval 150 at subdivision depth 8
+  passed interval 151 at subdivision depth 8
+  passed interval 152 at subdivision depth 8
+  passed interval 153 at subdivision depth 8
+  passed interval 154 at subdivision depth 8
+  passed interval 155 at subdivision depth 8
+  passed interval 156 at subdivision depth 8
+  passed interval 157 at subdivision depth 8
+  passed interval 158 at subdivision depth 8
+  passed interval 318 at subdivision depth 9
+  passed interval 319 at subdivision depth 9
+  passed interval 320 at subdivision depth 9
+  passed interval 321 at subdivision depth 9
+  passed interval 322 at subdivision depth 9
+  passed interval 323 at subdivision depth 9
+  passed interval 324 at subdivision depth 9
+  passed interval 325 at subdivision depth 9
+  passed interval 326 at subdivision depth 9
+  passed interval 327 at subdivision depth 9
+  passed interval 328 at subdivision depth 9
+  passed interval 329 at subdivision depth 9
+  passed interval 330 at subdivision depth 9
+  passed interval 331 at subdivision depth 9
+  passed interval 332 at subdivision depth 9
+  passed interval 333 at subdivision depth 9
+  passed interval 334 at subdivision depth 9
+  passed interval 335 at subdivision depth 9
+  passed interval 336 at subdivision depth 9
+  passed interval 337 at subdivision depth 9
+  passed interval 338 at subdivision depth 9
+  passed interval 339 at subdivision depth 9
+  passed interval 340 at subdivision depth 9
+  passed interval 341 at subdivision depth 9
+  passed interval 342 at subdivision depth 9
+  passed interval 343 at subdivision depth 9
+  passed interval 344 at subdivision depth 9
+  passed interval 345 at subdivision depth 9
+  passed interval 346 at subdivision depth 9
+  passed interval 347 at subdivision depth 9
+  passed interval 348 at subdivision depth 9
+  passed interval 349 at subdivision depth 9
+  passed interval 350 at subdivision depth 9
+  passed interval 351 at subdivision depth 9
+  passed interval 352 at subdivision depth 9
+  passed interval 353 at subdivision depth 9
+  passed interval 354 at subdivision depth 9
+  passed interval 355 at subdivision depth 9
+  passed interval 356 at subdivision depth 9
+  passed interval 357 at subdivision depth 9
+  passed interval 358 at subdivision depth 9
+  passed interval 359 at subdivision depth 9
+  passed interval 360 at subdivision depth 9
+  passed interval 361 at subdivision depth 9
+  passed interval 362 at subdivision depth 9
+  passed interval 363 at subdivision depth 9
+  passed interval 364 at subdivision depth 9
+  passed interval 365 at subdivision depth 9
+  passed interval 366 at subdivision depth 9
+  passed interval 367 at subdivision depth 9
+  passed interval 368 at subdivision depth 9
+  passed interval 369 at subdivision depth 9
+  passed interval 370 at subdivision depth 9
+  passed interval 371 at subdivision depth 9
+  passed interval 372 at subdivision depth 9
+  passed interval 373 at subdivision depth 9
+  passed interval 374 at subdivision depth 9
+  passed interval 375 at subdivision depth 9
+  passed interval 376 at subdivision depth 9
+  passed interval 377 at subdivision depth 9
+  passed interval 378 at subdivision depth 9
+  passed interval 379 at subdivision depth 9
+  passed interval 380 at subdivision depth 9
+  passed interval 381 at subdivision depth 9
+  passed interval 382 at subdivision depth 9
+  passed interval 383 at subdivision depth 9
+  passed interval 384 at subdivision depth 9
+  passed interval 385 at subdivision depth 9
+  passed interval 386 at subdivision depth 9
+  passed interval 387 at subdivision depth 9
+  passed interval 388 at subdivision depth 9
+  passed interval 389 at subdivision depth 9
+  passed interval 390 at subdivision depth 9
+  passed interval 391 at subdivision depth 9
+  passed interval 392 at subdivision depth 9
+  passed interval 393 at subdivision depth 9
+  passed interval 394 at subdivision depth 9
+  passed interval 395 at subdivision depth 9
+  passed interval 396 at subdivision depth 9
+  passed interval 397 at subdivision depth 9
+  passed interval 398 at subdivision depth 9
+  passed interval 399 at subdivision depth 9
+  passed interval 400 at subdivision depth 9
+  passed interval 401 at subdivision depth 9
+  passed interval 402 at subdivision depth 9
+  passed interval 403 at subdivision depth 9
+  passed interval 404 at subdivision depth 9
+  passed interval 405 at subdivision depth 9
+  passed interval 406 at subdivision depth 9
+  passed interval 407 at subdivision depth 9
+  passed interval 408 at subdivision depth 9
+  passed interval 409 at subdivision depth 9
+  passed interval 410 at subdivision depth 9
+  passed interval 822 at subdivision depth 10
+  passed interval 823 at subdivision depth 10
+  passed interval 824 at subdivision depth 10
+  passed interval 825 at subdivision depth 10
+  passed interval 826 at subdivision depth 10
+  passed interval 827 at subdivision depth 10
+  passed interval 828 at subdivision depth 10
+  passed interval 829 at subdivision depth 10
+  passed interval 830 at subdivision depth 10
+  passed interval 831 at subdivision depth 10
+  passed interval 832 at subdivision depth 10
+  passed interval 833 at subdivision depth 10
+  passed interval 834 at subdivision depth 10
+  passed interval 835 at subdivision depth 10
+  passed interval 836 at subdivision depth 10
+  passed interval 837 at subdivision depth 10
+  passed interval 838 at subdivision depth 10
+  passed interval 839 at subdivision depth 10
+  passed interval 840 at subdivision depth 10
+  passed interval 841 at subdivision depth 10
+  passed interval 842 at subdivision depth 10
+  passed interval 843 at subdivision depth 10
+  passed interval 844 at subdivision depth 10
+  passed interval 845 at subdivision depth 10
+  passed interval 846 at subdivision depth 10
+  passed interval 847 at subdivision depth 10
+  passed interval 848 at subdivision depth 10
+  passed interval 849 at subdivision depth 10
+  passed interval 850 at subdivision depth 10
+  passed interval 851 at subdivision depth 10
+  passed interval 852 at subdivision depth 10
+  passed interval 853 at subdivision depth 10
+  passed interval 854 at subdivision depth 10
+  passed interval 855 at subdivision depth 10
+  passed interval 856 at subdivision depth 10
+  passed interval 857 at subdivision depth 10
+  passed interval 858 at subdivision depth 10
+  passed interval 859 at subdivision depth 10
+  passed interval 860 at subdivision depth 10
+  passed interval 861 at subdivision depth 10
+  passed interval 862 at subdivision depth 10
+  passed interval 863 at subdivision depth 10
+  passed interval 864 at subdivision depth 10
+  passed interval 865 at subdivision depth 10
+  passed interval 866 at subdivision depth 10
+  passed interval 867 at subdivision depth 10
+  passed interval 868 at subdivision depth 10
+  passed interval 869 at subdivision depth 10
+  passed interval 870 at subdivision depth 10
+  passed interval 871 at subdivision depth 10
+  passed interval 872 at subdivision depth 10
+  passed interval 873 at subdivision depth 10
+  passed interval 874 at subdivision depth 10
+  passed interval 875 at subdivision depth 10
+  passed interval 876 at subdivision depth 10
+  passed interval 877 at subdivision depth 10
+  passed interval 878 at subdivision depth 10
+  passed interval 879 at subdivision depth 10
+  passed interval 880 at subdivision depth 10
+  passed interval 881 at subdivision depth 10
+  passed interval 882 at subdivision depth 10
+  passed interval 883 at subdivision depth 10
+  passed interval 884 at subdivision depth 10
+  passed interval 885 at subdivision depth 10
+  passed interval 886 at subdivision depth 10
+  passed interval 887 at subdivision depth 10
+  passed interval 888 at subdivision depth 10
+  passed interval 889 at subdivision depth 10
+  passed interval 890 at subdivision depth 10
+  passed interval 891 at subdivision depth 10
+  passed interval 892 at subdivision depth 10
+  passed interval 893 at subdivision depth 10
+  passed interval 894 at subdivision depth 10
+  passed interval 895 at subdivision depth 10
+  passed interval 896 at subdivision depth 10
+  passed interval 897 at subdivision depth 10
+  passed interval 898 at subdivision depth 10
+  passed interval 899 at subdivision depth 10
+  passed interval 900 at subdivision depth 10
+  passed interval 901 at subdivision depth 10
+  passed interval 902 at subdivision depth 10
+  passed interval 903 at subdivision depth 10
+  passed interval 904 at subdivision depth 10
+  passed interval 905 at subdivision depth 10
+  passed interval 906 at subdivision depth 10
+  passed interval 907 at subdivision depth 10
+  passed interval 908 at subdivision depth 10
+  passed interval 909 at subdivision depth 10
+  passed interval 910 at subdivision depth 10
+  passed interval 911 at subdivision depth 10
+  passed interval 912 at subdivision depth 10
+  passed interval 913 at subdivision depth 10
+  passed interval 914 at subdivision depth 10
+  passed interval 915 at subdivision depth 10
+  passed interval 916 at subdivision depth 10
+  passed interval 917 at subdivision depth 10
+  passed interval 918 at subdivision depth 10
+  passed interval 919 at subdivision depth 10
+  passed interval 920 at subdivision depth 10
+  passed interval 921 at subdivision depth 10
+  passed interval 922 at subdivision depth 10
+  passed interval 923 at subdivision depth 10
+  passed interval 924 at subdivision depth 10
+  passed interval 925 at subdivision depth 10
+  passed interval 926 at subdivision depth 10
+  passed interval 927 at subdivision depth 10
+  passed interval 928 at subdivision depth 10
+  passed interval 929 at subdivision depth 10
+  passed interval 930 at subdivision depth 10
+  passed interval 931 at subdivision depth 10
+  passed interval 932 at subdivision depth 10
+  passed interval 933 at subdivision depth 10
+  passed interval 934 at subdivision depth 10
+  passed interval 935 at subdivision depth 10
+  passed interval 936 at subdivision depth 10
+  passed interval 937 at subdivision depth 10
+  passed interval 938 at subdivision depth 10
+  passed interval 939 at subdivision depth 10
+  passed interval 940 at subdivision depth 10
+  passed interval 941 at subdivision depth 10
+  passed interval 942 at subdivision depth 10
+  passed interval 943 at subdivision depth 10
+  passed interval 944 at subdivision depth 10
+  passed interval 945 at subdivision depth 10
+  passed interval 946 at subdivision depth 10
+  passed interval 947 at subdivision depth 10
+  passed interval 948 at subdivision depth 10
+  passed interval 949 at subdivision depth 10
+  passed interval 950 at subdivision depth 10
+  passed interval 951 at subdivision depth 10
+  passed interval 952 at subdivision depth 10
+  passed interval 953 at subdivision depth 10
+  passed interval 954 at subdivision depth 10
+  passed interval 955 at subdivision depth 10
+  passed interval 956 at subdivision depth 10
+  passed interval 957 at subdivision depth 10
+  passed interval 958 at subdivision depth 10
+  passed interval 959 at subdivision depth 10
+  passed interval 960 at subdivision depth 10
+  passed interval 961 at subdivision depth 10
+  passed interval 962 at subdivision depth 10
+  passed interval 963 at subdivision depth 10
+  passed interval 964 at subdivision depth 10
+  passed interval 965 at subdivision depth 10
+  passed interval 966 at subdivision depth 10
+  passed interval 967 at subdivision depth 10
+  passed interval 968 at subdivision depth 10
+  passed interval 969 at subdivision depth 10
+  passed interval 970 at subdivision depth 10
+  passed interval 971 at subdivision depth 10
+  passed interval 972 at subdivision depth 10
+  passed interval 973 at subdivision depth 10
+  passed interval 974 at subdivision depth 10
+  passed interval 975 at subdivision depth 10
+  passed interval 976 at subdivision depth 10
+  passed interval 977 at subdivision depth 10
+  passed interval 978 at subdivision depth 10
+  passed interval 979 at subdivision depth 10
+  passed interval 980 at subdivision depth 10
+  passed interval 981 at subdivision depth 10
+  passed interval 982 at subdivision depth 10
+  passed interval 983 at subdivision depth 10
+  passed interval 984 at subdivision depth 10
+  passed interval 985 at subdivision depth 10
+  passed interval 986 at subdivision depth 10
+  passed interval 987 at subdivision depth 10
+  passed interval 988 at subdivision depth 10
+  passed interval 989 at subdivision depth 10
+  passed interval 990 at subdivision depth 10
+  passed interval 991 at subdivision depth 10
+  passed interval 992 at subdivision depth 10
+  passed interval 993 at subdivision depth 10
+  passed interval 994 at subdivision depth 10
+  passed interval 995 at subdivision depth 10
+  passed interval 996 at subdivision depth 10
+  passed interval 997 at subdivision depth 10
+  passed interval 1996 at subdivision depth 11
+  passed interval 1997 at subdivision depth 11
+  passed interval 1998 at subdivision depth 11
+  passed interval 1999 at subdivision depth 11
+  passed interval 2000 at subdivision depth 11
+  passed interval 2001 at subdivision depth 11
+  passed interval 2002 at subdivision depth 11
+  passed interval 2003 at subdivision depth 11
+  passed interval 2004 at subdivision depth 11
+  passed interval 2005 at subdivision depth 11
+  passed interval 2006 at subdivision depth 11
+  passed interval 2007 at subdivision depth 11
+  passed interval 2008 at subdivision depth 11
+  passed interval 2009 at subdivision depth 11
+  passed interval 2010 at subdivision depth 11
+  passed interval 2011 at subdivision depth 11
+  passed interval 2012 at subdivision depth 11
+  passed interval 2013 at subdivision depth 11
+  passed interval 2014 at subdivision depth 11
+  passed interval 2015 at subdivision depth 11
+  passed interval 2016 at subdivision depth 11
+  passed interval 2017 at subdivision depth 11
+  passed interval 2018 at subdivision depth 11
+  passed interval 2019 at subdivision depth 11
+  passed interval 2020 at subdivision depth 11
+  passed interval 2021 at subdivision depth 11
+  passed interval 2022 at subdivision depth 11
+  passed interval 2023 at subdivision depth 11
+  passed interval 2024 at subdivision depth 11
+  passed interval 2025 at subdivision depth 11
+  passed interval 2026 at subdivision depth 11
+  passed interval 2027 at subdivision depth 11
+  passed interval 2028 at subdivision depth 11
+  passed interval 2029 at subdivision depth 11
+  passed interval 2030 at subdivision depth 11
+  passed interval 2031 at subdivision depth 11
+  passed interval 2032 at subdivision depth 11
+  passed interval 2033 at subdivision depth 11
+  passed interval 2034 at subdivision depth 11
+  passed interval 2035 at subdivision depth 11
+  passed interval 2036 at subdivision depth 11
+  passed interval 2037 at subdivision depth 11
+  passed interval 2038 at subdivision depth 11
+  passed interval 2039 at subdivision depth 11
+  passed interval 2040 at subdivision depth 11
+  passed interval 2041 at subdivision depth 11
+  passed interval 2042 at subdivision depth 11
+  passed interval 2043 at subdivision depth 11
+  passed interval 2044 at subdivision depth 11
+  passed interval 2045 at subdivision depth 11
+  passed interval 2046 at subdivision depth 11
+  passed interval 2047 at subdivision depth 11
+Gram lower bound passed on 403 intervals, singular value >= 2^-21
+PASS 21 7 at every even dimension >= 40
+
+python3 twentyeight.py --fast 11-17.json.gz
+
+Checking 11-17.json.gz
+  fixed Fischer tests regenerated
+ready 11 17 0 2320 629 16.56
+  inversion at 40
+  inversion at 45
+  inversion at 50
+  inversion at 55
+  inversion at 60
+  inversion at 65
+  complementary slot 0 regenerated
+Reconstructed 235 blocks on 629 variables. Annihilator identities passed.
+Map width 1862 plus 1. Degree 19
+Exact residual and positive weights: 0 to 1/32
+Exact residual and positive weights: 1/32 to 1/16
+Exact residual and positive weights: 1/16 to 3/32
+Exact residual and positive weights: 3/32 to 1/8
+Exact residual and positive weights: 1/8 to 3/16
+Exact residual and positive weights: 3/16 to 1/4
+Exact residual and positive weights: 1/4 to 5/16
+Exact residual and positive weights: 5/16 to 3/8
+Exact residual and positive weights: 3/8 to 7/16
+Exact residual and positive weights: 7/16 to 1/2
+Exact residual and positive weights at dimension 36
+Exact residual and positive weights at dimension 38
+Exact residual and positive weights at dimension 40
+Exact residual and positive weights at dimension 42
+Exact residual and positive weights at dimension 44
+Exact residual and positive weights at dimension 46
+Exact residual and positive weights at dimension 48
+Exact residual and positive weights at dimension 50
+Exact residual and positive weights at dimension 52
+Exact residual and positive weights at dimension 54
+Exact residual and positive weights at dimension 56
+Grid exponent 33
+Compressed Gram. Checking 39 controls at dimension 629
+  passed interval 0 at subdivision depth 6
+  passed interval 1 at subdivision depth 6
+  passed interval 2 at subdivision depth 6
+  passed interval 3 at subdivision depth 6
+  passed interval 2 at subdivision depth 5
+  passed interval 3 at subdivision depth 5
+  passed interval 4 at subdivision depth 5
+  passed interval 5 at subdivision depth 5
+  passed interval 3 at subdivision depth 4
+  passed interval 2 at subdivision depth 3
+  passed interval 3 at subdivision depth 3
+  passed interval 4 at subdivision depth 3
+  passed interval 5 at subdivision depth 3
+  passed interval 12 at subdivision depth 4
+  passed interval 13 at subdivision depth 4
+  passed interval 14 at subdivision depth 4
+  passed interval 15 at subdivision depth 4
+Gram lower bound passed on 17 intervals, singular value >= 2^-19
+PASS 11 17 at every even dimension >= 36
+
+python3 twentyeight.py 19-9.json.gz
+
+Checking 19-9.json.gz
+  fixed Fischer tests regenerated
+ready 19 9 0 3115 837 43.85
+  inversion at 48
+  inversion at 53
+  inversion at 58
+  inversion at 63
+  inversion at 68
+  inversion at 73
+  complementary slot 0 regenerated
+Reconstructed 298 blocks on 837 variables. Annihilator identities passed.
+Map width 2470 plus 1. Degree 23
+Exact residual and positive weights: 0 to 1/16
+Exact residual and positive weights: 1/16 to 1/8
+Exact residual and positive weights: 1/8 to 5/32
+Exact residual and positive weights: 5/32 to 3/16
+Exact residual and positive weights: 3/16 to 7/32
+Exact residual and positive weights: 7/32 to 1/4
+Exact residual and positive weights: 1/4 to 9/32
+Exact residual and positive weights: 9/32 to 5/16
+Exact residual and positive weights: 5/16 to 11/32
+Exact residual and positive weights: 11/32 to 3/8
+Exact residual and positive weights: 3/8 to 13/32
+Exact residual and positive weights: 13/32 to 7/16
+Exact residual and positive weights: 7/16 to 15/32
+Exact residual and positive weights: 15/32 to 31/64
+Exact residual and positive weights: 31/64 to 1/2
+Exact residual and positive weights at dimension 40
+Exact residual and positive weights at dimension 42
+Exact residual and positive weights at dimension 44
+Exact residual and positive weights at dimension 46
+Exact residual and positive weights at dimension 48
+Exact residual and positive weights at dimension 50
+Exact residual and positive weights at dimension 52
+Exact residual and positive weights at dimension 54
+Grid exponent 36
+Compressed Gram. Checking 47 controls at dimension 837
+  passed interval 0 at subdivision depth 6
+  passed interval 1 at subdivision depth 6
+  passed interval 2 at subdivision depth 6
+  passed interval 3 at subdivision depth 6
+  passed interval 2 at subdivision depth 5
+  passed interval 3 at subdivision depth 5
+  passed interval 4 at subdivision depth 5
+  passed interval 5 at subdivision depth 5
+  passed interval 6 at subdivision depth 5
+  passed interval 7 at subdivision depth 5
+  passed interval 8 at subdivision depth 5
+  passed interval 9 at subdivision depth 5
+  passed interval 10 at subdivision depth 5
+  passed interval 11 at subdivision depth 5
+  passed interval 12 at subdivision depth 5
+  passed interval 13 at subdivision depth 5
+  passed interval 14 at subdivision depth 5
+  passed interval 15 at subdivision depth 5
+  passed interval 16 at subdivision depth 5
+  passed interval 34 at subdivision depth 6
+  passed interval 35 at subdivision depth 6
+  passed interval 36 at subdivision depth 6
+  passed interval 37 at subdivision depth 6
+  passed interval 38 at subdivision depth 6
+  passed interval 39 at subdivision depth 6
+  passed interval 40 at subdivision depth 6
+  passed interval 41 at subdivision depth 6
+  passed interval 42 at subdivision depth 6
+  passed interval 43 at subdivision depth 6
+  passed interval 44 at subdivision depth 6
+  passed interval 45 at subdivision depth 6
+  passed interval 46 at subdivision depth 6
+  passed interval 47 at subdivision depth 6
+  passed interval 96 at subdivision depth 7
+  passed interval 97 at subdivision depth 7
+  passed interval 98 at subdivision depth 7
+  passed interval 99 at subdivision depth 7
+  passed interval 100 at subdivision depth 7
+  passed interval 101 at subdivision depth 7
+  passed interval 102 at subdivision depth 7
+  passed interval 103 at subdivision depth 7
+  passed interval 104 at subdivision depth 7
+  passed interval 105 at subdivision depth 7
+  passed interval 106 at subdivision depth 7
+  passed interval 107 at subdivision depth 7
+  passed interval 108 at subdivision depth 7
+  passed interval 109 at subdivision depth 7
+  passed interval 110 at subdivision depth 7
+  passed interval 111 at subdivision depth 7
+  passed interval 112 at subdivision depth 7
+  passed interval 113 at subdivision depth 7
+  passed interval 114 at subdivision depth 7
+  passed interval 115 at subdivision depth 7
+  passed interval 116 at subdivision depth 7
+  passed interval 117 at subdivision depth 7
+  passed interval 118 at subdivision depth 7
+  passed interval 119 at subdivision depth 7
+  passed interval 120 at subdivision depth 7
+  passed interval 121 at subdivision depth 7
+  passed interval 122 at subdivision depth 7
+  passed interval 246 at subdivision depth 8
+  passed interval 247 at subdivision depth 8
+  passed interval 248 at subdivision depth 8
+  passed interval 249 at subdivision depth 8
+  passed interval 250 at subdivision depth 8
+  passed interval 251 at subdivision depth 8
+  passed interval 252 at subdivision depth 8
+  passed interval 253 at subdivision depth 8
+  passed interval 254 at subdivision depth 8
+  passed interval 255 at subdivision depth 8
+Gram lower bound passed on 70 intervals, singular value >= 2^-22
+PASS 19 9 at every even dimension >= 40
+

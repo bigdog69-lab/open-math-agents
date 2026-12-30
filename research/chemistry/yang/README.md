@@ -2,6 +2,8 @@
 
 [Project question](https://lefttosolve.com/chemistry/p/yang-maximal-eigenvalue-k-electron-density-matrix) · [Odd exterior-product step](https://lefttosolve.com/p/yang-maximal-eigenvalue-k-electron-density-matrix.R1.H2) · [Verifier](verify.py) · [Certificates](certs) · [Recorded run](verification.txt)
 
+**Twenty-eight particles in every even dimension.** [Proof and comparison order](TwentyEightParticles.md) · [Seven-page PDF](Yang28.pdf) · [Uniform checks](uniform/checks28.txt). Four uniform bounds and four fixed-dimension checks cover all even dimensions from 36. At dimensions 36 and 38 the proof changes the repeated factor at two cuts. The general question remains open.
+
 **Twenty-six particles in every even dimension.** [Proof and comparison at 9+17](TwentySixParticles.md) · [Seven-page PDF](Yang26.pdf) · [Uniform checks](uniform/checks26.txt). Four new certificates cover all even dimensions from 36. At 9+17 a comparison simplifies by cancelling the positive maximum. The general question remains open.
 
 **All even dimensions through 34.** [Proof and table](ThirtyFour.md) · [Dependency checks](thirtyfour-checks.txt). Nineteen exact certificates, including the three already published for 24 particles, cover the remaining cuts at 34 orbitals. At 15+15 the sharp squared wedge norm is 54/5.
