@@ -64,7 +64,7 @@ if __name__ == '__main__':
         raise RuntimeError('Assertions must be enabled')
     root = Path(__file__).resolve().parent/'data'
     targets = {'from-13-16.json': 0}
-    for k, a in [[14,17],[15,18],[16,19],[17,21],[18,23],[19,24],[20,25],[21,28]]:
+    for k, a in [[14,17],[15,18],[16,19],[17,21],[18,23],[19,24],[20,25],[21,28],[22,30],[23,33],[24,37],[25,41]]:
         targets['from-%d-%d.json' % (k, a)] = 1000
         for b in range(k+2, a):
             targets['point-%d-%d.json' % (k, b)] = 1000

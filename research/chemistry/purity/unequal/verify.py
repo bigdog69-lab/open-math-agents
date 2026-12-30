@@ -74,7 +74,7 @@ def certify(root):
         files[name] = hashlib.sha256(path.read_bytes()).hexdigest()
         verify(k, a, path, den, single)
     check(13, 16)
-    for k, start in [[14,17],[15,18],[16,19],[17,21],[18,23],[19,24],[20,25],[21,28]]:
+    for k, start in [[14,17],[15,18],[16,19],[17,21],[18,23],[19,24],[20,25],[21,28],[22,30],[23,33],[24,37],[25,41]]:
         for a in range(k+2, start):
             check(k, a, 1000, True)
         check(k, start, 1000)

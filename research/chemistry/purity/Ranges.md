@@ -1,6 +1,6 @@
 # Middle cuts in 43 particle counts
 
-**[Unequal cuts](unequal/README.md)** · For smaller sides 14 through 21 the bound now holds for all complementary sizes. [Lean](unequal/lean/README.md) covers smaller sides 15 through 21.
+**[Unequal cuts](unequal/README.md)** · For smaller sides 14 through 25 the bound now holds for all complementary sizes. [Lean](unequal/lean/README.md) covers smaller sides 15 through 25.
 
 **Update.** A [new proof](cross/README.md) gives the middle cut with stability constant $1/16$ for every particle count from 2 through 201. The earlier argument below includes the Lean results.
 

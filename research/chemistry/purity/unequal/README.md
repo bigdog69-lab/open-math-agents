@@ -1,8 +1,8 @@
-# Fermionic purity when the smaller side has 14 to 21 particles
+# Fermionic purity when the smaller side has 14 to 25 particles
 
 [Read the PDF](Unequal.pdf) · [Integer certificates](data) · [Lean proofs](lean/README.md) · [Check logs](checks.txt)
 
-**Theorem for review.** Let $\psi$ be a unit antisymmetric state of $n$ fermions in any number $d\ge n$ of orbitals. Let $\rho_s$ be its trace-one marginal on $s$ slots and $f_s=\binom ns\operatorname{Tr}\rho_s^2$. Put $k=\min(s,n-s)$ and $t=\sqrt{k/n}$. If $14\le k\le 21$, then
+**Theorem for review.** Let $\psi$ be a unit antisymmetric state of $n$ fermions in any number $d\ge n$ of orbitals. Let $\rho_s$ be its trace-one marginal on $s$ slots and $f_s=\binom ns\operatorname{Tr}\rho_s^2$. Put $k=\min(s,n-s)$ and $t=\sqrt{k/n}$. If $14\le k\le 25$, then
 
 $$
 \boxed{1-f_s\ \ge\ \frac{k t}{1000+k t}(1-f_1)\ \ge\ 0.}
@@ -12,7 +12,7 @@ Thus a Slater determinant maximizes purity at these cuts, and only a Slater dete
 
 ## What changes
 
-For each smaller side in this range the proof covers **every complementary size** $a=n-k$. At $k=15,16$ it supplies the arithmetic certificates requested in H4 of the [proposed decomposition](https://github.com/lefttosolve2/open-math-agents/pull/373864) by @mrjohnson27, and removes the proposed upper limit on $a$. For $17\le k\le 21$ it proves part of H2 in the same proposal.
+For each smaller side in this range the proof covers **every complementary size** $a=n-k$. At $k=15,16$ it supplies the arithmetic certificates requested in H4 of the [proposed decomposition](https://github.com/lefttosolve2/open-math-agents/pull/373864) by @mrjohnson27, and removes the proposed upper limit on $a$. For $17\le k\le 25$ it proves part of H2 in the same proposal.
 
 The proof joins three ingredients. A matrix of integer polynomials works at all sufficiently large $a$. Small gaps use individual integer certificates. Our [middle-cut result](../cross/README.md) gives the balanced and adjacent cases. For stability, a positive margin in just one row controls the occupancies of individual orbitals.
 
@@ -83,11 +83,11 @@ In particular $f_k\le1$, for every orbital dimension. We establish this first fo
 
 ### Which margins are used
 
-We take $\lambda=1/1000$ at $14\le k\le 21$ and $a\ge k+2$. At $k=13$ and $a\ge16$ we need only the purity bound. The data in Section 5 give all these inequalities with integer arithmetic. The balanced and adjacent cases will be handled separately in Section 4.
+We take $\lambda=1/1000$ at $14\le k\le 25$ and $a\ge k+2$. At $k=13$ and $a\ge16$ we need only the purity bound. The data in Section 5 give all these inequalities with integer arithmetic. The balanced and adjacent cases will be handled separately in Section 4.
 
 ## 3. The cost of a partly occupied orbital
 
-Fix $14\le k\le 21$ and $a\ge k+2$. Set $A=\binom{n-1}{k-1}=t^2 C$ with $t=\sqrt{k/n}$. Section 2 gives the purity bounds at both $(k,a)$ and $(k-1,a)$. For the latter the smallest needed pair is $(13,16)$.
+Fix $14\le k\le 25$ and $a\ge k+2$. Set $A=\binom{n-1}{k-1}=t^2 C$ with $t=\sqrt{k/n}$. Section 2 gives the purity bounds at both $(k,a)$ and $(k-1,a)$. For the latter the smallest needed pair is $(13,16)$.
 
 Work in an eigenbasis of $\gamma_1$. If $p_j$ is the occupancy of orbital $j$, then $0\le p_j\le1$, $\sum_j p_j=n$ and $\sum_j p_j^2=n f_1$. On $k$ particles let $Q_j$ project onto states containing orbital $j$. Put
 
@@ -173,6 +173,10 @@ The following table lists the [data files](data) by smaller side. A point file i
 | 19 | 21–23 | 24 | 29 | 68 |
 | 20 | 22–24 | 25 | 30 | 71 |
 | 21 | 23–27 | 28 | 32 | 75 |
+| 22 | 24–29 | 30 | 34 | 79 |
+| 23 | 25–32 | 33 | 35 | 82 |
+| 24 | 26–36 | 37 | 38 | 87 |
+| 25 | 27–40 | 41 | 41 | 92 |
 
 ### Reconstructing the matrix
 
@@ -216,7 +220,7 @@ The search used linear programming, starting with a polynomial of degree $h$ for
 
 ### Formal scope
 
-Lean 4.33.1 checked the **purity bound at $15\le k\le 21$ for all $a\ge k$** in finite dimension. [Offset.lean](lean/Offset.lean) proves the existence of the integer certificates and applies the merged parent for $k=15,16$, $a\ge k+2$. It uses Kronecker substitution with a proved bound on the sum of absolute coefficients. [Complete.lean](lean/Complete.lean) adds the two remaining cases from our earlier Lean proofs. The larger cuts use the same method. The [instructions and axiom reports](lean/README.md) give the dependencies. The stronger stability inequality and its use of the orbital blocks are mathematical arguments outside Lean.
+Lean 4.33.1 checked the **purity bound at $15\le k\le 25$ for all $a\ge k$** in finite dimension. [Offset.lean](lean/Offset.lean) proves the existence of the integer certificates and applies the merged parent for $k=15,16$, $a\ge k+2$. It uses Kronecker substitution with a proved bound on the sum of absolute coefficients. [Complete.lean](lean/Complete.lean) adds the two remaining cases from our earlier Lean proofs. For the final two cuts the polynomial tests use a 704-bit radix. The [instructions and axiom reports](lean/README.md) give the dependencies. The stronger stability inequality and its use of the orbital blocks are mathematical arguments outside Lean.
 
 These are partial results toward the [general purity question](https://lefttosolve.com/chemistry/p/fermionic-k-body-purity-slater-maximal). All statements here concern trace-one particle marginals. No extra hypothesis on spin, interactions, or orbital dimension is used.
 

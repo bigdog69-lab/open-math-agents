@@ -13,7 +13,13 @@ def read(poly):
     if poly == '[]':
         return []
     _, width, size, word = poly.split()
-    width, size, word = int(width), int(size), int(word)
+    assert word.isascii() and word.isdigit() and 1 <= len(word) <= 32768
+    width, size = int(width), int(size)
+    # Packed polynomial arrays can exceed Python's decimal-digit limit.
+    chunks = [word[i:i+512] for i in range(0, len(word), 512)]
+    word = 0
+    for chunk in chunks:
+        word = word*10**len(chunk) + int(chunk)
     assert 1 <= width <= 1024 and 1 <= size <= 100
     ans = []
     for _ in range(size):
@@ -76,8 +82,8 @@ def main():
     if not __debug__:
         raise RuntimeError("Run without -O")
     root = Path(__file__).resolve().parent
-    for k, start in [[15,18],[16,19],[17,21],[18,23],[19,24],[20,25],[21,28]]:
-        file = 'Offset' if k in (15, 16) else 'Larger'+str(k)
+    for k, start in [[15,18],[16,19],[17,21],[18,23],[19,24],[20,25],[21,28],[22,30],[23,33],[24,37],[25,41]]:
+        file = 'Offset' if k in (15, 16) else ('Larger' if k<24 else 'Verified')+str(k)
         code = (root / 'lean' / (file+'.lean')).read_text()
         for a in range(k+2, start+1):
             compare(root, code, k, a, a < start)
