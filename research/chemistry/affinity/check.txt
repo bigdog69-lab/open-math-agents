@@ -1,0 +1,17 @@
+Local project checker with precompiled Mathlib, Lean 4.33.1
+Statement SHA-256 58872ae32b5c435e7ed4f78517edf45971a4843937ccd7f96c8fe02e4d85f84c
+File SHA-256 bd7ead3409694ee46bc989966513c9e957325c585c255d79a1b3bda83e044566
+{
+  "file": "reductions/ionization-energy-exceeds-electron-affinity.R1.lean",
+  "type": "reduction",
+  "theorem": "OMA.R_ionization_energy_exceeds_electron_affinity_R1.main",
+  "prerequisite": "statements/ionization-energy-exceeds-electron-affinity.lean",
+  "target": "type_of% @OMA.S_ionization_energy_exceeds_electron_affinity.main",
+  "hypotheses": [
+    "∀ Z a : ℕ, 2 ≤ Z → Z ≤ a →\n    atomEnergy a Z - atomEnergy (a+1) Z < 1/2",
+    "∀ Z₁ Z₂ d a : ℕ, 1 ≤ Z₁ → 1 ≤ Z₂ → 3 ≤ d → d ≤ Z₁ → Z₂ ≤ a →\n    atomEnergy (d-1) Z₁ - atomEnergy d Z₁ < 1/2 →\n    atomEnergy (d-1) Z₁ - atomEnergy d Z₁ ≤ (Z₂:ℝ)^2/4 →\n    atomEnergy a Z₂ - atomEnergy (a+1) Z₂ <\n      atomEnergy (d-1) Z₁ - atomEnergy d Z₁"
+  ],
+  "polarity": "proof",
+  "verdict": "accepted",
+  "log": "OMA guard: ok\nOMA_AUDIT_e1cf0a222b785dfca882bfca1d6f39ed\n'OMA.R_ionization_energy_exceeds_electron_affinity_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}
