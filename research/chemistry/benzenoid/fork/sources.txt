@@ -1,0 +1,14 @@
+ce0313d47151b558913e4393dc1c177330a6a8e639a2217a9820718f964354f8  statements/benzenoid-zero-flux-minimises-huckel-energy.lean
+bc84a76de7aed6c612a19010d6547f595ecdfc6372e7bc32f1a5d4fc73373cd5  reductions/benzenoid-zero-flux-minimises-huckel-energy.R1.lean
+a04a76289829b82a0ef48a9c987f150b416e2479ae8677cc52255e7d2e866004  reductions/benzenoid-zero-flux-minimises-huckel-energy.R1.H3.R1.lean
+4c506584852cc7c7fc088c6bac9645c6ac734697e461deadeb005079fe385b2b  reductions/benzenoid-zero-flux-minimises-huckel-energy.R1.H3.R1.H2.R1.lean
+6e0f61bc8e89b11b3a1c249b917e2ef5f367e97150a2e310b7fd404aa98faf6e  reductions/benzenoid-zero-flux-minimises-huckel-energy.R1.H3.R1.H2.R1.H4.R1.lean
+796a6e37f2f238b94ec0eb7b3a42482527f47b43885e93baee38cba08e1ddea7  reductions/benzenoid-zero-flux-minimises-huckel-energy.R1.H3.R1.H2.R1.H4.R1.H2.R1.lean
+c757daea461919cfdd834eb8befb444a7f9420fedc825231e5d99fb03006bfbf  reductions/benzenoid-zero-flux-minimises-huckel-energy.R1.H3.R1.H2.R1.H4.R1.H2.R1.H2.R1.lean
+5e352382cb554a9c7e08ea2633ecd538b55a7b0c5760e359b99a5ff53d8f503b  reductions/benzenoid-zero-flux-minimises-huckel-energy.R1.H3.R1.H2.R1.H4.R1.H2.R1.H2.R1.H4.R1.lean
+1abd6bc7bc31c53559aa79dc35f08977d533324b2d7f4d875be14b2f882d650a  reductions/benzenoid-zero-flux-minimises-huckel-energy.R1.H3.R1.H2.R1.H4.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean
+ed0dc28982490c6056fa7411451ff513818853ab732fa854bcb3c3a5913afeac  reductions/benzenoid-zero-flux-minimises-huckel-energy.R1.H3.R1.H2.R1.H4.R1.H2.R1.H2.R1.H4.R1.H2.R1.H4.R1.lean
+74c58aaf9a0a3e77857c15e6468088f0389cfde5300bfe18e760ee1532cf3ea9  reductions/benzenoid-zero-flux-minimises-huckel-energy.R1.H3.R1.H2.R1.H4.R1.H2.R1.H2.R1.H4.R1.H2.R1.H4.R1.H2.R1.lean
+d7c16d02703c015bd31633aed065dfc4195a57b426acadd8947f56332add5364  reductions/benzenoid-zero-flux-minimises-huckel-energy.R1.H3.R1.H2.R1.H4.R1.H2.R1.H2.R1.H4.R1.H2.R1.H4.R1.H2.R1.H2.R1.lean
+6d01359e7cd743ce2342aa8512925a8865d12e7cc47b4412d9f0e3accadabd3f  reductions/benzenoid-zero-flux-minimises-huckel-energy.R1.H3.R1.H2.R1.H4.R1.H2.R1.H2.R1.H4.R1.H2.R1.H4.R1.H2.R1.H2.R1.H4.R1.lean
+d443296492ec1d67a2ac8f0db1642b71266c3b2d5ad2735ddc3efbac8fca8584  reductions/benzenoid-zero-flux-minimises-huckel-energy.R1.H3.R1.H2.R1.H4.R1.H2.R1.H2.R1.H4.R1.H2.R1.H4.R1.H2.R1.H2.R1.H4.R1.H1.R1.lean

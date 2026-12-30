@@ -1,0 +1,164 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,longtable,array,amsmath,amssymb,booktabs,graphicx,microtype,tikz}
+\usepackage[hmargin=.93in,top=.88in,bottom=.89in,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D47}
+\definecolor{accent}{HTML}{006B68}
+\definecolor{light}{HTML}{D9EFE9}
+\definecolor{link}{HTML}{155C93}
+\definecolor{rust}{HTML}{AD440D}
+\definecolor{off}{HTML}{E8EDEF}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=ink,
+pdftitle={Zero flux on a five-center fork},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Zero flux on a five-center fork}
+\rhead{\small\color{ink}Seven phases}
+\lfoot{\footnotesize\color{ink}Research note \quad|\quad December 2026}
+\rfoot{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\linespread{1.083}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{.9em}
+\newcommand{\tightlist}{\setlength{\itemsep}{4pt}\setlength{\parskip}{2pt}}
+\newcommand{\subtitle}[1]{\par\medskip{\color{accent}\bfseries\large #1\par}\smallskip}
+\newcommand{\pagetitle}[1]{\clearpage{\color{ink}\bfseries\Large #1\par}\smallskip}
+\newcommand{\panel}[1]{\par\medskip\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{5pt}\hspace{7pt}\begin{minipage}{.964\linewidth}#1\end{minipage}\par\vspace{6pt}}}\par\medskip}
+\newcommand{\compact}{\fontsize{11.65}{14.4}\selectfont\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\regular}{\normalsize\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}}
+\begin{document}
+\thispagestyle{first}\regular
+{\sffamily\bfseries\color{accent}\small MATHEMATICAL CHEMISTRY \hfill LEAN PROOF}
+\par\vspace{5pt}
+{\fontsize{23}{27}\selectfont\bfseries\color{ink}Zero flux on a five-center fork\par}
+{\large\color{accent}A twelve-vertex determinant with seven independent phases\par}
+{\small @bigdog69-lab with OpenAI Codex \hfill December 2026\par}
+\vspace{3pt}\hrule\vspace{7pt}
+The benzenoid energy problem asks whether magnetic phases can lower the H\"uckel energy of a simply connected patch of hexagons. One reduction leads to the following finite matrix inequality.
+\panel{\textbf{Theorem.} For every admissible set of weights in the \href{https://github.com/lefttosolve2/open-math-agents/blob/ea9e46d40e3917d118de1687549d7a19b1b95468/reductions/benzenoid-zero-flux-minimises-huckel-energy.R1.H3.R1.H2.R1.H4.R1.H2.R1.H2.R1.H4.R1.H2.R1.H4.R1.H2.R1.H2.R1.H4.R1.H1.R1.lean}{project's H1 statement} and all $\theta\in\mathbb R^7$, the matrix on the next page satisfies
+\[
+ \operatorname{Re}\det M(\theta)\le \operatorname{Re}\det M(0).
+\]
+The conclusion includes weights equal to zero.}
+\begin{center}
+\begin{tikzpicture}[x=1.22cm,y=.88cm,thick,
+  core/.style={draw=ink,fill=ink,text=white,circle,minimum size=18pt,inner sep=1.2pt,font=\bfseries\footnotesize},
+  port/.style={draw=accent,fill=light,text=ink,circle,minimum size=18pt,inner sep=1.2pt,font=\bfseries\footnotesize},
+  ph/.style={fill=white,text=accent,inner sep=1.7pt,font=\small}]
+\node[core] (n0) at (-.85,.32) {0};
+\node[core] (n1) at (-.05,1.88) {1};
+\node[core] (n2) at (-2.18,-.54) {2};
+\node[core] (n3) at (1.55,-1.38) {3};
+\node[core] (n4) at (1.35,.47) {4};
+\node[port] (n5) at (-2.04,3.18) {5};
+\node[port] (n6) at (-3.68,.62) {6};
+\node[port] (n7) at (1.58,3.25) {7};
+\node[port] (n8) at (-2.72,-2.5) {8};
+\node[port] (n9) at (3.64,1.1) {9};
+\node[port] (n10) at (.65,-3.22) {10};
+\node[port] (n11) at (3.36,-1.91) {11};
+\foreach \i/\j in {0/1,0/2,0/4,1/5,1/7,2/6,2/8,3/4,3/10,3/11,4/9}
+ \draw[ink!75,line width=1pt] (n\i)--(n\j);
+\foreach \i/\j/\k in {5/7/0,5/6/1,6/8/2,7/9/3,8/10/4,9/11/5,10/11/6}
+ \draw[accent,line width=1.15pt] (n\i)--node[ph] {$\theta_{\k}$}(n\j);
+\end{tikzpicture}
+\par\small\color{ink}The five centers are dark. Each outer edge carries one phase.
+\end{center}
+\subtitle{Where the difficulty lies}
+Grouping opposite orientations gives 4,481 nonzero terms after three product substitutions. Of these, 190 have negative coefficients. We split certain sums of phases and use geometric means between \emph{different powers} of the radius. An exact check leaves all coefficients nonnegative.
+
+The \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/benzenoid/fork/ForkFlux.lean}{Lean proof} checks the scalar inequality. Using it to glue arbitrarily large physical regions is a separate step, H2. The \href{https://lefttosolve.com/chemistry/p/benzenoid-zero-flux-minimises-huckel-energy}{general energy problem} remains open.
+\pagetitle{1. Reconstructing the matrix}
+Write $r=v_0$ and $d_j=r^2v_j$. Every $v_i$ is nonnegative. For $i\ne0$ the upper bound is $1$, reduced to $1/2$ for $i=3,7,14$. The constraints on squared weights are
+\[
+ v_3^2\le\min(v_1,v_2),\qquad v_7^2\le\min(v_5,v_6),\qquad
+ v_{11}^2\le\min(v_9,v_{10}),\qquad v_{14}^2\le\min(v_{12},v_{13}).
+\]
+The product identities read
+\[
+ v_1v_2=v_{15}+v_3^2,\quad
+ v_5v_6=v_{16}+v_7^2,\quad
+ v_{12}v_{13}=v_{17}+v_{14}^2.
+\]
+The order of the vertices is $0,1,\ldots,11$. The diagonal entries are $1$ plus the following increments.
+\begin{center}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$0$--$4$&$5$&$6$&$7$&$8$&$9$&$10$&$11$\\\midrule
+$0$&$d_1+d_4$&$d_4+d_5$&$d_2+d_8$&$d_6$&$d_8+d_9$&$d_{12}$&$d_{10}+d_{13}$\\\bottomrule
+\end{tabular}
+\end{center}
+Each of the following edges contributes $\mathrm i r$ in both directions.
+\[
+\begin{gathered}
+ (0,1), (0,2), (0,4), (1,5), (1,7), (2,6), (2,8),\\
+ (3,4), (3,10), (3,11), (4,9).
+\end{gathered}
+\]
+For each remaining edge $(a,b)$ below, use $c_j e^{\mathrm i\theta_j}$ in position $(a,b)$ and $c_j e^{-\mathrm i\theta_j}$ in position $(b,a)$. The imaginary coefficient on edge $(9,11)$ has the same sign in both directions.
+\begin{center}
+\begin{tabular}{@{}clc@{\qquad\qquad}clc@{}}
+\toprule
+$j$ & Edge & $c_j$ & $j$ & Edge & $c_j$\\\midrule
+$0$ & $(5,7)$ & $-d_3$ & $4$ & $(8,10)$ & $\mathrm i r$\\
+$1$ & $(5,6)$ & $d_4$ & $5$ & $(9,11)$ & $-\mathrm i d_{11}$\\
+$2$ & $(6,8)$ & $-d_7$ & $6$ & $(10,11)$ & $-d_{14}$\\
+$3$ & $(7,9)$ & $d_8$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Unlisted entries vanish.
+\subtitle{Removing the fixed factors of $\mathrm i$}
+For the Lean expansion, multiply rows $1,2,4,10,11$ by $\mathrm i$ and their corresponding columns by $-\mathrm i$. These inverse diagonal factors preserve the determinant and leave only real coefficients multiplying phases. The independent verifier expands the original complex entries directly.
+\pagetitle{2. A negative term and its neighbors}
+Let $D(\alpha)=1-\cos\alpha$. A term consists of an integer coefficient, a nonnegative monomial $m=r^a\prod_j v_j^{b_j}$ and a vector $w\in\mathbb Z^7$. Grouping opposite orientations writes the gap as
+\[
+ \frac{\operatorname{Re}\det M(0)-\operatorname{Re}\det M(\theta)}2
+  =\sum_{m,w} c_{m,w}\,m\, D(w\cdot\theta).
+\]
+Representatives are chosen once per pair $\{w,-w\}$. The constant phase drops out. Before the three substitutions the sum has 5,287 nonzero coefficients. Substituting the three products from page 2 gives 4,481.
+\subtitle{An exact cancellation at degree nine}
+The only negative term of degree nine in $r$ is
+\[
+ -r^9 v_{11}v_{14}\,D(\theta_4-\theta_5+\theta_6).
+\]
+Set $m=r^9 v_{11}v_{14}$. The triangle inequality for distances on the unit circle, followed by $(a+b)^2\le 2a^2+2b^2$, gives
+\[
+ D(\alpha+\beta)\le 2D(\alpha)+2D(\beta).
+\]
+Taking $\alpha=\theta_4$ and $\beta=\theta_6-\theta_5$, we need $2m$ for each component phase. The coefficient of $mD(\theta_6-\theta_5)$ is $6$, so the second phase has enough weight. For the first phase, the square bound $v_{14}^2\le v_{13}$ gives
+\[
+ m^2=r^{18}v_{11}^2v_{14}^2\le (r^8v_{13})(r^{10}v_{11}^2).
+\]
+Both factors occur with coefficient $1$ on $D(\theta_4)$. Hence
+\[
+ (r^8v_{13}+r^{10}v_{11}^2)D(\theta_4)\ge 2mD(\theta_4).
+\]
+This covers the negative term even when $r=0$ or some other weight vanishes.
+
+\subtitle{Why the full check is needed}
+An individual cancellation could consume coefficients needed elsewhere. We must apply all replacements to a single signed sum, then verify the remaining coefficients together. The \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/benzenoid/fork/pay62.json}{integer certificate} lists the moves for that global check.
+\pagetitle{3. Verifying the complete certificate}
+\compact
+There are 190 negative terms after the product substitutions. A linear program helped locate phase splits and a second search selected integer weights. The final proof only needs the following exact checks.
+
+\begin{enumerate}
+\item Multiply the displayed half-gap by 2. Apply 208 instances of $D(\alpha+\beta)\le 2D(\alpha)+2D(\beta)$. Each splits a negative term into two terms.
+\item Use 211 direct comparisons. Each is a chain of the stated nonnegative bounds multiplied by explicit monomials. The factor of 2 from a cap of $1/2$ is checked at each step.
+\item Use 124 comparisons of the form $m^2\le xy$, with $m,x,y$ nonnegative. They justify replacing $-2mD$ by $-(x+y)D$.
+\item Collect like terms. Exactly 3,975 coefficients are positive. Every other coefficient is zero. Each replacement gives a lower bound, so this proves the claimed comparison.
+\end{enumerate}
+\subtitle{Two independent checks}
+The \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/benzenoid/fork/verify.py}{Python checker} directly enumerates the determinant by column masks, carrying the phase orientation and the power of $\mathrm i$. It verifies every inequality in the certificate with integers. Run the following in the package directory.
+\begin{verbatim}
+python3 -I verify.py
+sha256sum -c SHA256SUMS.txt
+\end{verbatim}
+The \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/benzenoid/fork/ForkFlux.lean}{Lean proof} uses a different expansion. Fourteen choices in the first two rows account for all 3,302 nonzero permutation products. Expanding the seven diagonal sums later permits sixteen separate checks. The final comparison uses the exact H1 declaration. See the \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/benzenoid/fork/README.md}{replay instructions}.
+
+\subtitle{Scope and attribution}
+The original energy question is due to the flux-phase literature cited in the \href{https://github.com/lefttosolve2/open-math-agents/blob/ea9e46d40e3917d118de1687549d7a19b1b95468/statements/benzenoid-zero-flux-minimises-huckel-energy.lean}{project statement}. We thank @nlhoahiep, the authors of the reductions and @damred for the normalized matrix. This proof concerns a local determinant in that program. No conclusion for arbitrary benzenoids is claimed.
+\end{document}
