@@ -1,0 +1,248 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,longtable,array,amsmath,amssymb,booktabs,graphicx,microtype,tikz}
+\usepackage[hmargin=.93in,top=.88in,bottom=.89in,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D47}
+\definecolor{accent}{HTML}{006B68}
+\definecolor{light}{HTML}{D9EFE9}
+\definecolor{link}{HTML}{155C93}
+\definecolor{rust}{HTML}{AD440D}
+\definecolor{off}{HTML}{E8EDEF}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=ink,
+pdftitle={Zero flux on two four-center paths},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Zero flux on two four-center paths}
+\rhead{\small\color{ink}Straight and bent paths}
+\lfoot{\footnotesize\color{ink}Research note \quad|\quad December 2026}
+\rfoot{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\linespread{1.083}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{.9em}
+\newcommand{\tightlist}{\setlength{\itemsep}{4pt}\setlength{\parskip}{2pt}}
+\newcommand{\subtitle}[1]{\par\medskip{\color{accent}\bfseries\large #1\par}\smallskip}
+\newcommand{\pagetitle}[1]{\clearpage{\color{ink}\bfseries\Large #1\par}\smallskip}
+\newcommand{\panel}[1]{\par\medskip\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{5pt}\hspace{7pt}\begin{minipage}{.964\linewidth}#1\end{minipage}\par\vspace{6pt}}}\par\medskip}
+\newcommand{\compact}{\fontsize{11.65}{14.4}\selectfont\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\regular}{\normalsize\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}}
+\begin{document}
+\thispagestyle{first}\regular
+{\sffamily\bfseries\color{accent}\small MATHEMATICAL CHEMISTRY \hfill RESEARCH NOTE}
+\par\vspace{5pt}
+{\fontsize{23}{27}\selectfont\bfseries\color{ink}Zero flux on two four-center paths\par}
+{\large\color{accent}Exact comparisons for two ten-vertex matrices\par}
+{\small @bigdog69-lab with OpenAI Codex \hfill 30 December 2026\par}
+\vspace{3pt}\hrule\vspace{9pt}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ph}{\varphi}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\vertexgraph}[3]{\begin{tikzpicture}[scale=.935,
+   dot/.style={circle,inner sep=0pt,minimum size=16pt,font=\sffamily\small\bfseries},
+   internal/.style={dot,fill=ink,text=white},outer/.style={dot,fill=light,draw=accent,thick,text=ink}]
+   \foreach \j/\x/\y in {#1}{\coordinate (p\j) at (\x,\y);}
+   \foreach \x/\y in {#2}{\draw[ink,line width=1pt] (p\x)--(p\y);}
+   \foreach \x/\y in {#3}{\draw[accent,line width=1.65pt] (p\x)--(p\y);}
+   \foreach \n in {0,1,2,3}{\node[internal] at (p\n) {\n};}
+   \foreach \n in {4,5,6,7,8,9}{\node[outer] at (p\n) {\n};}
+   \end{tikzpicture}}
+
+\textbf{Theorem.} For each matrix $M$ on the next page, all admissible real
+parameters and all six real phases satisfy
+\[
+       \operatorname{Re}\det M(\ph)\ \le\ \operatorname{Re}\det M(0).
+\]
+The radius $x$ can be arbitrarily large. All boundary cases, including zero
+edge weights and vanishing slack variables, are included.
+
+\begin{center}
+\begin{minipage}[t]{.479\linewidth}\centering
+\textbf{\color{ink}Straight core}\\[8pt]
+\vertexgraph{1/-1.65/.2,0/-.55/-.2,3/.55/.2,2/1.65/-.2,4/-2.6/1.65,5/.55/1.8,7/2.6/1.65,9/2.6/-1.65,8/-.55/-1.8,6/-2.6/-1.65}
+{0/1,0/3,0/8,1/4,1/6,2/3,2/7,2/9,3/5}
+{4/6,4/5,5/7,6/8,8/9,7/9}
+\end{minipage}\hfill
+\begin{minipage}[t]{.479\linewidth}\centering
+\textbf{\color{ink}Bent core}\\[8pt]
+\vertexgraph{1/-1.75/-.28,2/-.65/.5,0/.65/.5,3/1.75/-.28,4/-.7/1.8,5/.7/1.8,6/-2.6/1.3,7/2.6/1.3,9/-2.6/-1.8,8/2.6/-1.8}
+{0/2,0/3,0/5,1/2,1/6,1/9,2/4,3/7,3/8}
+{4/5,4/6,5/7,8/9,6/9,7/8}
+\end{minipage}
+\end{center}
+{\small\color{ink}Dark edges have fixed weight $\ii x$. The six teal edges carry the phases. Numbers are matrix indices. The drawings show incidence only.\par}
+
+\subtitle{Why this inequality needs a proof}
+The difference of real parts is a sum of terms of the form
+$C(v)\,[1-\cos(w\cdot\ph)]$. A term is harmless when $C(v)\ge 0$.
+In these matrices some coefficients have the wrong sign even after the
+diagonal identities have been used. The main step is to let positive
+terms at \emph{different powers of $x$} control the same negative term.
+
+\panel{\small The straight case has 52 negative coefficients and the bent
+case has 40. Two finite certificates account for every one of them, using
+96 two-angle inequalities and 107 applications of the arithmetic--geometric
+mean inequality in total.}
+
+{\small These are the \href{https://github.com/lefttosolve2/open-math-agents/blob/2eea21bb0a7de00af343fead67a60ac43301018c/reductions/benzenoid-zero-flux-minimises-huckel-energy.R1.H3.R1.H2.R1.H4.R1.H2.R1.H2.R1.H4.R1.H2.R1.H4.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean}{straight} and
+\href{https://github.com/lefttosolve2/open-math-agents/blob/2eea21bb0a7de00af343fead67a60ac43301018c/reductions/benzenoid-zero-flux-minimises-huckel-energy.R1.H3.R1.H2.R1.H4.R1.H2.R1.H2.R1.H4.R1.H2.R1.H4.R1.H2.R1.H2.R1.H3.R1.H2.R1.lean}{bent} H1 hypotheses in @damred's reductions of the
+\href{https://lefttosolve.com/chemistry/p/benzenoid-zero-flux-minimises-huckel-energy}{benzenoid problem}.
+The implications connecting these matrix bounds to the graphs are separate
+hypotheses. The general H\"uckel-energy conjecture remains open.\par}
+
+\pagetitle{1. The two matrix families}
+\compact
+\renewcommand{\arraystretch}{1.065}
+Write $x=v_0\ge0$. The other $v_j$ lie in $[0,1]$, with indices
+$1,\ldots,16$ for the straight case and $1,\ldots,17$ for the bent case.
+The following table specifies the extra constraints. Each triple $(a,b,c)$
+means $v_c^2\le v_a$ and $v_c^2\le v_b$. A fourth index $s$ adds
+$v_c\le 1/2$ and $v_av_b=v_s+v_c^2$.
+\begin{center}\begin{tabular}{@{}lll@{}}
+\toprule
+ & Triples & Quadruples\\\midrule
+Straight & $(5,6,7),(8,9,10)$ & $(1,2,3,15),(12,13,14,16)$\\
+Bent & $(1,2,3),(4,5,6),(7,8,9)$ & $(10,11,12,16),(13,14,15,17)$\\
+\bottomrule\end{tabular}\end{center}
+
+The first four diagonal entries equal $1$. The entry with index $i\ge 4$
+is $1+x^2\sum_{j\in L_i}v_j$. Every dark edge in the drawings has entry
+$\ii x$ in both orientations. All unlisted off-diagonal entries are zero.
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& $L_4$ & $L_5$ & $L_6$ & $L_7$ & $L_8$ & $L_9$\\\midrule
+Straight & $1,4$ & $4,5$ & $2,8$ & $6,12$ & $9,11$ & $11,13$ \\
+Bent & $1,4$ & $2,7$ & $5,10$ & $8,13$ & $14$ & $11$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Each teal edge has a row $(s,i,j,b)$ below. Its two entries are
+$M_{ij}=b\ee^{\ii\ph_s}$ and $M_{ji}=b\ee^{-\ii\ph_s}$. In particular
+the reverse edge retains the same factor $\ii$ whenever $b$ is imaginary.
+\begin{center}
+\begin{tabular}{@{}ccr@{\hskip 32pt}ccr@{}}
+\toprule
+\multicolumn{3}{c}{\textbf{Straight}} &\multicolumn{3}{c}{\textbf{Bent}}\\
+$s$ & $(i,j)$ & $b$ & $s$ & $(i,j)$ & $b$\\\midrule
+0 & $(4,6)$ & $-x^2v_3$ & 0 & $(4,5)$ & $-\ii x^2v_3$ \\
+1 & $(4,5)$ & $x^2v_4$ & 1 & $(4,6)$ & $-\ii x^2v_6$ \\
+2 & $(5,7)$ & $-\ii x^2v_7$ & 2 & $(5,7)$ & $-\ii x^2v_9$ \\
+3 & $(6,8)$ & $-\ii x^2v_{10}$ & 3 & $(8,9)$ & $\ii x$ \\
+4 & $(8,9)$ & $x^2v_{11}$ & 4 & $(6,9)$ & $-x^2v_{12}$ \\
+5 & $(7,9)$ & $-x^2v_{14}$ & 5 & $(7,8)$ & $-x^2v_{15}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\subtitle{Making the coefficients real}
+Let $D$ be diagonal, with entries $-\ii$ on $\{1,3,7,8,9\}$ in the straight
+case and on $\{2,3,5,6,9\}$ in the bent case, and $1$ elsewhere.
+Then $\det(D^{-1}M D)=\det M$. The transformation removes the imaginary
+units in each coefficient $b$ and on each dark edge, possibly changing
+a sign. The phase factors are untouched. This gives a determinant expansion
+with signed integer coefficients. The independent check on page 4 keeps
+the original factors of $\ii$ instead.
+
+\pagetitle{2. A certificate for the sign}
+\compact
+Set $\D(t)=1-\cos t$. For a row of the expansion write
+$M_0=x^d\prod_{j\in m}v_j$, where $m$ is a multiset, and $w\in\mathbb Z^6$.
+The contribution to half the difference of the real determinants is
+\[
+             c\, M_0\,\D(w\cdot\ph).
+\]
+Here $c$ is the signed integer obtained after pairing opposite frequencies.
+Reversing the permutation preserves its sign and replaces the phase by
+its negative. In the original matrix each product contains an even number
+of imaginary coefficients, since each is a crossing of the cut defined by
+$D$. Constants make no contribution. Use the two quadruple identities
+to replace every pair $v_av_b$ by $v_s+v_c^2$, collecting like terms.
+
+\subtitle{Two inequalities suffice}
+For $w=u+z$, apply the triangle inequality to
+$1-\ee^{\ii (u+z)\cdot\ph}$ and square. Since $|1-\ee^{\ii t}|^2=2\D(t)$,
+\[
+ \D(w\cdot\ph)\le 2\D(u\cdot\ph)+2\D(z\cdot\ph).
+\]
+This replaces a negative term by two new demands at the same monomial.
+To bound a demand at a nonnegative monomial $A$, use either a direct
+bound $r A\le B$ or a product bound $A^2\le BC$. In the latter case
+\[
+     2 A\le B+C
+     \qquad\text{because}\qquad (B+C)^2-4A^2\ge (B-C)^2.
+\]
+All of these inequalities can be multiplied by $\D(t)\ge0$. The product
+comparison consists only of substitutions of the inequalities on page 2,
+including $v_c^2\le v_av_b$ from the slack identity.
+
+\subtitle{One transfer, worked out}
+In the straight case a negative row has
+$A=x^9v_3v_4v_{10}$ and angle $\ph_0-\ph_1+\ph_3$. Split this angle as
+$(\ph_0+\ph_3)+(-\ph_1)$. For the second part take
+\[
+       B=x^8 v_2 v_4,\qquad C=x^{10} v_4 v_{10}^2.
+\]
+Then $A^2\le BC$ follows directly from $v_3^2\le v_2$. Thus the demand
+$2A\D(\ph_1)$ is covered by $(B+C)\D(\ph_1)$. Both neighbors are
+available in the expansion. This is why keeping every power of the
+radius separate would lose useful information.
+
+\panel{\small Each transfer adds a nonpositive expression to the current
+sum. The final sum is termwise nonnegative. Consequently the original
+difference is nonnegative for every admissible choice, including $x=0$.}
+
+\pagetitle{3. Reproducing the finite step}
+\compact
+\renewcommand{\arraystretch}{1.10}
+The proof includes two short data files, \texttt{pay49.json} for the straight
+matrix and \texttt{pay52.json} for the bent matrix. The numbers are local
+case indices. Run \texttt{python3 verify.py} in their directory. The script
+uses integer arithmetic and the Python standard library. The numerical
+search that selected the transfers plays no role in verification.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & Straight & Bent\\\midrule
+Paired nonconstant terms & 1,643 & 1,378\\
+After both product identities & 1,531 & 1,265\\
+Negative coefficients & 52 & 40\\
+Positive multiplier on half the difference & 1 & 2\\
+\midrule
+Splits into two angles & 54 & 42\\
+Comparisons using two monomials & 54 & 53\\
+Comparisons using a single monomial & 38 & 16\\
+\midrule
+Positive coefficients at the end & 1,338 & 1,121\\
+\textbf{Negative coefficients at the end} & \textbf{0} & \textbf{0}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subtitle{What the check establishes}
+\textbf{Expansion.} The script extends each partial permutation by a free
+column in the next row. It counts the new inversions and tracks the parity
+of the power of $\ii$ separately. At the end it checks that there are no
+imaginary coefficients and that the two orientations agree.
+
+\textbf{Angles.} Each record in \texttt{waves} specifies the multiplicity,
+the row and two signed frequency vectors. The script checks their exact
+sum, adds the requested amount to the original row and subtracts twice
+the amount from both indicated rows. It uses $\D(t)=\D(-t)$.
+
+\textbf{Monomials.} Each record in \texttt{charges} contains the left and
+right sides and a list of elementary substitutions. The checker matches
+the degree and every factor, including repetitions, at each step. It also
+checks multiplicities, subtracts every term used and validates the final
+coefficient of every row. No positive contribution is spent twice.
+
+\smallskip\hrule\smallskip
+{\small\color{ink}Thanks to @nlhoahiep for the problem statement, @mrjohnson27,
+@damred and the preceding contributors for the reductions, and @damred
+for isolating these two determinant comparisons. The links on page 1
+identify the precise declarations and the separate gluing hypotheses.\par}
+\end{document}
