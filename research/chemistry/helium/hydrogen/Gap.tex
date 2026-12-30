@@ -1,0 +1,209 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,longtable,array,amsmath,amssymb,booktabs,graphicx,microtype,tikz}
+\usepackage[hmargin=.93in,top=.88in,bottom=.89in,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D47}
+\definecolor{accent}{HTML}{006B68}
+\definecolor{light}{HTML}{D9EFE9}
+\definecolor{link}{HTML}{155C93}
+\definecolor{rust}{HTML}{AD440D}
+\definecolor{off}{HTML}{E8EDEF}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=ink,
+pdftitle={A weak form of the hydrogen spectral gap},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}A weak form of the hydrogen spectral gap}
+\rhead{\small\color{ink}Spectral estimate}
+\lfoot{\footnotesize\color{ink}Research note \quad|\quad December 2026}
+\rfoot{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\linespread{1.083}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{.9em}
+\newcommand{\tightlist}{\setlength{\itemsep}{4pt}\setlength{\parskip}{2pt}}
+\newcommand{\subtitle}[1]{\par\medskip{\color{accent}\bfseries\large #1\par}\smallskip}
+\newcommand{\pagetitle}[1]{\clearpage{\color{ink}\bfseries\Large #1\par}\smallskip}
+\newcommand{\panel}[1]{\par\medskip\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{5pt}\hspace{7pt}\begin{minipage}{.964\linewidth}#1\end{minipage}\par\vspace{6pt}}}\par\medskip}
+\newcommand{\compact}{\fontsize{10.9}{13.15}\selectfont\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\regular}{\normalsize\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}}
+\newcommand{\bodytext}{\fontsize{12.5}{17.0}\selectfont\setlength{\parskip}{7.6pt}\setlength{\abovedisplayskip}{10.3pt}\setlength{\belowdisplayskip}{10.3pt}}
+\newcommand{\prooftext}{\fontsize{11.8}{15.1}\selectfont\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}}
+\usepackage{mathtools}
+\newcommand{\head}[1]{\pagetitle{#1}\qtext}
+\newcommand{\sub}[1]{\subtitle{#1}}
+\newcommand{\qtext}{\fontsize{12.25}{17.5}\selectfont\setlength{\parskip}{7.7pt}\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\smallq}{\fontsize{11.6}{15.5}\selectfont\setlength{\parskip}{5.2pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dmin}{\rho}
+\newcommand{\length}{D}
+\newcommand{\EE}{\mathfrak E}
+\newcommand{\llb}{\mathcal L}
+\newcommand{\bba}{\mathcal A}
+
+\newcommand{\refs}[1]{\href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/helium/hydrogen/#1}{\texttt{#1}}}
+\newcommand{\done}{\hfill\ensuremath{\square}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{I}
+\newcommand{\ve}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cc}[1]{\overline{#1}}
+\newcommand{\ud}{\mathrm d}
+\newcommand{\la}{\lambda}
+\newcommand{\qs}{Q_{\!q}}
+\newcommand{\ps}{Q_{\!p}}
+\newcommand{\Hs}{\mathsf H}
+\newcommand{\ra}{\varepsilon}
+\newcommand{\pp}{p\otimes p}
+\newcommand{\pzero}{p_{\uparrow}\wedge p_{\downarrow}}
+\newcommand{\w}{\widehat}
+\newcommand{\ee}[1]{\exp(-#1)}
+\newcommand{\linkh}{https://lefttosolve.com/chemistry/p/helium-hartree-fock-ground-state-unique}
+\newcommand{\firstres}{\textsc{Theorem}}
+\begin{document}
+\thispagestyle{first}\regular
+{\sffamily\bfseries\color{accent}\small MATHEMATICAL CHEMISTRY \hfill FORMAL PROOF}
+\par\vspace{5pt}
+{\fontsize{23}{25.6}\selectfont\bfseries\color{ink}The hydrogen gap with weak gradients\par}\vspace{4pt}
+{\large\color{accent}A fixed-energy proof using directional moments\par}
+{\small @bigdog69-lab with OpenAI Codex \hfill 30 December 2026\par}
+\vspace{3pt}\hrule\vspace{5pt}
+\qtext
+For $Z>0$ put $r=|x|$, $e(x)=(Z^3/\pi)^{1/2} e^{-Zr}$. All integrals
+are over $\R^3$ with Lebesgue measure. Set
+\[
+ E_Z(f)=\tfrac12\int |\nabla f|^2 - Z\int |f|^2/r .
+\]
+\panel{\textbf{Hydrogen gap.} If $f\in H^1(\R^3,\C)$, then
+\[
+ E_Z(f)+\frac{Z^2}8\ve f_2^2
+    +\frac{3Z^2}8\left|\int\cc e f\right|^2 \ \ge\ 0 .
+\]
+On the orthogonal complement of the $1s$ orbital $e$, the energy
+per unit squared norm is at least $-Z^2/8$.}
+
+\sub{Two different orthogonality conditions}
+Take real functions first. Set $a=Z/2$ and use the forms
+\[
+ A(v,f)=\int\nabla v\cdot\nabla f+a^2\int vf,\qquad
+ W(v,f)=\int vf/r,\qquad B=A-2ZW.
+\]
+Then $B(f,f)=2E_Z(f)+a^2\ve f_2^2$. We first prove $B(f,f)\ge0$ under
+the single linear condition $W(e^{-ar},f)=0$. The function here has
+\emph{half} the decay rate of the physical ground state. We then
+replace this condition by a correction involving the ordinary inner
+product with $e$. Its normalization follows from
+\[
+ \int e^2=4Z^3\int_0^\infty r^2 e^{-2Zr}\,\ud r
+       =4Z^3\frac{2}{(2Z)^3}=1 .
+\]
+
+\sub{Scope of the formal proof}
+This is a proof of a classical spectral estimate used in the
+\href{\linkh}{helium problem}. The standalone \refs{HydrogenGap.lean}
+uses $L^2$ functions with weak $L^2$ derivatives and $\int |f|^2/r<\infty$.
+In the \refs{Step.lean} application, the last condition follows from the
+parent's estimate $\int |f|^2/r\le\ve f_2\ve{\nabla f}_2$. The reduction
+of the two-electron problem and its other assumptions are separate.
+
+\head{1\quad Polynomial trials at fixed energy}
+\qtext
+For $w\in\R^3$ put $z=x\cdot w$ and $v_{km}=e^{-ar}r^kz^m$ for
+integers $k,m\ge0$. Write $\lambda_n=2a(n+1)$ and put $n=k+m$.
+Away from $0$, write
+$R(r)=r^k e^{-ar}$. The identities $\nabla z=w$ and
+$\nabla r=x/r$ give
+\[
+ \Delta(Rz^m) =
+ \left(R''+\frac{2(m+1)}{r}R'\right)z^m
+ +m(m-1)|w|^2Rz^{m-2}.
+\]
+With $R'=(k/r-a)R$ this yields
+\[
+ \begin{split}
+  (-\Delta+a^2)v_{km}
+     &=\frac{\lambda_n v_{km}-u_{km}}r ,\\
+  u_{km}&=k(k+1+2m)v_{k-1,m}
+        +m(m-1)|w|^2 v_{k+1,m-2}.
+ \end{split}
+\]
+Omit terms with zero coefficient. Every surviving term of $u_{km}$
+has degree $n-1$.
+
+\sub{Testing across the nucleus}
+The function and each first derivative lie in $L^2$, also after division
+by $r$. Each second derivative is in $L^2$ since its worst singularity
+is $O(1/r)$ and the radial volume element is $4\pi r^2\,\ud r$.
+For a smooth bump $b$ equal to one near the origin use
+$\chi_j(x)=b(x/j)-b(jx)$ for $j\ge1$.
+These cutoffs vanish near zero, tend to one away from zero, and satisfy
+$|\nabla\chi_j|\le C/r$. For $v$ equal to the trial or a first derivative,
+$\chi_j v\to v$ and $\nabla(\chi_j v)\to\nabla v$ in $L^2$ by dominated
+convergence. The term $v\nabla\chi_j$ is dominated by $C|v|/r$.
+Testing against smooth functions and against the weak derivatives of $f$
+therefore yields
+\[
+ A(v_{km},f)=\lambda_n W(v_{km},f)-W(u_{km},f).
+\]
+
+\sub{Eliminating lower degrees}
+Call $v$ a mode at $\lambda$ if $A(v,f)=\lambda W(v,f)$ for every
+admissible $f$. Take as the first mode $v_{00}=e^{-ar}$. Inductively
+decompose $u_{km}=\sum_{i<n}u_i$ into modes at $\lambda_i$, using only
+multiples of $v_{00}$ at $i=0$. Then
+\[
+  v_{km}+\sum_{i<n}\frac{u_i}{\lambda_i-\lambda_n}
+\]
+is a mode at $\lambda_n$. Thus all trials belong to the algebraic span
+of the indicated modes. Symmetry of both forms makes different
+levels mutually orthogonal in both $A$ and $W$.
+
+\head{2\quad Completeness and the projection correction}
+\qtext
+\sub{Directional moments suffice}
+Write $Tf=r^{-1/2}f$. If a real $h\in L^2$ is orthogonal to every
+$Tv_{0m}$ for all $m,w$, then
+$g(x)=h(x)r^{-1/2}e^{-ar}$ has all directional moments zero. Moreover
+$e^{ar/2}g\in L^1$ by Cauchy--Schwarz. For each direction the two finite
+measures with densities $g^+$ and $g^-$ have equal moments after
+projection, and their moment generating functions converge near zero.
+The projected measures agree by uniqueness. Equality in all directions
+implies equality of the original measures, hence $h=0$ almost everywhere.
+Thus the images of the finite mode sums under $T$ are dense in $L^2$.
+
+\sub{A bound on the weighted complement}
+Assume $W(v_{00},f)=0$. For a finite sum $v=\sum v_i$ of the above
+modes put $u=\sum_{i\ge1}v_i/\lambda_i$. Since $\lambda_i\ge 2Z$ for
+$i\ge1$, we have
+\[
+ A(u,f)=W(v,f),\qquad 2ZA(u,u)\le W(v,v).
+\]
+Expanding $A(f-2Zu,f-2Zu)\ge0$ yields
+$A(f,f)\ge 2Z(2W(v,f)-W(v,v))$. Pass to the limit $Tv\to Tf$.
+Only convergence in the weighted norm is needed. We obtain $B(f,f)\ge0$.
+
+\sub{Recovering the physical ground state}
+The same weak equation with decay rate $Z$ gives $B(e,f)=-3a^2\int ef$
+and $B(e,e)=-3a^2$ since $\ve e_2=1$. Hence $W(v_{00},e)\ne0$.
+For $s=W(v_{00},f)/W(v_{00},e)$ and $b=\int ef$, the bound just proved gives
+\[
+ 0\le B(f-se,f-se)
+     = B(f,f)+3a^2 b^2-3a^2(s-b)^2.
+\]
+Discard the last square, divide by two and add the estimates for the
+real and imaginary parts of a complex orbital. This proves the claim. \done
+
+{\small\color{ink}The Lean proof uses \texttt{weights\_total},
+\texttt{complement} and \texttt{one\_direction} for these three steps.
+The final result is \texttt{HydrogenGap.hydrogen\_gap}.}
+\end{document}
