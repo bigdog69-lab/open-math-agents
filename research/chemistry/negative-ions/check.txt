@@ -1,0 +1,74 @@
+Independent arithmetic checks with SymPy 1.14.0
+Radial square, sextic and cost verified.
+General pair inequality verified. Numbers of t intervals [4, 3, 3, 3, 3, 3, 5]
+Diagonal inequality and the small n exception verified.
+Lithium, beryllium and hydrogen refinements verified.
+Beryllium pair bound and final weighted margin 1/200 verified.
+Beryllium orbital potential verified.
+Angular square verified.
+Radial square, cancellation at the node and boundary sign verified.
+
+Local project checker with precompiled Mathlib, Lean 4.33.1
+
+Convexity
+Source https://github.com/bigdog69-lab/open-math-agents/blob/ac56e89e363513b1a7855c81de940fd770f96036/reductions/atomic-ionization-energies-convexity.R1.H3.R1.lean
+Base a4f2a49f8499efd5d2cf6c226c770ba4514f976a
+Statement SHA-256 504255ab1349a16db9cccb456606b6904e5decdfd12063f699a8d2a1c3b487f8
+Parent SHA-256 46df57040180cf0e84f59edc1e9a11b9dd999bc486a0a95dfd01a0147054802c
+Reduction SHA-256 09a71d3dbfd3d900fc11f0ff4559a3d57ec30dbcb55fcf95733d90253e312aa6
+{
+  "file": "reductions/atomic-ionization-energies-convexity.R1.H3.R1.lean",
+  "type": "reduction",
+  "theorem": "OMA.R_atomic_ionization_energies_convexity_R1_H3_R1.main",
+  "prerequisite": "reductions/atomic-ionization-energies-convexity.R1.lean",
+  "target": "OMA.R_atomic_ionization_energies_convexity_R1.H3",
+  "hypotheses": [
+    "∀ Z : ℕ, 2 ≤ Z →\n    2 * atomEnergy (Z+1) Z ≤ atomEnergy Z Z + atomEnergy (Z+2) Z",
+    "∀ Z N : ℕ, 2 ≤ Z → Z+2 ≤ N → 5*N < 7*Z+5 →\n    2 * atomEnergy N Z ≤ atomEnergy (N-1) Z + atomEnergy (N+1) Z"
+  ],
+  "polarity": "proof",
+  "verdict": "accepted",
+  "log": "OMASubmission_501226.lean:2020:59: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).\nOMASubmission_501226.lean:2110:0: warning: automatically included section variable(s) unused in theorem `OMA.R_atomic_ionization_energies_convexity_R1_H3_R1.weighted_grad`:\n  [FiniteDimensional ℝ E]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [FiniteDimensional ℝ E] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nOMA guard: ok\nOMA_AUDIT_001dd8fc949a10bb0306c3dd723059c5\n'OMA.R_atomic_ionization_energies_convexity_R1_H3_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}
+
+Anions
+Source https://github.com/bigdog69-lab/open-math-agents/blob/ac56e89e363513b1a7855c81de940fd770f96036/reductions/atoms-bind-at-most-one-extra-electron.R1.H4.R1.lean
+Base a4f2a49f8499efd5d2cf6c226c770ba4514f976a
+Statement SHA-256 c686e891dd37dcd8b44f572d2c0ab2a64c415d60aafb8fa289a7d786191cbd15
+Parent SHA-256 4294a48f2a3b2e281662d10b50a52f76f3cd3a813f0a773f4da46dccd9fe398e
+Reduction SHA-256 e8f74507ecf9b0085f568d67f3b42eeb406cd2adfe725b9d53f7de394b30b7e9
+{
+  "file": "reductions/atoms-bind-at-most-one-extra-electron.R1.H4.R1.lean",
+  "type": "reduction",
+  "theorem": "OMA.R_atoms_bind_at_most_one_extra_electron_R1_H4_R1.main",
+  "prerequisite": "reductions/atoms-bind-at-most-one-extra-electron.R1.lean",
+  "target": "OMA.R_atoms_bind_at_most_one_extra_electron_R1.H4",
+  "hypotheses": [
+    "∀ Z : ℕ, 5 ≤ Z → atomEnergy (Z+1) Z ≤ atomEnergy (Z+2) Z",
+    "∀ Z n : ℕ, 5 ≤ Z → Z+2 ≤ n → 5*n < 7*Z+5 →\n    atomEnergy n Z ≤ atomEnergy (n+1) Z"
+  ],
+  "polarity": "proof",
+  "verdict": "accepted",
+  "log": "OMASubmission_499472.lean:2016:59: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).\nOMASubmission_499472.lean:2106:0: warning: automatically included section variable(s) unused in theorem `OMA.R_atoms_bind_at_most_one_extra_electron_R1_H4_R1.weighted_grad`:\n  [FiniteDimensional ℝ E]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [FiniteDimensional ℝ E] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nOMA guard: ok\nOMA_AUDIT_3b671050932fc1f77b7d08380b25c3dc\n'OMA.R_atoms_bind_at_most_one_extra_electron_R1_H4_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}
+
+LithiumBeryllium
+Source https://github.com/bigdog69-lab/open-math-agents/blob/670b90d25439ef6e5059b89046938164cbdd1b29/reductions/atoms-bind-at-most-one-extra-electron.R1.H3.R1.lean
+Base 223c2478d1e5743ffd432995be6af570093e3a2f
+Statement SHA-256 c686e891dd37dcd8b44f572d2c0ab2a64c415d60aafb8fa289a7d786191cbd15
+Parent SHA-256 4294a48f2a3b2e281662d10b50a52f76f3cd3a813f0a773f4da46dccd9fe398e
+Reduction SHA-256 71554645399661f637a325d899f2907fd4cce16567d760893a853e0bfc9d3423
+{
+  "file": "reductions/atoms-bind-at-most-one-extra-electron.R1.H3.R1.lean",
+  "type": "reduction",
+  "theorem": "OMA.R_atoms_bind_at_most_one_extra_electron_R1_H3_R1.main",
+  "prerequisite": "reductions/atoms-bind-at-most-one-extra-electron.R1.lean",
+  "target": "OMA.R_atoms_bind_at_most_one_extra_electron_R1.H3",
+  "hypotheses": [
+    "atomEnergy 4 3 ≤ atomEnergy 5 3",
+    "atomEnergy 5 4 ≤ atomEnergy 6 4"
+  ],
+  "polarity": "proof",
+  "verdict": "accepted",
+  "log": "toms_bind_at_most_one_extra_electron_R1_H3_R1.GroundPair.cost_shift`:\n  [FiniteDimensional ℝ E]\n  [MeasureSpace E]\n  [BorelSpace E]\n  [volume.IsAddHaarMeasure]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [FiniteDimensional ℝ E] [MeasureSpace E] [BorelSpace E] [volume.IsAddHaarMeasure] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nOMASubmission_516977.lean:4238:28: warning: try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nOMASubmission_516977.lean:4358:31: warning: try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nOMASubmission_516977.lean:4344:16: warning: Variable name `n` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _n\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nOMASubmission_516977.lean:4573:69: warning: try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nOMASubmission_516977.lean:4838:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_516977.lean:5723:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_516977.lean:5758:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_516977.lean:5772:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_516977.lean:6101:11: warning: `MeasureTheory.setIntegral_eq_of_subset_of_forall_diff_eq_zero` has been deprecated: Use `MeasureTheory.setIntegral_eq_of_subset_of_forall_sdiff_eq_zero` instead\nOMASubmission_516977.lean:6247:15: warning: This simp argument is unused:\n  Function.update_of_ne (Fin.succAbove_ne i l)\n\nHint: Omit it from the simp argument list.\n  [apply] simp [ins]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_516977.lean:6300:58: warning: Variable name `hR0` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hR0\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nOMASubmission_516977.lean:6300:72: warning: Variable name `hfR` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hfR\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nOMASubmission_516977.lean:6313:70: warning: Variable name `hf` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hf\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nOMASubmission_516977.lean:6313:90: warning: Variable name `hφ` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hφ\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nOMASubmission_516977.lean:6313:110: warning: Variable name `hφc` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hφc\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nOMASubmission_516977.lean:6313:138: warning: Variable name `hR0` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hR0\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nOMASubmission_516977.lean:6313:152: warning: Variable name `hfR` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hfR\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nOMASubmission_516977.lean:6313:183: warning: Variable name `hφR` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hφR\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nOMA guard: ok\nOMA_AUDIT_dc37cc18a41edccc9758051bac10e92f\n'OMA.R_atoms_bind_at_most_one_extra_electron_R1_H3_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}
