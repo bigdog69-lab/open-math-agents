@@ -1,0 +1,208 @@
+Python 3.12.14 and python-flint 0.9.0
+
+99 records, half sizes 2 through 100, 2678899 upper-triangle entries.
+Combined from separate runs on the archives in data/. Case 1 follows from the one-particle inequality.
+
+python3 -I verify.py data/*.json.gz
+
+PASS k=2, entries=20, stability>=6250000/10^8, pivot reciprocal<=3, margin ratio>=31154666835
+PASS k=3, entries=54, stability>=6250000/10^8, pivot reciprocal<=3, margin ratio>=15976197403
+PASS k=4, entries=105, stability>=6250000/10^8, pivot reciprocal<=4, margin ratio>=1937836193
+PASS k=5, entries=171, stability>=6250000/10^8, pivot reciprocal<=5, margin ratio>=484670477
+PASS k=6, entries=254, stability>=6250000/10^8, pivot reciprocal<=6, margin ratio>=153271189
+PASS k=7, entries=352, stability>=6250000/10^8, pivot reciprocal<=6, margin ratio>=131786413
+PASS k=8, entries=467, stability>=6250000/10^8, pivot reciprocal<=7, margin ratio>=61051477
+PASS k=9, entries=597, stability>=6250000/10^8, pivot reciprocal<=8, margin ratio>=7655174
+PASS k=10, entries=744, stability>=6250000/10^8, pivot reciprocal<=9, margin ratio>=11629721
+PASS k=11, entries=906, stability>=6250000/10^8, pivot reciprocal<=10, margin ratio>=2732788
+PASS k=12, entries=1085, stability>=6250000/10^8, pivot reciprocal<=11, margin ratio>=1219694
+PASS k=13, entries=1279, stability>=6250000/10^8, pivot reciprocal<=11, margin ratio>=1649792
+PASS k=14, entries=1490, stability>=6250000/10^8, pivot reciprocal<=12, margin ratio>=930079
+PASS k=15, entries=1716, stability>=6250000/10^8, pivot reciprocal<=13, margin ratio>=208801
+PASS k=16, entries=1959, stability>=6250000/10^8, pivot reciprocal<=14, margin ratio>=500573
+PASS k=17, entries=2217, stability>=6250000/10^8, pivot reciprocal<=15, margin ratio>=210026
+PASS k=18, entries=2492, stability>=6250000/10^8, pivot reciprocal<=15, margin ratio>=185106
+PASS k=19, entries=2782, stability>=6250000/10^8, pivot reciprocal<=16, margin ratio>=70468
+PASS k=20, entries=3089, stability>=6250000/10^8, pivot reciprocal<=17, margin ratio>=103569
+PASS k=21, entries=3411, stability>=6250000/10^8, pivot reciprocal<=18, margin ratio>=18586
+PASS k=22, entries=3750, stability>=6250000/10^8, pivot reciprocal<=19, margin ratio>=6671
+PASS k=23, entries=4104, stability>=6250000/10^8, pivot reciprocal<=19, margin ratio>=18363
+PASS k=24, entries=4475, stability>=6250000/10^8, pivot reciprocal<=20, margin ratio>=14970
+PASS k=25, entries=4861, stability>=6250000/10^8, pivot reciprocal<=21, margin ratio>=5983
+PASS k=26, entries=5264, stability>=6250000/10^8, pivot reciprocal<=22, margin ratio>=13515
+PASS k=27, entries=5682, stability>=6250000/10^8, pivot reciprocal<=23, margin ratio>=6204
+PASS k=28, entries=6117, stability>=6250000/10^8, pivot reciprocal<=24, margin ratio>=6363
+PASS k=29, entries=6567, stability>=6250000/10^8, pivot reciprocal<=24, margin ratio>=3580
+PASS k=30, entries=7034, stability>=6250000/10^8, pivot reciprocal<=25, margin ratio>=1716
+PASS k=31, entries=7516, stability>=6250000/10^8, pivot reciprocal<=26, margin ratio>=2043
+PASS k=32, entries=8015, stability>=6250000/10^8, pivot reciprocal<=27, margin ratio>=3001
+PASS k=33, entries=8529, stability>=6250000/10^8, pivot reciprocal<=28, margin ratio>=1489
+PASS k=34, entries=9060, stability>=6250000/10^8, pivot reciprocal<=28, margin ratio>=4695
+PASS k=35, entries=9606, stability>=6250000/10^8, pivot reciprocal<=29, margin ratio>=2573
+PASS k=36, entries=10169, stability>=6250000/10^8, pivot reciprocal<=30, margin ratio>=2762
+PASS k=37, entries=10747, stability>=6250000/10^8, pivot reciprocal<=31, margin ratio>=2141
+PASS k=38, entries=11342, stability>=6250000/10^8, pivot reciprocal<=32, margin ratio>=1979
+PASS k=39, entries=11952, stability>=6250000/10^8, pivot reciprocal<=33, margin ratio>=1722
+PASS k=40, entries=12579, stability>=6250000/10^8, pivot reciprocal<=34, margin ratio>=576
+PASS k=41, entries=13221, stability>=6250000/10^8, pivot reciprocal<=37, margin ratio>=485
+PASS k=42, entries=13880, stability>=6250000/10^8, pivot reciprocal<=40, margin ratio>=328
+PASS k=43, entries=14554, stability>=6250000/10^8, pivot reciprocal<=44, margin ratio>=295
+PASS k=44, entries=15245, stability>=6250000/10^8, pivot reciprocal<=48, margin ratio>=208
+PASS k=45, entries=15951, stability>=6250000/10^8, pivot reciprocal<=52, margin ratio>=124
+PASS k=46, entries=16674, stability>=6250000/10^8, pivot reciprocal<=56, margin ratio>=90
+PASS k=47, entries=17412, stability>=6250000/10^8, pivot reciprocal<=61, margin ratio>=192
+PASS k=48, entries=18167, stability>=6250000/10^8, pivot reciprocal<=67, margin ratio>=113
+PASS k=49, entries=18937, stability>=6250000/10^8, pivot reciprocal<=73, margin ratio>=76
+PASS k=50, entries=19724, stability>=6250000/10^8, pivot reciprocal<=79, margin ratio>=84
+PASS k=51, entries=20526, stability>=6250000/10^8, pivot reciprocal<=86, margin ratio>=36
+PASS k=52, entries=21345, stability>=6250000/10^8, pivot reciprocal<=93, margin ratio>=25
+PASS k=53, entries=22179, stability>=6250000/10^8, pivot reciprocal<=102, margin ratio>=27
+PASS k=54, entries=23030, stability>=6250000/10^8, pivot reciprocal<=110, margin ratio>=15
+PASS k=55, entries=23896, stability>=6250000/10^8, pivot reciprocal<=120, margin ratio>=15
+PASS k=56, entries=24779, stability>=6250000/10^8, pivot reciprocal<=131, margin ratio>=6
+PASS k=57, entries=25677, stability>=6250000/10^8, pivot reciprocal<=143, margin ratio>=3
+PASS k=58, entries=26592, stability>=6250000/10^8, pivot reciprocal<=155, margin ratio>=2
+PASS k=59, entries=27522, stability>=6250000/10^8, pivot reciprocal<=169, margin ratio>=2
+PASS k=60, entries=28469, stability>=6250000/10^8, pivot reciprocal<=184, margin ratio>=196591641673652
+PASS k=61, entries=29431, stability>=6250000/10^8, pivot reciprocal<=200, margin ratio>=129532058044954
+PASS k=62, entries=30410, stability>=6250000/10^8, pivot reciprocal<=218, margin ratio>=140430888826075
+PASS k=63, entries=31404, stability>=6250000/10^8, pivot reciprocal<=237, margin ratio>=54503946433400
+PASS k=64, entries=32415, stability>=6250000/10^8, pivot reciprocal<=258, margin ratio>=50397552387427
+PASS k=65, entries=33441, stability>=6250000/10^8, pivot reciprocal<=281, margin ratio>=39335365498570
+PASS k=66, entries=34484, stability>=6250000/10^8, pivot reciprocal<=305, margin ratio>=22490573449121
+PASS k=67, entries=35542, stability>=6250000/10^8, pivot reciprocal<=333, margin ratio>=18146888258560
+PASS k=68, entries=36617, stability>=6250000/10^8, pivot reciprocal<=362, margin ratio>=13246611265993
+PASS k=69, entries=37707, stability>=6250000/10^8, pivot reciprocal<=394, margin ratio>=12113886535397
+PASS k=70, entries=38814, stability>=6250000/10^8, pivot reciprocal<=429, margin ratio>=8523161563545
+PASS k=71, entries=39936, stability>=6250000/10^8, pivot reciprocal<=467, margin ratio>=4036375421963
+PASS k=72, entries=41075, stability>=6250000/10^8, pivot reciprocal<=508, margin ratio>=2469670183833
+PASS k=73, entries=42229, stability>=6250000/10^8, pivot reciprocal<=554, margin ratio>=2600744353294
+PASS k=74, entries=43400, stability>=6250000/10^8, pivot reciprocal<=602, margin ratio>=1612159264551
+PASS k=75, entries=44586, stability>=6250000/10^8, pivot reciprocal<=656, margin ratio>=1343463752844
+PASS k=76, entries=45789, stability>=6250000/10^8, pivot reciprocal<=714, margin ratio>=745532386399
+PASS k=77, entries=47007, stability>=6250000/10^8, pivot reciprocal<=778, margin ratio>=511960435493
+PASS k=78, entries=48242, stability>=6250000/10^8, pivot reciprocal<=846, margin ratio>=440777628656
+PASS k=79, entries=49492, stability>=6250000/10^8, pivot reciprocal<=922, margin ratio>=221163786768
+PASS k=80, entries=50759, stability>=6250000/10^8, pivot reciprocal<=1002, margin ratio>=147256346505
+PASS k=81, entries=52041, stability>=6250000/10^8, pivot reciprocal<=1092, margin ratio>=79113644130
+PASS k=82, entries=53340, stability>=6250000/10^8, pivot reciprocal<=1188, margin ratio>=88248614346
+PASS k=83, entries=54654, stability>=6250000/10^8, pivot reciprocal<=1294, margin ratio>=68624932971
+PASS k=84, entries=55985, stability>=6250000/10^8, pivot reciprocal<=1408, margin ratio>=45975477581
+PASS k=85, entries=57331, stability>=6250000/10^8, pivot reciprocal<=1534, margin ratio>=20328183834
+PASS k=86, entries=58694, stability>=6250000/10^8, pivot reciprocal<=1668, margin ratio>=26121174336
+PASS k=87, entries=60072, stability>=6250000/10^8, pivot reciprocal<=1818, margin ratio>=9958100196
+PASS k=88, entries=61467, stability>=6250000/10^8, pivot reciprocal<=1977, margin ratio>=5964918685
+PASS k=89, entries=62877, stability>=6250000/10^8, pivot reciprocal<=2154, margin ratio>=7121303665
+PASS k=90, entries=64304, stability>=6250000/10^8, pivot reciprocal<=2343, margin ratio>=4259283775
+PASS k=91, entries=65746, stability>=6250000/10^8, pivot reciprocal<=2553, margin ratio>=3363386304
+PASS k=92, entries=67205, stability>=6250000/10^8, pivot reciprocal<=2777, margin ratio>=2692453175
+PASS k=93, entries=68679, stability>=6250000/10^8, pivot reciprocal<=3026, margin ratio>=1537058065
+PASS k=94, entries=70170, stability>=6250000/10^8, pivot reciprocal<=3291, margin ratio>=770494998
+PASS k=95, entries=71676, stability>=6250000/10^8, pivot reciprocal<=3586, margin ratio>=715200299
+PASS k=96, entries=73199, stability>=6250000/10^8, pivot reciprocal<=3901, margin ratio>=657441199
+PASS k=97, entries=74737, stability>=6250000/10^8, pivot reciprocal<=4250, margin ratio>=450208277
+PASS k=98, entries=76292, stability>=6250000/10^8, pivot reciprocal<=4623, margin ratio>=541011882
+PASS k=99, entries=77862, stability>=6250000/10^8, pivot reciprocal<=5037, margin ratio>=153524890
+PASS k=100, entries=79449, stability>=6250000/10^8, pivot reciprocal<=5479, margin ratio>=187057842
+
+python3 independent.py data/*.json.gz
+
+PASS 2 pivot 3 error numerator 28523766345966837851788301183430438580629197566246912
+PASS 3 pivot 3 error numerator 9086328704205709318416871061536487605724485076910080
+PASS 4 pivot 4 error numerator 26996385572409160391479473861783602534186186168074240
+PASS 5 pivot 5 error numerator 30704849325441395318856837057896085296700879963947008
+PASS 6 pivot 6 error numerator 43547342421266111511358851424584852349124824761630720
+PASS 7 pivot 6 error numerator 59183487562195856973062340460847132939846129176018944
+PASS 8 pivot 7 error numerator 60524573267345739650624239295403827832216381089120256
+PASS 9 pivot 8 error numerator 72740345605931585563522787825364333871240065167917056
+PASS 10 pivot 9 error numerator 71723812590714739381539309826360254173578777942032384
+PASS 11 pivot 10 error numerator 78168990398813918569203387874582436325372951202365440
+PASS 12 pivot 11 error numerator 93019917187929840031710891031428934476286539776131072
+PASS 13 pivot 11 error numerator 105082301732652882168531839731704684546403534834237440
+PASS 14 pivot 12 error numerator 97116166065741087842935336348916565070001111616716800
+PASS 15 pivot 13 error numerator 105472446452164220427889711188603735601819399682523136
+PASS 16 pivot 14 error numerator 130029266300015020980828965980621177760592504436031488
+PASS 17 pivot 15 error numerator 137053689256768581654199006699884392561238473971859456
+PASS 18 pivot 15 error numerator 134748066850281970088731476089424855888178836238499840
+PASS 19 pivot 16 error numerator 147207598708104967655631557989775391934768643162767360
+PASS 20 pivot 17 error numerator 155489612233974035598053560781347014838188213098512384
+PASS 21 pivot 18 error numerator 156513125231150392848063916885475532150080152948178944
+PASS 22 pivot 19 error numerator 163010305832673308275487232825995347610731498858086400
+PASS 23 pivot 19 error numerator 157529441463618944412290390591414791709047918052769792
+PASS 24 pivot 20 error numerator 177872795711882895709189113370749179232528624257073152
+PASS 25 pivot 21 error numerator 177920640741190761207712568115150931947249246352179200
+PASS 26 pivot 22 error numerator 170575743631021581800896471847183342467735225905446912
+PASS 27 pivot 23 error numerator 189110956766301988339082719266355668167222748273180672
+PASS 28 pivot 24 error numerator 183799553817206413423773931471898513286690555018870784
+PASS 29 pivot 24 error numerator 206578171261129573798906544484101615384543901704519680
+PASS 30 pivot 25 error numerator 223573274454822494289273748810389126780832178851807232
+PASS 31 pivot 26 error numerator 220177470179922609401281198081336349823992134216187904
+PASS 32 pivot 27 error numerator 203480344161789446672127377598030058600974082700738560
+PASS 33 pivot 28 error numerator 231795589135375216131136392261311869501995154520670208
+PASS 34 pivot 28 error numerator 12600501144476654612328564851102307749019516928
+PASS 35 pivot 29 error numerator 14373150296079361208946480820042321789169172480
+PASS 36 pivot 30 error numerator 14513239230901746795688984135408297812502249472
+PASS 37 pivot 31 error numerator 15326016631208043811487081736495351401658974208
+PASS 38 pivot 32 error numerator 15682665867337488070940539907107608561648140288
+PASS 39 pivot 33 error numerator 15839954976429961897970638974865993387869208576
+PASS 40 pivot 34 error numerator 262705469679234060313420951026054764258895596139577344
+PASS 41 pivot 37 error numerator 279742964329316094129913811159893492626949392107044864
+PASS 42 pivot 40 error numerator 288543309474748975270043967136859640527875879903166464
+PASS 43 pivot 44 error numerator 298547796308285078623236937634797346422243211809390592
+PASS 44 pivot 48 error numerator 312426655892352583874602219058407316459316691800686592
+PASS 45 pivot 52 error numerator 301610760317165915881868204980167312908800990457626624
+PASS 46 pivot 56 error numerator 297564733663555703086186677826499564503223145055911936
+PASS 47 pivot 61 error numerator 19771228872789382725519637050637436826867990528
+PASS 48 pivot 67 error numerator 18316299582812846611897365910215969585020010496
+PASS 49 pivot 73 error numerator 18449738785355681904988995632129055134901239808
+PASS 50 pivot 79 error numerator 19743238216622992305951417002260404166060933120
+PASS 51 pivot 86 error numerator 20330439215757958208061536522866203131851571200
+PASS 52 pivot 93 error numerator 20743659080662677443875147212788948798403510272
+PASS 53 pivot 102 error numerator 20734223333688463154769757839209154134298066944
+PASS 54 pivot 110 error numerator 21339951607548166052825258322138161939764740096
+PASS 55 pivot 120 error numerator 21633550255050124656601538123931835121746837504
+PASS 56 pivot 131 error numerator 371083687153717854021041923872362452276311921449238528
+PASS 57 pivot 143 error numerator 385207096541656528465014549681211710623769348678877184
+PASS 58 pivot 155 error numerator 385956884207595443754682769584170816222698606610612224
+PASS 59 pivot 169 error numerator 401036235049153458340094174702860067468808147060129792
+PASS 60 pivot 184 error numerator 2757670600301767121699769075620825812698
+PASS 61 pivot 200 error numerator 3440543042165909472540918519781037062107
+PASS 62 pivot 218 error numerator 3078228378666297634990753422342520668945
+PASS 63 pivot 237 error numerator 4563804171850634538357047026865972294838
+PASS 64 pivot 258 error numerator 3364752254016640047389145322599947152730
+PASS 65 pivot 281 error numerator 3580863867144247274815767971954311664607
+PASS 66 pivot 305 error numerator 4265649536161510516676530044046865600645
+PASS 67 pivot 333 error numerator 6715637299454703281472882336497609201349
+PASS 68 pivot 362 error numerator 5960604203684676627974559278696556724301
+PASS 69 pivot 394 error numerator 4224598135899257405494910654162739469309
+PASS 70 pivot 429 error numerator 6556795426761474402359726387759541322981
+PASS 71 pivot 467 error numerator 5716866033239897464359497566436558596563
+PASS 72 pivot 508 error numerator 8860868069833266688879559874613846397103
+PASS 73 pivot 554 error numerator 7223801659253096613472726603480300979795
+PASS 74 pivot 602 error numerator 10146105920935545554329699967567824906922
+PASS 75 pivot 656 error numerator 8378650943744694352752956929178524443213
+PASS 76 pivot 714 error numerator 9172874623056277458207190395570059698121
+PASS 77 pivot 778 error numerator 11644721117822878071512570325210731484439
+PASS 78 pivot 846 error numerator 13274957344957527728608420763331146790247
+PASS 79 pivot 922 error numerator 19062981113599103358316807747027268506518
+PASS 80 pivot 1002 error numerator 15466970772633818613782554776094575332773
+PASS 81 pivot 1092 error numerator 22135257653702756937227253190330584539838
+PASS 82 pivot 1188 error numerator 20700875438810016821955962618136190584391
+PASS 83 pivot 1294 error numerator 24850509727760344348003986182971308346840
+PASS 84 pivot 1408 error numerator 21592136321495600545518441099541981311071
+PASS 85 pivot 1534 error numerator 34863944870433162350244638364224530212533
+PASS 86 pivot 1668 error numerator 25919933326545411654652012387270585964581
+PASS 87 pivot 1818 error numerator 37085856950179690651591601831379797188476
+PASS 88 pivot 1977 error numerator 49378151708055546018531080503758190975232
+PASS 89 pivot 2154 error numerator 36917382068887039412283508363460529228431
+PASS 90 pivot 2343 error numerator 45613929132371058041653295986892256059075
+PASS 91 pivot 2553 error numerator 56884017683914628455186018373533799278397
+PASS 92 pivot 2777 error numerator 40327089997291893040398717443048612073805
+PASS 93 pivot 3026 error numerator 63236246502456415309398880742009610430975
+PASS 94 pivot 3291 error numerator 77477948656849020914890782860243045032056
+PASS 95 pivot 3586 error numerator 66983999485809277077694941229142926083249
+PASS 96 pivot 3901 error numerator 66573226864655462992367373123158722593473
+PASS 97 pivot 4250 error numerator 69565235254226748133816095864241233849842
+PASS 98 pivot 4623 error numerator 56837996875803414687529954760123869004728
+PASS 99 pivot 5037 error numerator 105214770531021462149265641246304354542434
+PASS 100 pivot 5479 error numerator 87498990921602486983110782992989411310562
