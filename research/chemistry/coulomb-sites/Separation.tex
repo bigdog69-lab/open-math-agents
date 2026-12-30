@@ -1,0 +1,451 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,longtable,array,amsmath,amssymb,booktabs,graphicx,microtype,tikz}
+\usepackage[hmargin=.93in,top=.88in,bottom=.89in,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D47}
+\definecolor{accent}{HTML}{006B68}
+\definecolor{light}{HTML}{D9EFE9}
+\definecolor{link}{HTML}{155C93}
+\definecolor{rust}{HTML}{AD440D}
+\definecolor{off}{HTML}{E8EDEF}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=ink,
+pdftitle={Convexity for widely separated protons},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Convexity for widely separated protons}
+\rhead{\small\color{ink}Up to seven nuclei}
+\lfoot{\footnotesize\color{ink}Research note \quad|\quad December 2026}
+\rfoot{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\linespread{1.083}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{.9em}
+\newcommand{\tightlist}{\setlength{\itemsep}{4pt}\setlength{\parskip}{2pt}}
+\newcommand{\subtitle}[1]{\par\medskip{\color{accent}\bfseries\large #1\par}\smallskip}
+\newcommand{\pagetitle}[1]{\clearpage{\color{ink}\bfseries\Large #1\par}\smallskip}
+\newcommand{\panel}[1]{\par\medskip\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{5pt}\hspace{7pt}\begin{minipage}{.964\linewidth}#1\end{minipage}\par\vspace{6pt}}}\par\medskip}
+\newcommand{\compact}{\fontsize{10.9}{13.15}\selectfont\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\regular}{\normalsize\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}}
+\newcommand{\bodytext}{\fontsize{12.5}{17.0}\selectfont\setlength{\parskip}{7.6pt}\setlength{\abovedisplayskip}{10.3pt}\setlength{\belowdisplayskip}{10.3pt}}
+\newcommand{\prooftext}{\fontsize{11.8}{15.1}\selectfont\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}}
+\usepackage{mathtools}
+\newcommand{\head}[1]{\pagetitle{#1}\qtext}
+\newcommand{\sub}[1]{\subtitle{#1}}
+\newcommand{\qtext}{\fontsize{11.7}{15.5}\selectfont\setlength{\parskip}{6.1pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\smallq}{\fontsize{11.1}{14.2}\selectfont\setlength{\parskip}{5.2pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dmin}{\rho}
+\newcommand{\length}{D}
+\newcommand{\EE}{\mathfrak E}
+\newcommand{\llb}{\mathcal L}
+\newcommand{\bba}{\mathcal A}
+
+\newcommand{\refs}[1]{\href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/coulomb-sites/#1}{\texttt{#1}}}
+\newcommand{\done}{\hfill\ensuremath{\square}}
+\begin{document}
+\thispagestyle{first}\regular
+{\sffamily\bfseries\color{accent}\small MATHEMATICAL CHEMISTRY \hfill RESEARCH NOTE}
+\par\vspace{5pt}
+{\fontsize{22}{27}\selectfont\bfseries\color{ink}Convexity for widely separated protons\par}
+{\large\color{accent}A partial result for the electron number problem\par}
+{\small @bigdog69-lab with OpenAI Codex \hfill December 2026\par}
+\vspace{3pt}\hrule\vspace{10.3pt}
+
+\qtext
+For fixed unit nuclei at $R=(R_a)_{a=1}^M\subset\R^3$, let $E_N(R)$ be the spin-$1/2$ fermionic Coulomb energy in atomic units, with $E_0=0$. Write
+\[
+  \Delta_N=E_{N-1}+E_{N+1}-2E_N,\qquad
+  \rho=\min_{a\ne b}|R_a-R_b|,\qquad D=\max_{a,b}|R_a-R_b|.
+\]
+\panel{\textbf{Theorem.} There are constants $c>0$ and $\rho_0<\infty$ such that for $2\le M\le7$ and $\rho\ge\rho_0$,
+\[
+   \Delta_N\ge c/D\quad(1\le N\le 2M),\qquad
+   E_N=E_{2M}\quad (N\ge 2M).
+\]
+In particular $\Delta_N\ge0$ at every positive integer. The geometry can vary with the separation. The ratio $D/\rho$ is unrestricted.}
+
+\sub{What this rules out}
+In every counterexample with at most seven protons, at least one proton pair must lie within a fixed distance bound. This includes systems with several very different length scales. A single proton also has nonnegative second differences, by the atomic argument below.
+
+The open question asks for any counterexample with at most seven protons. This result leaves bounded separations unresolved. It gives no explicit numerical value for $\rho_0$.
+
+\sub{Proof and computational scope}
+We separate the continuum estimates from two finite calculations. The first calculation proves strict convexity on six classical sites when just one price may vary. The second treats seven sites with constant prices. The certificates use exact integer arithmetic. The continuum proof is mathematical text. The argument has not been formalized in Lean.
+
+\head{1. Where the two finite problems enter}
+
+Subtracting the electron energy of isolated atoms leaves, at large distances, the interaction between their net charges. If all distances have the same order, the charges that vary are either vacancies on neutral atoms or extra electrons on neutral atoms. They interact in pairs by reciprocal distance. This gives the first problem in the diagram.
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\node[rounded corners=3pt, fill=ink,text=white,minimum width=10.6cm, minimum height=.86cm] (root) at (0,0) {Group protons at the scale of the diameter $D$};
+\node[fill=light,rounded corners=3pt,text=ink,text width=5.75cm,align=center,minimum height=1.5cm] (a) at (-3.15,-1.85) {\textbf{Only single protons}\\Uniform prices\\Up to seven sites};
+\node[fill=off,rounded corners=3pt,text=ink,text width=5.75cm,align=center,minimum height=1.5cm] (b) at (3.15,-1.85) {\textbf{At least one cluster}\\At most six active sites\\One possible dimer at six};
+\draw[ink,->] (root.south)--(0,-.77)-|(a.north);
+\draw[ink,->] (root.south)--(0,-.77)-|(b.north);
+\node[text=accent] at (-3.15,-2.96) {Seven-site certificate};
+\node[text=accent] at (3.15,-2.96) {Exchange or six-site certificates};
+\end{tikzpicture}
+\end{center}
+
+If some distances are much smaller, an expansion in the smallest separation can have an error larger than $1/D$. We instead keep the \emph{exact} energy of each cluster. By induction its successive energy increments are separated by much more than $1/D$. Only one increment from each cluster can be in contention. Other increments give a fixed background.
+
+With at most five active clusters, arbitrary one-site costs are allowed by Zixuan He's exchange argument. With six active clusters and at least one nonsingleton, the seven-proton limit forces five singleton protons and one dimer. Its internal energy can shift a single price. This is exactly the second finite problem.
+
+\sub{Organization}
+Sections 2--6 prove the spectral and localization estimates, including saturation at $2M$ electrons. Sections 7--9 pass to the largest length scale and prove the theorem from the two finite statements. Sections 10--14 establish the seven-site statement and describe the exact checks. The companion \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/coulomb-sites/Sites.pdf}{six-site note} gives the one-price proof.
+
+\head{2. Variational conventions}
+
+For $n\ge1$ take the quadratic form of
+\[
+ H_n(R)=\sum_{i=1}^{n}\left(-\tfrac12\Delta_{x_i}
+             -\sum_{a=1}^{M}\frac1{|x_i-R_a|}\right)
+                  +\sum_{1\le i<j\le n}\frac1{|x_i-x_j|}.
+\]
+The infimum $E_n(R)$ is taken over normalized spinors antisymmetric in the pairs $(x_i,\sigma_i)$, $\sigma_i\in\{\uparrow,\downarrow\}$. We sum over spin in every norm and integral. We use the $H^1$ form domain. Smooth compactly supported spinors are a core by density and the ordinary Hardy inequality in three dimensions, applied also in relative coordinates. Applying the bounded antisymmetrizer preserves smooth compact support. This gives the same infimum as the trial space in the project.
+
+We occasionally use the energy including nuclear repulsion,
+\[
+   \E_n(R)=E_n(R)+C(R),\qquad C(R)=\sum_{a<b}|R_a-R_b|^{-1}.
+\]
+The constant cancels out of every second difference, including the one involving $E_0$. We use $E$ when the repulsion is omitted and $\E$ when it is included.
+
+\sub{Four variational facts}
+\textbf{Monotonicity.} $E_n\le E_{n-1}$. Antisymmetrize a compactly supported trial with a normalized extra orbital supported in a distant ball. Let its radius tend to infinity, with its distance from the original support growing faster. Kinetic energy and all new interactions tend to zero. Disjoint supports make the permuted sectors orthogonal, including for the form.
+
+\textbf{Localization.} For real Lipschitz multipliers with $\sum_j\chi_j^2=1$, the product rule gives the IMS identity
+\[
+ q(\psi)=\sum_j q(\chi_j\psi)
+             -\tfrac12\int \sum_j |\nabla\chi_j|^2|\psi|^2 .
+\]
+Here $\nabla$ acts on all spatial coordinates. Localized functions need preserve only the permutations used in a particular bound.
+
+\textbf{Slicing.} If a group of coordinates remains antisymmetric, its form is bounded below by the corresponding energy times the norm squared. Apply the bound with the other coordinates fixed and integrate.
+
+\textbf{Boxes.} On bounded balls with Dirichlet conditions the form has a minimizer by compactness and infinitesimal form boundedness. Exhaustion by balls gives the whole-space infimum by the core property.
+
+\head{3. A bound on the number of electrons}
+
+We use the weighted ionization argument of Lieb. A coarse bound suffices here. In a bounded Dirichlet ball containing the nuclei put
+\[
+ d(x)=\min_a |x-R_a|,\qquad
+ r(x)=\left(\sum_a |x-R_a|^{-1}\right)^{-1}.
+\]
+Thus $d/M\le r\le d$. The multiplier $r$ is bounded and Lipschitz in the ball. Writing $g=rf$, the harmonicity of $1/r$ off the nuclei gives
+\[
+ \operatorname{Re}\langle rf,-\Delta f\rangle
+      =\int \frac{|\nabla(rf)|^2}{r}\ge0. \tag{1}
+\]
+Indeed $\Delta r=2|\nabla r|^2/r$ there. Expanding both sides and integrating by parts gives (1). The boundary terms on spheres about the nuclei vanish for smooth $f$ since $r=O(d)$ and $|\nabla r|\le1$. Density and Hardy's inequality extend the identity to the Dirichlet form. The left side denotes the form pairing.
+
+Let $e_n$ denote the Dirichlet energy and $\psi$ a normalized minimizer. Test the eigenvalue equation with $(\sum_i r_i)\psi$, $r_i=r(x_i)$. This is an antisymmetric form test. In the term weighted by $r_i$, use (1) for electron $i$ and the $(n-1)$-electron lower bound for all other terms excluding that electron. Summing gives
+\[
+ (e_n-e_{n-1})\left\langle\sum_i r_i\right\rangle
+ \ge -n+\left\langle\sum_{i<j}\frac{r_i+r_j}{|x_i-x_j|}\right\rangle.
+ \tag{2}
+\]
+Group electrons by nearest nucleus, resolving ties arbitrarily. For each pair in a group the quotient is at least $1/M$ by the triangle inequality. With group sizes $n_a$, the number of such pairs is at least $(n^2/M-n)/2$. Thus (2) is nonnegative for $n\ge M(2M+1)$. Passing to the limit and using monotonicity gives
+\[
+ E_n=E_{n-1}\qquad(n\ge M(2M+1)). \tag{3}
+\]
+This simple bound suffices to leave only finitely many electron numbers. For a single nucleus it implies equality from $n=3$ onward.
+
+\head{4. Atomic gaps and confinement}
+
+Write $\varepsilon_n$ for the energy of a single proton. Completing the square with $\nabla f+(x/|x|)f$ gives $\varepsilon_1=-1/2$, attained by the normalized exponential. We need
+\[
+ -1<\varepsilon_2<-1/2,\qquad \varepsilon_j=\varepsilon_2\quad(j\ge2).
+ \tag{4}
+\]
+The equality is (3). For the strict lower bound localize each electron inside $2s$ or outside $s$, using sine and cosine of a smooth angle increasing from zero to $\pi/2$ on $[s,2s]$ with derivative $O(1/s)$. If both are inside, repulsion adds at least $1/(4s)$ to the bound $-1$. Otherwise the bound is at least $-1/2-1/s$ for large $s$. The IMS error is $O(s^{-2})$. Fix $s$ sufficiently large.
+
+\sub{An explicit upper bound}
+For completeness use the symmetrized product of two exponentials $u_a,u_b$, with singlet spin, as in Chandrasekhar's trial. Put $u_a=(a^3/\pi)^{1/2}e^{-a|x|}$, $q=a+b$ and $s_0=64(ab)^3/q^6$. The energy is
+\[
+ \frac{(a^2+b^2)/2-q+ab(a^2+3ab+b^2)/q^3+
+     s_0(ab-11q/16)}{1+s_0}.
+\]
+Indeed $s_0$ is the squared overlap. The one-particle mixed matrix element is $(ab-q)\sqrt{s_0}/2$. The direct Coulomb integral is $ab(a^2+3ab+b^2)/q^3$ and the exchange integral is $5q s_0/16$. These follow by averaging $|x-y|^{-1}$ over angles to obtain $1/\max(|x|,|y|)$ and integrating the two radial regions. Taking $a=1,b=1/4$ gives $-323247/631072<-1/2$.
+
+\sub{The extra cost in a ball}
+For one proton in a ball of radius $s$ centered on it, the right side of (1) is at least $\|f\|^2/s$. Along a ray, $g(r)=r f(r)$ vanishes at $s$ and
+\[
+ |g(r)|^2\le \log(s/r)\int_0^s t|g'(t)|^2\,\dif t .
+\]
+Integrate using $\int_0^s\log(s/r)\,\dif r=s$, then integrate over directions. Restoring the factor $1/2$ in (2) gives $(e_n-e_{n-1})ns\ge n/(2s)$ for $n\ge3$. Thus $e_n\ge\varepsilon_2+1/(2s^2)$ for $n\ge3$.
+
+
+\head{5. Leading energies at large minimum separation}
+
+Fix $M$. Implicit constants may depend on $M$ and on an electron count in the finite range left by (3). All limits in this section are uniform as $\rho\to\infty$. Define
+\[
+  a_n=\begin{cases}
+   n\varepsilon_1&0\le n\le M,\\
+   M\varepsilon_1+(n-M)(\varepsilon_2-\varepsilon_1)& M<n\le2M,\\
+   M\varepsilon_2&n>2M.
+  \end{cases}
+\]
+The increments $\varepsilon_1,\varepsilon_2-\varepsilon_1,0$ are strictly increasing by (4). Filling the lowest available increments first minimizes the sum of atomic energies.
+
+\sub{A localization estimate}
+We claim $E_n=a_n+O(\rho^{-1})$. For the upper bound it suffices to place nearly minimizing orbitals or two-electron states in disjoint balls of radius $s=\rho^{2/3}$. In one atom the Dirichlet energies for one or two electrons differ from their limits by $O(s^{-2})$. To see this, split each coordinate into the ball of radius $s$ and the exterior of radius $s/2$ as in Section 4. Sectors with an exterior electron cost at least $\varepsilon_{n-1}-2/s$ by slicing and positivity of repulsion. This is uniformly above $\varepsilon_n$ for $n=1,2$. The only sector that can approach the infimum after the $O(s^{-2})$ localization error is the interior Dirichlet sector. This proves the bound. Cross interactions cost $O(1/\rho)$. Antisymmetrize the product over occupied atoms as in Section 2. Extra electrons can go to infinity.
+
+For the lower bound use the same partition with one interior function per site, equal to one on the ball of radius $s/2$, and an exterior complement. The balls are disjoint. Products over electron coordinates have total IMS error $O(n/s^2)$. A function localized to a given assignment is antisymmetric within each atom. If the counts are $n_a$, the form is at least
+\[
+  \sum_a\varepsilon_{n_a}-O(\rho^{-1})-2Mn_{\rm out}/s
+\]
+per unit norm. Here $n_{\rm out}$ counts exterior electrons. For $n\le2M$ an exterior electron leaves an unfilled negative increment. Hence these sectors have a fixed gap above $a_n$ for large $\rho$. For $n>2M$, (3) leaves finitely many counts. In that range choose $s=\rho/4$ instead to give an error $O(\rho^{-1})$ directly. This proves the claim.
+
+In particular the energy needed to remove an electron is bounded below away from zero, uniformly at all $1\le n\le 2M$. We use the same conclusion for subclusters, including individual protons.
+
+\head{6. Exact saturation at twice the proton count}
+\smallq
+An asymptotic expansion with an error cannot decide a second difference whose leading term is zero. We prove $E_n=E_{n-1}$ for $2M<n<M(2M+1)$ once $\rho$ is large. Fix one such $n$. By Section 5, $E_{n-1}\le M\varepsilon_2+O(1/\rho)$. We construct lower bounds that absorb all localization errors.
+
+\sub{Two bounds in bounded regions}
+
+\textbf{A missing pair.} Fix a sufficiently large constant $s_0$. On the region where at least one nucleus has fewer than two electrons within $s_0$, the form is at least $E_{n-1}+\gamma$ for some $\gamma>0$, on antisymmetric functions supported there. Indeed localize as in Section 5 at radius $s_0$. Every nonzero assignment misses at least one negative atomic increment. Its increase over $M\varepsilon_2$ is at least $\varepsilon_1-\varepsilon_2$ before errors. The errors are $O(1/s_0+1/\rho)$, so first choose $s_0$, then take $\rho$ large.
+
+\textbf{All electrons close.} Write $d_i=\min_a|x_i-R_a|$ and $t=\max_i d_i$. Fix $s>8s_0$ and take $\rho>8s$. For $t\le 2s$, assign electrons to the disjoint balls of radius $2s$. Wave functions supported here split into disjoint Dirichlet sectors because the balls have positive mutual separation. Some ball contains at least three electrons. The last bound in Section 4 implies the energy per unit norm is at least
+\[
+  M\varepsilon_2+\frac{1}{8s^2}-O(\rho^{-1})
+       \ \ge\ E_{n-1}+\frac{1}{16s^2}.
+\]
+The last inequality holds for sufficiently large $\rho$ after fixing $s$.
+
+\sub{A distant electron and distinct screening electrons}
+
+For $t\ge s$ define $b$ to be the least possible maximum distance of assigned electrons from their assigned nuclei, over injections assigning \emph{two distinct electrons to every nucleus}, with no electron assigned twice. This finite minimum of maxima is symmetric and Lipschitz. If $b\ge t/8$, the missing-pair bound applies since the $s_0$-balls are disjoint.
+
+If $b\le t/4$ and $d_i\ge t/2$, the assignment excludes $i$. For every nucleus at distance $r=|x_i-R_a|$, its two assigned electrons are within $r+t/4\le 3r/2$ of $i$. Their repulsions together with this attraction contribute at least $1/(3r)$. Summing, we get at least $1/(3t)$ from the nearest nucleus alone. The remaining $n-1$ electrons contribute at least $E_{n-1}$ whenever the localized function is antisymmetric in those coordinates.
+
+\head{6 continued. Paying for localization}
+
+On $t\ge s$, choose a smooth angle $\alpha(b/t)$ equal to zero for $b/t\le1/8$ and $\pi/2$ for $b/t\ge1/4$. Take $0\le\alpha\le\pi/2$. Let $h$ be smooth, zero on $[0,1/2]$ and equal to one at $1$. Use the partition
+\[
+ \beta_*=\sin\alpha,\qquad
+ \beta_i=\cos\alpha\,\frac{h(d_i/t)}
+                  {\left(\sum_j h(d_j/t)^2\right)^{1/2}}.
+\]
+The denominator is at least one. The first multiplier is fully symmetric. Each $\beta_i$ is symmetric in all the other electrons. The total squared gradient is bounded by $C/t^2$ since $b,t,d_i$ are Lipschitz and $b/t$ is bounded on the support of the derivative of $\alpha$. All bounds are independent of $\rho$ and $s$.
+
+After subtracting $E_{n-1}$ times the norm squared, the first branch gives a gain $\gamma$ and each other branch a gain $1/(3t)$ in the integrand. For $s$ large the combined gain is at least $1/(3t)$ wherever $t\ge s$. The distinct assignment is needed even when $t$ is much larger than the molecular diameter.
+
+\sub{Joining the two regions}
+
+Set $\theta=0$ if $t\le s$, $\theta=\pi/2$ if $t\ge2s$, and
+$\theta=(\pi/2)((t-s)/s)^2$ in between. Use the full partition $\cos\theta$ and $\sin\theta\,\beta_j$ for $j=*,1,\ldots,n$. At almost every point the total IMS error density is at most
+\[
+ \tfrac12|\theta'(t)|^2+\frac{C}{t^2}\sin^2\theta ,
+\]
+with the second term zero in the inner region. The available gain is
+\[
+ \frac{\cos^2\theta}{16s^2}+\frac{\sin^2\theta}{3t}.
+\]
+For $t\ge s$ the second error term is absorbed by $\sin^2\theta/(6t)$ for $s$ large. On $0\le u=(t-s)/s\le1$, the first error term is at most $\pi^2 u^2/(2s^2)$. On a fixed small interval $0\le u\le u_0$ this is absorbed by $\cos^2\theta/(16s^2)$. On the rest, $\sin^2\theta$ is bounded below by a positive constant, so $\sin^2\theta/(6t)$ suffices for large $s$.
+
+This proves the lower bound $E_n\ge E_{n-1}$. Monotonicity gives equality. The choices of $s_0,s,\rho$ can be made for the finite list of counts left by (3), in that order. \done
+
+\head{7. An expansion at the diameter scale}
+\smallq
+Consider a sequence with $\rho\to\infty$. Translate one nucleus to the origin and divide all coordinates by the diameter $D$. Pass to a subsequence on which the normalized coordinates converge. Group nuclei having the same limit $y_i$ into clusters $R_i$ of sizes $m_i$. At least two limits are distinct. Put $w_{ij}=|y_i-y_j|^{-1}$ for distinct clusters. Write $\E^i_r$ for the energy of cluster $i$ with $r$ electrons, including its own nuclear repulsion.
+
+For $0\le n\le2M$ we claim
+\[
+ \E_n=\min_{\substack{\sum_i r_i=n\\ 0\le r_i\le2m_i}}
+ \left\{ \sum_i \E^i_{r_i}
+   +\frac1D\sum_{i<j} w_{ij}(m_i-r_i)(m_j-r_j)\right\}+o(D^{-1}).
+ \tag{5}
+\]
+The cluster energies here depend on the sequence. Even errors that tend to zero at the smallest separation scale could invalidate (5), which is why we keep these energies exact.
+
+\sub{Proof of the expansion}
+
+Let $b$ be one plus the largest cluster diameter. Choose $s=o(D)$ with $b/s\to0$ and $D/s^2\to0$, for example $s=D^{2/3}+\sqrt{bD}$. Center a ball of radius $s$ on a representative nucleus in each cluster. For large indices the balls are disjoint. On configurations with $r_i$ electrons in ball $i$, every intercluster reciprocal distance equals $w_{ij}/D+o(D^{-1})$ uniformly. Counting nuclear, electronic and mixed pairs gives the product of charges in (5).
+
+For the upper bound, each cluster energy at $r_i\le2m_i$ can be approximated in its ball with error $O(s^{-2})$. The same cutoff argument as in Section 5 applies. If any electron is outside the half-radius ball, its attractions are at most $O(1/s)$ in magnitude, and removing it costs a fixed positive energy by Section 5. The all-interior component of the partition is therefore the one giving the Dirichlet approximation. Take the antisymmetrized product of near-minimizers in the different balls.
+
+For the lower bound, localize into these balls and their exterior. The IMS error is $O(s^{-2})$. Exterior attractions are $O(1/s)$, and all exterior repulsions can be dropped. Any sector with exterior electrons or a count exceeding $2m_i$ leaves another cluster underfilled. Reassign exterior and excess electrons to vacant slots. This lowers the sum of isolated energies by at least a fixed positive amount, by Sections 5 and 6. All cross terms are $o(1)$, so such sectors are excluded. Slicing in the remaining sectors gives (5). \done
+
+
+\head{8. Only one increment per cluster can compete}
+\smallq
+For distinct points and prices $p_i$, denote by $F_k(p)$ the minimum over $k$-subsets $S$ of
+\[
+    \sum_{\{i,j\}\subset S} w_{ij}+\sum_{i\in S}p_i.
+\]
+Use $F_k=F_k(0)$. We will use strict positivity of the interior second differences in three cases.
+\begin{enumerate}\tightlist
+\item At most five points with arbitrary prices, by He's exchange argument.
+\item Six points with at most one exceptional price, by the companion note.
+\item Seven points with zero prices, by Sections 10--14.
+\end{enumerate}
+All minima here include the empty configuration for $k=0$.
+
+\sub{Induction on the number of protons}
+For $M=1$ the two strict gaps are $\varepsilon_2-2\varepsilon_1$ and $\varepsilon_1-\varepsilon_2$. Assume the theorem for smaller sizes. If its strict bound failed at $M$, there would be a sequence with $\rho\to\infty$ and $\limsup D\Delta_N\le0$ at a fixed count $1\le N\le2M$, by taking successively larger separation thresholds and smaller candidate constants. Counts $M$ and $2M$ have strictly positive limiting gaps by (4), Section 5 and saturation. Exclude these and take the subsequence in Section 7.
+
+If all clusters are singletons, (5) gives
+\[
+  \E_n=a_n+D^{-1}F_{|M-n|}+o(D^{-1})\qquad(0\le n\le2M).
+\]
+Only occupations $0,1$ occur up to neutrality and $1,2$ from neutrality onward, by the strict atomic gap. The net charges are respectively $0,+1$ or $0,-1$. Thus $D\Delta_N$ tends to a strictly positive second difference, a contradiction.
+
+\sub{A nonsingleton cluster}
+Define $\mu_{i,r}=\E^i_r-\E^i_{r-1}$ for $1\le r\le2m_i$. Within each cluster consecutive increments increase by much more than $1/D$. For a nonsingleton this follows from induction since its diameter is $o(D)$ and its minimum separation diverges. For a singleton it follows from (4). Sort all $2M$ increments as $\mu_{(1)}\le\cdots\le\mu_{(2M)}$. The sum of isolated energies is minimized by taking the lowest increments, since all earlier increments at the same cluster are then included. The second term in (5) is bounded by $C/D$ for the fixed limiting shape. Hence $D(\mu_{(N+1)}-\mu_{(N)})$ must stay bounded.
+
+\head{9. The single exceptional price}
+\smallq
+Set $\nu=\mu_{(N)}$. Pass to a further subsequence on which the sorted order is fixed and all $D(\mu_{i,r}-\nu)$ have extended real limits. In (5) at $n=N-1,N,N+1$, increments tending to $-\infty$ in this scaling must be taken, and those tending to $+\infty$ must be omitted. Otherwise the excess over the sorted minimum is much larger than $1/D$. In this argument both the $N$th and $(N+1)$st increments have finite scaled limits.
+
+Let $b_i$ count the compulsory increments at cluster $i$, $q_i=m_i-b_i$, and $J$ be the set of clusters with a finite scaled limit $\ell_i$. Each contributes only one such increment. Put $h=N-\sum_i b_i$, so $1\le h<|J|$. Any choice of $h-1,h,h+1$ active increments is allowed at the respective total count. Write $s_i$ for its $0,1$ indicator, zero off $J$. Up to an affine function of particle number, (5) multiplied by $D$ reduces in the limit to minimizing
+\[
+ \sum_{i\in J}\ell_i s_i+\sum_{i<j}w_{ij}(q_i-s_i)(q_j-s_j).
+ \tag{6}
+\]
+This passage uses a finite minimum, subtracting the compulsory cost and $\nu$ times the number of selected increments. Expanding (6) gives arbitrary prices on $J$ plus pair repulsion. If $|J|\le5$, case 1 of Section 8 gives the contradiction.
+
+\sub{What happens with six active clusters}
+At least one cluster has size greater than one. With $M\le7$, six active clusters must be five singletons and one dimer, all active. The singleton increments in contention are identical, either all first or all second, by (4). For a dimer of separation $r\to\infty$, $r=o(D)$, the singleton expansion of Section 8 applied at scale $r$ gives its four increments, in order,
+\[
+ \varepsilon_1-1/r,\quad\varepsilon_1,\quad
+ \varepsilon_2-\varepsilon_1,\quad\varepsilon_2-\varepsilon_1+1/r
+ \qquad\text{up to }o(1/r).
+\]
+The first and fourth cannot be within $O(1/D)$ of a singleton increment. Thus the dimer changes from one to two electrons when the singletons change from zero to one, or from two to three when they change from one to two.
+
+In the first case every $q_i=1$. Use the complementary indicators $1-s_i$ in (6). In the second case every $q_i=0$ and we keep $s_i$. The pair term is now the ordinary pair cost and only one price can differ from the other five. Complementation reverses the order of the three counts, preserving the second difference. Case 2 gives the final contradiction. The finite list of $M$ allows common constants. \done
+
+\head{10. The remaining seven-site geometry}
+\smallq
+We prove case 3 of Section 8. The points may lie in any Euclidean dimension. Write $W(S)$ for the sum of reciprocal distances $w_{ij}$ on $S$. Suppose $\Delta_k^{\rm cl}=F_{k-1}+F_{k+1}-2F_k\le0$. Let $A,B$ realize the endpoint minima. Put $a=|A\setminus B|$. The exchange argument in Section 1 of the companion note gives $a\ge2$ and $|A\cup B|=k+1+a\le7$, so $3\le k\le4$.
+
+For $k=3$, $A,B$ are disjoint of sizes two and four. The four triples inside $B$ have combined cost $2W(B)$. Thus $2F_3\le W(B)< W(A)+W(B)$. For $k=4$ we must have $a=2$ and a single common point. Label the seven sites so
+\[
+ A=\{0,1,6\},\quad I=\{2,3,4,5\},\quad B=I\cup\{6\}.
+\]
+We call $A$ red. Write
+\[
+ L=W(A),\quad P=\sum_{i\in I}w_{i6},\quad Q=W(I),
+ \qquad U=(P+Q-L)/2 .
+\]
+Every four-site cost must be at least $L+U$. Deleting each site of $B$ in turn shows that every weighted degree in $B$ is at most $U$. At site 6 this yields $P\le U$. At the other four sites, summation yields $P+2Q\le4U$, hence $P\ge2L$. Adding a site to $A$ gives
+\[
+ \sum_{a\in A}w_{ia}\ \ge\ U\ \ge\ P\ \ge\ 2L\qquad(i\in I).
+ \tag{7}
+\]
+
+\sub{Nearest red sites}
+For each $i\in I$ let $a(i)$ be a closest site in $A$ and $m_i=w_{i,a(i)}$. Then $m_i\ge U/3$. At most two sites can have label $6$, since three would already contribute at least $U$ to $P$, and the remaining term is positive.
+
+Interchange $0,1$ if necessary so $w_{06}\ge w_{16}$. Insert $w_{01}$ into that decreasing order in any of three places. Relabel $I$ so $a(i)$ is nondecreasing, and within each group so $m_i$ is nonincreasing. Ties need only one consistent choice. For $0,1,2$ labels equal to $6$, the two other groups have respectively $5,4,3$ possible size pairs. Thus $3(5+4+3)=36$ cases suffice.
+
+\head{11. Linear bounds from the labels}
+
+Let $\lambda>0$ be the smallest red weight. The middle red weight is at most $2\lambda$ since the longest side of a triangle is at most twice the second longest. The four nonred sites have $m_i\ge U/3\ge2L/3\ge2\lambda$. Thus each lies within $1/(2\lambda)$ of its label. By the triangle inequality,
+\[
+ w_{ia}\ge 2\lambda/3\quad(i\in I,\ a\in A),\qquad
+ w_{ij}\ge\lambda/3\quad(i,j\in I,\ i\ne j).
+\]
+
+Fix $a=a(i)$ and any other red site $b$. Put $m=w_{ia}$, $v=w_{ib}$ and $u=w_{ab}$. Then
+\[
+ m\ge v,\qquad v\le 2u,\qquad 3m\ge2u,\qquad 5v\ge2u.
+\]
+The first is the label condition. The second follows from $d_{ab}\le d_{ia}+d_{ib}\le 2d_{ib}$, with $d_{ij}=1/w_{ij}$. The third uses $m\ge2L/3$. For the fourth, $d_{ib}\le d_{ia}+d_{ab}\le 5/(2u)$. These comparisons also give initial upper bounds on $v/\lambda$ whenever $u/\lambda$ is bounded above.
+
+\sub{A group of neighbors}
+If $J$ is any $s$-element subset of one label group, $s\ge2$, put $m=\min_{i\in J}m_i$ and $q=\binom s2$. The squared distance identity about the common label $a$ gives
+\[
+ \sum_{\{i,j\}\subset J}d_{ij}^2
+  =s\sum_{i\in J}d_{ia}^2-
+      \left\|\sum_{i\in J}(x_i-x_a)\right\|^2\le s^2/m^2 .
+\]
+Jensen's inequality for $t^{-1/2}$ gives $W(J)\ge q^{3/2}m/s$. The verifier rounds this coefficient down to the nearest multiple of $10^{-4}$. The order within a label group tells which variable is $m$.
+
+The rows above supplement $2W(S)\ge W(A)+W(B)$ for all four-sets and the defining endpoint inequalities $W(T)\ge W(A)$ for triples and $W(T)\ge W(B)$ for five-sets. Every row is homogeneous, so no bound on the largest ratio of two weights is needed.
+
+
+\head{12. Lifting the squared distances}
+
+Use 21 weight variables and 21 further coordinates
+\[
+  T_e=\frac{\lambda^3}{w_e^2}
+\]
+for the unordered pairs $e$. At the reference pair $k$ of minimum red weight, $T_k=w_k=\lambda$, so the checker substitutes $w_k$ for $T_k$. For every integer vector $v$ with $\sum_i v_i=0$ we have a linear inequality
+\[
+  -\sum_{i<j}v_i v_j T_{ij}=\lambda^3\left\|\sum_i v_i x_i\right\|^2\ge0.
+ \tag{8}
+\]
+The checker includes, in particular, the vectors with $+1$ on two red sites and $-1$ on two sites of $I$. It also uses $T_{ij}\le 2(T_{ia}+T_{aj})$ and the reversed ordering on $T$ wherever weights were sorted. Each of these follows directly from the distance interpretation.
+
+\sub{Relating the two sets of variables}
+
+Write $u=w_e/\lambda$, so $T_e/\lambda=u^{-2}$. For $0<l\le u\le h$ the following linear comparisons hold after multiplying by $\lambda$.
+\[
+  h^{-2}\le u^{-2}\le l^{-2},\qquad
+  u^{-2}\le \frac{l^2+lh+h^2-(l+h)u}{l^2 h^2}.
+\]
+The second upper bound is the chord of the convex function $u^{-2}$. If $h=\infty$ use $0$ for the lower bound and omit the chord. For every $a>0$ the tangent gives
+\[
+  u^{-2}\ge 3/a^2-2u/a^3.
+\]
+The initial lower bounds on the ratios are $1$ on red pairs, $2$ to a nearest red label, $2/3$ to the other red sites and $1/3$ on pairs within $I$. The reference ratio is $1$, the middle red ratio is at most $2$, and the induced finite upper bounds are given in Section 11.
+
+All further endpoints and tangent points are multiples of $1/192$. A split compares a ratio with a grid point. Both closed subintervals are checked. The weights themselves are unrestricted positive reals, including at the split points.
+
+\head{13. How the certificates are checked}
+\smallq
+Each of the 36 compressed JSON files contains one case index, an initial row count and a binary tree. Use lexicographic order of the pairs with smaller index first. Each row records coefficients of an expression required to be nonnegative. The initial rows come from Sections 10--12. The independent checker \refs{sevencheck.py} reconstructs these rows without any input from the numerical search.
+
+\sub{Checks at each node}
+
+A list of local operations either adds tangent rows, supplied as an edge index and a positive grid numerator, or adds (8), supplied as seven integers of zero sum. The following instruction either splits one interval or names a list of rows to use at a leaf. A split identifies the variable, the grid numerator and both children. Each new interval supplies the rows from Section 12 and a tangent at the dividing point. Rows and interval updates are local to the branch.
+
+At each leaf the checker reconstructs positive integer multipliers $c_j$ for the listed rows $a_j$ and verifies directly
+\[
+  \sum_j c_j a_j=-q\,e_k,\qquad q>0 ,
+\]
+where $e_k$ selects $w_k=\lambda$. Since $\lambda>0$, this contradicts the nonnegativity of every listed row. Induction on the binary tree proves infeasibility of the root. All integer comparisons and cancellations are performed again during verification. The only shared arithmetic routine with the six-site checker proposes a linear relation by exact elimination. The last displayed equality is checked without trusting that proposal.
+
+\sub{Audit totals}
+
+The 36 case trees contain \textbf{7,528 splits and 7,564 leaves}. The additional rows chosen by the trees comprise 28,421 instances of (8) and 14,490 tangents. Both checks give the same counts on every case. Thus $\Delta_k^{\rm cl}>0$ for seven unpriced sites, with equality also excluded. \done
+
+The search selected candidate cuts by linear optimization and eigenvector calculations. The programs for verification need neither calculation. A failed optimization, by itself, is never a certificate. The proof uses both branches even if only one seems likely to have a solution.
+
+The six-site proof is described separately in \refs{Sites.pdf}. In that proof one price is eliminated from the linear constraints, and the strict rows in each contradiction are checked explicitly. Both computations include equality among the excluded possibilities.
+
+\head{14. Reproduction and limits of the result}
+\smallq
+Download the \href{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/coulomb-sites}{companion directory}. Run the following in that directory with Python 3.10 or later. Assertions must be enabled. The option \texttt{-S} selects the standard library path in a clean Python installation.
+\begin{verbatim}
+python3 -S example.py
+python3 -S vaccheck.py six-cnd-2.json.gz
+python3 -S redcheck.py two-red.jsonl.gz
+python3 -S sevencheck.py seven
+\end{verbatim}
+The first command checks an example with two altered prices. Only the other three commands are needed for the theorem. The last checks every seven-site case and prints a combined total. The optional \texttt{python-flint} package provides a second method of finding exact linear relations. The same integer equalities are tested in either case. See \refs{check.txt} and \refs{SHA256SUMS.txt} for outputs and file digests.
+
+\sub{What remains open}
+
+The theorem covers all electron counts, all shapes and every hierarchy of length scales, provided the minimum pair distance is sufficiently large. A sequence of larger and larger molecules with even one pair at bounded distance falls outside that result. Controlling such a pair or cluster would require more than the asymptotics used here. We have neither an explicit cutoff nor a decision at general finite separations.
+
+\sub{Sources and acknowledgments}
+
+\textbf{Problem.} \href{https://lefttosolve.com/chemistry/p/fewest-protons-nonconvex-electron-energies}{Left to Solve, chemistry 56}, credited there to Jiang and Liu (2026). We use the project's variational statement and its spin and energy conventions.
+
+\textbf{Discrete model.} S. Di Marino, M. Lewin and L. Nenna, \href{https://doi.org/10.1021/acs.jpca.4c06345}{Ground State Energy Is Not Always Convex in the Number of Electrons}. See their finite-site construction and localization argument. Z. He, \href{https://doi.org/10.5281/zenodo.24701287}{Five-site Coulomb convexity and the minimal size of nonconvexity} (2026), for the exchange argument. See also D. Goel, \href{https://doi.org/10.5281/zenodo.25159022}{Coulomb Fluctuations Reach $\sqrt{2N}$ with Macroscopic Electron Jumps in Positive Ions}, for related localization and price realization.
+
+\textbf{Atomic estimates.} E. H. Lieb, \href{https://doi.org/10.1103/PhysRevA.29.3018}{Bound on the maximum negative ionization of atoms and molecules} (1984), for the weighted method. S. Chandrasekhar, \href{https://doi.org/10.1086/144654}{Some Remarks on the Negative Hydrogen Ion and its Absorption Coefficient} (1944), for the two-exponent trial.
+\end{document}

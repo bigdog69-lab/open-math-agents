@@ -1,0 +1,106 @@
+pure Python
+0 0 0 [()]
+1 0 0 [(0,), (1,), (4,), (5,)]
+2 93750000 93750000 [(0, 1)]
+3 383822039 383822042 [(2, 4, 5), (3, 4, 5)]
+4 673526431 673526437 [(2, 3, 4, 5)]
+5 1170418364 1170418374 [(0, 2, 3, 4, 5), (1, 2, 3, 4, 5)]
+6 1761060297 1761060311 [(0, 1, 2, 3, 4, 5)]
+Strict violation between 367641 / 12000000000 and 367653 / 12000000000
+Kernel via pure Python
+PASS six-cnd-2.json.gz leaves 1410 triangle splits 443 squared distance splits 138
+Kernel via pure Python
+PASS red site 485025 instructions {0: 125992, 1: 19219, 5: 233042, 6: 106772}
+
+python-flint
+0 0 0 [()]
+1 0 0 [(0,), (1,), (4,), (5,)]
+2 93750000 93750000 [(0, 1)]
+3 383822039 383822042 [(2, 4, 5), (3, 4, 5)]
+4 673526431 673526437 [(2, 3, 4, 5)]
+5 1170418364 1170418374 [(0, 2, 3, 4, 5), (1, 2, 3, 4, 5)]
+6 1761060297 1761060311 [(0, 1, 2, 3, 4, 5)]
+Strict violation between 367641 / 12000000000 and 367653 / 12000000000
+Kernel via python-flint
+PASS six-cnd-2.json.gz leaves 1410 triangle splits 443 squared distance splits 138
+Kernel via python-flint
+PASS red site 485025 instructions {0: 125992, 1: 19219, 5: 233042, 6: 106772}
+
+Kernel via pure Python
+PASS 00.json.gz {'geometry': 2, 'leaves': 1, 'tangents': 8}
+PASS 01.json.gz {'geometry': 57, 'leaves': 33, 'splits': 32, 'tangents': 103}
+PASS 02.json.gz {'geometry': 163, 'leaves': 86, 'splits': 85, 'tangents': 219}
+PASS 03.json.gz {'geometry': 110, 'leaves': 33, 'splits': 32, 'tangents': 65}
+PASS 04.json.gz {'geometry': 334, 'leaves': 120, 'splits': 119, 'tangents': 297}
+PASS 05.json.gz {'geometry': 1002, 'leaves': 345, 'splits': 344, 'tangents': 839}
+PASS 06.json.gz {'geometry': 12, 'leaves': 3, 'splits': 2, 'tangents': 12}
+PASS 07.json.gz {'geometry': 106, 'leaves': 34, 'splits': 33, 'tangents': 121}
+PASS 08.json.gz {'geometry': 640, 'leaves': 168, 'splits': 167, 'tangents': 449}
+PASS 09.json.gz {'geometry': 1570, 'leaves': 361, 'splits': 360, 'tangents': 636}
+PASS 10.json.gz {'geometry': 7081, 'leaves': 1755, 'splits': 1754, 'tangents': 2775}
+PASS 11.json.gz {'geometry': 4545, 'leaves': 1324, 'splits': 1323, 'tangents': 2298}
+PASS 12.json.gz {'geometry': 86, 'leaves': 18, 'splits': 17, 'tangents': 32}
+PASS 13.json.gz {'geometry': 478, 'leaves': 154, 'splits': 153, 'tangents': 281}
+PASS 14.json.gz {'geometry': 2346, 'leaves': 561, 'splits': 560, 'tangents': 1026}
+PASS 15.json.gz {'geometry': 1, 'leaves': 4, 'splits': 3, 'tangents': 7}
+PASS 16.json.gz {'geometry': 9, 'leaves': 3, 'splits': 2, 'tangents': 7}
+PASS 17.json.gz {'geometry': 9, 'leaves': 3, 'splits': 2, 'tangents': 6}
+PASS 18.json.gz {'geometry': 36, 'leaves': 10, 'splits': 9, 'tangents': 23}
+PASS 19.json.gz {'geometry': 293, 'leaves': 91, 'splits': 90, 'tangents': 259}
+PASS 20.json.gz {'geometry': 539, 'leaves': 210, 'splits': 209, 'tangents': 387}
+PASS 21.json.gz {'geometry': 883, 'leaves': 203, 'splits': 202, 'tangents': 306}
+PASS 22.json.gz {'geometry': 3383, 'leaves': 763, 'splits': 762, 'tangents': 1259}
+PASS 23.json.gz {'geometry': 2461, 'leaves': 650, 'splits': 649, 'tangents': 1254}
+PASS 24.json.gz {'geometry': 27, 'leaves': 6, 'splits': 5, 'tangents': 21}
+PASS 25.json.gz {'geometry': 22, 'leaves': 4, 'splits': 3, 'tangents': 8}
+PASS 26.json.gz {'geometry': 14, 'leaves': 5, 'splits': 4, 'tangents': 8}
+PASS 27.json.gz {'geometry': 2, 'leaves': 1, 'tangents': 8}
+PASS 28.json.gz {'geometry': 13, 'leaves': 7, 'splits': 6, 'tangents': 22}
+PASS 29.json.gz {'geometry': 41, 'leaves': 19, 'splits': 18, 'tangents': 67}
+PASS 30.json.gz {'geometry': 11, 'leaves': 3, 'splits': 2, 'tangents': 10}
+PASS 31.json.gz {'geometry': 573, 'leaves': 159, 'splits': 158, 'tangents': 560}
+PASS 32.json.gz {'geometry': 1475, 'leaves': 402, 'splits': 401, 'tangents': 1052}
+PASS 33.json.gz {'geometry': 32, 'leaves': 8, 'splits': 7, 'tangents': 20}
+PASS 34.json.gz {'geometry': 38, 'leaves': 10, 'splits': 9, 'tangents': 24}
+PASS 35.json.gz {'geometry': 27, 'leaves': 7, 'splits': 6, 'tangents': 21}
+PASS all 36 cases {'geometry': 28421, 'leaves': 7564, 'splits': 7528, 'tangents': 14490}
+
+Kernel via python-flint
+PASS 00.json.gz {'geometry': 2, 'leaves': 1, 'tangents': 8}
+PASS 01.json.gz {'geometry': 57, 'leaves': 33, 'splits': 32, 'tangents': 103}
+PASS 02.json.gz {'geometry': 163, 'leaves': 86, 'splits': 85, 'tangents': 219}
+PASS 03.json.gz {'geometry': 110, 'leaves': 33, 'splits': 32, 'tangents': 65}
+PASS 04.json.gz {'geometry': 334, 'leaves': 120, 'splits': 119, 'tangents': 297}
+PASS 05.json.gz {'geometry': 1002, 'leaves': 345, 'splits': 344, 'tangents': 839}
+PASS 06.json.gz {'geometry': 12, 'leaves': 3, 'splits': 2, 'tangents': 12}
+PASS 07.json.gz {'geometry': 106, 'leaves': 34, 'splits': 33, 'tangents': 121}
+PASS 08.json.gz {'geometry': 640, 'leaves': 168, 'splits': 167, 'tangents': 449}
+PASS 09.json.gz {'geometry': 1570, 'leaves': 361, 'splits': 360, 'tangents': 636}
+PASS 10.json.gz {'geometry': 7081, 'leaves': 1755, 'splits': 1754, 'tangents': 2775}
+PASS 11.json.gz {'geometry': 4545, 'leaves': 1324, 'splits': 1323, 'tangents': 2298}
+PASS 12.json.gz {'geometry': 86, 'leaves': 18, 'splits': 17, 'tangents': 32}
+PASS 13.json.gz {'geometry': 478, 'leaves': 154, 'splits': 153, 'tangents': 281}
+PASS 14.json.gz {'geometry': 2346, 'leaves': 561, 'splits': 560, 'tangents': 1026}
+PASS 15.json.gz {'geometry': 1, 'leaves': 4, 'splits': 3, 'tangents': 7}
+PASS 16.json.gz {'geometry': 9, 'leaves': 3, 'splits': 2, 'tangents': 7}
+PASS 17.json.gz {'geometry': 9, 'leaves': 3, 'splits': 2, 'tangents': 6}
+PASS 18.json.gz {'geometry': 36, 'leaves': 10, 'splits': 9, 'tangents': 23}
+PASS 19.json.gz {'geometry': 293, 'leaves': 91, 'splits': 90, 'tangents': 259}
+PASS 20.json.gz {'geometry': 539, 'leaves': 210, 'splits': 209, 'tangents': 387}
+PASS 21.json.gz {'geometry': 883, 'leaves': 203, 'splits': 202, 'tangents': 306}
+PASS 22.json.gz {'geometry': 3383, 'leaves': 763, 'splits': 762, 'tangents': 1259}
+PASS 23.json.gz {'geometry': 2461, 'leaves': 650, 'splits': 649, 'tangents': 1254}
+PASS 24.json.gz {'geometry': 27, 'leaves': 6, 'splits': 5, 'tangents': 21}
+PASS 25.json.gz {'geometry': 22, 'leaves': 4, 'splits': 3, 'tangents': 8}
+PASS 26.json.gz {'geometry': 14, 'leaves': 5, 'splits': 4, 'tangents': 8}
+PASS 27.json.gz {'geometry': 2, 'leaves': 1, 'tangents': 8}
+PASS 28.json.gz {'geometry': 13, 'leaves': 7, 'splits': 6, 'tangents': 22}
+PASS 29.json.gz {'geometry': 41, 'leaves': 19, 'splits': 18, 'tangents': 67}
+PASS 30.json.gz {'geometry': 11, 'leaves': 3, 'splits': 2, 'tangents': 10}
+PASS 31.json.gz {'geometry': 573, 'leaves': 159, 'splits': 158, 'tangents': 560}
+PASS 32.json.gz {'geometry': 1475, 'leaves': 402, 'splits': 401, 'tangents': 1052}
+PASS 33.json.gz {'geometry': 32, 'leaves': 8, 'splits': 7, 'tangents': 20}
+PASS 34.json.gz {'geometry': 38, 'leaves': 10, 'splits': 9, 'tangents': 24}
+PASS 35.json.gz {'geometry': 27, 'leaves': 7, 'splits': 6, 'tangents': 21}
+PASS all 36 cases {'geometry': 28421, 'leaves': 7564, 'splits': 7528, 'tangents': 14490}
+
