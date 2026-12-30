@@ -1,0 +1,8 @@
+=== Standalone C++17 Hardware FE_UPWARD Verifier (Track T4, Tao 102a) ===
+Global FE_UPWARD: charge_boxes=25421, C_star<=2766.967269100, I>=0.003116719771, empty>=3.0025953993e-05
+Global PASS: phi_cong(T) <= 99997/100000 = 1 - 3e-5 certified!
+Global and coverage tests passed.
+All 132 identifiers, the seven large-case records and all six totals agree.
+{'leaves': 1740929, 'rt': 924439, 'p': 610397, 'inf': 40727, 'emp': 60317, 'splits': 1830965}
+All 122 small-case counts match the unmodified verifier.
+Complete match with cases.tsv.

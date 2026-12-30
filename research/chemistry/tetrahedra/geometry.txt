@@ -1,0 +1,8 @@
+Trace 1793/10000, boxes 213
+Trace 1753/10000, boxes 155
+Trace 1713/10000, boxes 255
+Trace 1480/10000, boxes 123
+Trace 1405/10000, boxes 109
+Trace 853/10000, boxes 63
+Charge 476000000/100000000, boxes 16049, direction checks 1128281
+Global geometric inequalities passed.

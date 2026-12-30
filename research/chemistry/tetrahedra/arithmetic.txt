@@ -1,0 +1,7 @@
+Vertex-cone polytope: 10 vertices verified
+Root range: 132 cases cover all count triples
+Multiplicity: 1232 profiles, worst (0, 1, 0, 0, 1, 8)
+Mean edge integral >= 432575806813/108000000000000
+Empty fraction >= 38437673430991304324082787992016299308813/1080586717673430991304324082787992016299308813
+Floor in units of 10^-14: 3557111410
+All constants passed

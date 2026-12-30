@@ -1,0 +1,419 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype,tikz}
+\usepackage[hmargin=.93in,top=.88in,bottom=.89in,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D47}
+\definecolor{accent}{HTML}{006B68}
+\definecolor{light}{HTML}{D9EFE9}
+\definecolor{link}{HTML}{155C93}
+\definecolor{rust}{HTML}{AD440D}
+\definecolor{off}{HTML}{E8EDEF}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=ink,
+pdftitle={Packing regular tetrahedra},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Packing regular tetrahedra}
+\rhead{\small\color{ink}A directional edge radius}
+\lfoot{\footnotesize\color{ink}Research note \quad|\quad 30 December 2026}
+\rfoot{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\linespread{1.054}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\page}[1]{\clearpage{\Large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\bfseries\color{accent}#1}\enspace}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\qed}{\hfill$\square$}
+\newcommand{\bnd}[1]{\par\medskip\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{4pt}\hspace{6pt}\begin{minipage}{.964\linewidth}#1\end{minipage}\par\vspace{5pt}}}\par\medskip}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\pp}[1]{\left[#1\right]_+}
+\newcommand{\src}[2]{\href{#1}{\textcolor{link}{#2}}}
+\newcommand{\little}[1]{{\color{accent}\sffamily\bfseries\small #1}}
+\newcommand{\doi}[2]{\src{https://doi.org/10.5281/zenodo.#1}{#2}}
+\newcommand{\e}{\hat e}
+\newcommand{\Z}{\hat Z}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\cone}{\mathcal{K}}
+\newcommand{\pack}{\mathcal{P}}
+\begin{document}
+\thispagestyle{first}
+\little{DISCRETE GEOMETRY\qquad / \qquad CONGRUENT PACKINGS IN THREE DIMENSIONS}\par\medskip
+{\fontsize{25}{29}\selectfont\color{ink}\bfseries
+How much space must a packing of\\regular tetrahedra leave empty?\par}
+\smallskip
+{\large\color{accent}An upper density bound from a directional edge radius}\par
+\medskip
+\textbf{@bigdog69-lab with OpenAI Codex (GPT-6)}\\
+30 December 2026 \quad$\cdot$\quad Computer-assisted proof for independent review
+
+\bnd{\textbf{Theorem.} Let $U$ be the union of any packing of congruent solid regular tetrahedra in $\R^3$ with disjoint interiors. For balls or cubes $B_L$ of radius or side length $L$,
+\[
+  \limsup_{L\to\infty}\ \sup_{x\in\R^3}
+  \frac{\vol(U\cap(x+B_L))}{\vol(B_L)}
+  \ \le\ 1-3.557111410\cdot10^{-5}.
+\]
+Orientations are arbitrary. The bound is uniform also in the orientation of the observation cube.}
+
+\topic{What changes.} At a point on a tetrahedron edge one can inspect a small ball and certify that some of it is empty. Near a vertex of a different tetrahedron, how far can one extend the ball before three faces might cut it? A radius based only on distance to the vertex discards useful information. The faces can reach the ball most easily from a few directions. A circular cone containing those directions gives a larger safe radius elsewhere. We bound the resulting change in overlap by controlling the curvature of its square along each edge.
+
+\topic{Why the bound improves.} Keep Houlberg's six-radius local inequality [6]. Our radius increases the integral $I$ per tetrahedron by about $28.51\%$. The cost $C$ for overlapping contributions grows by about $8.48\%$. Their ratio controls the density bound.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+& $I$ lower bound & $C$ upper bound & Empty fraction $\times10^5$, lower bound\\
+\midrule
+Houlberg [6] & $0.00311671977$ & $2766.9673$ & $3.002595399$\\
+Directional radius & $0.00400533154$ & $3001.5230$ & $\mathbf{3.557111410}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The guaranteed empty fraction is over $18.2\%$ larger than the $3.0086004094\cdot10^{-5}$ in Roberto Blanco G\'omez's 28 December certificate [7]. The upper density falls by about $0.00000549$.
+
+\topic{Scope.} Chen, Engel and Glotzer's packing [1] has density $4000/4671$. Finding a denser packing, the goal of \src{https://lefttosolve.com/chemistry/p/regular-tetrahedra-denser-than-4000-4671}{Left to Solve chemistry question 120}, remains open here. We improve the opposite endpoint, constant $C_{102a}$.
+
+\topic{Verification.} Two short programs check the new finite inequalities with integers. The local result [6] uses interval arithmetic. Pages 11--12 give dependencies and reproduction steps.
+
+\page{1\quad The local input and the global target}
+
+Rescale to unit edge length. A tetrahedron has volume $1/(6\sqrt2)$, height $H=\sqrt{2/3}$ and dihedral angle $\theta=\arccos(1/3)$. Put
+\[
+ h=\theta/2,\quad \sin h=1/\sqrt3,\quad
+ \alpha=\theta/(2\pi),\qquad .19591<\alpha<.196 .
+\]
+All terminating decimals in inequalities mean exact rationals. The notation $[v]_+$ means $\max(v,0)$. We use open balls and ignore sets of volume zero in integrals.
+
+\topic{Local input [6, Sections 3--6].} In the unit ball about the origin, take one full dihedral wedge of angle $\theta$ with edge through the origin. Other pieces have disjoint interiors from one another and from this wedge. Each is the ball cut by one half-space or by two half-spaces with inward unit normals of dot product $-1/3$. The origin lies outside the interior of each other piece. With $E$ the unoccupied part of the ball, define
+\[
+ D(t)=\frac{1}{\pi^2}\int_{E\cap B(0,t)}
+        \frac{\dd y}{\sqrt{t^2-|y|^2}} .
+\]
+Houlberg's local theorem gives $\sum_{i=1}^6 W_i D(t_i)\ge 1$ for the following data.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$i$&1&2&3&4&5&6\\
+\midrule
+$t_i$&.12&.15&.18&.36&.42&.90\\
+$W_i$&12&12&108&47&99&204\\
+\bottomrule
+\end{tabular}
+\end{center}
+The normalization gives $t^2$ for a fully empty ball. Integrating along the direction of a wedge edge gives $\pi$ over every complete chord inside the radius-$t$ ball, hence the planar disk areas divided by $\pi$ used in [6]. Each piece may use its own chord direction for this computation.
+
+\topic{Global strategy.} Take a finite subpacking $\pack$ of $n$ tetrahedra. Count its $6n$ edges and $4n$ vertices with owners, retaining repetitions. Write $b(p)$ for the radius used at a point $p$ on a retained edge segment $J_e$. Our two estimates are
+\begin{align}
+ \sum_e\int_{J_e} b(p)^2\,\dd p &\ge n I,\qquad
+ I=\frac{432575806813}{108000000000000}, \label{eq:I}\\
+ \sum_{e,i} W_i\int_{\{p\in J_e\,:\,|p-y|< t_i b(p)\}}
+ \frac{\dd p}{\pi\sqrt{t_i^2 b(p)^2-|p-y|^2}} &\le C=3001.523 \label{eq:C}
+\end{align}
+for every empty point $y$. Here $\dd p$ is arclength. After scaling back and integrating the local inequality, these estimates give at least $n\pi I/C$ of empty volume within distance $\sup b$ of $\pack$. See page 10 for the passage to infinite packings.
+
+\page{2\quad A radius that uses the vertex direction}
+
+Take
+\[
+ k=\sqrt{2/9},\quad R=.095,\quad \ell=1.23,\quad
+ \lambda=6/5,\qquad \kappa=k^2(1+\lambda)=22/45 .
+\]
+For $p$ on an edge $e$ let $m(p)$ denote its distance to the nearer endpoint. As in [6], taper the radius near the ends by putting
+\[
+ J_e=\{p\in e:m(p)\ge \ell R\},\qquad
+ c(p)=\min(R,m(p)/2).
+\]
+For each indexed vertex $w$ write $\Z_w$ for the sum of the three inward unit face normals there. This is a unit vector along the altitude into the tetrahedron. Define
+\[
+ \cone_w=\{r:\Z_w\cdot r\ge (\sqrt8/3)|r|\},\qquad
+ F_w(r)=|r|^2+\lambda\dist(r,\cone_w)^2 .
+\]
+The cone is closed and convex. Its half-angle has sine $1/3$. Our choice is
+\bnd{\[
+ b(p)^2=k^2\min\bigl\{c(p)^2,\ \min_w F_w(p-w)\bigr\}.
+\]}
+Dropping the second term in $F_w$ recovers a distance-only test as in [6]. The extra term increases the permissible squared radius by a factor of up to $11/5$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\fill[light] (0,0)--(3.96,1.4)--(3.96,-1.4)--cycle;
+\draw[accent,thick] (3.96,1.4)--(0,0)--(3.96,-1.4);
+\draw[ink,->] (0,0)--(4.6,0) node[right] {$\Z_w$};
+\draw[ink] (0,0)--(2.48,1.94);
+\draw[rust,very thick] (2.48,1.94)--(2.814,.995);
+\draw[ink] (1,0) arc[start angle=0,end angle=19.47,radius=1];
+\fill[ink] (0,0) circle(1.7pt) node[left] {$w$};
+\fill[ink] (2.48,1.94) circle(1.7pt) node[above] {$p$};
+\node[above left] at (1.45,1.13) {$r$};
+\node[accent] at (3.4,-.58) {$\cone_w$};
+\node[anchor=west,rust] at (2.83,1.73) {$\dist(r,\cone_w)$};
+\node[anchor=west,align=left,text width=5.5cm,font=\small] at (6.05,.42) {In the plane spanned by $r=p-w$ and the axis, the distance is measured to a ray when the projection is forward. Behind both rays it equals $|r|$.};
+\end{tikzpicture}
+\end{center}
+
+\topic{The owner.} The two faces of the edge owner that do not contain $e$ stay at distance at least $Hm(p)\ge H\ell R>kR$ from $p$. Thus the open ball of radius $b(p)>0$ sees precisely the required wedge. For $b(p)=0$ the integrated contribution is zero. Only finitely many points on an edge can have this exception.
+
+\topic{Why three planes matter.} The four signed interior face distances of a regular tetrahedron sum to $H$. Since $4b\le4kR<H$, at most three supporting planes can cut the open ball. If the tetrahedron meets this ball, every plane that misses the open ball has the entire open ball on its inside. We next exclude the case of three cuts.
+
+\page{3\quad Excluding a third face}
+
+Suppose that another tetrahedron meets $B(p,b)$ with $b=b(p)>0$ and three of its planes cut this ball. Let $w$ be their common vertex, $n_i$ their inward unit normals and
+\[
+ r=(p-w)/b,\qquad d_i=-n_i\cdot r,\qquad
+ d_1\ge d_2\ge d_3
+\]
+after sorting. In scaled coordinates the half-spaces are $n_i\cdot X\ge d_i$. A point of the other tetrahedron in the open ball supplies $|X|<1$ satisfying them all. The center $p$ cannot be interior to the other tetrahedron since the owner has interior points arbitrarily close to $p$. Consequently
+\[
+ -1<d_3\le d_2\le d_1<1,\qquad d_1\ge0,\qquad
+ \sum_i d_i<1,\qquad d_1+d_2<2/\sqrt3<6/5 .
+\]
+The last two estimates use $|n_1+n_2+n_3|=1$ and $|n_1+n_2|=2/\sqrt3$.
+
+\topic{A small polytope.} Replace the strict inequalities by weak ones, retaining $6/5$ for the pair bound. The inverse of the Gram matrix of the three normals is $\frac34(I+\mathbf1\mathbf1^{\mathsf T})$. Writing $z=\Z_w\cdot r$ and $h_\perp^2=|r|^2-z^2$ gives
+\[
+ z=-\sum_i d_i,\qquad |r|^2=\tfrac34\bigl(\sum_i d_i^2+z^2\bigr).
+\]
+As a function of the offsets, $r$ is linear and $F_w(r)$ is convex. It suffices to check the vertices. Solving the triples of independent tight constraints yields the following list.
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Offsets &Count& $|r|^2$& Upper bound on $F_w(r)$\\
+\midrule
+$(0,-1,-1)$ &1& $9/2$& $9/2$\\
+$(1,-1,-1)$ &1& $3$& $3+6/5$\\
+$(0,0,-1),\ (1,0,0)$ &2& $3/2$& $(11/5)(3/2)$\\
+$(0,0,0),\ (1/3,1/3,1/3)$ &2& $\le1$& $11/5$\\
+$(3/5,3/5,d_3)$, $d_3=-1,-1/5$ &2& $33/25$& $(11/5)(33/25)$\\
+$(1,1/5,d_3)$, $d_3=-1,-1/5$ &2& $39/25$& $(11/5)(39/25)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first row $z=2=\sqrt8\,h_\perp$, so $r$ is on the cone. In the second, $z=1$ and $h_\perp=\sqrt2$. The squared distance to the nearest ray is $(\sqrt8\,h_\perp-z)^2/9=1$. In the other rows we use the origin as a competitor.
+
+The actual offset vector can be multiplied by some factor strictly larger than one while staying in the closed polytope. Positive homogeneity of degree two now gives $F_w(r)<9/2$, even for $r=0$. This contradicts $b^2\le k^2 F_w(p-w)$ and $1/k^2=9/2$. Thus the local theorem applies.\qed
+
+\page{4\quad How much of a sphere an edge occupies}
+
+Pages 5--8 use $R$ as the unit of length. Write $S=1.66$ and $Y=.982$. For an edge of $T$ and a point $O$ outside the interior of $T$, suppose that some retained $p$ satisfies $|p-O|<c(p)$ in consistent units. This occurs both for a vertex causing a loss in~\eqref{eq:I} and for an empty point contributing to~\eqref{eq:C}.
+
+\topic{A single edge.} For adjacent edges, points at distances $a,b'$ from their common endpoint are at least $(a+b')/2$ apart by the cosine rule. Their open $c$-balls are disjoint. Opposite edges are $1/(\sqrt2 R)>2$ apart. Thus only one edge of $T$ can satisfy the condition at a given $O$. Nor can a vertex of $T$ satisfy it for an edge of $T$, by the taper on incident edges and the altitude bound on the others.
+
+\topic{The foot and the axis.} Project $O$ to the line of the edge. The foot $P$ lies inside the edge because $|p-O|<m(p)/2$. Let $x=|P-O|<1$, let $u$ be the distance from $P$ to its nearer endpoint, and direct the unit vector $\e$ toward the farther endpoint. We have
+\[
+ u>\ell/2,\qquad u>\sqrt3\,x.
+\]
+Indeed the displacement $|p-P|$ is less than half the distance from $p$ to either end. For an end at distance $v$ from $p$ we also have
+$u\ge v-\sqrt{v^2/4-x^2}$ when it is the end nearer the foot. This last expression is at least $\sqrt3 x$ by squaring, with strictness from the open ball.
+
+Let $\eta_0$ be the inward unit bisector in the plane normal to the edge. Put $c_0=\eta_0\cdot(P-O)/x$ for $x>0$ and $c_0=0$ otherwise. The nearer end face has inward normal $H\e-\eta_0/\sqrt3$. Its signed interior distance at $O$ is $H(u+c_0 x/\sqrt2)>0$. The farther end face misses the entire sphere of radius $s\in\{S,Y\}$, since $H/(2R)>S+1$. As $O$ is outside the interior,
+\[
+ c_0\ge-\cos h=-\sqrt{2/3}>-.817 .
+\]
+Otherwise $O$ would be strictly inside the dihedral wedge and both end faces.
+
+\topic{Clipping at the near end.} Assume $x<s$. Let $t=x/s$, $V=\sqrt{1-t^2}$ and $v=(X-O)\cdot\e/s$ on the sphere. Normalized surface area has latitude measure $\dd v/2$. Some point on the latitude can violate the end face only when
+\[
+ q+v<\sqrt{(1-v^2)/2},\qquad q=(u+c_0x/\sqrt2)/s.
+\]
+Denote the measure of these potentially lost latitudes inside $(-V,V)$ by $B$. Use $B\le1$ if $q<0$. For $0\le q<1$ intersect $(-1,v_+)$ with $(-V,V)$, and for $1\le q\le\sqrt{3/2}$ intersect $(v_-,v_+)$ with $(-V,V)$, where $v_\pm=(-2q\pm\sqrt{3-2q^2})/3$. Above this range the loss is zero. The lost set decreases with $q$.
+
+\page{5\quad Sharpening the spherical trace}
+
+The \emph{trace} is the fraction of the sphere covered by $T$. For $|v|<V$ the transverse circle contains the wedge apex in its interior. With $\cos\psi=c_0$ and $\eta=t/\sqrt{1-v^2}$, the wedge alone covers the following fraction of this circle [6, Section 2].
+\[
+ A(v)=\alpha-\frac{\arcsin(\eta\sin(\psi+h))-\arcsin(\eta\sin(\psi-h))}{2\pi}.
+\]
+For $x=0$ this holds with any orientation. For $x>0$ a ray at angle $\gamma$ to $P-O$ reaches the circle at angle $\gamma-\arcsin(\eta\sin\gamma)$. Its derivative is even, periodic and increasing on $[0,\pi]$, so an interval of width $2h$ has least image length when centered at zero.
+
+\topic{An orientation-free estimate.} For $\psi=0$ integrate the resulting $\alpha-\arcsin(\eta/\sqrt3)/\pi$ over $(-V,V)$ with measure $\dd v/2$ to get $a_*(t)$. Differentiation (the integrand vanishes at the moving ends) gives
+\[
+ a_*'(t)=-\frac{1}{\pi\sqrt3}\arccos\frac{\sqrt2\,t}{\sqrt{3-t^2}},
+ \qquad
+ a_*''(t)=\frac{\sqrt2}{\pi(3-t^2)\sqrt{1-t^2}} .
+\]
+In $a_*''$ the constant factor $\sqrt2/(3\pi)>.15$ multiplies a series in $t^2$ with nonnegative coefficients starting $1,\,5/6,\,1/9+1/6+3/8$. Integrating twice gives the decreasing lower polynomial
+\[
+ f(t)=.19591-.28868t+.075t^2+.0103t^4+.0032t^6 .
+\]
+The outward integrand is at most $.196-.183t$ by $\arcsin z\ge z$ for $z\ge0$. Subtracting its value on discarded latitudes gives a trace lower bound $P=f(t)-B(.196-.183t)$.
+
+\topic{Keeping the orientation.} Split $[-.817,1]$ at the multiples of $.1$. On $c_0\in[l,c]$, use $q\ge(u+lx/\sqrt2)/s$ in bounding $B$. If $c\le0$, the arcsine difference is nonpositive and its magnitude is at least the difference of its arguments in magnitude. Thus $A(v)\ge .19591-.183ct$. For $c>0$, use the maximum derivative of arcsine on $[-\eta,\eta]$ to get
+\[
+ A(v)\ge\alpha-\frac{ct}{\pi\sqrt3\sqrt{V^2-v^2}}.
+\]
+Integrate over $(-V,V)$, subtracting at most $.196-.183ct$ per lost latitude. These give the second bound
+\[
+ Z_c=\begin{cases}
+ (.19591-.183ct)[V-B]_+ & c\le0,\\
+ .19591 V-.28868ct-B(.196-.183ct)& c>0.
+ \end{cases}
+\]
+We use $\mathcal T(u,x;s)=\min_{[l,c]}\max(0,P,Z_c)$, taking zero for $x\ge s$. It is nondecreasing in $u$. The restriction to $(-V,V)$ counts no coverage from the other latitudes.
+
+\page{6\quad Charging the lost integral to vertices}
+
+We bound the loss from the taper baseline by
+\[
+ c(p)^2-b(p)^2/k^2\le\sum_w[c(p)^2-F_w(p-w)]_+ .
+\]
+Fix $w$ and an edge with positive loss. Taking $O=w$ makes Section 4 applicable because $F_w(r)\ge |r|^2$. In units of $R$, write $r_0=(P-w)/R$ when physical coordinates are used, and $r=r_0+\tau\e$ along the edge, with $\tau$ measured from the foot toward the farther end. Then $|r|^2=x^2+\tau^2$.
+
+The positive part forces $|\tau|<1$. We may ignore the farther endpoint in both the taper and the trimming to obtain an upper bound. By homogeneity the physical loss integrated in arclength for this pair is at most $(4R^3/3)L$, where
+\[
+ L=\frac34\int_{\max(-1,\ell-u)}^1
+   \pp{\min\left(1,\frac{(u+\tau)^2}{4}\right)-F_w(r_0+\tau\e)}\,\dd\tau .
+\]
+This quantity is nondecreasing in $u$ and constant for $u\ge3$. In the integral, $u+\tau\ge\ell$. We claim the following inequality, checked as described on page 8.
+\bnd{\[
+       L\ \le\ 4.76\,\mathcal T(u,x;S) .
+\]}
+Since $\mathcal T$ increases weakly in $u$, we may replace $u>3$ by $3$ in verifying the claim.
+
+\topic{Summing at a vertex.} By Section 4 there is at most one contributing edge per tetrahedron, with no contribution from the owner of $w$. The sphere at $w$ of physical radius $SR<H$ meets its owner in a spherical triangle of angles $\theta$. Its normalized area is $(3\theta-\pi)/(4\pi)=(6\alpha-1)/4>.0438$. Other tetrahedra have mutually disjoint traces up to null sets, hence the sum of $L$ at any indexed vertex is at most $.9562\cdot4.76$. Counting every indexed vertex once is safe even when several coincide.
+
+\topic{Restoring units.} On the six edges of one tetrahedron the baseline integral is
+\[
+ 12\!\left(\int_{\ell R}^{2R}\frac{v^2}{4}\,\dd v+
+          \int_{2R}^{1/2}R^2\,\dd v\right)
+ =R^2[6-R(16+\ell^3)] .
+\]
+There are $4n$ charges. Multiplying the remaining lower bound by $k^2$ and dividing by $n$ proves~\eqref{eq:I} with
+\[
+ I=k^2R^2\bigl[6-R(16+\ell^3+\tfrac{16}{3}\cdot .9562\cdot4.76)\bigr].
+\]
+
+\page{7\quad Verifying the charge for every direction}
+
+The function \code{vertex} in \code{edges.cpp} starts with $[u_0,u_1]\times[x_0,x_1]=[\ell/2,3]\times[0,1]$. Discard a box if $u_1^2\le3x_0^2$ or $x_0\ge1$. Otherwise use $u_0$ for a trace lower bound, enclosing $x$ throughout its interval. In Section 5 use the upper $t$ for $f$, the lower $t$ for upper bounds on the loss per latitude, and the upper $V$ to estimate lost measure. Use the lower $V$ for the positive contributions. For $lx$ use the endpoint selected by the sign of $l$.
+
+\topic{Directions.} For an upper bound on $L$ take $u=u_1$. Parametrize the axial component of the edge by $a=\Z_w\cdot\e=2q/(1+q^2)$, $q\in[-1,1]$. Its perpendicular component has length $b_q=(1-q^2)/(1+q^2)$. At any quadrature node,
+\[
+ U=|r|^2\ge x_0^2+\tau^2,\qquad
+ z=\Z_w\cdot r\le x_1 b_q+\tau a .
+\]
+Bound $b_q$ with the smallest $|q|$ in the current interval. Bound $a$ at its appropriate endpoint since it increases. With $h_\perp=\sqrt{U-z^2}$, projection in an axial plane gives
+\[
+ \dist(r,\cone_w)^2=\begin{cases}
+ 0 & z\ge\sqrt8\,h_\perp,\\
+ U & h_\perp\le-\sqrt8\,z,\\
+ (\sqrt8\,h_\perp-z)^2/9 & \text{otherwise}.
+ \end{cases}
+\]
+This is increasing in $U$ at fixed $z$ and decreasing in $z$ at fixed $U$ in the weak sense. In the last case these signs follow by differentiation using $h_\perp+\sqrt8z\ge0$. For inputs $U\ge U_0,\ z\le z_1$, take the formula at $U_0,z_1$ if feasible. If $z_1>\sqrt{U_0}$ use zero, and if $z_1<-\sqrt{U_0}$ use $U_0$ (the polar case up to $U=z_1^2$, then monotonicity). This gives a node upper bound for the positive part.
+
+\topic{A rigorous trapezoid.} The function $\dist(r,\cone_w)^2-|r|^2$ is concave as the infimum of the affine functions $|v|^2-2v\cdot r$, $v\in\cone_w$. On either side of $2-u_1$, adding $(1+\lambda)\tau^2$ to the integrand inside $L$ makes it convex, even after taking the positive part. Split any panel crossing that corner. On each panel of width $d$, the mean integrand is bounded by the average of its endpoints plus $(1+\lambda)d^2/6$ by integrating the chord inequality for the convex function.
+
+\topic{Subdivision.} Require the upper bound to pass for all $q$. Bisect direction intervals if needed, then split the original box if the direction test is inconclusive. Test directions used to request subdivision never justify acceptance. The final run visits $16\,049$ boxes and $1\,128\,281$ direction intervals, including parent calls. An unresolved box aborts the program.
+
+\page{8\quad Bounding overlap at an empty point}
+
+Fix $y$ outside the finite packing. For each edge with a nonzero contribution to~\eqref{eq:C}, let $i$ be its first active index, the least $i$ with $|p-y|<t_i b(p)$ somewhere on $J_e$. In units of $R$, put $m=\min(2,m(p)/R)$ at such a point. By $b(p)\le k c(p)$,
+\[
+ \ell\le m\le2,\qquad x<r_i:=kt_i m/2,\qquad
+ u\ge m-\sqrt{r_i^2-x^2}
+\]
+in the notation of Section 4 with $O=y$. Indeed $u$ can drop by at most the axial displacement from $p$ to the foot. There is again at most one active edge per tetrahedron.
+
+\topic{Trace test.} Using $s=Y$, the routine \code{multi} gives the following lower bounds on each active owner's trace.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+First index $i$ &1&2&3&4&5&6\\
+\midrule
+$10^4 G_i$ &1793&1753&1713&1480&1405&853\\
+Boxes visited &213&155&255&123&109&63\\
+\bottomrule
+\end{tabular}
+\end{center}
+Start at $[\ell,2]\times[0,1/2]$ in $(m,x)$, since $.90 k<1/2$. On $[m_0,m_1]\times[x_0,x_1]$ put $r^+=.47140453\, t_i m_1/2$. Discard $x_0\ge r^+$. Otherwise evaluate $\mathcal T$ on the full $x$ interval using $m_0-\sqrt{(r^+)^2-x_0^2}$ as the lower bound for $u$. Bisect unless this proves the tabulated bound. With $n_i$ edges of first index $i$, disjoint interiors imply $\sum_i n_i G_i\le1$.
+
+\topic{Kernel estimate.} Return to physical units. On an edge parametrized by arclength $v$ the function $b^2-\kappa v^2$ is concave. Indeed $c^2$ is the minimum of $R^2,v^2/4,(1-v)^2/4$ from a fixed end. For the vertex terms use the affine-infimum argument of Section 7. After subtracting $\kappa v^2$ every candidate is concave, and so is their minimum.
+
+For $g(v)=t_j^2 b(p(v))^2-|p(v)-y|^2$ put $\rho_j=1-\kappa t_j^2>0$. Then $g(v)+\rho_j v^2$ is concave. On the retained segment the positive set of $g$ is an interval up to endpoints. If its ends are $A<B$, continuity gives nonnegative endpoint values, even at a trimmed end. Hence
+\[
+ g(v)\ge\rho_j(v-A)(B-v),\qquad
+ \int_A^B\frac{\dd v}{\pi\sqrt{g(v)}}\le
+ \int_A^B\frac{\dd v}{\pi\sqrt{\rho_j(v-A)(B-v)}}=\frac1{\sqrt{\rho_j}}.
+\]
+An empty interval contributes zero. This is the price of the larger directional radius in the global multiplicity calculation.
+
+\page{9\quad The density bound}
+
+\topic{A finite maximization.} An edge of first index $i$ contributes at most $\sum_{j=i}^6 W_j/\sqrt{\rho_j}$ in~\eqref{eq:C}. Therefore the left side there is at most
+\[
+ \max\left\{\sum_{i=1}^6 n_i\sum_{j=i}^6\frac{W_j}{\sqrt{1-\kappa t_j^2}}
+       \ \middle|\ n_i\in\mathbb Z_{\ge0},\ \sum_i n_i G_i\le1\right\}.
+\]
+The script \code{constants.py} rounds the reciprocal square roots up to multiples of $10^{-16}$ before maximizing. It visits all $1\,232$ profiles. The largest rounded cost occurs at $(0,1,0,0,1,8)$ and is below $3001.523$. This proves~\eqref{eq:C}.
+
+\topic{Counting empty volume.} Let $E_{\pack}$ be the unoccupied region within distance $kR$ of our finite packing. Scale the local inequality of Section 1 back to $B(p,b(p))$ by the substitution $X=(y-p)/b(p)$ and multiply it by $\pi b(p)^2$. Every integration point lies within distance $kR$ of the packing. For almost every retained edge point,
+\[
+ \pi b(p)^2\le
+ \sum_j W_j
+ \int_{\{y\in E_{\pack}:|p-y|<t_j b(p)\}}
+ \frac{\dd y}{\pi\sqrt{t_j^2 b(p)^2-|p-y|^2}} .
+\]
+The kernels are nonnegative and measurable with zero assigned off the open integration regions. Sum over edges, integrate along them and interchange the integrals by Tonelli's theorem. Estimates~\eqref{eq:I} and~\eqref{eq:C} yield
+\[
+ n\pi I\le C\vol(E_{\pack}),\qquad
+ \frac{\vol(E_{\pack})}{n/(6\sqrt2)}
+ \ge\beta:=6\sqrt2\pi I/C\qquad(n>0).
+\]
+
+\topic{Windows.} For a ball of radius $L$ or cube of side $L$, retain every tetrahedron meeting the window. These are finitely many since they have disjoint interiors, equal positive volume and diameter one. Their union and $E_{\pack}$ lie in the window enlarged in all directions by $1+kR$. The volume of the enlarged window is at least $(1+\beta)n/(6\sqrt2)$. This comparison concerns only the finite subpacking, so it remains valid if discarded tetrahedra occupy part of that empty region.
+
+The occupied volume in the original window is at most $n/(6\sqrt2)$. The volume ratio of enlarged to original window tends to one uniformly in location and orientation. We conclude
+\bnd{\[
+ \overline{\delta}\le\frac1{1+\beta},\qquad
+ 1-\overline{\delta}\ \ge\ \frac{\beta}{1+\beta}>3.557111410\cdot10^{-5}.
+\]}
+The final strict comparison uses lower rational endpoints for $\pi$ and $\sqrt2$.\qed
+
+\page{10\quad Audit guide}
+
+\topic{Global calculations.} In the directory of this document run the following with Python 3 and a C++20 implementation supporting \code{int64\_t}. Leave assertions enabled.
+\begin{quote}\small\ttfamily
+python3 constants.py\\
+g++ -std=c++20 -O3 -ftrapv edges.cpp -o edges\\
+./edges
+\end{quote}
+The first program checks Section 3 by Cramer's rule, bounds the constants by fractions, enumerates the integer profiles and performs the final comparison. It brackets $\pi$ by Machin's identity and the alternating series for arctangent. For $\alpha$ use $\arctan(1/\sqrt2)/\pi$. Square root endpoints are checked by squaring integers.
+
+The second program uses units of $10^{-8}$ and outward integer division, including signed floor and ceiling. An integer Newton iteration for the square root checks its answer by the two adjacent squares. The two traversals cover closed boxes with common boundaries. No samples are used to accept a box. The assertions, failure exits and terminal messages matter. In particular, the program does not accept small boxes merely because they are small. The check was also run with undefined-behavior instrumentation and with widened integer intermediates.
+
+\topic{Local dependency.} The analytic and computer-assisted theorem on page 2 is imported from [6]. Its verification involves more than the integer calculations in this note. After ordering the signed offsets of a piece, write them as $(d,-s)$, $0\le d\le1,\ -d\le s\le1$, taking $s=1$ for a single half-space. The sign and ordering conditions follow from noncontainment of the origin in the interior. The closed trace inequalities at radius one follow by limits from smaller radii since a plane meets the sphere in a set of area zero.
+
+The root count in [6] can be checked separately. A piece at distance at most $t<1$ from the origin has trace at least $a_*(t)$ on the unit sphere. Place a parallel wedge through its nearest point inside the half-spaces, adding an auxiliary plane for a single face. Its ridge distance is at most $t$. Apply Section 5 without end clipping. The owner leaves less than $.80409$ of the sphere. Since $6a_*(.15)>.80409$ and $8a_*(.36)>.80409$, the numbers $n_0,n_1$ in the distance bands $[0,.15),[.15,.36)$ satisfy $n_0\le5,\ n_0+n_1\le7$. The outer count for $[.36,.90)$ is truncated at three with excess pieces handled by [6, Section 6]. This gives $4\sum_{i=0}^{5}(8-i)=132$ roots.
+
+\topic{Replaying [6].} See the accompanying README for the pinned archive and a bounded-memory replay. The latter reuses the original interval functions, hash-checks the inputs and reads one tree record at a time. It uses the same directed-rounding arithmetic. Such a replay checks reproducibility, and leaves the analytic arguments and the interval implementation of [6] as dependencies. This is a computer-assisted paper proof outside a proof assistant.
+
+\page{11\quad Provenance and sources}
+
+\topic{Lineage.} Gravel, Elser and Kallus [2] used the empty space forced near edges. Correia [3] developed the two-plane reduction and disk method. Xiang [4] and Blanco G\'omez [5] refined the trace constraints. This note closely follows the global organization in Houlberg [6, Section 2], including the taper, counting one edge per owner, spherical charges and joint multiplicity. We use his full local theorem with its original six weights and right hand side. We use [7] only for comparison.
+
+\topic{Contribution.} The new ingredients here are the squared-distance correction to the vertex radius, its polytope proof and the corresponding curvature bound in the kernel estimate. We also use a finer treatment of the near face and wedge orientation, and a directed integration bound for the resulting three-parameter charge. The new global programs are supplied with this note. The arithmetic approach is separate from the local replay.
+
+\smallskip
+\little{REFERENCES}\par
+\begingroup\small
+\newcommand{\entry}[2]{\par\hangindent=1.65em\hangafter=1\noindent\makebox[1.65em][l]{[#1]}#2\par}
+\entry{1}{E.~R. Chen, M.~Engel and S.~C. Glotzer. \src{https://arxiv.org/abs/1001.0586}{Dense crystalline dimer packings of regular tetrahedra}. \emph{Discrete Comput. Geom.} \textbf{44} (2010), 253--280.}
+\entry{2}{S. Gravel, V. Elser and Y. Kallus. \src{https://arxiv.org/abs/1008.2830}{Upper bound on the packing density of regular tetrahedra and octahedra}. \emph{Discrete Comput. Geom.} \textbf{46} (2011), 799--818.}
+\entry{3}{T. Correia. \doi{25282260}{An edge-integral upper bound of $499999/500000$ for congruent packings of regular tetrahedra}. Preprint and certificate, 16 December 2026.}
+\entry{4}{C. Xiang. \doi{25102290}{Certified upper bounds for congruent packings of regular octahedra and regular tetrahedra in $\R^3$}. Preprint, 12 December 2026.}
+\entry{5}{R. Blanco G\'omez. \doi{25457983}{An upper bound of $99999/100000$ for the density of packings of congruent regular tetrahedra}. Certificate, 20 December 2026.}
+\entry{6}{A. Houlberg. \doi{25538253}{An upper bound of $1-3\times10^{-5}$ for the packing density of congruent regular tetrahedra in $\R^3$}. Version 1.0.0, 22 December 2026. \src{https://github.com/joangorting/ainders-tetrahedra-packing-102a/tree/6a361a33eeb831f55f3d06de7b1cfa5849ea54cf}{Source snapshot} and \src{https://github.com/joangorting/ainders-tetrahedra-packing-102a/releases/tag/v1.0.0}{verification archive}.}
+\entry{7}{R. Blanco G\'omez. \doi{25722482}{A certificate for the upper bound $1-3.0086\cdot10^{-5}$ on the density of packings of congruent regular tetrahedra}. 28 December 2026.}
+\endgroup
+\smallskip
+\topic{Attribution and review.} This note was drafted and its computations performed with OpenAI Codex (GPT-6) for @bigdog69-lab. The proof and code invite independent review. Houlberg's manuscript is available under \src{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. The present adaptation changes the global argument as specified above. His verifier is under the MIT license. The links in the references lead to the original works and do not imply endorsement.
+
+\end{document}
