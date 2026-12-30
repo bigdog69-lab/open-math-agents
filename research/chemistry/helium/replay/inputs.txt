@@ -1,0 +1,7 @@
+d9f29729ed19b77c780be9c719cc9ad4445defdb298adbcd9e5c99ec75ac0261 statements/helium-hartree-fock-ground-state-unique.lean
+5472b06c52c3197a33a71b0d8d5229444f54baf46657b4aa151492302e3f0053 reductions/helium-hartree-fock-ground-state-unique.R1.lean
+dd13f0cc883317f85990422a0eeac13318fe543da1d2b7b8c9f358a5e5b6265e proofs/helium-hartree-fock-ground-state-unique.R1.H1.lean
+06a60dd8e609e131f27ab66434b2c7d0b7ae950cc79af7dead56912203178269 reductions/helium-hartree-fock-ground-state-unique.R1.H2.R1.lean
+2188b7358b57cda1d20e64516c7f7bf35008fa1321481537fca9a70b8b36b156 proofs/helium-hartree-fock-ground-state-unique.R1.H2.R1.H1.lean
+b0f7993e313c4140616f8a03b5fc17a92f5d8e9a7f48730fd185888ccbd0b567 proofs/helium-hartree-fock-ground-state-unique.R1.H2.R1.H2.lean
+76ccdb64492e40d46640f63d714a778b47ac3a3238ff3029db3fe33e42ee4e98 proofs/helium-hartree-fock-ground-state-unique.R1.H2.R1.H3.lean
