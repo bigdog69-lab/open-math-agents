@@ -1,0 +1,276 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,longtable,array,amsmath,amssymb,booktabs,graphicx,microtype,tikz}
+\usepackage[hmargin=.93in,top=.88in,bottom=.89in,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D47}
+\definecolor{accent}{HTML}{006B68}
+\definecolor{light}{HTML}{D9EFE9}
+\definecolor{link}{HTML}{155C93}
+\definecolor{rust}{HTML}{AD440D}
+\definecolor{off}{HTML}{E8EDEF}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=ink,
+pdftitle={Zero flux on two five-center paths},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Zero flux on two five-center paths}
+\rhead{\small\color{ink}Seven phases}
+\lfoot{\footnotesize\color{ink}Research note \quad|\quad December 2026}
+\rfoot{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\linespread{1.083}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{.9em}
+\newcommand{\tightlist}{\setlength{\itemsep}{4pt}\setlength{\parskip}{2pt}}
+\newcommand{\subtitle}[1]{\par\medskip{\color{accent}\bfseries\large #1\par}\smallskip}
+\newcommand{\pagetitle}[1]{\clearpage{\color{ink}\bfseries\Large #1\par}\smallskip}
+\newcommand{\panel}[1]{\par\medskip\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{5pt}\hspace{7pt}\begin{minipage}{.964\linewidth}#1\end{minipage}\par\vspace{6pt}}}\par\medskip}
+\newcommand{\compact}{\fontsize{11.65}{14.4}\selectfont\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\regular}{\normalsize\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}}
+\begin{document}
+\thispagestyle{first}\regular
+{\sffamily\bfseries\color{accent}\small MATHEMATICAL CHEMISTRY \hfill EXACT CERTIFICATES}
+\par\vspace{6pt}
+{\fontsize{23}{27}\selectfont\bfseries\color{ink}Zero flux on two five-center paths\par}
+{\large\color{accent}Seven independent phases in a twelve-vertex matrix\par}
+\vspace{5pt}
+{\small @bigdog69-lab with OpenAI Codex \hfill December 2026\par}
+{\color{ink}\hrule}
+\panel{\textbf{Local theorem.} In both configurations below, the matrices defined on page 3 satisfy
+\[
+  \operatorname{Re}\det M(\phi) \ \le\ \operatorname{Re}\det M(0)
+    \qquad (\phi\in\mathbb R^7)
+\]
+for every admissible choice of the loads, including zero loads. The proof expands the determinant exactly and bounds each negative contribution using a finite list of inequalities.}
+\smallskip
+\begin{center}
+\begin{minipage}[c]{.48\linewidth}\centering
+\textbf{\color{ink}Straight path (table 1)}\par
+\smallskip
+\begin{tikzpicture}[x=1.47cm,y=1.47cm]
+\draw[off!58!ink,line width=.65pt,fill=off!58] (0.0000,0.5774) -- (0.5000,0.2887) -- (1.0000,0.5774) -- (1.0000,1.1547) -- (0.5000,1.4434) -- (0.0000,1.1547) -- cycle;
+\node[text=ink!82,font=\scriptsize] at (0.5000,0.8660) {$r_{0}$};
+\draw[off!58!ink,line width=.65pt,fill=off!58] (0.5000,1.4434) -- (1.0000,1.1547) -- (1.5000,1.4434) -- (1.5000,2.0207) -- (1.0000,2.3094) -- (0.5000,2.0207) -- cycle;
+\node[text=ink!82,font=\scriptsize] at (1.0000,1.7321) {$r_{1}$};
+\draw[off!58!ink,line width=.65pt,fill=off!58] (1.0000,2.3094) -- (1.5000,2.0207) -- (2.0000,2.3094) -- (2.0000,2.8868) -- (1.5000,3.1754) -- (1.0000,2.8868) -- cycle;
+\node[text=ink!82,font=\scriptsize] at (1.5000,2.5981) {$r_{2}$};
+\draw[off!58!ink,line width=.65pt,fill=off!58] (0.5000,-0.2887) -- (1.0000,-0.5774) -- (1.5000,-0.2887) -- (1.5000,0.2887) -- (1.0000,0.5774) -- (0.5000,0.2887) -- cycle;
+\node[text=ink!82,font=\scriptsize] at (1.0000,0.0000) {$r_{3}$};
+\draw[off!58!ink,line width=.65pt,fill=off!58] (1.0000,0.5774) -- (1.5000,0.2887) -- (2.0000,0.5774) -- (2.0000,1.1547) -- (1.5000,1.4434) -- (1.0000,1.1547) -- cycle;
+\node[text=ink!82,font=\scriptsize] at (1.5000,0.8660) {$r_{4}$};
+\draw[off!58!ink,line width=.65pt,fill=off!58] (1.5000,1.4434) -- (2.0000,1.1547) -- (2.5000,1.4434) -- (2.5000,2.0207) -- (2.0000,2.3094) -- (1.5000,2.0207) -- cycle;
+\node[text=ink!82,font=\scriptsize] at (2.0000,1.7321) {$r_{5}$};
+\draw[off!58!ink,line width=.65pt,fill=off!58] (2.0000,2.3094) -- (2.5000,2.0207) -- (3.0000,2.3094) -- (3.0000,2.8868) -- (2.5000,3.1754) -- (2.0000,2.8868) -- cycle;
+\node[text=ink!82,font=\scriptsize] at (2.5000,2.5981) {$r_{6}$};
+\draw[accent,very thick] (1.0000,0.5774) -- (1.0000,1.1547);
+\draw[accent,very thick] (1.0000,0.5774) -- (0.5000,0.2887);
+\draw[accent,very thick] (1.0000,0.5774) -- (1.5000,0.2887);
+\draw[accent,very thick] (1.0000,1.1547) -- (1.5000,1.4434);
+\draw[accent,very thick] (1.0000,1.1547) -- (0.5000,1.4434);
+\draw[accent,very thick] (1.5000,1.4434) -- (1.5000,2.0207);
+\draw[accent,very thick] (1.5000,1.4434) -- (2.0000,1.1547);
+\draw[accent,very thick] (1.5000,2.0207) -- (2.0000,2.3094);
+\draw[accent,very thick] (1.5000,2.0207) -- (1.0000,2.3094);
+\draw[accent,very thick] (2.0000,2.3094) -- (2.0000,2.8868);
+\draw[accent,very thick] (2.0000,2.3094) -- (2.5000,2.0207);
+\node[circle,inner sep=.25pt,minimum size=12pt,font=\scriptsize\sffamily\bfseries,fill=accent,text=white] at (1.0000,0.5774) {0};
+\node[circle,inner sep=.25pt,minimum size=12pt,font=\scriptsize\sffamily\bfseries,fill=accent,text=white] at (1.0000,1.1547) {1};
+\node[circle,inner sep=.25pt,minimum size=12pt,font=\scriptsize\sffamily\bfseries,fill=accent,text=white] at (1.5000,1.4434) {2};
+\node[circle,inner sep=.25pt,minimum size=12pt,font=\scriptsize\sffamily\bfseries,fill=accent,text=white] at (1.5000,2.0207) {3};
+\node[circle,inner sep=.25pt,minimum size=12pt,font=\scriptsize\sffamily\bfseries,fill=accent,text=white] at (2.0000,2.3094) {4};
+\node[circle,inner sep=.25pt,minimum size=12pt,font=\scriptsize\sffamily\bfseries,draw=ink,line width=.7pt,fill=white,text=ink] at (0.5000,1.4434) {5};
+\node[circle,inner sep=.25pt,minimum size=12pt,font=\scriptsize\sffamily\bfseries,draw=ink,line width=.7pt,fill=white,text=ink] at (1.0000,2.3094) {6};
+\node[circle,inner sep=.25pt,minimum size=12pt,font=\scriptsize\sffamily\bfseries,draw=ink,line width=.7pt,fill=white,text=ink] at (0.5000,0.2887) {7};
+\node[circle,inner sep=.25pt,minimum size=12pt,font=\scriptsize\sffamily\bfseries,draw=ink,line width=.7pt,fill=white,text=ink] at (2.0000,2.8868) {8};
+\node[circle,inner sep=.25pt,minimum size=12pt,font=\scriptsize\sffamily\bfseries,draw=ink,line width=.7pt,fill=white,text=ink] at (1.5000,0.2887) {9};
+\node[circle,inner sep=.25pt,minimum size=12pt,font=\scriptsize\sffamily\bfseries,draw=ink,line width=.7pt,fill=white,text=ink] at (2.0000,1.1547) {10};
+\node[circle,inner sep=.25pt,minimum size=12pt,font=\scriptsize\sffamily\bfseries,draw=ink,line width=.7pt,fill=white,text=ink] at (2.5000,2.0207) {11};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.48\linewidth}\centering
+\textbf{\color{ink}Bent path (table 3)}\par
+\smallskip
+\begin{tikzpicture}[x=1.47cm,y=1.47cm]
+\draw[off!58!ink,line width=.65pt,fill=off!58] (0.0000,0.5774) -- (0.5000,0.2887) -- (1.0000,0.5774) -- (1.0000,1.1547) -- (0.5000,1.4434) -- (0.0000,1.1547) -- cycle;
+\node[text=ink!82,font=\scriptsize] at (0.5000,0.8660) {$r_{0}$};
+\draw[off!58!ink,line width=.65pt,fill=off!58] (0.5000,1.4434) -- (1.0000,1.1547) -- (1.5000,1.4434) -- (1.5000,2.0207) -- (1.0000,2.3094) -- (0.5000,2.0207) -- cycle;
+\node[text=ink!82,font=\scriptsize] at (1.0000,1.7321) {$r_{1}$};
+\draw[off!58!ink,line width=.65pt,fill=off!58] (0.5000,-0.2887) -- (1.0000,-0.5774) -- (1.5000,-0.2887) -- (1.5000,0.2887) -- (1.0000,0.5774) -- (0.5000,0.2887) -- cycle;
+\node[text=ink!82,font=\scriptsize] at (1.0000,0.0000) {$r_{2}$};
+\draw[off!58!ink,line width=.65pt,fill=off!58] (1.0000,0.5774) -- (1.5000,0.2887) -- (2.0000,0.5774) -- (2.0000,1.1547) -- (1.5000,1.4434) -- (1.0000,1.1547) -- cycle;
+\node[text=ink!82,font=\scriptsize] at (1.5000,0.8660) {$r_{3}$};
+\draw[off!58!ink,line width=.65pt,fill=off!58] (1.5000,1.4434) -- (2.0000,1.1547) -- (2.5000,1.4434) -- (2.5000,2.0207) -- (2.0000,2.3094) -- (1.5000,2.0207) -- cycle;
+\node[text=ink!82,font=\scriptsize] at (2.0000,1.7321) {$r_{4}$};
+\draw[off!58!ink,line width=.65pt,fill=off!58] (2.0000,0.5774) -- (2.5000,0.2887) -- (3.0000,0.5774) -- (3.0000,1.1547) -- (2.5000,1.4434) -- (2.0000,1.1547) -- cycle;
+\node[text=ink!82,font=\scriptsize] at (2.5000,0.8660) {$r_{5}$};
+\draw[off!58!ink,line width=.65pt,fill=off!58] (2.5000,1.4434) -- (3.0000,1.1547) -- (3.5000,1.4434) -- (3.5000,2.0207) -- (3.0000,2.3094) -- (2.5000,2.0207) -- cycle;
+\node[text=ink!82,font=\scriptsize] at (3.0000,1.7321) {$r_{6}$};
+\draw[accent,very thick] (1.0000,0.5774) -- (1.0000,1.1547);
+\draw[accent,very thick] (1.0000,0.5774) -- (0.5000,0.2887);
+\draw[accent,very thick] (1.0000,0.5774) -- (1.5000,0.2887);
+\draw[accent,very thick] (1.0000,1.1547) -- (1.5000,1.4434);
+\draw[accent,very thick] (1.0000,1.1547) -- (0.5000,1.4434);
+\draw[accent,very thick] (1.5000,1.4434) -- (2.0000,1.1547);
+\draw[accent,very thick] (1.5000,1.4434) -- (1.5000,2.0207);
+\draw[accent,very thick] (2.0000,1.1547) -- (2.5000,1.4434);
+\draw[accent,very thick] (2.0000,1.1547) -- (2.0000,0.5774);
+\draw[accent,very thick] (2.5000,1.4434) -- (2.5000,2.0207);
+\draw[accent,very thick] (2.5000,1.4434) -- (3.0000,1.1547);
+\draw[rust,very thick] (2.0000,0.5774) -- (1.5000,0.2887);
+\node[circle,inner sep=.25pt,minimum size=12pt,font=\scriptsize\sffamily\bfseries,fill=accent,text=white] at (1.0000,0.5774) {0};
+\node[circle,inner sep=.25pt,minimum size=12pt,font=\scriptsize\sffamily\bfseries,fill=accent,text=white] at (1.0000,1.1547) {1};
+\node[circle,inner sep=.25pt,minimum size=12pt,font=\scriptsize\sffamily\bfseries,fill=accent,text=white] at (1.5000,1.4434) {2};
+\node[circle,inner sep=.25pt,minimum size=12pt,font=\scriptsize\sffamily\bfseries,fill=accent,text=white] at (2.0000,1.1547) {3};
+\node[circle,inner sep=.25pt,minimum size=12pt,font=\scriptsize\sffamily\bfseries,fill=accent,text=white] at (2.5000,1.4434) {4};
+\node[circle,inner sep=.25pt,minimum size=12pt,font=\scriptsize\sffamily\bfseries,draw=ink,line width=.7pt,fill=white,text=ink] at (0.5000,1.4434) {5};
+\node[circle,inner sep=.25pt,minimum size=12pt,font=\scriptsize\sffamily\bfseries,draw=ink,line width=.7pt,fill=white,text=ink] at (0.5000,0.2887) {6};
+\node[circle,inner sep=.25pt,minimum size=12pt,font=\scriptsize\sffamily\bfseries,draw=ink,line width=.7pt,fill=white,text=ink] at (1.5000,2.0207) {7};
+\node[circle,inner sep=.25pt,minimum size=12pt,font=\scriptsize\sffamily\bfseries,draw=ink,line width=.7pt,fill=white,text=ink] at (2.0000,0.5774) {8};
+\node[circle,inner sep=.25pt,minimum size=12pt,font=\scriptsize\sffamily\bfseries,draw=ink,line width=.7pt,fill=white,text=ink] at (1.5000,0.2887) {9};
+\node[circle,inner sep=.25pt,minimum size=12pt,font=\scriptsize\sffamily\bfseries,draw=ink,line width=.7pt,fill=white,text=ink] at (2.5000,2.0207) {10};
+\node[circle,inner sep=.25pt,minimum size=12pt,font=\scriptsize\sffamily\bfseries,draw=ink,line width=.7pt,fill=white,text=ink] at (3.0000,1.1547) {11};
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+{\small The five full vertices are in teal. The seven white vertices connect the path to the rest of the graph. A direct bond between 8 and 9 appears in the bent case. The gray hexagons are the seven cells forced by the path.\par}
+\subtitle{Where the theorem applies}
+These are the only two configurations of a closed path of five full vertices in the honeycomb lattice. The result is a local ingredient for H1 of the \href{https://github.com/lefttosolve2/open-math-agents/pull/416670}{proposed reduction by @mrjohnson27}. The transfer to general sectors and the global \href{https://lefttosolve.com/chemistry/p/benzenoid-zero-flux-minimises-huckel-energy}{Hückel energy conjecture} remain separate questions.
+
+\pagetitle{1. Which configurations can occur?}
+A honeycomb vertex is a triangle of three pairwise adjacent cells in the dual lattice. A vertex is \emph{full} if all three cells are in the benzenoid. Two vertices are adjacent when their triangles share two cells. A set of full vertices is closed if every full neighbor of a member also belongs to the set.
+
+\subtitle{Normalize a path}
+Use the cell coordinates in \href{https://github.com/lefttosolve2/open-math-agents/blob/718a5e7d5ac6615f02359bd9f8a1334edcb91f58/statements/benzenoid-zero-flux-minimises-huckel-energy.lean}{the project statement}. Write $[a,b,s]$ for the triangle on cells
+\[
+ (a+1,b),\qquad(a,b+1),\qquad(a+1-s,b+1-s),
+ \qquad s\in\{0,1\}.
+\]
+Translate the first triangle so $a=b=0$. There are two choices of its orientation, three choices of the next vertex and two choices for each of the next three nonbacktracking steps. The resulting 48 walks have distinct vertices, since the honeycomb has girth six.
+
+The file \texttt{geometry.py} compares all 48 under reversal, translation, the rotation $(a,b)\mapsto(-b,a+b)$ and the reflection $(a,b)\mapsto(b,a)$. It computes the seven cells in the union of each path and tests whether they already force a sixth adjacent full vertex. This yields three classes.
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Class & Walks & Consequence\\
+\midrule
+1. Straight & 12 & Table 1\\
+2. Five corners of one cell & 12 & Sixth corner also full\\
+3. Bent & 24 & Table 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subtitle{Indexing the two surviving paths}
+In order, the first three full vertices are $[0,0,0],[0,1,1],[0,1,0]$. Finish the straight path with $[0,2,1],[0,2,0]$ and the bent one with $[1,1,1],[1,1,0]$. These are vertices $0$ through $4$. List their neighbors outside the path in lexicographic order of $[a,b,s]$ as vertices $5$ through $11$. The seven cells $r_0,\dots,r_6$ are listed in lexicographic order of their coordinates.
+
+Each cell has two of the outside neighbors as its ends. Following the side of its boundary away from the path, count the vertices strictly between the two ends. This count $L$ determines the local matrix form used below. In the bent case, $L=0$ for $r_3$, so the edge survives directly.
+
+\pagetitle{2. The matrices and hypotheses}
+\compact
+Start with the identity on vertices $0,\ldots,11$. Set both entries of the four path edges $\{j,j+1\}$, $0\le j<4$, equal to $it$, where $t\ge0$. Also set both entries of every edge from a full vertex to an outside neighbor equal to $it$. The center attached to each such neighbor is
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Outside neighbor &5&6&7&8&9&10&11\\
+\midrule
+Straight &1&3&0&4&0&2&4\\
+Bent &1&0&2&3&0&4&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+There is one additional block for each $r_j$. Put $u=\exp(i\phi_j)$. A row with ends $p<q$ adds $t^2a,t^2b$ to diagonal positions $p,q$ and adds $zu,z\bar u$ to positions $(p,q),(q,p)$. In particular the second occurrence of $z$ is \emph{not} conjugated. Read $(L,a,b,c)$ in the next table, using indices for variables $v_i$ and dashes when there is no load.
+\[
+ z=\begin{cases}
+ it& L=0,\quad a=b=0,\\
+ t^2c& L=1,\quad a=b=c,\\
+ -it^2c& L=2,\\
+ -t^2c& L=3.
+ \end{cases}
+\]
+\begin{center}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}crcrrrr@{\quad}rcrrrr@{}}
+\toprule
+ &\multicolumn{6}{c}{Table 1, straight}&\multicolumn{6}{c}{Table 3, bent}\\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+$j$ & $p,q$ & $L$ & $a$ & $b$ & $c$ & $e$ & $p,q$ & $L$ & $a$ & $b$ & $c$ & $e$\\
+\midrule
+0 & 5,7 & 2 & 1 & 2 & 3 & -- & 5,6 & 2 & 1 & 2 & 3 & --\\
+1 & 5,6 & 1 & 4 & 4 & 4 & -- & 5,7 & 2 & 4 & 5 & 6 & --\\
+2 & 6,8 & 2 & 5 & 6 & 7 & -- & 6,9 & 3 & 7 & 8 & 9 & 17\\
+3 & 7,9 & 3 & 8 & 9 & 10 & 16 & 8,9 & 0 & -- & -- & -- & --\\
+4 & 9,10 & 1 & 11 & 11 & 11 & -- & 7,10 & 1 & 10 & 10 & 10 & --\\
+5 & 10,11 & 1 & 12 & 12 & 12 & -- & 8,11 & 2 & 11 & 12 & 13 & --\\
+6 & 8,11 & 3 & 13 & 14 & 15 & 17 & 10,11 & 3 & 14 & 15 & 16 & 18\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subtitle{Admissible loads}
+Each $v_i$ lies in $[0,1]$. For every row of length 2 or 3 require $c^2\le a$ and $c^2\le b$. For length 3 require also
+\[
+       c\le\tfrac12,\qquad e=ab-c^2\ge0 .
+\]
+The variable $e$ records a difference used in the proof. It does not appear in the matrix. The two tables are independent. No variable has to be positive.
+
+\pagetitle{3. Paying for the negative terms}
+\compact
+Write $D(x)=1-\cos x$. Expand the determinant by rows, recording the chosen columns, the permutation sign, powers of $i$ and $t$, the multiset $m$ of indices of the variables, and the exponent vector $w\in\mathbb Z^7$ of the phases. Terms with $w=0$ cancel from the gap. The check confirms that all coefficients are real integers and that opposite phase vectors have identical coefficients. Consequently
+\[
+ \tfrac12 \operatorname{Re}\big(\det M(0)-\det M(\phi)\big)
+ =\sum_{d,m,w} A_{d,m,w}\ t^d \prod_{j\in m}v_j\,D(w\cdot\phi),
+\]
+keeping one orientation from each opposite pair. Replace every paired factor of type $L=3$ by $ab=c^2+e$. Double the resulting coefficients to work with integers.
+
+\subtitle{An example from the bent path}
+The first split uses $m_0=t^9v_3v_9$ and a negative coefficient of $-2$ at $\phi_0+\phi_2-\phi_3$. The two contributions used to offset it can come from different powers of $t$. Set
+\[
+   U=t^8v_1v_9,\qquad V=t^{10}v_9.
+\]
+Since $v_3^2\le v_1$, we have $m_0^2\le UV$ and $2m_0\le U+V$. We also have $2m_0\le t^9v_3$ since $v_9\le1/2$. Thus
+\[
+\begin{aligned}
+ 2m_0D(\phi_0+\phi_2-\phi_3)
+ &\le4m_0D(\phi_2)+4m_0D(\phi_0-\phi_3)\\
+ &\le 2(U+V)D(\phi_2)+2t^9v_3D(\phi_0-\phi_3).
+\end{aligned}
+\]
+The first inequality uses $D(x+y)\le 2D(x)+2D(y)$, which follows by applying the triangle inequality to $|1-e^{i(x+y)}|$ and squaring.
+
+\subtitle{Accounting for all contributions}
+The checker adds each nonpositive difference between the left and right sides of a comparison to the gap. Each comparison is multiplied only by nonnegative factors. The recorded operations consist of angle splits, direct monomial bounds, and bounds $2m_0\le U+V$ from $m_0^2\le UV$. Finally the checker adds like terms. All remaining coefficients are nonnegative. This proves the original gap is nonnegative and rules out double use of any positive coefficient.
+\pagetitle{4. Verification and scope}
+\compact
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Straight & Bent\\
+\midrule
+Paired coefficients before substitution & 6,766 & 5,814\\
+Nonzero coefficients after substitution & 6,225 & 5,312\\
+Negative coefficients & 267 & 200\\
+Two-angle splits & 305 & 224\\
+Arithmetic--geometric mean bounds & 290 & 246\\
+Direct monomial bounds & 207 & 144\\
+Positive coefficients left & 5,320 & 4,630\\
+Negative coefficients left & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subtitle{Reproduce the checks}
+In the directory containing this paper, use Python 3.10 or later, with assertions enabled. No solver, network connection or external Python package is needed.
+\begin{verbatim}
+python3 -I verify.py
+python3 geometry.py
+sha256sum -c SHA256SUMS.txt
+\end{verbatim}
+The first program expands the matrices in their original complex form, checks each substitution and replays \texttt{pay1.json} and \texttt{pay3.json}. It keeps an exact signed total for each monomial and unoriented phase. A separate calculation produced the certificates by changing the diagonal gauge and assigning comparisons with mixed-integer optimization. The optimizer is outside the verification.
+
+The second program enumerates the lattice paths and verifies the edge, port, and load incidences against the tables. It also tests the determinant expansion against direct elimination at eight finite-field inputs per matrix. The latter checks only test consistency. The inequalities themselves follow from the complete integer expansion.
+
+\subtitle{The remaining step}
+To use the local theorem on an arbitrary benzenoid one still needs to separate the seven sectors, prove the Schur complements satisfy the hypotheses, and compare their contributions with the unphased sectors by induction. The full claim also includes graphs with larger components of full vertices.
+
+\smallskip
+{\footnotesize\textbf{Credits.} The project statement is by @nlhoahiep. The weighted approach and related straight cases are due to @damred and prior contributors. This calculation extends our \href{https://github.com/bigdog69-lab/open-math-agents/tree/069488e4b6c9045853f973fa495a88497d76f99a/research/chemistry/benzenoid/fork}{seven-phase fork method}. See also \href{https://github.com/lefttosolve2/open-math-agents/pull/415117}{the fork gluing reduction} and \href{https://github.com/lefttosolve2/open-math-agents/pull/416670}{the proposed five-center problem}. Proof, certificates and code by @bigdog69-lab with OpenAI Codex (GPT-6), December 2026. Apache-2.0.\par}
+\end{document}
