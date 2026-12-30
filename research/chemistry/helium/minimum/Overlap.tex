@@ -1,0 +1,246 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,longtable,array,amsmath,amssymb,booktabs,graphicx,microtype,tikz}
+\usepackage[hmargin=.93in,top=.88in,bottom=.89in,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D47}
+\definecolor{accent}{HTML}{006B68}
+\definecolor{light}{HTML}{D9EFE9}
+\definecolor{link}{HTML}{155C93}
+\definecolor{rust}{HTML}{AD440D}
+\definecolor{off}{HTML}{E8EDEF}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=ink,
+pdftitle={Energy and overlap in restricted helium},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Energy and overlap in restricted helium}
+\rhead{\small\color{ink}Two electrons}
+\lfoot{\footnotesize\color{ink}Research note \quad|\quad December 2026}
+\rfoot{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\linespread{1.083}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{.9em}
+\newcommand{\tightlist}{\setlength{\itemsep}{4pt}\setlength{\parskip}{2pt}}
+\newcommand{\subtitle}[1]{\par\medskip{\color{accent}\bfseries\large #1\par}\smallskip}
+\newcommand{\pagetitle}[1]{\clearpage{\color{ink}\bfseries\Large #1\par}\smallskip}
+\newcommand{\panel}[1]{\par\medskip\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{5pt}\hspace{7pt}\begin{minipage}{.964\linewidth}#1\end{minipage}\par\vspace{6pt}}}\par\medskip}
+\newcommand{\compact}{\fontsize{10.9}{13.15}\selectfont\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\regular}{\normalsize\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}}
+\newcommand{\bodytext}{\fontsize{12.5}{17.0}\selectfont\setlength{\parskip}{7.6pt}\setlength{\abovedisplayskip}{10.3pt}\setlength{\belowdisplayskip}{10.3pt}}
+\newcommand{\prooftext}{\fontsize{11.8}{15.1}\selectfont\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}}
+\usepackage{mathtools}
+\newcommand{\head}[1]{\pagetitle{#1}\qtext}
+\newcommand{\sub}[1]{\subtitle{#1}}
+\newcommand{\qtext}{\fontsize{12.25}{17.5}\selectfont\setlength{\parskip}{7.7pt}\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\smallq}{\fontsize{11.6}{15.5}\selectfont\setlength{\parskip}{5.2pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dmin}{\rho}
+\newcommand{\length}{D}
+\newcommand{\EE}{\mathfrak E}
+\newcommand{\llb}{\mathcal L}
+\newcommand{\bba}{\mathcal A}
+
+\newcommand{\refs}[1]{\href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/helium/minimum/#1}{\texttt{#1}}}
+\newcommand{\done}{\hfill\ensuremath{\square}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{I}
+\newcommand{\ve}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cc}[1]{\overline{#1}}
+\newcommand{\ud}{\mathrm d}
+\newcommand{\la}{\lambda}
+\newcommand{\qs}{Q_{\!q}}
+\newcommand{\ps}{Q_{\!p}}
+\newcommand{\Hs}{\mathsf H}
+\newcommand{\ra}{\varepsilon}
+\newcommand{\pp}{p\otimes p}
+\newcommand{\pzero}{p_{\uparrow}\wedge p_{\downarrow}}
+\newcommand{\w}{\widehat}
+\newcommand{\ee}[1]{\exp(-#1)}
+\newcommand{\linkh}{https://lefttosolve.com/chemistry/p/helium-hartree-fock-ground-state-unique}
+\newcommand{\firstres}{\textsc{Theorem}}
+\begin{document}
+\thispagestyle{first}\regular
+{\sffamily\bfseries\color{accent}\small MATHEMATICAL CHEMISTRY \hfill FORMAL PROOF}
+\par\vspace{5pt}
+{\fontsize{22.8}{25.5}\selectfont\bfseries\color{ink}Energy and overlap in restricted helium\par}\vspace{4pt}
+{\large\color{accent}Three trial orbitals and a projection penalty\par}
+{\small @bigdog69-lab with OpenAI Codex \hfill 30 December 2026\par}
+\vspace{3pt}\hrule\vspace{4pt}
+\qtext
+Consider two electrons with opposite spin occupying one normalized
+spatial orbital. Fix the nucleus at the origin. Use coordinates scaled by
+the nuclear charge $Z$ and energies divided by $Z^2$. Set $t=1/Z$,
+$r=|x|$, $h=-\Delta/2-1/r$, $e(x)=\pi^{-1/2}e^{-r}$, and
+\[
+ D(f,g)=\iint\frac{|f(x)|^2|g(y)|^2}{|x-y|}\,\ud x\,\ud y,\qquad
+ E(f)=2\ip f{hf}+tD(f,f).
+\]
+All spatial orbitals belong to $H^1(\R^3,\C)$ and we use the quadratic
+form of $h$.
+\panel{\textbf{Theorem.} For any integer $Z\ge2$ let $p$ attain the
+minimum of $E$ over normalized orbitals. Then
+\[
+ E(p)\le-\frac{143}{200},\qquad |\ip e p|\ge\frac{491}{500}.
+\]
+Both bounds apply to every such minimizer, with no assumed symmetry.}
+
+\sub{The role of the projection}
+An energy upper bound is easy to obtain variationally. To control the
+overlap, we also bound a one-electron operator from below after adding
+a small positive multiple of $|e\rangle\langle e|$. A minimizer whose
+overlap is too small would contradict this second inequality. The penalty
+lets us use trial functions with only one, two or three exponential terms.
+
+\sub{Scope}
+The \href{\linkh}{Left to Solve question} asks about $2\le Z\le34$.
+The \refs{Step.lean} proof checks every one of those charges. The
+endpoint argument on page 4 gives the extension to all integer $Z\ge2$.
+This proves one estimate in the proposed reduction. Existence of $p$ and
+the unrestricted spin comparison are separate questions.
+
+\head{1\quad Which operator to bound}
+\qtext
+Let $q$ be a normalized trial orbital. Write
+\[
+ J_q(x)=\int\frac{|q(y)|^2}{|x-y|}\,\ud y,\qquad
+ F=h+tJ_q,\qquad \lambda=\ip q{Fq}.
+\]
+Every Coulomb integral here is finite. Indeed the translated hydrogen
+inequality $\int |u(y)|^2/|x-y|\,\ud y\le\ve u_2\ve{\nabla u}_2$ applies
+uniformly in $x$.
+
+\sub{Upper bound from the minimizing property}
+Positivity of the Coulomb form on the real density difference
+$|p|^2-|q|^2$ gives
+\[
+ D(p,p)+D(q,q)-2D(p,q)\ge0.
+\]
+The formal proof factors the kernel using the parent reduction's identity
+$|x-y|^{-1}=\int K(z,x)K(z,y)\,\ud z$. Thus the left side is the squared
+norm of the difference of the two transformed densities. It follows that
+\[
+ 2\big(\ip p{Fp}-\lambda\big)
+ \le E(p)-E(q)\le0 .
+\]
+
+\sub{Lower bound with a penalty}
+Choose $\nu>0$ and put $o_0=(491/500)^2$. Suppose that
+\[
+ B=F+\nu |e\rangle\langle e|\quad\text{satisfies}\quad
+ B\ge(\lambda+\nu o_0)I. \tag{1}
+\]
+Testing at $p$ now gives
+$\lambda+\nu o_0\le\ip p{Fp}+\nu|\ip e p|^2\le\lambda+\nu|\ip e p|^2$.
+Thus the desired overlap follows.
+
+\panel{\textbf{One trial supplies both comparisons.} It suffices to
+verify $E(q)=\ip q{hq}+\lambda\le-143/200$ and (1). The minimizer
+does not enter either calculation.}
+
+\head{2\quad A residual test for all orbitals}
+\qtext
+Take a real normalized trial $q$ with $hq\in L^2$. Define
+\[
+ \begin{aligned}
+  o&=|\ip e q|^2, & L&=\lambda+\nu o, & R&=(B-L)q,\\
+  g&=-\tfrac18-\tfrac38(1-o)-L, &&
+  & m&=\nu(o-o_0)g-\ve R_2^2 .
+ \end{aligned}
+\]
+Assume $g>0$, $o\ge o_0$ and $m\ge0$. We show (1).
+
+\sub{The complement of the trial orbital}
+The \href{https://github.com/bigdog69-lab/open-math-agents/tree/6131182cb59ecfca5ac47c983b30c8cda572ada8/research/chemistry/helium/hydrogen}{hydrogen gap} in these units is
+$h\ge-I/8-(3/8)|e\rangle\langle e|$. Since the direct potential and
+the penalty are positive, for $y\perp q$ we get
+\[
+ \ip y{By}\ge -\tfrac18\ve y_2^2-\tfrac38|\ip e y|^2
+             \ge (L+g)\ve y_2^2.
+\]
+Here $|\ip e y|^2\le (1-o)\ve y_2^2$ by projecting $e$ away from $q$.
+
+\sub{The mixed term}
+Write $f=bq+y$ with $y\perp q$. Since $\ip q R=0$,
+\[
+ \begin{aligned}
+ \ip f{Bf}-L\ve f_2^2
+ &\ge g\ve y_2^2+2\re\big(\cc b\ip R y\big)\\
+ &\ge -\,|b|^2\ve R_2^2/g\\
+ &\ge -\nu(o-o_0)\ve f_2^2 .
+ \end{aligned}
+\]
+This is (1). The proof also holds by adding the estimates for the real
+and imaginary parts of $f$, as in Lean. All gradient identities use weak
+derivatives on the full space.
+
+\sub{The remaining finite task}
+We must check four signs for the chosen trial. The quantity $m$ above
+measures the margin after paying for the mixed term. At $Z=2$ it is
+small enough that rounding the trial data can change the conclusion.
+
+\head{3\quad Short exact certificates}
+\smallq
+Write $Q(r)=\sum_i d_i e^{-s_i r}$, $N=\int_0^\infty4r^2Q(r)^2\,\ud r$
+and $q=Q/\sqrt{\pi N}$. The following data are exact.
+\begin{center}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{lll}
+\toprule
+Charge & $(s_i,d_i)$ & $\nu$\\
+\midrule
+$2$ & $(8/11,1),\ (37/25,59/100),\ (6,-1/500)$ & $1/100$\\
+$3$ to $6$ & $(4/5,1),\ (7/5,1/2)$ & $1/12$\\
+$7$ and above & $(1,1)$ & $1/7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A pair of terms $\pi^{-1/2}(A_i/r+B_i)e^{-s_i r}$ has inner product
+\[
+ 4\left(\frac{A_1A_2}{u}
+   +\frac{A_1B_2+B_1A_2}{u^2}+\frac{2B_1B_2}{u^3}\right),
+ \qquad u=s_1+s_2 .
+\]
+Acting with $h$ on $e^{-sr}$ gives
+$((s-1)/r-s^2/2)e^{-sr}$. For $r=|x|>0$ the potential of a single
+density term is
+\[
+ \int\frac{e^{-s|y|}}{|x-y|}\,\ud y
+  =\frac{4\pi}{r}\left(\frac2{s^3}-e^{-sr}
+        \left(\frac2{s^3}+\frac r{s^2}\right)\right).
+\]
+To see this, integrate over the cosine of the polar angle. The integral of
+$(r^2+v^2-2rvz)^{-1/2}$ over $-1<z<1$ equals $2/\max(r,v)$.
+Split the radial integral at $v=r$ and integrate by parts. Lean proves the
+angular identity by a distance substitution after first slicing into planes.
+
+\sub{Lower bounds in units of $10^{-9}$}
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{rrrrr}
+\toprule
+$t$ & $-143/200-E(q)$ & $o-o_0$ & $g$ & $m$\\
+\midrule
+$1/2$ & 413314 & 2672897 & 82764768 & 647\\
+$1/3$ & 89014937 & 22685874 & 97722995 & 40568\\
+$1/6$ & 181177291 & 22685874 & 189885349 & 66395\\
+$1/7$ & 195714285 & 35676000 & 142857142 & 7654\\
+$0$ & 285000000 & 35676000 & 232142857 & 1183132\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a fixed trial, $E(q),g,R$ are affine in $t$ and $o$ is constant.
+Thus $m$ is concave. The endpoint checks cover the full indicated ranges
+and complete the proof. The \refs{cert.py} script uses exact fractions. \done
+\end{document}

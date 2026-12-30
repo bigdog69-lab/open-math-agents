@@ -1,0 +1,15 @@
+Local checks on 30 December 2026 UTC
+Lean 4.33.1
+
+'MinLocalization.variational_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinLocalization.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Parent commit a6f5d7b8ae8459037dd72430c8a0cc741ec7b9c2
+file = proofs/helium-hartree-fock-ground-state-unique.R1.H2.R1.H2.lean
+type = step
+prerequisite = reductions/helium-hartree-fock-ground-state-unique.R1.H2.R1.lean
+target = OMA.R_helium_hartree_fock_ground_state_unique_R1_H2_R1.H2
+theorem = OMA.solution
+verdict = accepted
+reason = kernel accepted; axioms within propext, Classical.choice, Quot.sound
+step SHA-256 = b0f7993e313c4140616f8a03b5fc17a92f5d8e9a7f48730fd185888ccbd0b567
