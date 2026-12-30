@@ -1,4 +1,6 @@
-# Purity of half of a 32- or 34-electron state
+# Purity of fermionic reduced states
+
+**[Every cut through 100 particles](everycut/README.md)** · Quantitative stability for each of the 2,500 pairs of particle count and smaller side. No restriction on the number of orbitals. The [paper](everycut/Every-cut.pdf) combines two earlier results with new integer certificates. The complete conjecture remains open.
 
 **[Unequal cuts](unequal/README.md)** · For smaller sides 14 through 25 the bound now holds for all complementary sizes. [Lean](unequal/lean/README.md) covers smaller sides 15 through 25.
 

@@ -1,0 +1,3433 @@
+Python 3.12.14 and python-flint 0.9.0 for the second run.
+
+python3 -I allcuts.py standard
+PASS 100 2500 {'Pauli': 99, 'middle': 97, 'individual matrix': 1416, 'all complementary sizes': 720, 'individual Gram': 168}
+
+python3 allcuts.py flint
+PASS 100 2500 {'Pauli': 99, 'middle': 97, 'individual matrix': 1416, 'all complementary sizes': 720, 'individual Gram': 168}
+
+The following lines record the file hashes and all checks for each method.
+
+standard
+0792481151e682fc751bc522f05b8c00381751d63d3e52df2767c0a01a654bf4 points.json.gz
+7e81d06f0e7d92ad95867e2834ab35802a9d4251870cdf63a96e4ea6ac1db543 n100.json.gz
+e801023b712f1bf5f2cf8030abf5b5fd1a538febfce4d7db4c1cfce8e8ea2fd2 n64.json.gz
+7bb1b67f8fe8d03aeb6b8d07bdc16521ded52941346710c4543227b8a8a3c634 n76.json.gz
+202b7c988adb635cbb04fa3e1c4f32eecfb02e7cf76a552e23a57e4e8d4572dd n78.json.gz
+6651efda1f0823612765afb01040b5de48c8557d8ba558586ce771009e844bff n79.json.gz
+0aef8d27aef640d44e8788fd1adc74e4f101c6379c4da9b173c5742a74e63c04 n80.json.gz
+811d577ad70b6b478823988fc27b64533a79195ac1516f3de90fc9aff65fd45a n81.json.gz
+f52df8b533339956e0f44016550c2bec340a68ff3f44882eca7c1ec478f6b491 n82.json.gz
+60f8ec5ebba8c19a8346b12283172e476255d27d9e0a311da9415565f453194d n83.json.gz
+5e4c2975402d9286e84e7841a1b47d8b447f57c67f8856eecd866cc1607c0d88 n84.json.gz
+10dd00bf7d00b8275f7acd3bda41edbd0493b9f34c4dbcba332d005a1ece8b1b n85.json.gz
+6b52b71135b8ac31a756c9f774a3f812e974aa7a13e2e2e613ddd6e8a40223a1 n86.json.gz
+7d1d79a2f1e94126128f6f3f427b36ff981748093a668f7fd3d9882d9eeb1286 n87.json.gz
+fa9da76686ef2f9347da6b514cde5ff8e2afbd34033f36526148edd4a68bd090 n88.json.gz
+43fca332586e3296916b43864e80faafb9a1542aa99545a0a34b13d7e5721a0c n89.json.gz
+b3dca065fb79e9982580a3e840db92cb03982fb3ad3eb121bc9a5694aac6547a n90.json.gz
+99841d9367e01f6dd09aade6d2453c7e88678c3d088118df0c19907d480b3f03 n91.json.gz
+3cceb53118ce5e0ffcd18dfb4077f59b61f72494a270c57c6258aac9a00fc296 n92.json.gz
+4768f98318c4c23d2479e6e2d9b73756ebaf70f43747fdae44de06e33e479b41 n93.json.gz
+22894af346c62c1e11a1747ea8dc7fad14a641fe435794051c6b9c75c0d89b41 n94.json.gz
+b80f904f61e86102316e6c65346e46b08de204bc08b11a2313930f410cb81481 n95.json.gz
+ed2dc7d9fc6255cd0eb044ee0c25f4fb5ede23b14acf6eed221b9a5b1be60080 n96.json.gz
+37b62b9f3649e152ee23835f4f5b2ea41d2b734092663a631593898d51962308 n97.json.gz
+8a41e474df42be0d1e17d59d77fce4d42ad52a01feb0a39f98e75cd9097f7cc7 n98.json.gz
+a4d93fa19b1eb81eaf7e274742451ef83c96f93a0d6219c4a91929c68286897e n99.json.gz
+COVERED 2 1 cuts
+COVERED 3 1 cuts
+COVERED 4 2 cuts
+COVERED 5 2 cuts
+PASS 2 4 only degree 0 tested 1 positive 7
+COVERED 6 3 cuts
+PASS 2 5 only degree 0 tested 1 positive 7
+COVERED 7 3 cuts
+PASS 2 6 only degree 0 tested 1 positive 7
+PASS 3 5 only degree 0 tested 1 positive 13
+COVERED 8 4 cuts
+PASS 2 7 only degree 0 tested 1 positive 7
+PASS 3 6 only degree 0 tested 1 positive 13
+COVERED 9 4 cuts
+PASS 2 8 only degree 0 tested 1 positive 7
+PASS 3 7 only degree 0 tested 1 positive 13
+PASS 4 6 only degree 0 tested 1 positive 21
+COVERED 10 5 cuts
+PASS 2 9 only degree 0 tested 1 positive 7
+PASS 3 8 only degree 0 tested 1 positive 13
+PASS 4 7 only degree 0 tested 1 positive 21
+COVERED 11 5 cuts
+PASS 2 10 only degree 0 tested 1 positive 7
+PASS 3 9 only degree 0 tested 1 positive 13
+PASS 4 8 only degree 0 tested 1 positive 21
+PASS 5 7 only degree 0 tested 1 positive 31
+COVERED 12 6 cuts
+PASS 2 11 only degree 0 tested 1 positive 7
+PASS 3 10 only degree 0 tested 1 positive 13
+PASS 4 9 only degree 0 tested 1 positive 21
+PASS 5 8 only degree 0 tested 1 positive 31
+COVERED 13 6 cuts
+PASS 2 12 only degree 0 tested 1 positive 7
+PASS 3 11 only degree 0 tested 1 positive 13
+PASS 4 10 only degree 0 tested 1 positive 21
+PASS 5 9 only degree 0 tested 1 positive 31
+PASS 6 8 only degree 0 tested 1 positive 43
+COVERED 14 7 cuts
+PASS 2 13 only degree 0 tested 1 positive 7
+PASS 3 12 only degree 0 tested 1 positive 13
+PASS 4 11 only degree 0 tested 1 positive 21
+PASS 5 10 only degree 0 tested 1 positive 31
+PASS 6 9 only degree 0 tested 1 positive 43
+COVERED 15 7 cuts
+PASS 2 14 only degree 0 tested 1 positive 7
+PASS 3 13 only degree 0 tested 1 positive 13
+PASS 4 12 only degree 0 tested 1 positive 21
+PASS 5 11 only degree 0 tested 1 positive 31
+PASS 6 10 only degree 0 tested 1 positive 43
+PASS 7 9 only degree 0 tested 1 positive 57
+COVERED 16 8 cuts
+PASS 2 15 only degree 0 tested 1 positive 7
+PASS 3 14 only degree 0 tested 1 positive 13
+PASS 4 13 only degree 0 tested 1 positive 21
+PASS 5 12 only degree 0 tested 1 positive 31
+PASS 6 11 only degree 0 tested 1 positive 43
+PASS 7 10 only degree 0 tested 1 positive 57
+COVERED 17 8 cuts
+PASS 2 16 only degree 0 tested 1 positive 7
+PASS 3 15 only degree 0 tested 1 positive 13
+PASS 4 14 only degree 0 tested 1 positive 21
+PASS 5 13 only degree 0 tested 1 positive 31
+PASS 6 12 only degree 0 tested 1 positive 43
+PASS 7 11 only degree 0 tested 1 positive 57
+PASS 8 10 only degree 0 tested 1 positive 73
+COVERED 18 9 cuts
+PASS 2 17 only degree 0 tested 1 positive 7
+PASS 3 16 only degree 0 tested 1 positive 13
+PASS 4 15 only degree 0 tested 1 positive 21
+PASS 5 14 only degree 0 tested 1 positive 31
+PASS 6 13 only degree 0 tested 1 positive 43
+PASS 7 12 only degree 0 tested 1 positive 57
+PASS 8 11 only degree 0 tested 1 positive 73
+COVERED 19 9 cuts
+PASS 2 18 only degree 0 tested 1 positive 7
+PASS 3 17 only degree 0 tested 1 positive 13
+PASS 4 16 only degree 0 tested 1 positive 21
+PASS 5 15 only degree 0 tested 1 positive 31
+PASS 6 14 only degree 0 tested 1 positive 43
+PASS 7 13 only degree 0 tested 1 positive 57
+PASS 8 12 only degree 0 tested 1 positive 73
+PASS 9 11 only degree 0 tested 1 positive 91
+COVERED 20 10 cuts
+PASS 2 19 only degree 0 tested 1 positive 7
+PASS 3 18 only degree 0 tested 1 positive 13
+PASS 4 17 only degree 0 tested 1 positive 21
+PASS 5 16 only degree 0 tested 1 positive 31
+PASS 6 15 only degree 0 tested 1 positive 43
+PASS 7 14 only degree 0 tested 1 positive 57
+PASS 8 13 only degree 0 tested 1 positive 73
+PASS 9 12 only degree 0 tested 1 positive 91
+COVERED 21 10 cuts
+PASS 2 20 only degree 0 tested 1 positive 7
+PASS 3 19 only degree 0 tested 1 positive 13
+PASS 4 18 only degree 0 tested 1 positive 21
+PASS 5 17 only degree 0 tested 1 positive 31
+PASS 6 16 only degree 0 tested 1 positive 43
+PASS 7 15 only degree 0 tested 1 positive 57
+PASS 8 14 only degree 0 tested 1 positive 73
+PASS 9 13 only degree 0 tested 1 positive 91
+PASS 10 12 only degree 0 tested 1 positive 111
+COVERED 22 11 cuts
+PASS 2 21 only degree 0 tested 1 positive 7
+PASS 3 20 only degree 0 tested 1 positive 13
+PASS 4 19 only degree 0 tested 1 positive 21
+PASS 5 18 only degree 0 tested 1 positive 31
+PASS 6 17 only degree 0 tested 1 positive 43
+PASS 7 16 only degree 0 tested 1 positive 57
+PASS 8 15 only degree 0 tested 1 positive 73
+PASS 9 14 only degree 0 tested 1 positive 91
+PASS 10 13 only degree 0 tested 1 positive 111
+COVERED 23 11 cuts
+PASS 2 22 only degree 0 tested 1 positive 7
+PASS 3 21 only degree 0 tested 1 positive 13
+PASS 4 20 only degree 0 tested 1 positive 21
+PASS 5 19 only degree 0 tested 1 positive 31
+PASS 6 18 only degree 0 tested 1 positive 43
+PASS 7 17 only degree 0 tested 1 positive 57
+PASS 8 16 only degree 0 tested 1 positive 73
+PASS 9 15 only degree 0 tested 1 positive 91
+PASS 10 14 only degree 0 tested 1 positive 111
+PASS 11 13 only degree 0 tested 1 positive 133
+COVERED 24 12 cuts
+PASS 2 23 only degree 0 tested 1 positive 7
+PASS 3 22 only degree 0 tested 1 positive 13
+PASS 4 21 only degree 0 tested 1 positive 21
+PASS 5 20 only degree 0 tested 1 positive 31
+PASS 6 19 only degree 0 tested 1 positive 43
+PASS 7 18 only degree 0 tested 1 positive 57
+PASS 8 17 only degree 0 tested 1 positive 73
+PASS 9 16 only degree 0 tested 1 positive 91
+PASS 10 15 only degree 0 tested 1 positive 111
+PASS 11 14 only degree 0 tested 1 positive 133
+COVERED 25 12 cuts
+PASS 2 24 only degree 0 tested 1 positive 7
+PASS 3 23 only degree 0 tested 1 positive 13
+PASS 4 22 only degree 0 tested 1 positive 21
+PASS 5 21 only degree 0 tested 1 positive 31
+PASS 6 20 only degree 0 tested 1 positive 43
+PASS 7 19 only degree 0 tested 1 positive 57
+PASS 8 18 only degree 0 tested 1 positive 73
+PASS 9 17 only degree 0 tested 1 positive 91
+PASS 10 16 only degree 0 tested 1 positive 111
+PASS 11 15 only degree 0 tested 1 positive 133
+PASS 12 14 only degree 0 tested 1 positive 157
+COVERED 26 13 cuts
+PASS 2 25 only degree 0 tested 1 positive 7
+PASS 3 24 only degree 0 tested 1 positive 13
+PASS 4 23 only degree 0 tested 1 positive 21
+PASS 5 22 only degree 0 tested 1 positive 31
+PASS 6 21 only degree 0 tested 1 positive 43
+PASS 7 20 only degree 0 tested 1 positive 57
+PASS 8 19 only degree 0 tested 1 positive 73
+PASS 9 18 only degree 0 tested 1 positive 91
+PASS 10 17 only degree 0 tested 1 positive 111
+PASS 11 16 only degree 0 tested 1 positive 133
+PASS 12 15 only degree 0 tested 1 positive 157
+COVERED 27 13 cuts
+PASS 2 26 only degree 0 tested 1 positive 7
+PASS 3 25 only degree 0 tested 1 positive 13
+PASS 4 24 only degree 0 tested 1 positive 21
+PASS 5 23 only degree 0 tested 1 positive 31
+PASS 6 22 only degree 0 tested 1 positive 43
+PASS 7 21 only degree 0 tested 1 positive 57
+PASS 8 20 only degree 0 tested 1 positive 73
+PASS 9 19 only degree 0 tested 1 positive 91
+PASS 10 18 only degree 0 tested 1 positive 111
+PASS 11 17 only degree 0 tested 1 positive 133
+PASS 12 16 only degree 0 tested 1 positive 157
+PASS 13 15 only degree 0 tested 1 positive 183
+COVERED 28 14 cuts
+PASS 2 27 only degree 0 tested 1 positive 7
+PASS 3 26 only degree 0 tested 1 positive 13
+PASS 4 25 only degree 0 tested 1 positive 21
+PASS 5 24 only degree 0 tested 1 positive 31
+PASS 6 23 only degree 0 tested 1 positive 43
+PASS 7 22 only degree 0 tested 1 positive 57
+PASS 8 21 only degree 0 tested 1 positive 73
+PASS 9 20 only degree 0 tested 1 positive 91
+PASS 10 19 only degree 0 tested 1 positive 111
+PASS 11 18 only degree 0 tested 1 positive 133
+PASS 12 17 only degree 0 tested 1 positive 157
+PASS 13 16 only degree 0 tested 1 positive 183
+COVERED 29 14 cuts
+PASS 2 28 only degree 0 tested 1 positive 7
+PASS 3 27 only degree 0 tested 1 positive 13
+PASS 4 26 only degree 0 tested 1 positive 21
+PASS 5 25 only degree 0 tested 1 positive 31
+PASS 6 24 only degree 0 tested 1 positive 43
+PASS 7 23 only degree 0 tested 1 positive 57
+PASS 8 22 only degree 0 tested 1 positive 73
+PASS 9 21 only degree 0 tested 1 positive 91
+PASS 10 20 only degree 0 tested 1 positive 111
+PASS 11 19 only degree 0 tested 1 positive 133
+PASS 12 18 only degree 0 tested 1 positive 157
+PASS 13 17 only degree 0 tested 1 positive 183
+COVERED 30 15 cuts
+PASS 2 29 only degree 0 tested 1 positive 7
+PASS 3 28 only degree 0 tested 1 positive 13
+PASS 4 27 only degree 0 tested 1 positive 21
+PASS 5 26 only degree 0 tested 1 positive 31
+PASS 6 25 only degree 0 tested 1 positive 43
+PASS 7 24 only degree 0 tested 1 positive 57
+PASS 8 23 only degree 0 tested 1 positive 73
+PASS 9 22 only degree 0 tested 1 positive 91
+PASS 10 21 only degree 0 tested 1 positive 111
+PASS 11 20 only degree 0 tested 1 positive 133
+PASS 12 19 only degree 0 tested 1 positive 157
+PASS 13 18 only degree 0 tested 1 positive 183
+COVERED 31 15 cuts
+PASS 2 30 only degree 0 tested 1 positive 7
+PASS 3 29 only degree 0 tested 1 positive 13
+PASS 4 28 only degree 0 tested 1 positive 21
+PASS 5 27 only degree 0 tested 1 positive 31
+PASS 6 26 only degree 0 tested 1 positive 43
+PASS 7 25 only degree 0 tested 1 positive 57
+PASS 8 24 only degree 0 tested 1 positive 73
+PASS 9 23 only degree 0 tested 1 positive 91
+PASS 10 22 only degree 0 tested 1 positive 111
+PASS 11 21 only degree 0 tested 1 positive 133
+PASS 12 20 only degree 0 tested 1 positive 157
+PASS 13 19 only degree 0 tested 1 positive 183
+COVERED 32 16 cuts
+PASS 2 31 only degree 0 tested 1 positive 7
+PASS 3 30 only degree 0 tested 1 positive 13
+PASS 4 29 only degree 0 tested 1 positive 21
+PASS 5 28 only degree 0 tested 1 positive 31
+PASS 6 27 only degree 0 tested 1 positive 43
+PASS 7 26 only degree 0 tested 1 positive 57
+PASS 8 25 only degree 0 tested 1 positive 73
+PASS 9 24 only degree 0 tested 1 positive 91
+PASS 10 23 only degree 0 tested 1 positive 111
+PASS 11 22 only degree 0 tested 1 positive 133
+PASS 12 21 only degree 0 tested 1 positive 157
+PASS 13 20 only degree 0 tested 1 positive 183
+COVERED 33 16 cuts
+PASS 2 32 only degree 0 tested 1 positive 7
+PASS 3 31 only degree 0 tested 1 positive 13
+PASS 4 30 only degree 0 tested 1 positive 21
+PASS 5 29 only degree 0 tested 1 positive 31
+PASS 6 28 only degree 0 tested 1 positive 43
+PASS 7 27 only degree 0 tested 1 positive 57
+PASS 8 26 only degree 0 tested 1 positive 73
+PASS 9 25 only degree 0 tested 1 positive 91
+PASS 10 24 only degree 0 tested 1 positive 111
+PASS 11 23 only degree 0 tested 1 positive 133
+PASS 12 22 only degree 0 tested 1 positive 157
+PASS 13 21 only degree 0 tested 1 positive 183
+COVERED 34 17 cuts
+PASS 2 33 only degree 0 tested 1 positive 7
+PASS 3 32 only degree 0 tested 1 positive 13
+PASS 4 31 only degree 0 tested 1 positive 21
+PASS 5 30 only degree 0 tested 1 positive 31
+PASS 6 29 only degree 0 tested 1 positive 43
+PASS 7 28 only degree 0 tested 1 positive 57
+PASS 8 27 only degree 0 tested 1 positive 73
+PASS 9 26 only degree 0 tested 1 positive 91
+PASS 10 25 only degree 0 tested 1 positive 111
+PASS 11 24 only degree 0 tested 1 positive 133
+PASS 12 23 only degree 0 tested 1 positive 157
+PASS 13 22 only degree 0 tested 1 positive 183
+COVERED 35 17 cuts
+PASS 2 34 only degree 0 tested 1 positive 7
+PASS 3 33 only degree 0 tested 1 positive 13
+PASS 4 32 only degree 0 tested 1 positive 21
+PASS 5 31 only degree 0 tested 1 positive 31
+PASS 6 30 only degree 0 tested 1 positive 43
+PASS 7 29 only degree 0 tested 1 positive 57
+PASS 8 28 only degree 0 tested 1 positive 73
+PASS 9 27 only degree 0 tested 1 positive 91
+PASS 10 26 only degree 0 tested 1 positive 111
+PASS 11 25 only degree 0 tested 1 positive 133
+PASS 12 24 only degree 0 tested 1 positive 157
+PASS 13 23 only degree 0 tested 1 positive 183
+COVERED 36 18 cuts
+PASS 2 35 only degree 0 tested 1 positive 7
+PASS 3 34 only degree 0 tested 1 positive 13
+PASS 4 33 only degree 0 tested 1 positive 21
+PASS 5 32 only degree 0 tested 1 positive 31
+PASS 6 31 only degree 0 tested 1 positive 43
+PASS 7 30 only degree 0 tested 1 positive 57
+PASS 8 29 only degree 0 tested 1 positive 73
+PASS 9 28 only degree 0 tested 1 positive 91
+PASS 10 27 only degree 0 tested 1 positive 111
+PASS 11 26 only degree 0 tested 1 positive 133
+PASS 12 25 only degree 0 tested 1 positive 157
+PASS 13 24 only degree 0 tested 1 positive 183
+COVERED 37 18 cuts
+PASS 2 36 only degree 0 tested 1 positive 7
+PASS 3 35 only degree 0 tested 1 positive 13
+PASS 4 34 only degree 0 tested 1 positive 21
+PASS 5 33 only degree 0 tested 1 positive 31
+PASS 6 32 only degree 0 tested 1 positive 43
+PASS 7 31 only degree 0 tested 1 positive 57
+PASS 8 30 only degree 0 tested 1 positive 73
+PASS 9 29 only degree 0 tested 1 positive 91
+PASS 10 28 only degree 0 tested 1 positive 111
+PASS 11 27 only degree 0 tested 1 positive 133
+PASS 12 26 only degree 0 tested 1 positive 157
+PASS 13 25 only degree 0 tested 1 positive 183
+COVERED 38 19 cuts
+PASS 2 37 only degree 0 tested 1 positive 7
+PASS 3 36 only degree 0 tested 1 positive 13
+PASS 4 35 only degree 0 tested 1 positive 21
+PASS 5 34 only degree 0 tested 1 positive 31
+PASS 6 33 only degree 0 tested 1 positive 43
+PASS 7 32 only degree 0 tested 1 positive 57
+PASS 8 31 only degree 0 tested 1 positive 73
+PASS 9 30 only degree 0 tested 1 positive 91
+PASS 10 29 only degree 0 tested 1 positive 111
+PASS 11 28 only degree 0 tested 1 positive 133
+PASS 12 27 only degree 0 tested 1 positive 157
+PASS 13 26 only degree 0 tested 1 positive 183
+COVERED 39 19 cuts
+PASS 2 38 only degree 0 tested 1 positive 7
+PASS 3 37 only degree 0 tested 1 positive 13
+PASS 4 36 only degree 0 tested 1 positive 21
+PASS 5 35 only degree 0 tested 1 positive 31
+PASS 6 34 only degree 0 tested 1 positive 43
+PASS 7 33 only degree 0 tested 1 positive 57
+PASS 8 32 only degree 0 tested 1 positive 73
+PASS 9 31 only degree 0 tested 1 positive 91
+PASS 10 30 only degree 0 tested 1 positive 111
+PASS 11 29 only degree 0 tested 1 positive 133
+PASS 12 28 only degree 0 tested 1 positive 157
+PASS 13 27 only degree 0 tested 1 positive 183
+COVERED 40 20 cuts
+PASS 2 39 only degree 0 tested 1 positive 7
+PASS 3 38 only degree 0 tested 1 positive 13
+PASS 4 37 only degree 0 tested 1 positive 21
+PASS 5 36 only degree 0 tested 1 positive 31
+PASS 6 35 only degree 0 tested 1 positive 43
+PASS 7 34 only degree 0 tested 1 positive 57
+PASS 8 33 only degree 0 tested 1 positive 73
+PASS 9 32 only degree 0 tested 1 positive 91
+PASS 10 31 only degree 0 tested 1 positive 111
+PASS 11 30 only degree 0 tested 1 positive 133
+PASS 12 29 only degree 0 tested 1 positive 157
+PASS 13 28 only degree 0 tested 1 positive 183
+COVERED 41 20 cuts
+PASS 2 40 only degree 0 tested 1 positive 7
+PASS 3 39 only degree 0 tested 1 positive 13
+PASS 4 38 only degree 0 tested 1 positive 21
+PASS 5 37 only degree 0 tested 1 positive 31
+PASS 6 36 only degree 0 tested 1 positive 43
+PASS 7 35 only degree 0 tested 1 positive 57
+PASS 8 34 only degree 0 tested 1 positive 73
+PASS 9 33 only degree 0 tested 1 positive 91
+PASS 10 32 only degree 0 tested 1 positive 111
+PASS 11 31 only degree 0 tested 1 positive 133
+PASS 12 30 only degree 0 tested 1 positive 157
+PASS 13 29 only degree 0 tested 1 positive 183
+COVERED 42 21 cuts
+PASS 2 41 only degree 0 tested 1 positive 7
+PASS 3 40 only degree 0 tested 1 positive 13
+PASS 4 39 only degree 0 tested 1 positive 21
+PASS 5 38 only degree 0 tested 1 positive 31
+PASS 6 37 only degree 0 tested 1 positive 43
+PASS 7 36 only degree 0 tested 1 positive 57
+PASS 8 35 only degree 0 tested 1 positive 73
+PASS 9 34 only degree 0 tested 1 positive 91
+PASS 10 33 only degree 0 tested 1 positive 111
+PASS 11 32 only degree 0 tested 1 positive 133
+PASS 12 31 only degree 0 tested 1 positive 157
+PASS 13 30 only degree 0 tested 1 positive 183
+COVERED 43 21 cuts
+PASS 2 42 only degree 0 tested 1 positive 7
+PASS 3 41 only degree 0 tested 1 positive 13
+PASS 4 40 only degree 0 tested 1 positive 21
+PASS 5 39 only degree 0 tested 1 positive 31
+PASS 6 38 only degree 0 tested 1 positive 43
+PASS 7 37 only degree 0 tested 1 positive 57
+PASS 8 36 only degree 0 tested 1 positive 73
+PASS 9 35 only degree 0 tested 1 positive 91
+PASS 10 34 only degree 0 tested 1 positive 111
+PASS 11 33 only degree 0 tested 1 positive 133
+PASS 12 32 only degree 0 tested 1 positive 157
+PASS 13 31 only degree 0 tested 1 positive 183
+COVERED 44 22 cuts
+PASS 2 43 only degree 0 tested 1 positive 7
+PASS 3 42 only degree 0 tested 1 positive 13
+PASS 4 41 only degree 0 tested 1 positive 21
+PASS 5 40 only degree 0 tested 1 positive 31
+PASS 6 39 only degree 0 tested 1 positive 43
+PASS 7 38 only degree 0 tested 1 positive 57
+PASS 8 37 only degree 0 tested 1 positive 73
+PASS 9 36 only degree 0 tested 1 positive 91
+PASS 10 35 only degree 0 tested 1 positive 111
+PASS 11 34 only degree 0 tested 1 positive 133
+PASS 12 33 only degree 0 tested 1 positive 157
+PASS 13 32 only degree 0 tested 1 positive 183
+COVERED 45 22 cuts
+PASS 2 44 only degree 0 tested 1 positive 7
+PASS 3 43 only degree 0 tested 1 positive 13
+PASS 4 42 only degree 0 tested 1 positive 21
+PASS 5 41 only degree 0 tested 1 positive 31
+PASS 6 40 only degree 0 tested 1 positive 43
+PASS 7 39 only degree 0 tested 1 positive 57
+PASS 8 38 only degree 0 tested 1 positive 73
+PASS 9 37 only degree 0 tested 1 positive 91
+PASS 10 36 only degree 0 tested 1 positive 111
+PASS 11 35 only degree 0 tested 1 positive 133
+PASS 12 34 only degree 0 tested 1 positive 157
+PASS 13 33 only degree 0 tested 1 positive 183
+COVERED 46 23 cuts
+PASS 2 45 only degree 0 tested 1 positive 7
+PASS 3 44 only degree 0 tested 1 positive 13
+PASS 4 43 only degree 0 tested 1 positive 21
+PASS 5 42 only degree 0 tested 1 positive 31
+PASS 6 41 only degree 0 tested 1 positive 43
+PASS 7 40 only degree 0 tested 1 positive 57
+PASS 8 39 only degree 0 tested 1 positive 73
+PASS 9 38 only degree 0 tested 1 positive 91
+PASS 10 37 only degree 0 tested 1 positive 111
+PASS 11 36 only degree 0 tested 1 positive 133
+PASS 12 35 only degree 0 tested 1 positive 157
+PASS 13 34 only degree 0 tested 1 positive 183
+COVERED 47 23 cuts
+PASS 2 46 only degree 0 tested 1 positive 7
+PASS 3 45 only degree 0 tested 1 positive 13
+PASS 4 44 only degree 0 tested 1 positive 21
+PASS 5 43 only degree 0 tested 1 positive 31
+PASS 6 42 only degree 0 tested 1 positive 43
+PASS 7 41 only degree 0 tested 1 positive 57
+PASS 8 40 only degree 0 tested 1 positive 73
+PASS 9 39 only degree 0 tested 1 positive 91
+PASS 10 38 only degree 0 tested 1 positive 111
+PASS 11 37 only degree 0 tested 1 positive 133
+PASS 12 36 only degree 0 tested 1 positive 157
+PASS 13 35 only degree 0 tested 1 positive 183
+COVERED 48 24 cuts
+PASS 2 47 only degree 0 tested 1 positive 7
+PASS 3 46 only degree 0 tested 1 positive 13
+PASS 4 45 only degree 0 tested 1 positive 21
+PASS 5 44 only degree 0 tested 1 positive 31
+PASS 6 43 only degree 0 tested 1 positive 43
+PASS 7 42 only degree 0 tested 1 positive 57
+PASS 8 41 only degree 0 tested 1 positive 73
+PASS 9 40 only degree 0 tested 1 positive 91
+PASS 10 39 only degree 0 tested 1 positive 111
+PASS 11 38 only degree 0 tested 1 positive 133
+PASS 12 37 only degree 0 tested 1 positive 157
+PASS 13 36 only degree 0 tested 1 positive 183
+COVERED 49 24 cuts
+PASS 2 48 only degree 0 tested 1 positive 7
+PASS 3 47 only degree 0 tested 1 positive 13
+PASS 4 46 only degree 0 tested 1 positive 21
+PASS 5 45 only degree 0 tested 1 positive 31
+PASS 6 44 only degree 0 tested 1 positive 43
+PASS 7 43 only degree 0 tested 1 positive 57
+PASS 8 42 only degree 0 tested 1 positive 73
+PASS 9 41 only degree 0 tested 1 positive 91
+PASS 10 40 only degree 0 tested 1 positive 111
+PASS 11 39 only degree 0 tested 1 positive 133
+PASS 12 38 only degree 0 tested 1 positive 157
+PASS 13 37 only degree 0 tested 1 positive 183
+COVERED 50 25 cuts
+PASS 2 49 only degree 0 tested 1 positive 7
+PASS 3 48 only degree 0 tested 1 positive 13
+PASS 4 47 only degree 0 tested 1 positive 21
+PASS 5 46 only degree 0 tested 1 positive 31
+PASS 6 45 only degree 0 tested 1 positive 43
+PASS 7 44 only degree 0 tested 1 positive 57
+PASS 8 43 only degree 0 tested 1 positive 73
+PASS 9 42 only degree 0 tested 1 positive 91
+PASS 10 41 only degree 0 tested 1 positive 111
+PASS 11 40 only degree 0 tested 1 positive 133
+PASS 12 39 only degree 0 tested 1 positive 157
+PASS 13 38 only degree 0 tested 1 positive 183
+COVERED 51 25 cuts
+PASS 2 50 only degree 0 tested 1 positive 7
+PASS 3 49 only degree 0 tested 1 positive 13
+PASS 4 48 only degree 0 tested 1 positive 21
+PASS 5 47 only degree 0 tested 1 positive 31
+PASS 6 46 only degree 0 tested 1 positive 43
+PASS 7 45 only degree 0 tested 1 positive 57
+PASS 8 44 only degree 0 tested 1 positive 73
+PASS 9 43 only degree 0 tested 1 positive 91
+PASS 10 42 only degree 0 tested 1 positive 111
+PASS 11 41 only degree 0 tested 1 positive 133
+PASS 12 40 only degree 0 tested 1 positive 157
+PASS 13 39 only degree 0 tested 1 positive 183
+COVERED 52 26 cuts
+PASS 2 51 only degree 0 tested 1 positive 7
+PASS 3 50 only degree 0 tested 1 positive 13
+PASS 4 49 only degree 0 tested 1 positive 21
+PASS 5 48 only degree 0 tested 1 positive 31
+PASS 6 47 only degree 0 tested 1 positive 43
+PASS 7 46 only degree 0 tested 1 positive 57
+PASS 8 45 only degree 0 tested 1 positive 73
+PASS 9 44 only degree 0 tested 1 positive 91
+PASS 10 43 only degree 0 tested 1 positive 111
+PASS 11 42 only degree 0 tested 1 positive 133
+PASS 12 41 only degree 0 tested 1 positive 157
+PASS 13 40 only degree 0 tested 1 positive 183
+COVERED 53 26 cuts
+PASS 2 52 only degree 0 tested 1 positive 7
+PASS 3 51 only degree 0 tested 1 positive 13
+PASS 4 50 only degree 0 tested 1 positive 21
+PASS 5 49 only degree 0 tested 1 positive 31
+PASS 6 48 only degree 0 tested 1 positive 43
+PASS 7 47 only degree 0 tested 1 positive 57
+PASS 8 46 only degree 0 tested 1 positive 73
+PASS 9 45 only degree 0 tested 1 positive 91
+PASS 10 44 only degree 0 tested 1 positive 111
+PASS 11 43 only degree 0 tested 1 positive 133
+PASS 12 42 only degree 0 tested 1 positive 157
+PASS 13 41 only degree 0 tested 1 positive 183
+PASS 26 28 only degree 0 tested 1 positive 703
+COVERED 54 27 cuts
+PASS 2 53 only degree 0 tested 1 positive 7
+PASS 3 52 only degree 0 tested 1 positive 13
+PASS 4 51 only degree 0 tested 1 positive 21
+PASS 5 50 only degree 0 tested 1 positive 31
+PASS 6 49 only degree 0 tested 1 positive 43
+PASS 7 48 only degree 0 tested 1 positive 57
+PASS 8 47 only degree 0 tested 1 positive 73
+PASS 9 46 only degree 0 tested 1 positive 91
+PASS 10 45 only degree 0 tested 1 positive 111
+PASS 11 44 only degree 0 tested 1 positive 133
+PASS 12 43 only degree 0 tested 1 positive 157
+PASS 13 42 only degree 0 tested 1 positive 183
+PASS 26 29 only degree 0 tested 1 positive 703
+COVERED 55 27 cuts
+PASS 2 54 only degree 0 tested 1 positive 7
+PASS 3 53 only degree 0 tested 1 positive 13
+PASS 4 52 only degree 0 tested 1 positive 21
+PASS 5 51 only degree 0 tested 1 positive 31
+PASS 6 50 only degree 0 tested 1 positive 43
+PASS 7 49 only degree 0 tested 1 positive 57
+PASS 8 48 only degree 0 tested 1 positive 73
+PASS 9 47 only degree 0 tested 1 positive 91
+PASS 10 46 only degree 0 tested 1 positive 111
+PASS 11 45 only degree 0 tested 1 positive 133
+PASS 12 44 only degree 0 tested 1 positive 157
+PASS 13 43 only degree 0 tested 1 positive 183
+PASS 26 30 only degree 0 tested 1 positive 703
+PASS 27 29 only degree 0 tested 1 positive 757
+COVERED 56 28 cuts
+PASS 2 55 only degree 0 tested 1 positive 7
+PASS 3 54 only degree 0 tested 1 positive 13
+PASS 4 53 only degree 0 tested 1 positive 21
+PASS 5 52 only degree 0 tested 1 positive 31
+PASS 6 51 only degree 0 tested 1 positive 43
+PASS 7 50 only degree 0 tested 1 positive 57
+PASS 8 49 only degree 0 tested 1 positive 73
+PASS 9 48 only degree 0 tested 1 positive 91
+PASS 10 47 only degree 0 tested 1 positive 111
+PASS 11 46 only degree 0 tested 1 positive 133
+PASS 12 45 only degree 0 tested 1 positive 157
+PASS 13 44 only degree 0 tested 1 positive 183
+PASS 26 31 only degree 0 tested 1 positive 703
+PASS 27 30 only degree 0 tested 1 positive 757
+COVERED 57 28 cuts
+PASS 2 56 only degree 0 tested 1 positive 7
+PASS 3 55 only degree 0 tested 1 positive 13
+PASS 4 54 only degree 0 tested 1 positive 21
+PASS 5 53 only degree 0 tested 1 positive 31
+PASS 6 52 only degree 0 tested 1 positive 43
+PASS 7 51 only degree 0 tested 1 positive 57
+PASS 8 50 only degree 0 tested 1 positive 73
+PASS 9 49 only degree 0 tested 1 positive 91
+PASS 10 48 only degree 0 tested 1 positive 111
+PASS 11 47 only degree 0 tested 1 positive 133
+PASS 12 46 only degree 0 tested 1 positive 157
+PASS 13 45 only degree 0 tested 1 positive 183
+PASS 26 32 only degree 0 tested 1 positive 703
+PASS 27 31 only degree 0 tested 1 positive 757
+PASS 28 30 only degree 0 tested 1 positive 813
+COVERED 58 29 cuts
+PASS 2 57 only degree 0 tested 1 positive 7
+PASS 3 56 only degree 0 tested 1 positive 13
+PASS 4 55 only degree 0 tested 1 positive 21
+PASS 5 54 only degree 0 tested 1 positive 31
+PASS 6 53 only degree 0 tested 1 positive 43
+PASS 7 52 only degree 0 tested 1 positive 57
+PASS 8 51 only degree 0 tested 1 positive 73
+PASS 9 50 only degree 0 tested 1 positive 91
+PASS 10 49 only degree 0 tested 1 positive 111
+PASS 11 48 only degree 0 tested 1 positive 133
+PASS 12 47 only degree 0 tested 1 positive 157
+PASS 13 46 only degree 0 tested 1 positive 183
+PASS 26 33 only degree 0 tested 1 positive 703
+PASS 27 32 only degree 0 tested 1 positive 757
+PASS 28 31 only degree 0 tested 1 positive 813
+COVERED 59 29 cuts
+PASS 2 58 only degree 0 tested 1 positive 7
+PASS 3 57 only degree 0 tested 1 positive 13
+PASS 4 56 only degree 0 tested 1 positive 21
+PASS 5 55 only degree 0 tested 1 positive 31
+PASS 6 54 only degree 0 tested 1 positive 43
+PASS 7 53 only degree 0 tested 1 positive 57
+PASS 8 52 only degree 0 tested 1 positive 73
+PASS 9 51 only degree 0 tested 1 positive 91
+PASS 10 50 only degree 0 tested 1 positive 111
+PASS 11 49 only degree 0 tested 1 positive 133
+PASS 12 48 only degree 0 tested 1 positive 157
+PASS 13 47 only degree 0 tested 1 positive 183
+PASS 26 34 only degree 0 tested 1 positive 703
+PASS 27 33 only degree 0 tested 1 positive 757
+PASS 28 32 only degree 0 tested 1 positive 813
+PASS 29 31 only degree 0 tested 1 positive 871
+COVERED 60 30 cuts
+PASS 2 59 only degree 0 tested 1 positive 7
+PASS 3 58 only degree 0 tested 1 positive 13
+PASS 4 57 only degree 0 tested 1 positive 21
+PASS 5 56 only degree 0 tested 1 positive 31
+PASS 6 55 only degree 0 tested 1 positive 43
+PASS 7 54 only degree 0 tested 1 positive 57
+PASS 8 53 only degree 0 tested 1 positive 73
+PASS 9 52 only degree 0 tested 1 positive 91
+PASS 10 51 only degree 0 tested 1 positive 111
+PASS 11 50 only degree 0 tested 1 positive 133
+PASS 12 49 only degree 0 tested 1 positive 157
+PASS 13 48 only degree 0 tested 1 positive 183
+PASS 26 35 only degree 0 tested 1 positive 703
+PASS 27 34 only degree 0 tested 1 positive 757
+PASS 28 33 only degree 0 tested 1 positive 813
+PASS 29 32 only degree 0 tested 1 positive 871
+COVERED 61 30 cuts
+PASS 2 60 only degree 0 tested 1 positive 7
+PASS 3 59 only degree 0 tested 1 positive 13
+PASS 4 58 only degree 0 tested 1 positive 21
+PASS 5 57 only degree 0 tested 1 positive 31
+PASS 6 56 only degree 0 tested 1 positive 43
+PASS 7 55 only degree 0 tested 1 positive 57
+PASS 8 54 only degree 0 tested 1 positive 73
+PASS 9 53 only degree 0 tested 1 positive 91
+PASS 10 52 only degree 0 tested 1 positive 111
+PASS 11 51 only degree 0 tested 1 positive 133
+PASS 12 50 only degree 0 tested 1 positive 157
+PASS 13 49 only degree 0 tested 1 positive 183
+PASS 26 36 only degree 0 tested 1 positive 703
+PASS 27 35 only degree 0 tested 1 positive 757
+PASS 28 34 only degree 0 tested 1 positive 813
+PASS 29 33 only degree 0 tested 1 positive 871
+PASS 30 32 only degree 0 tested 1 positive 931
+COVERED 62 31 cuts
+PASS 2 61 only degree 0 tested 1 positive 7
+PASS 3 60 only degree 0 tested 1 positive 13
+PASS 4 59 only degree 0 tested 1 positive 21
+PASS 5 58 only degree 0 tested 1 positive 31
+PASS 6 57 only degree 0 tested 1 positive 43
+PASS 7 56 only degree 0 tested 1 positive 57
+PASS 8 55 only degree 0 tested 1 positive 73
+PASS 9 54 only degree 0 tested 1 positive 91
+PASS 10 53 only degree 0 tested 1 positive 111
+PASS 11 52 only degree 0 tested 1 positive 133
+PASS 12 51 only degree 0 tested 1 positive 157
+PASS 13 50 only degree 0 tested 1 positive 183
+PASS 26 37 only degree 0 tested 1 positive 703
+PASS 27 36 only degree 0 tested 1 positive 757
+PASS 28 35 only degree 0 tested 1 positive 813
+PASS 29 34 only degree 0 tested 1 positive 871
+PASS 30 33 only degree 0 tested 1 positive 931
+COVERED 63 31 cuts
+PASS 2 62 only degree 0 tested 1 positive 7
+PASS 3 61 only degree 0 tested 1 positive 13
+PASS 4 60 only degree 0 tested 1 positive 21
+PASS 5 59 only degree 0 tested 1 positive 31
+PASS 6 58 only degree 0 tested 1 positive 43
+PASS 7 57 only degree 0 tested 1 positive 57
+PASS 8 56 only degree 0 tested 1 positive 73
+PASS 9 55 only degree 0 tested 1 positive 91
+PASS 10 54 only degree 0 tested 1 positive 111
+PASS 11 53 only degree 0 tested 1 positive 133
+PASS 12 52 only degree 0 tested 1 positive 157
+PASS 13 51 only degree 0 tested 1 positive 183
+PASS 26 38 only degree 0 tested 1 positive 703
+PASS 27 37 only degree 0 tested 1 positive 757
+PASS 28 36 only degree 0 tested 1 positive 813
+PASS 29 35 only degree 0 tested 1 positive 871
+PASS 30 34 only degree 0 tested 1 positive 931
+GRAM 64 31 entries 8138 margin ratio 1616
+COVERED 64 32 cuts
+PASS 2 63 only degree 0 tested 1 positive 7
+PASS 3 62 only degree 0 tested 1 positive 13
+PASS 4 61 only degree 0 tested 1 positive 21
+PASS 5 60 only degree 0 tested 1 positive 31
+PASS 6 59 only degree 0 tested 1 positive 43
+PASS 7 58 only degree 0 tested 1 positive 57
+PASS 8 57 only degree 0 tested 1 positive 73
+PASS 9 56 only degree 0 tested 1 positive 91
+PASS 10 55 only degree 0 tested 1 positive 111
+PASS 11 54 only degree 0 tested 1 positive 133
+PASS 12 53 only degree 0 tested 1 positive 157
+PASS 13 52 only degree 0 tested 1 positive 183
+PASS 26 39 only degree 0 tested 1 positive 703
+PASS 27 38 only degree 0 tested 1 positive 757
+PASS 28 37 only degree 0 tested 1 positive 813
+PASS 29 36 only degree 0 tested 1 positive 871
+PASS 30 35 only degree 0 tested 1 positive 931
+PASS 31 34 only degree 0 tested 1 positive 993
+COVERED 65 32 cuts
+PASS 2 64 only degree 0 tested 1 positive 7
+PASS 3 63 only degree 0 tested 1 positive 13
+PASS 4 62 only degree 0 tested 1 positive 21
+PASS 5 61 only degree 0 tested 1 positive 31
+PASS 6 60 only degree 0 tested 1 positive 43
+PASS 7 59 only degree 0 tested 1 positive 57
+PASS 8 58 only degree 0 tested 1 positive 73
+PASS 9 57 only degree 0 tested 1 positive 91
+PASS 10 56 only degree 0 tested 1 positive 111
+PASS 11 55 only degree 0 tested 1 positive 133
+PASS 12 54 only degree 0 tested 1 positive 157
+PASS 13 53 only degree 0 tested 1 positive 183
+PASS 26 40 only degree 0 tested 1 positive 703
+PASS 27 39 only degree 0 tested 1 positive 757
+PASS 28 38 only degree 0 tested 1 positive 813
+PASS 29 37 only degree 0 tested 1 positive 871
+PASS 30 36 only degree 0 tested 1 positive 931
+PASS 31 35 only degree 0 tested 1 positive 993
+PASS 32 34 only degree 0 tested 1 positive 1057
+COVERED 66 33 cuts
+PASS 2 65 only degree 0 tested 1 positive 7
+PASS 3 64 only degree 0 tested 1 positive 13
+PASS 4 63 only degree 0 tested 1 positive 21
+PASS 5 62 only degree 0 tested 1 positive 31
+PASS 6 61 only degree 0 tested 1 positive 43
+PASS 7 60 only degree 0 tested 1 positive 57
+PASS 8 59 only degree 0 tested 1 positive 73
+PASS 9 58 only degree 0 tested 1 positive 91
+PASS 10 57 only degree 0 tested 1 positive 111
+PASS 11 56 only degree 0 tested 1 positive 133
+PASS 12 55 only degree 0 tested 1 positive 157
+PASS 13 54 only degree 0 tested 1 positive 183
+PASS 26 41 only degree 0 tested 1 positive 703
+PASS 27 40 only degree 0 tested 1 positive 757
+PASS 28 39 only degree 0 tested 1 positive 813
+PASS 29 38 only degree 0 tested 1 positive 871
+PASS 30 37 only degree 0 tested 1 positive 931
+PASS 31 36 only degree 0 tested 1 positive 993
+PASS 32 35 only degree 0 tested 1 positive 1057
+COVERED 67 33 cuts
+PASS 2 66 only degree 0 tested 1 positive 7
+PASS 3 65 only degree 0 tested 1 positive 13
+PASS 4 64 only degree 0 tested 1 positive 21
+PASS 5 63 only degree 0 tested 1 positive 31
+PASS 6 62 only degree 0 tested 1 positive 43
+PASS 7 61 only degree 0 tested 1 positive 57
+PASS 8 60 only degree 0 tested 1 positive 73
+PASS 9 59 only degree 0 tested 1 positive 91
+PASS 10 58 only degree 0 tested 1 positive 111
+PASS 11 57 only degree 0 tested 1 positive 133
+PASS 12 56 only degree 0 tested 1 positive 157
+PASS 13 55 only degree 0 tested 1 positive 183
+PASS 26 42 only degree 0 tested 1 positive 703
+PASS 27 41 only degree 0 tested 1 positive 757
+PASS 28 40 only degree 0 tested 1 positive 813
+PASS 29 39 only degree 0 tested 1 positive 871
+PASS 30 38 only degree 0 tested 1 positive 931
+PASS 31 37 only degree 0 tested 1 positive 993
+PASS 32 36 only degree 0 tested 1 positive 1057
+PASS 33 35 only degree 0 tested 1 positive 1123
+COVERED 68 34 cuts
+PASS 2 67 only degree 0 tested 1 positive 7
+PASS 3 66 only degree 0 tested 1 positive 13
+PASS 4 65 only degree 0 tested 1 positive 21
+PASS 5 64 only degree 0 tested 1 positive 31
+PASS 6 63 only degree 0 tested 1 positive 43
+PASS 7 62 only degree 0 tested 1 positive 57
+PASS 8 61 only degree 0 tested 1 positive 73
+PASS 9 60 only degree 0 tested 1 positive 91
+PASS 10 59 only degree 0 tested 1 positive 111
+PASS 11 58 only degree 0 tested 1 positive 133
+PASS 12 57 only degree 0 tested 1 positive 157
+PASS 13 56 only degree 0 tested 1 positive 183
+PASS 26 43 only degree 0 tested 1 positive 703
+PASS 27 42 only degree 0 tested 1 positive 757
+PASS 28 41 only degree 0 tested 1 positive 813
+PASS 29 40 only degree 0 tested 1 positive 871
+PASS 30 39 only degree 0 tested 1 positive 931
+PASS 31 38 only degree 0 tested 1 positive 993
+PASS 32 37 only degree 0 tested 1 positive 1057
+PASS 33 36 only degree 0 tested 1 positive 1123
+COVERED 69 34 cuts
+PASS 2 68 only degree 0 tested 1 positive 7
+PASS 3 67 only degree 0 tested 1 positive 13
+PASS 4 66 only degree 0 tested 1 positive 21
+PASS 5 65 only degree 0 tested 1 positive 31
+PASS 6 64 only degree 0 tested 1 positive 43
+PASS 7 63 only degree 0 tested 1 positive 57
+PASS 8 62 only degree 0 tested 1 positive 73
+PASS 9 61 only degree 0 tested 1 positive 91
+PASS 10 60 only degree 0 tested 1 positive 111
+PASS 11 59 only degree 0 tested 1 positive 133
+PASS 12 58 only degree 0 tested 1 positive 157
+PASS 13 57 only degree 0 tested 1 positive 183
+PASS 26 44 only degree 0 tested 1 positive 703
+PASS 27 43 only degree 0 tested 1 positive 757
+PASS 28 42 only degree 0 tested 1 positive 813
+PASS 29 41 only degree 0 tested 1 positive 871
+PASS 30 40 only degree 0 tested 1 positive 931
+PASS 31 39 only degree 0 tested 1 positive 993
+PASS 32 38 only degree 0 tested 1 positive 1057
+PASS 33 37 only degree 0 tested 1 positive 1123
+PASS 34 36 only degree 0 tested 1 positive 1191
+COVERED 70 35 cuts
+PASS 2 69 only degree 0 tested 1 positive 7
+PASS 3 68 only degree 0 tested 1 positive 13
+PASS 4 67 only degree 0 tested 1 positive 21
+PASS 5 66 only degree 0 tested 1 positive 31
+PASS 6 65 only degree 0 tested 1 positive 43
+PASS 7 64 only degree 0 tested 1 positive 57
+PASS 8 63 only degree 0 tested 1 positive 73
+PASS 9 62 only degree 0 tested 1 positive 91
+PASS 10 61 only degree 0 tested 1 positive 111
+PASS 11 60 only degree 0 tested 1 positive 133
+PASS 12 59 only degree 0 tested 1 positive 157
+PASS 13 58 only degree 0 tested 1 positive 183
+PASS 26 45 only degree 0 tested 1 positive 703
+PASS 27 44 only degree 0 tested 1 positive 757
+PASS 28 43 only degree 0 tested 1 positive 813
+PASS 29 42 only degree 0 tested 1 positive 871
+PASS 30 41 only degree 0 tested 1 positive 931
+PASS 31 40 only degree 0 tested 1 positive 993
+PASS 32 39 only degree 0 tested 1 positive 1057
+PASS 33 38 only degree 0 tested 1 positive 1123
+PASS 34 37 only degree 0 tested 1 positive 1191
+COVERED 71 35 cuts
+PASS 2 70 only degree 0 tested 1 positive 7
+PASS 3 69 only degree 0 tested 1 positive 13
+PASS 4 68 only degree 0 tested 1 positive 21
+PASS 5 67 only degree 0 tested 1 positive 31
+PASS 6 66 only degree 0 tested 1 positive 43
+PASS 7 65 only degree 0 tested 1 positive 57
+PASS 8 64 only degree 0 tested 1 positive 73
+PASS 9 63 only degree 0 tested 1 positive 91
+PASS 10 62 only degree 0 tested 1 positive 111
+PASS 11 61 only degree 0 tested 1 positive 133
+PASS 12 60 only degree 0 tested 1 positive 157
+PASS 13 59 only degree 0 tested 1 positive 183
+PASS 26 46 only degree 0 tested 1 positive 703
+PASS 27 45 only degree 0 tested 1 positive 757
+PASS 28 44 only degree 0 tested 1 positive 813
+PASS 29 43 only degree 0 tested 1 positive 871
+PASS 30 42 only degree 0 tested 1 positive 931
+PASS 31 41 only degree 0 tested 1 positive 993
+PASS 32 40 only degree 0 tested 1 positive 1057
+PASS 33 39 only degree 0 tested 1 positive 1123
+PASS 34 38 only degree 0 tested 1 positive 1191
+PASS 35 37 only degree 0 tested 1 positive 1261
+COVERED 72 36 cuts
+PASS 2 71 only degree 0 tested 1 positive 7
+PASS 3 70 only degree 0 tested 1 positive 13
+PASS 4 69 only degree 0 tested 1 positive 21
+PASS 5 68 only degree 0 tested 1 positive 31
+PASS 6 67 only degree 0 tested 1 positive 43
+PASS 7 66 only degree 0 tested 1 positive 57
+PASS 8 65 only degree 0 tested 1 positive 73
+PASS 9 64 only degree 0 tested 1 positive 91
+PASS 10 63 only degree 0 tested 1 positive 111
+PASS 11 62 only degree 0 tested 1 positive 133
+PASS 12 61 only degree 0 tested 1 positive 157
+PASS 13 60 only degree 0 tested 1 positive 183
+PASS 26 47 only degree 0 tested 1 positive 703
+PASS 27 46 only degree 0 tested 1 positive 757
+PASS 28 45 only degree 0 tested 1 positive 813
+PASS 29 44 only degree 0 tested 1 positive 871
+PASS 30 43 only degree 0 tested 1 positive 931
+PASS 31 42 only degree 0 tested 1 positive 993
+PASS 32 41 only degree 0 tested 1 positive 1057
+PASS 33 40 only degree 0 tested 1 positive 1123
+PASS 34 39 only degree 0 tested 1 positive 1191
+PASS 35 38 only degree 0 tested 1 positive 1261
+COVERED 73 36 cuts
+PASS 2 72 only degree 0 tested 1 positive 7
+PASS 3 71 only degree 0 tested 1 positive 13
+PASS 4 70 only degree 0 tested 1 positive 21
+PASS 5 69 only degree 0 tested 1 positive 31
+PASS 6 68 only degree 0 tested 1 positive 43
+PASS 7 67 only degree 0 tested 1 positive 57
+PASS 8 66 only degree 0 tested 1 positive 73
+PASS 9 65 only degree 0 tested 1 positive 91
+PASS 10 64 only degree 0 tested 1 positive 111
+PASS 11 63 only degree 0 tested 1 positive 133
+PASS 12 62 only degree 0 tested 1 positive 157
+PASS 13 61 only degree 0 tested 1 positive 183
+PASS 26 48 only degree 0 tested 1 positive 703
+PASS 27 47 only degree 0 tested 1 positive 757
+PASS 28 46 only degree 0 tested 1 positive 813
+PASS 29 45 only degree 0 tested 1 positive 871
+PASS 30 44 only degree 0 tested 1 positive 931
+PASS 31 43 only degree 0 tested 1 positive 993
+PASS 32 42 only degree 0 tested 1 positive 1057
+PASS 33 41 only degree 0 tested 1 positive 1123
+PASS 34 40 only degree 0 tested 1 positive 1191
+PASS 35 39 only degree 0 tested 1 positive 1261
+PASS 36 38 only degree 0 tested 1 positive 1333
+COVERED 74 37 cuts
+PASS 2 73 only degree 0 tested 1 positive 7
+PASS 3 72 only degree 0 tested 1 positive 13
+PASS 4 71 only degree 0 tested 1 positive 21
+PASS 5 70 only degree 0 tested 1 positive 31
+PASS 6 69 only degree 0 tested 1 positive 43
+PASS 7 68 only degree 0 tested 1 positive 57
+PASS 8 67 only degree 0 tested 1 positive 73
+PASS 9 66 only degree 0 tested 1 positive 91
+PASS 10 65 only degree 0 tested 1 positive 111
+PASS 11 64 only degree 0 tested 1 positive 133
+PASS 12 63 only degree 0 tested 1 positive 157
+PASS 13 62 only degree 0 tested 1 positive 183
+PASS 26 49 only degree 0 tested 1 positive 703
+PASS 27 48 only degree 0 tested 1 positive 757
+PASS 28 47 only degree 0 tested 1 positive 813
+PASS 29 46 only degree 0 tested 1 positive 871
+PASS 30 45 only degree 0 tested 1 positive 931
+PASS 31 44 only degree 0 tested 1 positive 993
+PASS 32 43 only degree 0 tested 1 positive 1057
+PASS 33 42 only degree 0 tested 1 positive 1123
+PASS 34 41 only degree 0 tested 1 positive 1191
+PASS 35 40 only degree 0 tested 1 positive 1261
+PASS 36 39 only degree 0 tested 1 positive 1333
+COVERED 75 37 cuts
+PASS 2 74 only degree 0 tested 1 positive 7
+PASS 3 73 only degree 0 tested 1 positive 13
+PASS 4 72 only degree 0 tested 1 positive 21
+PASS 5 71 only degree 0 tested 1 positive 31
+PASS 6 70 only degree 0 tested 1 positive 43
+PASS 7 69 only degree 0 tested 1 positive 57
+PASS 8 68 only degree 0 tested 1 positive 73
+PASS 9 67 only degree 0 tested 1 positive 91
+PASS 10 66 only degree 0 tested 1 positive 111
+PASS 11 65 only degree 0 tested 1 positive 133
+PASS 12 64 only degree 0 tested 1 positive 157
+PASS 13 63 only degree 0 tested 1 positive 183
+PASS 26 50 only degree 0 tested 1 positive 703
+PASS 27 49 only degree 0 tested 1 positive 757
+PASS 28 48 only degree 0 tested 1 positive 813
+PASS 29 47 only degree 0 tested 1 positive 871
+PASS 30 46 only degree 0 tested 1 positive 931
+PASS 31 45 only degree 0 tested 1 positive 993
+PASS 32 44 only degree 0 tested 1 positive 1057
+PASS 33 43 only degree 0 tested 1 positive 1123
+GRAM 76 34 entries 11932 margin ratio 58
+PASS 35 41 only degree 0 tested 1 positive 1261
+PASS 36 40 only degree 0 tested 1 positive 1333
+PASS 37 39 only degree 0 tested 1 positive 1407
+COVERED 76 38 cuts
+PASS 2 75 only degree 0 tested 1 positive 7
+PASS 3 74 only degree 0 tested 1 positive 13
+PASS 4 73 only degree 0 tested 1 positive 21
+PASS 5 72 only degree 0 tested 1 positive 31
+PASS 6 71 only degree 0 tested 1 positive 43
+PASS 7 70 only degree 0 tested 1 positive 57
+PASS 8 69 only degree 0 tested 1 positive 73
+PASS 9 68 only degree 0 tested 1 positive 91
+PASS 10 67 only degree 0 tested 1 positive 111
+PASS 11 66 only degree 0 tested 1 positive 133
+PASS 12 65 only degree 0 tested 1 positive 157
+PASS 13 64 only degree 0 tested 1 positive 183
+PASS 26 51 only degree 0 tested 1 positive 703
+PASS 27 50 only degree 0 tested 1 positive 757
+PASS 28 49 only degree 0 tested 1 positive 813
+PASS 29 48 only degree 0 tested 1 positive 871
+PASS 30 47 only degree 0 tested 1 positive 931
+PASS 31 46 only degree 0 tested 1 positive 993
+PASS 32 45 only degree 0 tested 1 positive 1057
+PASS 33 44 only degree 0 tested 1 positive 1123
+PASS 34 43 only degree 0 tested 1 positive 1191
+PASS 35 42 only degree 0 tested 1 positive 1261
+PASS 36 41 only degree 0 tested 1 positive 1333
+PASS 37 40 only degree 0 tested 1 positive 1407
+COVERED 77 38 cuts
+PASS 2 76 only degree 0 tested 1 positive 7
+PASS 3 75 only degree 0 tested 1 positive 13
+PASS 4 74 only degree 0 tested 1 positive 21
+PASS 5 73 only degree 0 tested 1 positive 31
+PASS 6 72 only degree 0 tested 1 positive 43
+PASS 7 71 only degree 0 tested 1 positive 57
+PASS 8 70 only degree 0 tested 1 positive 73
+PASS 9 69 only degree 0 tested 1 positive 91
+PASS 10 68 only degree 0 tested 1 positive 111
+PASS 11 67 only degree 0 tested 1 positive 133
+PASS 12 66 only degree 0 tested 1 positive 157
+PASS 13 65 only degree 0 tested 1 positive 183
+PASS 26 52 only degree 0 tested 1 positive 703
+PASS 27 51 only degree 0 tested 1 positive 757
+PASS 28 50 only degree 0 tested 1 positive 813
+PASS 29 49 only degree 0 tested 1 positive 871
+PASS 30 48 only degree 0 tested 1 positive 931
+PASS 31 47 only degree 0 tested 1 positive 993
+PASS 32 46 only degree 0 tested 1 positive 1057
+PASS 33 45 only degree 0 tested 1 positive 1123
+PASS 34 44 only degree 0 tested 1 positive 1191
+GRAM 78 35 entries 12558 margin ratio 39
+PASS 36 42 only degree 0 tested 1 positive 1333
+PASS 37 41 only degree 0 tested 1 positive 1407
+PASS 38 40 only degree 0 tested 1 positive 1483
+COVERED 78 39 cuts
+PASS 2 77 only degree 0 tested 1 positive 7
+PASS 3 76 only degree 0 tested 1 positive 13
+PASS 4 75 only degree 0 tested 1 positive 21
+PASS 5 74 only degree 0 tested 1 positive 31
+PASS 6 73 only degree 0 tested 1 positive 43
+PASS 7 72 only degree 0 tested 1 positive 57
+PASS 8 71 only degree 0 tested 1 positive 73
+PASS 9 70 only degree 0 tested 1 positive 91
+PASS 10 69 only degree 0 tested 1 positive 111
+PASS 11 68 only degree 0 tested 1 positive 133
+PASS 12 67 only degree 0 tested 1 positive 157
+PASS 13 66 only degree 0 tested 1 positive 183
+PASS 26 53 only degree 0 tested 1 positive 703
+PASS 27 52 only degree 0 tested 1 positive 757
+PASS 28 51 only degree 0 tested 1 positive 813
+PASS 29 50 only degree 0 tested 1 positive 871
+PASS 30 49 only degree 0 tested 1 positive 931
+PASS 31 48 only degree 0 tested 1 positive 993
+PASS 32 47 only degree 0 tested 1 positive 1057
+PASS 33 46 only degree 0 tested 1 positive 1123
+PASS 34 45 only degree 0 tested 1 positive 1191
+PASS 35 44 only degree 0 tested 1 positive 1261
+GRAM 79 36 entries 12798 margin ratio 59
+PASS 37 42 only degree 0 tested 1 positive 1407
+PASS 38 41 only degree 0 tested 1 positive 1483
+COVERED 79 39 cuts
+PASS 2 78 only degree 0 tested 1 positive 7
+PASS 3 77 only degree 0 tested 1 positive 13
+PASS 4 76 only degree 0 tested 1 positive 21
+PASS 5 75 only degree 0 tested 1 positive 31
+PASS 6 74 only degree 0 tested 1 positive 43
+PASS 7 73 only degree 0 tested 1 positive 57
+PASS 8 72 only degree 0 tested 1 positive 73
+PASS 9 71 only degree 0 tested 1 positive 91
+PASS 10 70 only degree 0 tested 1 positive 111
+PASS 11 69 only degree 0 tested 1 positive 133
+PASS 12 68 only degree 0 tested 1 positive 157
+PASS 13 67 only degree 0 tested 1 positive 183
+PASS 26 54 only degree 0 tested 1 positive 703
+PASS 27 53 only degree 0 tested 1 positive 757
+PASS 28 52 only degree 0 tested 1 positive 813
+PASS 29 51 only degree 0 tested 1 positive 871
+PASS 30 50 only degree 0 tested 1 positive 931
+PASS 31 49 only degree 0 tested 1 positive 993
+PASS 32 48 only degree 0 tested 1 positive 1057
+PASS 33 47 only degree 0 tested 1 positive 1123
+PASS 34 46 only degree 0 tested 1 positive 1191
+PASS 35 45 only degree 0 tested 1 positive 1261
+GRAM 80 36 entries 13201 margin ratio 45
+GRAM 80 37 entries 13045 margin ratio 79
+PASS 38 42 only degree 0 tested 1 positive 1483
+PASS 39 41 only degree 0 tested 1 positive 1561
+COVERED 80 40 cuts
+PASS 2 79 only degree 0 tested 1 positive 7
+PASS 3 78 only degree 0 tested 1 positive 13
+PASS 4 77 only degree 0 tested 1 positive 21
+PASS 5 76 only degree 0 tested 1 positive 31
+PASS 6 75 only degree 0 tested 1 positive 43
+PASS 7 74 only degree 0 tested 1 positive 57
+PASS 8 73 only degree 0 tested 1 positive 73
+PASS 9 72 only degree 0 tested 1 positive 91
+PASS 10 71 only degree 0 tested 1 positive 111
+PASS 11 70 only degree 0 tested 1 positive 133
+PASS 12 69 only degree 0 tested 1 positive 157
+PASS 13 68 only degree 0 tested 1 positive 183
+PASS 26 55 only degree 0 tested 1 positive 703
+PASS 27 54 only degree 0 tested 1 positive 757
+PASS 28 53 only degree 0 tested 1 positive 813
+PASS 29 52 only degree 0 tested 1 positive 871
+PASS 30 51 only degree 0 tested 1 positive 931
+PASS 31 50 only degree 0 tested 1 positive 993
+PASS 32 49 only degree 0 tested 1 positive 1057
+PASS 33 48 only degree 0 tested 1 positive 1123
+PASS 34 47 only degree 0 tested 1 positive 1191
+PASS 35 46 only degree 0 tested 1 positive 1261
+PASS 36 45 only degree 0 tested 1 positive 1333
+GRAM 81 37 entries 13446 margin ratio 47
+PASS 38 43 only degree 0 tested 1 positive 1483
+PASS 39 42 only degree 0 tested 1 positive 1561
+COVERED 81 40 cuts
+PASS 2 80 only degree 0 tested 1 positive 7
+PASS 3 79 only degree 0 tested 1 positive 13
+PASS 4 78 only degree 0 tested 1 positive 21
+PASS 5 77 only degree 0 tested 1 positive 31
+PASS 6 76 only degree 0 tested 1 positive 43
+PASS 7 75 only degree 0 tested 1 positive 57
+PASS 8 74 only degree 0 tested 1 positive 73
+PASS 9 73 only degree 0 tested 1 positive 91
+PASS 10 72 only degree 0 tested 1 positive 111
+PASS 11 71 only degree 0 tested 1 positive 133
+PASS 12 70 only degree 0 tested 1 positive 157
+PASS 13 69 only degree 0 tested 1 positive 183
+PASS 26 56 only degree 0 tested 1 positive 703
+PASS 27 55 only degree 0 tested 1 positive 757
+PASS 28 54 only degree 0 tested 1 positive 813
+PASS 29 53 only degree 0 tested 1 positive 871
+PASS 30 52 only degree 0 tested 1 positive 931
+PASS 31 51 only degree 0 tested 1 positive 993
+PASS 32 50 only degree 0 tested 1 positive 1057
+PASS 33 49 only degree 0 tested 1 positive 1123
+PASS 34 48 only degree 0 tested 1 positive 1191
+PASS 35 47 only degree 0 tested 1 positive 1261
+PASS 36 46 only degree 0 tested 1 positive 1333
+GRAM 82 37 entries 13859 margin ratio 30
+GRAM 82 38 entries 13700 margin ratio 70
+PASS 39 43 only degree 0 tested 1 positive 1561
+PASS 40 42 only degree 0 tested 1 positive 1641
+COVERED 82 41 cuts
+PASS 2 81 only degree 0 tested 1 positive 7
+PASS 3 80 only degree 0 tested 1 positive 13
+PASS 4 79 only degree 0 tested 1 positive 21
+PASS 5 78 only degree 0 tested 1 positive 31
+PASS 6 77 only degree 0 tested 1 positive 43
+PASS 7 76 only degree 0 tested 1 positive 57
+PASS 8 75 only degree 0 tested 1 positive 73
+PASS 9 74 only degree 0 tested 1 positive 91
+PASS 10 73 only degree 0 tested 1 positive 111
+PASS 11 72 only degree 0 tested 1 positive 133
+PASS 12 71 only degree 0 tested 1 positive 157
+PASS 13 70 only degree 0 tested 1 positive 183
+PASS 26 57 only degree 0 tested 1 positive 703
+PASS 27 56 only degree 0 tested 1 positive 757
+PASS 28 55 only degree 0 tested 1 positive 813
+PASS 29 54 only degree 0 tested 1 positive 871
+PASS 30 53 only degree 0 tested 1 positive 931
+PASS 31 52 only degree 0 tested 1 positive 993
+PASS 32 51 only degree 0 tested 1 positive 1057
+PASS 33 50 only degree 0 tested 1 positive 1123
+PASS 34 49 only degree 0 tested 1 positive 1191
+PASS 35 48 only degree 0 tested 1 positive 1261
+PASS 36 47 only degree 0 tested 1 positive 1333
+PASS 37 46 only degree 0 tested 1 positive 1407
+GRAM 83 38 entries 14111 margin ratio 23
+GRAM 83 39 entries 13949 margin ratio 79
+PASS 40 43 only degree 0 tested 1 positive 1641
+COVERED 83 41 cuts
+PASS 2 82 only degree 0 tested 1 positive 7
+PASS 3 81 only degree 0 tested 1 positive 13
+PASS 4 80 only degree 0 tested 1 positive 21
+PASS 5 79 only degree 0 tested 1 positive 31
+PASS 6 78 only degree 0 tested 1 positive 43
+PASS 7 77 only degree 0 tested 1 positive 57
+PASS 8 76 only degree 0 tested 1 positive 73
+PASS 9 75 only degree 0 tested 1 positive 91
+PASS 10 74 only degree 0 tested 1 positive 111
+PASS 11 73 only degree 0 tested 1 positive 133
+PASS 12 72 only degree 0 tested 1 positive 157
+PASS 13 71 only degree 0 tested 1 positive 183
+PASS 26 58 only degree 0 tested 1 positive 703
+PASS 27 57 only degree 0 tested 1 positive 757
+PASS 28 56 only degree 0 tested 1 positive 813
+PASS 29 55 only degree 0 tested 1 positive 871
+PASS 30 54 only degree 0 tested 1 positive 931
+PASS 31 53 only degree 0 tested 1 positive 993
+PASS 32 52 only degree 0 tested 1 positive 1057
+PASS 33 51 only degree 0 tested 1 positive 1123
+PASS 34 50 only degree 0 tested 1 positive 1191
+PASS 35 49 only degree 0 tested 1 positive 1261
+PASS 36 48 only degree 0 tested 1 positive 1333
+PASS 37 47 only degree 0 tested 1 positive 1407
+GRAM 84 38 entries 14534 margin ratio 25
+GRAM 84 39 entries 14370 margin ratio 44
+GRAM 84 40 entries 14207 margin ratio 124
+PASS 41 43 only degree 0 tested 1 positive 1723
+COVERED 84 42 cuts
+PASS 2 83 only degree 0 tested 1 positive 7
+PASS 3 82 only degree 0 tested 1 positive 13
+PASS 4 81 only degree 0 tested 1 positive 21
+PASS 5 80 only degree 0 tested 1 positive 31
+PASS 6 79 only degree 0 tested 1 positive 43
+PASS 7 78 only degree 0 tested 1 positive 57
+PASS 8 77 only degree 0 tested 1 positive 73
+PASS 9 76 only degree 0 tested 1 positive 91
+PASS 10 75 only degree 0 tested 1 positive 111
+PASS 11 74 only degree 0 tested 1 positive 133
+PASS 12 73 only degree 0 tested 1 positive 157
+PASS 13 72 only degree 0 tested 1 positive 183
+PASS 26 59 only degree 0 tested 1 positive 703
+PASS 27 58 only degree 0 tested 1 positive 757
+PASS 28 57 only degree 0 tested 1 positive 813
+PASS 29 56 only degree 0 tested 1 positive 871
+PASS 30 55 only degree 0 tested 1 positive 931
+PASS 31 54 only degree 0 tested 1 positive 993
+PASS 32 53 only degree 0 tested 1 positive 1057
+PASS 33 52 only degree 0 tested 1 positive 1123
+PASS 34 51 only degree 0 tested 1 positive 1191
+PASS 35 50 only degree 0 tested 1 positive 1261
+PASS 36 49 only degree 0 tested 1 positive 1333
+PASS 37 48 only degree 0 tested 1 positive 1407
+PASS 38 47 only degree 0 tested 1 positive 1483
+GRAM 85 39 entries 14791 margin ratio 31
+GRAM 85 40 entries 14626 margin ratio 54
+GRAM 85 41 entries 14460 margin ratio 115
+COVERED 85 42 cuts
+PASS 2 84 only degree 0 tested 1 positive 7
+PASS 3 83 only degree 0 tested 1 positive 13
+PASS 4 82 only degree 0 tested 1 positive 21
+PASS 5 81 only degree 0 tested 1 positive 31
+PASS 6 80 only degree 0 tested 1 positive 43
+PASS 7 79 only degree 0 tested 1 positive 57
+PASS 8 78 only degree 0 tested 1 positive 73
+PASS 9 77 only degree 0 tested 1 positive 91
+PASS 10 76 only degree 0 tested 1 positive 111
+PASS 11 75 only degree 0 tested 1 positive 133
+PASS 12 74 only degree 0 tested 1 positive 157
+PASS 13 73 only degree 0 tested 1 positive 183
+PASS 26 60 only degree 0 tested 1 positive 703
+PASS 27 59 only degree 0 tested 1 positive 757
+PASS 28 58 only degree 0 tested 1 positive 813
+PASS 29 57 only degree 0 tested 1 positive 871
+PASS 30 56 only degree 0 tested 1 positive 931
+PASS 31 55 only degree 0 tested 1 positive 993
+PASS 32 54 only degree 0 tested 1 positive 1057
+PASS 33 53 only degree 0 tested 1 positive 1123
+PASS 34 52 only degree 0 tested 1 positive 1191
+PASS 35 51 only degree 0 tested 1 positive 1261
+PASS 36 50 only degree 0 tested 1 positive 1333
+GRAM 86 37 entries 15559 margin ratio 1
+GRAM 86 38 entries 15392 margin ratio 7
+GRAM 86 39 entries 15224 margin ratio 11
+GRAM 86 40 entries 15057 margin ratio 31
+GRAM 86 41 entries 14889 margin ratio 66
+GRAM 86 42 entries 14722 margin ratio 127
+COVERED 86 43 cuts
+PASS 2 85 only degree 0 tested 1 positive 7
+PASS 3 84 only degree 0 tested 1 positive 13
+PASS 4 83 only degree 0 tested 1 positive 21
+PASS 5 82 only degree 0 tested 1 positive 31
+PASS 6 81 only degree 0 tested 1 positive 43
+PASS 7 80 only degree 0 tested 1 positive 57
+PASS 8 79 only degree 0 tested 1 positive 73
+PASS 9 78 only degree 0 tested 1 positive 91
+PASS 10 77 only degree 0 tested 1 positive 111
+PASS 11 76 only degree 0 tested 1 positive 133
+PASS 12 75 only degree 0 tested 1 positive 157
+PASS 13 74 only degree 0 tested 1 positive 183
+PASS 26 61 only degree 0 tested 1 positive 703
+PASS 27 60 only degree 0 tested 1 positive 757
+PASS 28 59 only degree 0 tested 1 positive 813
+PASS 29 58 only degree 0 tested 1 positive 871
+PASS 30 57 only degree 0 tested 1 positive 931
+PASS 31 56 only degree 0 tested 1 positive 993
+PASS 32 55 only degree 0 tested 1 positive 1057
+PASS 33 54 only degree 0 tested 1 positive 1123
+PASS 34 53 only degree 0 tested 1 positive 1191
+GRAM 87 35 entries 16335 margin ratio 31197686841402
+PASS 36 51 only degree 0 tested 1 positive 1333
+GRAM 87 37 entries 15996 margin ratio 2
+GRAM 87 38 entries 15827 margin ratio 5
+GRAM 87 39 entries 15657 margin ratio 7
+GRAM 87 40 entries 15488 margin ratio 21
+GRAM 87 41 entries 15318 margin ratio 45
+GRAM 87 42 entries 15149 margin ratio 110
+COVERED 87 43 cuts
+PASS 2 86 only degree 0 tested 1 positive 7
+PASS 3 85 only degree 0 tested 1 positive 13
+PASS 4 84 only degree 0 tested 1 positive 21
+PASS 5 83 only degree 0 tested 1 positive 31
+PASS 6 82 only degree 0 tested 1 positive 43
+PASS 7 81 only degree 0 tested 1 positive 57
+PASS 8 80 only degree 0 tested 1 positive 73
+PASS 9 79 only degree 0 tested 1 positive 91
+PASS 10 78 only degree 0 tested 1 positive 111
+PASS 11 77 only degree 0 tested 1 positive 133
+PASS 12 76 only degree 0 tested 1 positive 157
+PASS 13 75 only degree 0 tested 1 positive 183
+PASS 26 62 only degree 0 tested 1 positive 703
+PASS 27 61 only degree 0 tested 1 positive 757
+PASS 28 60 only degree 0 tested 1 positive 813
+PASS 29 59 only degree 0 tested 1 positive 871
+PASS 30 58 only degree 0 tested 1 positive 931
+PASS 31 57 only degree 0 tested 1 positive 993
+PASS 32 56 only degree 0 tested 1 positive 1057
+PASS 33 55 only degree 0 tested 1 positive 1123
+PASS 34 54 only degree 0 tested 1 positive 1191
+PASS 35 53 only degree 0 tested 1 positive 1261
+PASS 36 52 only degree 0 tested 1 positive 1333
+PASS 37 51 only degree 0 tested 1 positive 1407
+GRAM 88 38 entries 16274 margin ratio 2
+GRAM 88 39 entries 16102 margin ratio 6
+GRAM 88 40 entries 15931 margin ratio 10
+GRAM 88 41 entries 15759 margin ratio 26
+GRAM 88 42 entries 15588 margin ratio 40
+GRAM 88 43 entries 15416 margin ratio 75
+COVERED 88 44 cuts
+PASS 2 87 only degree 0 tested 1 positive 7
+PASS 3 86 only degree 0 tested 1 positive 13
+PASS 4 85 only degree 0 tested 1 positive 21
+PASS 5 84 only degree 0 tested 1 positive 31
+PASS 6 83 only degree 0 tested 1 positive 43
+PASS 7 82 only degree 0 tested 1 positive 57
+PASS 8 81 only degree 0 tested 1 positive 73
+PASS 9 80 only degree 0 tested 1 positive 91
+PASS 10 79 only degree 0 tested 1 positive 111
+PASS 11 78 only degree 0 tested 1 positive 133
+PASS 12 77 only degree 0 tested 1 positive 157
+PASS 13 76 only degree 0 tested 1 positive 183
+PASS 26 63 only degree 0 tested 1 positive 703
+PASS 27 62 only degree 0 tested 1 positive 757
+PASS 28 61 only degree 0 tested 1 positive 813
+PASS 29 60 only degree 0 tested 1 positive 871
+PASS 30 59 only degree 0 tested 1 positive 931
+PASS 31 58 only degree 0 tested 1 positive 993
+PASS 32 57 only degree 0 tested 1 positive 1057
+PASS 33 56 only degree 0 tested 1 positive 1123
+GRAM 89 34 entries 17415 margin ratio 6208502630013
+GRAM 89 35 entries 17241 margin ratio 7516626767130
+GRAM 89 36 entries 17068 margin ratio 28309355602135
+PASS 37 52 only degree 0 tested 1 positive 1407
+PASS 38 51 only degree 0 tested 1 positive 1483
+GRAM 89 39 entries 16547 margin ratio 3
+GRAM 89 40 entries 16374 margin ratio 7
+GRAM 89 41 entries 16200 margin ratio 11
+GRAM 89 42 entries 16027 margin ratio 31
+GRAM 89 43 entries 15853 margin ratio 31
+COVERED 89 44 cuts
+PASS 2 88 only degree 0 tested 1 positive 7
+PASS 3 87 only degree 0 tested 1 positive 13
+PASS 4 86 only degree 0 tested 1 positive 21
+PASS 5 85 only degree 0 tested 1 positive 31
+PASS 6 84 only degree 0 tested 1 positive 43
+PASS 7 83 only degree 0 tested 1 positive 57
+PASS 8 82 only degree 0 tested 1 positive 73
+PASS 9 81 only degree 0 tested 1 positive 91
+PASS 10 80 only degree 0 tested 1 positive 111
+PASS 11 79 only degree 0 tested 1 positive 133
+PASS 12 78 only degree 0 tested 1 positive 157
+PASS 13 77 only degree 0 tested 1 positive 183
+PASS 26 64 only degree 0 tested 1 positive 703
+PASS 27 63 only degree 0 tested 1 positive 757
+PASS 28 62 only degree 0 tested 1 positive 813
+PASS 29 61 only degree 0 tested 1 positive 871
+PASS 30 60 only degree 0 tested 1 positive 931
+PASS 31 59 only degree 0 tested 1 positive 993
+PASS 32 58 only degree 0 tested 1 positive 1057
+PASS 33 57 only degree 0 tested 1 positive 1123
+PASS 34 56 only degree 0 tested 1 positive 1191
+GRAM 90 35 entries 17706 margin ratio 3870297944759
+GRAM 90 36 entries 17531 margin ratio 9655140043026
+GRAM 90 37 entries 17355 margin ratio 46339512556014
+GRAM 90 38 entries 17180 margin ratio 146658631726116
+PASS 39 51 only degree 0 tested 1 positive 1561
+GRAM 90 40 entries 16829 margin ratio 5
+GRAM 90 41 entries 16653 margin ratio 7
+GRAM 90 42 entries 16478 margin ratio 20
+GRAM 90 43 entries 16302 margin ratio 38
+GRAM 90 44 entries 16127 margin ratio 65
+COVERED 90 45 cuts
+PASS 2 89 only degree 0 tested 1 positive 7
+PASS 3 88 only degree 0 tested 1 positive 13
+PASS 4 87 only degree 0 tested 1 positive 21
+PASS 5 86 only degree 0 tested 1 positive 31
+PASS 6 85 only degree 0 tested 1 positive 43
+PASS 7 84 only degree 0 tested 1 positive 57
+PASS 8 83 only degree 0 tested 1 positive 73
+PASS 9 82 only degree 0 tested 1 positive 91
+PASS 10 81 only degree 0 tested 1 positive 111
+PASS 11 80 only degree 0 tested 1 positive 133
+PASS 12 79 only degree 0 tested 1 positive 157
+PASS 13 78 only degree 0 tested 1 positive 183
+PASS 26 65 only degree 0 tested 1 positive 703
+PASS 27 64 only degree 0 tested 1 positive 757
+PASS 28 63 only degree 0 tested 1 positive 813
+PASS 29 62 only degree 0 tested 1 positive 871
+PASS 30 61 only degree 0 tested 1 positive 931
+PASS 31 60 only degree 0 tested 1 positive 993
+PASS 32 59 only degree 0 tested 1 positive 1057
+PASS 33 58 only degree 0 tested 1 positive 1123
+GRAM 91 34 entries 18349 margin ratio 417581686762
+PASS 35 56 only degree 0 tested 1 positive 1261
+GRAM 91 36 entries 17994 margin ratio 4614084052095
+GRAM 91 37 entries 17816 margin ratio 7747922740996
+GRAM 91 38 entries 17639 margin ratio 42715099968277
+PASS 39 52 only degree 0 tested 1 positive 1561
+PASS 40 51 only degree 0 tested 1 positive 1641
+GRAM 91 41 entries 17106 margin ratio 5
+GRAM 91 42 entries 16929 margin ratio 8
+GRAM 91 43 entries 16751 margin ratio 22
+GRAM 91 44 entries 16574 margin ratio 36
+COVERED 91 45 cuts
+PASS 2 90 only degree 0 tested 1 positive 7
+PASS 3 89 only degree 0 tested 1 positive 13
+PASS 4 88 only degree 0 tested 1 positive 21
+PASS 5 87 only degree 0 tested 1 positive 31
+PASS 6 86 only degree 0 tested 1 positive 43
+PASS 7 85 only degree 0 tested 1 positive 57
+PASS 8 84 only degree 0 tested 1 positive 73
+PASS 9 83 only degree 0 tested 1 positive 91
+PASS 10 82 only degree 0 tested 1 positive 111
+PASS 11 81 only degree 0 tested 1 positive 133
+PASS 12 80 only degree 0 tested 1 positive 157
+PASS 13 79 only degree 0 tested 1 positive 183
+PASS 26 66 only degree 0 tested 1 positive 703
+PASS 27 65 only degree 0 tested 1 positive 757
+PASS 28 64 only degree 0 tested 1 positive 813
+PASS 29 63 only degree 0 tested 1 positive 871
+PASS 30 62 only degree 0 tested 1 positive 931
+PASS 31 61 only degree 0 tested 1 positive 993
+PASS 32 60 only degree 0 tested 1 positive 1057
+PASS 33 59 only degree 0 tested 1 positive 1123
+GRAM 92 34 entries 18828 margin ratio 224605181404
+PASS 35 57 only degree 0 tested 1 positive 1261
+PASS 36 56 only degree 0 tested 1 positive 1333
+GRAM 92 37 entries 18289 margin ratio 7268273304761
+GRAM 92 38 entries 18110 margin ratio 30141853993777
+GRAM 92 39 entries 17930 margin ratio 69557298075953
+GRAM 92 40 entries 17751 margin ratio 179465042920016
+GRAM 92 41 entries 17571 margin ratio 4
+GRAM 92 42 entries 17392 margin ratio 6
+GRAM 92 43 entries 17212 margin ratio 11
+GRAM 92 44 entries 17033 margin ratio 21
+GRAM 92 45 entries 16853 margin ratio 48
+COVERED 92 46 cuts
+PASS 2 91 only degree 0 tested 1 positive 7
+PASS 3 90 only degree 0 tested 1 positive 13
+PASS 4 89 only degree 0 tested 1 positive 21
+PASS 5 88 only degree 0 tested 1 positive 31
+PASS 6 87 only degree 0 tested 1 positive 43
+PASS 7 86 only degree 0 tested 1 positive 57
+PASS 8 85 only degree 0 tested 1 positive 73
+PASS 9 84 only degree 0 tested 1 positive 91
+PASS 10 83 only degree 0 tested 1 positive 111
+PASS 11 82 only degree 0 tested 1 positive 133
+PASS 12 81 only degree 0 tested 1 positive 157
+PASS 13 80 only degree 0 tested 1 positive 183
+PASS 26 67 only degree 0 tested 1 positive 703
+PASS 27 66 only degree 0 tested 1 positive 757
+PASS 28 65 only degree 0 tested 1 positive 813
+PASS 29 64 only degree 0 tested 1 positive 871
+PASS 30 63 only degree 0 tested 1 positive 931
+PASS 31 62 only degree 0 tested 1 positive 993
+PASS 32 61 only degree 0 tested 1 positive 1057
+PASS 33 60 only degree 0 tested 1 positive 1123
+PASS 34 59 only degree 0 tested 1 positive 1191
+PASS 35 58 only degree 0 tested 1 positive 1261
+PASS 36 57 only degree 0 tested 1 positive 1333
+GRAM 93 37 entries 18762 margin ratio 2589062690532
+GRAM 93 38 entries 18581 margin ratio 15238865801485
+GRAM 93 39 entries 18399 margin ratio 35833396948218
+GRAM 93 40 entries 18218 margin ratio 136388323617075
+GRAM 93 41 entries 18036 margin ratio 2
+GRAM 93 42 entries 17855 margin ratio 4
+GRAM 93 43 entries 17673 margin ratio 8
+GRAM 93 44 entries 17492 margin ratio 20
+GRAM 93 45 entries 17310 margin ratio 38
+COVERED 93 46 cuts
+PASS 2 92 only degree 0 tested 1 positive 7
+PASS 3 91 only degree 0 tested 1 positive 13
+PASS 4 90 only degree 0 tested 1 positive 21
+PASS 5 89 only degree 0 tested 1 positive 31
+PASS 6 88 only degree 0 tested 1 positive 43
+PASS 7 87 only degree 0 tested 1 positive 57
+PASS 8 86 only degree 0 tested 1 positive 73
+PASS 9 85 only degree 0 tested 1 positive 91
+PASS 10 84 only degree 0 tested 1 positive 111
+PASS 11 83 only degree 0 tested 1 positive 133
+PASS 12 82 only degree 0 tested 1 positive 157
+PASS 13 81 only degree 0 tested 1 positive 183
+PASS 26 68 only degree 0 tested 1 positive 703
+PASS 27 67 only degree 0 tested 1 positive 757
+PASS 28 66 only degree 0 tested 1 positive 813
+PASS 29 65 only degree 0 tested 1 positive 871
+PASS 30 64 only degree 0 tested 1 positive 931
+PASS 31 63 only degree 0 tested 1 positive 993
+PASS 32 62 only degree 0 tested 1 positive 1057
+PASS 33 61 only degree 0 tested 1 positive 1123
+GRAM 94 34 entries 19798 margin ratio 61173833087
+PASS 35 59 only degree 0 tested 1 positive 1261
+PASS 36 58 only degree 0 tested 1 positive 1333
+PASS 37 57 only degree 0 tested 1 positive 1407
+GRAM 94 38 entries 19064 margin ratio 3155710663701
+GRAM 94 39 entries 18880 margin ratio 30955059128419
+GRAM 94 40 entries 18697 margin ratio 49361510689773
+GRAM 94 41 entries 18513 margin ratio 177560961339181
+GRAM 94 42 entries 18330 margin ratio 3
+GRAM 94 43 entries 18146 margin ratio 5
+GRAM 94 44 entries 17963 margin ratio 8
+GRAM 94 45 entries 17779 margin ratio 22
+GRAM 94 46 entries 17596 margin ratio 27
+COVERED 94 47 cuts
+PASS 2 93 only degree 0 tested 1 positive 7
+PASS 3 92 only degree 0 tested 1 positive 13
+PASS 4 91 only degree 0 tested 1 positive 21
+PASS 5 90 only degree 0 tested 1 positive 31
+PASS 6 89 only degree 0 tested 1 positive 43
+PASS 7 88 only degree 0 tested 1 positive 57
+PASS 8 87 only degree 0 tested 1 positive 73
+PASS 9 86 only degree 0 tested 1 positive 91
+PASS 10 85 only degree 0 tested 1 positive 111
+PASS 11 84 only degree 0 tested 1 positive 133
+PASS 12 83 only degree 0 tested 1 positive 157
+PASS 13 82 only degree 0 tested 1 positive 183
+PASS 26 69 only degree 0 tested 1 positive 703
+PASS 27 68 only degree 0 tested 1 positive 757
+PASS 28 67 only degree 0 tested 1 positive 813
+PASS 29 66 only degree 0 tested 1 positive 871
+PASS 30 65 only degree 0 tested 1 positive 931
+PASS 31 64 only degree 0 tested 1 positive 993
+PASS 32 63 only degree 0 tested 1 positive 1057
+PASS 33 62 only degree 0 tested 1 positive 1123
+GRAM 95 34 entries 20289 margin ratio 27069464321
+GRAM 95 35 entries 20103 margin ratio 66932452430
+PASS 36 59 only degree 0 tested 1 positive 1333
+GRAM 95 37 entries 19732 margin ratio 1200385379520
+GRAM 95 38 entries 19547 margin ratio 3441912934997
+GRAM 95 39 entries 19361 margin ratio 9415602882437
+GRAM 95 40 entries 19176 margin ratio 23870313434997
+GRAM 95 41 entries 18990 margin ratio 73613843071875
+GRAM 95 42 entries 18805 margin ratio 201359107816033
+GRAM 95 43 entries 18619 margin ratio 2
+GRAM 95 44 entries 18434 margin ratio 7
+GRAM 95 45 entries 18248 margin ratio 14
+GRAM 95 46 entries 18063 margin ratio 28
+COVERED 95 47 cuts
+PASS 2 94 only degree 0 tested 1 positive 7
+PASS 3 93 only degree 0 tested 1 positive 13
+PASS 4 92 only degree 0 tested 1 positive 21
+PASS 5 91 only degree 0 tested 1 positive 31
+PASS 6 90 only degree 0 tested 1 positive 43
+PASS 7 89 only degree 0 tested 1 positive 57
+PASS 8 88 only degree 0 tested 1 positive 73
+PASS 9 87 only degree 0 tested 1 positive 91
+PASS 10 86 only degree 0 tested 1 positive 111
+PASS 11 85 only degree 0 tested 1 positive 133
+PASS 12 84 only degree 0 tested 1 positive 157
+PASS 13 83 only degree 0 tested 1 positive 183
+PASS 26 70 only degree 0 tested 1 positive 703
+PASS 27 69 only degree 0 tested 1 positive 757
+PASS 28 68 only degree 0 tested 1 positive 813
+PASS 29 67 only degree 0 tested 1 positive 871
+PASS 30 66 only degree 0 tested 1 positive 931
+PASS 31 65 only degree 0 tested 1 positive 993
+PASS 32 64 only degree 0 tested 1 positive 1057
+PASS 33 63 only degree 0 tested 1 positive 1123
+PASS 34 62 only degree 0 tested 1 positive 1191
+GRAM 96 35 entries 20604 margin ratio 51021709813
+PASS 36 60 only degree 0 tested 1 positive 1333
+GRAM 96 37 entries 20229 margin ratio 700729218929
+GRAM 96 38 entries 20042 margin ratio 1638325900807
+GRAM 96 39 entries 19854 margin ratio 4185722561455
+GRAM 96 40 entries 19667 margin ratio 10713870847240
+GRAM 96 41 entries 19479 margin ratio 25235969841146
+GRAM 96 42 entries 19292 margin ratio 96055936977927
+GRAM 96 43 entries 19104 margin ratio 2
+GRAM 96 44 entries 18917 margin ratio 4
+GRAM 96 45 entries 18729 margin ratio 8
+GRAM 96 46 entries 18542 margin ratio 16
+GRAM 96 47 entries 18354 margin ratio 33
+COVERED 96 48 cuts
+PASS 2 95 only degree 0 tested 1 positive 7
+PASS 3 94 only degree 0 tested 1 positive 13
+PASS 4 93 only degree 0 tested 1 positive 21
+PASS 5 92 only degree 0 tested 1 positive 31
+PASS 6 91 only degree 0 tested 1 positive 43
+PASS 7 90 only degree 0 tested 1 positive 57
+PASS 8 89 only degree 0 tested 1 positive 73
+PASS 9 88 only degree 0 tested 1 positive 91
+PASS 10 87 only degree 0 tested 1 positive 111
+PASS 11 86 only degree 0 tested 1 positive 133
+PASS 12 85 only degree 0 tested 1 positive 157
+PASS 13 84 only degree 0 tested 1 positive 183
+PASS 26 71 only degree 0 tested 1 positive 703
+PASS 27 70 only degree 0 tested 1 positive 757
+PASS 28 69 only degree 0 tested 1 positive 813
+PASS 29 68 only degree 0 tested 1 positive 871
+PASS 30 67 only degree 0 tested 1 positive 931
+PASS 31 66 only degree 0 tested 1 positive 993
+PASS 32 65 only degree 0 tested 1 positive 1057
+PASS 33 64 only degree 0 tested 1 positive 1123
+PASS 34 63 only degree 0 tested 1 positive 1191
+GRAM 97 35 entries 21105 margin ratio 18184791181
+GRAM 97 36 entries 20916 margin ratio 72446443028
+GRAM 97 37 entries 20726 margin ratio 366674211652
+GRAM 97 38 entries 20537 margin ratio 742163715420
+GRAM 97 39 entries 20347 margin ratio 1541479252015
+GRAM 97 40 entries 20158 margin ratio 5974242449902
+GRAM 97 41 entries 19968 margin ratio 17570468237984
+GRAM 97 42 entries 19779 margin ratio 92865311937906
+GRAM 97 43 entries 19589 margin ratio 178520632106381
+GRAM 97 44 entries 19400 margin ratio 2
+GRAM 97 45 entries 19210 margin ratio 5
+GRAM 97 46 entries 19021 margin ratio 4
+GRAM 97 47 entries 18831 margin ratio 21
+COVERED 97 48 cuts
+PASS 2 96 only degree 0 tested 1 positive 7
+PASS 3 95 only degree 0 tested 1 positive 13
+PASS 4 94 only degree 0 tested 1 positive 21
+PASS 5 93 only degree 0 tested 1 positive 31
+PASS 6 92 only degree 0 tested 1 positive 43
+PASS 7 91 only degree 0 tested 1 positive 57
+PASS 8 90 only degree 0 tested 1 positive 73
+PASS 9 89 only degree 0 tested 1 positive 91
+PASS 10 88 only degree 0 tested 1 positive 111
+PASS 11 87 only degree 0 tested 1 positive 133
+PASS 12 86 only degree 0 tested 1 positive 157
+PASS 13 85 only degree 0 tested 1 positive 183
+PASS 26 72 only degree 0 tested 1 positive 703
+PASS 27 71 only degree 0 tested 1 positive 757
+PASS 28 70 only degree 0 tested 1 positive 813
+PASS 29 69 only degree 0 tested 1 positive 871
+PASS 30 68 only degree 0 tested 1 positive 931
+PASS 31 67 only degree 0 tested 1 positive 993
+PASS 32 66 only degree 0 tested 1 positive 1057
+GRAM 98 33 entries 22001 margin ratio 600747128
+PASS 34 64 only degree 0 tested 1 positive 1191
+GRAM 98 35 entries 21618 margin ratio 9680904645
+GRAM 98 36 entries 21427 margin ratio 56192577117
+PASS 37 61 only degree 0 tested 1 positive 1407
+GRAM 98 38 entries 21044 margin ratio 337020988542
+GRAM 98 39 entries 20852 margin ratio 435585700538
+GRAM 98 40 entries 20661 margin ratio 4590513989092
+GRAM 98 41 entries 20469 margin ratio 15223183762025
+GRAM 98 42 entries 20278 margin ratio 34961346625181
+GRAM 98 43 entries 20086 margin ratio 60556280813581
+GRAM 98 44 entries 19895 margin ratio 176230936129382
+GRAM 98 45 entries 19703 margin ratio 2
+GRAM 98 46 entries 19512 margin ratio 6
+GRAM 98 47 entries 19320 margin ratio 9
+GRAM 98 48 entries 19129 margin ratio 23
+COVERED 98 49 cuts
+PASS 2 97 only degree 0 tested 1 positive 7
+PASS 3 96 only degree 0 tested 1 positive 13
+PASS 4 95 only degree 0 tested 1 positive 21
+PASS 5 94 only degree 0 tested 1 positive 31
+PASS 6 93 only degree 0 tested 1 positive 43
+PASS 7 92 only degree 0 tested 1 positive 57
+PASS 8 91 only degree 0 tested 1 positive 73
+PASS 9 90 only degree 0 tested 1 positive 91
+PASS 10 89 only degree 0 tested 1 positive 111
+PASS 11 88 only degree 0 tested 1 positive 133
+PASS 12 87 only degree 0 tested 1 positive 157
+PASS 13 86 only degree 0 tested 1 positive 183
+PASS 26 73 only degree 0 tested 1 positive 703
+PASS 27 72 only degree 0 tested 1 positive 757
+PASS 28 71 only degree 0 tested 1 positive 813
+PASS 29 70 only degree 0 tested 1 positive 871
+PASS 30 69 only degree 0 tested 1 positive 931
+PASS 31 68 only degree 0 tested 1 positive 993
+PASS 32 67 only degree 0 tested 1 positive 1057
+PASS 33 66 only degree 0 tested 1 positive 1123
+PASS 34 65 only degree 0 tested 1 positive 1191
+PASS 35 64 only degree 0 tested 1 positive 1261
+GRAM 99 36 entries 21938 margin ratio 23806785384
+GRAM 99 37 entries 21744 margin ratio 77784813600
+GRAM 99 38 entries 21551 margin ratio 157124918161
+GRAM 99 39 entries 21357 margin ratio 353329279824
+GRAM 99 40 entries 21164 margin ratio 1207362527514
+GRAM 99 41 entries 20970 margin ratio 6630831097024
+GRAM 99 42 entries 20777 margin ratio 9082661364507
+GRAM 99 43 entries 20583 margin ratio 39240343539619
+GRAM 99 44 entries 20390 margin ratio 53185713143191
+GRAM 99 45 entries 20196 margin ratio 1
+GRAM 99 46 entries 20003 margin ratio 2
+GRAM 99 47 entries 19809 margin ratio 7
+GRAM 99 48 entries 19616 margin ratio 14
+COVERED 99 49 cuts
+PASS 2 98 only degree 0 tested 1 positive 7
+PASS 3 97 only degree 0 tested 1 positive 13
+PASS 4 96 only degree 0 tested 1 positive 21
+PASS 5 95 only degree 0 tested 1 positive 31
+PASS 6 94 only degree 0 tested 1 positive 43
+PASS 7 93 only degree 0 tested 1 positive 57
+PASS 8 92 only degree 0 tested 1 positive 73
+PASS 9 91 only degree 0 tested 1 positive 91
+PASS 10 90 only degree 0 tested 1 positive 111
+PASS 11 89 only degree 0 tested 1 positive 133
+PASS 12 88 only degree 0 tested 1 positive 157
+PASS 13 87 only degree 0 tested 1 positive 183
+PASS 26 74 only degree 0 tested 1 positive 703
+PASS 27 73 only degree 0 tested 1 positive 757
+PASS 28 72 only degree 0 tested 1 positive 813
+PASS 29 71 only degree 0 tested 1 positive 871
+PASS 30 70 only degree 0 tested 1 positive 931
+PASS 31 69 only degree 0 tested 1 positive 993
+PASS 32 68 only degree 0 tested 1 positive 1057
+PASS 33 67 only degree 0 tested 1 positive 1123
+GRAM 100 34 entries 22852 margin ratio 397817405
+PASS 35 65 only degree 0 tested 1 positive 1261
+PASS 36 64 only degree 0 tested 1 positive 1333
+GRAM 100 37 entries 22265 margin ratio 15847723207
+GRAM 100 38 entries 22070 margin ratio 61364304976
+GRAM 100 39 entries 21874 margin ratio 186873441708
+GRAM 100 40 entries 21679 margin ratio 939020093076
+GRAM 100 41 entries 21483 margin ratio 2519858361943
+GRAM 100 42 entries 21288 margin ratio 5982915510571
+GRAM 100 43 entries 21092 margin ratio 11973672592169
+GRAM 100 44 entries 20897 margin ratio 47287636168449
+GRAM 100 45 entries 20701 margin ratio 206716871263346
+GRAM 100 46 entries 20506 margin ratio 183158017276370
+GRAM 100 47 entries 20310 margin ratio 3
+GRAM 100 48 entries 20115 margin ratio 5
+GRAM 100 49 entries 19919 margin ratio 10
+COVERED 100 50 cuts
+PASS 100 2500 {'Pauli': 99, 'middle': 97, 'individual matrix': 1416, 'all complementary sizes': 720, 'individual Gram': 168}
+
+flint
+0792481151e682fc751bc522f05b8c00381751d63d3e52df2767c0a01a654bf4 points.json.gz
+7e81d06f0e7d92ad95867e2834ab35802a9d4251870cdf63a96e4ea6ac1db543 n100.json.gz
+e801023b712f1bf5f2cf8030abf5b5fd1a538febfce4d7db4c1cfce8e8ea2fd2 n64.json.gz
+7bb1b67f8fe8d03aeb6b8d07bdc16521ded52941346710c4543227b8a8a3c634 n76.json.gz
+202b7c988adb635cbb04fa3e1c4f32eecfb02e7cf76a552e23a57e4e8d4572dd n78.json.gz
+6651efda1f0823612765afb01040b5de48c8557d8ba558586ce771009e844bff n79.json.gz
+0aef8d27aef640d44e8788fd1adc74e4f101c6379c4da9b173c5742a74e63c04 n80.json.gz
+811d577ad70b6b478823988fc27b64533a79195ac1516f3de90fc9aff65fd45a n81.json.gz
+f52df8b533339956e0f44016550c2bec340a68ff3f44882eca7c1ec478f6b491 n82.json.gz
+60f8ec5ebba8c19a8346b12283172e476255d27d9e0a311da9415565f453194d n83.json.gz
+5e4c2975402d9286e84e7841a1b47d8b447f57c67f8856eecd866cc1607c0d88 n84.json.gz
+10dd00bf7d00b8275f7acd3bda41edbd0493b9f34c4dbcba332d005a1ece8b1b n85.json.gz
+6b52b71135b8ac31a756c9f774a3f812e974aa7a13e2e2e613ddd6e8a40223a1 n86.json.gz
+7d1d79a2f1e94126128f6f3f427b36ff981748093a668f7fd3d9882d9eeb1286 n87.json.gz
+fa9da76686ef2f9347da6b514cde5ff8e2afbd34033f36526148edd4a68bd090 n88.json.gz
+43fca332586e3296916b43864e80faafb9a1542aa99545a0a34b13d7e5721a0c n89.json.gz
+b3dca065fb79e9982580a3e840db92cb03982fb3ad3eb121bc9a5694aac6547a n90.json.gz
+99841d9367e01f6dd09aade6d2453c7e88678c3d088118df0c19907d480b3f03 n91.json.gz
+3cceb53118ce5e0ffcd18dfb4077f59b61f72494a270c57c6258aac9a00fc296 n92.json.gz
+4768f98318c4c23d2479e6e2d9b73756ebaf70f43747fdae44de06e33e479b41 n93.json.gz
+22894af346c62c1e11a1747ea8dc7fad14a641fe435794051c6b9c75c0d89b41 n94.json.gz
+b80f904f61e86102316e6c65346e46b08de204bc08b11a2313930f410cb81481 n95.json.gz
+ed2dc7d9fc6255cd0eb044ee0c25f4fb5ede23b14acf6eed221b9a5b1be60080 n96.json.gz
+37b62b9f3649e152ee23835f4f5b2ea41d2b734092663a631593898d51962308 n97.json.gz
+8a41e474df42be0d1e17d59d77fce4d42ad52a01feb0a39f98e75cd9097f7cc7 n98.json.gz
+a4d93fa19b1eb81eaf7e274742451ef83c96f93a0d6219c4a91929c68286897e n99.json.gz
+COVERED 2 1 cuts
+COVERED 3 1 cuts
+COVERED 4 2 cuts
+COVERED 5 2 cuts
+FLINT 2 4 positive 6
+COVERED 6 3 cuts
+FLINT 2 5 positive 6
+COVERED 7 3 cuts
+FLINT 2 6 positive 6
+FLINT 3 5 positive 12
+COVERED 8 4 cuts
+FLINT 2 7 positive 6
+FLINT 3 6 positive 12
+COVERED 9 4 cuts
+FLINT 2 8 positive 6
+FLINT 3 7 positive 12
+FLINT 4 6 positive 20
+COVERED 10 5 cuts
+FLINT 2 9 positive 6
+FLINT 3 8 positive 12
+FLINT 4 7 positive 20
+COVERED 11 5 cuts
+FLINT 2 10 positive 6
+FLINT 3 9 positive 12
+FLINT 4 8 positive 20
+FLINT 5 7 positive 30
+COVERED 12 6 cuts
+FLINT 2 11 positive 6
+FLINT 3 10 positive 12
+FLINT 4 9 positive 20
+FLINT 5 8 positive 30
+COVERED 13 6 cuts
+FLINT 2 12 positive 6
+FLINT 3 11 positive 12
+FLINT 4 10 positive 20
+FLINT 5 9 positive 30
+FLINT 6 8 positive 42
+COVERED 14 7 cuts
+FLINT 2 13 positive 6
+FLINT 3 12 positive 12
+FLINT 4 11 positive 20
+FLINT 5 10 positive 30
+FLINT 6 9 positive 42
+COVERED 15 7 cuts
+FLINT 2 14 positive 6
+FLINT 3 13 positive 12
+FLINT 4 12 positive 20
+FLINT 5 11 positive 30
+FLINT 6 10 positive 42
+FLINT 7 9 positive 56
+COVERED 16 8 cuts
+FLINT 2 15 positive 6
+FLINT 3 14 positive 12
+FLINT 4 13 positive 20
+FLINT 5 12 positive 30
+FLINT 6 11 positive 42
+FLINT 7 10 positive 56
+COVERED 17 8 cuts
+FLINT 2 16 positive 6
+FLINT 3 15 positive 12
+FLINT 4 14 positive 20
+FLINT 5 13 positive 30
+FLINT 6 12 positive 42
+FLINT 7 11 positive 56
+FLINT 8 10 positive 72
+COVERED 18 9 cuts
+FLINT 2 17 positive 6
+FLINT 3 16 positive 12
+FLINT 4 15 positive 20
+FLINT 5 14 positive 30
+FLINT 6 13 positive 42
+FLINT 7 12 positive 56
+FLINT 8 11 positive 72
+COVERED 19 9 cuts
+FLINT 2 18 positive 6
+FLINT 3 17 positive 12
+FLINT 4 16 positive 20
+FLINT 5 15 positive 30
+FLINT 6 14 positive 42
+FLINT 7 13 positive 56
+FLINT 8 12 positive 72
+FLINT 9 11 positive 90
+COVERED 20 10 cuts
+FLINT 2 19 positive 6
+FLINT 3 18 positive 12
+FLINT 4 17 positive 20
+FLINT 5 16 positive 30
+FLINT 6 15 positive 42
+FLINT 7 14 positive 56
+FLINT 8 13 positive 72
+FLINT 9 12 positive 90
+COVERED 21 10 cuts
+FLINT 2 20 positive 6
+FLINT 3 19 positive 12
+FLINT 4 18 positive 20
+FLINT 5 17 positive 30
+FLINT 6 16 positive 42
+FLINT 7 15 positive 56
+FLINT 8 14 positive 72
+FLINT 9 13 positive 90
+FLINT 10 12 positive 110
+COVERED 22 11 cuts
+FLINT 2 21 positive 6
+FLINT 3 20 positive 12
+FLINT 4 19 positive 20
+FLINT 5 18 positive 30
+FLINT 6 17 positive 42
+FLINT 7 16 positive 56
+FLINT 8 15 positive 72
+FLINT 9 14 positive 90
+FLINT 10 13 positive 110
+COVERED 23 11 cuts
+FLINT 2 22 positive 6
+FLINT 3 21 positive 12
+FLINT 4 20 positive 20
+FLINT 5 19 positive 30
+FLINT 6 18 positive 42
+FLINT 7 17 positive 56
+FLINT 8 16 positive 72
+FLINT 9 15 positive 90
+FLINT 10 14 positive 110
+FLINT 11 13 positive 132
+COVERED 24 12 cuts
+FLINT 2 23 positive 6
+FLINT 3 22 positive 12
+FLINT 4 21 positive 20
+FLINT 5 20 positive 30
+FLINT 6 19 positive 42
+FLINT 7 18 positive 56
+FLINT 8 17 positive 72
+FLINT 9 16 positive 90
+FLINT 10 15 positive 110
+FLINT 11 14 positive 132
+COVERED 25 12 cuts
+FLINT 2 24 positive 6
+FLINT 3 23 positive 12
+FLINT 4 22 positive 20
+FLINT 5 21 positive 30
+FLINT 6 20 positive 42
+FLINT 7 19 positive 56
+FLINT 8 18 positive 72
+FLINT 9 17 positive 90
+FLINT 10 16 positive 110
+FLINT 11 15 positive 132
+FLINT 12 14 positive 156
+COVERED 26 13 cuts
+FLINT 2 25 positive 6
+FLINT 3 24 positive 12
+FLINT 4 23 positive 20
+FLINT 5 22 positive 30
+FLINT 6 21 positive 42
+FLINT 7 20 positive 56
+FLINT 8 19 positive 72
+FLINT 9 18 positive 90
+FLINT 10 17 positive 110
+FLINT 11 16 positive 132
+FLINT 12 15 positive 156
+COVERED 27 13 cuts
+FLINT 2 26 positive 6
+FLINT 3 25 positive 12
+FLINT 4 24 positive 20
+FLINT 5 23 positive 30
+FLINT 6 22 positive 42
+FLINT 7 21 positive 56
+FLINT 8 20 positive 72
+FLINT 9 19 positive 90
+FLINT 10 18 positive 110
+FLINT 11 17 positive 132
+FLINT 12 16 positive 156
+FLINT 13 15 positive 182
+COVERED 28 14 cuts
+FLINT 2 27 positive 6
+FLINT 3 26 positive 12
+FLINT 4 25 positive 20
+FLINT 5 24 positive 30
+FLINT 6 23 positive 42
+FLINT 7 22 positive 56
+FLINT 8 21 positive 72
+FLINT 9 20 positive 90
+FLINT 10 19 positive 110
+FLINT 11 18 positive 132
+FLINT 12 17 positive 156
+FLINT 13 16 positive 182
+COVERED 29 14 cuts
+FLINT 2 28 positive 6
+FLINT 3 27 positive 12
+FLINT 4 26 positive 20
+FLINT 5 25 positive 30
+FLINT 6 24 positive 42
+FLINT 7 23 positive 56
+FLINT 8 22 positive 72
+FLINT 9 21 positive 90
+FLINT 10 20 positive 110
+FLINT 11 19 positive 132
+FLINT 12 18 positive 156
+FLINT 13 17 positive 182
+COVERED 30 15 cuts
+FLINT 2 29 positive 6
+FLINT 3 28 positive 12
+FLINT 4 27 positive 20
+FLINT 5 26 positive 30
+FLINT 6 25 positive 42
+FLINT 7 24 positive 56
+FLINT 8 23 positive 72
+FLINT 9 22 positive 90
+FLINT 10 21 positive 110
+FLINT 11 20 positive 132
+FLINT 12 19 positive 156
+FLINT 13 18 positive 182
+COVERED 31 15 cuts
+FLINT 2 30 positive 6
+FLINT 3 29 positive 12
+FLINT 4 28 positive 20
+FLINT 5 27 positive 30
+FLINT 6 26 positive 42
+FLINT 7 25 positive 56
+FLINT 8 24 positive 72
+FLINT 9 23 positive 90
+FLINT 10 22 positive 110
+FLINT 11 21 positive 132
+FLINT 12 20 positive 156
+FLINT 13 19 positive 182
+COVERED 32 16 cuts
+FLINT 2 31 positive 6
+FLINT 3 30 positive 12
+FLINT 4 29 positive 20
+FLINT 5 28 positive 30
+FLINT 6 27 positive 42
+FLINT 7 26 positive 56
+FLINT 8 25 positive 72
+FLINT 9 24 positive 90
+FLINT 10 23 positive 110
+FLINT 11 22 positive 132
+FLINT 12 21 positive 156
+FLINT 13 20 positive 182
+COVERED 33 16 cuts
+FLINT 2 32 positive 6
+FLINT 3 31 positive 12
+FLINT 4 30 positive 20
+FLINT 5 29 positive 30
+FLINT 6 28 positive 42
+FLINT 7 27 positive 56
+FLINT 8 26 positive 72
+FLINT 9 25 positive 90
+FLINT 10 24 positive 110
+FLINT 11 23 positive 132
+FLINT 12 22 positive 156
+FLINT 13 21 positive 182
+COVERED 34 17 cuts
+FLINT 2 33 positive 6
+FLINT 3 32 positive 12
+FLINT 4 31 positive 20
+FLINT 5 30 positive 30
+FLINT 6 29 positive 42
+FLINT 7 28 positive 56
+FLINT 8 27 positive 72
+FLINT 9 26 positive 90
+FLINT 10 25 positive 110
+FLINT 11 24 positive 132
+FLINT 12 23 positive 156
+FLINT 13 22 positive 182
+COVERED 35 17 cuts
+FLINT 2 34 positive 6
+FLINT 3 33 positive 12
+FLINT 4 32 positive 20
+FLINT 5 31 positive 30
+FLINT 6 30 positive 42
+FLINT 7 29 positive 56
+FLINT 8 28 positive 72
+FLINT 9 27 positive 90
+FLINT 10 26 positive 110
+FLINT 11 25 positive 132
+FLINT 12 24 positive 156
+FLINT 13 23 positive 182
+COVERED 36 18 cuts
+FLINT 2 35 positive 6
+FLINT 3 34 positive 12
+FLINT 4 33 positive 20
+FLINT 5 32 positive 30
+FLINT 6 31 positive 42
+FLINT 7 30 positive 56
+FLINT 8 29 positive 72
+FLINT 9 28 positive 90
+FLINT 10 27 positive 110
+FLINT 11 26 positive 132
+FLINT 12 25 positive 156
+FLINT 13 24 positive 182
+COVERED 37 18 cuts
+FLINT 2 36 positive 6
+FLINT 3 35 positive 12
+FLINT 4 34 positive 20
+FLINT 5 33 positive 30
+FLINT 6 32 positive 42
+FLINT 7 31 positive 56
+FLINT 8 30 positive 72
+FLINT 9 29 positive 90
+FLINT 10 28 positive 110
+FLINT 11 27 positive 132
+FLINT 12 26 positive 156
+FLINT 13 25 positive 182
+COVERED 38 19 cuts
+FLINT 2 37 positive 6
+FLINT 3 36 positive 12
+FLINT 4 35 positive 20
+FLINT 5 34 positive 30
+FLINT 6 33 positive 42
+FLINT 7 32 positive 56
+FLINT 8 31 positive 72
+FLINT 9 30 positive 90
+FLINT 10 29 positive 110
+FLINT 11 28 positive 132
+FLINT 12 27 positive 156
+FLINT 13 26 positive 182
+COVERED 39 19 cuts
+FLINT 2 38 positive 6
+FLINT 3 37 positive 12
+FLINT 4 36 positive 20
+FLINT 5 35 positive 30
+FLINT 6 34 positive 42
+FLINT 7 33 positive 56
+FLINT 8 32 positive 72
+FLINT 9 31 positive 90
+FLINT 10 30 positive 110
+FLINT 11 29 positive 132
+FLINT 12 28 positive 156
+FLINT 13 27 positive 182
+COVERED 40 20 cuts
+FLINT 2 39 positive 6
+FLINT 3 38 positive 12
+FLINT 4 37 positive 20
+FLINT 5 36 positive 30
+FLINT 6 35 positive 42
+FLINT 7 34 positive 56
+FLINT 8 33 positive 72
+FLINT 9 32 positive 90
+FLINT 10 31 positive 110
+FLINT 11 30 positive 132
+FLINT 12 29 positive 156
+FLINT 13 28 positive 182
+COVERED 41 20 cuts
+FLINT 2 40 positive 6
+FLINT 3 39 positive 12
+FLINT 4 38 positive 20
+FLINT 5 37 positive 30
+FLINT 6 36 positive 42
+FLINT 7 35 positive 56
+FLINT 8 34 positive 72
+FLINT 9 33 positive 90
+FLINT 10 32 positive 110
+FLINT 11 31 positive 132
+FLINT 12 30 positive 156
+FLINT 13 29 positive 182
+COVERED 42 21 cuts
+FLINT 2 41 positive 6
+FLINT 3 40 positive 12
+FLINT 4 39 positive 20
+FLINT 5 38 positive 30
+FLINT 6 37 positive 42
+FLINT 7 36 positive 56
+FLINT 8 35 positive 72
+FLINT 9 34 positive 90
+FLINT 10 33 positive 110
+FLINT 11 32 positive 132
+FLINT 12 31 positive 156
+FLINT 13 30 positive 182
+COVERED 43 21 cuts
+FLINT 2 42 positive 6
+FLINT 3 41 positive 12
+FLINT 4 40 positive 20
+FLINT 5 39 positive 30
+FLINT 6 38 positive 42
+FLINT 7 37 positive 56
+FLINT 8 36 positive 72
+FLINT 9 35 positive 90
+FLINT 10 34 positive 110
+FLINT 11 33 positive 132
+FLINT 12 32 positive 156
+FLINT 13 31 positive 182
+COVERED 44 22 cuts
+FLINT 2 43 positive 6
+FLINT 3 42 positive 12
+FLINT 4 41 positive 20
+FLINT 5 40 positive 30
+FLINT 6 39 positive 42
+FLINT 7 38 positive 56
+FLINT 8 37 positive 72
+FLINT 9 36 positive 90
+FLINT 10 35 positive 110
+FLINT 11 34 positive 132
+FLINT 12 33 positive 156
+FLINT 13 32 positive 182
+COVERED 45 22 cuts
+FLINT 2 44 positive 6
+FLINT 3 43 positive 12
+FLINT 4 42 positive 20
+FLINT 5 41 positive 30
+FLINT 6 40 positive 42
+FLINT 7 39 positive 56
+FLINT 8 38 positive 72
+FLINT 9 37 positive 90
+FLINT 10 36 positive 110
+FLINT 11 35 positive 132
+FLINT 12 34 positive 156
+FLINT 13 33 positive 182
+COVERED 46 23 cuts
+FLINT 2 45 positive 6
+FLINT 3 44 positive 12
+FLINT 4 43 positive 20
+FLINT 5 42 positive 30
+FLINT 6 41 positive 42
+FLINT 7 40 positive 56
+FLINT 8 39 positive 72
+FLINT 9 38 positive 90
+FLINT 10 37 positive 110
+FLINT 11 36 positive 132
+FLINT 12 35 positive 156
+FLINT 13 34 positive 182
+COVERED 47 23 cuts
+FLINT 2 46 positive 6
+FLINT 3 45 positive 12
+FLINT 4 44 positive 20
+FLINT 5 43 positive 30
+FLINT 6 42 positive 42
+FLINT 7 41 positive 56
+FLINT 8 40 positive 72
+FLINT 9 39 positive 90
+FLINT 10 38 positive 110
+FLINT 11 37 positive 132
+FLINT 12 36 positive 156
+FLINT 13 35 positive 182
+COVERED 48 24 cuts
+FLINT 2 47 positive 6
+FLINT 3 46 positive 12
+FLINT 4 45 positive 20
+FLINT 5 44 positive 30
+FLINT 6 43 positive 42
+FLINT 7 42 positive 56
+FLINT 8 41 positive 72
+FLINT 9 40 positive 90
+FLINT 10 39 positive 110
+FLINT 11 38 positive 132
+FLINT 12 37 positive 156
+FLINT 13 36 positive 182
+COVERED 49 24 cuts
+FLINT 2 48 positive 6
+FLINT 3 47 positive 12
+FLINT 4 46 positive 20
+FLINT 5 45 positive 30
+FLINT 6 44 positive 42
+FLINT 7 43 positive 56
+FLINT 8 42 positive 72
+FLINT 9 41 positive 90
+FLINT 10 40 positive 110
+FLINT 11 39 positive 132
+FLINT 12 38 positive 156
+FLINT 13 37 positive 182
+COVERED 50 25 cuts
+FLINT 2 49 positive 6
+FLINT 3 48 positive 12
+FLINT 4 47 positive 20
+FLINT 5 46 positive 30
+FLINT 6 45 positive 42
+FLINT 7 44 positive 56
+FLINT 8 43 positive 72
+FLINT 9 42 positive 90
+FLINT 10 41 positive 110
+FLINT 11 40 positive 132
+FLINT 12 39 positive 156
+FLINT 13 38 positive 182
+COVERED 51 25 cuts
+FLINT 2 50 positive 6
+FLINT 3 49 positive 12
+FLINT 4 48 positive 20
+FLINT 5 47 positive 30
+FLINT 6 46 positive 42
+FLINT 7 45 positive 56
+FLINT 8 44 positive 72
+FLINT 9 43 positive 90
+FLINT 10 42 positive 110
+FLINT 11 41 positive 132
+FLINT 12 40 positive 156
+FLINT 13 39 positive 182
+COVERED 52 26 cuts
+FLINT 2 51 positive 6
+FLINT 3 50 positive 12
+FLINT 4 49 positive 20
+FLINT 5 48 positive 30
+FLINT 6 47 positive 42
+FLINT 7 46 positive 56
+FLINT 8 45 positive 72
+FLINT 9 44 positive 90
+FLINT 10 43 positive 110
+FLINT 11 42 positive 132
+FLINT 12 41 positive 156
+FLINT 13 40 positive 182
+COVERED 53 26 cuts
+FLINT 2 52 positive 6
+FLINT 3 51 positive 12
+FLINT 4 50 positive 20
+FLINT 5 49 positive 30
+FLINT 6 48 positive 42
+FLINT 7 47 positive 56
+FLINT 8 46 positive 72
+FLINT 9 45 positive 90
+FLINT 10 44 positive 110
+FLINT 11 43 positive 132
+FLINT 12 42 positive 156
+FLINT 13 41 positive 182
+FLINT 26 28 positive 702
+COVERED 54 27 cuts
+FLINT 2 53 positive 6
+FLINT 3 52 positive 12
+FLINT 4 51 positive 20
+FLINT 5 50 positive 30
+FLINT 6 49 positive 42
+FLINT 7 48 positive 56
+FLINT 8 47 positive 72
+FLINT 9 46 positive 90
+FLINT 10 45 positive 110
+FLINT 11 44 positive 132
+FLINT 12 43 positive 156
+FLINT 13 42 positive 182
+FLINT 26 29 positive 702
+COVERED 55 27 cuts
+FLINT 2 54 positive 6
+FLINT 3 53 positive 12
+FLINT 4 52 positive 20
+FLINT 5 51 positive 30
+FLINT 6 50 positive 42
+FLINT 7 49 positive 56
+FLINT 8 48 positive 72
+FLINT 9 47 positive 90
+FLINT 10 46 positive 110
+FLINT 11 45 positive 132
+FLINT 12 44 positive 156
+FLINT 13 43 positive 182
+FLINT 26 30 positive 702
+FLINT 27 29 positive 756
+COVERED 56 28 cuts
+FLINT 2 55 positive 6
+FLINT 3 54 positive 12
+FLINT 4 53 positive 20
+FLINT 5 52 positive 30
+FLINT 6 51 positive 42
+FLINT 7 50 positive 56
+FLINT 8 49 positive 72
+FLINT 9 48 positive 90
+FLINT 10 47 positive 110
+FLINT 11 46 positive 132
+FLINT 12 45 positive 156
+FLINT 13 44 positive 182
+FLINT 26 31 positive 702
+FLINT 27 30 positive 756
+COVERED 57 28 cuts
+FLINT 2 56 positive 6
+FLINT 3 55 positive 12
+FLINT 4 54 positive 20
+FLINT 5 53 positive 30
+FLINT 6 52 positive 42
+FLINT 7 51 positive 56
+FLINT 8 50 positive 72
+FLINT 9 49 positive 90
+FLINT 10 48 positive 110
+FLINT 11 47 positive 132
+FLINT 12 46 positive 156
+FLINT 13 45 positive 182
+FLINT 26 32 positive 702
+FLINT 27 31 positive 756
+FLINT 28 30 positive 812
+COVERED 58 29 cuts
+FLINT 2 57 positive 6
+FLINT 3 56 positive 12
+FLINT 4 55 positive 20
+FLINT 5 54 positive 30
+FLINT 6 53 positive 42
+FLINT 7 52 positive 56
+FLINT 8 51 positive 72
+FLINT 9 50 positive 90
+FLINT 10 49 positive 110
+FLINT 11 48 positive 132
+FLINT 12 47 positive 156
+FLINT 13 46 positive 182
+FLINT 26 33 positive 702
+FLINT 27 32 positive 756
+FLINT 28 31 positive 812
+COVERED 59 29 cuts
+FLINT 2 58 positive 6
+FLINT 3 57 positive 12
+FLINT 4 56 positive 20
+FLINT 5 55 positive 30
+FLINT 6 54 positive 42
+FLINT 7 53 positive 56
+FLINT 8 52 positive 72
+FLINT 9 51 positive 90
+FLINT 10 50 positive 110
+FLINT 11 49 positive 132
+FLINT 12 48 positive 156
+FLINT 13 47 positive 182
+FLINT 26 34 positive 702
+FLINT 27 33 positive 756
+FLINT 28 32 positive 812
+FLINT 29 31 positive 870
+COVERED 60 30 cuts
+FLINT 2 59 positive 6
+FLINT 3 58 positive 12
+FLINT 4 57 positive 20
+FLINT 5 56 positive 30
+FLINT 6 55 positive 42
+FLINT 7 54 positive 56
+FLINT 8 53 positive 72
+FLINT 9 52 positive 90
+FLINT 10 51 positive 110
+FLINT 11 50 positive 132
+FLINT 12 49 positive 156
+FLINT 13 48 positive 182
+FLINT 26 35 positive 702
+FLINT 27 34 positive 756
+FLINT 28 33 positive 812
+FLINT 29 32 positive 870
+COVERED 61 30 cuts
+FLINT 2 60 positive 6
+FLINT 3 59 positive 12
+FLINT 4 58 positive 20
+FLINT 5 57 positive 30
+FLINT 6 56 positive 42
+FLINT 7 55 positive 56
+FLINT 8 54 positive 72
+FLINT 9 53 positive 90
+FLINT 10 52 positive 110
+FLINT 11 51 positive 132
+FLINT 12 50 positive 156
+FLINT 13 49 positive 182
+FLINT 26 36 positive 702
+FLINT 27 35 positive 756
+FLINT 28 34 positive 812
+FLINT 29 33 positive 870
+FLINT 30 32 positive 930
+COVERED 62 31 cuts
+FLINT 2 61 positive 6
+FLINT 3 60 positive 12
+FLINT 4 59 positive 20
+FLINT 5 58 positive 30
+FLINT 6 57 positive 42
+FLINT 7 56 positive 56
+FLINT 8 55 positive 72
+FLINT 9 54 positive 90
+FLINT 10 53 positive 110
+FLINT 11 52 positive 132
+FLINT 12 51 positive 156
+FLINT 13 50 positive 182
+FLINT 26 37 positive 702
+FLINT 27 36 positive 756
+FLINT 28 35 positive 812
+FLINT 29 34 positive 870
+FLINT 30 33 positive 930
+COVERED 63 31 cuts
+FLINT 2 62 positive 6
+FLINT 3 61 positive 12
+FLINT 4 60 positive 20
+FLINT 5 59 positive 30
+FLINT 6 58 positive 42
+FLINT 7 57 positive 56
+FLINT 8 56 positive 72
+FLINT 9 55 positive 90
+FLINT 10 54 positive 110
+FLINT 11 53 positive 132
+FLINT 12 52 positive 156
+FLINT 13 51 positive 182
+FLINT 26 38 positive 702
+FLINT 27 37 positive 756
+FLINT 28 36 positive 812
+FLINT 29 35 positive 870
+FLINT 30 34 positive 930
+PASS 64 31 pivot 27 error numerator 225054646901219393469453993844452298289463951410331648
+COVERED 64 32 cuts
+FLINT 2 63 positive 6
+FLINT 3 62 positive 12
+FLINT 4 61 positive 20
+FLINT 5 60 positive 30
+FLINT 6 59 positive 42
+FLINT 7 58 positive 56
+FLINT 8 57 positive 72
+FLINT 9 56 positive 90
+FLINT 10 55 positive 110
+FLINT 11 54 positive 132
+FLINT 12 53 positive 156
+FLINT 13 52 positive 182
+FLINT 26 39 positive 702
+FLINT 27 38 positive 756
+FLINT 28 37 positive 812
+FLINT 29 36 positive 870
+FLINT 30 35 positive 930
+FLINT 31 34 positive 992
+COVERED 65 32 cuts
+FLINT 2 64 positive 6
+FLINT 3 63 positive 12
+FLINT 4 62 positive 20
+FLINT 5 61 positive 30
+FLINT 6 60 positive 42
+FLINT 7 59 positive 56
+FLINT 8 58 positive 72
+FLINT 9 57 positive 90
+FLINT 10 56 positive 110
+FLINT 11 55 positive 132
+FLINT 12 54 positive 156
+FLINT 13 53 positive 182
+FLINT 26 40 positive 702
+FLINT 27 39 positive 756
+FLINT 28 38 positive 812
+FLINT 29 37 positive 870
+FLINT 30 36 positive 930
+FLINT 31 35 positive 992
+FLINT 32 34 positive 1056
+COVERED 66 33 cuts
+FLINT 2 65 positive 6
+FLINT 3 64 positive 12
+FLINT 4 63 positive 20
+FLINT 5 62 positive 30
+FLINT 6 61 positive 42
+FLINT 7 60 positive 56
+FLINT 8 59 positive 72
+FLINT 9 58 positive 90
+FLINT 10 57 positive 110
+FLINT 11 56 positive 132
+FLINT 12 55 positive 156
+FLINT 13 54 positive 182
+FLINT 26 41 positive 702
+FLINT 27 40 positive 756
+FLINT 28 39 positive 812
+FLINT 29 38 positive 870
+FLINT 30 37 positive 930
+FLINT 31 36 positive 992
+FLINT 32 35 positive 1056
+COVERED 67 33 cuts
+FLINT 2 66 positive 6
+FLINT 3 65 positive 12
+FLINT 4 64 positive 20
+FLINT 5 63 positive 30
+FLINT 6 62 positive 42
+FLINT 7 61 positive 56
+FLINT 8 60 positive 72
+FLINT 9 59 positive 90
+FLINT 10 58 positive 110
+FLINT 11 57 positive 132
+FLINT 12 56 positive 156
+FLINT 13 55 positive 182
+FLINT 26 42 positive 702
+FLINT 27 41 positive 756
+FLINT 28 40 positive 812
+FLINT 29 39 positive 870
+FLINT 30 38 positive 930
+FLINT 31 37 positive 992
+FLINT 32 36 positive 1056
+FLINT 33 35 positive 1122
+COVERED 68 34 cuts
+FLINT 2 67 positive 6
+FLINT 3 66 positive 12
+FLINT 4 65 positive 20
+FLINT 5 64 positive 30
+FLINT 6 63 positive 42
+FLINT 7 62 positive 56
+FLINT 8 61 positive 72
+FLINT 9 60 positive 90
+FLINT 10 59 positive 110
+FLINT 11 58 positive 132
+FLINT 12 57 positive 156
+FLINT 13 56 positive 182
+FLINT 26 43 positive 702
+FLINT 27 42 positive 756
+FLINT 28 41 positive 812
+FLINT 29 40 positive 870
+FLINT 30 39 positive 930
+FLINT 31 38 positive 992
+FLINT 32 37 positive 1056
+FLINT 33 36 positive 1122
+COVERED 69 34 cuts
+FLINT 2 68 positive 6
+FLINT 3 67 positive 12
+FLINT 4 66 positive 20
+FLINT 5 65 positive 30
+FLINT 6 64 positive 42
+FLINT 7 63 positive 56
+FLINT 8 62 positive 72
+FLINT 9 61 positive 90
+FLINT 10 60 positive 110
+FLINT 11 59 positive 132
+FLINT 12 58 positive 156
+FLINT 13 57 positive 182
+FLINT 26 44 positive 702
+FLINT 27 43 positive 756
+FLINT 28 42 positive 812
+FLINT 29 41 positive 870
+FLINT 30 40 positive 930
+FLINT 31 39 positive 992
+FLINT 32 38 positive 1056
+FLINT 33 37 positive 1122
+FLINT 34 36 positive 1190
+COVERED 70 35 cuts
+FLINT 2 69 positive 6
+FLINT 3 68 positive 12
+FLINT 4 67 positive 20
+FLINT 5 66 positive 30
+FLINT 6 65 positive 42
+FLINT 7 64 positive 56
+FLINT 8 63 positive 72
+FLINT 9 62 positive 90
+FLINT 10 61 positive 110
+FLINT 11 60 positive 132
+FLINT 12 59 positive 156
+FLINT 13 58 positive 182
+FLINT 26 45 positive 702
+FLINT 27 44 positive 756
+FLINT 28 43 positive 812
+FLINT 29 42 positive 870
+FLINT 30 41 positive 930
+FLINT 31 40 positive 992
+FLINT 32 39 positive 1056
+FLINT 33 38 positive 1122
+FLINT 34 37 positive 1190
+COVERED 71 35 cuts
+FLINT 2 70 positive 6
+FLINT 3 69 positive 12
+FLINT 4 68 positive 20
+FLINT 5 67 positive 30
+FLINT 6 66 positive 42
+FLINT 7 65 positive 56
+FLINT 8 64 positive 72
+FLINT 9 63 positive 90
+FLINT 10 62 positive 110
+FLINT 11 61 positive 132
+FLINT 12 60 positive 156
+FLINT 13 59 positive 182
+FLINT 26 46 positive 702
+FLINT 27 45 positive 756
+FLINT 28 44 positive 812
+FLINT 29 43 positive 870
+FLINT 30 42 positive 930
+FLINT 31 41 positive 992
+FLINT 32 40 positive 1056
+FLINT 33 39 positive 1122
+FLINT 34 38 positive 1190
+FLINT 35 37 positive 1260
+COVERED 72 36 cuts
+FLINT 2 71 positive 6
+FLINT 3 70 positive 12
+FLINT 4 69 positive 20
+FLINT 5 68 positive 30
+FLINT 6 67 positive 42
+FLINT 7 66 positive 56
+FLINT 8 65 positive 72
+FLINT 9 64 positive 90
+FLINT 10 63 positive 110
+FLINT 11 62 positive 132
+FLINT 12 61 positive 156
+FLINT 13 60 positive 182
+FLINT 26 47 positive 702
+FLINT 27 46 positive 756
+FLINT 28 45 positive 812
+FLINT 29 44 positive 870
+FLINT 30 43 positive 930
+FLINT 31 42 positive 992
+FLINT 32 41 positive 1056
+FLINT 33 40 positive 1122
+FLINT 34 39 positive 1190
+FLINT 35 38 positive 1260
+COVERED 73 36 cuts
+FLINT 2 72 positive 6
+FLINT 3 71 positive 12
+FLINT 4 70 positive 20
+FLINT 5 69 positive 30
+FLINT 6 68 positive 42
+FLINT 7 67 positive 56
+FLINT 8 66 positive 72
+FLINT 9 65 positive 90
+FLINT 10 64 positive 110
+FLINT 11 63 positive 132
+FLINT 12 62 positive 156
+FLINT 13 61 positive 182
+FLINT 26 48 positive 702
+FLINT 27 47 positive 756
+FLINT 28 46 positive 812
+FLINT 29 45 positive 870
+FLINT 30 44 positive 930
+FLINT 31 43 positive 992
+FLINT 32 42 positive 1056
+FLINT 33 41 positive 1122
+FLINT 34 40 positive 1190
+FLINT 35 39 positive 1260
+FLINT 36 38 positive 1332
+COVERED 74 37 cuts
+FLINT 2 73 positive 6
+FLINT 3 72 positive 12
+FLINT 4 71 positive 20
+FLINT 5 70 positive 30
+FLINT 6 69 positive 42
+FLINT 7 68 positive 56
+FLINT 8 67 positive 72
+FLINT 9 66 positive 90
+FLINT 10 65 positive 110
+FLINT 11 64 positive 132
+FLINT 12 63 positive 156
+FLINT 13 62 positive 182
+FLINT 26 49 positive 702
+FLINT 27 48 positive 756
+FLINT 28 47 positive 812
+FLINT 29 46 positive 870
+FLINT 30 45 positive 930
+FLINT 31 44 positive 992
+FLINT 32 43 positive 1056
+FLINT 33 42 positive 1122
+FLINT 34 41 positive 1190
+FLINT 35 40 positive 1260
+FLINT 36 39 positive 1332
+COVERED 75 37 cuts
+FLINT 2 74 positive 6
+FLINT 3 73 positive 12
+FLINT 4 72 positive 20
+FLINT 5 71 positive 30
+FLINT 6 70 positive 42
+FLINT 7 69 positive 56
+FLINT 8 68 positive 72
+FLINT 9 67 positive 90
+FLINT 10 66 positive 110
+FLINT 11 65 positive 132
+FLINT 12 64 positive 156
+FLINT 13 63 positive 182
+FLINT 26 50 positive 702
+FLINT 27 49 positive 756
+FLINT 28 48 positive 812
+FLINT 29 47 positive 870
+FLINT 30 46 positive 930
+FLINT 31 45 positive 992
+FLINT 32 44 positive 1056
+FLINT 33 43 positive 1122
+PASS 76 34 pivot 69 error numerator 308596748441010888922000575764362597385806674097340416
+FLINT 35 41 positive 1260
+FLINT 36 40 positive 1332
+FLINT 37 39 positive 1406
+COVERED 76 38 cuts
+FLINT 2 75 positive 6
+FLINT 3 74 positive 12
+FLINT 4 73 positive 20
+FLINT 5 72 positive 30
+FLINT 6 71 positive 42
+FLINT 7 70 positive 56
+FLINT 8 69 positive 72
+FLINT 9 68 positive 90
+FLINT 10 67 positive 110
+FLINT 11 66 positive 132
+FLINT 12 65 positive 156
+FLINT 13 64 positive 182
+FLINT 26 51 positive 702
+FLINT 27 50 positive 756
+FLINT 28 49 positive 812
+FLINT 29 48 positive 870
+FLINT 30 47 positive 930
+FLINT 31 46 positive 992
+FLINT 32 45 positive 1056
+FLINT 33 44 positive 1122
+FLINT 34 43 positive 1190
+FLINT 35 42 positive 1260
+FLINT 36 41 positive 1332
+FLINT 37 40 positive 1406
+COVERED 77 38 cuts
+FLINT 2 76 positive 6
+FLINT 3 75 positive 12
+FLINT 4 74 positive 20
+FLINT 5 73 positive 30
+FLINT 6 72 positive 42
+FLINT 7 71 positive 56
+FLINT 8 70 positive 72
+FLINT 9 69 positive 90
+FLINT 10 68 positive 110
+FLINT 11 67 positive 132
+FLINT 12 66 positive 156
+FLINT 13 65 positive 182
+FLINT 26 52 positive 702
+FLINT 27 51 positive 756
+FLINT 28 50 positive 812
+FLINT 29 49 positive 870
+FLINT 30 48 positive 930
+FLINT 31 47 positive 992
+FLINT 32 46 positive 1056
+FLINT 33 45 positive 1122
+FLINT 34 44 positive 1190
+PASS 78 35 pivot 76 error numerator 296236421489400535764763413614826363306698950926401536
+FLINT 36 42 positive 1332
+FLINT 37 41 positive 1406
+FLINT 38 40 positive 1482
+COVERED 78 39 cuts
+FLINT 2 77 positive 6
+FLINT 3 76 positive 12
+FLINT 4 75 positive 20
+FLINT 5 74 positive 30
+FLINT 6 73 positive 42
+FLINT 7 72 positive 56
+FLINT 8 71 positive 72
+FLINT 9 70 positive 90
+FLINT 10 69 positive 110
+FLINT 11 68 positive 132
+FLINT 12 67 positive 156
+FLINT 13 66 positive 182
+FLINT 26 53 positive 702
+FLINT 27 52 positive 756
+FLINT 28 51 positive 812
+FLINT 29 50 positive 870
+FLINT 30 49 positive 930
+FLINT 31 48 positive 992
+FLINT 32 47 positive 1056
+FLINT 33 46 positive 1122
+FLINT 34 45 positive 1190
+FLINT 35 44 positive 1260
+PASS 79 36 pivot 70 error numerator 290982288324230371624671049082575910776730061719470080
+FLINT 37 42 positive 1406
+FLINT 38 41 positive 1482
+COVERED 79 39 cuts
+FLINT 2 78 positive 6
+FLINT 3 77 positive 12
+FLINT 4 76 positive 20
+FLINT 5 75 positive 30
+FLINT 6 74 positive 42
+FLINT 7 73 positive 56
+FLINT 8 72 positive 72
+FLINT 9 71 positive 90
+FLINT 10 70 positive 110
+FLINT 11 69 positive 132
+FLINT 12 68 positive 156
+FLINT 13 67 positive 182
+FLINT 26 54 positive 702
+FLINT 27 53 positive 756
+FLINT 28 52 positive 812
+FLINT 29 51 positive 870
+FLINT 30 50 positive 930
+FLINT 31 49 positive 992
+FLINT 32 48 positive 1056
+FLINT 33 47 positive 1122
+FLINT 34 46 positive 1190
+FLINT 35 45 positive 1260
+PASS 80 36 pivot 82 error numerator 278841130732698501103129825083249770449599658509467648
+PASS 80 37 pivot 65 error numerator 289557020122051793060122368361326488971868701758324736
+FLINT 38 42 positive 1482
+FLINT 39 41 positive 1560
+COVERED 80 40 cuts
+FLINT 2 79 positive 6
+FLINT 3 78 positive 12
+FLINT 4 77 positive 20
+FLINT 5 76 positive 30
+FLINT 6 75 positive 42
+FLINT 7 74 positive 56
+FLINT 8 73 positive 72
+FLINT 9 72 positive 90
+FLINT 10 71 positive 110
+FLINT 11 70 positive 132
+FLINT 12 69 positive 156
+FLINT 13 68 positive 182
+FLINT 26 55 positive 702
+FLINT 27 54 positive 756
+FLINT 28 53 positive 812
+FLINT 29 52 positive 870
+FLINT 30 51 positive 930
+FLINT 31 50 positive 992
+FLINT 32 49 positive 1056
+FLINT 33 48 positive 1122
+FLINT 34 47 positive 1190
+FLINT 35 46 positive 1260
+FLINT 36 45 positive 1332
+PASS 81 37 pivot 76 error numerator 285687854246159017405200054602368088182821042062884864
+FLINT 38 43 positive 1482
+FLINT 39 42 positive 1560
+COVERED 81 40 cuts
+FLINT 2 80 positive 6
+FLINT 3 79 positive 12
+FLINT 4 78 positive 20
+FLINT 5 77 positive 30
+FLINT 6 76 positive 42
+FLINT 7 75 positive 56
+FLINT 8 74 positive 72
+FLINT 9 73 positive 90
+FLINT 10 72 positive 110
+FLINT 11 71 positive 132
+FLINT 12 70 positive 156
+FLINT 13 69 positive 182
+FLINT 26 56 positive 702
+FLINT 27 55 positive 756
+FLINT 28 54 positive 812
+FLINT 29 53 positive 870
+FLINT 30 52 positive 930
+FLINT 31 51 positive 992
+FLINT 32 50 positive 1056
+FLINT 33 49 positive 1122
+FLINT 34 48 positive 1190
+FLINT 35 47 positive 1260
+FLINT 36 46 positive 1332
+PASS 82 37 pivot 89 error numerator 310553282257473576549569612822697070975104417953480704
+PASS 82 38 pivot 70 error numerator 291574971020892635814281543105112401747543945631498240
+FLINT 39 43 positive 1560
+FLINT 40 42 positive 1640
+COVERED 82 41 cuts
+FLINT 2 81 positive 6
+FLINT 3 80 positive 12
+FLINT 4 79 positive 20
+FLINT 5 78 positive 30
+FLINT 6 77 positive 42
+FLINT 7 76 positive 56
+FLINT 8 75 positive 72
+FLINT 9 74 positive 90
+FLINT 10 73 positive 110
+FLINT 11 72 positive 132
+FLINT 12 71 positive 156
+FLINT 13 70 positive 182
+FLINT 26 57 positive 702
+FLINT 27 56 positive 756
+FLINT 28 55 positive 812
+FLINT 29 54 positive 870
+FLINT 30 53 positive 930
+FLINT 31 52 positive 992
+FLINT 32 51 positive 1056
+FLINT 33 50 positive 1122
+FLINT 34 49 positive 1190
+FLINT 35 48 positive 1260
+FLINT 36 47 positive 1332
+FLINT 37 46 positive 1406
+PASS 83 38 pivot 83 error numerator 1546009747685261393169353075218111119150325063891966865854200710492450737898946339799040
+PASS 83 39 pivot 66 error numerator 1610278422507912259382668272848508830862351390716835331189769777903406673924617375055872
+FLINT 40 43 positive 1640
+COVERED 83 41 cuts
+FLINT 2 82 positive 6
+FLINT 3 81 positive 12
+FLINT 4 80 positive 20
+FLINT 5 79 positive 30
+FLINT 6 78 positive 42
+FLINT 7 77 positive 56
+FLINT 8 76 positive 72
+FLINT 9 75 positive 90
+FLINT 10 74 positive 110
+FLINT 11 73 positive 132
+FLINT 12 72 positive 156
+FLINT 13 71 positive 182
+FLINT 26 58 positive 702
+FLINT 27 57 positive 756
+FLINT 28 56 positive 812
+FLINT 29 55 positive 870
+FLINT 30 54 positive 930
+FLINT 31 53 positive 992
+FLINT 32 52 positive 1056
+FLINT 33 51 positive 1122
+FLINT 34 50 positive 1190
+FLINT 35 49 positive 1260
+FLINT 36 48 positive 1332
+FLINT 37 47 positive 1406
+PASS 84 38 pivot 97 error numerator 1607410659006873853011446328274147335688797080069598691629046474829268519034152485388288
+PASS 84 39 pivot 77 error numerator 1558778409864994272217329326061585048196974330421965177434147803078061997912026983170048
+PASS 84 40 pivot 61 error numerator 1587420785850354025360367906367572609252085658864968976092705872508804206333433825198080
+FLINT 41 43 positive 1722
+COVERED 84 42 cuts
+FLINT 2 83 positive 6
+FLINT 3 82 positive 12
+FLINT 4 81 positive 20
+FLINT 5 80 positive 30
+FLINT 6 79 positive 42
+FLINT 7 78 positive 56
+FLINT 8 77 positive 72
+FLINT 9 76 positive 90
+FLINT 10 75 positive 110
+FLINT 11 74 positive 132
+FLINT 12 73 positive 156
+FLINT 13 72 positive 182
+FLINT 26 59 positive 702
+FLINT 27 58 positive 756
+FLINT 28 57 positive 812
+FLINT 29 56 positive 870
+FLINT 30 55 positive 930
+FLINT 31 54 positive 992
+FLINT 32 53 positive 1056
+FLINT 33 52 positive 1122
+FLINT 34 51 positive 1190
+FLINT 35 50 positive 1260
+FLINT 36 49 positive 1332
+FLINT 37 48 positive 1406
+FLINT 38 47 positive 1482
+PASS 85 39 pivot 89 error numerator 1640323950768416928113422737388914522951081900981512510233779717673972556925935516909568
+PASS 85 40 pivot 71 error numerator 1515846685413488252136433776589401464170661624594569410384103294597298720952053827371008
+PASS 85 41 pivot 57 error numerator 1575027748013446959152118222031535629412035606229492268788313271145516558244066921283584
+COVERED 85 42 cuts
+FLINT 2 84 positive 6
+FLINT 3 83 positive 12
+FLINT 4 82 positive 20
+FLINT 5 81 positive 30
+FLINT 6 80 positive 42
+FLINT 7 79 positive 56
+FLINT 8 78 positive 72
+FLINT 9 77 positive 90
+FLINT 10 76 positive 110
+FLINT 11 75 positive 132
+FLINT 12 74 positive 156
+FLINT 13 73 positive 182
+FLINT 26 60 positive 702
+FLINT 27 59 positive 756
+FLINT 28 58 positive 812
+FLINT 29 57 positive 870
+FLINT 30 56 positive 930
+FLINT 31 55 positive 992
+FLINT 32 54 positive 1056
+FLINT 33 53 positive 1122
+FLINT 34 52 positive 1190
+FLINT 35 51 positive 1260
+FLINT 36 50 positive 1332
+PASS 86 37 pivot 172 error numerator 1612097984534032284609993913350995664516556109434179718568319915763943020313779393003520
+PASS 86 38 pivot 133 error numerator 1609146127774727410369272294958574751591754674023358797867339735492813452528115192430592
+PASS 86 39 pivot 105 error numerator 1623580367183005579438615004660290306328119671145059673914743168080902320003655747502080
+PASS 86 40 pivot 83 error numerator 1626900997744113269135888120823488442363514820885187185764269959133669054672150531670016
+PASS 86 41 pivot 67 error numerator 1549874735245145856451676349790801434985127101506174374038974679773300328764681486336000
+PASS 86 42 pivot 54 error numerator 1584488569300680856611661609967473071030795733866795192213132096441881620769169024745472
+COVERED 86 43 cuts
+FLINT 2 85 positive 6
+FLINT 3 84 positive 12
+FLINT 4 83 positive 20
+FLINT 5 82 positive 30
+FLINT 6 81 positive 42
+FLINT 7 80 positive 56
+FLINT 8 79 positive 72
+FLINT 9 78 positive 90
+FLINT 10 77 positive 110
+FLINT 11 76 positive 132
+FLINT 12 75 positive 156
+FLINT 13 74 positive 182
+FLINT 26 61 positive 702
+FLINT 27 60 positive 756
+FLINT 28 59 positive 812
+FLINT 29 58 positive 870
+FLINT 30 57 positive 930
+FLINT 31 56 positive 992
+FLINT 32 55 positive 1056
+FLINT 33 54 positive 1122
+FLINT 34 53 positive 1190
+PASS 87 35 pivot 347 error numerator 18536767310756447874005266785790378248064730307920881276541991847938828938
+FLINT 36 51 positive 1332
+PASS 87 37 pivot 203 error numerator 1727572114570563553752490136834169817531406102507786387267430239897267385002902568304640
+PASS 87 38 pivot 158 error numerator 1622580486028236464008997579226192912113657942098031145842360082681290404970245155454976
+PASS 87 39 pivot 123 error numerator 1646460058823343937922541587685104278424444708428377440316953539058989784153178389872640
+PASS 87 40 pivot 97 error numerator 1576118484163037404319401183546338300114472611726089788582780593498396062775807542558720
+PASS 87 41 pivot 78 error numerator 1565000619175899520754132136416614708937878285244410367321861245072119777199564984942592
+PASS 87 42 pivot 62 error numerator 1529691598987729245247115598907812501453066877355216413538571674619329980405676601507840
+COVERED 87 43 cuts
+FLINT 2 86 positive 6
+FLINT 3 85 positive 12
+FLINT 4 84 positive 20
+FLINT 5 83 positive 30
+FLINT 6 82 positive 42
+FLINT 7 81 positive 56
+FLINT 8 80 positive 72
+FLINT 9 79 positive 90
+FLINT 10 78 positive 110
+FLINT 11 77 positive 132
+FLINT 12 76 positive 156
+FLINT 13 75 positive 182
+FLINT 26 62 positive 702
+FLINT 27 61 positive 756
+FLINT 28 60 positive 812
+FLINT 29 59 positive 870
+FLINT 30 58 positive 930
+FLINT 31 57 positive 992
+FLINT 32 56 positive 1056
+FLINT 33 55 positive 1122
+FLINT 34 54 positive 1190
+FLINT 35 53 positive 1260
+FLINT 36 52 positive 1332
+FLINT 37 51 positive 1406
+PASS 88 38 pivot 186 error numerator 1681187457548657533732842366241534597501898621117694881382431940193459483195549367140352
+PASS 88 39 pivot 145 error numerator 1698947529370791280666187387373108112538051042893906665272466592404479224999892708491264
+PASS 88 40 pivot 114 error numerator 1578105339947444392403086198877872270773336220662139986364518382730629255968773147459584
+PASS 88 41 pivot 91 error numerator 1591741448000182857453540808020473275898677157527362834683504573046854408379143041318912
+PASS 88 42 pivot 72 error numerator 1682505602334605951376303704447927028303877865990700329782744160119935724922502134104064
+PASS 88 43 pivot 59 error numerator 1678506698807321284852999099363739373310828103245567275404475106159059547355515656863744
+COVERED 88 44 cuts
+FLINT 2 87 positive 6
+FLINT 3 86 positive 12
+FLINT 4 85 positive 20
+FLINT 5 84 positive 30
+FLINT 6 83 positive 42
+FLINT 7 82 positive 56
+FLINT 8 81 positive 72
+FLINT 9 80 positive 90
+FLINT 10 79 positive 110
+FLINT 11 78 positive 132
+FLINT 12 77 positive 156
+FLINT 13 76 positive 182
+FLINT 26 63 positive 702
+FLINT 27 62 positive 756
+FLINT 28 61 positive 812
+FLINT 29 60 positive 870
+FLINT 30 59 positive 930
+FLINT 31 58 positive 992
+FLINT 32 57 positive 1056
+FLINT 33 56 positive 1122
+PASS 89 34 pivot 666 error numerator 18089157436105207806624311610484469721034484235030515316741215501878574223
+PASS 89 35 pivot 497 error numerator 21696847481068651866471912267157084864531454891989735866663673407388685452
+PASS 89 36 pivot 375 error numerator 19198643964964523037622189972157970416699686201528883218675287365022680667
+FLINT 37 52 positive 1406
+FLINT 38 51 positive 1482
+PASS 89 39 pivot 171 error numerator 1845145431972021886028823917903784129030305889090583726956593139720766710042894631174144
+PASS 89 40 pivot 134 error numerator 1669296981815951343077131961837329018072062257523793599509886171753515635140406672359424
+PASS 89 41 pivot 106 error numerator 1624500338458002998826378992057998933179265312799041678064800544998106224096772041474048
+PASS 89 42 pivot 84 error numerator 1602723062050470495992678363706201882076325405632134147864816465198194399209951760220160
+PASS 89 43 pivot 68 error numerator 1555306357427600931360899073357204925411971222529701552199972432404840759536065921941504
+COVERED 89 44 cuts
+FLINT 2 88 positive 6
+FLINT 3 87 positive 12
+FLINT 4 86 positive 20
+FLINT 5 85 positive 30
+FLINT 6 84 positive 42
+FLINT 7 83 positive 56
+FLINT 8 82 positive 72
+FLINT 9 81 positive 90
+FLINT 10 80 positive 110
+FLINT 11 79 positive 132
+FLINT 12 78 positive 156
+FLINT 13 77 positive 182
+FLINT 26 64 positive 702
+FLINT 27 63 positive 756
+FLINT 28 62 positive 812
+FLINT 29 61 positive 870
+FLINT 30 60 positive 930
+FLINT 31 59 positive 992
+FLINT 32 58 positive 1056
+FLINT 33 57 positive 1122
+FLINT 34 56 positive 1190
+PASS 90 35 pivot 597 error numerator 36972205437078153588575169179327020306252106776325195501288606719754280884
+PASS 90 36 pivot 448 error numerator 22065348370694013094486213800556875955063383348386783995759387969755996918
+PASS 90 37 pivot 340 error numerator 15883929710299330042417141102736012732363371759264780296577460087501700789
+PASS 90 38 pivot 260 error numerator 10984394164279067931546860973479145236658475925948766836039933732450598381
+FLINT 39 51 positive 1560
+PASS 90 40 pivot 157 error numerator 1622359631656488244007747369996306613298226289240253289755265487892721003092392204566528
+PASS 90 41 pivot 124 error numerator 1619546594659661632485139375032661664198790429097758354918269269653285775081885659037696
+PASS 90 42 pivot 98 error numerator 1627062379282803079044546280931854358623486794752853368881743299671458433608685633667072
+PASS 90 43 pivot 79 error numerator 1625449840110833708538175034529057947845164707023053862369332097996954854207847420395520
+PASS 90 44 pivot 64 error numerator 1702686360408686144151978241426598609790935188402454322016267491525654360844731320107008
+COVERED 90 45 cuts
+FLINT 2 89 positive 6
+FLINT 3 88 positive 12
+FLINT 4 87 positive 20
+FLINT 5 86 positive 30
+FLINT 6 85 positive 42
+FLINT 7 84 positive 56
+FLINT 8 83 positive 72
+FLINT 9 82 positive 90
+FLINT 10 81 positive 110
+FLINT 11 80 positive 132
+FLINT 12 79 positive 156
+FLINT 13 78 positive 182
+FLINT 26 65 positive 702
+FLINT 27 64 positive 756
+FLINT 28 63 positive 812
+FLINT 29 62 positive 870
+FLINT 30 61 positive 930
+FLINT 31 60 positive 992
+FLINT 32 59 positive 1056
+FLINT 33 58 positive 1122
+PASS 91 34 pivot 967 error numerator 51810833755485971206844196183085330593571630938984045845180189154338680760
+FLINT 35 56 positive 1260
+PASS 91 36 pivot 537 error numerator 24842106427014806925555397056062601365161977542021015439698972415165601618
+PASS 91 37 pivot 405 error numerator 30783694426894345205469583049150659925175541054762167169920214756179052552
+PASS 91 38 pivot 310 error numerator 24594679629326630629770874087826406134725532380116108441772209240638374253
+FLINT 39 52 positive 1560
+FLINT 40 51 positive 1640
+PASS 91 41 pivot 145 error numerator 1775618897618433832969640173820689445751545899357100654924020465630854300126607331819520
+PASS 91 42 pivot 115 error numerator 1678263955681594879567948222490095107999440624425604614518490436078022356763769212764160
+PASS 91 43 pivot 92 error numerator 1684890578754617820130788941702335831107551873766474062198866804491757851393291574050816
+PASS 91 44 pivot 74 error numerator 1727611534416131194598573625064776902518008469647466769286264406503666770080128628162560
+COVERED 91 45 cuts
+FLINT 2 90 positive 6
+FLINT 3 89 positive 12
+FLINT 4 88 positive 20
+FLINT 5 87 positive 30
+FLINT 6 86 positive 42
+FLINT 7 85 positive 56
+FLINT 8 84 positive 72
+FLINT 9 83 positive 90
+FLINT 10 82 positive 110
+FLINT 11 81 positive 132
+FLINT 12 80 positive 156
+FLINT 13 79 positive 182
+FLINT 26 66 positive 702
+FLINT 27 65 positive 756
+FLINT 28 64 positive 812
+FLINT 29 63 positive 870
+FLINT 30 62 positive 930
+FLINT 31 61 positive 992
+FLINT 32 60 positive 1056
+FLINT 33 59 positive 1122
+PASS 92 34 pivot 1166 error numerator 45126628434239644074155490996087554884434281581622119479744053700643089362
+FLINT 35 57 positive 1260
+FLINT 36 56 positive 1332
+PASS 92 37 pivot 484 error numerator 25999499080626821243636784421224328813761128785935059811435680027553092616
+PASS 92 38 pivot 368 error numerator 21159263258804379443245571047647108096237815887136965296214111596721107541
+PASS 92 39 pivot 283 error numerator 14083626763253995918886903369254751262263050863420373809257280420802261044
+PASS 92 40 pivot 219 error numerator 11689347724419214256615897906122734200681844235443148512837114675957532268
+PASS 92 41 pivot 171 error numerator 1724113510309110556036148479656889190238346504482651879830597108213522487495143314161664
+PASS 92 42 pivot 135 error numerator 1678153115249696437651892484970650524377296416873656127017581969526785383917398901391360
+PASS 92 43 pivot 107 error numerator 1741058057839832579629762032117169325505859107873723763319767228076253704234119150436352
+PASS 92 44 pivot 86 error numerator 1735119063579376923422624968874798499369425100258706204280071887330469527871418663960576
+PASS 92 45 pivot 69 error numerator 1642890504895905113865737730231422950803003947710844869677839130230764225591873359577088
+COVERED 92 46 cuts
+FLINT 2 91 positive 6
+FLINT 3 90 positive 12
+FLINT 4 89 positive 20
+FLINT 5 88 positive 30
+FLINT 6 87 positive 42
+FLINT 7 86 positive 56
+FLINT 8 85 positive 72
+FLINT 9 84 positive 90
+FLINT 10 83 positive 110
+FLINT 11 82 positive 132
+FLINT 12 81 positive 156
+FLINT 13 80 positive 182
+FLINT 26 67 positive 702
+FLINT 27 66 positive 756
+FLINT 28 65 positive 812
+FLINT 29 64 positive 870
+FLINT 30 63 positive 930
+FLINT 31 62 positive 992
+FLINT 32 61 positive 1056
+FLINT 33 60 positive 1122
+FLINT 34 59 positive 1190
+FLINT 35 58 positive 1260
+FLINT 36 57 positive 1332
+PASS 93 37 pivot 578 error numerator 36374410319942036979076917197035662456005299647821057068785820301090926306
+PASS 93 38 pivot 439 error numerator 25061749514881891135047884938689086476694231051055910195140919699804021731
+PASS 93 39 pivot 335 error numerator 20842912778943615378846980598830733681298899030862308294145980492786663009
+PASS 93 40 pivot 259 error numerator 13363980854839635288349133895225187041389066229013211771135600947565432374
+PASS 93 41 pivot 201 error numerator 1783772517271102489938449927012657338626783177724788483894301424728859159517298564268032
+PASS 93 42 pivot 158 error numerator 1721288818370755384801725611975484211388031956056766035719030973054222378769661216948224
+PASS 93 43 pivot 125 error numerator 1747722543315635489525238559553304995121678722319990627143896951623009075156573988323328
+PASS 93 44 pivot 100 error numerator 1618905298553055806884688838842599865334734553585751699655644221595735078302659509223424
+PASS 93 45 pivot 80 error numerator 1661746360327639052407277910311577890106592507543730661776501364817724947873959780548608
+COVERED 93 46 cuts
+FLINT 2 92 positive 6
+FLINT 3 91 positive 12
+FLINT 4 90 positive 20
+FLINT 5 89 positive 30
+FLINT 6 88 positive 42
+FLINT 7 87 positive 56
+FLINT 8 86 positive 72
+FLINT 9 85 positive 90
+FLINT 10 84 positive 110
+FLINT 11 83 positive 132
+FLINT 12 82 positive 156
+FLINT 13 81 positive 182
+FLINT 26 68 positive 702
+FLINT 27 67 positive 756
+FLINT 28 66 positive 812
+FLINT 29 65 positive 870
+FLINT 30 64 positive 930
+FLINT 31 63 positive 992
+FLINT 32 62 positive 1056
+FLINT 33 61 positive 1122
+PASS 94 34 pivot 1708 error numerator 62975731099566034049685192769215199113430842743597912117284516382212672129
+FLINT 35 59 positive 1260
+FLINT 36 58 positive 1332
+FLINT 37 57 positive 1406
+PASS 94 38 pivot 522 error numerator 32342877781261356496376389313886558924733448688958313463318368880913764978
+PASS 94 39 pivot 399 error numerator 15290309954948026279681413297118078567544949734581673406074570764323290913
+PASS 94 40 pivot 306 error numerator 22310274058689666925595983367141398603324691962145340556435606704859542596
+PASS 94 41 pivot 238 error numerator 12508899618550079256728829110537183009211862224435676496223623650274598186
+PASS 94 42 pivot 185 error numerator 1705248855385729243465702268098754278049283551756001041752643571716234391436685849133056
+PASS 94 43 pivot 146 error numerator 1752069491966543159077839685618358689471998329778375727170842462067480280959085684195328
+PASS 94 44 pivot 116 error numerator 1832674417560879471918388486243305208199731248123357418905998056331029955613195036000256
+PASS 94 45 pivot 93 error numerator 1652945657117482673536094965758162380210930430207377924974066966696848372621361429872640
+PASS 94 46 pivot 75 error numerator 1723353549589319398813268225482816351191577578084226132842271280390835505186507369480192
+COVERED 94 47 cuts
+FLINT 2 93 positive 6
+FLINT 3 92 positive 12
+FLINT 4 91 positive 20
+FLINT 5 90 positive 30
+FLINT 6 89 positive 42
+FLINT 7 88 positive 56
+FLINT 8 87 positive 72
+FLINT 9 86 positive 90
+FLINT 10 85 positive 110
+FLINT 11 84 positive 132
+FLINT 12 83 positive 156
+FLINT 13 82 positive 182
+FLINT 26 69 positive 702
+FLINT 27 68 positive 756
+FLINT 28 67 positive 812
+FLINT 29 66 positive 870
+FLINT 30 65 positive 930
+FLINT 31 64 positive 992
+FLINT 32 63 positive 1056
+FLINT 33 62 positive 1122
+PASS 95 34 pivot 2075 error numerator 80288693907040965723592809422900572114349079684241290405139768243210247252
+PASS 95 35 pivot 1511 error numerator 70438395569442000894100551377132116738125605822145354307893429665041194942
+FLINT 36 59 positive 1332
+PASS 95 37 pivot 830 error numerator 38353841186742713834651457235464880990223783420850616666459701089314429712
+PASS 95 38 pivot 625 error numerator 35404322569304024806902927948724286516335381911018002625398574347048292020
+PASS 95 39 pivot 473 error numerator 29692700365661173944147483947278515990104447142541100856226764977375595980
+PASS 95 40 pivot 363 error numerator 15948775158703837179950318799292075219395623117998533828871216838017589406
+PASS 95 41 pivot 280 error numerator 19971583123600917648649277368313175169801357486167513241737048721797197858
+PASS 95 42 pivot 219 error numerator 14190400512655465106133004026429023643280975247888932023422357836772729240
+PASS 95 43 pivot 171 error numerator 1800014116933395467094751944762440117385836880129941605159085129961938479060021036449792
+PASS 95 44 pivot 136 error numerator 1741377626143464437836518775987715376613597000662346634252478505837256037715383194484736
+PASS 95 45 pivot 108 error numerator 1808094033021505586567093041019606714950053778210669013437686768386385903922998893608960
+PASS 95 46 pivot 87 error numerator 1772952981651387439962531084691806673635836091236044574143829354307965683873857310556160
+COVERED 95 47 cuts
+FLINT 2 94 positive 6
+FLINT 3 93 positive 12
+FLINT 4 92 positive 20
+FLINT 5 91 positive 30
+FLINT 6 90 positive 42
+FLINT 7 89 positive 56
+FLINT 8 88 positive 72
+FLINT 9 87 positive 90
+FLINT 10 86 positive 110
+FLINT 11 85 positive 132
+FLINT 12 84 positive 156
+FLINT 13 83 positive 182
+FLINT 26 70 positive 702
+FLINT 27 69 positive 756
+FLINT 28 68 positive 812
+FLINT 29 67 positive 870
+FLINT 30 66 positive 930
+FLINT 31 65 positive 992
+FLINT 32 64 positive 1056
+FLINT 33 63 positive 1122
+FLINT 34 62 positive 1190
+PASS 96 35 pivot 1832 error numerator 91668962145030679123959240819640375973100469987355518626629946785299829138
+FLINT 36 60 positive 1332
+PASS 96 37 pivot 998 error numerator 41283145604654800621722737582125529420969083657438246524693836168220515402
+PASS 96 38 pivot 746 error numerator 37755216890918914308051479264293058594193976583053352633957857010290723693
+PASS 96 39 pivot 565 error numerator 31467066755322320465032918414318444979011580104479236717458578213202988661
+PASS 96 40 pivot 431 error numerator 32704662648814137017652903047218731027278749730966014866851140556391041517
+PASS 96 41 pivot 332 error numerator 26126636894055766700113053384193428246860892715247338810921631379733218108
+PASS 96 42 pivot 257 error numerator 18473861890893795657901444437835986837032772072708556803358150825162833632
+PASS 96 43 pivot 202 error numerator 1837515565669390276199055194967440497882061482563780871425678977239048218927306320642048
+PASS 96 44 pivot 159 error numerator 1801622515772904894122684917380902012278688374529669811244944301851268934655153174216704
+PASS 96 45 pivot 127 error numerator 1808025056695052067215842826348841991756309022389911547541328644867224418915042790998016
+PASS 96 46 pivot 101 error numerator 1771497378410905174728033743148449791480367052161510303106278821921229955519583138873344
+PASS 96 47 pivot 82 error numerator 1733395529326455934417092794205039916787200305723134533776290173911462769613386171809792
+COVERED 96 48 cuts
+FLINT 2 95 positive 6
+FLINT 3 94 positive 12
+FLINT 4 93 positive 20
+FLINT 5 92 positive 30
+FLINT 6 91 positive 42
+FLINT 7 90 positive 56
+FLINT 8 89 positive 72
+FLINT 9 88 positive 90
+FLINT 10 87 positive 110
+FLINT 11 86 positive 132
+FLINT 12 85 positive 156
+FLINT 13 84 positive 182
+FLINT 26 71 positive 702
+FLINT 27 70 positive 756
+FLINT 28 69 positive 812
+FLINT 29 68 positive 870
+FLINT 30 67 positive 930
+FLINT 31 66 positive 992
+FLINT 32 65 positive 1056
+FLINT 33 64 positive 1122
+FLINT 34 63 positive 1190
+PASS 97 35 pivot 2216 error numerator 101246531348440867837719498664610253477160082678460795564508029037548533837
+PASS 97 36 pivot 1624 error numerator 67805663659820747176706901189915354982852148236312862427221468652672099500
+PASS 97 37 pivot 1198 error numerator 34059584963470053700516864769338941882417029707004512209624620483396365084
+PASS 97 38 pivot 896 error numerator 43242843543695854365229955209940086565454960601651803807693019437538444734
+PASS 97 39 pivot 674 error numerator 39917180254545930861364242025553370294569999099062771189894786916819819830
+PASS 97 40 pivot 513 error numerator 25654091935013221698896159319400260299105279267844050353963293812862600827
+PASS 97 41 pivot 393 error numerator 28115840920049081746157464432896147942374437359558360462909116352897831245
+PASS 97 42 pivot 304 error numerator 11776362290381661411523112292726128510485771634761614789513279570303262496
+PASS 97 43 pivot 237 error numerator 15103992448417811072451047445461517954779474055319627946771376693638099061
+PASS 97 44 pivot 187 error numerator 1824333368295939833026908424436360895077501255199354072315885006508872985144394654941184
+PASS 97 45 pivot 148 error numerator 1843564576765469334995234573859586977777284649402320422034333185418625108498446773387264
+PASS 97 46 pivot 118 error numerator 1772429917322686560746586971238934582317721171429036053290414643155945240561583078244352
+PASS 97 47 pivot 95 error numerator 1779633873406692042244619177297026824164708408642807892244672883180870165577948293234688
+COVERED 97 48 cuts
+FLINT 2 96 positive 6
+FLINT 3 95 positive 12
+FLINT 4 94 positive 20
+FLINT 5 93 positive 30
+FLINT 6 92 positive 42
+FLINT 7 91 positive 56
+FLINT 8 90 positive 72
+FLINT 9 89 positive 90
+FLINT 10 88 positive 110
+FLINT 11 87 positive 132
+FLINT 12 86 positive 156
+FLINT 13 85 positive 182
+FLINT 26 72 positive 702
+FLINT 27 71 positive 756
+FLINT 28 70 positive 812
+FLINT 29 69 positive 870
+FLINT 30 68 positive 930
+FLINT 31 67 positive 992
+FLINT 32 66 positive 1056
+PASS 98 33 pivot 5230 error numerator 199234059020183201701629307748329198273054856352104201784790933546241207231
+FLINT 34 64 positive 1190
+PASS 98 35 pivot 2693 error numerator 98509850580598845303264101243845325031853274491644277021502985177893079378
+PASS 98 36 pivot 1960 error numerator 70551192373180714921408164004473501939916776889627473391439752642950718886
+FLINT 37 61 positive 1406
+PASS 98 38 pivot 1073 error numerator 53627364505922085156883313530843906798816848375944159748388179870055078578
+PASS 98 39 pivot 807 error numerator 88230130224170979270645865489665580946412662542041231556655713672107871651
+PASS 98 40 pivot 610 error numerator 23262833310894138893101965523781532638739424077149488983035615819544541807
+PASS 98 41 pivot 467 error numerator 16822196634027692745251962322183102036444664498030971060706908427446470317
+PASS 98 42 pivot 359 error numerator 19927270013875948802181607195470061100304512148971802956379262177536311636
+PASS 98 43 pivot 280 error numerator 13882406455545708326051647187250983822957601217270693730490557735705492280
+PASS 98 44 pivot 219 error numerator 13616855942024893356530150432786002684468911172550644496784568411574487082
+PASS 98 45 pivot 173 error numerator 1742400523000129501367807424190850788774878160594203808065453890891230296628752036134912
+PASS 98 46 pivot 137 error numerator 1807636637641131751520137143817551210287618571421938082274518106536916996261113625575424
+PASS 98 47 pivot 110 error numerator 1789632745995357149816934247445315255943314209718380363400924335460236885903012429561856
+PASS 98 48 pivot 89 error numerator 1848527772260619736284265297374435307172032841642504784018298650853683037522519050420224
+COVERED 98 49 cuts
+FLINT 2 97 positive 6
+FLINT 3 96 positive 12
+FLINT 4 95 positive 20
+FLINT 5 94 positive 30
+FLINT 6 93 positive 42
+FLINT 7 92 positive 56
+FLINT 8 91 positive 72
+FLINT 9 90 positive 90
+FLINT 10 89 positive 110
+FLINT 11 88 positive 132
+FLINT 12 87 positive 156
+FLINT 13 86 positive 182
+FLINT 26 73 positive 702
+FLINT 27 72 positive 756
+FLINT 28 71 positive 812
+FLINT 29 70 positive 870
+FLINT 30 69 positive 930
+FLINT 31 68 positive 992
+FLINT 32 67 positive 1056
+FLINT 33 66 positive 1122
+FLINT 34 65 positive 1190
+FLINT 35 64 positive 1260
+PASS 99 36 pivot 2376 error numerator 91014642403330551510850159613372500197362059467876034090921216367196961471
+PASS 99 37 pivot 1740 error numerator 73989527152122237715340128931338283461302586085582326613882967767838787752
+PASS 99 38 pivot 1292 error numerator 65332220810624996067302075006816709819591048187313896462441211390675694404
+PASS 99 39 pivot 964 error numerator 83019195997737455636788048548344155018142340425236785645686891251321523889
+PASS 99 40 pivot 729 error numerator 35801987611066736718980738517900943092455617534545832612725866050332993267
+PASS 99 41 pivot 554 error numerator 25477740319764683424792706650937486976274298683470789562875526848272156705
+PASS 99 42 pivot 426 error numerator 37177137561747430273365422416004058413649844009247229116861979605040947456
+PASS 99 43 pivot 330 error numerator 18963966431219261610698133717369075954815138187176409453236208538834054158
+PASS 99 44 pivot 258 error numerator 16679107891872542475167935535512944201486143136972251046492564709656365493
+PASS 99 45 pivot 202 error numerator 1874391772187796505669126860119103331579025298142931543004755762403790119952438815358976
+PASS 99 46 pivot 161 error numerator 1792099217962840150266003488355089394480836032659879742441140359796953033913842316345344
+PASS 99 47 pivot 128 error numerator 1823672967972293191170015516490372139855727612501677300965268510440456784612813264912384
+PASS 99 48 pivot 103 error numerator 1757135594783908374509553553564805729164054971830037236797804391902101431582390529032192
+COVERED 99 49 cuts
+FLINT 2 98 positive 6
+FLINT 3 97 positive 12
+FLINT 4 96 positive 20
+FLINT 5 95 positive 30
+FLINT 6 94 positive 42
+FLINT 7 93 positive 56
+FLINT 8 92 positive 72
+FLINT 9 91 positive 90
+FLINT 10 90 positive 110
+FLINT 11 89 positive 132
+FLINT 12 88 positive 156
+FLINT 13 87 positive 182
+FLINT 26 74 positive 702
+FLINT 27 73 positive 756
+FLINT 28 72 positive 812
+FLINT 29 71 positive 870
+FLINT 30 70 positive 930
+FLINT 31 69 positive 992
+FLINT 32 68 positive 1056
+FLINT 33 67 positive 1122
+PASS 100 34 pivot 5547 error numerator 321107669000263608672659767474985671164057868512624584044773911557579000412
+FLINT 35 65 positive 1260
+FLINT 36 64 positive 1332
+PASS 100 37 pivot 2105 error numerator 88854345825185848820734086005531633363889503219791847724672407372297989544
+PASS 100 38 pivot 1551 error numerator 72378599675108363946582299945666141962657305456835242122800617506200787151
+PASS 100 39 pivot 1158 error numerator 59951799131119101010374073895525847436715278221102163423917312550400669301
+PASS 100 40 pivot 869 error numerator 46949682757875255520835260706001808879900628784143167456071109803188871670
+PASS 100 41 pivot 661 error numerator 41401690084218221601637716082802856529228775655649967621294626056521089651
+PASS 100 42 pivot 505 error numerator 23145457239067173253541916429385797576249203841054777722787393778897959379
+PASS 100 43 pivot 390 error numerator 18678333121918893238959112507693010566179754721869509293763768171556036811
+PASS 100 44 pivot 303 error numerator 14247487308151054583308038811821345777037324993856625760155925095943838112
+PASS 100 45 pivot 238 error numerator 11231532991112329944368709601445432826653756393923751336123502847760763150
+PASS 100 46 pivot 188 error numerator 14885445357741003588751546289854622855204094420301476912856343843425935476
+PASS 100 47 pivot 150 error numerator 1914840171698431129076845956287132847552113990463381460004864962253174604996241010982912
+PASS 100 48 pivot 120 error numerator 1845252462461055226883747348823281881233312927538078007703009183394678784750293943844864
+PASS 100 49 pivot 97 error numerator 1779589628301277059825878817315142493519651635598976231891046521906799397038191047344128
+COVERED 100 50 cuts
+PASS 100 2500 {'Pauli': 99, 'middle': 97, 'individual matrix': 1416, 'all complementary sizes': 720, 'individual Gram': 168}
