@@ -1,0 +1,130 @@
+Python 3.12.14 with python-flint 0.9.0 for polynomial.py
+
+python3 -I verify.py
+
+PASS 13 16 onward degree 18 tested 45 positive 3526
+PASS 14 16 only degree 0 tested 1 positive 211
+PASS 14 17 onward degree 20 tested 49 positive 4487
+COVERED k=14 a>=16 margin 1/1000
+PASS 15 17 only degree 0 tested 1 positive 241
+PASS 15 18 onward degree 21 tested 52 positive 5366
+COVERED k=15 a>=17 margin 1/1000
+PASS 16 18 only degree 0 tested 1 positive 273
+PASS 16 19 onward degree 23 tested 56 positive 6624
+COVERED k=16 a>=18 margin 1/1000
+PASS 17 19 only degree 0 tested 1 positive 307
+PASS 17 20 only degree 0 tested 1 positive 307
+PASS 17 21 onward degree 23 tested 58 positive 7449
+COVERED k=17 a>=19 margin 1/1000
+PASS 18 20 only degree 0 tested 1 positive 343
+PASS 18 21 only degree 0 tested 1 positive 343
+PASS 18 22 only degree 0 tested 1 positive 343
+PASS 18 23 onward degree 26 tested 63 positive 9351
+COVERED k=18 a>=20 margin 1/1000
+PASS 19 21 only degree 0 tested 1 positive 381
+PASS 19 22 only degree 0 tested 1 positive 381
+PASS 19 23 only degree 0 tested 1 positive 381
+PASS 19 24 onward degree 29 tested 68 positive 11530
+COVERED k=19 a>=21 margin 1/1000
+PASS 20 22 only degree 0 tested 1 positive 421
+PASS 20 23 only degree 0 tested 1 positive 421
+PASS 20 24 only degree 0 tested 1 positive 421
+PASS 20 25 onward degree 30 tested 71 positive 13161
+COVERED k=20 a>=22 margin 1/1000
+PASS 21 23 only degree 0 tested 1 positive 463
+PASS 21 24 only degree 0 tested 1 positive 463
+PASS 21 25 only degree 0 tested 1 positive 463
+PASS 21 26 only degree 0 tested 1 positive 463
+PASS 21 27 only degree 0 tested 1 positive 463
+PASS 21 28 onward degree 32 tested 75 positive 15400
+COVERED k=21 a>=23 margin 1/1000
+f694e59307c2d00d05ec18114f2a3dc40b36c60639a0ed7f8f93dc6738123716 from-13-16.json
+c6af9f3d4ea7f8dd380156554005d411e2f026f4a69a20cbd25175e2595a4862 from-14-17.json
+62cdda898807dc82e3703cab1d1b3b7466e4cf5f1440e416cf25b0e0eb91ab20 from-15-18.json
+93dc509886418873687425b8a4b4a44dc5e0a5f2e6328fe7062fc569f1124019 from-16-19.json
+36783f86d10f54c979e1f3cbb4ad05555ed6a4a995245f099b270408564b1df5 from-17-21.json
+1234407868d1a4623868405af84707f7e827d5f154072858aa5cd3a757830f83 from-18-23.json
+fbfece4d4045ea8c30a188bf14207596a99854e23cfdfc5b5ec43234ff1c6d57 from-19-24.json
+f72b49d92212f0b256b93ec7322cc96dad848867143334496b0d31b6c319998b from-20-25.json
+14a99d3a1a6153b5fa5b5b43c76171350f1d4a5be96bc1083fda1972a24e0a3c from-21-28.json
+98a29345ffbecc375dc2ecca5a06189ba07104bbd325b1297d2708d2ac20b790 point-14-16.json
+b54e6c18fd62bfd168e0ec4915150513512d6765983e15b181d0d8f43142e6d8 point-15-17.json
+3f4860937cff56d2bc4816353f8e526968b006808ba3af79dabf07576fe7e86a point-16-18.json
+24c0c01e153011d0eaf45aaa5d2f1a0e13ff196f0d632d8d49d5e1a7502a1f50 point-17-19.json
+8d01de9a658201afcd37bafca0fb86c5c0d31f914b8dc0284cb06411151ad8e4 point-17-20.json
+ef23a271e9841fc66c3a5b5b012feff029ec052452e8812854a16bbf8e5909d5 point-18-20.json
+3e0706807dd924dae93a14c20502bd23666d772bc35e884eb960514f3310c0c5 point-18-21.json
+44e33042d67e41d946809d344428dec60784c0c1332d05c6adc2e9c3e4eb575a point-18-22.json
+c7911491be9bc5f03e04a134820f317f36252967166bd29200b735a52c02886a point-19-21.json
+c61eecb0b7c0f052e85e57bf500a38a2948cc2995d9385fdeded6ce01063a681 point-19-22.json
+1c1b6e6c992f02eea8151f591b332740ebb5a5b58a9d067e7ba4ab0cca6bc4d8 point-19-23.json
+3802cd079f20506eb8db00602109f01c8a152f395c36d3f258a0a88421657fa5 point-20-22.json
+31627577ab692fa55c5ec991e756c5933aab351391340ddafc0d2138e2dc0f24 point-20-23.json
+07039bd52a8214d04c0c84904b81649636083f36b89e85ae5ec983189b7a09a0 point-20-24.json
+104edf69143b1070e71715ec2555a2c79ad4736e4bc209c331b02f9611a0de50 point-21-23.json
+43aebcac39cf29dd51be3b14e74196a5a542db3f2dee4e8e0d9ae99e794fdece point-21-24.json
+adf0608b6eb71679125843baebc70235d9d72b748c91594e27f73a47d201bd56 point-21-25.json
+09b8d57e3e6cf1f6ea007aab64280dda7ba681b6ef5cc018456c67034488fad3 point-21-26.json
+f5c2d8a6cefb675ce8c2bf70898f0b960148b926e3ebe9d42f0e7130b8e9c2d3 point-21-27.json
+All exact checks passed.
+
+python3 polynomial.py
+
+PASS from-13-16.json positive coefficients 3507
+PASS from-14-17.json positive coefficients 4466
+PASS from-15-18.json positive coefficients 5344
+PASS from-16-19.json positive coefficients 6600
+PASS from-17-21.json positive coefficients 7425
+PASS from-18-23.json positive coefficients 9324
+PASS from-19-24.json positive coefficients 11500
+PASS from-20-25.json positive coefficients 13130
+PASS from-21-28.json positive coefficients 15367
+PASS point-14-16.json positive coefficients 210
+PASS point-15-17.json positive coefficients 240
+PASS point-16-18.json positive coefficients 272
+PASS point-17-19.json positive coefficients 306
+PASS point-17-20.json positive coefficients 306
+PASS point-18-20.json positive coefficients 342
+PASS point-18-21.json positive coefficients 342
+PASS point-18-22.json positive coefficients 342
+PASS point-19-21.json positive coefficients 380
+PASS point-19-22.json positive coefficients 380
+PASS point-19-23.json positive coefficients 380
+PASS point-20-22.json positive coefficients 420
+PASS point-20-23.json positive coefficients 420
+PASS point-20-24.json positive coefficients 420
+PASS point-21-23.json positive coefficients 462
+PASS point-21-24.json positive coefficients 462
+PASS point-21-25.json positive coefficients 462
+PASS point-21-26.json positive coefficients 462
+PASS point-21-27.json positive coefficients 462
+All polynomial checks passed.
+
+python3 -I compare.py
+
+MATCH point-15-17.json arrays 121 samples 1
+MATCH from-15-18.json arrays 121 samples 37
+MATCH point-16-18.json arrays 137 samples 1
+MATCH from-16-19.json arrays 137 samples 40
+MATCH point-17-19.json arrays 154 samples 1
+MATCH point-17-20.json arrays 154 samples 1
+MATCH from-17-21.json arrays 154 samples 41
+MATCH point-18-20.json arrays 172 samples 1
+MATCH point-18-21.json arrays 172 samples 1
+MATCH point-18-22.json arrays 172 samples 1
+MATCH from-18-23.json arrays 172 samples 45
+MATCH point-19-21.json arrays 191 samples 1
+MATCH point-19-22.json arrays 191 samples 1
+MATCH point-19-23.json arrays 191 samples 1
+MATCH from-19-24.json arrays 191 samples 49
+MATCH point-20-22.json arrays 211 samples 1
+MATCH point-20-23.json arrays 211 samples 1
+MATCH point-20-24.json arrays 211 samples 1
+MATCH from-20-25.json arrays 211 samples 51
+MATCH point-21-23.json arrays 232 samples 1
+MATCH point-21-24.json arrays 232 samples 1
+MATCH point-21-25.json arrays 232 samples 1
+MATCH point-21-26.json arrays 232 samples 1
+MATCH point-21-27.json arrays 232 samples 1
+MATCH from-21-28.json arrays 232 samples 54
+All Lean payloads agree.
