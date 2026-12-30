@@ -1,0 +1,16 @@
+Normalization and signs
+python3 -I test_holes.py
+PASS. 113 integer states, 757 cut identities.
+
+Partial changes of vacuum
+python3 test_fixed.py
+PASS. 507 states with fixed occupations, 3292 cut identities.
+python3 test_sectors.py
+PASS. 913 sector pairs, 6443 transfer norms, 4095 grouped identities.
+
+Earlier input used in section 2
+cd ../everycut
+python3 allcuts.py flint
+PASS 100 2500 {'Pauli': 99, 'middle': 97, 'individual matrix': 1416, 'all complementary sizes': 720, 'individual Gram': 168}
+
+Section 3 and following use the mathematical estimates cited in the paper.
