@@ -1,0 +1,21 @@
+Lengthening a rooted lattice polygon by two edges
+Local verification on 30 December 2026
+
+Standalone theorem
+Lean 4.33.1 and Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Lean returned 0 with autoImplicit disabled.
+'LatticeInsertion.lengthen' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA-256 075c0774e069137839e8fad6d942aca7d31dd2694c27d2d6e15d07fcfea8c688  Lengthen.lean
+
+Chemistry step against the proposed parent
+Project snapshot d617d2c153689cfc365721315b2988198a4cfbb3
+Parent from PR 409391 at 87e4e8e23cf1598ff148669774a5284bb32f7125
+proofs/minimal-lattice-length-six-crossing-knots.R1.H1.lean
+Checker returned accepted for OMA.R_minimal_lattice_length_six_crossing_knots_R1.H1.
+kernel accepted; axioms within propext, Classical.choice, Quot.sound
+SHA-256 94b463fa13e50e3d0d9338c1812f9b32a3302a668866f32ada073eed8ffcba77  statements/minimal-lattice-length-six-crossing-knots.lean
+SHA-256 6da861d7f2091a52145340cae9313975b6d04fc7d4e49945281557b117e070c1  reductions/minimal-lattice-length-six-crossing-knots.R1.lean
+SHA-256 48aa52dd0e427bbbbcc1fef2f331e755eb942011de6534062203ab06a8243540  Step.lean
+
+This result applies only to H1. No project merge is implied.
+The search output in the companion archive is independent of both Lean checks.

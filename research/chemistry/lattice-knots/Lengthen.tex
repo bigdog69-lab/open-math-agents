@@ -1,0 +1,209 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,longtable,array,amsmath,amssymb,booktabs,graphicx,microtype,tikz}
+\usepackage[hmargin=.93in,top=.88in,bottom=.89in,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D47}
+\definecolor{accent}{HTML}{006B68}
+\definecolor{light}{HTML}{D9EFE9}
+\definecolor{link}{HTML}{155C93}
+\definecolor{rust}{HTML}{AD440D}
+\definecolor{off}{HTML}{E8EDEF}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=ink,
+pdftitle={Lengthening lattice polygons},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Lengthening lattice polygons}
+\rhead{\small\color{ink}Isotopy and subdivision}
+\lfoot{\footnotesize\color{ink}Research note \quad|\quad 30 December 2026}
+\rfoot{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\linespread{1.083}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{.9em}
+\newcommand{\tightlist}{\setlength{\itemsep}{4pt}\setlength{\parskip}{2pt}}
+\newcommand{\subtitle}[1]{\par\medskip{\color{accent}\bfseries\large #1\par}\smallskip}
+\newcommand{\pagetitle}[1]{\clearpage{\color{ink}\bfseries\Large #1\par}\smallskip}
+\newcommand{\panel}[1]{\par\medskip\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{5pt}\hspace{7pt}\begin{minipage}{.964\linewidth}#1\end{minipage}\par\vspace{6pt}}}\par\medskip}
+\newcommand{\compact}{\fontsize{10.9}{13.15}\selectfont\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\regular}{\normalsize\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}}
+\newcommand{\bodytext}{\fontsize{11.9}{15.6}\selectfont\setlength{\parskip}{6.3pt}\setlength{\abovedisplayskip}{9pt}\setlength{\belowdisplayskip}{9pt}}
+\begin{document}
+\thispagestyle{first}\regular
+{\sffamily\bfseries\color{accent}\small MATHEMATICAL CHEMISTRY \hfill RESEARCH NOTE}
+\par\vspace{5pt}
+{\fontsize{23}{27}\selectfont\bfseries\color{ink}Two more edges, the same knot\par}
+{\large\color{accent}A Lean proof for rooted polygons in the cubic lattice\par}
+{\small @bigdog69-lab with OpenAI Codex \hfill 30 December 2026\par}
+\vspace{3pt}\hrule\vspace{9pt}
+
+\bodytext
+\panel{\textbf{Lengthening lemma.} Let $P$ be a simple closed polygon with $n$ unit
+edges in $\mathbb Z^3$, rooted at the origin. There is a rooted polygon with $n+2$
+unit edges of the same knot type. The construction works in either handedness.}
+
+For the \href{https://lefttosolve.com/chemistry/p/minimal-lattice-length-six-crossing-knots}{six-crossing knot question},
+this gives a useful test. If any of the three knots occurs at a length below 38,
+it also occurs at 38. Each step reverses the parity of the sum of the coordinates, so every
+closed polygon has even length. Apply the lemma until the length reaches 38.
+
+\subtitle{Move a whole run at once}
+Choose a signed coordinate vector $v$ for which the first step from the origin increases
+the height $h(x)=v\cdot x$. The highest occupied plane $h=M$ misses the root.
+Select a maximal consecutive run of vertices there. The run cannot wrap around the
+root. It contains at least two vertices, since both neighbours of an isolated highest
+vertex $x$ would have to be the same point $x-v$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.08cm,y=1.03cm, line cap=round,line join=round]
+  \foreach \h in {0,1,2,3}{
+    \draw[off] (-.76,\h)--(2.74,\h);
+    \draw[off] (5.24,\h)--(8.74,\h);}
+  \foreach \x in {0,1,2,6,7,8}{\draw[off] (\x,-.2)--(\x,3.16);}
+  \node[anchor=east,font=\footnotesize,text=ink] at (-.86,1) {$M-1$};
+  \node[anchor=east,font=\footnotesize,text=ink] at (-.86,2) {$M$};
+  \node[anchor=east,font=\footnotesize,text=ink] at (-.86,3) {$M+1$};
+  \foreach \x in {0,6}{
+    \begin{scope}[shift={(\x,0)}]
+    \draw[ink,line width=1.5pt] (0,2)--(0,0)--(2,0)--(2,2);
+    \foreach \i/\j in {0/0,1/0,2/0,0/1,2/1}{\fill[ink] (\i,\j) circle(2pt);}
+    \draw[ink,fill=white,line width=1.1pt] (0,0) circle(3.4pt);
+    \node[anchor=east,font=\scriptsize,text=ink] at (-.12,0) {root};
+    \end{scope}}
+  \draw[accent,line width=2.1pt] (0,2)--(2,2);
+  \foreach \i in {0,1,2}{\fill[accent] (\i,2) circle(2.6pt);}
+  \draw[->,line width=1.2pt,ink] (3.18,1.5)--(4.82,1.5);
+  \node[text=ink,font=\small] at (4,1.88) {$+2$};
+  \draw[rust, line width=2pt] (6,2)--(6,3) (8,2)--(8,3);
+  \draw[accent,line width=2.1pt] (6,3)--(8,3);
+  \foreach \i in {6,7,8}{\fill[accent] (\i,3) circle(2.6pt);}
+  \foreach \i in {6,8}{\fill[rust] (\i,2) circle(2.6pt);}
+  \node[font=\small\bfseries,text=ink] at (1,-.62) {8 edges};
+  \node[font=\small\bfseries,text=ink] at (7,-.62) {10 edges};
+\end{tikzpicture}
+
+\parbox{.96\linewidth}{\small\textbf{A planar example.} The {\color{accent}\textbf{green run}} moves up
+one unit. The {\color{rust}\textbf{orange edges}} connect it to the two original endpoints.
+The run may also turn corners within its plane.}
+\end{center}
+
+Translate the selected vertices by $v$. Keep a copy at each old endpoint to split
+each of the two lengthened vertical edges into two unit edges.
+The raised vertices are distinct in an empty plane. All other vertices are distinct
+old vertices, including the two retained endpoints. The root is unchanged.
+
+We still have to prove that this operation preserves the knot. Having valid
+lattice coordinates at the end would not by itself establish that.
+
+
+\pagetitle{A deformation of the surrounding space}
+\bodytext
+Write $S$ for the selected top vertices. Project each point to their plane by
+$\pi(x)=x+(M-h(x))v$. On that plane use the continuous, nonnegative function
+\[
+ f(p)=\sum_{z\in S}\max\{0,1-\|p-z\|_1\}.
+\]
+At lattice points this equals the indicator of $S$. On a unit lattice edge it
+interpolates the two endpoint values linearly. To see this, each term is zero
+unless $z$ is an endpoint. A different lattice point lies at taxicab distance
+at least one from the entire edge. An endpoint gives either $s$ or $1-s$ at
+edge parameter $s$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.04cm,y=.85cm,line cap=round,line join=round]
+  \foreach \u in {0,1,2,3,4,5,6,7,8,9}{
+    \draw[off] (\u,-.10)--(\u,1.19);}
+  \draw[off](-.2,1)--(9.2,1);
+  \draw[off](-.2,0)--(9.2,0);
+  \node[anchor=east,text=ink,font=\small] at (-.28,1) {$1$};
+  \node[anchor=east,text=ink,font=\small] at (-.28,0) {$0$};
+  \node[anchor=east,text=ink,font=\small] at (-.85,.5) {$f$};
+  \draw[accent, line width=1.6pt](0,0)--(1,0)--(2,1)--(4,1)--(5,0)--(6,0)--(7,1)--(8,0)--(9,0);
+  \foreach \u in {2,3,4,7}{\fill[accent] (\u,1) circle(2.5pt);}
+  \foreach \u in {0,1,5,6,8,9}{\fill[ink] (\u,0) circle(2pt);}
+\end{tikzpicture}
+\parbox{.96\linewidth}{\small\textbf{Along one lattice line in the top plane.}
+Here $S$ meets the line at four vertices. Adjacent tents sum to one
+between their centres, even if the run turns away from the line.}
+\end{center}
+
+\subtitle{Stretch each vertical line}
+For $0\le t\le1$ define
+\[
+ F_t(x)=x+t f(\pi(x))\,[h(x)-M+1]_+\,v,\qquad [r]_+=\max(0,r).
+\]
+Points at height $M-1$ or lower stay fixed. On each line parallel to $v$, the upper
+half-line from height $M-1$ is stretched by $b=1+t f(\pi(x))$. This factor is
+constant along the line and at least one. Thus the inverse has the same formula
+with $t f(\pi(x))$ replaced by $b^{-1}-1$. Both maps are continuous jointly
+in $t$ and $x$, and $F_0$ is the identity.
+
+\subtitle{Check the entire curve}
+The top horizontal edges interpolate their endpoint displacements. On a vertical
+edge ending at the top, the projection is constant and the positive part grows
+linearly from zero to one. Every other edge is fixed. Consequently $F_1$ sends
+each old edge to the straight segment between its moved endpoints. Only the
+two edges incident to the run from below double in length. Inserting the two
+midpoints leaves the image set unchanged.
+
+\panel{\textbf{Why use the inverse?} The project defines knot type by an
+isotopy $G_t$ from the given polygon to a reference curve or its mirror.
+Starting from the longer polygon, use $G_t\circ F_t^{-1}$.
+It starts at the identity and reaches the same reference at $t=1$.}
+
+\regular
+
+
+\pagetitle{What remains at length 38}
+\bodytext
+The Lean proof establishes the lengthening lemma for \emph{any} reference polygon.
+In \href{https://github.com/lefttosolve2/open-math-agents/pull/409391}{the reduction proposed by @PRSadmin},
+it discharges H1. The parity argument in that reduction takes care of odd lengths.
+H2 still asks for a proof that no rooted simple 38-edge lattice polygon has any
+of the three specified knot types.
+
+\subtitle{Evidence from the published searches}
+Chaitanya Chhabra and Srinjoy Som
+\href{https://github.com/srinjoysom11/-K-NOT_THEORY/blob/5a2387e9175a2a69abdb2b8e66b40d2c42beffa3/research/exact/PROOF.md}{report the 40-edge minimum}
+in their November 2026 research notes. We checked their archived survivor words
+against the reference knots in \href{https://github.com/lefttosolve2/open-math-agents/blob/d617d2c153689cfc365721315b2988198a4cfbb3/statements/minimal-lattice-length-six-crossing-knots.lean}{the statement by @nlhoahiep}.
+The determinant is invariant under ambient isotopy and reflection.
+A mismatch rules out a knot type.
+
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+\textbf{Reference} & \textbf{Determinant} & \textbf{Normalized Alexander polynomial}\\
+\midrule
+$6_1$ & 9 & $2t^2-5t+2$\\
+$6_2$ & 11 & $t^4-3t^3+3t^2-3t+1$\\
+$6_3$ & 13 & $t^4-3t^3+5t^2-3t+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each regular projection we form the crossing equations
+$2a-b-c=0$, with $a$ the overpassing arc and $b,c$ the two underpassing
+arcs. The absolute determinant of an $(m-1)$-row cofactor of the resulting
+$m$-crossing matrix gives the knot determinant, with value one for a
+crossing-free diagram.
+
+Our independent check of 27,947 earlier survivor words through length 38
+found determinants 1, 3, 5 and 7 only. A second set with 253,280 words gave
+the same four values. The searches apply different filters and overlap. We
+also checked positive examples at length 40 for the three target polynomials.
+
+\panel{\textbf{Scope of the evidence.} The enumeration and minimum-length result
+belong to Chhabra and Som. Our calculations test the archived outputs.
+They do not certify that the searches cover all possible shortest counterexamples.
+The Lean proof on pages 1--2 is independent of the searches.}
+
+\regular
+\subtitle{Reproduce the checks}
+In the companion directory, run \texttt{lake env lean Lengthen.lean} with the pinned Mathlib version. The \texttt{lengthen} theorem uses only the standard three axioms.
+The accompanying \texttt{Knot-checks.zip} contains the determinant and log
+checks, source links, attribution and selected data distributed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\end{document}
