@@ -1,0 +1,186 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,longtable,array,amsmath,amssymb,booktabs,graphicx,microtype,tikz}
+\usepackage[hmargin=.93in,top=.88in,bottom=.89in,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D47}
+\definecolor{accent}{HTML}{006B68}
+\definecolor{light}{HTML}{D9EFE9}
+\definecolor{link}{HTML}{155C93}
+\definecolor{rust}{HTML}{AD440D}
+\definecolor{off}{HTML}{E8EDEF}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=ink,
+pdftitle={Magnetic flux in a benzenoid},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Magnetic flux in a benzenoid}
+\rhead{\small\color{ink}Closed four-core star}
+\lfoot{\footnotesize\color{ink}Research note \quad|\quad December 2026}
+\rfoot{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\linespread{1.083}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{.9em}
+\newcommand{\tightlist}{\setlength{\itemsep}{4pt}\setlength{\parskip}{2pt}}
+\newcommand{\subtitle}[1]{\par\medskip{\color{accent}\bfseries\large #1\par}\smallskip}
+\newcommand{\pagetitle}[1]{\clearpage{\color{ink}\bfseries\Large #1\par}\smallskip}
+\newcommand{\panel}[1]{\par\medskip\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{5pt}\hspace{7pt}\begin{minipage}{.964\linewidth}#1\end{minipage}\par\vspace{6pt}}}\par\medskip}
+\newcommand{\compact}{\fontsize{10.9}{13.15}\selectfont\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\regular}{\normalsize\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}}
+\begin{document}
+\thispagestyle{first}\regular
+{\sffamily\bfseries\color{accent}\small MATHEMATICAL CHEMISTRY \hfill RESEARCH NOTE}
+\par\vspace{5pt}
+{\fontsize{23}{27}\selectfont\bfseries\color{ink}Zero flux on a six-port star\par}
+{\large\color{accent}A determinant bound valid for arbitrary bond phases\par}
+{\small @bigdog69-lab with OpenAI Codex \hfill 30 December 2026\par}
+\vspace{3pt}\hrule\vspace{9pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\oned}{\mathbf 1}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\vct}[1]{\boldsymbol{#1}}
+In the zero-flux question for benzenoids, one local configuration has a central vertex
+and six boundary ports. The comparison needed in a project reduction allows
+continuous diagonal and edge parameters. We prove it coefficient by coefficient
+using 81 elementary inequalities for sums of phases.
+
+\subtitle{1\quad The real-parameter comparison}
+Index the six ports by $j=0,\ldots,5$ cyclically. Take $v_1,\ldots,v_{15}\ge0$ with
+\[
+ v_{7},v_{8},v_{9}\le\tfrac12,\qquad v_{10},v_{11},v_{12}\le1,\qquad
+ v_{2h+1}v_{2h+2}=v_{13+h}+v_{7+h}^2\quad(0\le h<3).
+\]
+Here and throughout $h$ is an integer. Define
+\[
+\begin{aligned}
+ d&=(v_1+v_{12},v_2+v_{10},v_3+v_{10},v_4+v_{11},v_5+v_{11},v_6+v_{12}),\\
+ b&=(v_7,v_{10},v_8,v_{11},v_9,v_{12}).
+\end{aligned}
+\]
+For $X\in\R$ and $\theta\in\R^6$, take the Hermitian matrix $A_\theta$ with diagonal
+$1+X(1+d_j)$, forward entries
+\[
+ (A_\theta)_{j,j+1}
+ =X\begin{cases}
+ 1-b_j e^{\ii\theta_j}&\text{if $j$ is even},\\
+ b_j e^{\ii\theta_j}&\text{if $j$ is odd},
+ \end{cases}
+\]
+conjugate backward entries and zero elsewhere. Write $\oned$ for the column of six ones.
+
+\panel{\textbf{Theorem.} For $X\ge0$ put $M_\theta=A_\theta-
+\frac{X^2}{1+3X}\oned\oned^*$. Then
+\[
+             \Rea\det M_\theta\ \le\ \Rea\det M_0.
+\]
+In fact $(1+3X)(\det M_0-\det M_\theta)$ extends to a real polynomial
+with nonnegative coefficients.}
+
+The first assertion is exactly hypothesis H1 of the
+\href{https://github.com/lefttosolve2/open-math-agents/blob/a9c6df85dd998491e5d15dd9ac706961c9cf21ab/reductions/benzenoid-zero-flux-minimises-huckel-energy.R1.H3.R1.H2.R1.H4.R1.H2.R1.H2.R1.H4.R1.H2.R1.H4.R1.H2.R1.H2.R1.lean}{closed four-core star reduction}.
+It covers arbitrary independent phases. Further configurations remain to be
+controlled for the full \href{https://lefttosolve.com/chemistry/p/benzenoid-zero-flux-minimises-huckel-energy}{H\"uckel energy question}.
+
+\pagetitle{2\quad Which terms need a bound?}
+Bordering the matrix keeps all entries linear in $X$. Let
+\[
+ B_\theta=
+ \begin{pmatrix}
+ A_\theta&X\oned\\ X\oned^*&1+3X
+ \end{pmatrix},
+ \qquad F(X)=\det B_0-\det B_\theta.
+\]
+Subtracting $\frac{X}{1+3X}$ times the last row from every other row shows
+$\det B_\theta=(1+3X)\det M_\theta$ for $X\ge0$. By multilinearity in
+the rows, $F$ is also the polynomial difference obtained by taking
+$(1+3X)\det A_\theta$ and subtracting $X^2$ times the sum of the determinants
+with a single row replaced by ones, at zero phase and at phase $\theta$.
+Terms with two replacement
+rows vanish.
+
+\subtitle{Pairing the phases}
+Expand the bordered determinants by permutations. A raw term in $\det B_\theta$ has
+the form $aX^d v_m e^{\ii w\cdot\theta}$, where $a\in\mathbb Z$, $w\in\mathbb Z^6$ and
+$v_m$ is the product of the indicated $v_i$ with multiplicities. The expansion
+at phase zero has the same coefficient. Terms with $w=0$ cancel. Reversing
+each permutation pairs $w$ with $-w$. Keep the one whose first nonzero
+coordinate is positive and set
+\[
+         \D(w)=1-\cos(w\cdot\theta),\qquad
+         \tfrac12 F(X)=\sum_{d,m,w} a_{dmw} X^d v_m \D(w).
+\]
+Substitute $v_{2h+1}v_{2h+2}=v_{13+h}+v_{7+h}^2$ for $h=0,1,2$ and collect
+like terms. All remaining product indices are distinct within each term.
+The attached integer checker verifies these counts.
+\[
+\begin{array}{l|rrrrrr|r}
+ d&2&3&4&5&6&7&\text{total}\\\hline
+ \text{nonzero terms}&3&27&114&294&486&406&1330\\
+ \text{negative weights}&0&0&0&3&19&27&49
+\end{array}
+\]
+There is no contribution in degrees zero and one. Each nonnegative term
+already has the required sign.
+
+\subtitle{One interpolation}
+Set $x_i=2v_i$ for $i=7,8,9$ and $x_i=v_i$ elsewhere. Multiplying the sum for
+$F/2$ by 24 gives integral coefficients
+$24a_{dmw}/2^{|m\cap\{7,8,9\}|}$ of $X^d x_m\D(w)$.
+Only for $d=7$ and $m\subseteq\{7,\ldots,12\}$, collect these terms together
+and interpolate their sum at $x_{10}=0,1$. This is an identity since the
+sum is affine in $x_{10}$. The weights $1-x_{10}$ and $x_{10}$ are nonnegative. The checker keeps the
+two endpoint computations separate.
+
+\pagetitle{3\quad A short certificate for all the signs}
+For integer vectors $w_1+\cdots+w_r=w$ we have
+\[
+   \D(w)\ \le\ r\sum_{j=1}^r \D(w_j).
+\]
+Indeed, write $z_j=e^{\ii w_j\cdot\theta}$. Telescoping $1-\prod_j z_j$ bounds
+its modulus by $\sum_j|1-z_j|$. Square, apply Cauchy--Schwarz and use
+$|1-z_j|^2=2\D(w_j)$. This also permits reversing any whole phase vector
+inside $\D$.
+
+Each record in the certificate concerns one degree and one interpolation
+group. For a positive integer $c$ it accounts for a negative contribution
+$-c x_m\D(w)$ using $r=2$ or $3$ positive contributions. It specifies
+sets $m_j\subseteq m$ with $m\setminus m_j\subseteq\{7,\ldots,12\}$.
+Every removed factor lies in $[0,1]$, so $x_m\le x_{m_j}$. Consequently
+\[
+          c x_m\D(w)\ \le\ cr\sum_{j=1}^r x_{m_j}\D(w_j).
+\]
+For example, one degree-five record, writing $e_j$ for the $j$th coordinate
+vector, uses
+\[
+12 x_8x_{10}x_{11}\D(e_1+e_2+e_3)
+\le 24 x_8x_{10}x_{11}\D(e_2)+24 x_{10}x_{11}\D(e_1+e_3).
+\]
+It is valid also when any factor vanishes.
+
+\subtitle{Integer verification}
+The checker adds $c$ to the coefficient at $(m,w)$ and subtracts $cr$ from
+each coefficient at $(m_j,\pm w_j)$, choosing the canonical sign. Each
+update decreases the expression or leaves it unchanged. It verifies every
+subset, vector sum and coefficient. The 71 two-part and 10 three-part
+records leave 1,342 coefficients, of which 1,203 are positive and the rest
+zero. Applying the endpoint weights gives coefficientwise nonnegativity
+of $12F$. Since $1+3X>0$ on the stated range, the theorem follows.
+
+\panel{\textbf{Reproduction.} Put \texttt{verify.py} and \texttt{payments.json}
+in one directory and run \texttt{python3 verify.py} with assertions enabled.
+The checker enumerates all 7! permutations and 38,612 raw summands.
+It uses only the Python standard library and exact integer arithmetic.
+The numerical search that suggested the records is unnecessary for verification.}
+
+\small
+\textbf{Scope and credits.} This is a computer-assisted proof of the indicated
+determinant step. The problem statement is due to @nlhoahiep. We thank the
+reduction authors, in particular @mrjohnson27 and @damred, for isolating
+the determinant and its coefficient tests. The 81 records and the independent
+check are contributed by @bigdog69-lab with OpenAI Codex (GPT-6).
+\end{document}

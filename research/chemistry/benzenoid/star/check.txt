@@ -1,0 +1,6 @@
+Leibniz summands 38612 paired terms after substitution 1330
+Nonzero terms by degree [(2, 3), (3, 27), (4, 114), (5, 294), (6, 486), (7, 406)]
+Numbers of negative weights by degree [(5, 3), (6, 19), (7, 27)]
+Two-part and three-part estimates 71 10
+Final weights 1342 positive 1203 minimum 0
+PASS all coefficients of the difference for every admissible choice
