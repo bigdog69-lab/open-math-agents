@@ -1,0 +1,458 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,longtable,array,amsmath,amssymb,booktabs,graphicx,microtype,tikz}
+\usepackage[hmargin=.93in,top=.88in,bottom=.89in,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D47}
+\definecolor{accent}{HTML}{006B68}
+\definecolor{light}{HTML}{D9EFE9}
+\definecolor{link}{HTML}{155C93}
+\definecolor{rust}{HTML}{AD440D}
+\definecolor{off}{HTML}{E8EDEF}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=ink,
+pdftitle={One-electron exchange in restricted helium},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}One-electron exchange in restricted helium}
+\rhead{\small\color{ink}Two electrons}
+\lfoot{\footnotesize\color{ink}Research note \quad|\quad December 2026}
+\rfoot{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\linespread{1.083}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{.9em}
+\newcommand{\tightlist}{\setlength{\itemsep}{4pt}\setlength{\parskip}{2pt}}
+\newcommand{\subtitle}[1]{\par\medskip{\color{accent}\bfseries\large #1\par}\smallskip}
+\newcommand{\pagetitle}[1]{\clearpage{\color{ink}\bfseries\Large #1\par}\smallskip}
+\newcommand{\panel}[1]{\par\medskip\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{5pt}\hspace{7pt}\begin{minipage}{.964\linewidth}#1\end{minipage}\par\vspace{6pt}}}\par\medskip}
+\newcommand{\compact}{\fontsize{10.9}{13.15}\selectfont\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\regular}{\normalsize\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}}
+\newcommand{\bodytext}{\fontsize{12.5}{17.0}\selectfont\setlength{\parskip}{7.6pt}\setlength{\abovedisplayskip}{10.3pt}\setlength{\belowdisplayskip}{10.3pt}}
+\newcommand{\prooftext}{\fontsize{11.8}{15.1}\selectfont\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}}
+\usepackage{mathtools}
+\newcommand{\head}[1]{\pagetitle{#1}\qtext}
+\newcommand{\sub}[1]{\subtitle{#1}}
+\newcommand{\qtext}{\fontsize{12.25}{17.5}\selectfont\setlength{\parskip}{7.7pt}\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\smallq}{\fontsize{11.6}{15.5}\selectfont\setlength{\parskip}{5.2pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dmin}{\rho}
+\newcommand{\length}{D}
+\newcommand{\EE}{\mathfrak E}
+\newcommand{\llb}{\mathcal L}
+\newcommand{\bba}{\mathcal A}
+
+\newcommand{\refs}[1]{\href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/helium/exchange/#1}{\texttt{#1}}}
+\newcommand{\done}{\hfill\ensuremath{\square}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{I}
+\newcommand{\ve}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cc}[1]{\overline{#1}}
+\newcommand{\ud}{\mathrm d}
+\newcommand{\la}{\lambda}
+\newcommand{\qs}{Q_{\!q}}
+\newcommand{\ps}{Q_{\!p}}
+\newcommand{\Hs}{\mathsf H}
+\newcommand{\ra}{\varepsilon}
+\newcommand{\pp}{p\otimes p}
+\newcommand{\pzero}{p_{\uparrow}\wedge p_{\downarrow}}
+\newcommand{\w}{\widehat}
+\newcommand{\ee}[1]{\exp(-#1)}
+\newcommand{\linkh}{https://lefttosolve.com/chemistry/p/helium-hartree-fock-ground-state-unique}
+\newcommand{\firstres}{\textsc{Theorem}}
+\newcommand{\hydro}{https://github.com/bigdog69-lab/open-math-agents/blob/6131182cb59ecfca5ac47c983b30c8cda572ada8/research/chemistry/helium/hydrogen/Gap.pdf}
+\newcommand{\fx}{\mathcal X}
+\newcommand{\dr}{\,\ud r}
+\newcommand{\ds}{\,\ud s}
+\newcommand{\dx}{\,\ud x}
+\newcommand{\dy}{\,\ud y}
+\begin{document}
+\thispagestyle{first}\regular
+{\sffamily\bfseries\color{accent}\small MATHEMATICAL CHEMISTRY \hfill FORMAL PROOF}
+\par\vspace{4pt}
+{\fontsize{21.5}{24.3}\selectfont\bfseries\color{ink}One-electron exchange in restricted helium\par}\vspace{4pt}
+{\large\color{accent}A weighted spectral estimate and two kernel subtractions\par}
+{\small @bigdog69-lab with OpenAI Codex \hfill 30 December 2026\par}
+\vspace{3pt}\hrule\vspace{4pt}
+\qtext
+Let $Z$ be an integer from $2$ through $34$. Scale lengths by $1/Z$
+and energies by $Z^2$. Thus $t=1/Z$, $r=|x|$, $h=-\Delta/2-1/r$
+and $e(x)=\pi^{-1/2}e^{-r}$. All orbitals lie in $H^1(\R^3,\C)$.
+Write
+\[
+ \begin{aligned}
+ D(u,f)&=\iint\frac{|u(x)|^2|f(y)|^2}{|x-y|}\dx\dy,\\
+ \fx(u,f)&=\re\iint
+  \frac{\cc{f(x)u(y)}\,u(x)f(y)}{|x-y|}\dx\dy,\\
+ E(u)&=2\ip u{hu}+tD(u,u).
+ \end{aligned}
+\]
+Here $h$ acts as a quadratic form, and the inner product is linear in its
+second argument.
+\panel{\textbf{Theorem.} Let $p$ minimize $E$ among normalized orbitals.
+For every $f$ with $\ip p f=0$,
+\[
+ t\fx(p,f)\ \le\ B(f):=
+ \ip f{hf}+\tfrac3{16}\ve f_2^2+\tfrac38|\ip e f|^2 .
+\]
+No symmetry or choice of phase is required of $p$.}
+
+\sub{Why two subtractions help}
+A real radial trial $q$ approximates $p$ closely enough to replace it in
+the exchange form. On the radial part of $f$ we subtract a kernel of rank
+at most two. Its contribution is small because $\ip q f$ is small. On the
+other part, a different subtraction costs nothing and improves a pointwise
+integral bound. One hydrogen estimate controls both contributions.
+
+This is the third estimate in
+\href{https://github.com/lefttosolve2/open-math-agents/pull/412798}{the proposed scalar comparison}
+for the \href{\linkh}{helium problem}. The \refs{Step.lean} proof assumes
+attainment of the restricted minimum. It uses the original coordinates
+and weak derivatives throughout.
+
+\head{1\quad Controlling the unknown minimizer}
+\qtext
+Take a real normalized trial orbital $q$ as on page 8. Define
+\[
+ J_q(x)=\int\frac{q(y)^2}{|x-y|}\dy,\qquad
+ F=h+tJ_q,\qquad \lambda=\ip q{Fq}.
+\]
+For any $u\in H^1$,
+$\sup_x J_{|u|}(x)\le\ve u_2\ve{\nabla u}_2$ by the translated
+hydrogen inequality. Thus all direct integrals are finite. Taking the
+arithmetic mean of a direct integrand and its transpose bounds the
+absolute value of the corresponding exchange integrand. Positivity
+of the Coulomb form gives $\fx(u,f)\ge0$ and
+$D(p,p)+D(q,q)\ge2D(p,q)$. In Lean both follow from the parent
+reduction's integral factorization of the Coulomb kernel. Hence
+\[
+ 2\big(\ip p{Fp}-\lambda\big)\le E(p)-E(q)\le0.
+\]
+
+\sub{The residual controls the angle}
+Put
+\[
+ g=-\tfrac18-\tfrac38(1-|\ip e q|^2)-\lambda,\qquad
+ \eta=\ve{(F-\lambda)q}_2.
+\]
+The exact checks give $g>0$ and $2\eta\le bg$, with $b=1/1000$
+for $Z=2$ and $b=1/50$ otherwise. For $y\perp q$, projection of $e$
+onto $q^\perp$ gives $|\ip e y|^2\le(1-|\ip e q|^2)\ve y_2^2$.
+The \href{\hydro}{hydrogen gap}
+$h\ge-I/8-(3/8)|e\rangle\langle e|$ and $J_q\ge0$ therefore give
+$\ip y{(F-\lambda)y}\ge g\ve y_2^2$.
+
+Write $p=\alpha q+y$ with $\alpha=\ip q p$ and $y\perp q$. The trial
+contributes zero to the shifted form. Since $|\alpha|\le1$,
+\[
+ 0\ge\ip p{(F-\lambda)p}
+ \ge g\ve y_2^2-2\eta\ve y_2 .
+\]
+Thus $\ve y_2\le b$. The reverse projection
+$q-\cc\alpha p$ also has squared norm $1-|\alpha|^2$.
+For $f\perp p$ this yields
+\[
+ \boxed{\quad\ve{p-\alpha q}_2^2\le b^2,\qquad
+        |\ip q f|^2\le b^2\ve f_2^2.\quad} \tag{1}
+\]
+The second bound will control the terms lost in both the weighted
+hydrogen estimate and the radial kernel subtraction.
+
+\head{2\quad A second use of the hydrogen estimate}
+\qtext
+Write $M=\ve f_2^2$, $T=\ve{\nabla f}_2^2$, $B=B(f)$ and
+$W=\int |f(x)|^2/r\dx$. The hydrogen gap gives $M\le16B$.
+Split $v=f/\sqrt r$ orthogonally in $L^2$ as
+\[
+ v=v_1+v_2,\qquad
+ R=\ve{v_1}_2^2,\quad A=\ve{v_2}_2^2,\quad W=R+A,
+\]
+where $v_1$ is radial and $v_2$ is orthogonal to all radial functions.
+The radial subspace is closed, being the isometric image of
+$L^2((0,\infty),4\pi r^2\dr)$.
+
+\sub{The weighted first mode}
+Set $a=61/100$ and $u(x)=a\pi^{-1/2}e^{-ar}$, so $\int u^2/r\dx=1$.
+The \href{\hydro}{fixed-energy argument} gives
+\[
+ \tfrac12(T+a^2 M)\ge 2aW-a|\ip{u/\sqrt r}v|^2.
+\]
+Indeed, relative to weight $1/r$, the form $T+a^2 M$ has first
+eigenvalue $2a$ at $u$ and lower bound $4a$ on its weighted complement.
+The cited proof uses polynomial multiples of $e^{-ar}$ and density of
+their weighted images. Since $3/16\ge a^2/2$, it follows that
+$B\ge 0.22W-a|\ip{u/\sqrt r}v|^2$.
+
+\sub{Subtract a near-orthogonal direction}
+Write $q=Q/\sqrt{\pi N}$ as on page 8. With $c$ from that page,
+\[
+ \sigma=\ve{u/\sqrt r-c\sqrt{r/\pi}\,Q}_2^2
+       \le\tfrac16,\qquad c^2N\le\tfrac23 .
+\]
+The vector inside the norm is radial. Its inner product with $v$ thus
+uses only $v_1$. The subtracted term contributes $c\sqrt N\ip q f$.
+Young's inequality gives, with $U=|\ip q f|^2$,
+\[
+ a|\ip{u/\sqrt r}v|^2\le
+ a\left(\tfrac{21}{20}\sigma R+21c^2N U\right)\le 0.107R+9U .
+\]
+Consequently
+\[
+ \boxed{\quad 0.22(R+A)\le B+0.107R+9U .\quad} \tag{2}
+\]
+Only the radial part needs the correction $0.107R$.
+
+\head{3\quad Splitting the exchange kernel}
+\qtext
+Let $s=|y|$, $P(x)=\sqrt r\,q(x)$, and for real symmetric kernels $K$
+write
+\[
+ [v,w]_K=\iint P(x)\cc{v(x)}P(y)w(y)K(x,y)\dx\dy .
+\]
+We will use
+\[
+ C=\frac1{|x-y|},\qquad S=\frac1{\max(r,s)},\qquad
+ L_0=\frac1{r+s}.
+\]
+We have $\fx(q,f)=[v,v]_C$. All three kernels are nonnegative
+almost everywhere and give bounded forms on $L^2$.
+
+\sub{An integral test for boundedness}
+For a nonnegative symmetric $K$, suppose
+$r\int q(y)^2K(x,y)\dy\le m$ for almost every $x$. Then
+$|[v,v]_K|\le m\ve v_2^2$. Indeed, use
+\[
+ 2|P(x)v(x)P(y)v(y)|
+ \le r|v(x)|^2q(y)^2+s|v(y)|^2q(x)^2.
+\]
+The same inequality with $w(y)$ gives absolute integrability of mixed
+products. For $S$ the bound holds with $m=1$ since $q$ is normalized.
+The shell identity below gives it for $C$ as well, and $L_0\le S$.
+
+\sub{The shell identity}
+For a radial density, integrating $C$ against the density gives the same
+answer as integrating $S$. In polar coordinates this follows from
+\[
+ \tfrac12\int_{-1}^1(r^2+s^2-2rsz)^{-1/2}\,\ud z
+   =\frac{(r+s)-|r-s|}{2rs}=\frac1{\max(r,s)}.
+\]
+Lean first proves the equality against $e^{-ks}$ for $k>0$. For fixed
+$x\ne0$ the finite measures $e^{-s}C\dy$ and $e^{-s}S\dy$, pushed
+forward by $y\mapsto s$, then have identical moment generating functions
+near zero. Uniqueness proves the identity for general radial integrands.
+
+Thus $[v_1,v_1]_C=[v_1,v_1]_S$. The mixed term vanishes since
+integrating one radial factor against $C$ gives a radial function.
+Also $[v_2,v_2]_{L_0}=0$ by angular orthogonality in one variable.
+Hence
+\[
+ \boxed{\quad\fx(q,f)=[v_1,v_1]_S+[v_2,v_2]_{C-L_0} .\quad} \tag{3}
+\]
+
+\head{4\quad The angular term}
+\qtext
+By the triangle inequality $C-L_0\ge0$. We estimate its integral
+against each exponential term of $q^2$. Normalize $e^{-ks}$ to unit
+mass in $\R^3$, so that its radial density is
+$\frac12 k^3s^2 e^{-ks}$ with mean $3/k$. Write $z=kr$.
+
+\sub{A bound independent of the exponent}
+The shell identity and integration by parts give
+$r\,\mathbb E C=1-(1+z/2)e^{-z}$. The tangent inequality for
+$s\mapsto1/(r+s)$ at the mean gives
+$r\,\mathbb E L_0\ge z/(z+3)$. We claim that
+\[
+ r\,\mathbb E(C-L_0)\le
+ 1-(1+z/2)e^{-z}-\frac{z}{z+3}\le\frac25.
+\]
+For $z\ge9/2$ the last fraction is at least $3/5$. On the remaining
+intervals below choose the indicated $n$. Then
+\[
+ e^{-z}\ge e^{-n}(n+1-z)\ge(4/11)^n(n+1-z)
+\]
+by $e^1<11/4$ and $n+1\ge z$. After multiplication by $10(z+3)$
+it suffices to prove that
+\[
+ P_n(z)=5(4/11)^n(z+2)(z+3)(n+1-z)+4z-18\ge0.
+\]
+Its second derivative is $5(4/11)^n(2n-8-6z)\le0$, so the
+following endpoint tests suffice.
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{ccrr}
+\toprule
+$n$ & $[l,u]$ & $P_n(l)$ & $P_n(u)$\\
+\midrule
+$1$ & $[0,3/2]$ & $42/11$ & $51/22$\\
+$2$ & $[3/2,5/2]$ & $438/121$ & $2/11$\\
+$3$ & $[5/2,7/2]$ & $112/121$ & $36/121$\\
+$4$ & $[7/2,9/2]$ & $916/1331$ & $31200/14641$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the expansion of $q^2$ replace each coefficient by its absolute value.
+This majorant has integral $m_*\le81/80$, by the exact check on page 8.
+The integral test of page 4 therefore yields
+\[
+ [v_2,v_2]_{C-L_0}\le\tfrac25 m_* A\le 0.405 A .\tag{4}
+\]
+
+\head{5\quad The radial term}
+\qtext
+Take the affine function $L(r)=L_1+L_2r$ on page 8. Use the centered
+kernel
+\[
+ H(x,y)=P(x)P(y)\left(\frac1{\max(r,s)}-L(r)-L(s)\right).
+\]
+Its Hilbert--Schmidt norm is at most $0.19$. The exact calculation
+below also gives $\ell=\ve{LP}_2^2\le0.1$.
+
+\sub{Cost of the subtraction}
+Cauchy--Schwarz on the product space bounds the contribution of $H$
+by $0.19\ve{v_1}_2^2=0.19R$. Since $P$ is radial,
+$\ip P{v_1}=\ip P v=\ip q f$. The two removed terms together
+contribute at most
+\[
+ 2|\ip P{v_1}|\,|\ip{LP}{v_1}|
+ \le2\sqrt{U\ell R}\le0.01R+10U .
+\]
+Combining this with (3) and (4) gives
+\[
+ \boxed{\quad \fx(q,f)\le 0.20R+0.405A+10U .\quad} \tag{5}
+\]
+
+\sub{Exact integration on a triangle}
+For $q=Q/\sqrt{\pi N}$, angular integration and symmetry give
+\[
+ \ve H_2^2=\frac{32}{N^2}\int_{0<r<s}
+ r^3s^3 Q(r)^2 Q(s)^2
+ \big(1/s-2L_1-L_2(r+s)\big)^2\dr\ds .
+\]
+All powers of $r,s$ after expansion are nonnegative integers. Put
+$m_j(k)=j!/k^{j+1}$. Substitution $s=r+d$ gives
+\[
+ \int_{0<r<s} r^i s^j e^{-ur-vs}\dr\ds
+ =\sum_{k=0}^j\binom jk m_{i+k}(u+v)m_{j-k}(v).
+\]
+This is the formula in Lean. The accompanying Python check instead
+subtracts the integral over $r\ge s$ from the integral over the full
+quadrant. It uses
+\[
+ \int_s^\infty r^i e^{-ur}\dr=
+ e^{-us}\sum_{k=0}^i\frac{i!\,s^k}{k!\,u^{i+1-k}} .
+\]
+
+\head{6\quad Passing back to the minimizer}
+\qtext
+By positivity of the exchange form and $p=\alpha q+y$, for $d>0$,
+\[
+ \fx(p,f)\le (1+d)\fx(q,f)+(1+1/d)\fx(y,f).
+\]
+Indeed, if the first term retains the factor $|\alpha|^2$, the
+difference of the two sides is $\fx(p-(1+d)\alpha q,f)/d$.
+The translated hydrogen inequality gives the uniform bound
+\[
+ J_{|f|}(x)\le M+T/4\le B+29M/16\le30B .
+\]
+For the middle inequality use $W\le M+T/4$ at the origin in
+$B\ge T/2-W+3M/16$. By exchange domination and (1),
+$\fx(y,f)\le D(y,f)\le30b^2 B$.
+
+\sub{Comparing the coefficients}
+Set $\tau=t(1+d)$ and $G=(16(9+10\tau)+30t(1+1/d))b^2$.
+Use (5), followed by (2) and $U\le b^2M\le16b^2B$, to obtain
+\[
+ \begin{aligned}
+ t\fx(p,f)&\le0.20\tau R+0.405\tau A+10\tau U
+                       +30t(1+1/d)b^2B,\\
+ t\fx(p,f)&\le wB+GB
+ \end{aligned}
+\]
+whenever $0.107+0.20\tau$ and $0.405\tau$ are both at most
+$0.22w$ and $0\le w\le1$. Indeed, adding the correction $0.107R$
+to the two weighted terms in the first line makes their sum at most
+$0.22w(R+A)$. Apply (2) to this last expression and use
+$w(0.107R+9U)\le0.107R+9U$.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4.4pt}\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{crrrrrr}
+\toprule
+$Z$ & $d$ & $w$ & $0.107+0.20\tau$ & $0.405\tau$ & $0.22w$ & $G$\\
+\midrule
+$2$ & $0.04$ & $0.97$ & $0.211$ & $0.2106$ & $0.2134$ & $0.0006172$\\
+$3$--$34$ & $0.20$ & $0.87$ & $0.187$ & $0.1620$ & $0.1914$ & $0.1072$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second row uses $t=1/3$, which maximizes both coefficients and
+$G$ over that range. In both rows $G\le1-w$. Therefore $t\fx(p,f)\le B$,
+as claimed. \done
+
+\sub{Complex orbitals}
+With a real trial the estimates (2) and (5) add over the real and
+imaginary parts of $f$. The orthogonality in (1) and the transfer
+above use the full complex inner product. No radiality is needed
+for either $p$ or $f$.
+
+\head{7\quad Exact data for the 33 charges}
+\smallq
+Write $Q(r)=\sum_i d_i e^{-s_i r}$,
+$N=4\int_0^\infty r^2Q(r)^2\dr$, and $q=Q/\sqrt{\pi N}$.
+Every terminating decimal below is exact.
+\sub{Trial orbitals}
+For $Z=2$ take
+\[
+ \begin{aligned}
+ (s_i,d_i)&\in\{(0.7,1),\ (83/80,0.5765),\
+                 (137/80,0.4443),\ (319/80,-0.0128)\},\\
+ (L_1,L_2,c)&=(0.36,-0.07,0.28).
+ \end{aligned}
+\]
+For $3\le Z\le34$ take $t=1/Z$ and
+\[
+ \begin{aligned}
+ (s_i,d_i)&\in\{(1-t(0.59-0.1t),1),\ (1.56-0.2t,t(1.06+0.25t))\},\\
+ (L_1,L_2,c)&=(0.4,-0.09,0.75-0.9t).
+ \end{aligned}
+\]
+Use one term per displayed pair.
+
+\sub{Reproducing the checks}
+Use $\int_0^\infty r^j e^{-kr}\dr=m_j(k)$ throughout. For the residual,
+use the weak Laplacian and the shell identity to obtain
+\[
+ \begin{aligned}
+ h e^{-kr}&=\big((k-1)/r-k^2/2\big)e^{-kr},\\
+ \int\frac{e^{-k|y|}}{|x-y|}\dy
+    &=\frac{8\pi}{rk^3}\left(1-(1+kr/2)e^{-kr}\right).
+ \end{aligned}
+\]
+Thus $r\sqrt{\pi N}(F-\lambda)q$ is a finite sum of linear polynomials
+times exponentials. Collect identical exponents before squaring. For
+$Q_*=\sum_i |d_i|e^{-s_i r}$ the remaining one-variable integrals are
+\[
+ \begin{aligned}
+ \sigma &=4\int_0^\infty r(ae^{-ar}-crQ(r))^2\dr,\\
+ \ell&=\frac4N\int_0^\infty r^3 L(r)^2Q(r)^2\dr,\qquad
+ m_*=\frac4N\int_0^\infty r^2 Q_*(r)^2\dr .
+ \end{aligned}
+\]
+Use page 6 for $\ve H_2^2$. The kernel computations in
+\refs{OrbitalExchange.lean} and the separate \refs{verify.py} check
+$g>0$, $4\eta^2\le b^2g^2$ and all required bounds. For example at
+$Z=2$, $g>0.092$, $\eta^2<4.36\cdot10^{-10}$, $\sigma<0.16584$
+and $\ve H_2^2<0.035$. The \refs{charges.txt} file gives the results
+for each charge, rounded down in units of $10^{-12}$.
+
+\end{document}
