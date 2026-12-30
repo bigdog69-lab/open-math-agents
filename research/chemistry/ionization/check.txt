@@ -1,0 +1,18 @@
+Local project checker with precompiled Mathlib, Lean 4.33.1
+Statement SHA-256 504255ab1349a16db9cccb456606b6904e5decdfd12063f699a8d2a1c3b487f8
+File SHA-256 a216ab49e3eb6f744042bd03e2c6af02b4f2b286f0def97dbe289295cbc98174
+{
+  "file": "reductions/atomic-ionization-energies-convexity.R1.H2.R1.lean",
+  "type": "reduction",
+  "theorem": "OMA.R_atomic_ionization_energies_convexity_R1_H2_R1.main",
+  "prerequisite": "reductions/atomic-ionization-energies-convexity.R1.lean",
+  "target": "OMA.R_atomic_ionization_energies_convexity_R1.H2",
+  "hypotheses": [
+    "2 * atomEnergy 3 3 ≤ atomEnergy 2 3 + atomEnergy 4 3",
+    "∀ Z : ℕ, 4 ≤ Z →\n    2 * atomEnergy 3 Z ≤ atomEnergy 2 Z + atomEnergy 4 Z",
+    "∀ Z N : ℕ, 4 ≤ N → N ≤ Z →\n    2 * atomEnergy N Z ≤ atomEnergy (N - 1) Z + atomEnergy (N + 1) Z"
+  ],
+  "polarity": "proof",
+  "verdict": "accepted",
+  "log": "OMASubmission_446223.lean:1305:27: warning: Variable name `a` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _a\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nOMASubmission_446223.lean:2181:0: warning: automatically included section variable(s) unused in theorem `OMA.R_atomic_ionization_energies_convexity_R1_H2_R1.with_grad_int`:\n  [FiniteDimensional ℝ E]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [FiniteDimensional ℝ E] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nOMASubmission_446223.lean:2194:0: warning: automatically included section variable(s) unused in theorem `OMA.R_atomic_ionization_energies_convexity_R1_H2_R1.cost_shift`:\n  [FiniteDimensional ℝ E]\n  [MeasureSpace E]\n  [BorelSpace E]\n  [volume.IsAddHaarMeasure]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [FiniteDimensional ℝ E] [MeasureSpace E] [BorelSpace E] [volume.IsAddHaarMeasure] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nOMA guard: ok\nOMA_AUDIT_b1522525e4285f021ec35379c0b38ddf\n'OMA.R_atomic_ionization_energies_convexity_R1_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}
