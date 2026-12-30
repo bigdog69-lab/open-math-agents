@@ -19,7 +19,7 @@ Each row refers to every integer $k$ in the indicated ranges, with no upper boun
 | 15, 18–33 | 30 and 36–66 | 17 | Lean and exact integers |
 | 16, 17 | 32, 34 | 2 | Lean and exact integers using multiple anchors |
 | 40–46 | 80–92 | 7 | Lean and exact integers |
-| 56–72 | 112–144 | 17 | Exact integers |
+| 56–72 | 112–144 | 17 | [Lean and exact integers](middle145/README.md) |
 
 This is partial progress on [the middle cut](https://lefttosolve.com/p/fermionic-k-body-purity-slater-maximal.R1.H2). The gaps at $k=34,\ldots,39$ and $47,\ldots,55$, and all $k\ge 73$, are outside this proof. Failure to find a separating matrix would give no physical counterexample.
 

@@ -1,5 +1,7 @@
 # Purity of fermionic reduced states
 
+**[Middle cuts for 112–145 particles](middle145/README.md)** · Lean verifies all 34 particle counts in every allowed dimension. The proof uses a recurrence for 71,685 inequalities and the fourth-moment transfer. [PDF](middle145/Middle145.pdf)
+
 **[Dimension and overlap bounds](orbitals/README.md)** · A violation above 10% implies one above 5% in at most $n+22n^2$ orbitals. The Lean proof covers any positive tolerance and every particle cut. It also gives necessary tests at the first dimension violating a balanced threshold.
 
 **[Above half filling](holes/README.md)** · Particle-hole conjugation gives the purity bound at every cut for up to 100 holes, with no upper limit on the particle count. A separate proof works for sufficiently large systems at each fixed filling above one half. [PDF](holes/Holes.pdf)

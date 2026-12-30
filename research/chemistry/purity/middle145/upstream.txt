@@ -1,0 +1,3 @@
+e64d6316b268e89d5520da07f54f71a7e9fac30a17e0581e449af2d1816bfde2  reductions/fermionic-k-body-purity-slater-maximal.R1.H2.R3.lean
+e66e472abcbbc09307db30d915ad72d1926eaee1cc19e35dc3de03423db5e364  reductions/fermionic-k-body-purity-slater-maximal.R1.lean
+d4aba11e72626827e50145f17cb2533be8c9cdb0aa32c9af73d6dc2df980ea50  statements/fermionic-k-body-purity-slater-maximal.lean
