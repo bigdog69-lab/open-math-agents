@@ -1,0 +1,253 @@
+Python 3.12.14, python-flint 0.9.0, NumPy 2.3.5
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+
+g++ -std=c++17 -O3 -fPIC -shared uniform/triangle.cpp -o uniform/libtri.so
+python3 uniform/quick.py uniform/19-7.json.gz
+
+Checking 19-7.json.gz
+  fixed Fischer tests regenerated
+ready 19 7 0 1850 491 15.03
+  inversion at 46
+  inversion at 51
+  inversion at 56
+  inversion at 61
+  inversion at 66
+  inversion at 71
+  complementary slot 0 regenerated
+Reconstructed 236 blocks on 491 variables. Annihilator identities passed.
+Map width 1319 plus 1. Degree 22
+Exact residual and positive weights: 0 to 1/16
+Exact residual and positive weights: 1/16 to 1/8
+Exact residual and positive weights: 1/8 to 3/16
+Exact residual and positive weights: 3/16 to 1/4
+Exact residual and positive weights: 1/4 to 5/16
+Exact residual and positive weights: 5/16 to 3/8
+Exact residual and positive weights: 3/8 to 13/32
+Exact residual and positive weights: 13/32 to 7/16
+Exact residual and positive weights: 7/16 to 1/2
+Exact residual and positive weights: 1/2 to 9/16
+Exact residual and positive weights: 9/16 to 19/32
+Exact residual and positive weights: 19/32 to 5/8
+Exact residual and positive weights at dimension 36
+Exact residual and positive weights at dimension 38
+Exact residual and positive weights at dimension 40
+Exact residual and positive weights at dimension 42
+Exact residual and positive weights at dimension 44
+Exact residual and positive weights at dimension 46
+Grid exponent 32
+Compressed Gram. Checking 45 controls at dimension 491
+  passed interval 0 at subdivision depth 7
+  passed interval 1 at subdivision depth 7
+  passed interval 2 at subdivision depth 7
+  passed interval 3 at subdivision depth 7
+  passed interval 2 at subdivision depth 6
+  passed interval 3 at subdivision depth 6
+  passed interval 4 at subdivision depth 6
+  passed interval 5 at subdivision depth 6
+  passed interval 6 at subdivision depth 6
+  passed interval 7 at subdivision depth 6
+  passed interval 8 at subdivision depth 6
+  passed interval 9 at subdivision depth 6
+  passed interval 5 at subdivision depth 5
+  passed interval 6 at subdivision depth 5
+  passed interval 7 at subdivision depth 5
+  passed interval 8 at subdivision depth 5
+  passed interval 9 at subdivision depth 5
+  passed interval 10 at subdivision depth 5
+  passed interval 11 at subdivision depth 5
+  passed interval 12 at subdivision depth 5
+  passed interval 13 at subdivision depth 5
+  passed interval 14 at subdivision depth 5
+  passed interval 15 at subdivision depth 5
+  passed interval 16 at subdivision depth 5
+  passed interval 17 at subdivision depth 5
+  passed interval 18 at subdivision depth 5
+  passed interval 19 at subdivision depth 5
+  passed interval 40 at subdivision depth 6
+  passed interval 41 at subdivision depth 6
+  passed interval 42 at subdivision depth 6
+  passed interval 43 at subdivision depth 6
+  passed interval 44 at subdivision depth 6
+  passed interval 45 at subdivision depth 6
+  passed interval 46 at subdivision depth 6
+  passed interval 47 at subdivision depth 6
+  passed interval 48 at subdivision depth 6
+  passed interval 49 at subdivision depth 6
+  passed interval 50 at subdivision depth 6
+  passed interval 51 at subdivision depth 6
+  passed interval 52 at subdivision depth 6
+  passed interval 106 at subdivision depth 7
+  passed interval 107 at subdivision depth 7
+  passed interval 108 at subdivision depth 7
+  passed interval 109 at subdivision depth 7
+  passed interval 110 at subdivision depth 7
+  passed interval 111 at subdivision depth 7
+  passed interval 112 at subdivision depth 7
+  passed interval 113 at subdivision depth 7
+  passed interval 114 at subdivision depth 7
+  passed interval 115 at subdivision depth 7
+  passed interval 116 at subdivision depth 7
+  passed interval 117 at subdivision depth 7
+  passed interval 118 at subdivision depth 7
+  passed interval 119 at subdivision depth 7
+  passed interval 120 at subdivision depth 7
+  passed interval 121 at subdivision depth 7
+  passed interval 122 at subdivision depth 7
+  passed interval 123 at subdivision depth 7
+  passed interval 124 at subdivision depth 7
+  passed interval 125 at subdivision depth 7
+  passed interval 126 at subdivision depth 7
+  passed interval 127 at subdivision depth 7
+Gram lower bound passed on 62 intervals, singular value >= 2^-18
+PASS 19 7 at every even dimension >= 36
+
+python3 uniform/verify.py uniform/9-17.json.gz
+
+Checking 9-17.json.gz
+  fixed Fischer tests regenerated
+ready 9 17 0 1209 325 10.6
+  inversion at 36
+  inversion at 41
+  inversion at 46
+  inversion at 51
+  inversion at 56
+  inversion at 61
+  complementary slot 0 regenerated
+ready 9 17 2 1209 325 7.69
+  inversion at 36
+  inversion at 41
+  inversion at 46
+  inversion at 51
+  complementary slot 2 regenerated
+Reconstructed 243 blocks on 325 variables. Annihilator identities passed.
+Map width 1155 plus 1. Degree 16
+Exact residual and positive weights: 0 to 1/16
+Exact residual and positive weights: 1/16 to 1/8
+Exact residual and positive weights: 1/8 to 1/4
+Exact residual and positive weights: 1/4 to 3/8
+Exact residual and positive weights: 3/8 to 1/2
+Exact residual and positive weights: 1/2 to 5/8
+Exact residual and positive weights: 5/8 to 3/4
+Exact residual and positive weights: 3/4 to 7/8
+Exact residual and positive weights: 7/8 to 15/16
+Exact residual and positive weights: 15/16 to 1
+Gram bound: checking 33 Bernstein coefficients before subdivision
+  passed at subdivision depth 4
+  passed at subdivision depth 4
+  passed at subdivision depth 4
+  passed at subdivision depth 4
+  passed at subdivision depth 4
+  passed at subdivision depth 4
+  passed at subdivision depth 4
+  passed at subdivision depth 4
+  passed at subdivision depth 4
+  passed at subdivision depth 4
+  passed at subdivision depth 4
+  passed at subdivision depth 4
+  passed at subdivision depth 4
+  passed at subdivision depth 4
+  passed at subdivision depth 4
+  passed at subdivision depth 4
+Gram lower bound passed on 16 intervals, singular value >= 2^-13
+PASS 9 17 at every even dimension >= 36
+
+g++ -std=c++17 -O3 -fPIC -shared uniform/triangle.cpp -o uniform/libtri.so
+python3 uniform/quick.py uniform/11-15.json.gz
+
+Checking 11-15.json.gz
+  fixed Fischer tests regenerated
+ready 11 15 0 2236 611 23.59
+  inversion at 40
+  inversion at 45
+  inversion at 50
+  inversion at 55
+  inversion at 60
+  inversion at 65
+  complementary slot 0 regenerated
+Reconstructed 225 blocks on 611 variables. Annihilator identities passed.
+Map width 1813 plus 1. Degree 18
+Exact residual and positive weights: 0 to 1/16
+Exact residual and positive weights: 1/16 to 1/8
+Exact residual and positive weights: 1/8 to 3/16
+Exact residual and positive weights: 3/16 to 1/4
+Exact residual and positive weights: 1/4 to 5/16
+Exact residual and positive weights: 5/16 to 3/8
+Exact residual and positive weights: 3/8 to 7/16
+Exact residual and positive weights: 7/16 to 1/2
+Exact residual and positive weights at dimension 36
+Exact residual and positive weights at dimension 38
+Exact residual and positive weights at dimension 40
+Exact residual and positive weights at dimension 42
+Exact residual and positive weights at dimension 44
+Exact residual and positive weights at dimension 46
+Exact residual and positive weights at dimension 48
+Exact residual and positive weights at dimension 50
+Exact residual and positive weights at dimension 52
+Exact residual and positive weights at dimension 54
+Exact residual and positive weights at dimension 56
+Grid exponent 29
+Compressed Gram. Checking 37 controls at dimension 611
+  passed interval 0 at subdivision depth 4
+  passed interval 1 at subdivision depth 4
+  passed interval 1 at subdivision depth 3
+  passed interval 1 at subdivision depth 2
+  passed interval 4 at subdivision depth 3
+  passed interval 5 at subdivision depth 3
+  passed interval 6 at subdivision depth 3
+  passed interval 7 at subdivision depth 3
+Gram lower bound passed on 8 intervals, singular value >= 2^-15
+PASS 11 15 at every even dimension >= 36
+
+g++ -std=c++17 -O3 -fPIC -shared uniform/triangle.cpp -o uniform/libtri.so
+python3 uniform/quick.py uniform/13-13.json.gz
+
+Checking 13-13.json.gz
+  fixed Fischer tests regenerated
+ready 13 13 0 3164 883 84.88
+  inversion at 40
+  inversion at 45
+  inversion at 50
+  inversion at 55
+  inversion at 60
+  inversion at 65
+  complementary slot 0 regenerated
+Reconstructed 262 blocks on 883 variables. Annihilator identities passed.
+Map width 2735 plus 1. Degree 19
+Exact residual and positive weights: 0 to 1/16
+Exact residual and positive weights: 1/16 to 1/8
+Exact residual and positive weights: 1/8 to 3/16
+Exact residual and positive weights: 3/16 to 1/4
+Exact residual and positive weights: 1/4 to 5/16
+Exact residual and positive weights: 5/16 to 3/8
+Exact residual and positive weights: 3/8 to 7/16
+Exact residual and positive weights: 7/16 to 1/2
+Exact residual and positive weights at dimension 36
+Exact residual and positive weights at dimension 38
+Exact residual and positive weights at dimension 40
+Exact residual and positive weights at dimension 42
+Exact residual and positive weights at dimension 44
+Exact residual and positive weights at dimension 46
+Exact residual and positive weights at dimension 48
+Exact residual and positive weights at dimension 50
+Exact residual and positive weights at dimension 52
+Exact residual and positive weights at dimension 54
+Exact residual and positive weights at dimension 56
+Grid exponent 32
+Compressed Gram. Checking 39 controls at dimension 883
+  passed interval 0 at subdivision depth 5
+  passed interval 1 at subdivision depth 5
+  passed interval 1 at subdivision depth 4
+  passed interval 2 at subdivision depth 4
+  passed interval 3 at subdivision depth 4
+  passed interval 2 at subdivision depth 3
+  passed interval 3 at subdivision depth 3
+  passed interval 4 at subdivision depth 3
+  passed interval 5 at subdivision depth 3
+  passed interval 12 at subdivision depth 4
+  passed interval 13 at subdivision depth 4
+  passed interval 14 at subdivision depth 4
+  passed interval 30 at subdivision depth 5
+  passed interval 31 at subdivision depth 5
+Gram lower bound passed on 14 intervals, singular value >= 2^-16
+PASS 13 13 at every even dimension >= 36
+

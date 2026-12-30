@@ -1,0 +1,294 @@
+Python 3.12.14, python-flint 0.9.0, NumPy 2.3.5
+python3 sector34.py --all $(ls -1 sector/*-34.json.gz | sort -V)
+
+Channel -1 pairs 2205
+  2205 pairs reduced to 510
+  d=34 processed 48 of 510
+Channel 0 pairs 4507
+  4507 pairs reduced to 534
+  d=34 processed 48 of 534
+Channel 2 pairs 2278
+  2278 pairs reduced to 528
+  d=34 processed 48 of 528
+OK 7-15-34.json.gz: p=7, q=15, M=34, bound=18, 123 PSD tests, 27 spectral terms, 2 comparisons, 0 vanishing coefficients.
+Channel -1 pairs 2212
+  2212 pairs reduced to 510
+  d=34 processed 48 of 510
+Channel 0 pairs 4507
+  4507 pairs reduced to 534
+  d=34 processed 48 of 534
+Channel 2 pairs 2278
+  2278 pairs reduced to 528
+  d=34 processed 48 of 528
+OK 7-17-34.json.gz: p=7, q=17, M=34, bound=33/2, 123 PSD tests, 27 spectral terms, 2 comparisons, 0 vanishing coefficients.
+Channel -1 pairs 2200
+  2200 pairs reduced to 510
+  d=34 processed 48 of 510
+Channel 0 pairs 4502
+  4502 pairs reduced to 534
+  d=34 processed 48 of 534
+Channel 2 pairs 2273
+  2273 pairs reduced to 528
+  d=34 processed 48 of 528
+OK 7-19-34.json.gz: p=7, q=19, M=34, bound=55/4, 123 PSD tests, 27 spectral terms, 2 comparisons, 0 vanishing coefficients.
+Channel -1 pairs 2212
+  2212 pairs reduced to 510
+  d=34 processed 48 of 510
+Channel 0 pairs 4507
+  4507 pairs reduced to 534
+  d=34 processed 48 of 534
+Channel 2 pairs 2278
+  2278 pairs reduced to 528
+  d=34 processed 48 of 528
+OK 7-21-34.json.gz: p=7, q=21, M=34, bound=143/14, 123 PSD tests, 27 spectral terms, 2 comparisons, 0 vanishing coefficients.
+Channel -1 pairs 2200
+  2200 pairs reduced to 510
+  d=34 processed 48 of 510
+Channel 0 pairs 4482
+  4482 pairs reduced to 522
+  d=34 processed 48 of 522
+Channel 2 pairs 2264
+  2264 pairs reduced to 518
+  d=34 processed 48 of 518
+OK 7-23-34.json.gz: p=7, q=23, M=34, bound=13/2, 120 PSD tests, 27 spectral terms, 2 comparisons, 3 vanishing coefficients.
+Channel -1 pairs 7584
+  7584 pairs reduced to 1145
+  d=34 processed 48 of 1145
+  d=34 processed 1008 of 1145
+Channel 0 pairs 14860
+  14860 pairs reduced to 1163
+  d=34 processed 48 of 1163
+  d=34 processed 1008 of 1163
+Channel 2 pairs 7652
+  7652 pairs reduced to 1163
+  d=34 processed 48 of 1163
+  d=34 processed 1008 of 1163
+OK 9-13-34.json.gz: p=9, q=13, M=34, bound=315/13, 200 PSD tests, 34 spectral terms, 0 comparisons, 0 vanishing coefficients.
+Channel -1 pairs 7666
+  7666 pairs reduced to 1180
+  d=34 processed 48 of 1180
+  d=34 processed 1008 of 1180
+Channel 0 pairs 15037
+  15037 pairs reduced to 1196
+  d=34 processed 48 of 1196
+  d=34 processed 1008 of 1196
+Channel 2 pairs 7732
+  7732 pairs reduced to 1198
+  d=34 processed 48 of 1198
+  d=34 processed 1008 of 1198
+OK 9-15-34.json.gz: p=9, q=15, M=34, bound=297/13, 211 PSD tests, 34 spectral terms, 0 comparisons, 0 vanishing coefficients.
+Channel -1 pairs 7666
+  7666 pairs reduced to 1180
+  d=34 processed 48 of 1180
+  d=34 processed 1008 of 1180
+Channel 0 pairs 15047
+  15047 pairs reduced to 1204
+  d=34 processed 48 of 1204
+  d=34 processed 1008 of 1204
+Channel 2 pairs 7727
+  7727 pairs reduced to 1198
+  d=34 processed 48 of 1198
+  d=34 processed 1008 of 1198
+OK 9-17-34.json.gz: p=9, q=17, M=34, bound=495/26, 212 PSD tests, 34 spectral terms, 2 comparisons, 0 vanishing coefficients.
+Channel -1 pairs 7675
+  7675 pairs reduced to 1180
+  d=34 processed 48 of 1180
+  d=34 processed 1008 of 1180
+Channel 0 pairs 15032
+  15032 pairs reduced to 1192
+  d=34 processed 48 of 1192
+  d=34 processed 1008 of 1192
+Channel 2 pairs 7723
+  7723 pairs reduced to 1188
+  d=34 processed 48 of 1188
+  d=34 processed 1008 of 1188
+OK 9-19-34.json.gz: p=9, q=19, M=34, bound=55/4, 209 PSD tests, 34 spectral terms, 2 comparisons, 3 vanishing coefficients.
+Channel -1 pairs 7590
+  7590 pairs reduced to 1145
+  d=34 processed 48 of 1145
+  d=34 processed 1008 of 1145
+Channel 0 pairs 14834
+  14834 pairs reduced to 1159
+  d=34 processed 48 of 1159
+  d=34 processed 1008 of 1159
+Channel 2 pairs 7627
+  7627 pairs reduced to 1153
+  d=34 processed 48 of 1153
+  d=34 processed 1008 of 1153
+OK 9-21-34.json.gz: p=9, q=21, M=34, bound=33/4, 199 PSD tests, 34 spectral terms, 2 comparisons, 13 vanishing coefficients.
+Channel -1 pairs 16235
+  16235 pairs reduced to 1766
+  d=34 processed 48 of 1766
+  d=34 processed 1008 of 1766
+Channel 0 pairs 31322
+  31322 pairs reduced to 1782
+  d=34 processed 48 of 1782
+  d=34 processed 1008 of 1782
+Channel 2 pairs 16459
+  16459 pairs reduced to 1784
+  d=34 processed 48 of 1784
+  d=34 processed 1008 of 1784
+OK 11-11-34.json.gz: p=11, q=11, M=34, bound=693/26, 246 PSD tests, 41 spectral terms, 0 comparisons, 0 vanishing coefficients.
+Channel -1 pairs 19520
+  19520 pairs reduced to 2052
+  d=34 processed 48 of 2052
+  d=34 processed 1008 of 2052
+  d=34 processed 1968 of 2052
+Channel 0 pairs 37494
+  37494 pairs reduced to 2070
+  d=34 processed 48 of 2070
+  d=34 processed 1008 of 2070
+  d=34 processed 1968 of 2070
+Channel 2 pairs 19621
+  19621 pairs reduced to 2070
+  d=34 processed 48 of 2070
+  d=34 processed 1008 of 2070
+  d=34 processed 1968 of 2070
+OK 11-13-34.json.gz: p=11, q=13, M=34, bound=693/26, 274 PSD tests, 41 spectral terms, 0 comparisons, 0 vanishing coefficients.
+Channel -1 pairs 20796
+  20796 pairs reduced to 2217
+  d=34 processed 48 of 2217
+  d=34 processed 1008 of 2217
+  d=34 processed 1968 of 2217
+Channel 0 pairs 39923
+  39923 pairs reduced to 2221
+  d=34 processed 48 of 2221
+  d=34 processed 1008 of 2221
+  d=34 processed 1968 of 2221
+Channel 2 pairs 20831
+  20831 pairs reduced to 2225
+  d=34 processed 48 of 2225
+  d=34 processed 1008 of 2225
+  d=34 processed 1968 of 2225
+OK 11-15-34.json.gz: p=11, q=15, M=34, bound=297/13, 294 PSD tests, 41 spectral terms, 0 comparisons, 3 vanishing coefficients.
+Channel -1 pairs 21129
+  21129 pairs reduced to 2266
+  d=34 processed 48 of 2266
+  d=34 processed 1008 of 2266
+  d=34 processed 1968 of 2266
+Channel 0 pairs 40522
+  40522 pairs reduced to 2274
+  d=34 processed 48 of 2274
+  d=34 processed 1008 of 2274
+  d=34 processed 1968 of 2274
+Channel 2 pairs 21118
+  21118 pairs reduced to 2274
+  d=34 processed 48 of 2274
+  d=34 processed 1008 of 2274
+  d=34 processed 1968 of 2274
+OK 11-17-34.json.gz: p=11, q=17, M=34, bound=33/2, 300 PSD tests, 41 spectral terms, 0 comparisons, 13 vanishing coefficients.
+Channel -1 pairs 20805
+  20805 pairs reduced to 2217
+  d=34 processed 48 of 2217
+  d=34 processed 1008 of 2217
+  d=34 processed 1968 of 2217
+Channel 0 pairs 39857
+  39857 pairs reduced to 2221
+  d=34 processed 48 of 2221
+  d=34 processed 1008 of 2221
+  d=34 processed 1968 of 2221
+Channel 2 pairs 20782
+  20782 pairs reduced to 2225
+  d=34 processed 48 of 2225
+  d=34 processed 1008 of 2225
+  d=34 processed 1968 of 2225
+OK 11-19-34.json.gz: p=11, q=19, M=34, bound=77/8, 296 PSD tests, 41 spectral terms, 0 comparisons, 37 vanishing coefficients.
+Channel -1 pairs 38485
+  38485 pairs reduced to 3110
+  d=34 processed 48 of 3110
+  d=34 processed 1008 of 3110
+  d=34 processed 1968 of 3110
+  d=34 processed 2928 of 3110
+Channel 0 pairs 73120
+  73120 pairs reduced to 3118
+  d=34 processed 48 of 3118
+  d=34 processed 1008 of 3118
+  d=34 processed 1968 of 3118
+  d=34 processed 2928 of 3118
+Channel 2 pairs 38712
+  38712 pairs reduced to 3118
+  d=34 processed 48 of 3118
+  d=34 processed 1008 of 3118
+  d=34 processed 1968 of 3118
+  d=34 processed 2928 of 3118
+OK 13-13-34.json.gz: p=13, q=13, M=34, bound=315/13, 335 PSD tests, 48 spectral terms, 0 comparisons, 13 vanishing coefficients.
+Channel -1 pairs 45222
+  45222 pairs reduced to 3481
+  d=34 processed 48 of 3481
+  d=34 processed 1008 of 3481
+  d=34 processed 1968 of 3481
+  d=34 processed 2928 of 3481
+Channel 0 pairs 85677
+  85677 pairs reduced to 3485
+  d=34 processed 48 of 3485
+  d=34 processed 1008 of 3485
+  d=34 processed 1968 of 3485
+  d=34 processed 2928 of 3485
+Channel 2 pairs 45286
+  45286 pairs reduced to 3489
+  d=34 processed 48 of 3489
+  d=34 processed 1008 of 3489
+  d=34 processed 1968 of 3489
+  d=34 processed 2928 of 3489
+OK 13-15-34.json.gz: p=13, q=15, M=34, bound=18, 355 PSD tests, 48 spectral terms, 0 comparisons, 37 vanishing coefficients.
+Channel -1 pairs 47216
+  47216 pairs reduced to 3602
+  d=34 processed 48 of 3602
+  d=34 processed 1008 of 3602
+  d=34 processed 1968 of 3602
+  d=34 processed 2928 of 3602
+Channel 0 pairs 89308
+  89308 pairs reduced to 3610
+  d=34 processed 48 of 3610
+  d=34 processed 1008 of 3610
+  d=34 processed 1968 of 3610
+  d=34 processed 2928 of 3610
+Channel 2 pairs 47158
+  47158 pairs reduced to 3610
+  d=34 processed 48 of 3610
+  d=34 processed 1008 of 3610
+  d=34 processed 1968 of 3610
+  d=34 processed 2928 of 3610
+OK 13-17-34.json.gz: p=13, q=17, M=34, bound=21/2, 361 PSD tests, 48 spectral terms, 0 comparisons, 83 vanishing coefficients.
+Channel -1 pairs 77025
+  77025 pairs reduced to 4631
+  d=34 processed 48 of 4631
+  d=34 processed 1008 of 4631
+  d=34 processed 1968 of 4631
+  d=34 processed 2928 of 4631
+  d=34 processed 3888 of 4631
+Channel 0 pairs 144630
+  144630 pairs reduced to 4635
+  d=34 processed 48 of 4635
+  d=34 processed 1008 of 4635
+  d=34 processed 1968 of 4635
+  d=34 processed 2928 of 4635
+  d=34 processed 3888 of 4635
+Channel 2 pairs 77238
+  77238 pairs reduced to 4639
+  d=34 processed 48 of 4639
+  d=34 processed 1008 of 4639
+  d=34 processed 1968 of 4639
+  d=34 processed 2928 of 4639
+  d=34 processed 3888 of 4639
+OK 15-15-34.json.gz: p=15, q=15, M=34, bound=54/5, 392 PSD tests, 55 spectral terms, 0 comparisons, 162 vanishing coefficients.
+established (9, 13) using []
+established (9, 15) using []
+established (9, 17) using []
+established (11, 11) using []
+established (11, 13) using []
+established (11, 15) using []
+established (11, 17) using []
+established (11, 19) using []
+established (13, 13) using []
+established (13, 15) using []
+established (13, 17) using []
+established (15, 15) using []
+established (7, 15) using [(9, 13)]
+established (7, 17) using [(11, 13)]
+established (7, 19) using [(13, 13)]
+established (7, 21) using [(13, 15), (7, 15)]
+established (7, 23) using [(13, 17), (7, 17)]
+established (9, 19) using [(11, 17)]
+established (9, 21) using [(13, 17), (9, 13)]
+OK  all 19 cases and comparison order

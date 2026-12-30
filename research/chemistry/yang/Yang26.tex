@@ -1,0 +1,298 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,longtable,array,amsmath,amssymb,booktabs,graphicx,microtype,tikz}
+\usepackage[hmargin=.93in,top=.88in,bottom=.89in,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D47}
+\definecolor{accent}{HTML}{006B68}
+\definecolor{light}{HTML}{D9EFE9}
+\definecolor{link}{HTML}{155C93}
+\definecolor{rust}{HTML}{AD440D}
+\definecolor{off}{HTML}{E8EDEF}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=ink,
+pdftitle={Yang's eigenvalue bound},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Yang's eigenvalue bound}
+\rhead{\small\color{ink}Twenty-six fermions}
+\lfoot{\footnotesize\color{ink}Research note \quad|\quad 30 December 2026}
+\rfoot{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\linespread{1.06}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{.9em}
+\newcommand{\tightlist}{\setlength{\itemsep}{4pt}\setlength{\parskip}{2pt}}
+\newcommand{\subtitle}[1]{\par\medskip{\color{accent}\bfseries\large #1\par}\smallskip}
+\newcommand{\pagetitle}[1]{\clearpage{\color{ink}\bfseries\Large #1\par}\smallskip}
+\newcommand{\panel}[1]{\par\medskip\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{5pt}\hspace{7pt}\begin{minipage}{.964\linewidth}#1\end{minipage}\par\vspace{6pt}}}\par\medskip}
+\newcommand{\compact}{\fontsize{10.6}{12.5}\selectfont\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\regular}{\normalsize\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}}
+\begin{document}
+\thispagestyle{first}\regular
+{\sffamily\bfseries\color{accent}\small MATHEMATICAL CHEMISTRY \hfill RESEARCH NOTE}
+\par\vspace{5pt}
+{\fontsize{23}{27}\selectfont\bfseries\color{ink}Yang's eigenvalue bound\\for twenty-six fermions\par}
+{\large\color{accent}Four odd cuts and a comparison that simplifies by symmetry\par}
+{\small @bigdog69-lab with OpenAI Codex \hfill December 2026\par}
+\vspace{3pt}\hrule\vspace{9pt}
+
+\panel{\textbf{Result for independent review.} For \(N=26\) fermions in an even number \(d=2m\ge26\) of orbitals, give the \(K\)-particle reduced density matrix trace \(\binom{26}{K}\). Write \(K=2b+\epsilon\), \(\epsilon\in\{0,1\}\). For each \(0\le K\le26\), the maximum of its largest eigenvalue over unit states is
+
+\[
+ \boxed{\displaystyle \binom{13-\epsilon}{b}
+ \frac{\binom{m-13+b}{b}}{\binom{m-\epsilon}{b}}.}
+\]}
+The proof reduces to four products of odd-degree forms. In one of them the required comparison appears to refer back to the same unknown maximum. Cancelling that maximum before inserting the proposed bound resolves the issue. The same cancellation works at every split \(p+(2p-1)\) with \(p\) odd.
+
+\subtitle{Uniform certificates for even dimensions from 36}
+\begin{center}\small\renewcommand{\arraystretch}{1.21}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Split & Orbits & Fixed & Complement & Scalar & Entries & Intervals & Points\\
+\midrule
+\href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/uniform/19-7.json.gz}{\(19+7\)} & 491 & 79 & 123 & 34 & 1319 & 12 & 6\\
+\href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/uniform/9-17.json.gz}{\(9+17\)} & 325 & 49 & 163 & 31 & 1155 & 10 & 0\\
+\href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/uniform/11-15.json.gz}{\(11+15\)} & 611 & 75 & 113 & 37 & 1813 & 8 & 11\\
+\href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/uniform/13-13.json.gz}{\(13+13\)} & 883 & 89 & 130 & 43 & 2735 & 8 & 11\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The first factor is repeated. Orbits count the independent real coordinates used by the verifier. Fixed, complement and scalar give the numbers of matrix tests of each type. Entries count upper triangles in the matrices that combine the tests. Points are single dimensions verified separately from the intervals.
+
+This is a computer-assisted mathematical proof. The programs check integer identities and inequalities outside Lean. The accompanying proofs explain how they apply to arbitrary complex states. With the \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/TwentyFourParticles.md}{previous results}, this covers every cut through 26 particles. Independently, the \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/ThirtyFour.md}{finite result} covers every even particle count through 34 orbitals. The general problem remains open.
+
+\par\smallskip{\centering \href{https://lefttosolve.com/chemistry/p/yang-maximal-eigenvalue-k-electron-density-matrix}{Statement} · \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/Yang26.pdf}{PDF} · \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/ThirtyFour.md}{Companion proof through 34 orbitals} · \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/uniform/checks26.txt}{Uniform checks}
+\par}
+\regular
+\pagetitle{1. The four outstanding cuts}
+
+For a unit form \(\Psi\) of degree \(N\) in \(\mathbb C^d\), let \(L_x\) denote exterior multiplication by a form \(x\). In the stated normalization the quadratic form of the reduced density matrix at a unit \(p\)-form \(x\) is \(\|L_x^*\Psi\|^2\). Maximizing over \(\Psi\) and \(x\) gives
+
+\[
+ D(p,q;d)=\max_{\|x\|=\|y\|=1}\|x\wedge y\|^2,
+ \qquad q=N-p.
+\]
+
+Here \(y\) has degree \(q\). This follows from equality of the operator norms of \(L_x\) and its adjoint, as in \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/README.md\#1-from-a-cut-to-a-wedge}{the cut argument}. Thus \(D\) is symmetric in \(p,q\). \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/Eighteen.md}{Paired examples} attain the stated formula.
+
+\subtitle{From odd to even}
+
+Let \(Y_K\) denote the proposed value. It is unchanged by \(K\mapsto26-K\), as is seen by expanding the factorials. For \(2\le K\le12\) even,
+
+\[
+ \frac{Y_K}{Y_{K-1}}=\frac{26(d-26+K)}{dK}.
+\]
+
+This is the \href{https://github.com/DGallardoL/yang-conjecture/blob/d466d89e772fe32de65916fec4bd70261febaaca/paper/yang.pdf}{consecutive-cut upper bound of D. Gallardo Loya}. It suffices to prove the odd cuts up to thirteen. The empty cut gives one, the first cut gives one by exclusion, and Gallardo Loya gives the third. Use \href{https://github.com/GhoulRabbit/yang-pairing-fixed-order/blob/4ece08a46c35581eef1a54de09f5b86ccdadc497/paper.tex}{Z. Nie, version 6.0, Sections 21 and 23} for the fifth cut and for particle counts through twenty. Thus the cuts still needed are \(7,9,11,13\).
+
+For odd \(p,q\) and even \(d\ge p+q\) put \(a=(p-1)/2\), \(b=(q-1)/2\), \(c=(d-p-q)/2\). The value proposed for this split is
+
+\[
+ Y(p,q;d)=\frac{(a+b)!(b+c)!(c+a)!}{a!\,b!\,c!\,(a+b+c)!}.
+\]
+
+At \(p+q=26\) this equals \(Y_p\). Through \(d=32\) the upper bounds follow from the \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/ThirtyTwo.md}{earlier finite proof}. At \(d=34\) the \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/ThirtyFour.md}{companion proof} gives \(55/4,495/26,297/13,315/13\) in order. We now treat all even \(d\ge36\).
+
+\begin{center}
+\begin{tikzpicture}[x=1.01cm,y=1cm,font=\small]
+ \node[ink,font=\bfseries] at(6.5,1){Reduced particle count $K$ through the middle};
+ \foreach \k in{0,1,3,5}{\node[circle,fill=off,text=ink,minimum size=22pt,inner sep=0]at(\k,0){\k};}
+ \foreach \k in{7,9,11,13}{\node[circle,fill=accent,text=white,minimum size=22pt,inner sep=0]at(\k,0){\k};}
+ \foreach \k in{2,4,6,8,10,12}{
+ \node[circle,draw=ink,minimum size=22pt,inner sep=0]at(\k,0){\k};
+ \draw[->,>=stealth,semithick,ink] (\k-.60,0)--(\k-.40,0);}
+ \node[anchor=west] at(-.36,-1.05){\textcolor{accent}{\textbf{Filled teal}} \enskip Four uniform proofs};
+ \node[anchor=east] at(13.36,-1.05){\textbf{Outlined} \enskip Consecutive-cut inequality};
+ \node[anchor=west] at(-.36,-1.70){\textcolor{ink}{\textbf{Gray}} \enskip Earlier results and the empty cut};
+ \node[anchor=east] at(13.36,-1.70){For $K>13$ use $26-K$.};
+\end{tikzpicture}
+\end{center}
+
+\regular
+\pagetitle{2. A comparison with the same maximum on both sides}
+
+Fix odd \(p\le q\), let \(\ell=q-p+1\), and choose unit forms \(x,y\) attaining \(F=D(p,q;d)\). Write \(a_i\) for contraction with the \(i\)-th basis vector. Use the scalars
+
+\[
+ T=\sum_i\|L_{a_i x}^*y\|^2,\qquad
+ V=\sum_i\|(a_i x)\wedge x\|^2,\qquad
+ Z=\sum_i\|x\wedge L_{a_i x}^*y\|^2 .
+\]
+
+The basic \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/Spectral.md\#4-three-additional-comparisons}{contraction comparisons} read
+
+\[
+ FT\le D(2p-1,\ell;d)V,\qquad Z\le D(p,\ell;d)T.
+ \tag{1}
+\]
+
+For the second inequality apply the wedge bound to each degree-\(\ell\) contraction. For the first take \(w=\star(x\wedge y)/\sqrt F\) using the conjugate Hodge star. Positivity of \(F\) follows already from disjoint coordinate forms. Since \(L_x^*L_x y=Fy\), the form \(x\wedge w\) is \(\sqrt F\,\star y\) up to sign. Thus
+
+\[
+ FT=\sum_i\|(a_i x)\wedge x\wedge w\|^2.
+\]
+
+The factors have degrees \(2p-1\) and \(d-p-q\). Their maximum is also \(D(2p-1,\ell;d)\) by maximizing the same trilinear volume pairing with the third degree \(\ell\). This proves (1).
+
+\subtitle{\texorpdfstring{The split \(9+17\)}{The split 9+17}}
+
+When \(q=2p-1\), we have \(\ell=p\) and \(D(2p-1,\ell;d)=D(q,p;d)=F\). Therefore (1) gives \(T\le V\). No upper bound on \(F\) has been used. At \(9+17\) the scalar constructed in \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/uniform/verify.py}{the verifier} from the proposed values is
+
+\[
+ Y(17,9;d)V-Y(9,17;d)T=Y(9,17;d)(V-T)\ge0.
+\]
+
+The routine \textbf{Ypol} orders its two arguments, so \textbf{polyset} cancels identical polynomial factors and returns \(V-T\). The comparison for \(Z\) uses \(9+9\), an eighteen-particle case.
+
+For \(11+15\) the two bounds in (1) use \(21+5\) and \(11+5\). For \(13+13\) they use \(25+1\) and \(13+1\). All are known. For \(19+7\) the verifier omits the comparisons altogether.
+
+\begin{center}\small
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Split & $\ell$ & First comparison & Second comparison\\
+\midrule
+$9+17$ & $9$ & $F T\le FV$ & $9+9$\\
+$11+15$ & $5$ & $21+5$ & $11+5$\\
+$13+13$ & $1$ & $25+1$ & $13+1$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\regular
+\pagetitle{3. From a maximizing pair to positive matrices}
+
+Take one row of the certificate table and suppose \(F>Y\) at the chosen dimension, where \(Y=Y(p,q;d)\). With the exterior representation \(\rho\) of a three-by-three matrix \(M\) acting on the colour variable, take the real coefficient array of
+
+\[
+ P(M)=\langle v,\rho(M)v\rangle,\qquad v=(x,x,y)
+\]
+
+in the colour decomposition of the exterior algebra on \(\mathbb C^3\otimes\mathbb C^d\). The three forms occupy distinct colours. This is \href{https://github.com/Kuprel/oqm-b26/blob/a217db4d8600002361676c1fa807b57dbf223470/proofs/COLOR.md}{Kuprel's construction}.
+
+Tables of exponents have both margins \((p,p,q)\). Swapping either the first two rows or the first two columns changes sign because \(p\) is odd. Transpose preserves the real coefficient. Remove the tables having a full contraction between \(x\) and \(y\). Indeed the smaller degree is odd, so multiplying twice by that form is zero. The larger form is an eigenvector with positive eigenvalue for the corresponding normal operator. It is therefore orthogonal to the image of multiplication by the smaller form. The \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/Spectral.md\#3-vanishing-coefficients-at-a-maximum}{factorization of the contraction} gives zero. At \(19+7\) this uses \(L_y^*x=0\).
+
+\subtitle{Three types of linear tests}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Pair the array by the Fischer pairing with matrix coefficients in the \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/TwentyTwoParticles.md\#3-harmonic-matrices-and-direct-tests}{harmonic model}. Unitary orthogonality gives positive semidefinite matrices. Congruences preserve positivity.
+\item
+  Replace one slot by its conjugate Hodge dual. The corresponding positive matrices depend on \(d\). Section 4 explains the interpolation.
+\item
+  The \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/TwentyTwoParticles.md\#2-the-separating-identity}{scalar tests} use (1) when \(p\le q\), the one-body inequality \(T-U\ge0\) there, the stationary identities and the two-colour projection masses. Here \(U\) weights the terms of \(T\) by the occupation numbers of \(x\) in a natural orbital basis. For \(19+7\) use the \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/TwentyFourParticles.md\#2-repeating-the-larger-factor}{larger-factor argument} for the range of the spectral labels. The last scalar is a positive multiple of \(F-Y\).
+\end{enumerate}
+
+Thus each test \(A_j(P)\) is positive semidefinite on the maximizing pair under the assumed violation. The last is strictly positive. The certificates imply a contradiction by giving positive definite weights \(Q_j\) with
+
+\[
+ \sum_j\operatorname{tr}\bigl(Q_j A_j(P)\bigr)=0
+\]
+
+identically on the remaining real coordinates. A separating identity only has to exist at each integer dimension.
+
+\regular
+\pagetitle{4. Dimension dependence and the finite exceptions}
+
+The algorithm is the \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/uniform/verify.py}{uniform verifier} used for \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/TwentyFourParticles.md}{24 particles}. There are two different starting dimensions. All four conclusions begin at \(36\). The reconstruction of a complemented matrix can start later, at \(d_*\ge 2p+q\).
+
+\subtitle{Reconstruction}
+
+The earlier \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/TwentyTwoParticles.md\#4-inverting-the-complemented-tests}{inversion formula} reconstructs the scaled matrix from each weight with second part \(s\). Its entries as linear functionals on arrays are polynomials of degree at most \(s\). The \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/TwentyFourParticles.md\#3-continuing-the-positive-tests-to-smaller-dimensions}{continuation lemma} proves positivity on genuine arrays even below \(d_*\). The point is that terms having a negative exponent after restoration of the complemented diagonal vanish in the Fischer calculation. The remaining terms are matrix coefficients of vectors in a full polynomial representation.
+
+The routine \textbf{complemented} interpolates at \(d_*,\ldots,d_*+s\) and checks the next value. It divides by two exact polynomial factors with a polynomial congruence in between. Both divisors have positive constant term and nonnegative coefficients in \(d-d_*\). For the finitely many negative arguments in the range, the verifier checks the sign of the product directly. Slot 0 suffices except at \(9+17\), which also uses slot 2.
+
+\subtitle{The compact interval}
+
+Set \(t=d-36=2h\) and \(\theta=B/(B+t)\). The letter \(B\) is the parameter called \textbf{T} in the data. Here are the actual ranges.
+\begin{center}\small\renewcommand{\arraystretch}{1.21}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrll@{}}
+\toprule
+Split & \(d_*\) & \(B\) & Continuous range of \(\theta\) & Additional even dimensions\\
+\midrule
+\(19+7\) & 46 & 19 & \([0,5/8]\) & 36 through 46\\
+\(9+17\) & 36 & 22 & \([0,1]\) & None\\
+\(11+15\) & 40 & 22 & \([0,1/2]\) & 36 through 56\\
+\(13+13\) & 40 & 22 & \([0,1/2]\) & 36 through 56\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For the first row \(19/(19+12)<5/8\). For the last two rows \(22/(22+22)=1/2\). Thus each unlisted even dimension lies in the specified interval. At each single dimension the verifier evaluates the homogeneous polynomial map exactly and checks constant weights. This avoids imposing extra conditions between neighboring integers.
+
+\begin{center}
+\begin{tikzpicture}[x=10.1cm,y=.85cm,font=\small]
+ \foreach \k/\split/\r in{0/{19+7}/.625,1/{9+17}/1,2/{11+15}/.5,3/{13+13}/.5}{
+  \node[anchor=east,ink] at(-.03,-\k){$\split$};
+  \draw[line width=1pt,off] (0,-\k)--(1,-\k);
+  \draw[line width=3pt,accent] (0,-\k)--(\r,-\k);
+ }
+ \foreach \i in{0,...,5}{\fill[rust] ({19/(19+2*\i)},0)circle(2pt);}
+ \foreach \k in {2,3}{\foreach \i in{0,...,10}{\fill[rust] ({22/(22+2*\i)},-\k)circle(2pt);}}
+ \foreach \x/\t in {0/0,.5/{1/2},.625/{5/8},1/1}{\node at(\x,.65){$\t$};}
+ \node[ink] at(-.085,.65){$\theta$};
+ \node at(.42,-3.85){\textcolor{accent}{\textbf{Continuous intervals}}\qquad
+ \textcolor{rust}{\textbf{Single dimensions}}\qquad Right endpoint $d=36$};
+\end{tikzpicture}
+\end{center}
+
+\regular
+\pagetitle{5. Correcting the weights to an exact identity}
+
+Use the \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/TwentyTwoParticles.md\#6-a-quantitative-certificate-on-a-compact-interval}{degree normalizations and correction argument} of the 22-particle proof. In orbit coordinates let \(M(\theta)\) map the upper triangles of the weights to the coefficient vector of the weighted sum, with doubled off-diagonal entries. Append a single fixed column \(b\) and call the resulting matrix \(G\).
+
+\subtitle{What the integer tests prove}
+
+For each split the program checks a polynomial left annihilator of \(M\) pairing nontrivially with \(b\) for every \(t=2h\), \(h\ge0\) integral. In particular \(b\) is outside the image of \(M\) at these dimensions. The least singular value of \(G\) is bounded from below by \(\gamma=2^{-L}\) on the entire interval \([0,1]\).
+\begin{center}\small\renewcommand{\arraystretch}{1.21}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Split & \(L\) & Weight denominator & Gram intervals & Grid exponent\\
+\midrule
+\(19+7\) & 18 & \(2^{82}\) & 62 & 32\\
+\(9+17\) & 13 & \(2^{46}\) & 16 & 29\\
+\(11+15\) & 15 & \(2^{72}\) & 8 & 29\\
+\(13+13\) & 16 & \(2^{76}\) & 14 & 32\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Each test first rounds the controls with error below \(\gamma/8\) in operator norm and proves a lower bound of \(9\gamma/8\) for the rounded map. At \(9+17\) the Gram controls of that map are subdivided exactly. For the remaining rows the \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/uniform/Gram.md}{compressed Gram calculation} includes an error bound for truncation at each subdivision. The Gram intervals can differ from those used for the weights.
+
+\subtitle{Why small residuals suffice}
+
+In each interval or single dimension the verifier proves a positive margin \(\eta\) for the eigenvalues of all weight matrices and checks \(\|M q\|_2<\gamma\eta/2\) for their stored entries \(q\). This uses Bernstein controls for the positive matrices and a bound from the Chebyshev coefficients for the residual.
+
+Solve \(G\delta=-Mq\) by the minimum-norm solution. Its norm is below \(\eta/2\). Its last coordinate vanishes, since the right side lies in the image of \(M\) and \(b\) does not. After reflecting each upper triangle, the Frobenius norm of the correction to any weight is below \(\sqrt{2}\eta/2\). All corrected weights remain positive definite and their sum against the tests vanishes exactly. This contradicts \(F>Y\) and proves the bound.
+
+\smallskip\panel{\textbf{Middle cut.} For $13+13$, the unaugmented map has 883 rows and 2,735 columns. The extra column is used to prove the rank bound. Its coefficient in the final correction is zero.}
+
+\compact
+\pagetitle{6. Reproducing both results}
+
+Start in the directory containing this note. Use Python 3.10 or newer with python-flint and NumPy. Keep assertions enabled. The largest computations can require several gigabytes of memory. Execute them one at a time.
+{\small\begin{verbatim}
+sha256sum -c --quiet SHA256SUMS.txt
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 sector34.py --all $(ls -1 sector/*-34.json.gz | sort -V)
+python3 uniform/verify.py uniform/9-17.json.gz
+g++ -std=c++17 -O3 -fPIC -shared uniform/triangle.cpp \
+    -o uniform/libtri.so
+python3 uniform/quick.py uniform/19-7.json.gz
+python3 uniform/quick.py uniform/11-15.json.gz
+python3 uniform/quick.py uniform/13-13.json.gz
+\end{verbatim}}
+The first Python command uses \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/sector34.py}{the fixed-dimension verifier} to check all nineteen certificates in dependency order. The \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/thirtyfour-checks.txt}{finite run log} records the individual results. This completes all cuts at 34 orbitals together with the results cited in the \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/ThirtyFour.md}{companion proof}. Only four of those nineteen cases are the outstanding cuts at 26 particles.
+
+The other Python commands reconstruct the dimension-dependent tests, check the annihilator identities and Gram bounds, and validate the weights and residuals. Look for a separate PASS for each split as in \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/uniform/checks26.txt}{the uniform run log}.
+
+We used little-endian Linux for the faster Gram checks. The \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/uniform/triangle.cpp}{C++ helper} is optional. For a Python alternative run \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/uniform/compact.py}{compact.py} on each of the three larger data files in place of the compiler and the last three commands. The subdivision trees may differ. The two implementations are described in \href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/yang/uniform/Gram.md}{the audit note}.
+
+\subtitle{Scope and credit}
+
+The proof depends on the cited mathematical results of Gallardo Loya and Nie, the colour construction of Kuprel and the earlier finite and uniform proofs in this directory. The verifier checks the algebraic certificates. The representation-theoretic reductions and analytic estimates require mathematical review. Independent checks of the cancellation and continuation arguments are welcome.
+
+Prepared by @bigdog69-lab with OpenAI Codex (GPT-6), December 2026. Code and data are offered under Apache 2.0.
+
+\end{document}

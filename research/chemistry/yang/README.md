@@ -2,6 +2,10 @@
 
 [Project question](https://lefttosolve.com/chemistry/p/yang-maximal-eigenvalue-k-electron-density-matrix) · [Odd exterior-product step](https://lefttosolve.com/p/yang-maximal-eigenvalue-k-electron-density-matrix.R1.H2) · [Verifier](verify.py) · [Certificates](certs) · [Recorded run](verification.txt)
 
+**Twenty-six particles in every even dimension.** [Proof and comparison at 9+17](TwentySixParticles.md) · [Seven-page PDF](Yang26.pdf) · [Uniform checks](uniform/checks26.txt). Four new certificates cover all even dimensions from 36. At 9+17 a comparison simplifies by cancelling the positive maximum. The general question remains open.
+
+**All even dimensions through 34.** [Proof and table](ThirtyFour.md) · [Dependency checks](thirtyfour-checks.txt). Nineteen exact certificates, including the three already published for 24 particles, cover the remaining cuts at 34 orbitals. At 15+15 the sharp squared wedge norm is 54/5.
+
 **Twenty-four particles in every even dimension.** [Proof and continuation lemma](TwentyFourParticles.md) · [Seven-page PDF](Yang24.pdf) · [Uniform verifier and integer data](uniform). At 17+7 we repeat the larger factor and extend positive semidefinite tests below their interpolation range. Three fixed checks at 34 and three uniform certificates from 36 upward, with the earlier results, give every cut at this particle count. The general question remains open.
 
 **Twenty-two particles in every even dimension.** [Three uniform certificates](TwentyTwoParticles.md) · [Ten-page PDF](Yang22.pdf) · [Verifier and integer data](rays). The splits 9+13, 11+11 and 7+15 are covered from 34 orbitals upward. Combining the finite cases, work of Gallardo Loya and Nie, and the methods of Kuprel gives every cut at this particle count. The case of unrestricted particle number remains open.
