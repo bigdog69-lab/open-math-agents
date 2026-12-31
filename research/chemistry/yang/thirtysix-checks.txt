@@ -1,0 +1,181 @@
+python3 join36.py
+Verified 15-15-36.json.gz 12caab439760ad07eabbdf293eb52a12b85a4f79d6ae786439dd8b6bea3b7b26
+Verified 15-17-36.json.gz 040f295da98753a3a9de260045eceaab918356ea97f1d525790a0688842eb17c
+python3 sector36.py --all
+Channel -1 pairs 2200
+  2200 pairs reduced to 510
+  d=36 processed 48 of 510
+Channel 0 pairs 4507
+  4507 pairs reduced to 534
+  d=36 processed 48 of 534
+Channel 2 pairs 2278
+  2278 pairs reduced to 528
+  d=36 processed 48 of 528
+OK 7-23-36.json.gz: p=7, q=23, M=36, bound=182/17, 123 PSD tests, 27 spectral terms, 2 comparisons, 0 vanishing coefficients.
+Channel -1 pairs 2203
+  2203 pairs reduced to 510
+  d=36 processed 48 of 510
+Channel 0 pairs 4482
+  4482 pairs reduced to 522
+  d=36 processed 48 of 522
+Channel 2 pairs 2264
+  2264 pairs reduced to 518
+  d=36 processed 48 of 518
+OK 7-25-36.json.gz: p=7, q=25, M=36, bound=455/68, 120 PSD tests, 27 spectral terms, 2 comparisons, 3 vanishing coefficients.
+Channel -1 pairs 7663
+  7663 pairs reduced to 1180
+  d=36 processed 48 of 1180
+  d=36 processed 1008 of 1180
+Channel 0 pairs 15032
+  15032 pairs reduced to 1192
+  d=36 processed 48 of 1192
+  d=36 processed 1008 of 1192
+Channel 2 pairs 7723
+  7723 pairs reduced to 1188
+  d=36 processed 48 of 1188
+  d=36 processed 1008 of 1188
+OK 9-21-36.json.gz: p=9, q=21, M=36, bound=1001/68, 209 PSD tests, 34 spectral terms, 2 comparisons, 3 vanishing coefficients.
+Channel -1 pairs 7609
+  7609 pairs reduced to 1145
+  d=36 processed 48 of 1145
+  d=36 processed 1008 of 1145
+Channel 0 pairs 14834
+  14834 pairs reduced to 1159
+  d=36 processed 48 of 1159
+  d=36 processed 1008 of 1159
+Channel 2 pairs 7627
+  7627 pairs reduced to 1153
+  d=36 processed 48 of 1153
+  d=36 processed 1008 of 1153
+OK 9-23-36.json.gz: p=9, q=23, M=36, bound=585/68, 199 PSD tests, 34 spectral terms, 2 comparisons, 13 vanishing coefficients.
+Channel -1 pairs 21202
+  21202 pairs reduced to 2301
+  d=36 processed 48 of 2301
+  d=36 processed 1008 of 2301
+  d=36 processed 1968 of 2301
+Channel 0 pairs 40694
+  40694 pairs reduced to 2307
+  d=36 processed 48 of 2307
+  d=36 processed 1008 of 2307
+  d=36 processed 1968 of 2307
+Channel 2 pairs 21193
+  21193 pairs reduced to 2309
+  d=36 processed 48 of 2309
+  d=36 processed 1008 of 2309
+  d=36 processed 1968 of 2309
+OK 11-19-36.json.gz: p=11, q=19, M=36, bound=308/17, 311 PSD tests, 41 spectral terms, 0 comparisons, 13 vanishing coefficients.
+Channel -1 pairs 20814
+  20814 pairs reduced to 2217
+  d=36 processed 48 of 2217
+  d=36 processed 1008 of 2217
+  d=36 processed 1968 of 2217
+Channel 0 pairs 39872
+  39872 pairs reduced to 2229
+  d=36 processed 48 of 2229
+  d=36 processed 1008 of 2229
+  d=36 processed 1968 of 2229
+Channel 2 pairs 20782
+  20782 pairs reduced to 2225
+  d=36 processed 48 of 2225
+  d=36 processed 1008 of 2225
+  d=36 processed 1968 of 2225
+OK 11-21-36.json.gz: p=11, q=21, M=36, bound=693/68, 297 PSD tests, 41 spectral terms, 2 comparisons, 37 vanishing coefficients.
+Channel -1 pairs 48478
+  48478 pairs reduced to 3767
+  d=36 processed 48 of 3767
+  d=36 processed 1008 of 3767
+  d=36 processed 1968 of 3767
+  d=36 processed 2928 of 3767
+Channel 0 pairs 91844
+  91844 pairs reduced to 3773
+  d=36 processed 48 of 3773
+  d=36 processed 1008 of 3773
+  d=36 processed 1968 of 3773
+  d=36 processed 2928 of 3773
+Channel 2 pairs 48443
+  48443 pairs reduced to 3775
+  d=36 processed 48 of 3775
+  d=36 processed 1008 of 3775
+  d=36 processed 1968 of 3775
+  d=36 processed 2928 of 3775
+OK 13-17-36.json.gz: p=13, q=17, M=36, bound=693/34, 383 PSD tests, 48 spectral terms, 0 comparisons, 37 vanishing coefficients.
+Channel -1 pairs 48487
+  48487 pairs reduced to 3767
+  d=36 processed 48 of 3767
+  d=36 processed 1008 of 3767
+  d=36 processed 1968 of 3767
+  d=36 processed 2928 of 3767
+Channel 0 pairs 91762
+  91762 pairs reduced to 3773
+  d=36 processed 48 of 3773
+  d=36 processed 1008 of 3773
+  d=36 processed 1968 of 3773
+  d=36 processed 2928 of 3773
+Channel 2 pairs 48382
+  48382 pairs reduced to 3775
+  d=36 processed 48 of 3775
+  d=36 processed 1008 of 3775
+  d=36 processed 1968 of 3775
+  d=36 processed 2928 of 3775
+OK 13-19-36.json.gz: p=13, q=19, M=36, bound=385/34, 384 PSD tests, 48 spectral terms, 0 comparisons, 83 vanishing coefficients.
+Channel -1 pairs 80251
+  80251 pairs reduced to 4917
+  d=36 processed 48 of 4917
+  d=36 processed 1008 of 4917
+  d=36 processed 1968 of 4917
+  d=36 processed 2928 of 4917
+  d=36 processed 3888 of 4917
+  d=36 processed 4848 of 4917
+Channel 0 pairs 150919
+  150919 pairs reduced to 4923
+  d=36 processed 48 of 4923
+  d=36 processed 1008 of 4923
+  d=36 processed 1968 of 4923
+  d=36 processed 2928 of 4923
+  d=36 processed 3888 of 4923
+  d=36 processed 4848 of 4923
+Channel 2 pairs 80485
+  80485 pairs reduced to 4925
+  d=36 processed 48 of 4925
+  d=36 processed 1008 of 4925
+  d=36 processed 1968 of 4925
+  d=36 processed 2928 of 4925
+  d=36 processed 3888 of 4925
+  d=36 processed 4848 of 4925
+OK 15-15-36.json.gz: p=15, q=15, M=36, bound=360/17, 419 PSD tests, 55 spectral terms, 0 comparisons, 83 vanishing coefficients.
+Channel -1 pairs 91026
+  91026 pairs reduced to 5311
+  d=36 processed 48 of 5311
+  d=36 processed 1008 of 5311
+  d=36 processed 1968 of 5311
+  d=36 processed 2928 of 5311
+  d=36 processed 3888 of 5311
+  d=36 processed 4848 of 5311
+Channel 0 pairs 170785
+  170785 pairs reduced to 5317
+  d=36 processed 48 of 5317
+  d=36 processed 1008 of 5317
+  d=36 processed 1968 of 5317
+  d=36 processed 2928 of 5317
+  d=36 processed 3888 of 5317
+  d=36 processed 4848 of 5317
+Channel 2 pairs 91030
+  91030 pairs reduced to 5319
+  d=36 processed 48 of 5319
+  d=36 processed 1008 of 5319
+  d=36 processed 1968 of 5319
+  d=36 processed 2928 of 5319
+  d=36 processed 3888 of 5319
+  d=36 processed 4848 of 5319
+OK 15-17-36.json.gz: p=15, q=17, M=36, bound=405/34, 432 PSD tests, 55 spectral terms, 0 comparisons, 162 vanishing coefficients.
+established (11, 19) using []
+established (11, 21) using []
+established (13, 17) using []
+established (13, 19) using []
+established (15, 15) using []
+established (15, 17) using []
+established (7, 23) using [(13, 17)]
+established (7, 25) using [(13, 19)]
+established (9, 21) using [(13, 17)]
+established (9, 23) using [(15, 17)]
+OK  all 10 cases and comparison order
