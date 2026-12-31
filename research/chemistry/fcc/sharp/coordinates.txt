@@ -1,0 +1,12 @@
+scale   regular sites   contacts   twin sites   contacts
+    1              38        144           26         90
+    2             201        948
+    3             586       2988          511       2583
+    4            1289       6840
+    5            2406      13080         2214      12000
+    6            4033      22284
+    7            6266      35028         5903      32949
+    8            9201      51888
+    9           12934      73440        12346      70038
+Verified face extensions m=25 with 0 through 35 added sites.
+PASS

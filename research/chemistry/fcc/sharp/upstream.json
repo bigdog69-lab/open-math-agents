@@ -1,0 +1,25 @@
+{
+  "repository": "lefttosolve2/open-math-agents",
+  "commit": "7c5d9416ba58911e5008eb9ca6861be78a28a8f2",
+  "fork": "bigdog69-lab/open-math-agents",
+  "proposal_commit": "87a159fc4e2ce3eb3c1a0a33d8637bb7b0e4ee0e",
+  "sha256": {
+    "statements/fcc-clusters-have-most-contacts-large-n.lean": "ce75f948758019a3a3172ac60c93cea88c8ecdea32097d953affbb6fecde864c",
+    "statements/truncated-octahedron-clusters-most-contacts.lean": "f87bc22c63d81c084d069d3b4b9adf2abcfe168e7ada2f0589bd8dee883f7e9f",
+    "proofs/fcc-clusters-have-most-contacts-large-n.lean": "83a7a88c29645c2c03c17b9e6071c5687b2c91353c3ae1440dfaa7003bea8953",
+    "reductions/truncated-octahedron-clusters-most-contacts.R1.lean": "fc43304d73ed620fbf9cb98a17b3e7feb65626e7b0eb96cdc0803519875ad8cf",
+    "reductions/truncated-octahedron-clusters-most-contacts.R1.H1.R1.lean": "3d8122760170f743d3ca532bbdcadd5da9b1a224c5f0713f4f482b9bf92edc25",
+    "reductions/truncated-octahedron-clusters-most-contacts.R2.lean": "6d08a7354a27300d21c3e12c3282bbd7c4799076bde2f99a0553eb99094dc0d4"
+  },
+  "git": {
+    "statements/fcc-clusters-have-most-contacts-large-n.lean": "1cdcf63a141ec5d5fbbcd8774756f757dbf448f2",
+    "statements/truncated-octahedron-clusters-most-contacts.lean": "49fc3745bd38baa8b6ffa9e04a7068753b9d1750",
+    "proofs/fcc-clusters-have-most-contacts-large-n.lean": "8a1a47210f14ceabe5ff0b6cf77c82cfbb2de2e5",
+    "reductions/truncated-octahedron-clusters-most-contacts.R1.lean": "fd5abe8be230d702cb28cc78bba5d7ac02f0779d",
+    "reductions/truncated-octahedron-clusters-most-contacts.R1.H1.R1.lean": "8bb93ec0f06a2f48921b0ba0f0725291144aad34",
+    "reductions/truncated-octahedron-clusters-most-contacts.R2.lean": "bfbf80ab4ca19f04c68d3b4a7e4ab1f869ba69c6"
+  },
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "4.33.1"
+}
