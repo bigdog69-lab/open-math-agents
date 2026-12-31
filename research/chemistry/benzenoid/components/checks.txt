@@ -6,6 +6,7 @@ size 5 rooted 132 free 4 closed 3
 size 6 rooted 407 free 12 closed 9
 size 7 rooted 1248 free 24 closed 13
 size 8 rooted 3816 free 66 closed 29
+size 9 rooted 11604 free 160 closed 52
 PASS 1 0 terms 92 frequencies 13 negative 1 paths 3 single 3 paired 3
 PASS 2 0 terms 554 frequencies 69 negative 2 paths 4 single 1 paired 7
 PASS 3 0 terms 3364 frequencies 343 negative 11 paths 31 single 26 paired 39
@@ -66,4 +67,56 @@ PASS 8 25 terms 10825770 frequencies 217544 negative 13572 paths 48355 single 41
 PASS 8 26 terms 6599477 frequencies 215322 negative 10364 paths 49922 single 33213 paired 101031
 PASS 8 27 terms 10767476 frequencies 239474 negative 13431 paths 49886 single 39685 paired 90273
 PASS 8 28 terms 17748433 frequencies 273071 negative 17242 paths 54823 single 50746 paired 89625
-Checked 60 geometries and matrices, 316903083 determinant terms, 381374 negative coefficients.
+PASS 9 1 terms 111347236 frequencies 723131 negative 58032 paths 229292 single 299555 paired 264817
+PASS 9 2 terms 68158624 frequencies 638536 negative 49827 paths 187605 single 190220 paired 272154
+PASS 9 3 terms 69040142 frequencies 634551 negative 48174 paths 181846 single 186190 paired 260145
+PASS 9 4 terms 111580923 frequencies 901007 negative 64053 paths 230641 single 231632 paired 334216
+PASS 9 5 terms 67670333 frequencies 631709 negative 47577 paths 182962 single 190856 paired 261090
+PASS 9 6 terms 60668672 frequencies 479674 negative 44327 paths 201828 single 286330 paired 214948
+PASS 9 7 terms 37169597 frequencies 522505 negative 40199 paths 170122 single 150968 paired 271998
+PASS 9 8 terms 66476112 frequencies 626942 negative 49467 paths 185891 single 192760 paired 268214
+PASS 9 9 terms 9709286 frequencies 184347 negative 13484 paths 48339 single 51861 paired 75799
+PASS 9 10 terms 60310069 frequencies 639668 negative 49621 paths 210915 single 232376 paired 295846
+PASS 9 11 terms 9610522 frequencies 231234 negative 16436 paths 57740 single 46466 paired 108389
+PASS 9 12 terms 66438444 frequencies 838097 negative 52052 paths 209274 single 173660 paired 355693
+PASS 9 13 terms 109529639 frequencies 951387 negative 65436 paths 228853 single 213102 paired 353682
+PASS 9 14 terms 9830100 frequencies 150500 negative 11260 paths 52008 single 71724 paired 67097
+PASS 9 15 terms 66364124 frequencies 616899 negative 49262 paths 188736 single 199348 paired 270479
+PASS 9 16 terms 36805965 frequencies 522985 negative 40294 paths 174307 single 160792 paired 274121
+PASS 9 17 terms 15934460 frequencies 162037 negative 13002 paths 65804 single 123899 paired 54873
+PASS 9 18 terms 5895728 frequencies 162087 negative 11682 paths 46956 single 39087 paired 86488
+PASS 9 19 terms 6092612 frequencies 131547 negative 9389 paths 46097 single 52072 paired 72089
+PASS 9 20 terms 36827954 frequencies 507575 negative 42924 paths 175024 single 153201 paired 279851
+PASS 9 21 terms 36822922 frequencies 406810 negative 37522 paths 162568 single 183580 paired 216243
+PASS 9 22 terms 67141704 frequencies 611409 negative 49458 paths 182031 single 186472 paired 262284
+PASS 9 23 terms 36769116 frequencies 557267 negative 41753 paths 164122 single 135220 paired 287680
+PASS 9 24 terms 9716088 frequencies 197983 negative 14255 paths 49881 single 48186 paired 84891
+PASS 9 25 terms 9653048 frequencies 179593 negative 13811 paths 48075 single 51471 paired 73897
+PASS 9 26 terms 65612418 frequencies 899160 negative 56021 paths 221503 single 164922 paired 395983
+PASS 9 27 terms 40305156 frequencies 591522 negative 42344 paths 184495 single 159861 paired 304801
+PASS 9 28 terms 40195876 frequencies 809993 negative 44337 paths 247278 single 165489 paired 485372
+PASS 9 29 terms 41152114 frequencies 589048 negative 39950 paths 167948 single 140438 paired 281176
+PASS 9 30 terms 59929942 frequencies 841166 negative 53486 paths 208631 single 157718 paired 368608
+PASS 9 31 terms 66025062 frequencies 809067 negative 53607 paths 215789 single 176092 paired 368050
+PASS 9 32 terms 110185581 frequencies 963604 negative 64129 paths 232110 single 219056 paired 358111
+PASS 9 33 terms 22976953 frequencies 368410 negative 31142 paths 144939 single 147126 paired 223864
+PASS 9 34 terms 41559586 frequencies 431548 negative 36800 paths 154076 single 171712 paired 207878
+PASS 9 35 terms 5891420 frequencies 161544 negative 12093 paths 48616 single 46205 paired 83904
+PASS 9 36 terms 41391272 frequencies 429252 negative 36115 paths 156020 single 179261 paired 205874
+PASS 9 37 terms 40545952 frequencies 428509 negative 36149 paths 163941 single 189942 paired 217857
+PASS 9 38 terms 66749020 frequencies 609275 negative 49033 paths 209091 single 239690 paired 279106
+PASS 9 39 terms 40427791 frequencies 589399 negative 40169 paths 221598 single 215834 paired 352104
+PASS 9 40 terms 65974571 frequencies 665729 negative 50087 paths 212893 single 233838 paired 299650
+PASS 9 41 terms 40316587 frequencies 532156 negative 42495 paths 160842 single 127526 paired 272600
+PASS 9 42 terms 25616466 frequencies 388475 negative 30787 paths 146812 single 137836 paired 244968
+PASS 9 43 terms 39869559 frequencies 535451 negative 44326 paths 173726 single 139163 paired 294495
+PASS 9 44 terms 22320293 frequencies 456583 negative 38339 paths 160662 single 110664 paired 304696
+PASS 9 45 terms 25574308 frequencies 390063 negative 31993 paths 136448 single 126422 paired 223847
+PASS 9 46 terms 37787606 frequencies 528507 negative 42896 paths 173368 single 154244 paired 276189
+PASS 9 47 terms 60332858 frequencies 800470 negative 58391 paths 221344 single 176010 paired 376062
+PASS 9 48 terms 36558671 frequencies 691896 negative 46658 paths 195701 single 138819 paired 368145
+PASS 9 49 terms 41132974 frequencies 553031 negative 41032 paths 187392 single 167414 paired 306452
+PASS 9 50 terms 40083300 frequencies 535579 negative 41887 paths 182261 single 166962 paired 291353
+PASS 9 51 terms 67398478 frequencies 765649 negative 55466 paths 223466 single 190686 paired 368006
+PASS 9 0 terms 186184020 frequencies 1071635 negative 75402 paths 252159 single 297482 paired 323953
+Checked 112 geometries and matrices, 2874564337 determinant terms, 2509805 negative coefficients.

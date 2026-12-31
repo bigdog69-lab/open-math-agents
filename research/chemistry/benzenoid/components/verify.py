@@ -1,4 +1,4 @@
-"""Exact checker for the local inequalities on one through eight full centers.
+"""Exact checker for the local inequalities on one through nine full centers.
 
 Reads the gzip-compressed JSON certificates in data/. No numerical solver or nonstandard package
 is used here. Run with assertions enabled.
@@ -22,7 +22,7 @@ def tree(n,edges):
 def kernel(d):
     # Return a table of entries as sums of i^p t^h y_j exp(i w.phi).
     C=list(map(tuple,d['C']));ports=list(map(tuple,d['ports']))
-    assert len(set(C))==len(C) and 1<=len(C)<=8
+    assert len(set(C))==len(C) and 1<=len(C)<=9
     R=set.union(*(cells(t)for t in C))
     assert sorted(R)==list(map(tuple,d['roots']))
     xmin=min(x for x,y in R)-1;xmax=max(x for x,y in R)
@@ -122,6 +122,36 @@ def code(w):
     z=0
     for j in w:z=9*z+j
     return z
+def expand(record,T):
+    # The compressed form omits every monomial. Reconstruct them from
+    # the independently recomputed expansion, ordered by frequency then
+    # by degree and monomial for positive terms, and lexicographically
+    # for negative terms. All indices are bounds-checked.
+    P=sorted(t for t,v in T.items() if v>0)
+    P.sort(key=lambda t:t[2])
+    N=sorted(t for t,v in T.items() if v<0)
+    rows=record['rows']
+    assert len(rows)==len(N)
+    for k,(paths,cover) in zip(N,rows):
+        index={}
+        funds=[]
+        for row in cover:
+            assert 2<=len(row)<=3
+            z,a=row[:2]
+            ids=[a] if len(row)==2 else [a,a+row[2]]
+            assert all(0<=i<len(P) for i in ids)
+            group=[P[i] for i in ids]
+            w=group[0][2]
+            index.setdefault(w,len(index)+1)
+            funds.append((z,group))
+        codes=list(map(code,index))
+        parts=[]
+        for row in paths:
+            assert 2<=len(row)<=4
+            assert all(0<abs(i)<=len(codes) for i in row[1:])
+            parts.append((row[0],[codes[abs(i)-1]*(1 if i>0 else -1) for i in row[1:]]))
+        yield k,parts,funds
+
 def check(record):
     d=record['shape']
     total,T=determinant(d)
@@ -151,7 +181,8 @@ def check(record):
     neg={t for t in T if T[t]<0}
     pos={t:Fraction(a)for t,a in T.items()if a>0}
     paths=paired=singles=0
-    for unit,items in record['packs']:
+    packets=record['packs'] if 'packs' in record else [(record['unit'],expand(record,T))]
+    for unit,items in packets:
         assert type(unit)==int and unit>0
         for k,parts,funds in items:
             t=key(k);neg.remove(t)
@@ -162,6 +193,7 @@ def check(record):
                 bonus=dominates(t,group)
                 w=group[0][2];s=code(w)
                 assert s>0 and all(q[2]==w for q in group)
+                assert s not in links or links[s]==w
                 links[s]=w
                 if len(group)==2:paired+=1
                 else:singles+=1
@@ -214,7 +246,7 @@ def representative(C):
 def classify():
     rooted={frozenset({(0,0,s)}) for s in (0,1)}
     allowed=[]
-    for m in range(1,9):
+    for m in range(1,10):
         free={representative(C) for C in rooted}
         keep=[]
         for C in sorted(free):
@@ -223,7 +255,7 @@ def classify():
             keep.append(C)
         print('size',m,'rooted',len(rooted),'free',len(free),'closed',len(keep),flush=True)
         for j,C in enumerate(keep):allowed.append((m,j,C))
-        if m<8:
+        if m<9:
             rooted={A|{p} for A in rooted for v in A for p in adjacent(v) if p not in A}
     return allowed
 def geometry(d,C):
@@ -266,13 +298,16 @@ def main():
     cases=classify()
     files=Path(__file__).resolve().parent/'data'
     sources={f'C{m}-{j}.json.gz':(m,j,C) for m,j,C in cases}
-    assert set(sources)=={p.name for p in files.glob('*.json.gz')}
     report=[]
-    for name,(m,j,C) in sources.items():
+    def order(pair):
+        m,j,_=pair[1]
+        return (m,j==0 if m==9 else False,j)
+    for name,(m,j,C) in sorted(sources.items(),key=order):
         obj=read(files/name)
         assert obj['id']==j
         assert geometry(obj['shape'],C)
         report.append(check(obj))
+    assert set(sources)=={p.name for p in files.glob('*.json.gz')}
     print('Checked',len(report),'geometries and matrices,',sum(v[0] for v in report),
           'determinant terms,',sum(v[1] for v in report),'negative coefficients.')
 if __name__=='__main__':main()
