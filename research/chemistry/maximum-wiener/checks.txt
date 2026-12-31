@@ -1,0 +1,17 @@
+p q 0 3, caps 0, sizes 0 0, threshold 4, groups 0, graphs 0
+p q 1 2, caps 0, sizes 0 0, threshold 4, groups 0, graphs 0
+p q 0 4, caps 0, sizes 0 0, threshold 5, groups 0, graphs 0
+p q 1 3, caps 0, sizes 0 0, threshold 5, groups 0, graphs 0
+p q 2 2, caps 0, sizes 0 0, threshold 4, groups 0, graphs 0
+p q 0 5, caps 1, sizes 5 5, threshold 6, groups 5, graphs 80, minima 0 0 0
+p q 1 4, caps 0, sizes 0 0, threshold 6, groups 0, graphs 0
+p q 2 3, caps 0, sizes 0 0, threshold 6, groups 0, graphs 0
+p q 0 6, caps 6, sizes 6 16, threshold 7, groups 216, graphs 1752, minima 1036668 224556 29376
+p q 1 5, caps 1, sizes 6 6, threshold 7, groups 6, graphs 47, minima 772428 179316 25776
+p q 2 4, caps 1, sizes 4 4, threshold 6, groups 6, graphs 38, minima 432516 122196 21312
+p q 3 3, caps 1, sizes 4 4, threshold 5, groups 6, graphs 36, minima 329760 103428 19728
+p q 0 7, caps 28, sizes 9 29, threshold 8, groups 5488, graphs 63511, minima 3605868 713508 86016
+p q 1 6, caps 7, sizes 7 17, threshold 8, groups 343, graphs 3892, minima 3034242 625476 79632
+p q 2 5, caps 4, sizes 5 13, threshold 8, groups 112, graphs 1240, minima 2601594 559548 74928
+p q 3 4, caps 3, sizes 5 11, threshold 7, groups 63, graphs 627, minima 1979310 467364 68544
+PASS 16 rim types, 6245 sequences, 71223 graph evaluations.

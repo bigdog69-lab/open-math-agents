@@ -1,0 +1,671 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,microtype,tikz,fancyhdr}
+\usepackage[hmargin=.95in,top=.94in,bottom=.93in,headheight=16pt]{geometry}
+\definecolor{ink}{HTML}{132E43}
+\definecolor{deep}{HTML}{005952}
+\definecolor{accent}{HTML}{00776C}
+\definecolor{ice}{HTML}{DDF3EF}
+\definecolor{sand}{HTML}{FFF2DC}
+\definecolor{ochre}{HTML}{AD6311}
+\definecolor{wire}{HTML}{6C899D}
+\definecolor{link}{HTML}{085B98}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={The maximum Wiener index of fullerenes of order 10k},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{ink}Chemical graph theory}
+\rhead{\small\sffamily\color{deep}The maximum Wiener index}
+\lfoot{\small\color{ink}Mathematical chemistry \ \textbar\ December 2026}
+\rfoot{\small\color{ink}\thepage}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\resettext}{\fontsize{11.5pt}{14.2pt}\selectfont\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}}
+\newcommand{\smalltext}{\fontsize{10.9pt}{13pt}\selectfont\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\pagehead}[1]{\clearpage\resettext{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\subhead}[1]{\par\medskip{\large\sffamily\bfseries\color{deep}#1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\bc}{\mathcal B}
+\newcommand{\topic}{https://lefttosolve.com/chemistry/p/fullerene-maximum-wiener-index-nanotubes}
+\newcommand{\home}{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/maximum-wiener}
+\newcommand{\smcap}[1]{{\footnotesize\sffamily\bfseries\color{deep}#1}}
+\newcommand{\capline}[1]{\par{\small\color{ink}#1\par}}
+\newcommand{\defeq}{\mathrel{:=}}
+\begin{document}
+\raggedbottom
+\thispagestyle{first}
+\resettext
+\smcap{MATHEMATICAL CHEMISTRY \quad / \quad PROPOSED PROOF FOR REVIEW}
+
+{\fontsize{26pt}{30pt}\selectfont\sffamily\bfseries\color{ink}
+The maximum Wiener index of\\fullerenes of order $10k$\par}
+\vspace{2pt}
+{\sffamily\color{deep}@bigdog69-lab with OpenAI Codex\quad\textbar\quad 31 December 2026}
+
+The Wiener index $W(G)$ is the sum of shortest bond distances over all unordered pairs of atoms in a graph $G$. Among fullerenes with the same number of atoms, which structure has the largest sum?
+
+\boxtext{\textbf{Theorem.} If $G$ is a fullerene on $n=10k$ vertices with $k\ge5$, then
+\[
+ \boxed{\displaystyle W(G)\le\frac{n^3+1175n-20100}{30}.}
+\]
+The bound is attained by the straight tube with two caps each consisting of a pentagon surrounded by five pentagons.}
+
+\begin{center}\begin{tikzpicture}[x=1.53cm,y=1.53cm,line cap=round,line join=round]
+\filldraw[draw=white,line width=.35pt,fill=ochre!30] (3.4746,-0.0034) circle[radius=1.15pt];
+\draw[line width=0.54pt,ochre!23] (3.1423,0.5534) -- (3.4746,-0.0034);
+\draw[line width=0.54pt,ochre!23] (3.4746,-0.0034) -- (4.0799,0.0670);
+\draw[line width=0.54pt,ochre!23] (3.2038,-0.5335) -- (3.4746,-0.0034);
+\draw[line width=0.54pt,ink!23] (2.4845,0.5303) -- (3.1423,0.5534);
+\filldraw[draw=white,line width=.35pt,fill=ochre!30] (3.1423,0.5534) circle[radius=1.15pt];
+\draw[line width=0.54pt,ink!23] (2.1591,-0.0494) -- (2.4845,0.5303);
+\draw[line width=0.54pt,ink!23] (1.5013,-0.0725) -- (2.1591,-0.0494);
+\filldraw[draw=white,line width=.35pt,fill=ink!30] (2.1591,-0.0494) circle[radius=1.15pt];
+\draw[line width=0.54pt,ink!23] (2.1591,-0.0494) -- (2.5460,-0.5565);
+\filldraw[draw=white,line width=.35pt,fill=ink!30] (2.4845,0.5303) circle[radius=1.15pt];
+\draw[line width=0.54pt,ochre!23] (3.1423,0.5534) -- (3.5237,0.9658);
+\filldraw[draw=white,line width=.35pt,fill=ochre!30] (4.0799,0.0670) circle[radius=1.15pt];
+\draw[line width=0.54pt,ink!23] (2.5460,-0.5565) -- (3.2038,-0.5335);
+\filldraw[draw=white,line width=.35pt,fill=ochre!30] (3.2038,-0.5335) circle[radius=1.15pt];
+\filldraw[draw=white,line width=.35pt,fill=ink!30] (1.5013,-0.0725) circle[radius=1.15pt];
+\draw[line width=0.54pt,ink!23] (1.1690,0.4843) -- (1.5013,-0.0725);
+\draw[line width=0.54pt,ochre!23] (4.1097,0.6553) -- (4.0799,0.0670);
+\draw[line width=0.54pt,ink!23] (1.2305,-0.6026) -- (1.5013,-0.0725);
+\filldraw[draw=white,line width=.35pt,fill=ink!30] (2.5460,-0.5565) circle[radius=1.15pt];
+\draw[line width=0.54pt,ink!23] (2.2082,0.9197) -- (2.4845,0.5303);
+\draw[line width=0.54pt,ochre!23] (4.1700,-0.4123) -- (4.0799,0.0670);
+\draw[line width=0.54pt,ochre!23] (3.2038,-0.5335) -- (3.6231,-0.7928);
+\draw[line width=0.54pt,ink!23] (0.5113,0.4612) -- (1.1690,0.4843);
+\filldraw[draw=white,line width=.35pt,fill=ink!30] (1.1690,0.4843) circle[radius=1.15pt];
+\draw[line width=0.54pt,ochre!23] (3.5237,0.9658) -- (4.1097,0.6553);
+\draw[line width=0.54pt,ink!23] (0.1858,-0.1185) -- (0.5113,0.4612);
+\draw[line width=0.54pt,ink!23] (-0.4719,-0.1416) -- (0.1858,-0.1185);
+\filldraw[draw=white,line width=.35pt,fill=ochre!30] (3.5237,0.9658) circle[radius=1.15pt];
+\filldraw[draw=white,line width=.35pt,fill=ink!30] (0.1858,-0.1185) circle[radius=1.15pt];
+\draw[line width=0.54pt,ink!23] (0.1858,-0.1185) -- (0.5728,-0.6256);
+\filldraw[draw=white,line width=.35pt,fill=ink!30] (0.5113,0.4612) circle[radius=1.15pt];
+\filldraw[draw=white,line width=.35pt,fill=ochre!82] (4.1097,0.6553) circle[radius=1.78pt];
+\draw[line width=0.54pt,ink!23] (1.1690,0.4843) -- (1.5504,0.8967);
+\draw[line width=0.54pt,ink!23] (0.5728,-0.6256) -- (1.2305,-0.6026);
+\draw[line width=0.54pt,ink!23] (2.3077,-0.8388) -- (2.5460,-0.5565);
+\filldraw[draw=white,line width=.35pt,fill=ink!30] (1.2305,-0.6026) circle[radius=1.15pt];
+\filldraw[draw=white,line width=.35pt,fill=ink!30] (-0.4719,-0.1416) circle[radius=1.15pt];
+\draw[line width=0.54pt,ink!23] (-0.8042,0.4152) -- (-0.4719,-0.1416);
+\draw[line width=1.12pt,ochre!55] (3.6231,-0.7928) -- (4.1700,-0.4123);
+\draw[line width=0.54pt,ink!23] (1.5504,0.8967) -- (2.2082,0.9197);
+\draw[line width=0.54pt,ink!23] (-0.4719,-0.1416) -- (-0.7427,-0.6716);
+\filldraw[draw=white,line width=.35pt,fill=ink!30] (0.5728,-0.6256) circle[radius=1.15pt];
+\filldraw[draw=white,line width=.35pt,fill=ochre!82] (4.1700,-0.4123) circle[radius=1.78pt];
+\filldraw[draw=white,line width=.35pt,fill=ink!30] (2.2082,0.9197) circle[radius=1.15pt];
+\draw[line width=0.54pt,ink!23] (0.2349,0.8506) -- (0.5113,0.4612);
+\filldraw[draw=white,line width=.35pt,fill=ochre!82] (3.6231,-0.7928) circle[radius=1.78pt];
+\draw[line width=1.12pt,ochre!55] (3.2832,1.0346) -- (3.5237,0.9658);
+\draw[line width=0.54pt,ink!23] (1.2305,-0.6026) -- (1.6499,-0.8619);
+\draw[line width=0.54pt,ink!23] (-1.4619,0.3922) -- (-0.8042,0.4152);
+\filldraw[draw=white,line width=.35pt,fill=ink!30] (-0.8042,0.4152) circle[radius=1.15pt];
+\draw[line width=0.54pt,ink!23] (-1.4619,0.3922) -- (-1.7874,-0.1876);
+\draw[line width=0.54pt,ink!23] (-2.4452,-0.2106) -- (-1.7874,-0.1876);
+\filldraw[draw=white,line width=.35pt,fill=ink!30] (1.5504,0.8967) circle[radius=1.15pt];
+\draw[line width=1.12pt,ochre!55] (4.2183,0.5396) -- (4.1097,0.6553);
+\filldraw[draw=white,line width=.35pt,fill=ink!30] (-1.7874,-0.1876) circle[radius=1.15pt];
+\draw[line width=0.54pt,ink!23] (-1.7874,-0.1876) -- (-1.4005,-0.6947);
+\filldraw[draw=white,line width=.35pt,fill=ink!30] (-1.4619,0.3922) circle[radius=1.15pt];
+\draw[line width=0.54pt,ink!23] (-0.8042,0.4152) -- (-0.4228,0.8276);
+\draw[line width=1.12pt,ink!55] (2.2082,0.9197) -- (2.6255,1.0116);
+\draw[line width=0.54pt,ink!23] (-1.4005,-0.6947) -- (-0.7427,-0.6716);
+\draw[line width=0.54pt,ink!23] (0.5728,-0.6256) -- (0.3344,-0.9079);
+\filldraw[draw=white,line width=.35pt,fill=ink!30] (-0.7427,-0.6716) circle[radius=1.15pt];
+\draw[line width=1.12pt,ink!55] (1.6499,-0.8619) -- (2.3077,-0.8388);
+\draw[line width=1.12pt,ochre!93] (4.2556,-0.1201) -- (4.1700,-0.4123);
+\filldraw[draw=white,line width=.35pt,fill=ink!30] (-2.4452,-0.2106) circle[radius=1.15pt];
+\filldraw[draw=white,line width=.35pt,fill=ink!82] (2.3077,-0.8388) circle[radius=1.78pt];
+\draw[line width=0.54pt,ink!23] (-2.7774,0.3461) -- (-2.4452,-0.2106);
+\draw[line width=1.12pt,ochre!55] (3.3827,-0.7239) -- (3.6231,-0.7928);
+\draw[line width=0.54pt,ink!23] (-0.4228,0.8276) -- (0.2349,0.8506);
+\draw[line width=0.54pt,ink!23] (-2.7160,-0.7407) -- (-2.4452,-0.2106);
+\filldraw[draw=white,line width=.35pt,fill=ink!30] (-1.4005,-0.6947) circle[radius=1.15pt];
+\filldraw[draw=white,line width=.35pt,fill=ink!30] (0.2349,0.8506) circle[radius=1.15pt];
+\draw[line width=0.54pt,ink!23] (-1.7383,0.7815) -- (-1.4619,0.3922);
+\filldraw[draw=white,line width=.35pt,fill=ink!82] (1.6499,-0.8619) circle[radius=1.78pt];
+\draw[line width=1.12pt,ink!55] (1.3100,0.9655) -- (1.5504,0.8967);
+\draw[line width=0.54pt,ink!23] (-0.7427,-0.6716) -- (-0.3233,-0.9310);
+\draw[line width=0.54pt,ink!23] (-3.4352,0.3231) -- (-2.7774,0.3461);
+\filldraw[draw=white,line width=.35pt,fill=ink!30] (-2.7774,0.3461) circle[radius=1.15pt];
+\draw[line width=1.12pt,ink!55] (2.6255,1.0116) -- (3.2832,1.0346);
+\draw[line width=0.54pt,accent!23] (-3.7606,-0.2567) -- (-3.4352,0.3231);
+\filldraw[draw=white,line width=.35pt,fill=ochre!82] (3.2832,1.0346) circle[radius=1.78pt];
+\draw[line width=1.12pt,ink!55] (2.3077,-0.8388) -- (2.7249,-0.7470);
+\filldraw[draw=white,line width=.35pt,fill=ink!30] (-0.4228,0.8276) circle[radius=1.15pt];
+\filldraw[draw=white,line width=.35pt,fill=accent!30] (-3.7606,-0.2567) circle[radius=1.15pt];
+\draw[line width=0.54pt,accent!23] (-3.7606,-0.2567) -- (-3.3737,-0.7638);
+\draw[line width=1.12pt,ochre!93] (4.2556,-0.1201) -- (4.2183,0.5396);
+\filldraw[draw=white,line width=.35pt,fill=accent!30] (-3.4352,0.3231) circle[radius=1.15pt];
+\draw[line width=0.54pt,ink!23] (-2.3960,0.7585) -- (-2.7774,0.3461);
+\filldraw[draw=white,line width=.35pt,fill=ochre!100] (4.2183,0.5396) circle[radius=2.3pt];
+\draw[line width=1.12pt,ink!55] (0.2349,0.8506) -- (0.6522,0.9425);
+\filldraw[draw=white,line width=.35pt,fill=ink!82] (2.6255,1.0116) circle[radius=1.78pt];
+\draw[line width=0.54pt,ink!23] (-3.3737,-0.7638) -- (-2.7160,-0.7407);
+\draw[line width=0.54pt,ink!23] (-1.6388,-0.9770) -- (-1.4005,-0.6947);
+\filldraw[draw=white,line width=.35pt,fill=ink!30] (-2.7160,-0.7407) circle[radius=1.15pt];
+\draw[line width=1.12pt,ink!55] (-0.3233,-0.9310) -- (0.3344,-0.9079);
+\filldraw[draw=white,line width=.35pt,fill=ink!82] (0.3344,-0.9079) circle[radius=1.78pt];
+\draw[line width=1.12pt,ochre!93] (3.2832,1.0346) -- (3.7026,0.7753);
+\draw[line width=1.12pt,ink!55] (1.6499,-0.8619) -- (1.4094,-0.7930);
+\filldraw[draw=white,line width=.35pt,fill=ochre!100] (4.2556,-0.1201) circle[radius=2.3pt];
+\draw[line width=0.54pt,accent!23] (-4.2535,-0.2248) -- (-3.7606,-0.2567);
+\draw[line width=1.12pt,ochre!93] (3.7026,0.7753) -- (4.2183,0.5396);
+\draw[line width=0.54pt,ink!23] (-2.3960,0.7585) -- (-1.7383,0.7815);
+\draw[line width=1.12pt,ink!93] (2.7249,-0.7470) -- (3.3827,-0.7239);
+\filldraw[draw=white,line width=.35pt,fill=accent!30] (-3.3737,-0.7638) circle[radius=1.15pt];
+\filldraw[draw=white,line width=.35pt,fill=ink!30] (-1.7383,0.7815) circle[radius=1.15pt];
+\filldraw[draw=white,line width=.35pt,fill=ochre!100] (3.3827,-0.7239) circle[radius=2.3pt];
+\draw[line width=0.54pt,accent!23] (-3.7115,0.7124) -- (-3.4352,0.3231);
+\filldraw[draw=white,line width=.35pt,fill=ink!82] (-0.3233,-0.9310) circle[radius=1.78pt];
+\draw[line width=1.12pt,ink!55] (-0.6633,0.8964) -- (-0.4228,0.8276);
+\draw[line width=0.54pt,ink!23] (-2.7160,-0.7407) -- (-2.2966,-1.0001);
+\draw[line width=1.12pt,ink!55] (0.6522,0.9425) -- (1.3100,0.9655);
+\draw[line width=1.12pt,ink!93] (2.3871,0.7292) -- (2.6255,1.0116);
+\filldraw[draw=white,line width=.35pt,fill=ink!82] (1.3100,0.9655) circle[radius=1.78pt];
+\draw[line width=1.12pt,ochre!93] (3.7641,-0.3115) -- (4.2556,-0.1201);
+\draw[line width=1.12pt,ink!55] (0.3344,-0.9079) -- (0.7517,-0.8161);
+\filldraw[draw=white,line width=.35pt,fill=ink!30] (-2.3960,0.7585) circle[radius=1.15pt];
+\filldraw[draw=white,line width=.35pt,fill=ink!100] (2.7249,-0.7470) circle[radius=2.3pt];
+\draw[line width=1.12pt,ochre!93] (3.3827,-0.7239) -- (3.7641,-0.3115);
+\draw[line width=1.12pt,ink!55] (-1.7383,0.7815) -- (-1.3210,0.8734);
+\filldraw[draw=white,line width=.35pt,fill=ink!82] (0.6522,0.9425) circle[radius=1.78pt];
+\draw[line width=0.54pt,accent!23] (-3.6121,-1.0461) -- (-3.3737,-0.7638);
+\filldraw[draw=white,line width=.35pt,fill=ochre!100] (3.7026,0.7753) circle[radius=2.3pt];
+\draw[line width=1.12pt,ink!55] (-2.2966,-1.0001) -- (-1.6388,-0.9770);
+\filldraw[draw=white,line width=.35pt,fill=ink!82] (-1.6388,-0.9770) circle[radius=1.78pt];
+\draw[line width=1.12pt,ink!93] (1.3100,0.9655) -- (1.7293,0.7062);
+\filldraw[draw=white,line width=.35pt,fill=accent!30] (-4.2535,-0.2248) circle[radius=1.15pt];
+\draw[line width=1.12pt,ink!55] (-0.5638,-0.8621) -- (-0.3233,-0.9310);
+\draw[line width=1.12pt,ink!93] (2.7249,-0.7470) -- (2.4486,-0.3576);
+\draw[line width=1.12pt,ochre!93] (3.4318,0.2452) -- (3.7026,0.7753);
+\draw[line width=1.12pt,ink!93] (0.7517,-0.8161) -- (1.4094,-0.7930);
+\filldraw[draw=white,line width=.35pt,fill=accent!30] (-3.7115,0.7124) circle[radius=1.15pt];
+\filldraw[draw=white,line width=.35pt,fill=ink!100] (1.4094,-0.7930) circle[radius=2.3pt];
+\draw[line width=0.54pt,accent!23] (-4.2237,0.3635) -- (-4.2535,-0.2248);
+\filldraw[draw=white,line width=.35pt,fill=ink!82] (-2.2966,-1.0001) circle[radius=1.78pt];
+\draw[line width=1.12pt,ink!55] (-2.6365,0.8273) -- (-2.3960,0.7585);
+\filldraw[draw=white,line width=.35pt,fill=ochre!100] (3.7641,-0.3115) circle[radius=2.3pt];
+\draw[line width=1.12pt,ochre!93] (3.7641,-0.3115) -- (3.4318,0.2452);
+\draw[line width=0.54pt,accent!23] (-4.2237,0.3635) -- (-3.7115,0.7124);
+\draw[line width=1.12pt,ink!55] (-1.3210,0.8734) -- (-0.6633,0.8964);
+\draw[line width=1.12pt,ink!93] (0.4139,0.6601) -- (0.6522,0.9425);
+\filldraw[draw=white,line width=.35pt,fill=ink!82] (-0.6633,0.8964) circle[radius=1.78pt];
+\draw[line width=0.54pt,accent!23] (-4.2535,-0.2248) -- (-4.1633,-0.7041);
+\draw[line width=1.12pt,ink!93] (1.7293,0.7062) -- (2.3871,0.7292);
+\draw[line width=1.12pt,ink!55] (-1.6388,-0.9770) -- (-1.2216,-0.8851);
+\filldraw[draw=white,line width=.35pt,fill=ink!100] (0.7517,-0.8161) circle[radius=2.3pt];
+\filldraw[draw=white,line width=.35pt,fill=ink!100] (2.3871,0.7292) circle[radius=2.3pt];
+\draw[line width=1.12pt,ink!93] (1.4094,-0.7930) -- (1.7908,-0.3806);
+\draw[line width=1.12pt,ink!93] (2.3871,0.7292) -- (2.7740,0.2222);
+\draw[line width=1.12pt,ink!93] (2.7740,0.2222) -- (3.4318,0.2452);
+\draw[line width=1.12pt,accent!55] (-3.2943,0.8043) -- (-3.7115,0.7124);
+\filldraw[draw=white,line width=.35pt,fill=ink!82] (-1.3210,0.8734) circle[radius=1.78pt];
+\filldraw[draw=white,line width=.35pt,fill=ochre!100] (3.4318,0.2452) circle[radius=2.3pt];
+\draw[line width=1.12pt,ink!93] (2.4486,-0.3576) -- (2.7740,0.2222);
+\filldraw[draw=white,line width=.35pt,fill=ink!100] (1.7293,0.7062) circle[radius=2.3pt];
+\filldraw[draw=white,line width=.35pt,fill=accent!82] (-3.6121,-1.0461) circle[radius=1.78pt];
+\draw[line width=1.12pt,ink!93] (1.7908,-0.3806) -- (2.4486,-0.3576);
+\draw[line width=1.12pt,ink!93] (-0.6633,0.8964) -- (-0.2439,0.6371);
+\draw[line width=1.12pt,accent!55] (-4.1633,-0.7041) -- (-3.6121,-1.0461);
+\filldraw[draw=white,line width=.35pt,fill=accent!82] (-4.2237,0.3635) circle[radius=1.78pt];
+\filldraw[draw=white,line width=.35pt,fill=ink!100] (2.4486,-0.3576) circle[radius=2.3pt];
+\draw[line width=1.12pt,ink!55] (-2.5371,-0.9312) -- (-2.2966,-1.0001);
+\draw[line width=1.12pt,ink!93] (0.4753,-0.4267) -- (0.7517,-0.8161);
+\draw[line width=1.12pt,ink!93] (1.4585,0.1761) -- (1.7293,0.7062);
+\draw[line width=1.12pt,ink!93] (-1.2216,-0.8851) -- (-0.5638,-0.8621);
+\filldraw[draw=white,line width=.35pt,fill=ink!100] (2.7740,0.2222) circle[radius=2.3pt];
+\filldraw[draw=white,line width=.35pt,fill=ink!100] (-0.5638,-0.8621) circle[radius=2.3pt];
+\filldraw[draw=white,line width=.35pt,fill=ink!100] (1.7908,-0.3806) circle[radius=2.3pt];
+\draw[line width=1.12pt,ink!93] (1.4585,0.1761) -- (1.7908,-0.3806);
+\filldraw[draw=white,line width=.35pt,fill=accent!82] (-4.1633,-0.7041) circle[radius=1.78pt];
+\draw[line width=1.12pt,ink!55] (-3.2943,0.8043) -- (-2.6365,0.8273);
+\draw[line width=1.12pt,ink!93] (-1.5594,0.5910) -- (-1.3210,0.8734);
+\filldraw[draw=white,line width=.35pt,fill=ink!82] (-2.6365,0.8273) circle[radius=1.78pt];
+\draw[line width=1.12pt,ink!93] (-0.2439,0.6371) -- (0.4139,0.6601);
+\draw[line width=1.12pt,accent!55] (-3.6121,-1.0461) -- (-3.1948,-0.9542);
+\filldraw[draw=white,line width=.35pt,fill=ink!100] (-1.2216,-0.8851) circle[radius=2.3pt];
+\filldraw[draw=white,line width=.35pt,fill=ink!100] (0.4139,0.6601) circle[radius=2.3pt];
+\draw[line width=1.12pt,ink!93] (-0.5638,-0.8621) -- (-0.1824,-0.4497);
+\draw[line width=1.12pt,ink!93] (0.4139,0.6601) -- (0.8008,0.1531);
+\draw[line width=1.12pt,accent!55] (-4.2237,0.3635) -- (-4.1151,0.2479);
+\draw[line width=1.12pt,ink!93] (0.8008,0.1531) -- (1.4585,0.1761);
+\filldraw[draw=white,line width=.35pt,fill=accent!82] (-3.2943,0.8043) circle[radius=1.78pt];
+\filldraw[draw=white,line width=.35pt,fill=ink!100] (1.4585,0.1761) circle[radius=2.3pt];
+\draw[line width=1.12pt,ink!93] (0.4753,-0.4267) -- (0.8008,0.1531);
+\filldraw[draw=white,line width=.35pt,fill=ink!100] (-0.2439,0.6371) circle[radius=2.3pt];
+\draw[line width=1.12pt,ink!93] (-0.1824,-0.4497) -- (0.4753,-0.4267);
+\draw[line width=1.12pt,ink!93] (-2.6365,0.8273) -- (-2.2171,0.5680);
+\filldraw[draw=white,line width=.35pt,fill=ink!100] (0.4753,-0.4267) circle[radius=2.3pt];
+\draw[line width=1.12pt,ink!93] (-1.4979,-0.4958) -- (-1.2216,-0.8851);
+\draw[line width=1.12pt,accent!93] (-4.0778,-0.4119) -- (-4.1633,-0.7041);
+\draw[line width=1.12pt,ink!93] (-0.5147,0.1070) -- (-0.2439,0.6371);
+\draw[line width=1.12pt,ink!93] (-3.1948,-0.9542) -- (-2.5371,-0.9312);
+\filldraw[draw=white,line width=.35pt,fill=ink!100] (0.8008,0.1531) circle[radius=2.3pt];
+\filldraw[draw=white,line width=.35pt,fill=ink!100] (-2.5371,-0.9312) circle[radius=2.3pt];
+\filldraw[draw=white,line width=.35pt,fill=ink!100] (-0.1824,-0.4497) circle[radius=2.3pt];
+\draw[line width=1.12pt,ink!93] (-0.5147,0.1070) -- (-0.1824,-0.4497);
+\draw[line width=1.12pt,accent!93] (-3.5326,0.5219) -- (-3.2943,0.8043);
+\draw[line width=1.12pt,ink!93] (-2.2171,0.5680) -- (-1.5594,0.5910);
+\filldraw[draw=white,line width=.35pt,fill=accent!100] (-3.1948,-0.9542) circle[radius=2.3pt];
+\filldraw[draw=white,line width=.35pt,fill=ink!100] (-1.5594,0.5910) circle[radius=2.3pt];
+\draw[line width=1.12pt,ink!93] (-2.5371,-0.9312) -- (-2.1557,-0.5188);
+\draw[line width=1.12pt,ink!93] (-1.5594,0.5910) -- (-1.1725,0.0840);
+\draw[line width=1.12pt,ink!93] (-1.1725,0.0840) -- (-0.5147,0.1070);
+\filldraw[draw=white,line width=.35pt,fill=ink!100] (-0.5147,0.1070) circle[radius=2.3pt];
+\draw[line width=1.12pt,ink!93] (-1.4979,-0.4958) -- (-1.1725,0.0840);
+\filldraw[draw=white,line width=.35pt,fill=ink!100] (-2.2171,0.5680) circle[radius=2.3pt];
+\draw[line width=1.12pt,accent!93] (-4.1151,0.2479) -- (-4.0778,-0.4119);
+\draw[line width=1.12pt,ink!93] (-2.1557,-0.5188) -- (-1.4979,-0.4958);
+\filldraw[draw=white,line width=.35pt,fill=ink!100] (-1.4979,-0.4958) circle[radius=2.3pt];
+\filldraw[draw=white,line width=.35pt,fill=accent!100] (-4.1151,0.2479) circle[radius=2.3pt];
+\draw[line width=1.12pt,accent!93] (-3.4712,-0.5649) -- (-3.1948,-0.9542);
+\draw[line width=1.12pt,accent!93] (-4.1151,0.2479) -- (-3.5326,0.5219);
+\draw[line width=1.12pt,ink!93] (-2.4880,0.0379) -- (-2.2171,0.5680);
+\filldraw[draw=white,line width=.35pt,fill=ink!100] (-1.1725,0.0840) circle[radius=2.3pt];
+\filldraw[draw=white,line width=.35pt,fill=accent!100] (-4.0778,-0.4119) circle[radius=2.3pt];
+\filldraw[draw=white,line width=.35pt,fill=ink!100] (-2.1557,-0.5188) circle[radius=2.3pt];
+\draw[line width=1.12pt,ink!93] (-2.4880,0.0379) -- (-2.1557,-0.5188);
+\draw[line width=1.12pt,accent!93] (-4.0778,-0.4119) -- (-3.4712,-0.5649);
+\filldraw[draw=white,line width=.35pt,fill=accent!100] (-3.5326,0.5219) circle[radius=2.3pt];
+\draw[line width=1.12pt,accent!93] (-3.5326,0.5219) -- (-3.1457,0.0149);
+\draw[line width=1.12pt,ink!93] (-3.1457,0.0149) -- (-2.4880,0.0379);
+\filldraw[draw=white,line width=.35pt,fill=ink!100] (-2.4880,0.0379) circle[radius=2.3pt];
+\draw[line width=1.12pt,accent!93] (-3.4712,-0.5649) -- (-3.1457,0.0149);
+\filldraw[draw=white,line width=.35pt,fill=accent!100] (-3.4712,-0.5649) circle[radius=2.3pt];
+\filldraw[draw=white,line width=.35pt,fill=accent!100] (-3.1457,0.0149) circle[radius=2.3pt];
+\end{tikzpicture}\end{center}
+
+\capline{\textbf{The equality family.} This 90-atom example has Wiener index $27{,}155$. The two colored regions contain the atoms of the pentagonal faces.}
+
+\subhead{Two ways to control distances}
+A cycle of length at most seven in the dual graph either bounds a small disc or separates the twelve pentagons six to a side. In the absence of such an even split, we bound the sizes of distance layers from below. The key estimate charges losses in the first four layers to nearby pentagons, whose total incidence is fixed. This gives a strict upper bound for $n\ge170$.
+
+A shortest six-against-six split can instead be moved to a standard rim. All possible caps at these small widths can be listed. For each resulting family, an exact distance increment shows that the third forward difference of $W$ eventually becomes constant. A finite integer check therefore controls \emph{all} lengths.
+
+\subhead{Scope and verification}
+We use the enumeration in Table 3 of Dobrynin and Vesnin for the 12 eligible orders through 160. For larger orders this is a mathematical argument with a reproducible finite calculation. It addresses the \href{\topic}{Left to Solve question} on multiples of ten. The other residue classes in the broader conjecture are outside this theorem.
+
+{\small \href{\home}{Code and verification tables}\quad $\cdot$\quad
+\href{https://arxiv.org/abs/1905.01699}{Original conjecture}\quad $\cdot$\quad
+\href{\topic}{Project statement}\par}
+
+\pagehead{2\quad Small cuts in a fullerene}
+A fullerene is a simple 3-connected planar cubic graph with only pentagonal and hexagonal faces. Fix its embedding on the sphere. Its dual is a simple triangulation, with each vertex of degree five or six. Euler's formula gives twelve vertices of degree five. We count atoms of the molecular graph as triangles in this dual graph.
+
+\subhead{The two kinds of short cycle}
+Call a simple dual cycle \emph{balanced} if it has six degree-five vertices strictly on each side. All its own vertices then have degree six. Otherwise at least one of the two discs it bounds has at most five degree-five vertices in the interior.
+
+\boxtext{\textbf{Small disc lemma.} For a triangulated disc with boundary length $m$ from three to seven, interior degrees five and six and at most five interior vertices of degree five, the following are upper bounds on the number of triangles.
+\[
+ \begin{array}{c|rrrrr}
+ m &3&4&5&6&7\\ \hline
+ M_m&1&2&5&16&29
+ \end{array}
+\]
+For $m\le4$ there is no interior vertex.}
+
+\textbf{Proof.} Induct on $m$. A chord splits the disc into polygons of lengths $u,v\ge3$ with $u+v=m+2$. The two bounds add to at most $M_m$. Suppose then there is no chord. The single triangle is immediate. Otherwise there are interior vertices. They induce a connected plane graph $J$. Each rim edge borders a triangle with an interior third vertex, and the interior neighbors around each rim vertex are joined in sequence. All other interior vertices connect to these by paths.
+
+Write $a$ for the length of the outer walk of $J$, counting bridges twice and assigning zero to a single site. There are $m+a$ triangles meeting the rim, one per rim edge plus one per outer-walk step. There are also $m+a$ spokes to the rim. If $f$ is the number of degree-five interior vertices, Euler's formula for the disc gives
+\[
+ f=6+(m+a)-2m,\qquad a=m+f-6\le m-1.
+\]
+Any bounded faces of $J$ are triangles. Group them by the maximal 2-connected blocks of $J$ that contain them. Each such block has a simple outer cycle, with sum of lengths at most $a$. Inside each cycle the original triangulation remains, so induction applies. In particular no interior vertex of such a cycle is incident with the rim.
+
+If $m\le5$ these cycles have length at most four and have no interior vertices. Thus all vertices of $J$ are on its outer walk. For at least two vertices this gives $|J|\le a$. But $|E(J)|=3|J|-3-a$ and the interior degree sum gives $5|J|\le2|E(J)|+m+a$, forcing $|J|\ge a+6-m>a$. A single site is possible only for $m=5$. Finally, for $m=6,7$ the smaller blocks contribute at most $5,16$ respectively by the table, to which we add at most $2m-1$ rim triangles. \hfill$\square$
+
+\pagehead{3\quad Distance layers without a balanced cycle}
+For Sections 3--5 assume there is no balanced dual cycle of length at most seven. Write $T(v)=\sum_x\dist(v,x)$. Fix a vertex $v$, choose a vertex $u$ at maximum distance $e$, and write $S_i$ for the set at distance $i$ from $v$, $s_i=|S_i|$. Let $B_j(x)$ be the closed ball of radius $j$ about $x$.
+
+\subhead{From a layer to a dual cycle}
+For $0<i<e$, the connected sets $B_{i-1}(v)$ and $B_{e-i-1}(u)$ are separated by $S_i$, which meets neither. Any family of edge-disjoint paths between the sets uses distinct vertices of $S_i$, since the graph is cubic. By the edge form of Menger's theorem there is a cut of size at most $s_i$ separating the two sets. A smallest such cut is a bond. After contracting each connected set, both sides of a minimum cut are connected. Its dual is therefore a simple cycle, and the vertices on the two sides correspond to the triangles of the two discs.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=stealth,line width=.8pt]
+\fill[ice,rounded corners=11pt] (0,0) rectangle (4.05,1.65);
+\fill[sand,rounded corners=11pt] (8.75,0) rectangle (12.8,1.65);
+\fill[wire!13,rounded corners=7pt] (5.95,-.13) rectangle (6.85,1.78);
+\foreach \y/\b in {.23/.37,.63/.66,1.03/.99,1.43/1.28}{
+ \draw[wire] (3.48,\b)--(6.40,\y)--(9.32,\b);
+ \fill[ink] (6.4,\y) circle[radius=2.25pt];
+ \fill[accent] (3.48,\b) circle[radius=1.65pt];
+ \fill[ochre] (9.32,\b) circle[radius=1.65pt];
+}
+\node[deep] at (1.8,.83) {$B_{i-1}(v)$};
+\node[ink] at (6.40,2.06) {$S_i$};
+\node[ochre] at (11,.83) {$B_{e-i-1}(u)$};
+\draw[<->,deep] (.25,-.32)--node[below] {$i-1$} (3.80,-.32);
+\draw[<->,ochre] (9,-.32)--node[below] {$e-i-1$} (12.55,-.32);
+\end{tikzpicture}
+\end{center}
+
+\capline{A small layer gives a short cycle in the dual. The small disc lemma controls how far the layer can be from either endpoint.}
+
+Hence if both balls have more than $M_m$ vertices, then $s_i\ge m+1$. We can also always use $s_i\ge3$ by connectivity. In particular a lower bound $z$ on the smaller ball gives
+\[
+\begin{array}{c|rrrrr}
+ z&1&3&6&17&30\\ \hline
+ \text{lower bound on }s_i&3&5&6&7&8
+\end{array}
+\]
+where the bound holds for all larger $z$ as well.
+
+\subhead{The last few layers}
+For $n\ge170$, we need only handle $e\ge13$. Otherwise the first ten vertices already give $T(v)\le12n-100$ as seen below. The graph has girth at least five. Indeed a shortest cycle of length at most four would be chordless and nonfacial, requiring at least three edges to each side by 3-connectivity. Accordingly the first three ball sizes from either end are $1,4,10$. The layer bounds increase these successively to at least
+\[
+ \begin{array}{c|rrrrrrr}
+ i &0&1&2&3&4&5&6\\ \hline
+ |B_i|&1&4&10&16&22&29&36 .
+ \end{array}
+\]
+Here we apply the same argument from each endpoint, using the fixed distance $e$ between them. At each step through six, both balls used in the cut argument have radius at least the preceding index. Consequently $s_i\ge8$ for $7\le i\le e-7$, and $s_{e-1},\ldots,s_{e-6}$ are at least $3,5,6,6,7,7$, in that order.
+
+\pagehead{4\quad The first four layers}
+The first layers around a typical vertex are larger than the last layer estimates of Section 3. We keep track of the cost of nearby pentagons.
+
+\subhead{Cycles of length at most eight}
+Every chordless cycle of length at most eight is facial. Otherwise choose the side with fewer edges from the cycle, say $k\le4$. It is nonempty and $k\ge3$ by connectivity. The enclosed part is connected, since two components would require six attachments. Its complement is connected as well. Thus the attachments form a bond, cutting off at most two vertices by Section 2 since the opposite side contains the cycle. A single enclosed vertex requires three arcs of length at least three around the cycle, by girth. Two joined vertices require in order arcs of length at least $3,2,3,2$ by planarity and girth. Neither fits. A chord divides a cycle of length at most eight into two cycles of length at least five. Its only possibility is therefore an eight-cycle enclosing two adjacent pentagons.
+
+\subhead{Counting predecessors}
+Let $P_v$ count incident pentagons and $R_v$ the pentagons at the three neighbors in the sectors opposite the edge to $v$, counted with multiplicity. Write $P=P_v$, $R=R_v$. Then
+\[
+ 0\le P,R\le3,\qquad \sum_v P_v=\sum_v R_v=60.
+\]
+Each corner of each pentagon contributes once to each count, for the corner vertex and for its third neighbor respectively.
+
+Exactly $P$ edges lie within $S_2$. Each gives a five-cycle through $v$ and conversely. Thus $12-2P$ edges lead from $S_2$ to $S_3$. A pair with the same child gives a six-cycle through $v$, since a common parent of the two predecessors would give a four-cycle. There are at most $3-P$ such pairs. Subtracting the pair count bounds the loss even for three predecessors. This yields
+\[
+ s_3\ge9-P.
+\]
+An edge within $S_3$ gives a cycle of length three, five or seven by following shortest paths from $v$ in a breadth-first tree. Only a pentagon based at a first neighbor is possible. So at most $R$ edges are internal, and at least $15-P-2R$ edges lead from $S_3$ to $S_4$.
+
+Two edges to the same child now give a cycle of length six or eight. A six-cycle is based at a first neighbor, with at most $3-R$ choices. An eight-cycle has a chord as above. Since the child is at distance four, $v$ must be the middle of one four-edge arc between the chord endpoints. Any other position would have a shortcut. Each pentagon at $v$ permits just one opposite edge for this chord and one face beyond it. Thus there are at most $P$ such pairs. We conclude
+\[
+ s_4\ge12-2P-R,\qquad |B_4(v)|\ge31-3P-R .
+\]
+
+\pagehead{5\quad Summing over roots}
+\subhead{Deficit from a layer of eight}
+Take $n\ge170$, $e\ge13$. The far endpoint ball for each of $s_5,s_6$ contains at least 36 vertices. Both layers have size at least seven. If $P=0$, then $|B_4(v)|\ge31-R$ and $s_6\ge8$. A loss at $s_5$ requires $R\ge2$. If $P=1$, then $|B_4(v)|\ge25$, so again $s_6\ge8$. If $P\ge2$, charge both possible losses to $P$. The sum of the positive deficits of $s_5,s_6$ below eight is therefore at most $P+R/2$.
+
+Use $T(v)=ne-\sum_{i=0}^{e-1}(e-i)s_i$, initially charging eight vertices at each index in the sum. The corrections are bounded as follows.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Indices & Upper bounds on $8-s_i$ & Weighted cost at most\\
+\midrule
+$0,1,2,3,4$ & $7,5,2,-1+P,-4+2P+R$ & $9e+10+(3P+R)e-11P-4R$\\
+$5,6$ & combined positive part & $(P+R/2)(e-5)$\\
+$7,\ldots,e-7$ & $0$ & $0$\\
+$e-1,\ldots,e-6$ & $5,3,2,2,1,1$ & $36$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write $d_v=4P+3R/2$ and $a_v=16P+13R/2$. We obtain
+\[
+ T(v)\le -4e^2+(n+5+d_v)e+46-a_v
+ \le \frac{(n+5+d_v)^2}{16}+46-a_v .
+\]
+For $e\le12$ the ten vertices within two steps give $T(v)\le12n-100\le(n+5)^2/16+46$, so the last inequality for $T(v)$ still holds because $a_v\le5d_v$. Now $d_v\le33/2$, $\sum_v d_v=330$ and $\sum_v a_v=1350$. Use $d_v^2\le33d_v/2$.
+
+\boxtext{\textbf{A bound away from narrow tubes.} If there is no balanced dual cycle of length at most seven, then for $n\ge170$
+\[
+ 2W=\sum_v T(v)\le \frac{n(n+5)^2+330(2n+53/2)}{16}+46n-1350.
+\]}
+
+This is strictly smaller than $(n^3+1175n-20100)/15$. Multiplying the difference by $240$ gives
+\[
+ n^3-150n^2-2515n-128775.
+\]
+At $n=170$ this is $21675$, and it increases thereafter. The local pentagon count is useful here because a uniform worst-case bound for the first layers would pay repeatedly for the same pentagons.
+
+It remains to handle fullerenes with a balanced cycle of length at most seven. We next move such a cycle to a standard rim, then give a finite comparison valid at unbounded lengths.
+
+\pagehead{6\quad Moving a shortest balanced cycle}
+Take a shortest balanced cycle, of length $3\le m\le7$, and work initially into its larger disc, with at least $n/2\ge85$ triangles. A rim site has two rim neighbors. Denote its number of additional neighbors on the working side, including any chord neighbors, by $e_i$. As in Section 2,
+\[
+ 6=6+\sum_{i=1}^m(e_i-2).
+\]
+All rim vertices have degree six, so the other side has counts $4-e_i$. Neither side can have a zero. The resulting ear would shorten the cycle through a hexagonal vertex without changing balance. At length three such an ear would complete the disc with no interior vertices. Thus all counts are $1,2,3$ and there are equally many ones and threes.
+
+\subhead{A local move}
+At a one, the extra neighbor is either on the rim or interior. In fact there is no chord. A chord cuts the rim into two shorter polygons. Each must have at most five interior pentagons by minimality, since all rim sites have degree six. One polygon has length at most four, hence no interior sites by Section 2. The other would contain all six pentagons, a contradiction.
+
+We will use the move while the current disc has more than 31 triangles.
+
+Replace the site by its interior neighbor, removing the two triangles at the site. The residual disc still has more than 29 triangles and hence cannot have lost an interior pentagon. Thus the replacement has degree six. The cycle stays balanced and shortest. Its local change of counts is
+\[
+ (\ldots,a,1,b,\ldots)\ \longrightarrow\ (\ldots,a-1,3,b-1,\ldots).
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.88cm,font=\small,>=stealth,line cap=round,line join=round]
+\foreach \d/\c/\b in {0/ochre/sand,7/accent/ice}{
+ \begin{scope}[xshift=\d cm]
+ \fill[\b] (0,0)--(2.15,1.32)--(4.3,0)--(2.15,-1.32)--cycle;
+ \draw[wire] (0,0)--(2.15,1.32)--(4.3,0)--(2.15,-1.32)--cycle (2.15,-1.32)--(2.15,1.32);
+ \ifnum\d=0
+ \draw[\c,line width=1.7pt] (-.58,.15)--(0,0)--(2.15,-1.32)--(4.3,0)--(4.88,.15);
+ \node[\c,left] at (0,-.36){$a$};\node[\c,right] at (4.3,-.36){$b$};
+ \node[below,\c] at (2.15,-1.32){$1$};
+ \else
+ \draw[\c,line width=1.7pt] (-.58,.15)--(0,0)--(2.15,1.32)--(4.3,0)--(4.88,.15);
+ \node[\c,left] at (.25,-.36){$a-1$};\node[\c,right] at (4.05,-.36){$b-1$};
+ \node[above,\c] at (2.15,1.32){$3$};
+ \fi
+ \foreach \x/\y in {0/0,2.15/1.32,4.3/0,2.15/-1.32}{\fill[ink] (\x,\y) circle[radius=2pt];}
+ \end{scope}
+}
+\draw[->,ink,line width=1.35pt] (5.21,0)--(6.09,0);
+\end{tikzpicture}
+\end{center}
+
+\capline{The two highlighted triangles move from the working side to the other side. The new rim has the same length.}
+
+\subhead{The turns alternate}
+Ignoring twos, two successive ones are impossible. If they occur, choose one such gap and apply the move at its first endpoint. An empty gap creates a zero, impossible by minimality. Otherwise the first two becomes a one and the gap shortens. At most $m$ moves are needed for a contradiction, well within the available size. This is an argument by contradiction from the initial rim. Thus the non-twos alternate or the entries are all twos.
+
+\pagehead{7\quad A standard rim}
+\subhead{Straightening the word of steps}
+Suppose the rim has both ones and threes. Label its successive edges by letters $U,V$ so that at an intervening vertex $UV$ gives a one, $VU$ gives a three, and equal letters give a two. Alternation makes this possible cyclically. Reversing order and exchanging letters preserves these rules, so take $p=\#V\le q=\#U$. The move of Section 6 exchanges $UV$ for $VU$ and implements precisely the indicated changes at neighboring sites.
+
+Any chosen word with these multiplicities can be reached up to rotation within $q(2p-1)$ moves. Cut the cyclic word, sort it to $V^p U^q$, rotate to $U^q V^p$, then move the $V$ letters into their prescribed positions from left to right. The first pass uses at most $pq$ exchanges. Rotate the target to end in $V$. Its last $V$ need never move, hence the second pass needs at most $(p-1)q$ exchanges. The total is at most 20 since $p+q\le7$. The working size remains at least $85-40=45$.
+
+\subhead{Lattice coordinates}
+Write $g=\gcd(p,q)$, $P=p/g$, $Q=q/g$ and $t=P+Q$. Use the triangular lattice $\Z^2/\langle(q,-p)\rangle$ with coordinate vectors $e_1,e_2$ and $\tau=e_1+e_2$. A site $z=(u,v)$ has level $i=Pu+Qv$. There are $g$ sites per level. For $p>0$, the standard rim visits levels $0,\ldots,t-1$. At level $i<Q$ take $U=e_1$, otherwise take $V=-e_2$. The level advances by $P\bmod t$. After $t$ steps the total displacement is $(Q,-P)$, so this is a simple cycle of length $m$.
+
+Use the triangular lattice whose edges have differences $\pm e_1,\pm e_2,\pm\tau$. A strip consists of the triangles
+\[
+ A_z=(z,z+e_1,z+\tau),\qquad B_z=(z,z+e_2,z+\tau)
+\]
+at consecutive levels. For levels $0,\ldots,L-1$ with $L\ge t$, the standard rim and its inverted translate at levels $L,\ldots,L+t-1$ are the boundaries. At the low rim the strip supplies degree $3+\mathbf1_{i\ge P}+\mathbf1_{i\ge Q}$. Thus the remaining counts for a balanced rim facing the lower levels agree with the letter rule.
+
+At all $g$ sites of level $t-1$ the counts are one. Move at each site $z$, introducing $z-\tau$. They are nonadjacent along the rim. The $2g$ triangles give exactly the layer at level $-1$. Relabeling the levels restores the standard rim. Within $t$ such layers, at cost $2gt=2m\le14$, the rims are disjoint. All moves are justified by the size margin of Section 6. The graph has now been cut into a genuine strip and two discs.
+
+\pagehead{8\quad Peeling the caps}
+We work into both caps. At each step a capacity is the maximum number of extra neighbors allowed up to degree six. A rim site can attain this maximum, or use one less and have degree five.
+
+\subhead{A restriction on chords}
+Throughout the procedure, each cap contains six pentagons, counting those on its rim. We strip away only rim sites known to have degree six. Thus a rim with all its sites of degree six is again a shortest balanced cycle. By Section 6 such a rim has no chord. Thus a chord needs at least one degree-five site on the rim. In that case the remaining disc contains at most five interior pentagons, and the small disc lemma applies.
+
+\subhead{Rims with two letters}
+Start with the highest $g$ sites of the standard rim. At a highest site the capacity is one. The possibilities are an ear, a chord to a nonadjacent rim site, or a new interior neighbor giving the two triangles of the next layer. The new-neighbor case uses the full capacity, so the removed site has degree six.
+
+The exact recursion of Section 9 tests every chord branch up to the first ear and finds no completions. Completing all $g$ new-site moves extends the strip by one level and restores the same pattern. A finite cap must eventually give an ear. It was present before the partial layer began. Moves at other highest sites leave its fan unchanged. Rotate by multiples of $(Q,-P)$ to put this ear at the chosen first site, and stop before stripping that layer. For $m=3$ also check the terminal single triangle. It cannot supply the required degrees.
+
+\subhead{All twos}
+This case has $p=0$, $q=g=m$, $t=1$. The rim follows $e_1$ and has capacity two at all sites. Begin on the balanced cycle of Section 6 without an initial strip. If any site uses just one extra neighbor, mark it as first by rotation, and stop. Otherwise the rim has no chord by the argument above.
+
+Write $y_i$ for the interior third vertex on rim edge $v_i v_{i+1}$. At $v_i$, $y_{i-1},y_i$ are distinct and adjacent. If $y_i=y_{i+j}$ for $2\le j\le\lfloor m/2\rfloor$, the arc $v_{i+1},\ldots,v_{i+j}$ together with that common site bounds a cycle of length $j+1\le4$. The arc side contains $y_{i+1}$ strictly inside, since consecutive $y$ sites are distinct. It has more than two triangles. The other side contains the opposite disc of the original balanced rim, also larger than two. Such a cycle would be balanced by Section 2, contradicting minimality since $j+1<m$.
+
+Thus the $y_i$ form a simple ring. Removing the $2m$ triangles between the rings restores capacities two and adds one strip layer. Repeat until a marked site exists on each end.
+
+\pagehead{9\quad Enumerating the marked discs}
+The resulting list uses a marked site to remove rotational redundancy. It need not remove every repeated disc. A complete list with possible repetitions suffices.
+
+\subhead{State and recursion}
+A state records the current cyclic rim of a disc. A free entry records the degree $d$ already accounted for, including the rim edges. Its next extra count may be $6-d$ or $5-d$, provided nonnegative. Exact entries prescribe a single nonnegative count. The capacity is the maximum allowed number. Discard an impossible entry or negative charge, where charge is six plus the sum of capacities minus twice the current length. Indeed the number of interior pentagons equals six plus the sum of actual counts minus twice the length.
+
+Use a site $v$ of capacity zero or one. A disc of length three can consist of a single triangle exactly when all three counts allow zero. Otherwise exhaust the following options.
+
+\textbf{Zero extra neighbors.} For length at least four, remove an ear and the site, reducing the capacities of both adjacent sites by one for the new rim edge.
+
+\textbf{One new neighbor.} If this is an interior site, replace $v$ by that site with free degree three. Remove the two incident triangles, reducing both adjacent capacities by one.
+
+\textbf{One chord.} If the neighbor $z$ is already on the rim, split at the chord $vz$. Prescribe exact zero at $v$ in each child. For every allowed count $k_z\ge1$, distribute $k_z-1$ between the two new copies of $z$ in all possible ways as exact counts. Rejoin each pair of child fillings.
+
+These exhaust the fan of triangles at $v$. The code counts recursively before generating the fillings. It checks availability of a suitable site, rejects active recursion cycles and has no depth or area cutoff. All calls for the indicated roots terminate. Every marked disc is also constructed, and its vertex links, edge counts and degrees are tested.
+
+\subhead{The starting states}
+For $p>0$ the state has the strip degrees on page 7. Test chord splits at each of the $g$ highest sites in order, proceeding by the new-neighbor rule between checks. All these split counts are zero. Then restart at the first site, use an ear, and generate the completions. For $p=0$ mark exact count one on the first site and free degree four on the others.
+
+No marked filling exists at $m=3$ or $4$. At $m=5$ only the straight rim works, with one marked cap, the five triangles about an interior degree-five vertex. The complete counts appear on page 13. Each marked cap has at most 29 triangles. Thus at $n\ge170$ the final strip is long enough for its rims to be disjoint, with $L\ge2t+1$ since $2gL\ge n-58$.
+
+\pagehead{10\quad Distances along the strip}
+The remaining graph is a capped honeycomb cylinder. The atoms are its dual triangles, joined across common sides. There are $2g$ strip atoms at each level $0,\ldots,L-1$, with the neighbors of $A_z$ in the infinite cylinder given by $B_z,B_{z+e_1},B_{z-e_2}$. Bonds to the caps involve only the outer $t$ levels on either side.
+
+\subhead{Distance estimates}
+Measure the level of each atom at its site $z$. For displacement $(u,v)$, two atoms of like color have planar distance twice
+\[
+ \ell(u,v)=\max(|u|,|v|,|u-v|).
+\]
+Indeed two steps permit exactly $0,\pm e_1,\pm e_2,\pm\tau$. With like signs first make as many common steps as possible. For unlike signs use coordinate steps. Each of the three absolute values is a lower bound for the number of moves. On the cylinder minimize over lifts differing by $(q,-p)$.
+
+For a level difference $j=Pu+Qv$, we have
+\[
+ 2|j|/t-1\le d_\infty\le 2|j|/t+m+1. \tag{1}
+\]
+Each two bonds change level by at most $t$, and so does a single bond. For the upper bound take a lift with $|u-v|\le m/2$. Both coordinates lie within $m/2$ of $j/t$, their weighted average. Changing color at the same site costs one.
+
+\subhead{An exact increment}
+Let $K=(m-1)Q+t$. If the target is at least $K$ levels higher than the observer, translating the target by $\tau$ increases distance in the infinite cylinder by exactly two.
+
+For like colors it suffices that $j\ge(m-1)Q$. Let $\delta=u-v$. For each lift
+\[
+ u=(j+Q\delta)/t,\qquad v=(j-P\delta)/t .
+\]
+Take the least nonnegative and greatest nonpositive representatives of $\delta$ modulo $m$, allowing them to coincide at zero. Both have absolute value at most $m-1$ and both coordinates are nonnegative. For $\delta\ge0$ the first representative minimizes $\ell$ since its value is $u$, which cannot decrease for larger $\delta$. For $\delta\le0$ use $v$ in the same way. Each candidate increases by exactly one under translation, proving the claim. For opposite colors take the minimum via the three possible final neighbors, losing at most $t$ levels.
+
+The same conclusion holds for translating the lower observer by $-\tau$. These estimates also cover $p=0$.
+
+\pagehead{11\quad Why finitely many lengths suffice}
+Put $E=(\lfloor(m+3)/4\rfloor+2)t$. For atoms in the strip at least $E$ levels from either end, distances agree with those on the infinite cylinder. Indeed paths entering the outermost $t$ levels on just one side have length at least $2|\Delta i|/t+4(E-t)/t-2$ by (1) up to the first and from the last visit. Paths visiting both sides have a traversal of length at least $2(L-2t+1)/t-1$. Both exceed the upper bound in (1), since $|\Delta i|\le L-1-2E$. This excludes such shortest paths in either graph.
+
+Fix a residue $0\le r<t$ and write $L=2E+r+jt$. Place $E+r$ levels with the left cap and $E$ with the right cap to form fixed end blocks. The remaining $j$ bands have $t$ levels and $b=2m$ vertices each. Grow the graph by translating the right block by $\tau$ and inserting a whole band. Index the bands from zero at the left.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=stealth]
+\fill[ice,rounded corners=6pt] (0,0) rectangle (2.4,1.09);
+\fill[sand,rounded corners=6pt] (10.7,0) rectangle (13.1,1.09);
+\fill[accent!26] (2.4,0) rectangle (3.73,1.09);
+\fill[ochre!26] (9.37,0) rectangle (10.7,1.09);
+\foreach \x in {3.73,5.06,8.04}{\fill[wire!12] (\x,0) rectangle +(1.33,1.09);}
+\foreach \x in {2.4,3.73,5.06,6.39,8.04,9.37,10.7}{\draw[white,line width=1.5pt] (\x,0)--(\x,1.09);}
+\node[deep] at (1.2,.55){left end};
+\node[ochre] at (11.9,.55){right end};
+\foreach \x/\s in {3.06/0,4.395/1,5.725/2,7.215/\cdots,8.705/j-2,10.035/j-1}{\node[ink] at (\x,.55){$\s$};}
+\draw[<->,ink] (2.43,1.34)--node[above]{$j$ bands of $t$ levels} (10.67,1.34);
+\draw[<->,wire] (3.70,-.19)--node[below,ink]{$(j-2)t+1$ level gap} (9.40,-.19);
+\end{tikzpicture}
+\end{center}
+
+\capline{The first and last whole bands serve as gates. All distances between vertices of the bands are the infinite-cylinder distances.}
+
+Each end block touches the rest of the graph only through its nearest band. For distances from the left block to a band, minimize over the first visited vertex of band zero. The initial path up to this visit is independent of $j$, and from that vertex the infinite distance applies. For two vertices of the same end block, paths confined to the block or paths via first and last gate vertices likewise give a fixed minimum. Between opposite end blocks, use the first left gate visit and last right gate visit. The middle distance is again exact. This reasoning requires $j\ge2$.
+
+Let $H=2+\lceil(K-1)/t\rceil$. The gap from band zero through band $j-1$ is at least $(j-2)t+1\ge K$ for $j\ge H$. Increasing $j$ then raises every opposite-block distance by two. Likewise the sum from the left block to band $i$ is affine in $i$ for $i\ge H-1$, and the right-hand analogue works in reverse order. The sums over all bands are therefore polynomials of degree at most two for $j\ge H$.
+
+For two bands $s$ places apart the sum $U_s$ is affine in $s$ from $s=H-1$ on, with increment $2b^2$. The total within bands is linear. Between bands it is $\sum_{s=1}^{j-1}(j-s)U_s$, whose second forward difference is $U_{j+1}$. Hence $W$ has constant third forward difference $2b^2$ for $j\ge H$. No extrapolation from sampled values is needed.
+
+\pagehead{12\quad The integer comparison}
+\subhead{Covering all attachments}
+Choose $\alpha,\beta$ with $\alpha P+\beta Q=1$. Along with level $i$ use the transverse coordinate $a=\beta u-\alpha v\bmod g$ for site $(u,v)$. Translation by $\tau$ adds $(t,\beta-\alpha)$ and the rim rotation $(Q,-P)$ adds $(0,1)$. Give the left disc the standard labeling. Use the standard labeling for the right disc after inversion
+\[
+ (i,a)\longmapsto (L+t-1-i,w-a).
+\]
+Here $w$ runs through all $g$ twists. These cover all choices of the marked site. For each marked site the rest of the rim is labeled in its prescribed order and the enumeration has allowed all fillings with those labels. When $j$ increases by one, advance the twist by $\beta-\alpha$ to carry the right end by $\tau$.
+
+\subhead{Test at the start of each sequence}
+For every ordered pair of marked caps, residue $r$ and twist at $j=0$, set
+\[
+ n=2g(2E+r+jt)+n_{\rm left}+n_{\rm right},\quad
+ D_j=n^3+1175n-20100-30W .
+\]
+Let $s$ be the first $j$ with $n\ge170$ (use $50$ for $m=5$), and $h=\max(s,H)$. The start $s$ may be negative. Write $\Delta$ for forward difference. Section 11 gives, for every $j\ge h$,
+\[
+ \Delta^3 D_j=6(2m)^3-60(2m)^2=48m^2(m-5)\ge0.
+\]
+The verifier checks $D_j$ directly from $s$ through $h+5$, and checks $\Delta D_h,\Delta^2D_h\ge0$ as well as three instances of the third difference. Induction proves the bound for all later lengths. The tests at $m=5$ give equality. All others give strict inequality.
+
+\boxtext{\textbf{Check result.} The program examined all 16 rim types. Nine allow marked caps. Their 6,245 sequences used 71,223 finite graph evaluations. The other seven rim types admit no marked cap.}
+
+For a graph evaluation, form the triangles of the two discs and strip. Match pairs of equal undirected triangle edges to recover the cubic graph and sum shortest path lengths over unordered pairs by breadth-first search. Each test uses fewer than 512 atoms. The formula, sums and differences use signed 64-bit integers. No floating-point distance or comparison is used.
+
+\pagehead{13\quad Verification tables and sources}
+For each nonempty rim type the table gives the count of marked discs, the interval of their sizes in atoms, and the number of sequences. The last three columns are the separate minima at the start $h$ of the polynomial range.
+\begin{center}\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$(p,q)$&Discs&Sizes&Sequences&$D_h$&$\Delta D_h$&$\Delta^2D_h$\\
+\midrule
+$(0,5)$ &1&5&5&0&0&0\\
+$(0,6)$ &6&6--16&216&1,036,668&224,556&29,376\\
+$(1,5)$ &1&6&6&772,428&179,316&25,776\\
+$(2,4)$ &1&4&6&432,516&122,196&21,312\\
+$(3,3)$ &1&4&6&329,760&103,428&19,728\\
+$(0,7)$ &28&9--29&5,488&3,605,868&713,508&86,016\\
+$(1,6)$ &7&7--17&343&3,034,242&625,476&79,632\\
+$(2,5)$ &4&5--13&112&2,601,594&559,548&74,928\\
+$(3,4)$ &3&5--11&63&1,979,310&467,364&68,544\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subhead{The small orders}
+The following values are from the published enumeration by Dobrynin and Vesnin, Table 3, column for the maximum Wiener index. We use that enumeration as an input for $50\le n\le160$. Subsequent rows permit comparison with the overlap of the two arguments. Direct substitution gives the right-hand side of the theorem in each case.
+\begin{center}
+\begin{tabular}{@{}rr@{\qquad\qquad}rr@{\qquad\qquad}rr@{}}
+\toprule
+$n$&$W_{\max}$&$n$&$W_{\max}$&$n$&$W_{\max}$\\
+\midrule
+50&5,455&110&48,005&170&169,755\\
+60&8,880&120&61,630&180&200,780\\
+70&13,505&130&77,655&190&235,405\\
+80&19,530&140&96,280&200&273,830\\
+90&27,155&150&117,705&210&316,255\\
+100&36,580&160&142,130&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+Sections 2--12 prove the upper bound for every remaining eligible order. The straight cylinder at width five gives a fullerene at every multiple of ten from 50 onward. Each cap is a fan of five triangles. In the dual, capping gives a simple triangulated sphere with twelve degree-five sites and all other sites of degree six. Its dual is 3-connected and cubic. Thus equality is attained.
+
+\subhead{Reference and reproduction}
+A.\,A.~Dobrynin and A.\,Yu.~Vesnin, \href{https://arxiv.org/abs/1905.01699}{On the Wiener complexity and the Wiener index of fullerene graphs}, \emph{Mathematics} \textbf{7} (2019), 1071, \href{https://doi.org/10.3390/math7111071}{doi:10.3390/math7111071}. See Table 3 and the type $\mathrm{a}$ family. The \href{\topic}{project question} concerns only multiples of ten.
+
+The \href{\home}{accompanying files} include source code and transcripts. Run \texttt{bash run.sh} with Python 3.10 or later and a C++17 compiler to repeat the finite check. Keep assertions enabled. The geometric and counting arguments require mathematical review.
+
+\pagehead{14\quad How to check the computation}
+\subhead{A second construction of the discs}
+The first verifier removes a boundary site and follows all possible completions. As a cross-check, \texttt{inside.py} constructs discs using the argument of Section 2. A marked disc has at most five interior pentagons, since at least one pentagon is on the rim. Its boundary is labeled.
+
+A chord gives two smaller polygons. With no chord, construct the interior graph first. Its outer walk decomposes into simple polygon boundaries and doubled bridges, with further walks inserted at their vertices. Fill each polygon from the catalog at smaller perimeter. The walk has length at most $m-1$. A single site gives the case of length zero. To complete the annulus, traverse its triangles in order. Each step advances either one rim edge or one step of the walk. Check the degrees and identify equal labeled fillings by numbering interior sites in a traversal from a fixed boundary edge.
+
+The second catalog contains $1,2,6,41,630$ discs for rim lengths $3,4,5,6,7$ respectively, before filtering for the various strip degrees and marks. Both constructions give identical sets of marked caps. They also agree on the absence of a chord at each tested position of a partial layer.
+
+\subhead{Independent distances}
+The second distance program, \texttt{balls.py}, works directly with bonds in the cubic graph. It expands a ball at every vertex using sets of bits. Each distance contributes one for every radius at which the other vertex is still missing. The table of counts indexed by $(p,q,n,W)$ has 4,447 nonempty entries. It agrees exactly with the triangle construction and ordinary breadth-first searches, including multiplicities.
+
+\subhead{Rechecking the published small orders}
+We also used \href{https://caagt.ugent.be/buckygen/}{\texttt{buckygen} 1.1} to generate the fullerenes at each of the twelve orders from 50 through 160 divisible by ten. The counts agree with the generator manual and total 53,939,332 graphs. In each case the maximum in Section 13 occurs once in the stream. This separate check uses \texttt{small.sh} and \texttt{small.cpp}. It depends on the completeness of the generator.
+
+{\small G.~Brinkmann, J.~Goedgebeur and B.\,D.~McKay, \href{https://doi.org/10.1021/ci3003107}{The generation of fullerenes}, \emph{J.\ Chem.\ Inf.\ Model.} \textbf{52} (2012), 2910--2918.\par}
+
+\boxtext{\textbf{Scope of formal checking.} The \href{\home}{source bundle} includes \texttt{Bounds.lean}. Lean checks the scalar inequalities of Sections 4--5 given the layer hypotheses, and the finite difference induction given the distance increment for the sum. The graph theory and the completeness of the enumeration remain arguments for review.}
+\end{document}

@@ -1,0 +1,8 @@
+'Wiener.first_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wiener.deficits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wiener.layer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wiener.vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wiener.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wiener.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wiener.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wiener.extend' depends on axioms: [propext, Classical.choice, Quot.sound]

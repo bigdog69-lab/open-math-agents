@@ -1,0 +1,12 @@
+order 50 count 271 maximum 5455 maximizers 1
+order 60 count 1812 maximum 8880 maximizers 1
+order 70 count 8149 maximum 13505 maximizers 1
+order 80 count 31924 maximum 19530 maximizers 1
+order 90 count 99918 maximum 27155 maximizers 1
+order 100 count 285914 maximum 36580 maximizers 1
+order 110 count 713319 maximum 48005 maximizers 1
+order 120 count 1674171 maximum 61630 maximizers 1
+order 130 count 3580637 maximum 77655 maximizers 1
+order 140 count 7341204 maximum 96280 maximizers 1
+order 150 count 14059174 maximum 117705 maximizers 1
+order 160 count 26142839 maximum 142130 maximizers 1
