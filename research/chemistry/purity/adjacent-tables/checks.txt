@@ -1,3 +1,7 @@
+PASS 17 18 square 324
+PASS 18 19 square 361
+PASS 19 20 square 400
+PASS 20 21 square 441
 PASS 21 22 square 484
 PASS 22 23 square 529
 PASS 23 24 square 576

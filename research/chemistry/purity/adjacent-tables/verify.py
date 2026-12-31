@@ -43,6 +43,6 @@ def check(k, data):
     print('PASS',k,a,'square',(k+1)**2)
 if __name__=='__main__':
     if not __debug__:raise RuntimeError('Assertions required')
-    for k in range(21,30):
+    for k in range(17,30):
         p = Path(__file__).resolve().parent/(f'p{k}-{k+1}.json' if k<29 else 's29-30-1000.json')
         check(k,json.loads(p.read_text()))
