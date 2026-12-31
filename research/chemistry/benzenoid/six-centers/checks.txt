@@ -1,0 +1,25 @@
+size 1 rooted 2 free 1 closed 1
+size 2 rooted 5 free 1 closed 1
+size 3 rooted 14 free 1 closed 1
+size 4 rooted 42 free 3 closed 3
+size 5 rooted 132 free 4 closed 3
+size 6 rooted 407 free 12 closed 9
+PASS 1 0 terms 92 frequencies 13 negative 1 paths 3 single 3 paired 3
+PASS 2 0 terms 554 frequencies 69 negative 2 paths 4 single 1 paired 7
+PASS 3 0 terms 3364 frequencies 343 negative 11 paths 31 single 26 paired 39
+PASS 4 0 terms 20716 frequencies 1531 negative 52 paths 75 single 51 paired 106
+PASS 4 1 terms 20534 frequencies 1330 negative 49 paths 129 single 202 paired 108
+PASS 4 2 terms 12697 frequencies 1265 negative 40 paths 94 single 51 paired 141
+PASS 5 0 terms 127756 frequencies 6225 negative 267 paths 543 single 443 paired 777
+PASS 5 1 terms 78068 frequencies 4481 negative 190 paths 464 single 505 paired 548
+PASS 5 2 terms 77192 frequencies 5312 negative 200 paths 441 single 285 paired 709
+PASS 6 0 terms 789160 frequencies 23668 negative 1130 paths 2468 single 2338 paired 3356
+PASS 6 1 terms 475115 frequencies 16919 negative 884 paths 2119 single 2564 paired 2401
+PASS 6 2 terms 292674 frequencies 14535 negative 721 paths 1632 single 1305 paired 2403
+PASS 6 3 terms 470534 frequencies 21510 negative 928 paths 1984 single 1349 paired 3237
+PASS 6 4 terms 295888 frequencies 12027 negative 664 paths 1644 single 2070 paired 1678
+PASS 6 5 terms 298980 frequencies 14681 negative 714 paths 1613 single 1285 paired 2386
+PASS 6 6 terms 473798 frequencies 19913 negative 982 paths 2182 single 1674 paired 3306
+PASS 6 7 terms 287937 frequencies 17530 negative 684 paths 1647 single 1034 paired 2751
+PASS 6 8 terms 68432 frequencies 5706 negative 270 paths 702 single 156 paired 1280
+Checked 18 geometries and matrices, 3793491 determinant terms, 7789 negative coefficients.

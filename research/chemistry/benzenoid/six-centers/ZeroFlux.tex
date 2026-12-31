@@ -1,0 +1,1344 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,microtype,tikz,fancyhdr}
+\usepackage[hmargin=.95in,top=.94in,bottom=.93in,headheight=16pt]{geometry}
+\definecolor{ink}{HTML}{132E43}
+\definecolor{deep}{HTML}{005952}
+\definecolor{accent}{HTML}{00776C}
+\definecolor{ice}{HTML}{DDF3EF}
+\definecolor{sand}{HTML}{FFF2DC}
+\definecolor{ochre}{HTML}{AD6311}
+\definecolor{wire}{HTML}{6C899D}
+\definecolor{link}{HTML}{085B98}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={Zero magnetic flux for benzenoids with at most six full vertices per component},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{ink}Zero flux in benzenoids}
+\rhead{\small\sffamily\color{deep}Components of up to six full vertices}
+\lfoot{\small\color{ink}Mathematical chemistry \ \textbar\ December 2026}
+\rfoot{\small\color{ink}\thepage}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\resettext}{\fontsize{11.5pt}{14.2pt}\selectfont\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}}
+\newcommand{\smalltext}{\fontsize{10.9pt}{13pt}\selectfont\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\pagehead}[1]{\clearpage\resettext{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\subhead}[1]{\par\medskip{\large\sffamily\bfseries\color{deep}#1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\zm}{\mathbf 0}
+\newcommand{\ph}{\varphi}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\URL}{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/benzenoid/six-centers}
+\newcommand{\step}[2]{\textbf{\color{deep}#1}\enspace #2}
+\begin{document}
+\thispagestyle{first}\resettext
+{\small\sffamily\bfseries\color{deep}MATHEMATICAL CHEMISTRY \hfill COMPUTER-ASSISTED PROOF}
+\par\vspace{7pt}
+{\fontsize{24}{27.5}\selectfont\sffamily\bfseries\color{ink}Zero magnetic flux in benzenoids\par}
+{\Large\color{deep}Up to six full vertices per component\par}
+\vspace{2pt}
+{\small @bigdog69-lab with OpenAI Codex (GPT-6) \hfill December 2026}
+\par{\color{wire}\hrule}
+\medskip
+In a finite, connected patch of hexagons without holes, call a vertex \emph{full} if all three incident hexagons belong to the patch. Join full vertices when they are neighbors in the honeycomb graph. Components below always refer to this graph of full vertices.
+\boxtext{\textbf{Theorem.} Suppose every component has at most six vertices. Give the bonds arbitrary phases $\theta_{vu}=-\theta_{uv}$, and let $A_\theta$ have entry $e^{i\theta_{uv}}$ on bonds and zero elsewhere. Then
+\[
+   \tr |A_\theta|\ \le\ \tr |A_{\zm}|.
+\]
+Hence zero flux minimizes the H\"uckel energy in the convention of the project. There is no bound on the number of components or the number of hexagons.}
+\begin{center}
+\begin{tikzpicture}[scale=1.12]
+\fill[ice] (0.0000,0.5774) -- (0.0000,1.1547) -- (0.5000,1.4434) -- (1.0000,1.1547) -- (1.0000,0.5774) -- (0.5000,0.2887) -- cycle;
+\fill[ice] (0.5000,1.4434) -- (0.5000,2.0207) -- (1.0000,2.3094) -- (1.5000,2.0207) -- (1.5000,1.4434) -- (1.0000,1.1547) -- cycle;
+\fill[ice] (0.5000,-0.2887) -- (0.5000,0.2887) -- (1.0000,0.5774) -- (1.5000,0.2887) -- (1.5000,-0.2887) -- (1.0000,-0.5774) -- cycle;
+\fill[ice] (1.0000,0.5774) -- (1.0000,1.1547) -- (1.5000,1.4434) -- (2.0000,1.1547) -- (2.0000,0.5774) -- (1.5000,0.2887) -- cycle;
+\fill[ice] (1.5000,1.4434) -- (1.5000,2.0207) -- (2.0000,2.3094) -- (2.5000,2.0207) -- (2.5000,1.4434) -- (2.0000,1.1547) -- cycle;
+\fill[ice] (1.5000,-0.2887) -- (1.5000,0.2887) -- (2.0000,0.5774) -- (2.5000,0.2887) -- (2.5000,-0.2887) -- (2.0000,-0.5774) -- cycle;
+\fill[ice] (2.0000,0.5774) -- (2.0000,1.1547) -- (2.5000,1.4434) -- (3.0000,1.1547) -- (3.0000,0.5774) -- (2.5000,0.2887) -- cycle;
+\fill[sand] (3.0000,0.5774) -- (3.0000,1.1547) -- (3.5000,1.4434) -- (4.0000,1.1547) -- (4.0000,0.5774) -- (3.5000,0.2887) -- cycle;
+\fill[sand] (4.0000,0.5774) -- (4.0000,1.1547) -- (4.5000,1.4434) -- (5.0000,1.1547) -- (5.0000,0.5774) -- (4.5000,0.2887) -- cycle;
+\fill[sand] (5.0000,0.5774) -- (5.0000,1.1547) -- (5.5000,1.4434) -- (6.0000,1.1547) -- (6.0000,0.5774) -- (5.5000,0.2887) -- cycle;
+\fill[sand] (6.0000,0.5774) -- (6.0000,1.1547) -- (6.5000,1.4434) -- (7.0000,1.1547) -- (7.0000,0.5774) -- (6.5000,0.2887) -- cycle;
+\fill[ice] (7.0000,0.5774) -- (7.0000,1.1547) -- (7.5000,1.4434) -- (8.0000,1.1547) -- (8.0000,0.5774) -- (7.5000,0.2887) -- cycle;
+\fill[ice] (7.5000,1.4434) -- (7.5000,2.0207) -- (8.0000,2.3094) -- (8.5000,2.0207) -- (8.5000,1.4434) -- (8.0000,1.1547) -- cycle;
+\fill[ice] (8.0000,2.3094) -- (8.0000,2.8868) -- (8.5000,3.1754) -- (9.0000,2.8868) -- (9.0000,2.3094) -- (8.5000,2.0207) -- cycle;
+\fill[ice] (8.0000,0.5774) -- (8.0000,1.1547) -- (8.5000,1.4434) -- (9.0000,1.1547) -- (9.0000,0.5774) -- (8.5000,0.2887) -- cycle;
+\fill[ice] (8.5000,1.4434) -- (8.5000,2.0207) -- (9.0000,2.3094) -- (9.5000,2.0207) -- (9.5000,1.4434) -- (9.0000,1.1547) -- cycle;
+\fill[ice] (8.5000,-0.2887) -- (8.5000,0.2887) -- (9.0000,0.5774) -- (9.5000,0.2887) -- (9.5000,-0.2887) -- (9.0000,-0.5774) -- cycle;
+\fill[ice] (9.0000,0.5774) -- (9.0000,1.1547) -- (9.5000,1.4434) -- (10.0000,1.1547) -- (10.0000,0.5774) -- (9.5000,0.2887) -- cycle;
+\fill[ice] (9.5000,1.4434) -- (9.5000,2.0207) -- (10.0000,2.3094) -- (10.5000,2.0207) -- (10.5000,1.4434) -- (10.0000,1.1547) -- cycle;
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (0.0000,1.1547);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.0000,1.1547);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.5000,2.0207);
+\draw[accent, line width=.9pt] (0.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (1.0000,2.3094) -- (0.5000,2.0207);
+\draw[wire, line width=.45pt] (1.0000,2.3094) -- (1.5000,2.0207);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[accent, line width=.9pt] (1.0000,0.5774) -- (0.5000,0.2887);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (1.0000,1.1547);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (1.5000,0.2887);
+\draw[deep, line width=1.5pt] (1.5000,1.4434) -- (1.0000,1.1547);
+\draw[accent, line width=.9pt] (1.5000,1.4434) -- (1.5000,2.0207);
+\draw[deep, line width=1.5pt] (1.5000,1.4434) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.0000,2.3094) -- (1.5000,2.0207);
+\draw[wire, line width=.45pt] (2.0000,2.3094) -- (2.5000,2.0207);
+\draw[wire, line width=.45pt] (1.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[accent, line width=.9pt] (1.5000,-0.2887) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (1.5000,-0.2887) -- (2.0000,-0.5774);
+\draw[deep, line width=1.5pt] (2.0000,0.5774) -- (1.5000,0.2887);
+\draw[deep, line width=1.5pt] (2.0000,0.5774) -- (2.0000,1.1547);
+\draw[accent, line width=.9pt] (2.0000,0.5774) -- (2.5000,0.2887);
+\draw[accent, line width=.9pt] (2.5000,1.4434) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.5000,1.4434) -- (2.5000,2.0207);
+\draw[wire, line width=.45pt] (2.5000,1.4434) -- (3.0000,1.1547);
+\draw[wire, line width=.45pt] (2.5000,-0.2887) -- (2.0000,-0.5774);
+\draw[wire, line width=.45pt] (2.5000,-0.2887) -- (2.5000,0.2887);
+\draw[wire, line width=.45pt] (3.0000,0.5774) -- (2.5000,0.2887);
+\draw[ochre, line width=.9pt] (3.0000,0.5774) -- (3.0000,1.1547);
+\draw[wire, line width=.45pt] (3.0000,0.5774) -- (3.5000,0.2887);
+\draw[wire, line width=.45pt] (3.5000,1.4434) -- (3.0000,1.1547);
+\draw[wire, line width=.45pt] (3.5000,1.4434) -- (4.0000,1.1547);
+\draw[wire, line width=.45pt] (4.0000,0.5774) -- (3.5000,0.2887);
+\draw[ochre, line width=.9pt] (4.0000,0.5774) -- (4.0000,1.1547);
+\draw[wire, line width=.45pt] (4.0000,0.5774) -- (4.5000,0.2887);
+\draw[wire, line width=.45pt] (4.5000,1.4434) -- (4.0000,1.1547);
+\draw[wire, line width=.45pt] (4.5000,1.4434) -- (5.0000,1.1547);
+\draw[wire, line width=.45pt] (5.0000,0.5774) -- (4.5000,0.2887);
+\draw[ochre, line width=.9pt] (5.0000,0.5774) -- (5.0000,1.1547);
+\draw[wire, line width=.45pt] (5.0000,0.5774) -- (5.5000,0.2887);
+\draw[wire, line width=.45pt] (5.5000,1.4434) -- (5.0000,1.1547);
+\draw[wire, line width=.45pt] (5.5000,1.4434) -- (6.0000,1.1547);
+\draw[wire, line width=.45pt] (6.0000,0.5774) -- (5.5000,0.2887);
+\draw[ochre, line width=.9pt] (6.0000,0.5774) -- (6.0000,1.1547);
+\draw[wire, line width=.45pt] (6.0000,0.5774) -- (6.5000,0.2887);
+\draw[wire, line width=.45pt] (6.5000,1.4434) -- (6.0000,1.1547);
+\draw[wire, line width=.45pt] (6.5000,1.4434) -- (7.0000,1.1547);
+\draw[wire, line width=.45pt] (7.0000,0.5774) -- (6.5000,0.2887);
+\draw[ochre, line width=.9pt] (7.0000,0.5774) -- (7.0000,1.1547);
+\draw[wire, line width=.45pt] (7.0000,0.5774) -- (7.5000,0.2887);
+\draw[wire, line width=.45pt] (7.5000,1.4434) -- (7.0000,1.1547);
+\draw[wire, line width=.45pt] (7.5000,1.4434) -- (7.5000,2.0207);
+\draw[accent, line width=.9pt] (7.5000,1.4434) -- (8.0000,1.1547);
+\draw[wire, line width=.45pt] (8.0000,2.3094) -- (7.5000,2.0207);
+\draw[wire, line width=.45pt] (8.0000,2.3094) -- (8.0000,2.8868);
+\draw[accent, line width=.9pt] (8.0000,2.3094) -- (8.5000,2.0207);
+\draw[wire, line width=.45pt] (8.5000,3.1754) -- (8.0000,2.8868);
+\draw[wire, line width=.45pt] (8.5000,3.1754) -- (9.0000,2.8868);
+\draw[wire, line width=.45pt] (8.0000,0.5774) -- (7.5000,0.2887);
+\draw[accent, line width=.9pt] (8.0000,0.5774) -- (8.0000,1.1547);
+\draw[wire, line width=.45pt] (8.0000,0.5774) -- (8.5000,0.2887);
+\draw[deep, line width=1.5pt] (8.5000,1.4434) -- (8.0000,1.1547);
+\draw[deep, line width=1.5pt] (8.5000,1.4434) -- (8.5000,2.0207);
+\draw[deep, line width=1.5pt] (8.5000,1.4434) -- (9.0000,1.1547);
+\draw[accent, line width=.9pt] (9.0000,2.3094) -- (8.5000,2.0207);
+\draw[wire, line width=.45pt] (9.0000,2.3094) -- (9.0000,2.8868);
+\draw[wire, line width=.45pt] (9.0000,2.3094) -- (9.5000,2.0207);
+\draw[wire, line width=.45pt] (8.5000,-0.2887) -- (8.5000,0.2887);
+\draw[wire, line width=.45pt] (8.5000,-0.2887) -- (9.0000,-0.5774);
+\draw[accent, line width=.9pt] (9.0000,0.5774) -- (8.5000,0.2887);
+\draw[deep, line width=1.5pt] (9.0000,0.5774) -- (9.0000,1.1547);
+\draw[accent, line width=.9pt] (9.0000,0.5774) -- (9.5000,0.2887);
+\draw[deep, line width=1.5pt] (9.5000,1.4434) -- (9.0000,1.1547);
+\draw[accent, line width=.9pt] (9.5000,1.4434) -- (9.5000,2.0207);
+\draw[accent, line width=.9pt] (9.5000,1.4434) -- (10.0000,1.1547);
+\draw[wire, line width=.45pt] (10.0000,2.3094) -- (9.5000,2.0207);
+\draw[wire, line width=.45pt] (10.0000,2.3094) -- (10.5000,2.0207);
+\draw[wire, line width=.45pt] (9.5000,-0.2887) -- (9.0000,-0.5774);
+\draw[wire, line width=.45pt] (9.5000,-0.2887) -- (9.5000,0.2887);
+\draw[wire, line width=.45pt] (10.0000,0.5774) -- (9.5000,0.2887);
+\draw[wire, line width=.45pt] (10.0000,0.5774) -- (10.0000,1.1547);
+\draw[wire, line width=.45pt] (10.5000,1.4434) -- (10.0000,1.1547);
+\draw[wire, line width=.45pt] (10.5000,1.4434) -- (10.5000,2.0207);
+\draw[accent, fill=white, line width=.65pt] (0.5000,1.4434) circle (0.073);
+\draw[accent, fill=white, line width=.65pt] (0.5000,0.2887) circle (0.073);
+\draw[accent, fill=white, line width=.65pt] (1.5000,2.0207) circle (0.073);
+\draw[accent, fill=white, line width=.65pt] (1.5000,-0.2887) circle (0.073);
+\draw[accent, fill=white, line width=.65pt] (2.5000,1.4434) circle (0.073);
+\draw[accent, fill=white, line width=.65pt] (2.5000,0.2887) circle (0.073);
+\draw[accent, fill=white, line width=.65pt] (7.5000,1.4434) circle (0.073);
+\draw[accent, fill=white, line width=.65pt] (8.0000,2.3094) circle (0.073);
+\draw[accent, fill=white, line width=.65pt] (8.0000,0.5774) circle (0.073);
+\draw[accent, fill=white, line width=.65pt] (9.0000,2.3094) circle (0.073);
+\draw[accent, fill=white, line width=.65pt] (8.5000,0.2887) circle (0.073);
+\draw[accent, fill=white, line width=.65pt] (9.5000,2.0207) circle (0.073);
+\draw[accent, fill=white, line width=.65pt] (9.5000,0.2887) circle (0.073);
+\draw[accent, fill=white, line width=.65pt] (10.0000,1.1547) circle (0.073);
+\fill[deep] (1.0000,0.5774) circle (0.090);
+\fill[deep] (1.5000,1.4434) circle (0.090);
+\fill[deep] (1.0000,1.1547) circle (0.090);
+\fill[deep] (2.0000,0.5774) circle (0.090);
+\fill[deep] (1.5000,0.2887) circle (0.090);
+\fill[deep] (2.0000,1.1547) circle (0.090);
+\fill[deep] (8.5000,1.4434) circle (0.090);
+\fill[deep] (8.0000,1.1547) circle (0.090);
+\fill[deep] (8.5000,2.0207) circle (0.090);
+\fill[deep] (9.0000,0.5774) circle (0.090);
+\fill[deep] (9.5000,1.4434) circle (0.090);
+\fill[deep] (9.0000,1.1547) circle (0.090);
+\end{tikzpicture}
+\par\smallskip
+\begin{minipage}{.94\linewidth}
+{\small\color{ink}A patch with twelve full vertices. The two components are a six-cycle and a six-vertex tree. Filled points mark full vertices. Hollow points are their outside neighbors. The pale strip can be extended indefinitely.}
+\end{minipage}
+\end{center}
+\subhead{How the proof works}
+Cut the patch at a component. Compare each piece with a smaller benzenoid by replacing its surroundings by a path on the original hexagon. The remaining matrix has at most fourteen rows. We prove its determinant inequality for arbitrary phases and all admissible real loads by exact arithmetic in eighteen cases.
+
+The \href{https://lefttosolve.com/chemistry/p/benzenoid-zero-flux-minimises-huckel-energy}{general question} remains open for unrestricted component size. This note gives a mathematical proof with a finite \href{\URL}{certificate and checker}. The argument outside the finite checks is written out below.
+
+\pagehead{1. A stronger comparison}
+Write $H$ for the set of chosen hexagons, called cells. Both $H$ and its complement are connected by cell-edge adjacency. The graph contains all vertices and edges of those cells. Its two vertex colors come from the honeycomb lattice.
+
+Fix $t>0$. Give every vertex a real mass $r_u\ge1$ and every bond a symmetric weight $W_{uv}\ge0$. Define
+\[
+ M_{uu}=r_u,\qquad M_{uv}=it W_{uv}e^{i\theta_{uv}}
+ \ \text{on bonds},\qquad M_{uv}=0\ \text{otherwise}.
+\]
+Protect every full vertex and all its neighbors. A protected vertex must have mass one and every bond meeting it must have weight one. We prove by induction on $|H|$ that, for any two such sets of data with $r'\ge r$ and $W'\ge W$ entrywise,
+\begin{equation}
+  \det M(\theta,W,r)\ \le\ \det M(\zm,W',r'). \tag{1}
+\end{equation}
+Every principal determinant is positive. Indeed, multiplying the corresponding principal submatrix on both sides by the positive inverse square root of the mass matrix gives $I+iB$ with $B$ Hermitian and bipartite. The eigenvalues of $B$ pair as $\pm\lambda$, so the determinant is a product of factors $1+\lambda^2$. We take the empty determinant as one.
+
+\subhead{The starting case}
+If there are no full vertices, a simple cycle of bonds encloses only chosen hexagons. An unchosen one could otherwise reach the infinite complement across cell edges, crossing a cycle edge with unchosen cells on both sides. Every lattice vertex strictly inside would be full. Thus all vertices of the disk tiled by the enclosed $h$ hexagons lie on the cycle. Euler's formula gives $h-1$ internal edges, so the cycle length is $6h-2(h-1)=4h+2$.
+
+In the determinant expansion a fixed point contributes $r_u$ and a transposition contributes $t^2W_{uv}^2$. Each longer cycle and its reverse together contribute twice the product of the $tW$ factors times the cosine of its flux, since $(-1)^{\ell-1}i^\ell=1$ for length $\ell=4h+2$. For disjoint cycles sum over their orientations independently. The product of the cosines is at most one, proving (1).
+
+\subhead{Recovering the energy}
+With all weights and masses one, integrate (1) after applying the logarithm. The spectral theorem and integration by parts give
+\[
+ \frac{2}{\pi}\int_0^\infty\frac{\log\det(I+it A_\theta)}{t^2}\,\dd t
+ =\frac1\pi\sum_{\lambda\in\mathrm{spec}(A_\theta)}
+ \int_0^\infty\frac{\log(1+t^2\lambda^2)}{t^2}\,\dd t
+ =\sum_\lambda|\lambda|,
+\]
+counting multiplicities. This proves the stated theorem once (1) is established.
+
+\pagehead{2. Cutting at a full component}
+Choose a nonempty component $C$. The \emph{roots} $R$ are all the cells meeting $C$. The \emph{ports} $P$ are the neighbors of $C$ outside $C$. In the cell adjacency graph, every full vertex gives a triangle. Two such triangles share an edge exactly when their full vertices are adjacent. Let $E_C$ be the union of the triangle edges contributed by $C$.
+
+\subhead{Why the pieces are separate}
+Draw the cell graph by joining cell centers. Every simple cycle in it is the sum modulo two of elementary triangles in its interior. Indeed, an unchosen cell center strictly inside could not reach infinity in the complementary cell graph without crossing the cycle. Thus all the lattice points on and inside the cycle are chosen, and the triangular tiling fills it.
+
+Every triangle edge belongs to just one full component, because the two possible triangles on an edge share that edge. Group the sum by full component. Each group's contribution is even at every vertex and different groups have disjoint edge support. The only nonempty even subgraph of a simple cycle is the whole cycle. Hence every simple cycle uses edges of just one group.
+
+Delete $E_C$. Each remaining connected piece contains exactly one root. Existence follows from connectivity, since every deleted edge joins roots. For uniqueness take a surviving path between two roots with no internal root. An $E_C$ path joins the same roots, since $C$ is connected. Together they give a forbidden mixed cycle.
+
+Write $H_r$ for the piece with root cell $r\in R$. We use subscripts $r_u$ for vertex masses. It is a smaller benzenoid. To see that the complement is connected, every component of $H\setminus H_r$ can touch $H_r$ only at the cell $r$. A finite nonempty set in the triangular lattice has at least two distinct neighbors outside it, by taking the first coordinate to the left and right of its extremes. At least one is therefore in the original complement. Also $|R|\ge3$, and passing to a subset cannot enlarge a full component.
+
+\subhead{Where the pieces meet}
+Two distinct cells of the tiling meeting at a vertex share a bond. A bond common to distinct pieces separates roots across an edge of $E_C$, hence has one end in $C$ and the other in $C\cup P$. Conversely, every bond at $C$ is shared this way. A port belongs to precisely two chosen cells, both roots. It cannot touch two full vertices, since those two bonds would force all three incident cells.
+
+The next two pages check the remaining local geometry. A root either has all six corners in $C$, or it has one run of $s=1,2,3,4$ consecutive corners in $C$, flanked by two ports. The other arc from port to port contains $L=4-s$ internal vertices. All vertices off $C\cup P$ belong to just one piece.
+
+\pagehead{3. All shapes through five vertices}
+Encode a honeycomb vertex $(a,b,\sigma)$, with $a,b\in\mathbb Z$ and $\sigma=0,1$, by its three cells
+\[
+   (a+1,b),\quad (a,b+1),\quad (a+1-\sigma,b+1-\sigma).
+\]
+Sharing two cells is neighbor adjacency. Starting with both orientations at $(0,0)$, adjoin any neighboring vertex until the target size is reached. Every connected set occurs up to translation, by growing along a spanning tree. Identify copies under translations and the symmetries generated on cells by $(a,b)\mapsto(-b,a+b)$ and $(a,b)\mapsto(b,a)$.
+\par\medskip
+\noindent\begin{minipage}[b]{.31\linewidth}\centering\makebox[\linewidth][c]{\begin{tikzpicture}[scale=1.999]
+\fill[ice] (0.0000,0.5774) -- (0.0000,1.1547) -- (0.5000,1.4434) -- (1.0000,1.1547) -- (1.0000,0.5774) -- (0.5000,0.2887) -- cycle;
+\fill[ice] (0.5000,-0.2887) -- (0.5000,0.2887) -- (1.0000,0.5774) -- (1.5000,0.2887) -- (1.5000,-0.2887) -- (1.0000,-0.5774) -- cycle;
+\fill[ice] (1.0000,0.5774) -- (1.0000,1.1547) -- (1.5000,1.4434) -- (2.0000,1.1547) -- (2.0000,0.5774) -- (1.5000,0.2887) -- cycle;
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (0.0000,1.1547);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.0000,1.1547);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[accent, line width=.9pt] (1.0000,0.5774) -- (0.5000,0.2887);
+\draw[accent, line width=.9pt] (1.0000,0.5774) -- (1.0000,1.1547);
+\draw[accent, line width=.9pt] (1.0000,0.5774) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (1.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (1.5000,1.4434) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (1.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[wire, line width=.45pt] (1.5000,-0.2887) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (2.0000,1.1547);
+\draw[accent, fill=white, line width=.65pt] (0.5000,0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.0000,1.1547) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.5000,0.2887) circle (0.078);
+\fill[deep] (1.0000,0.5774) circle (0.102);
+\end{tikzpicture}}\par\vspace{2pt}{\small\sffamily\bfseries\color{ink}C1-0}\end{minipage}\hfill \begin{minipage}[b]{.31\linewidth}\centering\makebox[\linewidth][c]{\begin{tikzpicture}[scale=1.836]
+\fill[ice] (-0.5000,-0.2887) -- (-0.5000,0.2887) -- (0.0000,0.5774) -- (0.5000,0.2887) -- (0.5000,-0.2887) -- (0.0000,-0.5774) -- cycle;
+\fill[ice] (0.0000,0.5774) -- (0.0000,1.1547) -- (0.5000,1.4434) -- (1.0000,1.1547) -- (1.0000,0.5774) -- (0.5000,0.2887) -- cycle;
+\fill[ice] (0.5000,-0.2887) -- (0.5000,0.2887) -- (1.0000,0.5774) -- (1.5000,0.2887) -- (1.5000,-0.2887) -- (1.0000,-0.5774) -- cycle;
+\fill[ice] (1.0000,0.5774) -- (1.0000,1.1547) -- (1.5000,1.4434) -- (2.0000,1.1547) -- (2.0000,0.5774) -- (1.5000,0.2887) -- cycle;
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (0.0000,1.1547);
+\draw[accent, line width=.9pt] (0.0000,0.5774) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.0000,1.1547);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[accent, line width=.9pt] (0.5000,-0.2887) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (0.5000,0.2887);
+\draw[accent, line width=.9pt] (1.0000,0.5774) -- (1.0000,1.1547);
+\draw[accent, line width=.9pt] (1.0000,0.5774) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (1.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (1.5000,1.4434) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (1.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[wire, line width=.45pt] (1.5000,-0.2887) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (2.0000,1.1547);
+\draw[accent, fill=white, line width=.65pt] (0.0000,0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,-0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.0000,1.1547) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.5000,0.2887) circle (0.078);
+\fill[deep] (1.0000,0.5774) circle (0.102);
+\fill[deep] (0.5000,0.2887) circle (0.102);
+\end{tikzpicture}}\par\vspace{2pt}{\small\sffamily\bfseries\color{ink}C2-0}\end{minipage}\hfill \begin{minipage}[b]{.31\linewidth}\centering\makebox[\linewidth][c]{\begin{tikzpicture}[scale=1.4004]
+\fill[ice] (-0.5000,-0.2887) -- (-0.5000,0.2887) -- (0.0000,0.5774) -- (0.5000,0.2887) -- (0.5000,-0.2887) -- (0.0000,-0.5774) -- cycle;
+\fill[ice] (0.0000,0.5774) -- (0.0000,1.1547) -- (0.5000,1.4434) -- (1.0000,1.1547) -- (1.0000,0.5774) -- (0.5000,0.2887) -- cycle;
+\fill[ice] (0.5000,1.4434) -- (0.5000,2.0207) -- (1.0000,2.3094) -- (1.5000,2.0207) -- (1.5000,1.4434) -- (1.0000,1.1547) -- cycle;
+\fill[ice] (0.5000,-0.2887) -- (0.5000,0.2887) -- (1.0000,0.5774) -- (1.5000,0.2887) -- (1.5000,-0.2887) -- (1.0000,-0.5774) -- cycle;
+\fill[ice] (1.0000,0.5774) -- (1.0000,1.1547) -- (1.5000,1.4434) -- (2.0000,1.1547) -- (2.0000,0.5774) -- (1.5000,0.2887) -- cycle;
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (0.0000,1.1547);
+\draw[accent, line width=.9pt] (0.0000,0.5774) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.0000,1.1547);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.5000,2.0207);
+\draw[accent, line width=.9pt] (0.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (1.0000,2.3094) -- (0.5000,2.0207);
+\draw[wire, line width=.45pt] (1.0000,2.3094) -- (1.5000,2.0207);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[accent, line width=.9pt] (0.5000,-0.2887) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (0.5000,0.2887);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (1.0000,1.1547);
+\draw[accent, line width=.9pt] (1.0000,0.5774) -- (1.5000,0.2887);
+\draw[accent, line width=.9pt] (1.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (1.5000,1.4434) -- (1.5000,2.0207);
+\draw[wire, line width=.45pt] (1.5000,1.4434) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (1.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[wire, line width=.45pt] (1.5000,-0.2887) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (2.0000,1.1547);
+\draw[accent, fill=white, line width=.65pt] (0.0000,0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,1.4434) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,-0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.5000,1.4434) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.5000,0.2887) circle (0.078);
+\fill[deep] (1.0000,0.5774) circle (0.102);
+\fill[deep] (0.5000,0.2887) circle (0.102);
+\fill[deep] (1.0000,1.1547) circle (0.102);
+\end{tikzpicture}}\par\vspace{2pt}{\small\sffamily\bfseries\color{ink}C3-0}\end{minipage}
+\par\vspace{13pt}
+\noindent\begin{minipage}[b]{.31\linewidth}\centering\makebox[\linewidth][c]{\begin{tikzpicture}[scale=1.4004]
+\fill[ice] (-0.5000,-0.2887) -- (-0.5000,0.2887) -- (0.0000,0.5774) -- (0.5000,0.2887) -- (0.5000,-0.2887) -- (0.0000,-0.5774) -- cycle;
+\fill[ice] (0.0000,0.5774) -- (0.0000,1.1547) -- (0.5000,1.4434) -- (1.0000,1.1547) -- (1.0000,0.5774) -- (0.5000,0.2887) -- cycle;
+\fill[ice] (0.5000,1.4434) -- (0.5000,2.0207) -- (1.0000,2.3094) -- (1.5000,2.0207) -- (1.5000,1.4434) -- (1.0000,1.1547) -- cycle;
+\fill[ice] (0.5000,-0.2887) -- (0.5000,0.2887) -- (1.0000,0.5774) -- (1.5000,0.2887) -- (1.5000,-0.2887) -- (1.0000,-0.5774) -- cycle;
+\fill[ice] (1.0000,0.5774) -- (1.0000,1.1547) -- (1.5000,1.4434) -- (2.0000,1.1547) -- (2.0000,0.5774) -- (1.5000,0.2887) -- cycle;
+\fill[ice] (1.5000,1.4434) -- (1.5000,2.0207) -- (2.0000,2.3094) -- (2.5000,2.0207) -- (2.5000,1.4434) -- (2.0000,1.1547) -- cycle;
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (0.0000,1.1547);
+\draw[accent, line width=.9pt] (0.0000,0.5774) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.0000,1.1547);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.5000,2.0207);
+\draw[accent, line width=.9pt] (0.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (1.0000,2.3094) -- (0.5000,2.0207);
+\draw[wire, line width=.45pt] (1.0000,2.3094) -- (1.5000,2.0207);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[accent, line width=.9pt] (0.5000,-0.2887) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (0.5000,0.2887);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (1.0000,1.1547);
+\draw[accent, line width=.9pt] (1.0000,0.5774) -- (1.5000,0.2887);
+\draw[deep, line width=1.5pt] (1.5000,1.4434) -- (1.0000,1.1547);
+\draw[accent, line width=.9pt] (1.5000,1.4434) -- (1.5000,2.0207);
+\draw[accent, line width=.9pt] (1.5000,1.4434) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.0000,2.3094) -- (1.5000,2.0207);
+\draw[wire, line width=.45pt] (2.0000,2.3094) -- (2.5000,2.0207);
+\draw[wire, line width=.45pt] (1.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[wire, line width=.45pt] (1.5000,-0.2887) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.5000,1.4434) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.5000,1.4434) -- (2.5000,2.0207);
+\draw[accent, fill=white, line width=.65pt] (0.0000,0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,1.4434) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,-0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.5000,2.0207) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.5000,0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.0000,1.1547) circle (0.078);
+\fill[deep] (1.0000,0.5774) circle (0.102);
+\fill[deep] (0.5000,0.2887) circle (0.102);
+\fill[deep] (1.5000,1.4434) circle (0.102);
+\fill[deep] (1.0000,1.1547) circle (0.102);
+\end{tikzpicture}}\par\vspace{2pt}{\small\sffamily\bfseries\color{ink}C4-0}\end{minipage}\hfill \begin{minipage}[b]{.31\linewidth}\centering\makebox[\linewidth][c]{\begin{tikzpicture}[scale=1.4004]
+\fill[ice] (-0.5000,-0.2887) -- (-0.5000,0.2887) -- (0.0000,0.5774) -- (0.5000,0.2887) -- (0.5000,-0.2887) -- (0.0000,-0.5774) -- cycle;
+\fill[ice] (0.0000,0.5774) -- (0.0000,1.1547) -- (0.5000,1.4434) -- (1.0000,1.1547) -- (1.0000,0.5774) -- (0.5000,0.2887) -- cycle;
+\fill[ice] (0.5000,1.4434) -- (0.5000,2.0207) -- (1.0000,2.3094) -- (1.5000,2.0207) -- (1.5000,1.4434) -- (1.0000,1.1547) -- cycle;
+\fill[ice] (0.5000,-0.2887) -- (0.5000,0.2887) -- (1.0000,0.5774) -- (1.5000,0.2887) -- (1.5000,-0.2887) -- (1.0000,-0.5774) -- cycle;
+\fill[ice] (1.0000,0.5774) -- (1.0000,1.1547) -- (1.5000,1.4434) -- (2.0000,1.1547) -- (2.0000,0.5774) -- (1.5000,0.2887) -- cycle;
+\fill[ice] (1.5000,-0.2887) -- (1.5000,0.2887) -- (2.0000,0.5774) -- (2.5000,0.2887) -- (2.5000,-0.2887) -- (2.0000,-0.5774) -- cycle;
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (0.0000,1.1547);
+\draw[accent, line width=.9pt] (0.0000,0.5774) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.0000,1.1547);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.5000,2.0207);
+\draw[accent, line width=.9pt] (0.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (1.0000,2.3094) -- (0.5000,2.0207);
+\draw[wire, line width=.45pt] (1.0000,2.3094) -- (1.5000,2.0207);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[accent, line width=.9pt] (0.5000,-0.2887) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (0.5000,0.2887);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (1.0000,1.1547);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (1.5000,0.2887);
+\draw[accent, line width=.9pt] (1.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (1.5000,1.4434) -- (1.5000,2.0207);
+\draw[wire, line width=.45pt] (1.5000,1.4434) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (1.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[accent, line width=.9pt] (1.5000,-0.2887) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (1.5000,-0.2887) -- (2.0000,-0.5774);
+\draw[accent, line width=.9pt] (2.0000,0.5774) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (2.5000,0.2887);
+\draw[wire, line width=.45pt] (2.5000,-0.2887) -- (2.0000,-0.5774);
+\draw[wire, line width=.45pt] (2.5000,-0.2887) -- (2.5000,0.2887);
+\draw[accent, fill=white, line width=.65pt] (0.0000,0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,1.4434) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,-0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.5000,1.4434) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.5000,-0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.0000,0.5774) circle (0.078);
+\fill[deep] (1.0000,0.5774) circle (0.102);
+\fill[deep] (0.5000,0.2887) circle (0.102);
+\fill[deep] (1.0000,1.1547) circle (0.102);
+\fill[deep] (1.5000,0.2887) circle (0.102);
+\end{tikzpicture}}\par\vspace{2pt}{\small\sffamily\bfseries\color{ink}C4-1}\end{minipage}\hfill \begin{minipage}[b]{.31\linewidth}\centering\makebox[\linewidth][c]{\begin{tikzpicture}[scale=1.4004]
+\fill[ice] (-0.5000,-0.2887) -- (-0.5000,0.2887) -- (0.0000,0.5774) -- (0.5000,0.2887) -- (0.5000,-0.2887) -- (0.0000,-0.5774) -- cycle;
+\fill[ice] (0.0000,0.5774) -- (0.0000,1.1547) -- (0.5000,1.4434) -- (1.0000,1.1547) -- (1.0000,0.5774) -- (0.5000,0.2887) -- cycle;
+\fill[ice] (0.5000,-0.2887) -- (0.5000,0.2887) -- (1.0000,0.5774) -- (1.5000,0.2887) -- (1.5000,-0.2887) -- (1.0000,-0.5774) -- cycle;
+\fill[ice] (1.0000,0.5774) -- (1.0000,1.1547) -- (1.5000,1.4434) -- (2.0000,1.1547) -- (2.0000,0.5774) -- (1.5000,0.2887) -- cycle;
+\fill[ice] (1.0000,-1.1547) -- (1.0000,-0.5774) -- (1.5000,-0.2887) -- (2.0000,-0.5774) -- (2.0000,-1.1547) -- (1.5000,-1.4434) -- cycle;
+\fill[ice] (1.5000,-0.2887) -- (1.5000,0.2887) -- (2.0000,0.5774) -- (2.5000,0.2887) -- (2.5000,-0.2887) -- (2.0000,-0.5774) -- cycle;
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (0.0000,1.1547);
+\draw[accent, line width=.9pt] (0.0000,0.5774) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.0000,1.1547);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[accent, line width=.9pt] (0.5000,-0.2887) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (0.5000,0.2887);
+\draw[accent, line width=.9pt] (1.0000,0.5774) -- (1.0000,1.1547);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (1.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (1.5000,1.4434) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (1.0000,-1.1547) -- (1.0000,-0.5774);
+\draw[wire, line width=.45pt] (1.0000,-1.1547) -- (1.5000,-1.4434);
+\draw[accent, line width=.9pt] (1.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[deep, line width=1.5pt] (1.5000,-0.2887) -- (1.5000,0.2887);
+\draw[accent, line width=.9pt] (1.5000,-0.2887) -- (2.0000,-0.5774);
+\draw[accent, line width=.9pt] (2.0000,0.5774) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (2.5000,0.2887);
+\draw[wire, line width=.45pt] (2.0000,-1.1547) -- (1.5000,-1.4434);
+\draw[wire, line width=.45pt] (2.0000,-1.1547) -- (2.0000,-0.5774);
+\draw[wire, line width=.45pt] (2.5000,-0.2887) -- (2.0000,-0.5774);
+\draw[wire, line width=.45pt] (2.5000,-0.2887) -- (2.5000,0.2887);
+\draw[accent, fill=white, line width=.65pt] (0.0000,0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,-0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.0000,1.1547) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.0000,-0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.0000,0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.0000,-0.5774) circle (0.078);
+\fill[deep] (1.0000,0.5774) circle (0.102);
+\fill[deep] (0.5000,0.2887) circle (0.102);
+\fill[deep] (1.5000,-0.2887) circle (0.102);
+\fill[deep] (1.5000,0.2887) circle (0.102);
+\end{tikzpicture}}\par\vspace{2pt}{\small\sffamily\bfseries\color{ink}C4-2}\end{minipage}
+\par\vspace{13pt}
+\noindent\begin{minipage}[b]{.31\linewidth}\centering\makebox[\linewidth][c]{\begin{tikzpicture}[scale=1.0777]
+\fill[ice] (-0.5000,-0.2887) -- (-0.5000,0.2887) -- (0.0000,0.5774) -- (0.5000,0.2887) -- (0.5000,-0.2887) -- (0.0000,-0.5774) -- cycle;
+\fill[ice] (0.0000,0.5774) -- (0.0000,1.1547) -- (0.5000,1.4434) -- (1.0000,1.1547) -- (1.0000,0.5774) -- (0.5000,0.2887) -- cycle;
+\fill[ice] (0.5000,1.4434) -- (0.5000,2.0207) -- (1.0000,2.3094) -- (1.5000,2.0207) -- (1.5000,1.4434) -- (1.0000,1.1547) -- cycle;
+\fill[ice] (1.0000,2.3094) -- (1.0000,2.8868) -- (1.5000,3.1754) -- (2.0000,2.8868) -- (2.0000,2.3094) -- (1.5000,2.0207) -- cycle;
+\fill[ice] (0.5000,-0.2887) -- (0.5000,0.2887) -- (1.0000,0.5774) -- (1.5000,0.2887) -- (1.5000,-0.2887) -- (1.0000,-0.5774) -- cycle;
+\fill[ice] (1.0000,0.5774) -- (1.0000,1.1547) -- (1.5000,1.4434) -- (2.0000,1.1547) -- (2.0000,0.5774) -- (1.5000,0.2887) -- cycle;
+\fill[ice] (1.5000,1.4434) -- (1.5000,2.0207) -- (2.0000,2.3094) -- (2.5000,2.0207) -- (2.5000,1.4434) -- (2.0000,1.1547) -- cycle;
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (0.0000,1.1547);
+\draw[accent, line width=.9pt] (0.0000,0.5774) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.0000,1.1547);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.5000,2.0207);
+\draw[accent, line width=.9pt] (0.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (1.0000,2.3094) -- (0.5000,2.0207);
+\draw[wire, line width=.45pt] (1.0000,2.3094) -- (1.0000,2.8868);
+\draw[accent, line width=.9pt] (1.0000,2.3094) -- (1.5000,2.0207);
+\draw[wire, line width=.45pt] (1.5000,3.1754) -- (1.0000,2.8868);
+\draw[wire, line width=.45pt] (1.5000,3.1754) -- (2.0000,2.8868);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[accent, line width=.9pt] (0.5000,-0.2887) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (0.5000,0.2887);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (1.0000,1.1547);
+\draw[accent, line width=.9pt] (1.0000,0.5774) -- (1.5000,0.2887);
+\draw[deep, line width=1.5pt] (1.5000,1.4434) -- (1.0000,1.1547);
+\draw[deep, line width=1.5pt] (1.5000,1.4434) -- (1.5000,2.0207);
+\draw[accent, line width=.9pt] (1.5000,1.4434) -- (2.0000,1.1547);
+\draw[accent, line width=.9pt] (2.0000,2.3094) -- (1.5000,2.0207);
+\draw[wire, line width=.45pt] (2.0000,2.3094) -- (2.0000,2.8868);
+\draw[wire, line width=.45pt] (2.0000,2.3094) -- (2.5000,2.0207);
+\draw[wire, line width=.45pt] (1.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[wire, line width=.45pt] (1.5000,-0.2887) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.5000,1.4434) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.5000,1.4434) -- (2.5000,2.0207);
+\draw[accent, fill=white, line width=.65pt] (0.0000,0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,1.4434) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.0000,2.3094) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,-0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.0000,2.3094) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.5000,0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.0000,1.1547) circle (0.078);
+\fill[deep] (1.0000,0.5774) circle (0.102);
+\fill[deep] (0.5000,0.2887) circle (0.102);
+\fill[deep] (1.5000,1.4434) circle (0.102);
+\fill[deep] (1.0000,1.1547) circle (0.102);
+\fill[deep] (1.5000,2.0207) circle (0.102);
+\end{tikzpicture}}\par\vspace{2pt}{\small\sffamily\bfseries\color{ink}C5-0}\end{minipage}\hfill \begin{minipage}[b]{.31\linewidth}\centering\makebox[\linewidth][c]{\begin{tikzpicture}[scale=1.4004]
+\fill[ice] (-0.5000,-0.2887) -- (-0.5000,0.2887) -- (0.0000,0.5774) -- (0.5000,0.2887) -- (0.5000,-0.2887) -- (0.0000,-0.5774) -- cycle;
+\fill[ice] (0.0000,0.5774) -- (0.0000,1.1547) -- (0.5000,1.4434) -- (1.0000,1.1547) -- (1.0000,0.5774) -- (0.5000,0.2887) -- cycle;
+\fill[ice] (0.5000,1.4434) -- (0.5000,2.0207) -- (1.0000,2.3094) -- (1.5000,2.0207) -- (1.5000,1.4434) -- (1.0000,1.1547) -- cycle;
+\fill[ice] (0.5000,-0.2887) -- (0.5000,0.2887) -- (1.0000,0.5774) -- (1.5000,0.2887) -- (1.5000,-0.2887) -- (1.0000,-0.5774) -- cycle;
+\fill[ice] (1.0000,0.5774) -- (1.0000,1.1547) -- (1.5000,1.4434) -- (2.0000,1.1547) -- (2.0000,0.5774) -- (1.5000,0.2887) -- cycle;
+\fill[ice] (1.5000,1.4434) -- (1.5000,2.0207) -- (2.0000,2.3094) -- (2.5000,2.0207) -- (2.5000,1.4434) -- (2.0000,1.1547) -- cycle;
+\fill[ice] (1.5000,-0.2887) -- (1.5000,0.2887) -- (2.0000,0.5774) -- (2.5000,0.2887) -- (2.5000,-0.2887) -- (2.0000,-0.5774) -- cycle;
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (0.0000,1.1547);
+\draw[accent, line width=.9pt] (0.0000,0.5774) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.0000,1.1547);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.5000,2.0207);
+\draw[accent, line width=.9pt] (0.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (1.0000,2.3094) -- (0.5000,2.0207);
+\draw[wire, line width=.45pt] (1.0000,2.3094) -- (1.5000,2.0207);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[accent, line width=.9pt] (0.5000,-0.2887) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (0.5000,0.2887);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (1.0000,1.1547);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (1.5000,0.2887);
+\draw[deep, line width=1.5pt] (1.5000,1.4434) -- (1.0000,1.1547);
+\draw[accent, line width=.9pt] (1.5000,1.4434) -- (1.5000,2.0207);
+\draw[accent, line width=.9pt] (1.5000,1.4434) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.0000,2.3094) -- (1.5000,2.0207);
+\draw[wire, line width=.45pt] (2.0000,2.3094) -- (2.5000,2.0207);
+\draw[wire, line width=.45pt] (1.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[accent, line width=.9pt] (1.5000,-0.2887) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (1.5000,-0.2887) -- (2.0000,-0.5774);
+\draw[accent, line width=.9pt] (2.0000,0.5774) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (2.5000,0.2887);
+\draw[wire, line width=.45pt] (2.5000,1.4434) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.5000,1.4434) -- (2.5000,2.0207);
+\draw[wire, line width=.45pt] (2.5000,-0.2887) -- (2.0000,-0.5774);
+\draw[wire, line width=.45pt] (2.5000,-0.2887) -- (2.5000,0.2887);
+\draw[accent, fill=white, line width=.65pt] (0.0000,0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,1.4434) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,-0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.5000,2.0207) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.5000,-0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.0000,0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.0000,1.1547) circle (0.078);
+\fill[deep] (1.0000,0.5774) circle (0.102);
+\fill[deep] (0.5000,0.2887) circle (0.102);
+\fill[deep] (1.5000,1.4434) circle (0.102);
+\fill[deep] (1.0000,1.1547) circle (0.102);
+\fill[deep] (1.5000,0.2887) circle (0.102);
+\end{tikzpicture}}\par\vspace{2pt}{\small\sffamily\bfseries\color{ink}C5-1}\end{minipage}\hfill \begin{minipage}[b]{.31\linewidth}\centering\makebox[\linewidth][c]{\begin{tikzpicture}[scale=1.3114]
+\fill[ice] (-0.5000,-0.2887) -- (-0.5000,0.2887) -- (0.0000,0.5774) -- (0.5000,0.2887) -- (0.5000,-0.2887) -- (0.0000,-0.5774) -- cycle;
+\fill[ice] (0.0000,0.5774) -- (0.0000,1.1547) -- (0.5000,1.4434) -- (1.0000,1.1547) -- (1.0000,0.5774) -- (0.5000,0.2887) -- cycle;
+\fill[ice] (0.5000,1.4434) -- (0.5000,2.0207) -- (1.0000,2.3094) -- (1.5000,2.0207) -- (1.5000,1.4434) -- (1.0000,1.1547) -- cycle;
+\fill[ice] (0.5000,-0.2887) -- (0.5000,0.2887) -- (1.0000,0.5774) -- (1.5000,0.2887) -- (1.5000,-0.2887) -- (1.0000,-0.5774) -- cycle;
+\fill[ice] (1.0000,0.5774) -- (1.0000,1.1547) -- (1.5000,1.4434) -- (2.0000,1.1547) -- (2.0000,0.5774) -- (1.5000,0.2887) -- cycle;
+\fill[ice] (1.5000,1.4434) -- (1.5000,2.0207) -- (2.0000,2.3094) -- (2.5000,2.0207) -- (2.5000,1.4434) -- (2.0000,1.1547) -- cycle;
+\fill[ice] (2.0000,0.5774) -- (2.0000,1.1547) -- (2.5000,1.4434) -- (3.0000,1.1547) -- (3.0000,0.5774) -- (2.5000,0.2887) -- cycle;
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (0.0000,1.1547);
+\draw[accent, line width=.9pt] (0.0000,0.5774) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.0000,1.1547);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.5000,2.0207);
+\draw[accent, line width=.9pt] (0.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (1.0000,2.3094) -- (0.5000,2.0207);
+\draw[wire, line width=.45pt] (1.0000,2.3094) -- (1.5000,2.0207);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[accent, line width=.9pt] (0.5000,-0.2887) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (0.5000,0.2887);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (1.0000,1.1547);
+\draw[accent, line width=.9pt] (1.0000,0.5774) -- (1.5000,0.2887);
+\draw[deep, line width=1.5pt] (1.5000,1.4434) -- (1.0000,1.1547);
+\draw[accent, line width=.9pt] (1.5000,1.4434) -- (1.5000,2.0207);
+\draw[deep, line width=1.5pt] (1.5000,1.4434) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.0000,2.3094) -- (1.5000,2.0207);
+\draw[wire, line width=.45pt] (2.0000,2.3094) -- (2.5000,2.0207);
+\draw[wire, line width=.45pt] (1.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[wire, line width=.45pt] (1.5000,-0.2887) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (1.5000,0.2887);
+\draw[accent, line width=.9pt] (2.0000,0.5774) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (2.5000,0.2887);
+\draw[accent, line width=.9pt] (2.5000,1.4434) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.5000,1.4434) -- (2.5000,2.0207);
+\draw[wire, line width=.45pt] (2.5000,1.4434) -- (3.0000,1.1547);
+\draw[wire, line width=.45pt] (3.0000,0.5774) -- (2.5000,0.2887);
+\draw[wire, line width=.45pt] (3.0000,0.5774) -- (3.0000,1.1547);
+\draw[accent, fill=white, line width=.65pt] (0.0000,0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,1.4434) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,-0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.5000,2.0207) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.0000,0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.5000,0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.5000,1.4434) circle (0.078);
+\fill[deep] (1.0000,0.5774) circle (0.102);
+\fill[deep] (0.5000,0.2887) circle (0.102);
+\fill[deep] (1.5000,1.4434) circle (0.102);
+\fill[deep] (1.0000,1.1547) circle (0.102);
+\fill[deep] (2.0000,1.1547) circle (0.102);
+\end{tikzpicture}}\par\vspace{2pt}{\small\sffamily\bfseries\color{ink}C5-2}\end{minipage}
+\par\smallskip
+{\small\color{ink}Case labels give the number of full vertices and a zero-based index. Pale hexagons are the roots. Filled points form $C$, and open circles mark $P$. Each drawing is made from the same coordinates used in the certificate.}
+
+\pagehead{4. All shapes with six vertices}
+Reject a set whenever some outside neighbor has all its cells in $R$. Such a neighbor would be full in $H$ and connected to $C$. Every surviving set is included in the proof. For each root, the verifier counts the transitions between corners in $C$ and the remaining corners and checks the port description on page 3.
+\par\medskip
+\noindent\begin{minipage}[b]{.31\linewidth}\centering\makebox[\linewidth][c]{\begin{tikzpicture}[scale=1.0777]
+\fill[ice] (-0.5000,-0.2887) -- (-0.5000,0.2887) -- (0.0000,0.5774) -- (0.5000,0.2887) -- (0.5000,-0.2887) -- (0.0000,-0.5774) -- cycle;
+\fill[ice] (0.0000,0.5774) -- (0.0000,1.1547) -- (0.5000,1.4434) -- (1.0000,1.1547) -- (1.0000,0.5774) -- (0.5000,0.2887) -- cycle;
+\fill[ice] (0.5000,1.4434) -- (0.5000,2.0207) -- (1.0000,2.3094) -- (1.5000,2.0207) -- (1.5000,1.4434) -- (1.0000,1.1547) -- cycle;
+\fill[ice] (1.0000,2.3094) -- (1.0000,2.8868) -- (1.5000,3.1754) -- (2.0000,2.8868) -- (2.0000,2.3094) -- (1.5000,2.0207) -- cycle;
+\fill[ice] (0.5000,-0.2887) -- (0.5000,0.2887) -- (1.0000,0.5774) -- (1.5000,0.2887) -- (1.5000,-0.2887) -- (1.0000,-0.5774) -- cycle;
+\fill[ice] (1.0000,0.5774) -- (1.0000,1.1547) -- (1.5000,1.4434) -- (2.0000,1.1547) -- (2.0000,0.5774) -- (1.5000,0.2887) -- cycle;
+\fill[ice] (1.5000,1.4434) -- (1.5000,2.0207) -- (2.0000,2.3094) -- (2.5000,2.0207) -- (2.5000,1.4434) -- (2.0000,1.1547) -- cycle;
+\fill[ice] (2.0000,2.3094) -- (2.0000,2.8868) -- (2.5000,3.1754) -- (3.0000,2.8868) -- (3.0000,2.3094) -- (2.5000,2.0207) -- cycle;
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (0.0000,1.1547);
+\draw[accent, line width=.9pt] (0.0000,0.5774) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.0000,1.1547);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.5000,2.0207);
+\draw[accent, line width=.9pt] (0.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (1.0000,2.3094) -- (0.5000,2.0207);
+\draw[wire, line width=.45pt] (1.0000,2.3094) -- (1.0000,2.8868);
+\draw[accent, line width=.9pt] (1.0000,2.3094) -- (1.5000,2.0207);
+\draw[wire, line width=.45pt] (1.5000,3.1754) -- (1.0000,2.8868);
+\draw[wire, line width=.45pt] (1.5000,3.1754) -- (2.0000,2.8868);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[accent, line width=.9pt] (0.5000,-0.2887) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (0.5000,0.2887);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (1.0000,1.1547);
+\draw[accent, line width=.9pt] (1.0000,0.5774) -- (1.5000,0.2887);
+\draw[deep, line width=1.5pt] (1.5000,1.4434) -- (1.0000,1.1547);
+\draw[deep, line width=1.5pt] (1.5000,1.4434) -- (1.5000,2.0207);
+\draw[accent, line width=.9pt] (1.5000,1.4434) -- (2.0000,1.1547);
+\draw[deep, line width=1.5pt] (2.0000,2.3094) -- (1.5000,2.0207);
+\draw[accent, line width=.9pt] (2.0000,2.3094) -- (2.0000,2.8868);
+\draw[accent, line width=.9pt] (2.0000,2.3094) -- (2.5000,2.0207);
+\draw[wire, line width=.45pt] (2.5000,3.1754) -- (2.0000,2.8868);
+\draw[wire, line width=.45pt] (2.5000,3.1754) -- (3.0000,2.8868);
+\draw[wire, line width=.45pt] (1.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[wire, line width=.45pt] (1.5000,-0.2887) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.5000,1.4434) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.5000,1.4434) -- (2.5000,2.0207);
+\draw[wire, line width=.45pt] (3.0000,2.3094) -- (2.5000,2.0207);
+\draw[wire, line width=.45pt] (3.0000,2.3094) -- (3.0000,2.8868);
+\draw[accent, fill=white, line width=.65pt] (0.0000,0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,1.4434) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.0000,2.3094) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,-0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.0000,2.8868) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.5000,0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.0000,1.1547) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.5000,2.0207) circle (0.078);
+\fill[deep] (1.0000,0.5774) circle (0.102);
+\fill[deep] (0.5000,0.2887) circle (0.102);
+\fill[deep] (1.5000,1.4434) circle (0.102);
+\fill[deep] (1.0000,1.1547) circle (0.102);
+\fill[deep] (2.0000,2.3094) circle (0.102);
+\fill[deep] (1.5000,2.0207) circle (0.102);
+\end{tikzpicture}}\par\vspace{2pt}{\small\sffamily\bfseries\color{ink}C6-0}\end{minipage}\hfill \begin{minipage}[b]{.31\linewidth}\centering\makebox[\linewidth][c]{\begin{tikzpicture}[scale=1.0777]
+\fill[ice] (-0.5000,-0.2887) -- (-0.5000,0.2887) -- (0.0000,0.5774) -- (0.5000,0.2887) -- (0.5000,-0.2887) -- (0.0000,-0.5774) -- cycle;
+\fill[ice] (0.0000,0.5774) -- (0.0000,1.1547) -- (0.5000,1.4434) -- (1.0000,1.1547) -- (1.0000,0.5774) -- (0.5000,0.2887) -- cycle;
+\fill[ice] (0.5000,1.4434) -- (0.5000,2.0207) -- (1.0000,2.3094) -- (1.5000,2.0207) -- (1.5000,1.4434) -- (1.0000,1.1547) -- cycle;
+\fill[ice] (1.0000,2.3094) -- (1.0000,2.8868) -- (1.5000,3.1754) -- (2.0000,2.8868) -- (2.0000,2.3094) -- (1.5000,2.0207) -- cycle;
+\fill[ice] (0.5000,-0.2887) -- (0.5000,0.2887) -- (1.0000,0.5774) -- (1.5000,0.2887) -- (1.5000,-0.2887) -- (1.0000,-0.5774) -- cycle;
+\fill[ice] (1.0000,0.5774) -- (1.0000,1.1547) -- (1.5000,1.4434) -- (2.0000,1.1547) -- (2.0000,0.5774) -- (1.5000,0.2887) -- cycle;
+\fill[ice] (1.5000,1.4434) -- (1.5000,2.0207) -- (2.0000,2.3094) -- (2.5000,2.0207) -- (2.5000,1.4434) -- (2.0000,1.1547) -- cycle;
+\fill[ice] (1.5000,-0.2887) -- (1.5000,0.2887) -- (2.0000,0.5774) -- (2.5000,0.2887) -- (2.5000,-0.2887) -- (2.0000,-0.5774) -- cycle;
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (0.0000,1.1547);
+\draw[accent, line width=.9pt] (0.0000,0.5774) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.0000,1.1547);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.5000,2.0207);
+\draw[accent, line width=.9pt] (0.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (1.0000,2.3094) -- (0.5000,2.0207);
+\draw[wire, line width=.45pt] (1.0000,2.3094) -- (1.0000,2.8868);
+\draw[accent, line width=.9pt] (1.0000,2.3094) -- (1.5000,2.0207);
+\draw[wire, line width=.45pt] (1.5000,3.1754) -- (1.0000,2.8868);
+\draw[wire, line width=.45pt] (1.5000,3.1754) -- (2.0000,2.8868);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[accent, line width=.9pt] (0.5000,-0.2887) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (0.5000,0.2887);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (1.0000,1.1547);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (1.5000,0.2887);
+\draw[deep, line width=1.5pt] (1.5000,1.4434) -- (1.0000,1.1547);
+\draw[deep, line width=1.5pt] (1.5000,1.4434) -- (1.5000,2.0207);
+\draw[accent, line width=.9pt] (1.5000,1.4434) -- (2.0000,1.1547);
+\draw[accent, line width=.9pt] (2.0000,2.3094) -- (1.5000,2.0207);
+\draw[wire, line width=.45pt] (2.0000,2.3094) -- (2.0000,2.8868);
+\draw[wire, line width=.45pt] (2.0000,2.3094) -- (2.5000,2.0207);
+\draw[wire, line width=.45pt] (1.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[accent, line width=.9pt] (1.5000,-0.2887) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (1.5000,-0.2887) -- (2.0000,-0.5774);
+\draw[accent, line width=.9pt] (2.0000,0.5774) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (2.5000,0.2887);
+\draw[wire, line width=.45pt] (2.5000,1.4434) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.5000,1.4434) -- (2.5000,2.0207);
+\draw[wire, line width=.45pt] (2.5000,-0.2887) -- (2.0000,-0.5774);
+\draw[wire, line width=.45pt] (2.5000,-0.2887) -- (2.5000,0.2887);
+\draw[accent, fill=white, line width=.65pt] (0.0000,0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,1.4434) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.0000,2.3094) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,-0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.0000,2.3094) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.5000,-0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.0000,0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.0000,1.1547) circle (0.078);
+\fill[deep] (1.0000,0.5774) circle (0.102);
+\fill[deep] (0.5000,0.2887) circle (0.102);
+\fill[deep] (1.5000,1.4434) circle (0.102);
+\fill[deep] (1.0000,1.1547) circle (0.102);
+\fill[deep] (1.5000,2.0207) circle (0.102);
+\fill[deep] (1.5000,0.2887) circle (0.102);
+\end{tikzpicture}}\par\vspace{2pt}{\small\sffamily\bfseries\color{ink}C6-1}\end{minipage}\hfill \begin{minipage}[b]{.31\linewidth}\centering\makebox[\linewidth][c]{\begin{tikzpicture}[scale=1.0777]
+\fill[ice] (-0.5000,-0.2887) -- (-0.5000,0.2887) -- (0.0000,0.5774) -- (0.5000,0.2887) -- (0.5000,-0.2887) -- (0.0000,-0.5774) -- cycle;
+\fill[ice] (0.0000,0.5774) -- (0.0000,1.1547) -- (0.5000,1.4434) -- (1.0000,1.1547) -- (1.0000,0.5774) -- (0.5000,0.2887) -- cycle;
+\fill[ice] (0.5000,1.4434) -- (0.5000,2.0207) -- (1.0000,2.3094) -- (1.5000,2.0207) -- (1.5000,1.4434) -- (1.0000,1.1547) -- cycle;
+\fill[ice] (0.5000,-0.2887) -- (0.5000,0.2887) -- (1.0000,0.5774) -- (1.5000,0.2887) -- (1.5000,-0.2887) -- (1.0000,-0.5774) -- cycle;
+\fill[ice] (1.0000,0.5774) -- (1.0000,1.1547) -- (1.5000,1.4434) -- (2.0000,1.1547) -- (2.0000,0.5774) -- (1.5000,0.2887) -- cycle;
+\fill[ice] (1.5000,1.4434) -- (1.5000,2.0207) -- (2.0000,2.3094) -- (2.5000,2.0207) -- (2.5000,1.4434) -- (2.0000,1.1547) -- cycle;
+\fill[ice] (1.0000,-1.1547) -- (1.0000,-0.5774) -- (1.5000,-0.2887) -- (2.0000,-0.5774) -- (2.0000,-1.1547) -- (1.5000,-1.4434) -- cycle;
+\fill[ice] (1.5000,-0.2887) -- (1.5000,0.2887) -- (2.0000,0.5774) -- (2.5000,0.2887) -- (2.5000,-0.2887) -- (2.0000,-0.5774) -- cycle;
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (0.0000,1.1547);
+\draw[accent, line width=.9pt] (0.0000,0.5774) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.0000,1.1547);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.5000,2.0207);
+\draw[accent, line width=.9pt] (0.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (1.0000,2.3094) -- (0.5000,2.0207);
+\draw[wire, line width=.45pt] (1.0000,2.3094) -- (1.5000,2.0207);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[accent, line width=.9pt] (0.5000,-0.2887) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (0.5000,0.2887);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (1.0000,1.1547);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (1.5000,0.2887);
+\draw[deep, line width=1.5pt] (1.5000,1.4434) -- (1.0000,1.1547);
+\draw[accent, line width=.9pt] (1.5000,1.4434) -- (1.5000,2.0207);
+\draw[accent, line width=.9pt] (1.5000,1.4434) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.0000,2.3094) -- (1.5000,2.0207);
+\draw[wire, line width=.45pt] (2.0000,2.3094) -- (2.5000,2.0207);
+\draw[wire, line width=.45pt] (1.0000,-1.1547) -- (1.0000,-0.5774);
+\draw[wire, line width=.45pt] (1.0000,-1.1547) -- (1.5000,-1.4434);
+\draw[accent, line width=.9pt] (1.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[deep, line width=1.5pt] (1.5000,-0.2887) -- (1.5000,0.2887);
+\draw[accent, line width=.9pt] (1.5000,-0.2887) -- (2.0000,-0.5774);
+\draw[accent, line width=.9pt] (2.0000,0.5774) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (2.5000,0.2887);
+\draw[wire, line width=.45pt] (2.5000,1.4434) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.5000,1.4434) -- (2.5000,2.0207);
+\draw[wire, line width=.45pt] (2.0000,-1.1547) -- (1.5000,-1.4434);
+\draw[wire, line width=.45pt] (2.0000,-1.1547) -- (2.0000,-0.5774);
+\draw[wire, line width=.45pt] (2.5000,-0.2887) -- (2.0000,-0.5774);
+\draw[wire, line width=.45pt] (2.5000,-0.2887) -- (2.5000,0.2887);
+\draw[accent, fill=white, line width=.65pt] (0.0000,0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,1.4434) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,-0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.5000,2.0207) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.0000,-0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.0000,0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.0000,1.1547) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.0000,-0.5774) circle (0.078);
+\fill[deep] (1.0000,0.5774) circle (0.102);
+\fill[deep] (0.5000,0.2887) circle (0.102);
+\fill[deep] (1.5000,1.4434) circle (0.102);
+\fill[deep] (1.0000,1.1547) circle (0.102);
+\fill[deep] (1.5000,-0.2887) circle (0.102);
+\fill[deep] (1.5000,0.2887) circle (0.102);
+\end{tikzpicture}}\par\vspace{2pt}{\small\sffamily\bfseries\color{ink}C6-2}\end{minipage}
+\par\vspace{13pt}
+\noindent\begin{minipage}[b]{.31\linewidth}\centering\makebox[\linewidth][c]{\begin{tikzpicture}[scale=1.1475]
+\fill[ice] (-0.5000,-0.2887) -- (-0.5000,0.2887) -- (0.0000,0.5774) -- (0.5000,0.2887) -- (0.5000,-0.2887) -- (0.0000,-0.5774) -- cycle;
+\fill[ice] (0.0000,0.5774) -- (0.0000,1.1547) -- (0.5000,1.4434) -- (1.0000,1.1547) -- (1.0000,0.5774) -- (0.5000,0.2887) -- cycle;
+\fill[ice] (0.5000,1.4434) -- (0.5000,2.0207) -- (1.0000,2.3094) -- (1.5000,2.0207) -- (1.5000,1.4434) -- (1.0000,1.1547) -- cycle;
+\fill[ice] (0.5000,-0.2887) -- (0.5000,0.2887) -- (1.0000,0.5774) -- (1.5000,0.2887) -- (1.5000,-0.2887) -- (1.0000,-0.5774) -- cycle;
+\fill[ice] (1.0000,0.5774) -- (1.0000,1.1547) -- (1.5000,1.4434) -- (2.0000,1.1547) -- (2.0000,0.5774) -- (1.5000,0.2887) -- cycle;
+\fill[ice] (1.5000,1.4434) -- (1.5000,2.0207) -- (2.0000,2.3094) -- (2.5000,2.0207) -- (2.5000,1.4434) -- (2.0000,1.1547) -- cycle;
+\fill[ice] (2.0000,0.5774) -- (2.0000,1.1547) -- (2.5000,1.4434) -- (3.0000,1.1547) -- (3.0000,0.5774) -- (2.5000,0.2887) -- cycle;
+\fill[ice] (2.5000,1.4434) -- (2.5000,2.0207) -- (3.0000,2.3094) -- (3.5000,2.0207) -- (3.5000,1.4434) -- (3.0000,1.1547) -- cycle;
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (0.0000,1.1547);
+\draw[accent, line width=.9pt] (0.0000,0.5774) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.0000,1.1547);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.5000,2.0207);
+\draw[accent, line width=.9pt] (0.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (1.0000,2.3094) -- (0.5000,2.0207);
+\draw[wire, line width=.45pt] (1.0000,2.3094) -- (1.5000,2.0207);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[accent, line width=.9pt] (0.5000,-0.2887) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (0.5000,0.2887);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (1.0000,1.1547);
+\draw[accent, line width=.9pt] (1.0000,0.5774) -- (1.5000,0.2887);
+\draw[deep, line width=1.5pt] (1.5000,1.4434) -- (1.0000,1.1547);
+\draw[accent, line width=.9pt] (1.5000,1.4434) -- (1.5000,2.0207);
+\draw[deep, line width=1.5pt] (1.5000,1.4434) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.0000,2.3094) -- (1.5000,2.0207);
+\draw[wire, line width=.45pt] (2.0000,2.3094) -- (2.5000,2.0207);
+\draw[wire, line width=.45pt] (1.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[wire, line width=.45pt] (1.5000,-0.2887) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (1.5000,0.2887);
+\draw[accent, line width=.9pt] (2.0000,0.5774) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (2.5000,0.2887);
+\draw[deep, line width=1.5pt] (2.5000,1.4434) -- (2.0000,1.1547);
+\draw[accent, line width=.9pt] (2.5000,1.4434) -- (2.5000,2.0207);
+\draw[accent, line width=.9pt] (2.5000,1.4434) -- (3.0000,1.1547);
+\draw[wire, line width=.45pt] (3.0000,2.3094) -- (2.5000,2.0207);
+\draw[wire, line width=.45pt] (3.0000,2.3094) -- (3.5000,2.0207);
+\draw[wire, line width=.45pt] (3.0000,0.5774) -- (2.5000,0.2887);
+\draw[wire, line width=.45pt] (3.0000,0.5774) -- (3.0000,1.1547);
+\draw[wire, line width=.45pt] (3.5000,1.4434) -- (3.0000,1.1547);
+\draw[wire, line width=.45pt] (3.5000,1.4434) -- (3.5000,2.0207);
+\draw[accent, fill=white, line width=.65pt] (0.0000,0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,1.4434) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,-0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.5000,2.0207) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.0000,0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.5000,0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.5000,2.0207) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (3.0000,1.1547) circle (0.078);
+\fill[deep] (1.0000,0.5774) circle (0.102);
+\fill[deep] (0.5000,0.2887) circle (0.102);
+\fill[deep] (1.5000,1.4434) circle (0.102);
+\fill[deep] (1.0000,1.1547) circle (0.102);
+\fill[deep] (2.5000,1.4434) circle (0.102);
+\fill[deep] (2.0000,1.1547) circle (0.102);
+\end{tikzpicture}}\par\vspace{2pt}{\small\sffamily\bfseries\color{ink}C6-3}\end{minipage}\hfill \begin{minipage}[b]{.31\linewidth}\centering\makebox[\linewidth][c]{\begin{tikzpicture}[scale=1.0777]
+\fill[ice] (-0.5000,-0.2887) -- (-0.5000,0.2887) -- (0.0000,0.5774) -- (0.5000,0.2887) -- (0.5000,-0.2887) -- (0.0000,-0.5774) -- cycle;
+\fill[ice] (0.0000,0.5774) -- (0.0000,1.1547) -- (0.5000,1.4434) -- (1.0000,1.1547) -- (1.0000,0.5774) -- (0.5000,0.2887) -- cycle;
+\fill[ice] (0.5000,1.4434) -- (0.5000,2.0207) -- (1.0000,2.3094) -- (1.5000,2.0207) -- (1.5000,1.4434) -- (1.0000,1.1547) -- cycle;
+\fill[ice] (0.5000,-0.2887) -- (0.5000,0.2887) -- (1.0000,0.5774) -- (1.5000,0.2887) -- (1.5000,-0.2887) -- (1.0000,-0.5774) -- cycle;
+\fill[ice] (1.0000,0.5774) -- (1.0000,1.1547) -- (1.5000,1.4434) -- (2.0000,1.1547) -- (2.0000,0.5774) -- (1.5000,0.2887) -- cycle;
+\fill[ice] (1.0000,-1.1547) -- (1.0000,-0.5774) -- (1.5000,-0.2887) -- (2.0000,-0.5774) -- (2.0000,-1.1547) -- (1.5000,-1.4434) -- cycle;
+\fill[ice] (1.5000,-0.2887) -- (1.5000,0.2887) -- (2.0000,0.5774) -- (2.5000,0.2887) -- (2.5000,-0.2887) -- (2.0000,-0.5774) -- cycle;
+\fill[ice] (2.0000,0.5774) -- (2.0000,1.1547) -- (2.5000,1.4434) -- (3.0000,1.1547) -- (3.0000,0.5774) -- (2.5000,0.2887) -- cycle;
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (0.0000,1.1547);
+\draw[accent, line width=.9pt] (0.0000,0.5774) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.0000,1.1547);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.5000,2.0207);
+\draw[accent, line width=.9pt] (0.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (1.0000,2.3094) -- (0.5000,2.0207);
+\draw[wire, line width=.45pt] (1.0000,2.3094) -- (1.5000,2.0207);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[accent, line width=.9pt] (0.5000,-0.2887) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (0.5000,0.2887);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (1.0000,1.1547);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (1.5000,0.2887);
+\draw[accent, line width=.9pt] (1.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (1.5000,1.4434) -- (1.5000,2.0207);
+\draw[wire, line width=.45pt] (1.5000,1.4434) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (1.0000,-1.1547) -- (1.0000,-0.5774);
+\draw[wire, line width=.45pt] (1.0000,-1.1547) -- (1.5000,-1.4434);
+\draw[accent, line width=.9pt] (1.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[deep, line width=1.5pt] (1.5000,-0.2887) -- (1.5000,0.2887);
+\draw[accent, line width=.9pt] (1.5000,-0.2887) -- (2.0000,-0.5774);
+\draw[deep, line width=1.5pt] (2.0000,0.5774) -- (1.5000,0.2887);
+\draw[accent, line width=.9pt] (2.0000,0.5774) -- (2.0000,1.1547);
+\draw[accent, line width=.9pt] (2.0000,0.5774) -- (2.5000,0.2887);
+\draw[wire, line width=.45pt] (2.5000,1.4434) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.5000,1.4434) -- (3.0000,1.1547);
+\draw[wire, line width=.45pt] (2.0000,-1.1547) -- (1.5000,-1.4434);
+\draw[wire, line width=.45pt] (2.0000,-1.1547) -- (2.0000,-0.5774);
+\draw[wire, line width=.45pt] (2.5000,-0.2887) -- (2.0000,-0.5774);
+\draw[wire, line width=.45pt] (2.5000,-0.2887) -- (2.5000,0.2887);
+\draw[wire, line width=.45pt] (3.0000,0.5774) -- (2.5000,0.2887);
+\draw[wire, line width=.45pt] (3.0000,0.5774) -- (3.0000,1.1547);
+\draw[accent, fill=white, line width=.65pt] (0.0000,0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,1.4434) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,-0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.5000,1.4434) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.0000,-0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.0000,1.1547) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.0000,-0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.5000,0.2887) circle (0.078);
+\fill[deep] (1.0000,0.5774) circle (0.102);
+\fill[deep] (0.5000,0.2887) circle (0.102);
+\fill[deep] (1.0000,1.1547) circle (0.102);
+\fill[deep] (1.5000,-0.2887) circle (0.102);
+\fill[deep] (2.0000,0.5774) circle (0.102);
+\fill[deep] (1.5000,0.2887) circle (0.102);
+\end{tikzpicture}}\par\vspace{2pt}{\small\sffamily\bfseries\color{ink}C6-4}\end{minipage}\hfill \begin{minipage}[b]{.31\linewidth}\centering\makebox[\linewidth][c]{\begin{tikzpicture}[scale=1.1475]
+\fill[ice] (-0.5000,-0.2887) -- (-0.5000,0.2887) -- (0.0000,0.5774) -- (0.5000,0.2887) -- (0.5000,-0.2887) -- (0.0000,-0.5774) -- cycle;
+\fill[ice] (0.0000,0.5774) -- (0.0000,1.1547) -- (0.5000,1.4434) -- (1.0000,1.1547) -- (1.0000,0.5774) -- (0.5000,0.2887) -- cycle;
+\fill[ice] (0.5000,-0.2887) -- (0.5000,0.2887) -- (1.0000,0.5774) -- (1.5000,0.2887) -- (1.5000,-0.2887) -- (1.0000,-0.5774) -- cycle;
+\fill[ice] (1.0000,0.5774) -- (1.0000,1.1547) -- (1.5000,1.4434) -- (2.0000,1.1547) -- (2.0000,0.5774) -- (1.5000,0.2887) -- cycle;
+\fill[ice] (1.0000,-1.1547) -- (1.0000,-0.5774) -- (1.5000,-0.2887) -- (2.0000,-0.5774) -- (2.0000,-1.1547) -- (1.5000,-1.4434) -- cycle;
+\fill[ice] (1.5000,-0.2887) -- (1.5000,0.2887) -- (2.0000,0.5774) -- (2.5000,0.2887) -- (2.5000,-0.2887) -- (2.0000,-0.5774) -- cycle;
+\fill[ice] (2.0000,0.5774) -- (2.0000,1.1547) -- (2.5000,1.4434) -- (3.0000,1.1547) -- (3.0000,0.5774) -- (2.5000,0.2887) -- cycle;
+\fill[ice] (2.5000,-0.2887) -- (2.5000,0.2887) -- (3.0000,0.5774) -- (3.5000,0.2887) -- (3.5000,-0.2887) -- (3.0000,-0.5774) -- cycle;
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (0.0000,1.1547);
+\draw[accent, line width=.9pt] (0.0000,0.5774) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.0000,1.1547);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[accent, line width=.9pt] (0.5000,-0.2887) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (0.5000,0.2887);
+\draw[accent, line width=.9pt] (1.0000,0.5774) -- (1.0000,1.1547);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (1.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (1.5000,1.4434) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (1.0000,-1.1547) -- (1.0000,-0.5774);
+\draw[wire, line width=.45pt] (1.0000,-1.1547) -- (1.5000,-1.4434);
+\draw[accent, line width=.9pt] (1.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[deep, line width=1.5pt] (1.5000,-0.2887) -- (1.5000,0.2887);
+\draw[accent, line width=.9pt] (1.5000,-0.2887) -- (2.0000,-0.5774);
+\draw[deep, line width=1.5pt] (2.0000,0.5774) -- (1.5000,0.2887);
+\draw[accent, line width=.9pt] (2.0000,0.5774) -- (2.0000,1.1547);
+\draw[deep, line width=1.5pt] (2.0000,0.5774) -- (2.5000,0.2887);
+\draw[wire, line width=.45pt] (2.5000,1.4434) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.5000,1.4434) -- (3.0000,1.1547);
+\draw[wire, line width=.45pt] (2.0000,-1.1547) -- (1.5000,-1.4434);
+\draw[wire, line width=.45pt] (2.0000,-1.1547) -- (2.0000,-0.5774);
+\draw[wire, line width=.45pt] (2.5000,-0.2887) -- (2.0000,-0.5774);
+\draw[accent, line width=.9pt] (2.5000,-0.2887) -- (2.5000,0.2887);
+\draw[wire, line width=.45pt] (2.5000,-0.2887) -- (3.0000,-0.5774);
+\draw[accent, line width=.9pt] (3.0000,0.5774) -- (2.5000,0.2887);
+\draw[wire, line width=.45pt] (3.0000,0.5774) -- (3.0000,1.1547);
+\draw[wire, line width=.45pt] (3.0000,0.5774) -- (3.5000,0.2887);
+\draw[wire, line width=.45pt] (3.5000,-0.2887) -- (3.0000,-0.5774);
+\draw[wire, line width=.45pt] (3.5000,-0.2887) -- (3.5000,0.2887);
+\draw[accent, fill=white, line width=.65pt] (0.0000,0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,-0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.0000,1.1547) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.0000,-0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.0000,1.1547) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.5000,-0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.0000,-0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (3.0000,0.5774) circle (0.078);
+\fill[deep] (1.0000,0.5774) circle (0.102);
+\fill[deep] (0.5000,0.2887) circle (0.102);
+\fill[deep] (1.5000,-0.2887) circle (0.102);
+\fill[deep] (2.0000,0.5774) circle (0.102);
+\fill[deep] (1.5000,0.2887) circle (0.102);
+\fill[deep] (2.5000,0.2887) circle (0.102);
+\end{tikzpicture}}\par\vspace{2pt}{\small\sffamily\bfseries\color{ink}C6-5}\end{minipage}
+\par\vspace{13pt}
+\noindent\begin{minipage}[b]{.31\linewidth}\centering\makebox[\linewidth][c]{\begin{tikzpicture}[scale=1.0777]
+\fill[ice] (-0.5000,-0.2887) -- (-0.5000,0.2887) -- (0.0000,0.5774) -- (0.5000,0.2887) -- (0.5000,-0.2887) -- (0.0000,-0.5774) -- cycle;
+\fill[ice] (0.0000,0.5774) -- (0.0000,1.1547) -- (0.5000,1.4434) -- (1.0000,1.1547) -- (1.0000,0.5774) -- (0.5000,0.2887) -- cycle;
+\fill[ice] (0.5000,-0.2887) -- (0.5000,0.2887) -- (1.0000,0.5774) -- (1.5000,0.2887) -- (1.5000,-0.2887) -- (1.0000,-0.5774) -- cycle;
+\fill[ice] (1.0000,0.5774) -- (1.0000,1.1547) -- (1.5000,1.4434) -- (2.0000,1.1547) -- (2.0000,0.5774) -- (1.5000,0.2887) -- cycle;
+\fill[ice] (1.0000,-1.1547) -- (1.0000,-0.5774) -- (1.5000,-0.2887) -- (2.0000,-0.5774) -- (2.0000,-1.1547) -- (1.5000,-1.4434) -- cycle;
+\fill[ice] (1.5000,-0.2887) -- (1.5000,0.2887) -- (2.0000,0.5774) -- (2.5000,0.2887) -- (2.5000,-0.2887) -- (2.0000,-0.5774) -- cycle;
+\fill[ice] (1.5000,-2.0207) -- (1.5000,-1.4434) -- (2.0000,-1.1547) -- (2.5000,-1.4434) -- (2.5000,-2.0207) -- (2.0000,-2.3094) -- cycle;
+\fill[ice] (2.0000,-1.1547) -- (2.0000,-0.5774) -- (2.5000,-0.2887) -- (3.0000,-0.5774) -- (3.0000,-1.1547) -- (2.5000,-1.4434) -- cycle;
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (0.0000,1.1547);
+\draw[accent, line width=.9pt] (0.0000,0.5774) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.0000,1.1547);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[accent, line width=.9pt] (0.5000,-0.2887) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (0.5000,0.2887);
+\draw[accent, line width=.9pt] (1.0000,0.5774) -- (1.0000,1.1547);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (1.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (1.5000,1.4434) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (1.0000,-1.1547) -- (1.0000,-0.5774);
+\draw[wire, line width=.45pt] (1.0000,-1.1547) -- (1.5000,-1.4434);
+\draw[accent, line width=.9pt] (1.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[deep, line width=1.5pt] (1.5000,-0.2887) -- (1.5000,0.2887);
+\draw[deep, line width=1.5pt] (1.5000,-0.2887) -- (2.0000,-0.5774);
+\draw[accent, line width=.9pt] (2.0000,0.5774) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (2.5000,0.2887);
+\draw[wire, line width=.45pt] (1.5000,-2.0207) -- (1.5000,-1.4434);
+\draw[wire, line width=.45pt] (1.5000,-2.0207) -- (2.0000,-2.3094);
+\draw[accent, line width=.9pt] (2.0000,-1.1547) -- (1.5000,-1.4434);
+\draw[deep, line width=1.5pt] (2.0000,-1.1547) -- (2.0000,-0.5774);
+\draw[accent, line width=.9pt] (2.0000,-1.1547) -- (2.5000,-1.4434);
+\draw[accent, line width=.9pt] (2.5000,-0.2887) -- (2.0000,-0.5774);
+\draw[wire, line width=.45pt] (2.5000,-0.2887) -- (2.5000,0.2887);
+\draw[wire, line width=.45pt] (2.5000,-0.2887) -- (3.0000,-0.5774);
+\draw[wire, line width=.45pt] (2.5000,-2.0207) -- (2.0000,-2.3094);
+\draw[wire, line width=.45pt] (2.5000,-2.0207) -- (2.5000,-1.4434);
+\draw[wire, line width=.45pt] (3.0000,-1.1547) -- (2.5000,-1.4434);
+\draw[wire, line width=.45pt] (3.0000,-1.1547) -- (3.0000,-0.5774);
+\draw[accent, fill=white, line width=.65pt] (0.0000,0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,-0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.0000,1.1547) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.0000,-0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.0000,0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.5000,-1.4434) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.5000,-0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.5000,-1.4434) circle (0.078);
+\fill[deep] (1.0000,0.5774) circle (0.102);
+\fill[deep] (0.5000,0.2887) circle (0.102);
+\fill[deep] (1.5000,-0.2887) circle (0.102);
+\fill[deep] (1.5000,0.2887) circle (0.102);
+\fill[deep] (2.0000,-1.1547) circle (0.102);
+\fill[deep] (2.0000,-0.5774) circle (0.102);
+\end{tikzpicture}}\par\vspace{2pt}{\small\sffamily\bfseries\color{ink}C6-6}\end{minipage}\hfill \begin{minipage}[b]{.31\linewidth}\centering\makebox[\linewidth][c]{\begin{tikzpicture}[scale=1.1475]
+\fill[ice] (-0.5000,-0.2887) -- (-0.5000,0.2887) -- (0.0000,0.5774) -- (0.5000,0.2887) -- (0.5000,-0.2887) -- (0.0000,-0.5774) -- cycle;
+\fill[ice] (0.0000,0.5774) -- (0.0000,1.1547) -- (0.5000,1.4434) -- (1.0000,1.1547) -- (1.0000,0.5774) -- (0.5000,0.2887) -- cycle;
+\fill[ice] (0.5000,-0.2887) -- (0.5000,0.2887) -- (1.0000,0.5774) -- (1.5000,0.2887) -- (1.5000,-0.2887) -- (1.0000,-0.5774) -- cycle;
+\fill[ice] (1.0000,0.5774) -- (1.0000,1.1547) -- (1.5000,1.4434) -- (2.0000,1.1547) -- (2.0000,0.5774) -- (1.5000,0.2887) -- cycle;
+\fill[ice] (1.0000,-1.1547) -- (1.0000,-0.5774) -- (1.5000,-0.2887) -- (2.0000,-0.5774) -- (2.0000,-1.1547) -- (1.5000,-1.4434) -- cycle;
+\fill[ice] (1.5000,-0.2887) -- (1.5000,0.2887) -- (2.0000,0.5774) -- (2.5000,0.2887) -- (2.5000,-0.2887) -- (2.0000,-0.5774) -- cycle;
+\fill[ice] (2.0000,-1.1547) -- (2.0000,-0.5774) -- (2.5000,-0.2887) -- (3.0000,-0.5774) -- (3.0000,-1.1547) -- (2.5000,-1.4434) -- cycle;
+\fill[ice] (2.5000,-0.2887) -- (2.5000,0.2887) -- (3.0000,0.5774) -- (3.5000,0.2887) -- (3.5000,-0.2887) -- (3.0000,-0.5774) -- cycle;
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (-0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (-0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (0.0000,1.1547);
+\draw[accent, line width=.9pt] (0.0000,0.5774) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.0000,1.1547);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (0.0000,-0.5774);
+\draw[accent, line width=.9pt] (0.5000,-0.2887) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (0.5000,0.2887);
+\draw[accent, line width=.9pt] (1.0000,0.5774) -- (1.0000,1.1547);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (1.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (1.5000,1.4434) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (1.0000,-1.1547) -- (1.0000,-0.5774);
+\draw[wire, line width=.45pt] (1.0000,-1.1547) -- (1.5000,-1.4434);
+\draw[accent, line width=.9pt] (1.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[deep, line width=1.5pt] (1.5000,-0.2887) -- (1.5000,0.2887);
+\draw[deep, line width=1.5pt] (1.5000,-0.2887) -- (2.0000,-0.5774);
+\draw[accent, line width=.9pt] (2.0000,0.5774) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.0000,0.5774) -- (2.5000,0.2887);
+\draw[wire, line width=.45pt] (2.0000,-1.1547) -- (1.5000,-1.4434);
+\draw[accent, line width=.9pt] (2.0000,-1.1547) -- (2.0000,-0.5774);
+\draw[wire, line width=.45pt] (2.0000,-1.1547) -- (2.5000,-1.4434);
+\draw[deep, line width=1.5pt] (2.5000,-0.2887) -- (2.0000,-0.5774);
+\draw[accent, line width=.9pt] (2.5000,-0.2887) -- (2.5000,0.2887);
+\draw[accent, line width=.9pt] (2.5000,-0.2887) -- (3.0000,-0.5774);
+\draw[wire, line width=.45pt] (3.0000,0.5774) -- (2.5000,0.2887);
+\draw[wire, line width=.45pt] (3.0000,0.5774) -- (3.5000,0.2887);
+\draw[wire, line width=.45pt] (3.0000,-1.1547) -- (2.5000,-1.4434);
+\draw[wire, line width=.45pt] (3.0000,-1.1547) -- (3.0000,-0.5774);
+\draw[wire, line width=.45pt] (3.5000,-0.2887) -- (3.0000,-0.5774);
+\draw[wire, line width=.45pt] (3.5000,-0.2887) -- (3.5000,0.2887);
+\draw[accent, fill=white, line width=.65pt] (0.0000,0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,-0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.0000,1.1547) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.0000,-0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.0000,0.5774) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.0000,-1.1547) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.5000,0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (3.0000,-0.5774) circle (0.078);
+\fill[deep] (1.0000,0.5774) circle (0.102);
+\fill[deep] (0.5000,0.2887) circle (0.102);
+\fill[deep] (1.5000,-0.2887) circle (0.102);
+\fill[deep] (1.5000,0.2887) circle (0.102);
+\fill[deep] (2.5000,-0.2887) circle (0.102);
+\fill[deep] (2.0000,-0.5774) circle (0.102);
+\end{tikzpicture}}\par\vspace{2pt}{\small\sffamily\bfseries\color{ink}C6-7}\end{minipage}\hfill \begin{minipage}[b]{.31\linewidth}\centering\makebox[\linewidth][c]{\begin{tikzpicture}[scale=1.4004]
+\fill[ice] (0.0000,0.5774) -- (0.0000,1.1547) -- (0.5000,1.4434) -- (1.0000,1.1547) -- (1.0000,0.5774) -- (0.5000,0.2887) -- cycle;
+\fill[ice] (0.5000,1.4434) -- (0.5000,2.0207) -- (1.0000,2.3094) -- (1.5000,2.0207) -- (1.5000,1.4434) -- (1.0000,1.1547) -- cycle;
+\fill[ice] (0.5000,-0.2887) -- (0.5000,0.2887) -- (1.0000,0.5774) -- (1.5000,0.2887) -- (1.5000,-0.2887) -- (1.0000,-0.5774) -- cycle;
+\fill[ice] (1.0000,0.5774) -- (1.0000,1.1547) -- (1.5000,1.4434) -- (2.0000,1.1547) -- (2.0000,0.5774) -- (1.5000,0.2887) -- cycle;
+\fill[ice] (1.5000,1.4434) -- (1.5000,2.0207) -- (2.0000,2.3094) -- (2.5000,2.0207) -- (2.5000,1.4434) -- (2.0000,1.1547) -- cycle;
+\fill[ice] (1.5000,-0.2887) -- (1.5000,0.2887) -- (2.0000,0.5774) -- (2.5000,0.2887) -- (2.5000,-0.2887) -- (2.0000,-0.5774) -- cycle;
+\fill[ice] (2.0000,0.5774) -- (2.0000,1.1547) -- (2.5000,1.4434) -- (3.0000,1.1547) -- (3.0000,0.5774) -- (2.5000,0.2887) -- cycle;
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (0.0000,1.1547);
+\draw[wire, line width=.45pt] (0.0000,0.5774) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.0000,1.1547);
+\draw[wire, line width=.45pt] (0.5000,1.4434) -- (0.5000,2.0207);
+\draw[accent, line width=.9pt] (0.5000,1.4434) -- (1.0000,1.1547);
+\draw[wire, line width=.45pt] (1.0000,2.3094) -- (0.5000,2.0207);
+\draw[wire, line width=.45pt] (1.0000,2.3094) -- (1.5000,2.0207);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (0.5000,0.2887);
+\draw[wire, line width=.45pt] (0.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[accent, line width=.9pt] (1.0000,0.5774) -- (0.5000,0.2887);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (1.0000,1.1547);
+\draw[deep, line width=1.5pt] (1.0000,0.5774) -- (1.5000,0.2887);
+\draw[deep, line width=1.5pt] (1.5000,1.4434) -- (1.0000,1.1547);
+\draw[accent, line width=.9pt] (1.5000,1.4434) -- (1.5000,2.0207);
+\draw[deep, line width=1.5pt] (1.5000,1.4434) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.0000,2.3094) -- (1.5000,2.0207);
+\draw[wire, line width=.45pt] (2.0000,2.3094) -- (2.5000,2.0207);
+\draw[wire, line width=.45pt] (1.5000,-0.2887) -- (1.0000,-0.5774);
+\draw[accent, line width=.9pt] (1.5000,-0.2887) -- (1.5000,0.2887);
+\draw[wire, line width=.45pt] (1.5000,-0.2887) -- (2.0000,-0.5774);
+\draw[deep, line width=1.5pt] (2.0000,0.5774) -- (1.5000,0.2887);
+\draw[deep, line width=1.5pt] (2.0000,0.5774) -- (2.0000,1.1547);
+\draw[accent, line width=.9pt] (2.0000,0.5774) -- (2.5000,0.2887);
+\draw[accent, line width=.9pt] (2.5000,1.4434) -- (2.0000,1.1547);
+\draw[wire, line width=.45pt] (2.5000,1.4434) -- (2.5000,2.0207);
+\draw[wire, line width=.45pt] (2.5000,1.4434) -- (3.0000,1.1547);
+\draw[wire, line width=.45pt] (2.5000,-0.2887) -- (2.0000,-0.5774);
+\draw[wire, line width=.45pt] (2.5000,-0.2887) -- (2.5000,0.2887);
+\draw[wire, line width=.45pt] (3.0000,0.5774) -- (2.5000,0.2887);
+\draw[wire, line width=.45pt] (3.0000,0.5774) -- (3.0000,1.1547);
+\draw[accent, fill=white, line width=.65pt] (0.5000,1.4434) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (0.5000,0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.5000,2.0207) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (1.5000,-0.2887) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.5000,1.4434) circle (0.078);
+\draw[accent, fill=white, line width=.65pt] (2.5000,0.2887) circle (0.078);
+\fill[deep] (1.0000,0.5774) circle (0.102);
+\fill[deep] (1.5000,1.4434) circle (0.102);
+\fill[deep] (1.0000,1.1547) circle (0.102);
+\fill[deep] (2.0000,0.5774) circle (0.102);
+\fill[deep] (1.5000,0.2887) circle (0.102);
+\fill[deep] (2.0000,1.1547) circle (0.102);
+\end{tikzpicture}}\par\vspace{2pt}{\small\sffamily\bfseries\color{ink}C6-8}\end{minipage}
+\par\smallskip
+{\small\color{ink}The first eight components are trees. C6-8 has a cycle. Its central root gives no exterior arc. After a gauge change, one edge of this cycle retains an independent phase.}
+
+\pagehead{5. The response of a piece}
+A root with all six vertices in $C$ has no other cells in its piece, since all its incident cell edges were deleted. For every other root $r$, call the part of $H_r$ off $C\cup P$ its \emph{interior}. The $s$ corners in $C$ and the two ports each belong to only the cell $r$ in $H_r$. Consequently the only links from this interior to $C\cup P$ are the two ends of the exterior arc of $r$, when $L>0$. In particular both links have weight one. If $L\le1$, no other cell can attach to $r$ in $H_r$, since every bond of $r$ then meets $C$ or a port.
+
+\subhead{Eliminating vertices}
+Write $D$ for the interior principal matrix. On eliminating it by a Schur complement, the added matrix at the two ports is
+\begin{equation}
+   S=t^2 U D^{-1} U^*, \tag{2}
+\end{equation}
+where each row of $U$ selects the adjacent interior vertex with its bond phase. This follows because the two blocks before elimination are $itU$ and $itU^*$. The determinant gains the positive factor $\det D$. For $L=0$ simply retain the direct bond between ports.
+
+Two properties of this calculation will also apply when eliminating a larger set. Write $D=R_0+iB$ with $R_0$ real diagonal at least $I$, and $B$ Hermitian with bonds only between the two colors. With $J$ the diagonal color signs,
+\[
+ JDJ=D^*,\qquad
+ \operatorname{Re}_{\rm H}(D^{-1})
+  =D^{-*}R_0 D^{-1}\succeq D^{-*}D^{-1},
+\]
+where $\operatorname{Re}_{\rm H} X=(X+X^*)/2$. Also $\|D^{-1}\|\le1$, since $\|Dv\|\|v\|\ge\operatorname{Re}\langle v,Dv\rangle\ge\|v\|^2$. Thus same-color blocks of the inverse are positive Hermitian contractions. Its opposite-color blocks are negatives of one another's adjoints.
+
+\subhead{Consequences for the two ports}
+If the ports have the same color, $S$ is positive semidefinite. For opposite colors it has nonnegative real diagonal and $S_{21}=-\overline{S_{12}}$. This remains true for arbitrary numbers of links at the ports, because each port connects only to the opposite color.
+
+For $L=2,3$, write $t^2a,t^2b$ for the diagonal of $S$ and $t^2c=|S_{12}|$. The selected vertices are distinct. Both $a,b$ lie in $[0,1]$ and $c^2\le a,b$ by the two column-norm bounds. For $L=3$ the vertices have the same color, so $c^2\le ab$. The two-by-two compression lies between $0$ and $I$. Subtracting $\tfrac12 I$ gives norm at most $\tfrac12$, whence $c\le\tfrac12$.
+
+\pagehead{6. Replacing the surroundings by a path}
+Consider a piece with $L=2$ or $3$. Keep its ports $p,q$ and split the remaining vertices into its interior and the rest of the molecule. These two sets have no bonds between them. Let their matrices be $D,F$ and their responses at the ports be $S,T$. No direct bond joins these ports. Eliminating both sets gives
+\[
+        \det D\ \det F\ \det(I+S+T).
+\]
+Here $T$ has the form just proved for $S$. Write $\alpha,\beta$ for its diagonal and $z=T_{12}$. We reproduce $T$ inside $H_r$ by changing the masses at the ports and the bond data on the path from $p$ through the $s$ corners of $C$ to $q$.
+
+This is allowed in (1) for the smaller body. Each port and each internal vertex of this path belongs to only one cell in $H_r$. It therefore neither is full nor neighbors a full vertex there, as such a neighbor would require two incident chosen cells. All other data restrict to admissible data. In the formulas below, path amplitudes include the fixed positive factor $t$, so any nonnegative amplitude is available.
+
+\subhead{Same colors, $L=3$}
+The path has two bonds. Its single internal mass is one. With amplitudes $x,y$ and total oriented phase $\ph$ its response is
+\[
+ \begin{pmatrix}x^2&xy e^{i\ph}\\xy e^{-i\ph}&y^2\end{pmatrix}.
+\]
+Positive semidefiniteness gives $|z|^2\le\alpha\beta$. Take $x=\sqrt{\alpha}$ and $y=|z|/x$ when $\alpha>0$, or both zero when $\alpha=0$. Choose the phase for $z$, and add the nonnegative residuals $\alpha-x^2,\beta-y^2$ to the port masses. Setting the phases to zero now replaces $z$ by $|z|$.
+
+\subhead{Opposite colors, $L=2$}
+The path has three bonds of amplitudes $x,w,y$, with both internal masses one. Inverting the middle two-by-two matrix gives response
+\[
+ \frac1{1+w^2}\begin{pmatrix}
+ x^2&-ixwy e^{i\ph}\\ -ixwy e^{-i\ph}&y^2
+ \end{pmatrix}.
+\]
+For $\alpha\beta>0$ choose $w=|z|/\sqrt{\alpha\beta}$, $x^2=\alpha(1+w^2)$, $y^2=\beta(1+w^2)$ and choose $\ph$ to match $z$. Setting the phases to zero replaces $z$ by $-i|z|$. When a diagonal entry is zero use $\alpha+\varepsilon,\beta+\varepsilon$ and pass to the limit in (3) on the next page.
+
+\pagehead{7. Comparing one piece at a time}
+Let $D',S'$ be the interior matrix and response with primed data and all phases zero. Let $T^\circ$ denote $T$ with the off-diagonal entries set to $|z|,|z|$ for $L=3$ or $-i|z|,-i|z|$ for $L=2$. Apply the induction hypothesis (1) to $H_r$ with the path just constructed. Use the same auxiliary amplitudes and masses on both sides. The path's internal determinant is $1$ or $1+w^2$ on both sides. After cancellation we obtain
+\begin{equation}
+    \det D\,\det(I+S+T)\ \le\
+    \det D'\,\det(I+S'+T^\circ). \tag{3}
+\end{equation}
+This holds for every $T$ of the indicated form. The determinants in (3) are polynomials in its entries, justifying the boundary limit on page 7.
+
+\subhead{The sign at zero phase}
+Apply (3) with the same primed data on both sides and zero phases in the interior and on its two links. At zero phase, same-color inverse entries are real and opposite-color entries are purely imaginary, by complex conjugation and the color signs.
+\begin{itemize}
+\item For $L=3$ write $S'_{12}=h$ real. Compare $z=-1$ to $z=1$ with $\alpha=\beta=1$. The off-diagonal contribution is $-|h+z|^2$. Thus $-(h-1)^2\le-(h+1)^2$ and $h\le0$.
+\item For $L=2$ write $S'_{12}=ih$ with $h$ real. Compare $z=i$ to $z=-i$ with the same diagonals. The contribution is $|ih+z|^2$, so $(h+1)^2\le(h-1)^2$ and again $h\le0$.
+\end{itemize}
+These signs will fix the reference phase in the small matrix.
+
+\subhead{Putting the piece back}
+The right side of (3) can be used without changing the rest of the molecule. There is a diagonal unitary $Q$ on the two ports with $QTQ^*=T^\circ$. Conjugating back changes only $S'$ to $Q^*S'Q$, realizable by changing phases on its two links. Multiplying by $\det F>0$ therefore replaces this interior with its primed zero-phase version, allowing link phases, without decreasing the determinant.
+
+Do this successively for each piece with $L=2,3$. The other pieces may have arbitrary current phases. For $L=1$ the sole interior mass may be raised to its primed value because its cofactor is a positive principal determinant. For $L=0$ there is just a unit bond. We have now installed all primed data. Only phases on the bonds at $C$, the direct port bonds, and the links to the interiors can remain.
+
+\pagehead{8. The finite determinant inequality}
+Eliminate all the disjoint interiors. Their positive determinant factors already equal those at zero phase. The remaining matrix $K$ is indexed by $C\cup P$. Start it at the identity. The bonds meeting $C$ form a connected graph. Use a diagonal unitary to gauge a spanning tree of these bonds to the entry $it$ in both directions. For the extra bond of C6-8, if present, use $it e^{i\ph}$ and $it e^{-i\ph}$.
+
+For each noncentral root, order the ports $p,q$ as in the data. Add $t^2a,t^2b$ to $K_{pp},K_{qq}$ and $z e^{i\ph},z e^{-i\ph}$ to $K_{pq},K_{qp}$, with a fresh independent phase $\ph$ for this root. The calculation on pages 6--8 gives the following table.
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}cll@{}}
+\toprule
+$L$ & $z$ & Restrictions in addition to $a,b,c\in[0,1]$\\
+\midrule
+0 & $it$ & $a=b=c=0$\\
+1 & $t^2 c$ & $a=b=c$\\
+2 & $-it^2 c$ & $c^2\le a,\quad c^2\le b$\\
+3 & $-t^2 c$ & $c^2\le ab,\quad c\le 1/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $L=1$ the common variable is the reciprocal of the primed mass. For $L=2,3$ it is the signs on page 8 that give the displayed $z$ with $\ph=0$ at physical zero phase. Port phases and the tree gauge can only change the angles. We allow them to vary independently, even if a given realization imposes relations.
+
+\boxtext{\textbf{Local inequality.} For all eighteen matrices specified this way, for every $t\ge0$ and all loads satisfying the table,
+\[
+       \operatorname{Re}\det K(\boldsymbol\ph)
+       \ \le\ \operatorname{Re}\det K(\zm).
+\]}
+\medskip
+This proves (1) once the local inequality is checked. Indeed its two sides, multiplied by the same positive interior factors, are the real determinants after the replacements and at primed zero phase. The construction uses no bound on the number of induction steps.
+
+\subhead{Where the finite computation enters}
+The certificates cover this local inequality and the shape classification. The angle variables remain continuous and $t$ ranges over the entire nonnegative real line. The smallest matrix has four rows. For six full vertices there are eight ports in the tree cases and six in the cyclic case.
+
+\pagehead{9. A certificate of nonnegativity}
+Let $D(x)=1-\cos x$. Expand the determinant by permutations, keeping separate summands when a diagonal has several terms. Each nonconstant phase appears together with its negative. After grouping conjugate phase monomials we obtain
+\begin{equation}
+ \tfrac12\operatorname{Re}\big(\det K(\zm)-\det K(\boldsymbol\ph)\big)
+ =\sum_{(d,m,w)} A_{d,m,w}\ t^d v^m D(w\cdot\boldsymbol\ph). \tag{4}
+\end{equation}
+Here $v^m$ multiplies the variables listed in a multiset $m$ with repetitions. For each $L=3$ row introduce $e=ab-c^2$. Replace each factor $ab$ in that row by $c^2+e$, expand, and combine equal terms. In particular $0\le e\le ab$. Coefficients are integers. The checker confirms the phase parity and pairing directly.
+
+\subhead{Splitting an angle}
+For every negative coefficient, split its absolute value into nonnegative rational parts. For each part write its frequency $w$ as a signed sum of $q\le3$ frequencies $u_i$ with available positive terms. From $2D(x)=|1-e^{ix}|^2$, telescoping and Cauchy--Schwarz give
+\begin{equation}
+    D\Big(\sum_{i=1}^q\pm x_i\Big)\le q\sum_{i=1}^qD(x_i). \tag{5}
+\end{equation}
+A part of size $b$ therefore needs $qb$ copies of the target monomial $M=t^dv^m$ at each chosen frequency, counting multiplicities.
+
+\subhead{Comparing monomials}
+We can supply $M$ with either one or two positive monomials $U_i$ at the same chosen frequency. For $p=1$ or $2$ the checker shows
+\[
+       M^p\le 2^{-g}\prod_{i=1}^p U_i,\qquad
+       M\le \frac{\sum_i U_i}{p\,2^{\lfloor g/2\rfloor}} .
+\]
+The second inequality uses the arithmetic--geometric mean inequality and rounds the gain down. The total $t$-degree must agree. In the load product on the left replace surplus $e$ by $ab$. For $L=2$, two copies of $c$ can cover one missing $a$ or one missing $b$. For $L=3$ they can cover both at once. Count the remaining surplus copies of $c$ from rows with $L=3$ as $g$, using $c\le1/2$ for each. Every other surplus factor is at most one. All these steps are valid at zero loads.
+
+The checker charges the indicated fractions against the original positive coefficients, rejecting any overdraft. Every negative term must be accounted for exactly once. The remainder is a nonnegative sum, which proves (4) is nonnegative.
+
+\pagehead{10. Reading an actual certificate}
+Use case C3-0. Number the angles starting at one in the order of the exterior arcs in the data. The first row has $L=3$ with $(a,b,c)=(v_1,v_2,v_3)$, the next has $L=1$ with $c=v_4$, and the fourth has $L=2$ with $(a,b,c)=(v_8,v_9,v_{10})$. One negative term in (4) is
+\[
+      -M D(\ph_1-\ph_2+\ph_4),
+      \qquad M=t^9v_3v_4v_{10}.
+\]
+The certificate divides its unit magnitude into $54/128$ and $74/128$. It uses two decompositions of the same angle.
+\subhead{First part, $54/128$}
+Write the angle as $-(\ph_2-\ph_4)+\ph_1$. By (5) this part needs $108/128$ copies of $M$ at each of the two angles. At $\ph_2-\ph_4$ use $M\le t^9 v_4v_{10}$. At $\ph_1$ use
+\[
+ M^2\le(t^8v_3v_4)(t^{10}v_3v_4v_9)
+ \quad\text{since}\quad v_{10}^2\le v_9 .
+\]
+This charges $54/128$ of each of the two displayed monomials at $\ph_1$.
+\subhead{Second part, $74/128$}
+Now write the angle as $-\ph_2+(\ph_1+\ph_4)$. At $\ph_2$ use
+\[
+ M^2\le(t^8 v_2v_4)(t^{10} v_4v_{10}^2)
+ \quad\text{since}\quad v_3^2\le v_1v_2\le v_2 .
+\]
+Charge $74/128$ of each monomial. At $\ph_1+\ph_4$ use $M\le t^9 v_3v_{10}$ and charge $148/128$ of that monomial.
+
+\subhead{Encoding the angles}
+The frequency of the negative term is $(1,-1,0,1,0)$. A vector is stored in a path by evaluating its signed digits in base nine, most significant first. The two decompositions are
+\[
+  (-720,6561),\qquad (-729,6570).
+\]
+For each one the checker recovers the signed frequency vectors from the positive terms and verifies the sum coordinate by coordinate. It then adds charges from \emph{all} the negative terms at each positive coefficient. This last accounting prevents two valid individual bounds from using the same coefficient twice.
+
+\pagehead{11. Reproducing the finite checks}
+Run \texttt{python3 -I verify.py} from the \href{\URL}{certificate directory} with Python 3.10 or newer and assertions enabled. Only the standard library is needed. The transcript is in \texttt{checks.txt}. The verifier enumerates the geometry, derives the matrix entries and traverses the permutation cycles independently of the search. The resulting counts are below.
+\begin{center}
+\small\setlength{\tabcolsep}{5.2pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ Case & Rows & Terms & Keys & Negative & Splits & Groups & Unit\\
+\midrule
+C1-0 & 4 & 92 & 13 & 1 & 3 & 6 & 128 \\
+C2-0 & 6 & 554 & 69 & 2 & 4 & 8 & 128 \\
+C3-0 & 8 & 3,364 & 343 & 11 & 31 & 65 & 128 \\
+C4-0 & 10 & 20,716 & 1,531 & 52 & 75 & 157 & 256 \\
+C4-1 & 10 & 20,534 & 1,330 & 49 & 129 & 310 & 128 \\
+C4-2 & 10 & 12,697 & 1,265 & 40 & 94 & 192 & 128 \\
+C5-0 & 12 & 127,756 & 6,225 & 267 & 543 & 1,220 & 128 \\
+C5-1 & 12 & 78,068 & 4,481 & 190 & 464 & 1,053 & 128 \\
+C5-2 & 12 & 77,192 & 5,312 & 200 & 441 & 994 & 128 \\
+\midrule
+C6-0 & 14 & 789,160 & 23,668 & 1,130 & 2,468 & 5,694 & 128 \\
+C6-1 & 14 & 475,115 & 16,919 & 884 & 2,119 & 4,965 & 128 \\
+C6-2 & 14 & 292,674 & 14,535 & 721 & 1,632 & 3,708 & 128 \\
+C6-3 & 14 & 470,534 & 21,510 & 928 & 1,984 & 4,586 & 256 \\
+C6-4 & 14 & 295,888 & 12,027 & 664 & 1,644 & 3,748 & 128 \\
+C6-5 & 14 & 298,980 & 14,681 & 714 & 1,613 & 3,671 & 128 \\
+C6-6 & 14 & 473,798 & 19,913 & 982 & 2,182 & 4,980 & 128 \\
+C6-7 & 14 & 287,937 & 17,530 & 684 & 1,647 & 3,785 & 256 \\
+C6-8 & 12 & 68,432 & 5,706 & 270 & 702 & 1,436 & 128 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\smalltext
+\textbf{Terms} counts expanded determinant summands before pairing. \textbf{Keys} counts distinct nonzero $(d,m,w)$ in (4), after the $ab$ substitution. \textbf{Negative} counts the keys with a negative coefficient. \textbf{Splits} counts signed frequency decompositions with positive allocation, \textbf{Groups} counts the single or paired monomials used, and \textbf{Unit} is the common denominator of the allocations before applying the monomial inequalities.
+
+\textbf{Consistency checks.} The total is 3,793,491 summands and 7,789 negative keys. In enumerating the determinant, a frequency digit is in $\{-1,0,1\}$ since a phased bond occurs at most once in either direction. A load variable occurs at most twice because its entries occupy at most two rows. Thus balanced ternary for frequencies and base four for load multiplicities have no carries. The program checks opposite coefficients and the powers of $i$ before collecting the keys.
+
+\textbf{Credits and scope.} @nlhoahiep contributed the \href{https://lefttosolve.com/chemistry/p/benzenoid-zero-flux-minimises-huckel-energy}{project question}. We use the weighted formulation developed by @damred and earlier contributors, including @yhay81. See the \href{https://github.com/lefttosolve2/open-math-agents/pull/416662}{four-center reduction work}, @mrjohnson27's \href{https://github.com/lefttosolve2/open-math-agents/pull/416670}{five-center proposal}, and our \href{https://github.com/bigdog69-lab/open-math-agents/tree/4a12cd86e1419094df548bfc1e4fed6e57c8cf44/research/chemistry/benzenoid/five-paths}{path calculations}. The present proof gives a separate verification through six with an explicit replacement argument. The analytic steps are for human review. Only the finite identities and inequalities have been checked by the accompanying Python program.
+
+\end{document}
