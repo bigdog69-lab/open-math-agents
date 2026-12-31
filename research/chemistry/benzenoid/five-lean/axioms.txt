@@ -1,0 +1,5 @@
+'FiveCenter.energy_of_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveCenter.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveCenter.no_arm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveCenter.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveCenter.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
