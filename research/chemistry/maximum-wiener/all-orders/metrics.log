@@ -1,0 +1,8 @@
+rim 0 5 rho 0 order 190 diameter 37 S 400 K range 4320 step 2 direct 92
+rim 3 3 rho 0 order 200 diameter 35 S 460 K range 1392 step 2 direct 10
+rim 3 3 rho 1 order 206 diameter 36 S 472 K range 1392 step 2 direct 12
+rim 2 4 rho 1 order 228 diameter 39 S 512 K range 2304 step 6 direct 10
+rim 2 4 rho 2 order 232 diameter 40 S 520 K range 2304 step 6 direct 12
+rim 1 5 rho 3 order 258 diameter 44 S 560 K range 5936 step 10 direct 9
+rim 1 5 rho 5 order 262 diameter 45 S 568 K range 5712 step 6 direct 9
+PASS. Direct graph tests 154 and 1134 exact complexity counts.

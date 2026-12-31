@@ -1,0 +1,1899 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,microtype,tikz,fancyhdr}
+\usepackage[hmargin=.95in,top=.94in,bottom=.93in,headheight=16pt]{geometry}
+\definecolor{ink}{HTML}{132E43}
+\definecolor{deep}{HTML}{005952}
+\definecolor{accent}{HTML}{00776C}
+\definecolor{ice}{HTML}{DDF3EF}
+\definecolor{sand}{HTML}{FFF2DC}
+\definecolor{ochre}{HTML}{AD6311}
+\definecolor{wire}{HTML}{6C899D}
+\definecolor{link}{HTML}{085B98}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={Extremal fullerenes and the Wiener index},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{ink}Chemical graph theory}
+\rhead{\small\sffamily\color{deep}Extremal fullerenes}
+\lfoot{\small\color{ink}Mathematical chemistry \ \textbar\ Fullerenes}
+\rfoot{\small\color{ink}\thepage}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\resettext}{\fontsize{11.5pt}{14.2pt}\selectfont\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}}
+\newcommand{\smalltext}{\fontsize{10.9pt}{13pt}\selectfont\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\pagehead}[1]{\clearpage\resettext{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\subhead}[1]{\par\medskip{\large\sffamily\bfseries\color{deep}#1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\bc}{\mathcal B}
+\newcommand{\topic}{https://lefttosolve.com/chemistry/p/fullerene-maximum-wiener-index-nanotubes}
+\newcommand{\home}{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/maximum-wiener}
+\newcommand{\smcap}[1]{{\footnotesize\sffamily\bfseries\color{deep}#1}}
+\newcommand{\capline}[1]{\par{\small\color{ink}#1\par}}
+\newcommand{\defeq}{\mathrel{:=}}
+\newcommand{\mm}{\mathrm{max}}
+\newcommand{\wt}[1]{\hfill{\normalfont\small\sffamily\color{accent}#1}}
+\newcommand{\articleurl}{https://doi.org/10.3390/math7111071}
+\newcommand{\arxivurl}{https://arxiv.org/abs/1905.01699}
+\newcommand{\dc}[1]{\textcolor{deep}{\textbf{#1}}}
+\begin{document}
+\raggedbottom
+\thispagestyle{first}
+\resettext
+\smcap{CHEMICAL GRAPH THEORY \quad / \quad RESEARCH NOTE FOR REVIEW}
+
+{\fontsize{25pt}{29pt}\selectfont\sffamily\bfseries\color{ink}
+Extremal fullerenes and the\\Wiener index\par}
+\vspace{2pt}
+{\sffamily\color{deep}@bigdog69-lab with OpenAI Codex\quad\textbar\quad 31 December 2026}
+
+The Wiener index adds the shortest bond distances over all unordered pairs of atoms. Among the fullerenes of a given order, which have the largest sum?
+
+\begin{center}\begin{tikzpicture}[x=.855cm,y=.855cm,line join=round,line cap=round]
+\draw[line width=0.48pt,ink!17] (5.961,0.058)--(6.291,0.637);
+\draw[line width=0.48pt,ink!17] (5.961,0.058)--(6.322,-0.499);
+\draw[line width=0.48pt,ink!17] (5.304,0.044)--(5.961,0.058);
+\draw[line width=0.48pt,ochre!17] (6.291,0.637)--(6.933,0.779);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (5.961,0.058) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (6.291,0.637) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (6.322,-0.499)--(6.952,-0.369);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (6.322,-0.499) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (4.977,0.610)--(5.304,0.044);
+\draw[line width=0.48pt,ochre!17] (5.997,1.142)--(6.291,0.637);
+\draw[line width=0.48pt,ochre!17] (6.933,0.779)--(7.272,0.217);
+\draw[line width=0.48pt,ink!17] (5.008,-0.526)--(5.304,0.044);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (5.304,0.044) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (6.933,0.779) circle[radius=0.76pt];
+\draw[line width=0.48pt,ochre!17] (7.272,0.217)--(6.952,-0.369);
+\draw[line width=0.48pt,ink!17] (6.056,-0.992)--(6.322,-0.499);
+\draw[line width=0.48pt,ink!17] (4.320,0.596)--(4.977,0.610);
+\draw[line width=0.48pt,ochre!17] (6.991,1.309)--(6.933,0.779);
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (7.272,0.217) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (6.952,-0.369) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (4.977,0.610) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (4.352,-0.540)--(5.008,-0.526);
+\draw[line width=0.48pt,ink!17] (3.990,0.017)--(4.320,0.596);
+\draw[line width=0.48pt,ink!17] (4.977,0.610)--(5.340,1.129);
+\draw[line width=0.48pt,ink!17] (3.990,0.017)--(4.352,-0.540);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (5.008,-0.526) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (3.333,0.003)--(3.990,0.017);
+\draw[line width=0.48pt,ink!17] (5.340,1.129)--(5.997,1.142);
+\draw[line width=0.48pt,ink!17] (5.008,-0.526)--(5.399,-1.006);
+\draw[line width=0.48pt,ochre!17] (7.359,-0.737)--(6.952,-0.369);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (3.990,0.017) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (5.997,1.142) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (4.320,0.596) circle[radius=0.76pt];
+\draw[line width=0.48pt,ochre!17] (7.745,0.252)--(7.272,0.217);
+\draw[line width=0.48pt,ink!17] (5.399,-1.006)--(6.056,-0.992);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (4.352,-0.540) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (3.006,0.568)--(3.333,0.003);
+\draw[line width=0.48pt,ink!17] (4.026,1.101)--(4.320,0.596);
+\draw[line width=0.48pt,ochre!17] (5.997,1.142)--(6.389,1.539);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (6.056,-0.992) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (3.038,-0.568)--(3.333,0.003);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (3.333,0.003) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (5.340,1.129) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (4.086,-1.034)--(4.352,-0.540);
+\draw[line width=0.48pt,ochre!17] (6.389,1.539)--(6.991,1.309);
+\draw[line width=0.48pt,ink!17] (6.056,-0.992)--(6.469,-1.337);
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (6.991,1.309) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (5.399,-1.006) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (2.349,0.554)--(3.006,0.568);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (3.006,0.568) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (2.381,-0.581)--(3.038,-0.568);
+\draw[line width=0.48pt,ink!17] (2.020,-0.025)--(2.349,0.554);
+\draw[line width=0.48pt,ink!17] (3.006,0.568)--(3.369,1.087);
+\draw[line width=0.48pt,ink!17] (5.075,1.512)--(5.340,1.129);
+\draw[line width=0.48pt,ink!17] (2.020,-0.025)--(2.381,-0.581);
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (7.359,-0.737) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (3.038,-0.568) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (1.363,-0.039)--(2.020,-0.025);
+\draw[line width=0.48pt,ink!17] (3.369,1.087)--(4.026,1.101);
+\draw[line width=0.48pt,ink!17] (3.038,-0.568)--(3.429,-1.047);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (2.020,-0.025) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (4.026,1.101) circle[radius=0.76pt];
+\draw[line width=0.48pt,ochre!17] (7.118,-1.261)--(7.359,-0.737);
+\draw[line width=0.48pt,ink!17] (5.156,-1.364)--(5.399,-1.006);
+\draw[line width=0.48pt,ochre!17] (7.359,-0.737)--(7.801,-0.364);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (2.349,0.554) circle[radius=0.76pt];
+\draw[line width=0.48pt,ochre!17] (7.391,1.303)--(6.991,1.309);
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (6.389,1.539) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (7.745,0.252) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (3.429,-1.047)--(4.086,-1.034);
+\draw[line width=0.48pt,ochre!17] (7.801,-0.364)--(7.745,0.252);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (2.381,-0.581) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (1.035,0.527)--(1.363,-0.039);
+\draw[line width=0.48pt,ink!17] (2.055,1.060)--(2.349,0.554);
+\draw[line width=0.48pt,ink!17] (4.026,1.101)--(4.419,1.498);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (4.086,-1.034) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (1.067,-0.609)--(1.363,-0.039);
+\draw[line width=0.48pt,ochre!17] (6.469,-1.337)--(7.118,-1.261);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (1.363,-0.039) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (3.369,1.087) circle[radius=0.76pt];
+\draw[line width=0.48pt,ochre!17] (7.803,0.780)--(7.745,0.252);
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (6.469,-1.337) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (2.115,-1.075)--(2.381,-0.581);
+\draw[line width=0.48pt,ink!17] (4.086,-1.034)--(4.499,-1.378);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (3.429,-1.047) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (0.378,0.513)--(1.035,0.527);
+\draw[line width=0.48pt,ink!17] (4.419,1.498)--(5.075,1.512);
+\draw[line width=0.48pt,ink!17] (6.147,1.754)--(6.389,1.539);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (1.035,0.527) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (0.410,-0.623)--(1.067,-0.609);
+\draw[line width=0.48pt,ink!17] (0.049,-0.066)--(0.378,0.513);
+\draw[line width=0.48pt,ink!17] (1.035,0.527)--(1.398,1.046);
+\draw[line width=0.48pt,ink!17] (3.105,1.470)--(3.369,1.087);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (5.075,1.512) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (0.049,-0.066)--(0.410,-0.623);
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (7.118,-1.261) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (7.801,-0.364) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (1.067,-0.609) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-0.608,-0.080)--(0.049,-0.066);
+\draw[line width=0.48pt,ink!17] (1.398,1.046)--(2.055,1.060);
+\draw[line width=0.48pt,ochre!17] (7.391,1.303)--(7.803,0.780);
+\draw[line width=0.48pt,ink!17] (1.067,-0.609)--(1.458,-1.089);
+\draw[line width=0.48pt,ink!17] (4.499,-1.378)--(5.156,-1.364);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (0.049,-0.066) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (2.055,1.060) circle[radius=0.76pt];
+\draw[line width=0.48pt,ochre!17] (6.238,-1.517)--(6.469,-1.337);
+\draw[line width=0.48pt,ink!17] (3.185,-1.406)--(3.429,-1.047);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (0.378,0.513) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (4.419,1.498) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (5.156,-1.364) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (1.458,-1.089)--(2.115,-1.075);
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (7.391,1.303) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (5.075,1.512)--(5.490,1.740);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (0.410,-0.623) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-0.935,0.485)--(-0.608,-0.080);
+\draw[line width=0.48pt,ink!17] (0.085,1.018)--(0.378,0.513);
+\draw[line width=0.48pt,ink!17] (2.055,1.060)--(2.448,1.457);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (2.115,-1.075) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (7.803,0.780) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-0.904,-0.650)--(-0.608,-0.080);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-0.608,-0.080) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (1.398,1.046) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (4.499,-1.378) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (0.144,-1.116)--(0.410,-0.623);
+\draw[line width=0.76pt,ochre!44] (7.232,-1.348)--(7.118,-1.261);
+\draw[line width=0.76pt,ochre!44] (7.915,-0.450)--(7.801,-0.364);
+\draw[line width=0.48pt,ink!17] (5.156,-1.364)--(5.581,-1.531);
+\draw[line width=0.48pt,ink!17] (2.115,-1.075)--(2.528,-1.419);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (1.458,-1.089) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-1.592,0.472)--(-0.935,0.485);
+\draw[line width=0.48pt,ink!17] (2.448,1.457)--(3.105,1.470);
+\draw[line width=0.48pt,ink!17] (4.176,1.712)--(4.419,1.498);
+\draw[line width=0.48pt,ink!17] (5.490,1.740)--(6.147,1.754);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-0.935,0.485) circle[radius=0.76pt];
+\draw[line width=0.76pt,ochre!44] (7.156,1.493)--(7.391,1.303);
+\draw[line width=0.48pt,ink!17] (-1.561,-0.664)--(-0.904,-0.650);
+\draw[line width=0.48pt,ink!17] (-1.922,-0.108)--(-1.592,0.472);
+\draw[line width=0.48pt,ink!17] (-0.935,0.485)--(-0.572,1.004);
+\draw[line width=0.48pt,ink!17] (1.134,1.429)--(1.398,1.046);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (3.105,1.470) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-1.922,-0.108)--(-1.561,-0.664);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (6.147,1.754) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-0.904,-0.650) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-2.579,-0.121)--(-1.922,-0.108);
+\draw[line width=0.48pt,ink!17] (-0.572,1.004)--(0.085,1.018);
+\draw[line width=0.48pt,ink!17] (-0.904,-0.650)--(-0.513,-1.130);
+\draw[line width=0.76pt,ochre!44] (7.917,0.693)--(7.803,0.780);
+\draw[line width=0.48pt,ink!17] (2.528,-1.419)--(3.185,-1.406);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-1.922,-0.108) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (0.085,1.018) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (4.267,-1.558)--(4.499,-1.378);
+\draw[line width=0.48pt,ink!17] (1.214,-1.447)--(1.458,-1.089);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-1.592,0.472) circle[radius=0.76pt];
+\draw[line width=0.76pt,ink!44] (5.581,-1.531)--(6.238,-1.517);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (2.448,1.457) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (3.185,-1.406) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-0.513,-1.130)--(0.144,-1.116);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (5.490,1.740) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (3.105,1.470)--(3.519,1.698);
+\filldraw[draw=white,line width=.25pt,fill=ochre!67] (6.238,-1.517) circle[radius=1.1pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-1.561,-0.664) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-2.906,0.444)--(-2.579,-0.121);
+\draw[line width=0.48pt,ink!17] (-1.886,0.977)--(-1.592,0.472);
+\draw[line width=0.48pt,ink!17] (0.085,1.018)--(0.477,1.415);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (0.144,-1.116) circle[radius=0.76pt];
+\draw[line width=0.76pt,ink!44] (6.147,1.754)--(6.572,1.786);
+\draw[line width=0.48pt,ink!17] (-2.579,-0.121)--(-2.875,-0.692);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-2.579,-0.121) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-0.572,1.004) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (2.528,-1.419) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-1.561,-0.664)--(-1.827,-1.158);
+\draw[line width=0.48pt,ink!17] (3.185,-1.406)--(3.610,-1.572);
+\filldraw[draw=white,line width=.25pt,fill=deep!67] (5.581,-1.531) circle[radius=1.1pt];
+\draw[line width=0.48pt,ink!17] (0.144,-1.116)--(0.557,-1.461);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-0.513,-1.130) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-3.563,0.430)--(-2.906,0.444);
+\draw[line width=0.48pt,ink!17] (0.477,1.415)--(1.134,1.429);
+\draw[line width=0.48pt,ink!17] (2.205,1.671)--(2.448,1.457);
+\draw[line width=0.76pt,ochre!44] (6.238,-1.517)--(6.663,-1.485);
+\draw[line width=0.48pt,ink!17] (3.519,1.698)--(4.176,1.712);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-2.906,0.444) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-3.531,-0.706)--(-2.875,-0.692);
+\draw[line width=0.48pt,ink!17] (-3.563,0.430)--(-3.893,-0.149);
+\draw[line width=0.48pt,ink!17] (-2.906,0.444)--(-2.543,0.963);
+\draw[line width=0.48pt,ink!17] (-0.837,1.388)--(-0.572,1.004);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (1.134,1.429) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=ochre!67] (7.915,-0.450) circle[radius=1.1pt];
+\filldraw[draw=white,line width=.25pt,fill=ochre!67] (7.232,-1.348) circle[radius=1.1pt];
+\draw[line width=0.76pt,ink!44] (5.258,1.758)--(5.490,1.740);
+\draw[line width=0.48pt,ink!17] (-3.893,-0.149)--(-3.531,-0.706);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (4.176,1.712) circle[radius=0.76pt];
+\draw[line width=0.76pt,ink!44] (6.572,1.786)--(7.156,1.493);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-2.875,-0.692) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-4.549,-0.163)--(-3.893,-0.149);
+\draw[line width=0.48pt,ink!17] (-2.543,0.963)--(-1.886,0.977);
+\filldraw[draw=white,line width=.25pt,fill=ochre!67] (7.156,1.493) circle[radius=1.1pt];
+\draw[line width=0.48pt,ink!17] (-2.875,-0.692)--(-2.484,-1.172);
+\draw[line width=0.76pt,ochre!44] (6.663,-1.485)--(7.232,-1.348);
+\draw[line width=0.48pt,ink!17] (0.557,-1.461)--(1.214,-1.447);
+\draw[line width=1.1pt,ochre!96] (7.592,-0.915)--(7.915,-0.450);
+\draw[line width=1.1pt,ochre!96] (7.232,-1.348)--(7.592,-0.915);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-3.893,-0.149) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-1.886,0.977) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (2.296,-1.600)--(2.528,-1.419);
+\draw[line width=0.48pt,ink!17] (-0.513,-1.130)--(-0.757,-1.488);
+\draw[line width=1.1pt,ochre!96] (7.973,0.079)--(7.915,-0.450);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-3.563,0.430) circle[radius=0.76pt];
+\draw[line width=0.76pt,ink!44] (3.610,-1.572)--(4.267,-1.558);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (0.477,1.415) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (1.214,-1.447) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-2.484,-1.172)--(-1.827,-1.158);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (3.519,1.698) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (1.134,1.429)--(1.548,1.657);
+\draw[line width=0.76pt,ink!44] (5.349,-1.512)--(5.581,-1.531);
+\filldraw[draw=white,line width=.25pt,fill=deep!67] (4.267,-1.558) circle[radius=1.1pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-3.531,-0.706) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=ochre!100] (7.917,0.693) circle[radius=1.62pt];
+\draw[line width=1.1pt,ochre!96] (7.567,1.169)--(7.156,1.493);
+\draw[line width=0.48pt,ink!17] (-4.877,0.403)--(-4.549,-0.163);
+\draw[line width=0.48pt,ink!17] (-3.857,0.935)--(-3.563,0.430);
+\draw[line width=0.48pt,ink!17] (-1.886,0.977)--(-1.494,1.374);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-1.827,-1.158) circle[radius=0.76pt];
+\draw[line width=0.76pt,ink!44] (4.176,1.712)--(4.601,1.745);
+\draw[line width=1.1pt,ochre!96] (7.973,0.079)--(7.917,0.693);
+\draw[line width=0.48pt,ink!17] (-4.845,-0.733)--(-4.549,-0.163);
+\filldraw[draw=white,line width=.25pt,fill=deep!67] (6.572,1.786) circle[radius=1.1pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-4.549,-0.163) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-2.543,0.963) circle[radius=0.76pt];
+\draw[line width=1.1pt,ochre!96] (7.567,1.169)--(7.917,0.693);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (0.557,-1.461) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-3.797,-1.199)--(-3.531,-0.706);
+\draw[line width=0.48pt,ink!17] (1.214,-1.447)--(1.639,-1.613);
+\filldraw[draw=white,line width=.25pt,fill=deep!67] (3.610,-1.572) circle[radius=1.1pt];
+\draw[line width=0.48pt,ink!17] (-1.827,-1.158)--(-1.414,-1.502);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-2.484,-1.172) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-5.534,0.389)--(-4.877,0.403);
+\draw[line width=0.48pt,ink!17] (-1.494,1.374)--(-0.837,1.388);
+\draw[line width=0.48pt,ink!17] (0.234,1.629)--(0.477,1.415);
+\draw[line width=0.76pt,ink!44] (4.267,-1.558)--(4.692,-1.526);
+\draw[line width=0.48pt,ink!17] (1.548,1.657)--(2.205,1.671);
+\filldraw[draw=white,line width=.25pt,fill=ochre!100] (6.663,-1.485) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-4.877,0.403) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-5.502,-0.747)--(-4.845,-0.733);
+\draw[line width=0.48pt,ink!17] (-5.863,-0.190)--(-5.534,0.389);
+\draw[line width=0.48pt,ink!17] (-4.514,0.922)--(-4.877,0.403);
+\draw[line width=0.48pt,ink!17] (-2.807,1.346)--(-2.543,0.963);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-0.837,1.388) circle[radius=0.76pt];
+\draw[line width=0.76pt,ink!44] (3.288,1.717)--(3.519,1.698);
+\filldraw[draw=white,line width=.25pt,fill=ochre!100] (7.592,-0.915) circle[radius=1.62pt];
+\draw[line width=0.48pt,ink!17] (-5.863,-0.190)--(-5.502,-0.747);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (2.205,1.671) circle[radius=0.76pt];
+\draw[line width=0.76pt,ink!44] (4.601,1.745)--(5.258,1.758);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-4.845,-0.733) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-6.520,-0.204)--(-5.863,-0.190);
+\draw[line width=0.48pt,ink!17] (-4.514,0.922)--(-3.857,0.935);
+\draw[line width=1.1pt,ink!96] (6.340,1.606)--(6.572,1.786);
+\draw[line width=0.48pt,ink!17] (-4.845,-0.733)--(-4.454,-1.213);
+\filldraw[draw=white,line width=.25pt,fill=ochre!100] (7.973,0.079) circle[radius=1.62pt];
+\draw[line width=0.48pt,ink!17] (-1.414,-1.502)--(-0.757,-1.488);
+\filldraw[draw=white,line width=.25pt,fill=deep!67] (5.258,1.758) circle[radius=1.1pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-5.863,-0.190) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-3.857,0.935) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (0.557,-1.461)--(0.325,-1.641);
+\draw[line width=0.48pt,ink!17] (-2.727,-1.530)--(-2.484,-1.172);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-5.534,0.389) circle[radius=0.76pt];
+\draw[line width=0.76pt,ink!44] (1.639,-1.613)--(2.296,-1.600);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-1.494,1.374) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-0.757,-1.488) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=ochre!100] (7.567,1.169) circle[radius=1.62pt];
+\draw[line width=0.48pt,ink!17] (-4.454,-1.213)--(-3.797,-1.199);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (1.548,1.657) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-0.837,1.388)--(-0.423,1.616);
+\draw[line width=0.76pt,ink!44] (3.379,-1.554)--(3.610,-1.572);
+\filldraw[draw=white,line width=.25pt,fill=deep!67] (2.296,-1.600) circle[radius=1.1pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-5.502,-0.747) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-6.848,0.361)--(-6.520,-0.204);
+\draw[line width=0.48pt,ink!17] (-5.828,0.894)--(-5.534,0.389);
+\draw[line width=1.1pt,ink!96] (4.692,-1.526)--(5.349,-1.512);
+\draw[line width=0.48pt,ink!17] (-3.857,0.935)--(-3.464,1.332);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-3.797,-1.199) circle[radius=0.76pt];
+\draw[line width=0.76pt,ink!44] (2.205,1.671)--(2.631,1.703);
+\draw[line width=1.1pt,ink!96] (6.420,-1.270)--(6.663,-1.485);
+\draw[line width=0.48pt,ink!17] (-6.816,-0.775)--(-6.520,-0.204);
+\filldraw[draw=white,line width=.25pt,fill=deep!67] (4.601,1.745) circle[radius=1.1pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-6.520,-0.204) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-4.514,0.922) circle[radius=0.76pt];
+\draw[line width=1.1pt,ochre!96] (7.352,-0.674)--(7.592,-0.915);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (5.349,-1.512) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (5.258,1.758)--(5.683,1.592);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-1.414,-1.502) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-5.768,-1.241)--(-5.502,-0.747);
+\draw[line width=1.1pt,ochre!96] (7.682,-0.095)--(7.973,0.079);
+\draw[line width=0.48pt,ink!17] (-0.757,-1.488)--(-0.331,-1.655);
+\filldraw[draw=white,line width=.25pt,fill=deep!67] (1.639,-1.613) circle[radius=1.1pt];
+\draw[line width=0.48pt,ink!17] (-3.797,-1.199)--(-3.384,-1.544);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-4.454,-1.213) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-3.464,1.332)--(-2.807,1.346);
+\draw[line width=0.48pt,ink!17] (-1.736,1.588)--(-1.494,1.374);
+\draw[line width=0.76pt,ink!44] (2.296,-1.600)--(2.722,-1.567);
+\draw[line width=0.48pt,ink!17] (-0.423,1.616)--(0.234,1.629);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (4.692,-1.526) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-6.848,0.361) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-6.848,0.361)--(-6.485,0.880);
+\draw[line width=1.1pt,ochre!96] (7.367,1.021)--(7.567,1.169);
+\draw[line width=0.48pt,ink!17] (-4.778,1.305)--(-4.514,0.922);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-2.807,1.346) circle[radius=0.76pt];
+\draw[line width=0.76pt,ink!44] (1.317,1.676)--(1.548,1.657);
+\draw[line width=1.1pt,ink!96] (5.349,-1.512)--(5.764,-1.284);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (0.234,1.629) circle[radius=0.76pt];
+\draw[line width=0.76pt,ink!44] (2.631,1.703)--(3.288,1.717);
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (-6.816,-0.775) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-6.485,0.880)--(-5.828,0.894);
+\draw[line width=1.1pt,ink!96] (4.370,1.564)--(4.601,1.745);
+\draw[line width=0.48pt,ochre!17] (-6.816,-0.775)--(-6.425,-1.254);
+\draw[line width=1.1pt,ink!96] (5.683,1.592)--(6.340,1.606);
+\draw[line width=0.48pt,ink!17] (-3.384,-1.544)--(-2.727,-1.530);
+\filldraw[draw=white,line width=.25pt,fill=deep!67] (3.288,1.717) circle[radius=1.1pt];
+\draw[line width=0.48pt,ink!17] (-7.380,0.257)--(-6.848,0.361);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-5.828,0.894) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-1.645,-1.682)--(-1.414,-1.502);
+\draw[line width=0.48pt,ink!17] (-4.698,-1.571)--(-4.454,-1.213);
+\draw[line width=0.48pt,ochre!17] (-7.383,-0.897)--(-6.816,-0.775);
+\draw[line width=0.76pt,ink!44] (-0.331,-1.655)--(0.325,-1.641);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-3.464,1.332) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (6.340,1.606) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-2.727,-1.530) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-6.425,-1.254)--(-5.768,-1.241);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-0.423,1.616) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-2.807,1.346)--(-2.393,1.574);
+\draw[line width=0.76pt,ink!44] (1.639,-1.613)--(1.408,-1.595);
+\filldraw[draw=white,line width=.25pt,fill=deep!67] (0.325,-1.641) circle[radius=1.1pt];
+\draw[line width=1.1pt,ink!96] (2.722,-1.567)--(3.379,-1.554);
+\draw[line width=0.48pt,ink!17] (-5.435,1.291)--(-5.828,0.894);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-5.768,-1.241) circle[radius=0.76pt];
+\draw[line width=0.76pt,ink!44] (0.234,1.629)--(0.660,1.662);
+\draw[line width=1.1pt,ink!96] (4.450,-1.312)--(4.692,-1.526);
+\draw[line width=1.1pt,ochre!96] (7.352,-0.674)--(7.682,-0.095);
+\draw[line width=1.1pt,ink!96] (5.764,-1.284)--(6.420,-1.270);
+\filldraw[draw=white,line width=.25pt,fill=deep!67] (2.631,1.703) circle[radius=1.1pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-6.485,0.880) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (3.379,-1.554) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (6.340,1.606)--(6.754,1.261);
+\draw[line width=1.1pt,ink!96] (3.288,1.717)--(3.713,1.550);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (5.683,1.592) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-3.384,-1.544) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (6.420,-1.270) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=ochre!100] (7.352,-0.674) circle[radius=1.62pt];
+\draw[line width=0.48pt,ink!17] (-2.727,-1.530)--(-2.302,-1.696);
+\filldraw[draw=white,line width=.25pt,fill=deep!67] (-0.331,-1.655) circle[radius=1.1pt];
+\draw[line width=0.48pt,ink!17] (-5.768,-1.241)--(-5.355,-1.585);
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (-6.425,-1.254) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-5.435,1.291)--(-4.778,1.305);
+\filldraw[draw=white,line width=.25pt,fill=ochre!100] (7.682,-0.095) circle[radius=1.62pt];
+\draw[line width=0.48pt,ink!17] (-3.707,1.547)--(-3.464,1.332);
+\draw[line width=0.76pt,ink!44] (0.325,-1.641)--(0.751,-1.609);
+\draw[line width=1.1pt,ink!96] (6.420,-1.270)--(6.813,-0.873);
+\draw[line width=0.48pt,ink!17] (-2.393,1.574)--(-1.736,1.588);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (2.722,-1.567) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (6.813,-0.873)--(7.352,-0.674);
+\draw[line width=0.48pt,ink!17] (-6.749,1.263)--(-6.485,0.880);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-4.778,1.305) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (5.764,-1.284) circle[radius=1.62pt];
+\draw[line width=0.76pt,ink!44] (-0.654,1.634)--(-0.423,1.616);
+\draw[line width=1.1pt,ink!96] (3.379,-1.554)--(3.793,-1.326);
+\draw[line width=0.48pt,ochre!17] (-7.383,-0.897)--(-7.676,-0.323);
+\draw[line width=0.48pt,ochre!17] (-7.380,0.257)--(-7.676,-0.323);
+\draw[line width=1.1pt,ochre!96] (6.754,1.261)--(7.367,1.021);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-1.736,1.588) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (-7.383,-0.897) circle[radius=0.76pt];
+\draw[line width=0.76pt,ink!44] (0.660,1.662)--(1.317,1.676);
+\draw[line width=1.1pt,ochre!96] (7.423,0.404)--(7.682,-0.095);
+\draw[line width=1.1pt,ink!96] (5.440,1.234)--(5.683,1.592);
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (-7.380,0.257) circle[radius=0.76pt];
+\draw[line width=1.1pt,ink!96] (2.399,1.523)--(2.631,1.703);
+\filldraw[draw=white,line width=.25pt,fill=ochre!100] (7.367,1.021) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (3.713,1.550)--(4.370,1.564);
+\draw[line width=0.48pt,ink!17] (-5.355,-1.585)--(-4.698,-1.571);
+\filldraw[draw=white,line width=.25pt,fill=deep!67] (1.317,1.676) circle[radius=1.1pt];
+\draw[line width=0.48pt,ink!17] (-3.616,-1.724)--(-3.384,-1.544);
+\draw[line width=1.1pt,ochre!96] (7.423,0.404)--(7.367,1.021);
+\draw[line width=0.48pt,ochre!17] (-6.669,-1.613)--(-6.425,-1.254);
+\draw[line width=0.76pt,ink!44] (-2.302,-1.696)--(-1.645,-1.682);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-5.435,1.291) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (4.370,1.564) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-4.698,-1.571) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-2.393,1.574) circle[radius=0.76pt];
+\draw[line width=0.48pt,ink!17] (-4.778,1.305)--(-4.364,1.533);
+\draw[line width=0.76pt,ink!44] (-0.563,-1.636)--(-0.331,-1.655);
+\draw[line width=1.1pt,ink!96] (5.499,-0.901)--(5.764,-1.284);
+\draw[line width=0.48pt,ochre!17] (-7.383,-0.897)--(-7.297,-1.389);
+\filldraw[draw=white,line width=.25pt,fill=deep!67] (-1.645,-1.682) circle[radius=1.1pt];
+\draw[line width=1.1pt,ink!96] (0.751,-1.609)--(1.408,-1.595);
+\filldraw[draw=white,line width=.25pt,fill=ochre!100] (6.754,1.261) circle[radius=1.62pt];
+\draw[line width=0.48pt,ochre!17] (-7.380,0.257)--(-7.643,0.663);
+\draw[line width=0.76pt,ink!44] (-1.736,1.588)--(-1.311,1.620);
+\draw[line width=1.1pt,ink!96] (2.722,-1.567)--(2.479,-1.353);
+\draw[line width=1.1pt,ink!96] (3.793,-1.326)--(4.450,-1.312);
+\filldraw[draw=white,line width=.25pt,fill=deep!67] (0.660,1.662) circle[radius=1.1pt];
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (-7.676,-0.323) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (1.408,-1.595) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (4.370,1.564)--(4.783,1.220);
+\draw[line width=1.1pt,ink!96] (1.317,1.676)--(1.742,1.509);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (3.713,1.550) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-5.355,-1.585) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (4.450,-1.312) circle[radius=1.62pt];
+\draw[line width=1.1pt,ochre!96] (6.488,0.768)--(6.754,1.261);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (6.813,-0.873) circle[radius=1.62pt];
+\draw[line width=0.48pt,ink!17] (-4.698,-1.571)--(-4.273,-1.738);
+\filldraw[draw=white,line width=.25pt,fill=deep!67] (-2.302,-1.696) circle[radius=1.1pt];
+\draw[line width=0.48pt,ink!17] (-5.678,1.505)--(-5.435,1.291);
+\draw[line width=0.76pt,ink!44] (-1.645,-1.682)--(-1.220,-1.650);
+\draw[line width=1.1pt,ink!96] (4.450,-1.312)--(4.842,-0.915);
+\draw[line width=0.48pt,ink!17] (-4.364,1.533)--(-3.707,1.547);
+\draw[line width=1.1pt,ink!96] (6.519,-0.368)--(6.813,-0.873);
+\filldraw[draw=white,line width=.25pt,fill=ochre!100] (7.423,0.404) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (0.751,-1.609) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (-6.749,1.263) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (3.793,-1.326) circle[radius=1.62pt];
+\draw[line width=0.76pt,ink!44] (-2.625,1.593)--(-2.393,1.574);
+\draw[line width=1.1pt,ink!96] (1.408,-1.595)--(1.822,-1.367);
+\draw[line width=1.1pt,ink!96] (4.783,1.220)--(5.440,1.234);
+\draw[line width=1.1pt,ochre!96] (6.849,0.211)--(7.423,0.404);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-3.707,1.547) circle[radius=0.76pt];
+\draw[line width=0.48pt,ochre!17] (-7.297,-1.389)--(-6.669,-1.613);
+\draw[line width=0.76pt,ink!44] (-1.311,1.620)--(-0.654,1.634);
+\draw[line width=1.1pt,ink!96] (3.469,1.192)--(3.713,1.550);
+\draw[line width=1.1pt,ink!96] (0.428,1.481)--(0.660,1.662);
+\draw[line width=0.48pt,ochre!17] (-7.676,-0.323)--(-7.966,-0.310);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (5.440,1.234) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (1.742,1.509)--(2.399,1.523);
+\draw[line width=0.48pt,ochre!17] (-7.314,1.209)--(-6.749,1.263);
+\filldraw[draw=white,line width=.25pt,fill=deep!67] (-0.654,1.634) circle[radius=1.1pt];
+\draw[line width=1.1pt,ink!96] (5.440,1.234)--(5.831,0.754);
+\draw[line width=0.48pt,ink!17] (-5.587,-1.765)--(-5.355,-1.585);
+\draw[line width=1.1pt,ink!96] (4.842,-0.915)--(5.499,-0.901);
+\draw[line width=0.76pt,ink!44] (-4.273,-1.738)--(-3.616,-1.724);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (2.399,1.523) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (-6.669,-1.613) circle[radius=0.76pt];
+\draw[line width=1.1pt,ochre!96] (6.849,0.211)--(6.488,0.768);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-4.364,1.533) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (-7.297,-1.389) circle[radius=0.76pt];
+\draw[line width=0.48pt,ochre!17] (-6.335,1.491)--(-6.749,1.263);
+\draw[line width=0.76pt,ink!44] (-2.534,-1.678)--(-2.302,-1.696);
+\draw[line width=1.1pt,ink!96] (3.793,-1.326)--(3.528,-0.942);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (5.499,-0.901) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (5.499,-0.901)--(5.862,-0.382);
+\draw[line width=1.1pt,ink!96] (6.519,-0.368)--(6.849,0.211);
+\draw[line width=1.1pt,ink!96] (5.831,0.754)--(6.488,0.768);
+\filldraw[draw=white,line width=.25pt,fill=deep!67] (-3.616,-1.724) circle[radius=1.1pt];
+\draw[line width=0.48pt,ochre!17] (-7.314,1.209)--(-7.643,0.663);
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (-7.643,0.663) circle[radius=0.76pt];
+\draw[line width=1.1pt,ink!96] (-1.220,-1.650)--(-0.563,-1.636);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (4.783,1.220) circle[radius=1.62pt];
+\draw[line width=0.76pt,ink!44] (-3.707,1.547)--(-3.282,1.579);
+\draw[line width=1.1pt,ink!96] (0.508,-1.395)--(0.751,-1.609);
+\draw[line width=1.1pt,ink!96] (1.822,-1.367)--(2.479,-1.353);
+\filldraw[draw=white,line width=.25pt,fill=ochre!100] (6.488,0.768) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!67] (-1.311,1.620) circle[radius=1.1pt];
+\draw[line width=1.1pt,ink!96] (5.862,-0.382)--(6.519,-0.368);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-0.563,-1.636) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (2.399,1.523)--(2.812,1.179);
+\draw[line width=1.1pt,ink!96] (-0.654,1.634)--(-0.229,1.468);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (1.742,1.509) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (2.479,-1.353) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (6.519,-0.368) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (4.517,0.726)--(4.783,1.220);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (4.842,-0.915) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=ochre!100] (6.849,0.211) circle[radius=1.62pt];
+\draw[line width=0.48pt,ink!17] (-6.669,-1.613)--(-6.244,-1.779);
+\filldraw[draw=white,line width=.25pt,fill=deep!67] (-4.273,-1.738) circle[radius=1.1pt];
+\draw[line width=1.1pt,ink!96] (5.535,0.184)--(5.831,0.754);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (5.831,0.754) circle[radius=1.62pt];
+\draw[line width=0.76pt,ink!44] (-3.616,-1.724)--(-3.190,-1.692);
+\draw[line width=0.48pt,ochre!17] (-7.643,0.663)--(-7.945,0.326);
+\draw[line width=1.1pt,ink!96] (2.479,-1.353)--(2.872,-0.956);
+\draw[line width=0.48pt,ink!17] (-6.335,1.491)--(-5.678,1.505);
+\draw[line width=1.1pt,ink!96] (4.842,-0.915)--(4.548,-0.409);
+\draw[line width=1.1pt,ink!96] (5.862,-0.382)--(5.535,0.184);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-1.220,-1.650) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (1.822,-1.367) circle[radius=1.62pt];
+\draw[line width=0.76pt,ink!44] (-4.595,1.551)--(-4.364,1.533);
+\draw[line width=1.1pt,ink!96] (-0.563,-1.636)--(-0.149,-1.408);
+\draw[line width=0.48pt,ochre!17] (-7.297,-1.389)--(-7.499,-1.332);
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (-7.314,1.209) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (5.862,-0.382) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (2.812,1.179)--(3.469,1.192);
+\filldraw[draw=white,line width=.25pt,fill=deep!28] (-5.678,1.505) circle[radius=0.76pt];
+\draw[line width=0.76pt,ink!44] (-3.282,1.579)--(-2.625,1.593);
+\draw[line width=1.1pt,ink!96] (1.498,1.151)--(1.742,1.509);
+\draw[line width=1.1pt,ink!96] (-1.543,1.440)--(-1.311,1.620);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (3.469,1.192) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-0.229,1.468)--(0.428,1.481);
+\filldraw[draw=white,line width=.25pt,fill=deep!67] (-2.625,1.593) circle[radius=1.1pt];
+\draw[line width=1.1pt,ink!96] (3.469,1.192)--(3.860,0.713);
+\draw[line width=1.1pt,ink!96] (2.872,-0.956)--(3.528,-0.942);
+\draw[line width=1.1pt,ink!96] (4.878,0.170)--(5.535,0.184);
+\draw[line width=0.76pt,ink!44] (-6.244,-1.779)--(-5.587,-1.765);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (0.428,1.481) circle[radius=1.62pt];
+\draw[line width=0.48pt,ochre!17] (-7.945,0.326)--(-7.966,-0.310);
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (-7.966,-0.310) circle[radius=0.76pt];
+\draw[line width=1.1pt,ink!96] (4.517,0.726)--(4.878,0.170);
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (-6.335,1.491) circle[radius=0.76pt];
+\draw[line width=0.76pt,ink!44] (-4.504,-1.719)--(-4.273,-1.738);
+\draw[line width=1.1pt,ink!96] (1.558,-0.984)--(1.822,-1.367);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (3.528,-0.942) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (5.535,0.184) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (3.528,-0.942)--(3.892,-0.423);
+\draw[line width=1.1pt,ink!96] (4.548,-0.409)--(4.878,0.170);
+\draw[line width=1.1pt,ink!96] (3.860,0.713)--(4.517,0.726);
+\filldraw[draw=white,line width=.25pt,fill=deep!67] (-5.587,-1.765) circle[radius=1.1pt];
+\draw[line width=1.1pt,ink!96] (-3.190,-1.692)--(-2.534,-1.678);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (2.812,1.179) circle[radius=1.62pt];
+\draw[line width=0.76pt,ink!44] (-5.678,1.505)--(-5.252,1.538);
+\draw[line width=1.1pt,ink!96] (-1.462,-1.436)--(-1.220,-1.650);
+\draw[line width=1.1pt,ink!96] (-0.149,-1.408)--(0.508,-1.395);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (4.517,0.726) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!67] (-3.282,1.579) circle[radius=1.1pt];
+\draw[line width=1.1pt,ink!96] (3.892,-0.423)--(4.548,-0.409);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-2.534,-1.678) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (0.428,1.481)--(0.841,1.137);
+\draw[line width=1.1pt,ink!96] (-2.625,1.593)--(-2.199,1.426);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-0.229,1.468) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (0.508,-1.395) circle[radius=1.62pt];
+\draw[line width=0.48pt,ochre!17] (-7.314,1.209)--(-7.207,1.354);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (4.548,-0.409) circle[radius=1.62pt];
+\draw[line width=0.48pt,ochre!17] (-7.966,-0.310)--(-7.880,-0.800);
+\draw[line width=1.1pt,ink!96] (2.546,0.685)--(2.812,1.179);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (2.872,-0.956) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (4.878,0.170) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!67] (-6.244,-1.779) circle[radius=1.1pt];
+\draw[line width=1.1pt,ink!96] (3.564,0.142)--(3.860,0.713);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (3.860,0.713) circle[radius=1.62pt];
+\draw[line width=0.76pt,ink!44] (-5.587,-1.765)--(-5.161,-1.733);
+\draw[line width=1.1pt,ink!96] (0.508,-1.395)--(0.901,-0.997);
+\draw[line width=1.1pt,ink!96] (2.578,-0.451)--(2.872,-0.956);
+\draw[line width=1.1pt,ink!96] (3.564,0.142)--(3.892,-0.423);
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (-7.945,0.326) circle[radius=0.76pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-3.190,-1.692) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-0.149,-1.408) circle[radius=1.62pt];
+\draw[line width=0.76pt,ochre!44] (-6.566,1.510)--(-6.335,1.491);
+\draw[line width=1.1pt,ink!96] (-2.534,-1.678)--(-2.119,-1.450);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (3.892,-0.423) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (0.841,1.137)--(1.498,1.151);
+\draw[line width=0.76pt,ink!44] (-5.252,1.538)--(-4.595,1.551);
+\draw[line width=1.1pt,ink!96] (-0.472,1.110)--(-0.229,1.468);
+\draw[line width=0.76pt,ochre!44] (-7.499,-1.332)--(-7.880,-0.800);
+\draw[line width=1.1pt,ink!96] (-3.513,1.399)--(-3.282,1.579);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (1.498,1.151) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-2.199,1.426)--(-1.543,1.440);
+\filldraw[draw=white,line width=.25pt,fill=deep!67] (-4.595,1.551) circle[radius=1.1pt];
+\draw[line width=1.1pt,ink!96] (1.498,1.151)--(1.889,0.671);
+\filldraw[draw=white,line width=.25pt,fill=ochre!28] (-7.499,-1.332) circle[radius=0.76pt];
+\draw[line width=1.1pt,ink!96] (0.901,-0.997)--(1.558,-0.984);
+\draw[line width=1.1pt,ink!96] (2.907,0.128)--(3.564,0.142);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-1.543,1.440) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (2.546,0.685)--(2.907,0.128);
+\draw[line width=0.76pt,ink!44] (-6.475,-1.760)--(-6.244,-1.779);
+\draw[line width=1.1pt,ink!96] (-0.413,-1.025)--(-0.149,-1.408);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (1.558,-0.984) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (3.564,0.142) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (1.558,-0.984)--(1.921,-0.465);
+\draw[line width=1.1pt,ink!96] (2.578,-0.451)--(2.907,0.128);
+\draw[line width=1.1pt,ink!96] (1.889,0.671)--(2.546,0.685);
+\draw[line width=1.1pt,ink!96] (-5.161,-1.733)--(-4.504,-1.719);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (0.841,1.137) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-3.433,-1.477)--(-3.190,-1.692);
+\draw[line width=1.1pt,ink!96] (-2.119,-1.450)--(-1.462,-1.436);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (2.546,0.685) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!67] (-5.252,1.538) circle[radius=1.1pt];
+\draw[line width=1.1pt,ink!96] (1.921,-0.465)--(2.578,-0.451);
+\draw[line width=0.76pt,ochre!44] (-7.945,0.326)--(-7.838,0.470);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-4.504,-1.719) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-1.543,1.440)--(-1.129,1.096);
+\filldraw[draw=white,line width=.25pt,fill=ochre!67] (-7.880,-0.800) circle[radius=1.1pt];
+\draw[line width=1.1pt,ink!96] (-4.595,1.551)--(-4.170,1.385);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-2.199,1.426) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-1.462,-1.436) circle[radius=1.62pt];
+\draw[line width=0.76pt,ochre!44] (-7.499,-1.332)--(-7.077,-1.473);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (2.578,-0.451) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (0.575,0.644)--(0.841,1.137);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (0.901,-0.997) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (2.907,0.128) circle[radius=1.62pt];
+\draw[line width=0.76pt,ochre!44] (-7.207,1.354)--(-6.566,1.510);
+\draw[line width=1.1pt,ink!96] (1.593,0.101)--(1.889,0.671);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (1.889,0.671) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-1.462,-1.436)--(-1.070,-1.039);
+\draw[line width=1.1pt,ink!96] (0.607,-0.492)--(0.901,-0.997);
+\filldraw[draw=white,line width=.25pt,fill=ochre!67] (-7.207,1.354) circle[radius=1.1pt];
+\draw[line width=1.1pt,ink!96] (1.593,0.101)--(1.921,-0.465);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-5.161,-1.733) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-2.119,-1.450) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-4.504,-1.719)--(-4.090,-1.491);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (1.921,-0.465) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-1.129,1.096)--(-0.472,1.110);
+\draw[line width=1.1pt,ink!96] (-2.443,1.068)--(-2.199,1.426);
+\draw[line width=1.1pt,ink!96] (-5.484,1.357)--(-5.252,1.538);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-0.472,1.110) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-4.170,1.385)--(-3.513,1.399);
+\filldraw[draw=white,line width=.25pt,fill=ochre!67] (-6.566,1.510) circle[radius=1.1pt];
+\draw[line width=1.1pt,ink!96] (-0.472,1.110)--(-0.082,0.630);
+\draw[line width=1.1pt,ink!96] (-1.070,-1.039)--(-0.413,-1.025);
+\draw[line width=1.1pt,ink!96] (0.936,0.087)--(1.593,0.101);
+\draw[line width=0.76pt,ochre!44] (-7.880,-0.800)--(-7.773,-0.656);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-3.513,1.399) circle[radius=1.62pt];
+\draw[line width=0.76pt,ochre!44] (-7.207,1.354)--(-7.423,0.959);
+\draw[line width=1.1pt,ink!96] (0.575,0.644)--(0.936,0.087);
+\draw[line width=1.1pt,ink!96] (-7.077,-1.473)--(-6.475,-1.760);
+\draw[line width=1.1pt,ink!96] (-2.384,-1.066)--(-2.119,-1.450);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-0.413,-1.025) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (1.593,0.101) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-0.413,-1.025)--(-0.050,-0.506);
+\draw[line width=1.1pt,ink!96] (0.607,-0.492)--(0.936,0.087);
+\draw[line width=1.1pt,ink!96] (-0.082,0.630)--(0.575,0.644);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-1.129,1.096) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-5.404,-1.519)--(-5.161,-1.733);
+\draw[line width=1.1pt,ink!96] (-4.090,-1.491)--(-3.433,-1.477);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (0.575,0.644) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-0.050,-0.506)--(0.607,-0.492);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-6.475,-1.760) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-3.513,1.399)--(-3.100,1.054);
+\draw[line width=1.1pt,ink!96] (-6.566,1.510)--(-6.141,1.343);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-4.170,1.385) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-3.433,-1.477) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (0.607,-0.492) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=ochre!67] (-7.077,-1.473) circle[radius=1.1pt];
+\draw[line width=1.1pt,ink!96] (-1.395,0.602)--(-1.129,1.096);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-1.070,-1.039) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (0.936,0.087) circle[radius=1.62pt];
+\draw[line width=1.1pt,ochre!96] (-7.423,0.959)--(-7.838,0.470);
+\filldraw[draw=white,line width=.25pt,fill=ochre!67] (-7.838,0.470) circle[radius=1.1pt];
+\draw[line width=1.1pt,ink!96] (-0.377,0.059)--(-0.082,0.630);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-0.082,0.630) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-3.433,-1.477)--(-3.041,-1.080);
+\draw[line width=1.1pt,ink!96] (-1.364,-0.534)--(-1.070,-1.039);
+\draw[line width=1.1pt,ink!96] (-0.377,0.059)--(-0.050,-0.506);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-4.090,-1.491) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-6.475,-1.760)--(-6.061,-1.532);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-0.050,-0.506) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-3.100,1.054)--(-2.443,1.068);
+\draw[line width=1.1pt,ink!96] (-4.414,1.027)--(-4.170,1.385);
+\draw[line width=1.1pt,ochre!96] (-7.332,-1.108)--(-7.077,-1.473);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-2.443,1.068) circle[radius=1.62pt];
+\draw[line width=1.1pt,ochre!96] (-7.838,0.470)--(-7.752,-0.021);
+\draw[line width=1.1pt,ink!96] (-6.141,1.343)--(-5.484,1.357);
+\draw[line width=1.1pt,ink!96] (-2.443,1.068)--(-2.052,0.588);
+\draw[line width=1.1pt,ink!96] (-3.041,-1.080)--(-2.384,-1.066);
+\draw[line width=1.1pt,ink!96] (-1.034,0.046)--(-0.377,0.059);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-5.484,1.357) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-1.395,0.602)--(-1.034,0.046);
+\filldraw[draw=white,line width=.25pt,fill=ochre!100] (-7.423,0.959) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-4.355,-1.108)--(-4.090,-1.491);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-2.384,-1.066) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-0.377,0.059) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-2.384,-1.066)--(-2.021,-0.547);
+\draw[line width=1.1pt,ink!96] (-1.364,-0.534)--(-1.034,0.046);
+\draw[line width=1.1pt,ink!96] (-2.052,0.588)--(-1.395,0.602);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-3.100,1.054) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-6.061,-1.532)--(-5.404,-1.519);
+\draw[line width=1.1pt,ochre!96] (-7.752,-0.021)--(-7.773,-0.656);
+\filldraw[draw=white,line width=.25pt,fill=ochre!100] (-7.773,-0.656) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-1.395,0.602) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-2.021,-0.547)--(-1.364,-0.534);
+\draw[line width=1.1pt,ochre!96] (-7.773,-0.656)--(-7.332,-1.108);
+\draw[line width=1.1pt,ink!96] (-5.484,1.357)--(-5.071,1.013);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-6.141,1.343) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-5.404,-1.519) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-1.364,-0.534) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-3.366,0.561)--(-3.100,1.054);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-3.041,-1.080) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-1.034,0.046) circle[radius=1.62pt];
+\draw[line width=1.1pt,ochre!96] (-7.423,0.959)--(-7.003,0.765);
+\draw[line width=1.1pt,ink!96] (-2.348,0.018)--(-2.052,0.588);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-2.052,0.588) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-5.404,-1.519)--(-5.011,-1.122);
+\draw[line width=1.1pt,ink!96] (-3.335,-0.575)--(-3.041,-1.080);
+\draw[line width=1.1pt,ink!96] (-2.348,0.018)--(-2.021,-0.547);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-6.061,-1.532) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-2.021,-0.547) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-5.071,1.013)--(-4.414,1.027);
+\draw[line width=1.1pt,ink!96] (-6.385,0.985)--(-6.141,1.343);
+\filldraw[draw=white,line width=.25pt,fill=ochre!100] (-7.752,-0.021) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-4.414,1.027) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=ochre!100] (-7.332,-1.108) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-4.414,1.027)--(-4.023,0.547);
+\draw[line width=1.1pt,ink!96] (-5.011,-1.122)--(-4.355,-1.108);
+\draw[line width=1.1pt,ink!96] (-3.005,0.004)--(-2.348,0.018);
+\draw[line width=1.1pt,ink!96] (-3.366,0.561)--(-3.005,0.004);
+\draw[line width=1.1pt,ink!96] (-6.325,-1.149)--(-6.061,-1.532);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-4.355,-1.108) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-2.348,0.018) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-4.355,-1.108)--(-3.991,-0.589);
+\draw[line width=1.1pt,ink!96] (-3.335,-0.575)--(-3.005,0.004);
+\draw[line width=1.1pt,ink!96] (-4.023,0.547)--(-3.366,0.561);
+\draw[line width=1.1pt,ochre!96] (-7.290,0.198)--(-7.752,-0.021);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-5.071,1.013) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-3.366,0.561) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-3.991,-0.589)--(-3.335,-0.575);
+\draw[line width=1.1pt,ochre!96] (-6.942,-0.910)--(-7.332,-1.108);
+\draw[line width=1.1pt,ink!96] (-7.003,0.765)--(-6.385,0.985);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-3.335,-0.575) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-5.337,0.519)--(-5.071,1.013);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-5.011,-1.122) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-3.005,0.004) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=ochre!100] (-7.003,0.765) circle[radius=1.62pt];
+\draw[line width=1.1pt,ochre!96] (-7.003,0.765)--(-7.290,0.198);
+\draw[line width=1.1pt,ink!96] (-4.319,-0.023)--(-4.023,0.547);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-4.023,0.547) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-5.305,-0.616)--(-5.011,-1.122);
+\draw[line width=1.1pt,ink!96] (-4.319,-0.023)--(-3.991,-0.589);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-3.991,-0.589) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-6.385,0.985) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-6.385,0.985)--(-5.994,0.506);
+\draw[line width=1.1pt,ochre!96] (-6.942,-0.910)--(-6.325,-1.149);
+\draw[line width=1.1pt,ink!96] (-4.976,-0.037)--(-4.319,-0.023);
+\draw[line width=1.1pt,ink!96] (-5.337,0.519)--(-4.976,-0.037);
+\filldraw[draw=white,line width=.25pt,fill=ochre!100] (-7.290,0.198) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=ochre!100] (-6.325,-1.149) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-4.319,-0.023) circle[radius=1.62pt];
+\draw[line width=1.1pt,ochre!96] (-6.325,-1.149)--(-5.962,-0.630);
+\draw[line width=1.1pt,ink!96] (-5.305,-0.616)--(-4.976,-0.037);
+\draw[line width=1.1pt,ink!96] (-5.994,0.506)--(-5.337,0.519);
+\draw[line width=1.1pt,ochre!96] (-7.290,0.198)--(-6.921,-0.273);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-5.337,0.519) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-5.962,-0.630)--(-5.305,-0.616);
+\draw[line width=1.1pt,ochre!96] (-6.921,-0.273)--(-6.942,-0.910);
+\filldraw[draw=white,line width=.25pt,fill=ochre!100] (-6.942,-0.910) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-5.305,-0.616) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-4.976,-0.037) circle[radius=1.62pt];
+\draw[line width=1.1pt,ink!96] (-6.290,-0.065)--(-5.994,0.506);
+\filldraw[draw=white,line width=.25pt,fill=deep!100] (-5.994,0.506) circle[radius=1.62pt];
+\draw[line width=1.1pt,ochre!96] (-6.290,-0.065)--(-5.962,-0.630);
+\filldraw[draw=white,line width=.25pt,fill=ochre!100] (-5.962,-0.630) circle[radius=1.62pt];
+\draw[line width=1.1pt,ochre!96] (-6.921,-0.273)--(-6.290,-0.065);
+\filldraw[draw=white,line width=.25pt,fill=ochre!100] (-6.921,-0.273) circle[radius=1.62pt];
+\filldraw[draw=white,line width=.25pt,fill=ochre!100] (-6.290,-0.065) circle[radius=1.62pt];
+\end{tikzpicture}\end{center}
+
+\capline{\textbf{An example with 294 atoms.} The twelve pentagons share no vertices. Each has five atoms marked in amber. This graph has Wiener index $529{,}941$. See page 23 for its significance.}
+
+\subhead{Three results}
+\dc{All fullerenes.} For every even $n\ge218$ we obtain the sharp maximum and determine all graphs attaining it. Six cases suffice. At multiples of ten the maximum is $(n^3+1175n-20100)/30$. For all other orders the cubic coefficient is $1/36$.
+
+\dc{Distances in the maximizers.} We determine the diameter and the number of different sums of distances from one atom to the rest. One family needs a correction of ten bonds in a published diameter table.
+
+\dc{Fullerenes with isolated pentagons.} We give an effective result at all even orders from $12{,}000$ onward. Two cubics suggested by the small examples have the wrong leading coefficient for the long tubes. We find the exact replacement on this progression of orders.
+
+\boxtext{\textbf{Why the calculation ends.} A short dual cycle can separate the twelve pentagons six to a side. Without such a split we bound the sizes of distance layers. With one, the graph reduces to two caps on a strip. For long strips a distance increment of exactly two gives an induction valid at all later lengths.}
+
+These are proposed proofs with reproducible finite checks. The questions come from \href{\articleurl}{Dobrynin and Vesnin (2019)}, Conjectures 1--3. The original \href{\topic}{Left to Solve question} covers the multiples of ten. All page and table references to the authors use the journal edition.
+
+{\small\href{\home}{Proofs and verification files}\quad $\cdot$\quad
+\href{\articleurl}{Journal article}\quad $\cdot$\quad
+\href{\topic}{Project statement}\par}
+
+\pagehead{2\quad The maximum at each order}
+A fullerene is a simple 3-connected cubic graph embedded on the sphere with all faces pentagons or hexagons. Write $n$ for its number of vertices. Let $T(v)=\sum_x\dist(v,x)$, $W=\tfrac12\sum_v T(v)$, $C_W=|\{T(v):v\in V\}|$ and $D$ be the diameter. Write $W_{\mm}(n)$ for the largest possible $W$.
+
+\boxtext{\textbf{Theorem 1.} For every even $n\ge218$ there is exactly one maximizing graph up to isomorphism. The following tables give the maximum and the values of $C_W,D$ in that graph. Apply the rows in order.}
+
+\begin{center}\small
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Type & Order & Factor & Factor times $W_{\mm}(n)$\\
+\midrule
+a & $n=10k$ &30&$n^3+1175n-20100$\\
+b & $n=6k-4$ &36&$n^3+27n^2+156n-4352$\\
+$\mathrm c_1$ & $n\equiv0\pmod{12}$ &36&$n^3+24n^2+336n-7128$\\
+$\mathrm c_2$ & $n\equiv4\pmod{12}$ &36&$n^3+24n^2+336n-7192$\\
+$\mathrm d_1$ & $n\equiv6\pmod{12}$ &36&$n^3+15n^2+1068n-22788$\\
+$\mathrm d_2$ & $n\equiv10\pmod{12}$ &36&$n^3+15n^2+1068n-22756$\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{tabular}{@{}lcc@{\hspace{1cm}}lcc@{}}
+\toprule
+Type&$C_W$&$D$&Type&$C_W$&$D$\\
+\midrule
+a & $k$ & $2k-1$ & b & $\lceil k/2\rceil$ & $k+1$\\
+$\mathrm c_1$ & $n/4$ & $n/6+1$ & $\mathrm c_2$ & $n/4-1$ & $(n+8)/6$\\
+$\mathrm d_1$ & $(5n+54)/12$ & $n/6+1$ & $\mathrm d_2$ & $(n+82)/4$ & $(n+8)/6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{Four pairs of identical caps}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,line width=.66pt,line join=round]
+\begin{scope}[xshift=0.00cm]
+\coordinate (p0) at (0.2345,1.3193);
+\coordinate (p1) at (1.3272,0.1846);
+\coordinate (p2) at (0.5857,-1.2052);
+\coordinate (p3) at (-0.9652,-0.9295);
+\coordinate (p4) at (-1.1823,0.6307);
+\coordinate (p5) at (-0.0000,-0.0000);
+\fill[ice!52] (p0)--(p1)--(p2)--(p3)--(p4)--cycle;
+\draw[deep,line width=1pt] (p0)--(p1);
+\draw[deep,line width=1pt] (p0)--(p4);
+\draw[wire] (p0)--(p5);
+\draw[deep,line width=1pt] (p1)--(p2);
+\draw[wire] (p1)--(p5);
+\draw[deep,line width=1pt] (p2)--(p3);
+\draw[wire] (p2)--(p5);
+\draw[deep,line width=1pt] (p3)--(p4);
+\draw[wire] (p3)--(p5);
+\draw[wire] (p4)--(p5);
+\filldraw[fill=ochre,draw=white] (p0) circle[radius=4.2pt];
+\filldraw[fill=ochre,draw=white] (p1) circle[radius=4.2pt];
+\filldraw[fill=ochre,draw=white] (p2) circle[radius=4.2pt];
+\filldraw[fill=ochre,draw=white] (p3) circle[radius=4.2pt];
+\filldraw[fill=ochre,draw=white] (p4) circle[radius=4.2pt];
+\filldraw[fill=ochre,draw=white] (p5) circle[radius=4.2pt];
+\node[ink] at (0,-1.8){\small a $(0,5)$};
+\end{scope}
+\begin{scope}[xshift=3.79cm]
+\coordinate (p0) at (0.1958,1.3256);
+\coordinate (p1) at (1.2459,0.4933);
+\coordinate (p2) at (1.0501,-0.8323);
+\coordinate (p3) at (-0.1958,-1.3256);
+\coordinate (p4) at (-1.2459,-0.4933);
+\coordinate (p5) at (-1.0501,0.8323);
+\fill[ice!52] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--cycle;
+\draw[deep,line width=1pt] (p0)--(p1);
+\draw[wire] (p0)--(p2);
+\draw[wire] (p0)--(p4);
+\draw[deep,line width=1pt] (p0)--(p5);
+\draw[deep,line width=1pt] (p1)--(p2);
+\draw[deep,line width=1pt] (p2)--(p3);
+\draw[wire] (p2)--(p4);
+\draw[deep,line width=1pt] (p3)--(p4);
+\draw[deep,line width=1pt] (p4)--(p5);
+\filldraw[fill=ochre,draw=white] (p0) circle[radius=4.2pt];
+\filldraw[fill=ochre,draw=white] (p1) circle[radius=4.2pt];
+\filldraw[fill=ochre,draw=white] (p2) circle[radius=4.2pt];
+\filldraw[fill=ochre,draw=white] (p3) circle[radius=4.2pt];
+\filldraw[fill=ochre,draw=white] (p4) circle[radius=4.2pt];
+\filldraw[fill=ochre,draw=white] (p5) circle[radius=4.2pt];
+\node[ink] at (0,-1.8){\small b $(3,3)$};
+\end{scope}
+\begin{scope}[xshift=7.58cm]
+\coordinate (p0) at (0.1958,1.3256);
+\coordinate (p1) at (1.2459,0.4933);
+\coordinate (p2) at (1.0501,-0.8323);
+\coordinate (p3) at (-0.1958,-1.3256);
+\coordinate (p4) at (-1.2459,-0.4933);
+\coordinate (p5) at (-1.0501,0.8323);
+\fill[ice!52] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--cycle;
+\draw[deep,line width=1pt] (p0)--(p1);
+\draw[wire] (p0)--(p3);
+\draw[wire] (p0)--(p4);
+\draw[deep,line width=1pt] (p0)--(p5);
+\draw[deep,line width=1pt] (p1)--(p2);
+\draw[wire] (p1)--(p3);
+\draw[deep,line width=1pt] (p2)--(p3);
+\draw[deep,line width=1pt] (p3)--(p4);
+\draw[deep,line width=1pt] (p4)--(p5);
+\filldraw[fill=ochre,draw=white] (p0) circle[radius=4.2pt];
+\filldraw[fill=ochre,draw=white] (p1) circle[radius=4.2pt];
+\filldraw[fill=ochre,draw=white] (p2) circle[radius=4.2pt];
+\filldraw[fill=ochre,draw=white] (p3) circle[radius=4.2pt];
+\filldraw[fill=ochre,draw=white] (p4) circle[radius=4.2pt];
+\filldraw[fill=ochre,draw=white] (p5) circle[radius=4.2pt];
+\node[ink] at (0,-1.8){\small c $(2,4)$};
+\end{scope}
+\begin{scope}[xshift=11.37cm]
+\coordinate (p0) at (0.1958,1.3256);
+\coordinate (p1) at (1.2459,0.4933);
+\coordinate (p2) at (1.0501,-0.8323);
+\coordinate (p3) at (-0.1958,-1.3256);
+\coordinate (p4) at (-1.2459,-0.4933);
+\coordinate (p5) at (-1.0501,0.8323);
+\coordinate (p6) at (0.2100,-0.1665);
+\fill[ice!52] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--cycle;
+\draw[deep,line width=1pt] (p0)--(p1);
+\draw[wire] (p0)--(p4);
+\draw[deep,line width=1pt] (p0)--(p5);
+\draw[wire] (p0)--(p6);
+\draw[deep,line width=1pt] (p1)--(p2);
+\draw[wire] (p1)--(p6);
+\draw[deep,line width=1pt] (p2)--(p3);
+\draw[wire] (p2)--(p6);
+\draw[deep,line width=1pt] (p3)--(p4);
+\draw[wire] (p3)--(p6);
+\draw[deep,line width=1pt] (p4)--(p5);
+\draw[wire] (p4)--(p6);
+\filldraw[fill=ochre,draw=white] (p0) circle[radius=4.2pt];
+\filldraw[fill=ochre,draw=white] (p1) circle[radius=4.2pt];
+\filldraw[fill=ochre,draw=white] (p2) circle[radius=4.2pt];
+\filldraw[fill=ochre,draw=white] (p3) circle[radius=4.2pt];
+\filldraw[fill=white,draw=deep] (p4) circle[radius=2.5pt];
+\filldraw[fill=ochre,draw=white] (p5) circle[radius=4.2pt];
+\filldraw[fill=ochre,draw=white] (p6) circle[radius=4.2pt];
+\node[ink] at (0,-1.8){\small d $(1,5)$};
+\end{scope}
+\end{tikzpicture}\end{center}
+\capline{These are triangulations in the dual. Amber dots denote pentagons and open dots hexagons. The numbers below each diagram give the two step counts at the rim. Pages 10--13 explain how they specify the strip.}
+
+The two rows for each of c and d differ in the relative position of the caps. This is the type convention of Figures 4--6 in Dobrynin and Vesnin, with the smaller step count written first. On pages 3--17 we prove the extremal claim, then on pages 18--19 we determine the two other parameters.
+
+\pagehead{3\quad Small cuts in a fullerene}
+The dual of a fullerene is a simple triangulation, with each vertex of degree five or six. Euler's formula gives twelve vertices of degree five. We count atoms of the molecular graph as triangles in this dual graph.
+
+\subhead{The two kinds of short cycle}
+Call a simple dual cycle \emph{balanced} if it has six degree-five vertices strictly on each side. All its own vertices then have degree six. Otherwise at least one of the two discs it bounds has at most five degree-five vertices in the interior.
+
+\boxtext{\textbf{Small disc lemma.} For a triangulated disc with boundary length $m$ from three to fifteen, interior degrees five and six and at most five interior vertices of degree five, the following are upper bounds on the number of triangles.
+\[
+ \begin{array}{c|rrrrrrrr}
+ m &3&4&5&6&7&8&9&10\text{ to }15\\ \hline
+ M_m&1&2&5&16&29&44&61&m^2-20
+ \end{array}
+\]
+For $m\le4$ there is no interior vertex.}
+
+\textbf{Proof.} Induct on $m$. A chord splits the disc into polygons of lengths $u,v\ge3$ with $u+v=m+2$. The two bounds add to at most $M_m$. Suppose then there is no chord. The single triangle is immediate. Otherwise there are interior vertices. They induce a connected plane graph $J$. Each rim edge borders a triangle with an interior third vertex, and the interior neighbors around each rim vertex are joined in sequence. All other interior vertices connect to these by paths.
+
+Write $a$ for the length of the outer walk of $J$, counting bridges twice and assigning zero to a single site. There are $m+a$ triangles meeting the rim, one per rim edge plus one per outer-walk step. There are also $m+a$ spokes to the rim. If $f$ is the number of degree-five interior vertices, Euler's formula for the disc gives
+\[
+ f=6+(m+a)-2m,\qquad a=m+f-6\le m-1.
+\]
+Any bounded faces of $J$ are triangles. Group them by the maximal 2-connected blocks of $J$ that contain them. Each such block has a simple outer cycle, with sum of lengths at most $a$. Inside each cycle the original triangulation remains, so induction applies. In particular no interior vertex of such a cycle is incident with the rim.
+
+If $m\le5$ these cycles have length at most four and have no interior vertices. Thus all vertices of $J$ are on its outer walk. For at least two vertices this gives $|J|\le a$. But $|E(J)|=3|J|-3-a$ and the interior degree sum gives $5|J|\le2|E(J)|+m+a$, forcing $|J|\ge a+6-m>a$. A single site is possible only for $m=5$. For $6\le m\le15$, the smaller blocks contribute at most $M_{m-1}$ in total. Indeed $M_i+M_j\le M_{i+j}$ for $i,j\ge3$ and $i+j\le15$, by substitution. The rim contributes at most $2m-1$ and $M_{m-1}+2m-1=M_m$. \hfill$\square$
+
+\pagehead{4\quad Distance layers without a balanced cycle}
+For pages 4--9 assume there is no balanced dual cycle of length at most nine. Write $T(v)=\sum_x\dist(v,x)$. Fix a vertex $v$, choose a vertex $u$ at maximum distance $e$, and write $S_i$ for the set at distance $i$ from $v$, $s_i=|S_i|$. Let $B_j(x)$ be the closed ball of radius $j$ about $x$.
+
+\subhead{From a layer to a dual cycle}
+For $0<i<e$, the connected sets $B_{i-1}(v)$ and $B_{e-i-1}(u)$ are separated by $S_i$, which meets neither. Any family of edge-disjoint paths between the sets uses distinct vertices of $S_i$, since the graph is cubic. By the edge form of Menger's theorem there is a cut of size at most $s_i$ separating the two sets. A smallest such cut is a bond. After contracting each connected set, both sides of a minimum cut are connected. Its dual is therefore a simple cycle, and the vertices on the two sides correspond to the triangles of the two discs.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=stealth,line width=.8pt]
+\fill[ice,rounded corners=11pt] (0,0) rectangle (4.05,1.65);
+\fill[sand,rounded corners=11pt] (8.75,0) rectangle (12.8,1.65);
+\fill[wire!13,rounded corners=7pt] (5.95,-.13) rectangle (6.85,1.78);
+\foreach \y/\b in {.23/.37,.63/.66,1.03/.99,1.43/1.28}{
+ \draw[wire] (3.48,\b)--(6.40,\y)--(9.32,\b);
+ \fill[ink] (6.4,\y) circle[radius=2.25pt];
+ \fill[accent] (3.48,\b) circle[radius=1.65pt];
+ \fill[ochre] (9.32,\b) circle[radius=1.65pt];
+}
+\node[deep] at (1.8,.83) {$B_{i-1}(v)$};
+\node[ink] at (6.40,2.06) {$S_i$};
+\node[ochre] at (11,.83) {$B_{e-i-1}(u)$};
+\draw[<->,deep] (.25,-.32)--node[below] {$i-1$} (3.80,-.32);
+\draw[<->,ochre] (9,-.32)--node[below] {$e-i-1$} (12.55,-.32);
+\end{tikzpicture}
+\end{center}
+
+\capline{A small layer gives a short cycle in the dual. The small disc lemma controls how far the layer can be from either endpoint.}
+
+Hence if both balls have more than $M_m$ vertices for some $m\le9$, then $s_i\ge m+1$. Also $s_i\ge3$ by connectivity. Write $\omega(z)$ for the resulting lower bound on $s_i$ when the smaller ball has at least $z$ vertices. Use the last applicable column.
+\[
+\begin{array}{c|rrrrrrr}
+ z&1&3&6&17&30&45&62\\ \hline
+ \omega(z)&3&5&6&7&8&9&10
+\end{array}
+\]
+
+\subhead{Girth and starting sizes}
+The graph has girth at least five. A shortest cycle of length at most four would be chordless and nonfacial, requiring at least three edges to each side by 3-connectivity. Accordingly the first three ball sizes from either endpoint are $1,4,10$. On page 8 we iterate the cut argument to lower-bound the next eight sizes.
+
+We also need information specific to the root $v$. Most vertices see relatively few pentagons in the first few layers. To take advantage of this fact we will keep three incidence counts, each with known total over the whole graph. They control the number of early paths leading to the same vertex.
+
+\pagehead{5\quad The first four layers}
+We improve the first few layer bounds from page 4. We keep track of the cost of nearby pentagons.
+
+\subhead{Cycles of length at most eight}
+Every chordless cycle of length at most eight is facial. Otherwise choose the side with fewer edges from the cycle, say $k\le4$. It is nonempty and $k\ge3$ by connectivity. The enclosed part is connected, since two components would require six attachments. Its complement is connected as well. Thus the attachments form a bond, cutting off at most two vertices by page 3 since the opposite side contains the cycle. A single enclosed vertex requires three arcs of length at least three around the cycle, by girth. Two joined vertices require in order arcs of length at least $3,2,3,2$ by planarity and girth. Neither fits. A chord divides a cycle of length at most eight into two cycles of length at least five. Its only possibility is therefore an eight-cycle enclosing two adjacent pentagons.
+
+\subhead{Counting predecessors}
+Let $P_v$ count incident pentagons and $R_v$ the pentagons at the three neighbors in the sectors opposite the edge to $v$, counted with multiplicity. Write $P=P_v$, $R=R_v$. Then
+\[
+ 0\le P,R\le3,\qquad \sum_v P_v=\sum_v R_v=60.
+\]
+Each corner of each pentagon contributes once to each count, for the corner vertex and for its third neighbor respectively.
+
+Exactly $P$ edges lie within $S_2$. Each gives a five-cycle through $v$ and conversely. Thus $12-2P$ edges lead from $S_2$ to $S_3$. A pair with the same child gives a six-cycle through $v$, since a common parent of the two predecessors would give a four-cycle. There are at most $3-P$ such pairs. Subtracting the pair count bounds the loss even for three predecessors. This yields
+\[
+ s_3\ge9-P.
+\]
+An edge within $S_3$ gives a cycle of length three, five or seven by following shortest paths from $v$ in a breadth-first tree. Only a pentagon based at a first neighbor is possible. So at most $R$ edges are internal, and at least $15-P-2R$ edges lead from $S_3$ to $S_4$.
+
+Two edges to the same child now give a cycle of length six or eight. A six-cycle is based at a first neighbor, with at most $3-R$ choices. An eight-cycle has a chord as above. Since the child is at distance four, $v$ must be the middle of one four-edge arc between the chord endpoints. Any other position would have a shortcut. Each pentagon at $v$ permits just one opposite edge for this chord and one face beyond it. Thus there are at most $P$ such pairs. We conclude
+\[
+ s_4\ge12-2P-R,\qquad |B_4(v)|\ge31-3P-R .
+\]
+
+\pagehead{6\quad The fifth layer}
+Adding one more layer is useful because the conjectured leading term for the remaining orders is $n^3/36$, smaller than $n^3/30$. Continue to assume that there is no balanced dual cycle of length at most nine. For each of the six vertices of $S_2$ mark the sector opposite its edge back to $S_1$. Let $U=U_v$ count the pentagons in these sectors. Then
+\[
+ 0\le U\le6,\qquad \sum_v U_v=120.
+\]
+Indeed at any corner of a pentagon go out along the third edge, then choose either of two ways to continue. Girth five ensures that this gives a shortest path of length two with a unique intermediate vertex.
+
+\subhead{Two short-cycle tests}
+Label a cycle $c_0,c_1,\ldots,c_{\ell-1}$ from $c_0=v$ in cyclic order. We will use cycles where
+\[
+ \dist(v,c_i)=\min(i,\ell-i).
+\]
+These occur when two shortest paths from different branches meet at the opposite vertex or end in an opposite edge. For $\ell=9,10$, a chord can only give a pentagon and hexagon, or two hexagons respectively. There are no seven-cycles by page 5. The levels of its endpoints differ by at most one, so the possible chords are
+\[
+ \ell=9:\ (2,6),(3,7),(2,7), \qquad
+ \ell=10:\ (2,7),(3,8).
+\]
+
+Suppose the cycle is chordless. As in page 5, the fewer attachments on one side number $k=3,4$ or 5. They form a bond. By page 3 they cut off a connected graph on at most $1,2,5$ vertices respectively. Cubic degree counting and girth give the following possibilities.
+
+\begin{center}\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+$k$ & Enclosed graph & Consecutive attachment gaps at least\\
+\midrule
+3 & One vertex & $3,3,3$\\
+4 & One edge & $3,2,3,2$\\
+5 & Path on three vertices & $3,2,2,3,1$\\
+5 & Pentagon & $2,2,2,2,2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, at each leaf of the three-vertex path two consecutive attachments are three or more steps apart on the cycle. Consecutive attachments from adjacent vertices need at least two steps. The path therefore needs length at least eleven. The single vertex would attach at positions rotated from $(0,3,6)$ for either length. The levels of any such triple differ by at least three from lowest to highest, impossible through one vertex. In particular there is no chordless nine-cycle with the indicated levels.
+
+\pagehead{7\quad Edges and shared children}
+\subhead{Edges in $S_4$}
+Use a shortest-path tree from $v$. An internal edge at distance four gives a cycle of length $3,5,7$ or $9$. The pentagon case is based at a vertex of $S_2$ and uses its marked sector. A nine-cycle has a chord by page 6. With chord $(2,6)$ we obtain the pentagon $c_2 c_3 c_4 c_5 c_6$ based at $c_2$, again in its marked sector. Chord $(3,7)$ gives the reversed case. With chord $(2,7)$ there is a pentagon through $v$ and a hexagon across its opposite edge. That pentagon fixes the chord and the hexagon fixes the edge in $S_4$. Each marked pentagon fixes at most one opposite edge, so at most $U+P$ edges lie in $S_4$.
+
+\subhead{Counting the loss at $S_5$}
+For a vertex of $S_5$, link two of its predecessors in $S_4$ if shortest paths to them, continued to the child, can split at distance one or two and remain disjoint until the child. A split at two gives a hexagon in one of the $6-U$ available sectors. A split at one gives an eight-cycle with a chord across two pentagons as in page 5. The first pentagon uses one of the $R$ sectors. In either case the sector fixes the child and predecessor pair. There are at most $6-U+R$ links in total.
+
+These links connect all the predecessors of each child. Indeed, take an unlinked pair. The tree paths must split at $v$, giving a ten-cycle as in page 6 with child $c_5$. Chord $(2,7)$ allows a common path through $c_2$ followed by the two halves of a hexagon. Chord $(3,8)$ is symmetric. The remaining possibilities are as follows.
+
+\textbf{One enclosed edge.} Up to reversal the attachments are $1,3,6,8$ with $1,8$ joined to one end and $3,6$ to the other. This follows by rotating the gaps $3,2,3,2$ and testing level differences at most two at a common end and at most three across ends. From $c_1$ reach $c_6$ in three steps via the enclosed edge. This links the pair via a split at $c_1$.
+
+\textbf{Enclosed pentagon.} Write $y_i$ for the pentagon vertex attached at $c_i$. For even attachments there are paths to $c_4,c_6$ via $y_0 y_2 y_4$ and $y_0 y_8 y_6$ respectively, splitting at $y_0$. For odd attachments $y_5$ is itself a predecessor, reached in four steps via $c_1 y_1 y_3$ or $c_9 y_9 y_7$. It links to $c_4$ via $c_1$ and to $c_6$ via $c_9$. This proves connectivity.
+
+\pagehead{8\quad From local counts to all layers}
+Write $a$ for the number of edges from $S_3$ to $S_4$, and $b=a-s_4$. We have $a\ge15-P-2R$ and $b\le3-R+P$ by page 5. The number of edges out to $S_5$ is at least $3s_4-a-2(U+P)$. At a child with $k$ predecessors, at least $k-1$ links are needed to connect them. Thus page 7 gives
+\[
+ s_5\ \ge\ 2a-3b-2(U+P)-(6-U+R)
+ \ \ge\ 15-7P-2R-U .
+\]
+
+\subhead{Two ends of a shortest path}
+Use the notation of page 4. Set $\omega(z)$ equal to the largest lower bound there for a smaller ball of size $z$, capped at ten. Assume $e\ge13$. The first ball sizes about either endpoint are bounded below as follows.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+Radius $i$ &0&1&2&3&4&5&6&7&8&9&10\\
+\midrule
+$F_i$ &1&4&10&16&22&29&36&43&50&56&62\\
+$\omega(F_i)$ &3&5&6&6&7&7&8&8&9&9&10\\
+\bottomrule
+\end{tabular}
+\end{center}
+For radii through six, the nearer endpoint gives the smaller radius in the cut argument. For $7,8,9,10$ the opposite ball has radius at least $5,4,3,2$ respectively, giving the listed increments. Put $F_i=62$ for larger $i$.
+
+\subhead{The near-end profile}
+Define lower estimates by
+\[
+\begin{aligned}
+ &(A_0,A_1,A_2,A_3)=(1,4,10,19-P),\\
+ &A_4=A_3+\max(12-2P-R,\omega(A_3)),\\
+ &A_5=A_4+\max(15-7P-2R-U,\omega(A_4)),\\
+ &A_i=A_{i-1}+\omega(A_{i-1})\qquad(i\ge6).
+\end{aligned}
+\]
+Write $a_i=A_i-A_{i-1}$, starting at $A_{-1}=0$. Through index five we have $s_i\ge a_i$, since at indices four and five the opposite ball has at least 43 vertices, whereas $A_4\le31$. For all $6\le i<e$ we have
+\[
+ s_i\ge \min(a_i,\omega(F_{e-i-1})).
+\]
+Indeed the near ball at radius $i-1$ has size at least the minimum of $A_{i-1}$ and the actual opposite ball size at radius $e-i-1$. This persists by induction. If the latter size is smaller, the near ball already dominates the next opposite ball. Otherwise the cut gives at least $a_i$ new vertices.
+
+\pagehead{9\quad The sum away from narrow tubes}
+Start with ten vertices per index. For the far end, the cost of all the deficits from ten is at most
+\[
+ \sum_{j=1}^{10} j(10-\omega(F_{j-1}))=127.
+\]
+For the near end use $a_i$ above. We have $A_{10}\ge62$ and $a_i=10$ for $i>10$. Write
+\[
+ 16+z=\sum_{i=0}^{10}(10-a_i),\qquad
+ -2+h=\sum_{i=0}^{10}i(10-a_i).
+\]
+Direct substitution gives
+\[
+ 0\le z\le\min(24,14P+5R+2U),\qquad h\ge5z.
+\]
+These are just $4\cdot4\cdot7=112$ small integer checks. For example $P=R=U=0$ gives the increments $1,3,6,9,12,15,9,9,10,10,10$, with $z=h=0$. The accompanying verifier checks the full box, even triples that need not occur.
+
+\subhead{Summation}
+With $T(v)=ne-\sum_{i<e}(e-i)s_i$, the near and far corrections together give
+\[
+\begin{aligned}
+ T(v)&\le ne-5e(e+1)+(16+z)e+2-h+127\\
+ &\le (n+11+z)^2/20+129-5z\\
+ &\le \big((n+11)^2+(2n-54)z\big)/20+129.
+\end{aligned}
+\]
+The last step uses $z^2\le24z$. If $e\le12$, already $12n\le(n+11)^2/20+129$ for $n\ge218$. Since $\sum_v z_v\le14\cdot60+5\cdot60+2\cdot120=1380$,
+\[
+ 20\cdot2W\le n(n+11)^2+2580n+1380(2n-54).
+\]
+
+\boxtext{If no balanced dual cycle of length at most nine exists and $n\ge218$, then
+\[
+ 36W < n^3+15n^2+1068n-22788.
+\]
+Indeed ten times the target minus nine times the last upper bound equals $n^3-48n^2-38469n+442800$. At $n=218+x$ this is $135638+83175x+606x^2+x^3$.}
+
+This excludes every such graph from equality. We next describe the fullerenes that do have a balanced cycle of length at most nine.
+
+\pagehead{10\quad Moving a shortest balanced cycle}
+Now assume there is a balanced cycle of length at most nine. Take a shortest one, of length $3\le m\le9$. Work initially into the larger disc, with at least $n/2\ge109$ triangles. A rim site has two rim neighbors. Denote its number of additional neighbors on the working side, including any chord neighbors, by $e_i$. As on page 3,
+\[
+ 6=6+\sum_{i=1}^m(e_i-2).
+\]
+All rim vertices have degree six, so the other side has counts $4-e_i$. Neither side can have a zero. The resulting ear would shorten the cycle through a hexagonal vertex without changing balance. At length three such an ear would complete the disc with no interior vertices. Thus all counts are $1,2,3$ and there are equally many ones and threes.
+
+\subhead{A local move}
+Suppose the working disc has more than $M_m+2$ triangles. There is no chord. Otherwise, in the two resulting polygons there are at most five interior pentagons each by minimality, since all rim sites have degree six. The bounds on page 3 give at most $M_m$ triangles in total.
+
+At a one, replace the site by its unique interior neighbor, removing the two triangles at the site. The residual disc still has more than $M_m$ triangles and hence cannot have lost an interior pentagon. Thus the replacement has degree six. The cycle stays balanced and shortest. Its local change of counts is
+\[
+ (\ldots,a,1,b,\ldots)\ \longrightarrow\ (\ldots,a-1,3,b-1,\ldots).
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.88cm,font=\small,>=stealth,line cap=round,line join=round]
+\foreach \d/\c/\b in {0/ochre/sand,7/accent/ice}{
+ \begin{scope}[xshift=\d cm]
+ \fill[\b] (0,0)--(2.15,1.32)--(4.3,0)--(2.15,-1.32)--cycle;
+ \draw[wire] (0,0)--(2.15,1.32)--(4.3,0)--(2.15,-1.32)--cycle (2.15,-1.32)--(2.15,1.32);
+ \ifnum\d=0
+ \draw[\c,line width=1.7pt] (-.58,.15)--(0,0)--(2.15,-1.32)--(4.3,0)--(4.88,.15);
+ \node[\c,left] at (0,-.36){$a$};\node[\c,right] at (4.3,-.36){$b$};
+ \node[below,\c] at (2.15,-1.32){$1$};
+ \else
+ \draw[\c,line width=1.7pt] (-.58,.15)--(0,0)--(2.15,1.32)--(4.3,0)--(4.88,.15);
+ \node[\c,left] at (.25,-.36){$a-1$};\node[\c,right] at (4.05,-.36){$b-1$};
+ \node[above,\c] at (2.15,1.32){$3$};
+ \fi
+ \foreach \x/\y in {0/0,2.15/1.32,4.3/0,2.15/-1.32}{\fill[ink] (\x,\y) circle[radius=2pt];}
+ \end{scope}
+}
+\draw[->,ink,line width=1.35pt] (5.21,0)--(6.09,0);
+\end{tikzpicture}
+\end{center}
+
+\capline{The two highlighted triangles move from the working side to the other side. The new rim has the same length.}
+
+\subhead{The turns alternate}
+Ignoring twos, two successive ones are impossible. If they occur, choose one such gap and apply the move at its first endpoint. An empty gap creates a zero, impossible by minimality. Otherwise the first intervening two becomes a one and the gap shortens. At most $m$ moves are needed for a contradiction, leaving at least $109-18=91>M_m$ triangles. This is an argument by contradiction from the initial rim. Thus the non-twos alternate or the entries are all twos.
+
+\pagehead{11\quad A standard rim}
+\subhead{Straightening the word of steps}
+Suppose the rim has both ones and threes. Label its successive edges by letters $U,V$ so that at an intervening vertex $UV$ gives a one, $VU$ gives a three, and equal letters give a two. Alternation makes this possible cyclically. Reversing order and exchanging letters preserves these rules, so take $p=\#V\le q=\#U$. The move on page 10 exchanges $UV$ for $VU$ and implements precisely the indicated changes at neighboring sites.
+
+First sort the word to $V^p U^q$ by these directed swaps. Cut immediately before a $V$. The cost counts pairs $UV$ in that linear order, including nonconsecutive pairs. Averaged over the $p$ cuts, this is $q(p-1)/2$. Indeed, each $U$ has $0,\ldots,p-1$ letters $V$ to its right, once each. Use a cut of at most the average cost.
+
+Rotate to $U^q V^p$. Any target cyclic word can now be formed with the same cost bound. Cut the target just after a $V$ and count pairs $VU$ there, now with $U$ to the right. The same averaging works. Move the $V$ letters into place from left to right. Hence the two stages use at most $2\lfloor q(p-1)/2\rfloor\le14$ moves for $m\le9$.
+
+\subhead{Lattice coordinates}
+Write $g=\gcd(p,q)$, $P=p/g$, $Q=q/g$ and $t=P+Q$. Use the triangular lattice $\Z^2/\langle(q,-p)\rangle$ with coordinate vectors $e_1,e_2$ and $\tau=e_1+e_2$. A site $z=(u,v)$ has level $i=Pu+Qv$. There are $g$ sites per level. For $p>0$, the standard rim visits levels $0,\ldots,t-1$. At level $i<Q$ take $U=e_1$, otherwise take $V=-e_2$. The level advances by $P\bmod t$. After $t$ steps the total displacement is $(Q,-P)$, so this is a simple cycle of length $m$.
+
+Use the triangular lattice whose edges have differences $\pm e_1,\pm e_2,\pm\tau$. A strip consists of the triangles
+\[
+ A_z=(z,z+e_1,z+\tau),\qquad B_z=(z,z+e_2,z+\tau)
+\]
+at consecutive levels. For levels $0,\ldots,L-1$ with $L\ge t$, the standard rim and its inverted translate at levels $L,\ldots,L+t-1$ are the boundaries. At the low rim the strip supplies degree $3+\mathbf1_{i\ge P}+\mathbf1_{i\ge Q}$. Thus the remaining counts for a balanced rim facing the lower levels agree with the letter rule.
+
+At all $g$ sites of level $t-1$ the counts are one. Move at each site $z$, introducing $z-\tau$. They are nonadjacent along the rim. The $2g$ triangles give exactly the layer at level $-1$. Relabeling the levels restores the standard rim. Within $t$ such layers, at cost $2gt=2m\le18$, the rims are disjoint. There are still at least $109-28-18=63>M_m$ triangles. Thus every move met the size requirement on page 10. The graph has now been cut into a genuine strip and two discs.
+
+\pagehead{12\quad Peeling the caps}
+At either rim of the strip, let a site's capacity be the maximum number of extra neighbors allowed up to degree six. A rim site can attain this maximum, or use one less and have degree five. Each cap contains six pentagons including those on its rim. We remove only sites of degree six, so any rim without pentagons is again a shortest balanced cycle.
+
+\subhead{Rims with two letters}
+Start with the highest $g$ sites, using inverted coordinates at the other end. At a highest site the capacity is one. The possibilities are an ear, a chord to a nonadjacent rim site, or a new interior neighbor giving the two triangles of the next layer. The new-neighbor case uses the full capacity.
+
+The exact recursion on page 13 tests every chord branch up to the first ear and finds no completions. Completing all $g$ new-site moves extends the strip by one level and restores the same pattern. A finite cap must eventually give an ear. It was present before the partial layer began, since moves at other highest sites leave its fan unchanged. Rotate by multiples of $(Q,-P)$ to put it at the chosen first site, and stop before stripping that layer. For $m=3$ also check the terminal single triangle. It cannot supply the required degrees.
+
+\subhead{All twos}
+Here $p=0$, $q=g=m$, $t=1$. Start on the balanced cycle without an initial strip. The rim follows $e_1$ and has capacity two everywhere. If a site uses just one extra neighbor, mark it as first by rotation, and stop. Otherwise all sites use two.
+
+Suppose a chord exists. Choose one with shortest rim arc, giving a chordless polygon with at most five sides. Its interior pentagon count is at most five by minimality. A triangle would have no interior vertex, leaving its intermediate rim site with no extra neighbor. With four or five sides each chord endpoint must have at least one extra neighbor inside that polygon. There is just one available after the chord. The other sites use two. The formula on page 3 then requires four interior pentagons, impossible for at most five sides.
+
+Write $y_i$ for the third vertex at rim edge $v_i v_{i+1}$. At $v_i$, $y_{i-1},y_i$ are distinct and adjacent. Suppose $y_i=y_{i+j}$ with minimum cyclic gap $j\ge2$. The common site has four rim neighbors. If $j\ge3$, the two neighbors $y_{i+1},y_{i+j-1}$ are distinct by minimality. They lie strictly on the arc side of the cycle through the common site and $v_{i+1},\ldots,v_{i+j}$. The neighbor $y_{i-1}$ lies outside. This gives degree at least seven. If $j=2$, the cycle is a triangle with $y_{i+1}$ inside. Its other side contains the opposite cap. It would have to be balanced by page 3, contradicting minimality.
+
+Thus the $y_i$ form a simple ring. Removing the $2m$ intervening triangles restores capacity two and adds one strip layer. Continue until each end has a mark.
+
+\pagehead{13\quad Enumerating the marked discs}
+The resulting list uses a marked site to remove rotational redundancy. It need not remove every repeated disc. A complete list with possible repetitions suffices.
+
+\subhead{State and recursion}
+A state records the current cyclic rim of a disc. A free entry records the degree $d$ already accounted for, including the rim edges. Its next extra count may be $6-d$ or $5-d$, provided nonnegative. Exact entries prescribe a single nonnegative count. The capacity is the maximum allowed number. Discard an impossible entry or negative charge, where charge is six plus the sum of capacities minus twice the current length. Indeed the number of interior pentagons equals six plus the sum of actual counts minus twice the length.
+
+Use a site $v$ of capacity zero or one. A disc of length three can consist of a single triangle exactly when all three counts allow zero. Otherwise exhaust the following options.
+
+\textbf{Zero extra neighbors.} For length at least four, remove an ear and the site, reducing the capacities of both adjacent sites by one for the new rim edge.
+
+\textbf{One new neighbor.} If this is an interior site, replace $v$ by that site with free degree three. Remove the two incident triangles, reducing both adjacent capacities by one.
+
+\textbf{One chord.} If the neighbor $z$ is already on the rim, split at the chord $vz$. Prescribe exact zero at $v$ in each child. For every allowed count $k_z\ge1$, distribute $k_z-1$ between the two new copies of $z$ in all possible ways as exact counts. Rejoin each pair of child fillings.
+
+These exhaust the fan of triangles at $v$. The code counts recursively before generating the fillings. It checks availability of a suitable site, rejects active recursion cycles and has no depth or area cutoff. All calls for the indicated roots terminate. Every marked disc is also constructed, and its vertex links, edge counts and degrees are tested.
+
+\subhead{The starting states}
+For $p>0$ the state has the strip degrees on page 11. Test chord splits at each of the $g$ highest sites in order, proceeding by the new-neighbor rule between checks. All these split counts are zero. Then restart at the first site, use an ear, and generate the completions. For $p=0$ mark exact count one on the first site and free degree four on the others.
+
+No marked filling exists at $m=3$ or $4$. At $m=5$ only the straight rim works, with one marked cap, the five triangles about an interior degree-five vertex. The complete counts appear on page 17. Each marked cap has at most 61 triangles. Thus at $n\ge218$ the final strip is long enough for its rims to be disjoint, with $L\ge2t+1$ since $2gL\ge n-122$.
+
+\pagehead{14\quad Distances along the strip}
+The remaining graph is a capped honeycomb cylinder. The atoms are its dual triangles, joined across common sides. There are $2g$ strip atoms at each level $0,\ldots,L-1$, with the neighbors of $A_z$ in the infinite cylinder given by $B_z,B_{z+e_1},B_{z-e_2}$. Bonds to the caps involve only the outer $t$ levels on either side.
+
+\subhead{Distance estimates}
+Measure the level of each atom at its site $z$. For displacement $(u,v)$, two atoms of like color have planar distance twice
+\[
+ \ell(u,v)=\max(|u|,|v|,|u-v|).
+\]
+Indeed two steps permit exactly $0,\pm e_1,\pm e_2,\pm\tau$. With like signs first make as many common steps as possible. For unlike signs use coordinate steps. Each of the three absolute values is a lower bound for the number of moves. On the cylinder minimize over lifts differing by $(q,-p)$.
+
+For a level difference $j=Pu+Qv$, we have
+\[
+ 2|j|/t-1\le d_\infty\le 2|j|/t+m+1. \tag{1}
+\]
+Each two bonds change level by at most $t$, and so does a single bond. For the upper bound take a lift with $|u-v|\le m/2$. Both coordinates lie within $m/2$ of $j/t$, their weighted average. Changing color at the same site costs one.
+
+\subhead{An exact increment}
+Let $K=(m-1)Q+t$. If the target is at least $K$ levels higher than the observer, translating the target by $\tau$ increases distance in the infinite cylinder by exactly two.
+
+For like colors it suffices that $j\ge(m-1)Q$. Let $\delta=u-v$. For each lift
+\[
+ u=(j+Q\delta)/t,\qquad v=(j-P\delta)/t .
+\]
+Take the least nonnegative and greatest nonpositive representatives of $\delta$ modulo $m$, allowing them to coincide at zero. Both have absolute value at most $m-1$ and both coordinates are nonnegative. For $\delta\ge0$ the first representative minimizes $\ell$ since its value is $u$, which cannot decrease for larger $\delta$. For $\delta\le0$ use $v$ in the same way. Each candidate increases by exactly one under translation, proving the claim. For opposite colors take the minimum via the three possible final neighbors, losing at most $t$ levels.
+
+The same conclusion holds for translating the lower observer by $-\tau$. These estimates also cover $p=0$.
+
+\pagehead{15\quad Why finitely many lengths suffice}
+Put $E=(\lfloor(m+3)/4\rfloor+2)t$. For atoms in the strip at least $E$ levels from either end, distances agree with those on the infinite cylinder. Indeed paths entering the outermost $t$ levels on just one side have length at least $2|\Delta i|/t+4(E-t)/t-2$ by (1) up to the first and from the last visit. Paths visiting both sides have a traversal of length at least $2(L-2t+1)/t-1$. Both exceed the upper bound in (1), since $|\Delta i|\le L-1-2E$. This excludes such shortest paths in either graph.
+
+Fix a residue $0\le r<t$ and write $L=2E+r+jt$. Place $E+r$ levels with the left cap and $E$ with the right cap to form fixed end blocks. The remaining $j$ bands have $t$ levels and $b=2m$ vertices each. Grow the graph by translating the right block by $\tau$ and inserting a whole band. Index the bands from zero at the left.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=stealth]
+\fill[ice,rounded corners=6pt] (0,0) rectangle (2.4,1.09);
+\fill[sand,rounded corners=6pt] (10.7,0) rectangle (13.1,1.09);
+\fill[accent!26] (2.4,0) rectangle (3.73,1.09);
+\fill[ochre!26] (9.37,0) rectangle (10.7,1.09);
+\foreach \x in {3.73,5.06,8.04}{\fill[wire!12] (\x,0) rectangle +(1.33,1.09);}
+\foreach \x in {2.4,3.73,5.06,6.39,8.04,9.37,10.7}{\draw[white,line width=1.5pt] (\x,0)--(\x,1.09);}
+\node[deep] at (1.2,.55){left end};
+\node[ochre] at (11.9,.55){right end};
+\foreach \x/\s in {3.06/0,4.395/1,5.725/2,7.215/\cdots,8.705/j-2,10.035/j-1}{\node[ink] at (\x,.55){$\s$};}
+\draw[<->,ink] (2.43,1.34)--node[above]{$j$ bands of $t$ levels} (10.67,1.34);
+\draw[<->,wire] (3.70,-.19)--node[below,ink]{$(j-2)t+1$ level gap} (9.40,-.19);
+\end{tikzpicture}
+\end{center}
+
+\capline{The first and last whole bands serve as gates. All distances between vertices of the bands are the infinite-cylinder distances.}
+
+Each end block touches the rest of the graph only through its nearest band. For distances from the left block to a band, minimize over the first visited vertex of band zero. The initial path up to this visit is independent of $j$, and from that vertex the infinite distance applies. For two vertices of the same end block, paths confined to the block or paths via first and last gate vertices likewise give a fixed minimum. Between opposite end blocks, use the first left gate visit and last right gate visit. The middle distance is again exact. This reasoning requires $j\ge2$.
+
+Let $H=2+\lceil(K-1)/t\rceil$. The gap from band zero through band $j-1$ is at least $(j-2)t+1\ge K$ for $j\ge H$. Increasing $j$ then raises every opposite-block distance by two. Likewise the sum from the left block to band $i$ is affine in $i$ for $i\ge H-1$, and the right-hand analogue works in reverse order. The sums over all bands are therefore polynomials of degree at most two for $j\ge H$.
+
+For two bands $s$ places apart the sum $U_s$ is affine in $s$ from $s=H-1$ on, with increment $2b^2$. The total within bands is linear. Between bands it is $\sum_{s=1}^{j-1}(j-s)U_s$, whose second forward difference is $U_{j+1}$. Hence $W$ has constant third forward difference $2b^2$ for $j\ge H$. No extrapolation from sampled values is needed.
+
+\pagehead{16\quad The integer comparison}
+\subhead{Covering all attachments}
+Choose $\alpha,\beta$ with $\alpha P+\beta Q=1$. Along with level $i$ use the transverse coordinate $a=\beta u-\alpha v\bmod g$ for site $(u,v)$. Translation by $\tau$ adds $(t,\beta-\alpha)$ and the rim rotation $(Q,-P)$ adds $(0,1)$. Give the left disc the standard labeling. Use the standard labeling for the right disc after inversion
+\[
+ (i,a)\longmapsto (L+t-1-i,w-a).
+\]
+Here $w$ runs through all $g$ twists. These cover all choices of the marked site. For each marked site the rest of the rim is labeled in its prescribed order and the enumeration has allowed all fillings with those labels. When $j$ increases by one, advance the twist by $\beta-\alpha$ to carry the right end by $\tau$.
+
+\subhead{Start and target}
+For each ordered pair of marked discs, residue $r$ and initial twist $w$, consider the sequence of orders
+\[
+ n=2g(2E+r+jt)+n_{\rm left}+n_{\rm right}.
+\]
+Let $s$ be the first $j$ giving $n\ge218$, using $50$ for $m=5$. This start can be negative. Put $h=\max(s,H)$.
+
+\begin{itemize}
+\item At $m=5$, subtract $30W$ from the numerator in row a on page 2.
+\item At $m=6$, ignore row a. Use the unique applicable row among b through $\mathrm d_2$ and subtract $36W$ from its numerator. This row stays fixed along the sequence because $n$ advances by twelve.
+\item At $m=7,8,9$, subtract $36W$ from $n^3+15n^2+1068n-22788$, the smallest numerator among b through $\mathrm d_2$ for $n\ge218$.
+\end{itemize}
+
+Call the difference $D_j^*$. By page 15, for $j\ge h$,
+\[
+ \Delta^3 D_j^*=48m^2(m-\lambda),\quad
+ \lambda=5\ \text{if }m=5,\quad\lambda=6\ \text{otherwise}.
+\]
+This is nonnegative. The verifier checks the values from $s$ through $h+3$, the nonnegativity of $\Delta D_h^*$ and $\Delta^2 D_h^*$, and the stated third difference. Induction gives $D_j^*\ge0$ at all later lengths. For the equality sequences it checks zero throughout this initial range. They have zero third difference, hence give equality forever. Every other sequence is strictly below the indicated target.
+
+We obtain the cubic graph by matching equal undirected edges of triangles on the sphere. Each evaluation uses fewer than 640 atoms. The program computes shortest path sums with simultaneous distance balls and signed 64-bit integer sums.
+
+\pagehead{17\quad Completing the maximum proof}
+\smalltext
+The 26 rim types give the following nonempty lists of marked discs. The two right columns are counts of sequences with equality in the comparison on page 16 and the smallest gap at $h$ among other sequences.
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Rim &Discs&Sizes&$H$&Sequences&Equality&Minimum $D_h^*$\\
+\midrule
+$(0,5)$ & 1 & 5 & 6 & 5 & 5 & ---\\
+\addlinespace[2pt]
+$(0,6)$ & 6 & 6--16 & 7 & 216 & 0 & 446,508\\
+$(1,5)$ & 1 & 6 & 7 & 6 & 2 & 290,160\\
+$(2,4)$ & 1 & 4 & 6 & 6 & 4 & 113,040\\
+$(3,3)$ & 1 & 4 & 5 & 6 & 6 & ---\\
+\addlinespace[2pt]
+$(0,7)$ & 28 & 9--29 & 8 & 5,488 & 0 & 2,289,572\\
+$(1,6)$ & 7 & 7--17 & 8 & 343 & 0 & 1,714,432\\
+$(2,5)$ & 4 & 5--13 & 8 & 112 & 0 & 1,301,976\\
+$(3,4)$ & 3 & 5--11 & 7 & 63 & 0 & 897,664\\
+\addlinespace[2pt]
+$(0,8)$ & 94 & 10--44 & 9 & 70,688 & 0 & 6,271,708\\
+$(1,7)$ & 30 & 8--30 & 9 & 7,200 & 0 & 5,364,396\\
+$(2,6)$ & 23 & 6--26 & 8 & 4,232 & 0 & 3,843,508\\
+$(3,5)$ & 14 & 6--22 & 8 & 1,568 & 0 & 3,553,564\\
+$(4,4)$ & 19 & 6--24 & 6 & 2,888 & 0 & 2,244,068\\
+\addlinespace[2pt]
+$(0,9)$ & 262 & 13--61 & 10 & 617,796 & 0 & 18,871,244\\
+$(1,8)$ & 99 & 11--45 & 10 & 88,209 & 0 & 17,094,748\\
+$(2,7)$ & 66 & 7--39 & 10 & 39,204 & 0 & 15,097,508\\
+$(3,6)$ & 60 & 7--37 & 8 & 32,400 & 0 & 10,394,324\\
+$(4,5)$ & 42 & 7--33 & 8 & 15,876 & 0 & 10,107,440\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 886,306 sequences require 12,191,814 graph evaluations, including repetitions.
+
+\subhead{Attainment and uniqueness}
+At $m=5$, $n=10+10L$ and the cap is a pentagonal fan. At $m=6$, only the following choices achieve the comparison value.
+\[
+\begin{array}{c|c|c|c}
+ (p,q)& n & n\bmod 12 & \text{type}\\\hline
+(3,3)&8+6L&2,8&\mathrm b\\
+(2,4)&8+4L&0,4&\mathrm c_1,\mathrm c_2\\
+(1,5)&12+2L&6,10&\mathrm d_1,\mathrm d_2
+\end{array}
+\]
+For each row there is just one listed disc, as drawn on page 2. It is invariant under rotation by $t$ rim edges, generating all $g$ twists. For a fixed order in that row $L$ is determined. Gluing produces a simple triangulated sphere. The strip has disjoint rims and no edges between nonconsecutive sites on a rim, since unit lattice directions within a rim are precisely its successive steps. The cap triangulations have the required degrees. The dual is thus a fullerene, unique up to isomorphism for the winning row.
+
+When $10\mid n$, the value in row a exceeds even row b for $n\ge218$. After multiplying the difference by 180 we obtain $n^3-135n^2+6270n-98840>0$. Row b exceeds the four other width-six expressions by direct substitution. Together with page 9 and the comparisons on page 16, this proves the assertion about $W_{\mm}(n)$.
+
+\pagehead{18\quad Individual distance sums}
+For each maximizing rim and residue use the end blocks on page 15 and put $c=H-1$. Include $c$ further bands in each end. Call these two larger blocks the padded ends. Leave $J\ge0$ bands between them. The total number of bands in the earlier notation is $2c+J$. As $J$ increases, the right padded end is translated by $\tau$. Match band positions by the same translation.
+
+\subhead{The diameter}
+At $J=0$ a pair in the two original end blocks attains the diameter in every case, by direct breadth-first search. These distances increase by two per added band. No distance can exceed the old diameter plus two. Indeed, same-end distances are constant. For distances to a band from an end, the only new band index measured from that end is the farthest one. Its distance increases by two from the previous farthest index because the threshold $c$ is already reached. For two bands only the largest separation is new and the same reasoning applies. Thus $D(J)=D(0)+2J$.
+
+\subhead{The transmission polynomials}
+For each fixed vertex of a padded end there are constants $u,v$ such that
+\[
+ T=bJ^2+uJ+v,\qquad b=2m.
+\]
+For an original end vertex this follows by summing the affine distance increments to successive bands, and adding the affine sum to the opposite end block. For a vertex in one of the first $c$ bands, the last band is at separation at least $c$ even at $J=0$. Its sum to successive farther bands increases by $2b$ per band, and its sum to the opposite end is affine. The other side is identical.
+
+For a fixed position within a middle band, let $i$ and $k$ be the numbers of other middle bands on its left and right. Thus $i+k=J-1$. We have
+\[
+ T=b(i^2+k^2)+a i+d k+f.
+\]
+Indeed the original end blocks are now beyond the threshold on both sides. The sum to the left includes bands at separations $1$ through $c+i$, and likewise through $c+k$ on the right. Each additional band contributes an affine expression of slope $2b$ in the corresponding variable. The within-band term is constant.
+
+The program determines the end coefficients from $J=0,1$ and the middle coefficients from $(i,k)=(0,0),(1,0),(0,1)$. It checks the formulas again by direct distances at $J=3,4,7$. Direct tests also cover any eligible shorter lengths.
+
+\pagehead{19\quad Counting different transmissions}
+Within each row below the computed sum $S=a+d$ is the same for all positions within a middle band. The row gives the order and diameter at $J=0$, the spread of the constants $K'$ defined below and the eventual increase of $C_W$ when $J$ increases by two.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$(p,q)$&$r$&$n_0$&$D(0)$&$S$&Spread&Increase\\
+\midrule
+$(0,5)$&0&190&37&400&4320&2\\
+$(3,3)$&0&200&35&460&1392&2\\
+$(3,3)$&1&206&36&472&1392&2\\
+$(2,4)$&1&228&39&512&2304&6\\
+$(2,4)$&2&232&40&520&2304&6\\
+$(1,5)$&3&258&44&560&5936&10\\
+$(1,5)$&5&262&45&568&5712&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Remove the common term $4b^2(J-1)^2+4bS(J-1)$ from $8bT$. What remains is $X^2+K'$ with
+\[
+\begin{array}{c|l|l}
+ & X & K'\\\hline
+\text{middle}&4bi-2b(J-1)+e,\quad e=a-d& 8bf-e^2\\
+\text{end}&2bJ+z,\quad z=2u+2b-S & 8bv-4b^2+4bS-z^2 .
+\end{array}
+\]
+The finite computation gives $|e|\le48$, $z\ge-24$ and spread at most $6000$.
+
+\subhead{The count has a constant increment}
+For $J\ge160$ set $L_J=2bJ-72>3000$. At $|X|\ge L_J$ equality of values requires identical $|X|$ and $K'$, since consecutive squares differ by more than 6000 here. From $J$ to $J+2$, the pairs in this range are carried bijectively by adding $4b$ to $|X|$. End entries do this directly. Each middle progression extends by $4b$ on each side. After taking absolute values, each sign therefore gives the same shift above the moving cutoff.
+
+Below $L_J$ there are no end entries. Both signs of each middle progression reach at least this far, as $2b+|e|\le72$. The attained pairs below the old cutoff stay fixed. In the newly covered interval $[L_J,L_J+4b)$ there is one entry per distinct pair $(K',\pm e\bmod 4b)$, since the common shift $2b(J-1)$ is its own negative modulo $4b$. Those entries cannot collide with smaller squares.
+
+The script checks the resulting increments and counts directly for $0\le J\le161$. The diameter formula on page 18 and induction give the second table on page 2. This completes Theorem 1.
+
+\pagehead{20\quad Fullerenes with isolated pentagons}
+The isolated pentagon rule (IPR) requires that no two pentagons share an edge. In a cubic polyhedron this also forbids sharing a vertex. Write $W_{\rm IPR}(n)$ for the maximum within this class.
+
+\boxtext{\textbf{Theorem 2.} For every even $n\ge12{,}000$, if $n\equiv6\pmod{18}$, the maximum is
+\[
+ W_{\rm IPR}(n)=\frac{n^3+13311n-708804}{54}.
+\]
+The rim is $(0,9)$. For every other even $n$ the maximum is
+\[
+ W_{\rm IPR}(n)=\frac{n^3+A n^2+B n+C}{60}
+\]
+with coefficients given by $n\bmod20$ below.}
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n\bmod20$& Rim & $A$ & $B$ & $C$ & All width-ten sequences\\
+\midrule
+0 &$(5,5)$&75&1820&$-97200$&68\\
+2 &$(1,9)$&27&12764&$-754764$&241\\
+4 &$(2,8)$&48&7328&$-387864$&373\\
+6 &$(1,9)$&27&12764&$-754572$&121\\
+8 &$(2,8)$&48&7328&$-388128$&403\\
+10 &$(5,5)$&75&1820&$-95400$&126\\
+12 &$(2,8)$&48&7328&$-388296$&133\\
+14 &$(1,9)$&27&12764&$-754632$&181\\
+16 &$(2,8)$&48&7328&$-387312$&13\\
+18 &$(1,9)$&27&12764&$-754512$&61\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,line width=.66pt,line join=round]
+\begin{scope}[xshift=0.00cm]
+\coordinate (p0) at (0.1308,1.3336);
+\coordinate (p1) at (0.9574,0.9375);
+\coordinate (p2) at (1.3361,0.1028);
+\coordinate (p3) at (1.0896,-0.7800);
+\coordinate (p4) at (0.3332,-1.2979);
+\coordinate (p5) at (-0.5790,-1.2085);
+\coordinate (p6) at (-1.2203,-0.5536);
+\coordinate (p7) at (-1.2906,0.3604);
+\coordinate (p8) at (-0.7571,1.1057);
+\coordinate (p9) at (0.0656,0.6686);
+\coordinate (p10) at (0.5811,0.2636);
+\coordinate (p11) at (0.5463,-0.3911);
+\coordinate (p12) at (-0.5188,0.3714);
+\coordinate (p13) at (0.0000,-0.0000);
+\coordinate (p14) at (-0.6118,-0.2775);
+\coordinate (p15) at (-0.0623,-0.6350);
+\fill[ice!52] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--(p6)--(p7)--(p8)--cycle;
+\draw[deep,line width=1pt] (p0)--(p1);
+\draw[deep,line width=1pt] (p0)--(p8);
+\draw[wire] (p0)--(p9);
+\draw[deep,line width=1pt] (p1)--(p2);
+\draw[wire] (p1)--(p9);
+\draw[wire] (p1)--(p10);
+\draw[deep,line width=1pt] (p2)--(p3);
+\draw[wire] (p2)--(p10);
+\draw[wire] (p2)--(p11);
+\draw[deep,line width=1pt] (p3)--(p4);
+\draw[wire] (p3)--(p11);
+\draw[deep,line width=1pt] (p4)--(p5);
+\draw[wire] (p4)--(p11);
+\draw[wire] (p4)--(p15);
+\draw[deep,line width=1pt] (p5)--(p6);
+\draw[wire] (p5)--(p14);
+\draw[wire] (p5)--(p15);
+\draw[deep,line width=1pt] (p6)--(p7);
+\draw[wire] (p6)--(p14);
+\draw[deep,line width=1pt] (p7)--(p8);
+\draw[wire] (p7)--(p12);
+\draw[wire] (p7)--(p14);
+\draw[wire] (p8)--(p9);
+\draw[wire] (p8)--(p12);
+\draw[wire] (p9)--(p10);
+\draw[wire] (p9)--(p12);
+\draw[wire] (p9)--(p13);
+\draw[wire] (p10)--(p11);
+\draw[wire] (p10)--(p13);
+\draw[wire] (p11)--(p13);
+\draw[wire] (p11)--(p15);
+\draw[wire] (p12)--(p13);
+\draw[wire] (p12)--(p14);
+\draw[wire] (p13)--(p14);
+\draw[wire] (p13)--(p15);
+\draw[wire] (p14)--(p15);
+\filldraw[fill=ochre,draw=white] (p0) circle[radius=3.3pt];
+\filldraw[fill=white,draw=deep] (p1) circle[radius=2.5pt];
+\filldraw[fill=white,draw=deep] (p2) circle[radius=2.5pt];
+\filldraw[fill=ochre,draw=white] (p3) circle[radius=3.3pt];
+\filldraw[fill=white,draw=deep] (p4) circle[radius=2.5pt];
+\filldraw[fill=white,draw=deep] (p5) circle[radius=2.5pt];
+\filldraw[fill=ochre,draw=white] (p6) circle[radius=3.3pt];
+\filldraw[fill=white,draw=deep] (p7) circle[radius=2.5pt];
+\filldraw[fill=white,draw=deep] (p8) circle[radius=2.5pt];
+\filldraw[fill=white,draw=deep] (p9) circle[radius=2.5pt];
+\filldraw[fill=ochre,draw=white] (p10) circle[radius=3.3pt];
+\filldraw[fill=white,draw=deep] (p11) circle[radius=2.5pt];
+\filldraw[fill=ochre,draw=white] (p12) circle[radius=3.3pt];
+\filldraw[fill=white,draw=deep] (p13) circle[radius=2.5pt];
+\filldraw[fill=white,draw=deep] (p14) circle[radius=2.5pt];
+\filldraw[fill=ochre,draw=white] (p15) circle[radius=3.3pt];
+\node[ink] at (0,-1.8){\small  $(0,9)$};
+\end{scope}
+\begin{scope}[xshift=3.79cm]
+\coordinate (p0) at (0.1177,1.3348);
+\coordinate (p1) at (0.8798,1.0107);
+\coordinate (p2) at (1.3059,0.3005);
+\coordinate (p3) at (1.2331,-0.5244);
+\coordinate (p4) at (0.6893,-1.1491);
+\coordinate (p5) at (-0.1177,-1.3348);
+\coordinate (p6) at (-0.8798,-1.0107);
+\coordinate (p7) at (-1.3059,-0.3005);
+\coordinate (p8) at (-1.2331,0.5244);
+\coordinate (p9) at (-0.6893,1.1491);
+\coordinate (p10) at (0.0000,-0.0000);
+\fill[ice!52] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--(p6)--(p7)--(p8)--(p9)--cycle;
+\draw[deep,line width=1pt] (p0)--(p1);
+\draw[wire] (p0)--(p2);
+\draw[wire] (p0)--(p8);
+\draw[deep,line width=1pt] (p0)--(p9);
+\draw[wire] (p0)--(p10);
+\draw[deep,line width=1pt] (p1)--(p2);
+\draw[deep,line width=1pt] (p2)--(p3);
+\draw[wire] (p2)--(p4);
+\draw[wire] (p2)--(p10);
+\draw[deep,line width=1pt] (p3)--(p4);
+\draw[deep,line width=1pt] (p4)--(p5);
+\draw[wire] (p4)--(p6);
+\draw[wire] (p4)--(p10);
+\draw[deep,line width=1pt] (p5)--(p6);
+\draw[deep,line width=1pt] (p6)--(p7);
+\draw[wire] (p6)--(p8);
+\draw[wire] (p6)--(p10);
+\draw[deep,line width=1pt] (p7)--(p8);
+\draw[deep,line width=1pt] (p8)--(p9);
+\draw[wire] (p8)--(p10);
+\filldraw[fill=white,draw=deep] (p0) circle[radius=2.5pt];
+\filldraw[fill=ochre,draw=white] (p1) circle[radius=3.3pt];
+\filldraw[fill=white,draw=deep] (p2) circle[radius=2.5pt];
+\filldraw[fill=ochre,draw=white] (p3) circle[radius=3.3pt];
+\filldraw[fill=white,draw=deep] (p4) circle[radius=2.5pt];
+\filldraw[fill=ochre,draw=white] (p5) circle[radius=3.3pt];
+\filldraw[fill=white,draw=deep] (p6) circle[radius=2.5pt];
+\filldraw[fill=ochre,draw=white] (p7) circle[radius=3.3pt];
+\filldraw[fill=white,draw=deep] (p8) circle[radius=2.5pt];
+\filldraw[fill=ochre,draw=white] (p9) circle[radius=3.3pt];
+\filldraw[fill=ochre,draw=white] (p10) circle[radius=3.3pt];
+\node[ink] at (0,-1.8){\small  $(5,5)$};
+\end{scope}
+\begin{scope}[xshift=7.58cm]
+\coordinate (p0) at (0.1177,1.3348);
+\coordinate (p1) at (0.8798,1.0107);
+\coordinate (p2) at (1.3059,0.3005);
+\coordinate (p3) at (1.2331,-0.5244);
+\coordinate (p4) at (0.6893,-1.1491);
+\coordinate (p5) at (-0.1177,-1.3348);
+\coordinate (p6) at (-0.8798,-1.0107);
+\coordinate (p7) at (-1.3059,-0.3005);
+\coordinate (p8) at (-1.2331,0.5244);
+\coordinate (p9) at (-0.6893,1.1491);
+\coordinate (p10) at (0.4843,-0.3117);
+\coordinate (p11) at (-0.3291,-0.3780);
+\coordinate (p12) at (0.3291,0.3780);
+\coordinate (p13) at (-0.4843,0.3117);
+\fill[ice!52] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--(p6)--(p7)--(p8)--(p9)--cycle;
+\draw[deep,line width=1pt] (p0)--(p1);
+\draw[wire] (p0)--(p8);
+\draw[deep,line width=1pt] (p0)--(p9);
+\draw[wire] (p0)--(p12);
+\draw[wire] (p0)--(p13);
+\draw[deep,line width=1pt] (p1)--(p2);
+\draw[wire] (p1)--(p12);
+\draw[deep,line width=1pt] (p2)--(p3);
+\draw[wire] (p2)--(p10);
+\draw[wire] (p2)--(p12);
+\draw[deep,line width=1pt] (p3)--(p4);
+\draw[wire] (p3)--(p5);
+\draw[wire] (p3)--(p10);
+\draw[deep,line width=1pt] (p4)--(p5);
+\draw[deep,line width=1pt] (p5)--(p6);
+\draw[wire] (p5)--(p10);
+\draw[wire] (p5)--(p11);
+\draw[deep,line width=1pt] (p6)--(p7);
+\draw[wire] (p6)--(p11);
+\draw[deep,line width=1pt] (p7)--(p8);
+\draw[wire] (p7)--(p11);
+\draw[wire] (p7)--(p13);
+\draw[deep,line width=1pt] (p8)--(p9);
+\draw[wire] (p8)--(p13);
+\draw[wire] (p10)--(p11);
+\draw[wire] (p10)--(p12);
+\draw[wire] (p11)--(p12);
+\draw[wire] (p11)--(p13);
+\draw[wire] (p12)--(p13);
+\filldraw[fill=white,draw=deep] (p0) circle[radius=2.5pt];
+\filldraw[fill=ochre,draw=white] (p1) circle[radius=3.3pt];
+\filldraw[fill=white,draw=deep] (p2) circle[radius=2.5pt];
+\filldraw[fill=white,draw=deep] (p3) circle[radius=2.5pt];
+\filldraw[fill=ochre,draw=white] (p4) circle[radius=3.3pt];
+\filldraw[fill=white,draw=deep] (p5) circle[radius=2.5pt];
+\filldraw[fill=ochre,draw=white] (p6) circle[radius=3.3pt];
+\filldraw[fill=white,draw=deep] (p7) circle[radius=2.5pt];
+\filldraw[fill=white,draw=deep] (p8) circle[radius=2.5pt];
+\filldraw[fill=ochre,draw=white] (p9) circle[radius=3.3pt];
+\filldraw[fill=ochre,draw=white] (p10) circle[radius=3.3pt];
+\filldraw[fill=white,draw=deep] (p11) circle[radius=2.5pt];
+\filldraw[fill=white,draw=deep] (p12) circle[radius=2.5pt];
+\filldraw[fill=ochre,draw=white] (p13) circle[radius=3.3pt];
+\node[ink] at (0,-1.8){\small  $(2,8)$};
+\end{scope}
+\begin{scope}[xshift=11.37cm]
+\coordinate (p0) at (0.1177,1.3348);
+\coordinate (p1) at (0.8798,1.0107);
+\coordinate (p2) at (1.3059,0.3005);
+\coordinate (p3) at (1.2331,-0.5244);
+\coordinate (p4) at (0.6893,-1.1491);
+\coordinate (p5) at (-0.1177,-1.3348);
+\coordinate (p6) at (-0.8798,-1.0107);
+\coordinate (p7) at (-1.3059,-0.3005);
+\coordinate (p8) at (-1.2331,0.5244);
+\coordinate (p9) at (-0.6893,1.1491);
+\coordinate (p10) at (-0.4260,0.2632);
+\coordinate (p11) at (0.2781,0.5216);
+\coordinate (p12) at (0.7226,0.1176);
+\coordinate (p13) at (-0.5090,-0.3826);
+\coordinate (p14) at (0.0964,-0.1185);
+\coordinate (p15) at (-0.0297,-0.7467);
+\coordinate (p16) at (0.5423,-0.4842);
+\fill[ice!52] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--(p6)--(p7)--(p8)--(p9)--cycle;
+\draw[deep,line width=1pt] (p0)--(p1);
+\draw[wire] (p0)--(p8);
+\draw[deep,line width=1pt] (p0)--(p9);
+\draw[wire] (p0)--(p10);
+\draw[wire] (p0)--(p11);
+\draw[deep,line width=1pt] (p1)--(p2);
+\draw[wire] (p1)--(p11);
+\draw[wire] (p1)--(p12);
+\draw[deep,line width=1pt] (p2)--(p3);
+\draw[wire] (p2)--(p12);
+\draw[deep,line width=1pt] (p3)--(p4);
+\draw[wire] (p3)--(p12);
+\draw[wire] (p3)--(p16);
+\draw[deep,line width=1pt] (p4)--(p5);
+\draw[wire] (p4)--(p15);
+\draw[wire] (p4)--(p16);
+\draw[deep,line width=1pt] (p5)--(p6);
+\draw[wire] (p5)--(p15);
+\draw[deep,line width=1pt] (p6)--(p7);
+\draw[wire] (p6)--(p13);
+\draw[wire] (p6)--(p15);
+\draw[deep,line width=1pt] (p7)--(p8);
+\draw[wire] (p7)--(p10);
+\draw[wire] (p7)--(p13);
+\draw[deep,line width=1pt] (p8)--(p9);
+\draw[wire] (p8)--(p10);
+\draw[wire] (p10)--(p11);
+\draw[wire] (p10)--(p13);
+\draw[wire] (p10)--(p14);
+\draw[wire] (p11)--(p12);
+\draw[wire] (p11)--(p14);
+\draw[wire] (p12)--(p14);
+\draw[wire] (p12)--(p16);
+\draw[wire] (p13)--(p14);
+\draw[wire] (p13)--(p15);
+\draw[wire] (p14)--(p15);
+\draw[wire] (p14)--(p16);
+\draw[wire] (p15)--(p16);
+\filldraw[fill=white,draw=deep] (p0) circle[radius=2.5pt];
+\filldraw[fill=white,draw=deep] (p1) circle[radius=2.5pt];
+\filldraw[fill=ochre,draw=white] (p2) circle[radius=3.3pt];
+\filldraw[fill=white,draw=deep] (p3) circle[radius=2.5pt];
+\filldraw[fill=white,draw=deep] (p4) circle[radius=2.5pt];
+\filldraw[fill=ochre,draw=white] (p5) circle[radius=3.3pt];
+\filldraw[fill=white,draw=deep] (p6) circle[radius=2.5pt];
+\filldraw[fill=white,draw=deep] (p7) circle[radius=2.5pt];
+\filldraw[fill=white,draw=deep] (p8) circle[radius=2.5pt];
+\filldraw[fill=ochre,draw=white] (p9) circle[radius=3.3pt];
+\filldraw[fill=white,draw=deep] (p10) circle[radius=2.5pt];
+\filldraw[fill=ochre,draw=white] (p11) circle[radius=3.3pt];
+\filldraw[fill=white,draw=deep] (p12) circle[radius=2.5pt];
+\filldraw[fill=ochre,draw=white] (p13) circle[radius=3.3pt];
+\filldraw[fill=white,draw=deep] (p14) circle[radius=2.5pt];
+\filldraw[fill=white,draw=deep] (p15) circle[radius=2.5pt];
+\filldraw[fill=ochre,draw=white] (p16) circle[radius=3.3pt];
+\node[ink] at (0,-1.8){\small  $(1,9)$};
+\end{scope}
+\end{tikzpicture}\end{center}
+\capline{The four winning discs. Each is used at both ends. The six amber vertices in each triangulation are pairwise nonadjacent. All twists for the indicated rim attain the stated value. Page 24 counts the different graphs up to isomorphism.}
+
+The width-nine rule takes precedence, including when $n$ is also divisible by ten. The cutoff is a sufficient one chosen to make the proof short. We make no claim that it is the first order of validity.
+
+\pagehead{21\quad Excluding wider strips}
+Here $n\ge12{,}000$. We first show that without a balanced dual cycle of length at most ten we have $W<n^3/60$. The argument uses no pentagon isolation yet.
+
+\subhead{No balanced cycle through length fifteen}
+Use page 4 with the small disc bounds through length fifteen, so the layer bound now ranges up to sixteen. If $e\le44$ use $T(v)\le44n$. Otherwise the successive ball sizes from either endpoint through radius 22 are bounded below by
+\[
+\begin{array}{rrrrrrrrrrrr}
+1&4&10&16&22&29&36&44&52&61&70&80\\
+90&101&112&124&136&149&162&176&190&205&220 .
+\end{array}
+\]
+We apply the cut argument at each step, with the opposite radius at least the preceding index. Thus $s_i\ge16$ for $23\le i\le e-23$. For each $1\le j\le22$, use the layer estimate from the smaller radius $j-1$ at both $j$ and $e-j$. The sum of its deficits from sixteen on one end is 134, using five at $j=2$. The weights on the two ends add to $e$. Including the initial deficit of fifteen,
+\[
+ T(v)\le ne-8e(e+1)+149e\le (n+141)^2/32.
+\]
+The last bound holds also when $e\le44$. Hence $W\le n(n+141)^2/64<n^3/60$.
+
+\subhead{A shortest balanced cycle of length $11\le m\le15$}
+Standardize as on pages 10--11. The alternating-turn test takes at most fifteen moves. Sorting takes at most 48, followed by at most $2m$ triangles to separate the rims. These steps are valid starting with at least 6000 triangles.
+
+Extend each end while its remaining disc has more than $M_m+2m$ triangles. If $p>0$ use the $g$ exchanges on page 11. Each exchange starts with more than $M_m+2$ triangles. For $p=0$ the chord argument on page 10 applies, and page 12 excludes repetitions of the $y_i$ at every width. Hence a simple ring costing $2m$ triangles can be removed. The residual disc still has more than $M_m$ triangles. If it had lost an interior pentagon this would contradict page 3. Thus the new rim is balanced and the process can continue.
+
+This produces a strip with at most $M_m+2m$ atoms in each cap. We need no list of fillings at these widths.
+
+\pagehead{22\quad Bounding the cost of the ends}
+Number the atoms in order from one cap to the other by level, in any order at a given level. Put the first and last $E=(\lceil m/4\rceil+2)t$ strip levels with their respective caps as end blocks. Each block has at most
+\[
+ B=M_m+2m+2gE
+\]
+atoms. There are more than $2t$ levels between the blocks at the stated cutoff, since $n-2B>4m$.
+
+For atoms outside the blocks at ranks $i,j$, the strip distance estimate on pages 14--15 gives
+\[
+ d(i,j)\le |i-j|/m+m+3.
+\]
+Indeed the level difference is at most $|i-j|/(2g)+1$. For a block atom, follow a shortest path until it first exits the block. This costs at most $B$ bonds and reaches one of the adjacent $t$ levels, containing $2m$ atoms. Replacing the atom by that exit point can increase the rank gap by at most $2m$ when the other point is outside the same block. For two points in the same block the new rank gap is already at most $2m$. Thus we can charge $B+2$ per block endpoint and use the displayed estimate on the original ranks.
+
+Summing unordered pairs and $\sum_{i<j}(j-i)=(n^3-n)/6$ gives
+\[
+ W\le\frac{n^3-n}{6m}+\frac{m+3}{2}n(n-1)+2B(B+2)(n-1)<\frac{n^3}{60}.
+\]
+For the strict comparison divide by $n^3$, bound $n-1$ by $n$ and substitute $n=12{,}000$ in the two decreasing terms. For $m=11,\ldots,15$ the values of $B$ are $233,268,331,372,415$.
+
+\subhead{The final small widths under the IPR restriction}
+It remains to examine $m\le10$. The standardization is valid with the same size margin as on page 21. The only new point on page 12 is that a shortest chord in the all-twos case at $m=10$ could cut off a chordless polygon of length six. Its two chord endpoints again use one extra neighbor each, so it must contain four interior pentagons. By page 3 the interior graph has outer walk length $6+4-6=4$. All its vertices lie on that walk because any block boundary has length at most four. Four distinct mutually nonadjacent sites on a closed walk need length at least eight, a contradiction.
+
+The marked-disc recursion therefore applies. We keep precisely the fillings where no triangle contains two degree-five sites. The rims are well separated and every strip edge with both endpoints in one rim is a rim edge. Thus the test is both necessary and sufficient.
+
+\pagehead{23\quad The IPR comparison and a test graph}
+The recursion gives no isolated-pentagon cap at widths three through eight. At width nine there is one, on $(0,9)$, of size 21. At width ten the nonempty lists at $p=0,1,2,5$ have $13,1,1,1$ entries, respectively. The $(0,10)$ fillings have sizes 20, 22, 26, 28, 32, 40, with multiplicities $1,6,3,1,1,1$.
+
+The comparison uses every ordered cap pair, residue and twist. At width nine $n=42+18L$, giving just $n\equiv6\pmod{18}$. The other width is available at every even order since $(1,9)$ has $g=1$. All these constructions give simple triangulated spheres and hence valid fullerenes.
+
+By page 15 the third difference of $6mW-n^3$ vanishes from $j=H$ on. Three consecutive evaluations give the entire quadratic and a fourth checks the difference. Across all 1,729 sequences the largest tested order is 560. For every sequence the verifier compares the resulting polynomial with the entry on page 20 at the same width and residue. Each strict gap has nonnegative coefficients in $n-12{,}000$ and positive constant term. The width-ten leaders exceed $n^3/60$, and the width-nine value exceeds all of them where available. These comparisons and pages 21--22 prove Theorem 2.
+
+\subhead{Which extrapolation fails?}
+For the $(9,0)$ nanotubes called type b in the journal's IPR classification, Proposition 7 reports two cubics within a limited range. Multiply the difference between our value and the corresponding extrapolation by $46{,}656$. This gives
+\[
+\begin{array}{ll}
+ 5(n-186)(n-222)(n-258)& n\equiv6\pmod{36},\\
+ (n-204)(n-240)(n-276)& n\equiv24\pmod{36}.
+\end{array}
+\]
+The width-nine value holds for every twist already at $n\ge186$ on this progression. From $L=20$ onward this follows by the same polynomial calculation, and for $8\le L\le20$ the program also checks all nine twists directly. This is a value for that family, without a claim of optimality at small orders.
+
+Both differences are positive at every applicable order above 276. In particular the cubics cannot give the maximum on these progressions for all sufficiently large orders, as suggested in Conjecture 3. This does not contradict the finite range in Proposition 7.
+
+\boxtext{\textbf{A direct check beyond the tabulated range.} At $n=294$, \href{\home/all-orders/C294.txt}{\texttt{C294.txt}} has 441 bonds, 12 isolated pentagons, 137 hexagons and diameter 33. The distance sum is $529{,}941$, compared with the extrapolated $529{,}911$. The standalone verifier checks the spherical embedding, all 43,071 pair deletions and the distance sum. We do not need to assume this graph is a maximizer at 294.}
+
+\pagehead{24\quad When do two twists give different graphs?}
+\boxtext{\textbf{Corollary.} At every even order $n\ge12{,}000$, the IPR maximizer is unique up to isomorphism unless $n\equiv6\pmod{18}$. In that case there are exactly two maximizers. They have identical Wiener index, diameter and Wiener complexity.}
+
+By page 23 we need compare only the twists at the winning rim. For the three width-ten winners, rotation by $t$ sites preserves the marked disc as an unmarked triangulation. This follows by inspection or the boundary relabeling test in \texttt{structure.py}. As on page 17 this identifies every twist. The rest of the argument treats width nine. We can work in the dual because a simple 3-connected planar graph has a unique spherical embedding up to reflection.
+
+\subhead{Recovering both rims}
+In the dual, the center of each end disc can be identified intrinsically. It sees six degree-five sites at distance at most two. These are the only two sites with that property. Their spheres of radius two are exactly the two rims. To check this it suffices to take eight levels of strip and examine all radius-two balls, as in the script. In fact a center must lie at distance at most two from a pentagon, and the degree-five sites near opposite ends are more than four apart. The local test is unchanged in a longer strip.
+
+In coordinates on page 16 write the two rims as levels $0,L$, with second coordinate $a\bmod 9$. Their degree-five sites are $a\equiv0$ and $a\equiv w$ modulo three respectively. At either end the cap admits the rotation by three and reflection in its own marked site.
+
+\subhead{Following the levels}
+Each graph itself admits the exchange $(i,a)\mapsto(L-i,w-a)$ since the caps are identical. We may therefore assume an isomorphism preserves each end. The levels of the strip are determined by distance from its first rim. On level zero the map must be $a\mapsto\varepsilon a+c$ with $\varepsilon=\pm1$ and $c\equiv0\pmod3$, by the marked nine-cycle. Two consecutive sites at $a-1,a$ determine their unique common neighbor $a$ on the next level. Induction gives
+\[
+ (i,a)\ \longmapsto\
+ \begin{cases}
+  (i,a+c)&\varepsilon=1,\\
+  (i,i-a+c)&\varepsilon=-1 .
+ \end{cases}
+\]
+Consequently $w'\equiv w$ or $L-w\pmod3$. Conversely both possibilities extend over the caps by the stated symmetries. The involution $w\mapsto L-w$ on three residues has one fixed point and exchanges the other two. This gives two classes. The distance parameters are proved on the next page.
+
+\pagehead{25\quad Distances for the isolated-pentagon winners}
+Use the winning row of page 20 and choose the line below with that rim and with $n\equiv n_0\pmod{2m}$. This is unique. The integer $J=(n-n_0)/(2m)$ counts the middle bands on page 18. For $n\ge12{,}000$ it is at least 500. Then
+\[
+ \boxed{\quad D=D_0+2J,\qquad C_W=C_*+sJ .\quad}
+\]
+In particular, the formula on the first line holds for both isomorphism classes. The intercept $C_*$ is used only at the indicated large orders.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+Rim& $r$ & $n_0$ & $D_0$ & $S$ & Spread & $C_*$ & $s$\\
+\midrule
+$(0,9)$&0&546&61&1128&56160&47&1\\
+\midrule
+$(1,9)$&1&646&67&1368&67264&301&9\\
+$(1,9)$&5&654&68&1384&67552&305&9\\
+$(1,9)$&7&658&69&1392&67360&274&7\\
+$(1,9)$&9&662&69&1400&67328&306&9\\
+\midrule
+$(2,8)$&0&592&62&1288&38960&147&5\\
+$(2,8)$&1&596&62&1296&38928&149&5\\
+$(2,8)$&3&604&63&1312&39024&151&5\\
+$(2,8)$&4&608&63&1320&39312&151&5\\
+\midrule
+$(5,5)$&0&460&49&1060&12784&24&1\\
+$(5,5)$&1&470&50&1080&12144&25&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{Verification}
+Apply the argument on pages 18--19, keeping $r$ for the number of spare levels. At width nine use starting twists $0,1,2$ at $J=0$ and increase each twist by one at every new band. These cover all twists up to cap rotations at every order. The three computations give identical table entries. For the remaining lines choose any one starting twist by page 24.
+
+The test at $J=0$ again gives an original end-to-end diameter pair. The same reasoning as on page 18 gives the diameter formula and all transmission polynomials. The value $S$ is again common within each line. For the completed squares of page 19 we have $2b+|e|\le128$, $z\ge-128$, and the spread of $K'$ is less than $68{,}000$.
+
+Here every $X$ is even since $S$ is even. Use $L_J=2bJ-128$. For $J\ge500$ we have $4L_J-4>68{,}000$ since $b\ge18$. Thus a square at or above this cutoff in absolute root cannot collide with a different even square after adding the constants. The same shift argument applies. The number of distinct residue pairs is $2s$ in each row. The integer check counts transmissions from the polynomials at $J=500,501$ and verifies two more lengths, giving both initial parities and hence the formula by induction.
+
+\pagehead{26\quad Scope and reproducibility}
+\subhead{Relation to the published questions}
+A.\,A.~Dobrynin and A.\,Yu.~Vesnin, \href{\articleurl}{On the Wiener complexity and the Wiener index of fullerene graphs}, \emph{Mathematics} \textbf{7} (2019), 1071, \href{\articleurl}{doi:10.3390/math7111071}. See the journal version for the isolated-pentagon question. The earlier \href{\arxivurl}{arXiv version} has different table numbers and a smaller range.
+
+\textbf{Conjecture 1.} Theorem 1 gives the stated families and indices for all even $n\ge218$. It does not rely on the published small-order enumeration. Our \href{\home}{earlier proof for multiples of ten} includes the remaining $50\le n\le160$ divisible by ten, using the small-order results and a separate generator replay. That proof starts its unbounded argument at 170.
+
+\textbf{Conjecture 2.} Theorem 1 gives the complexities and diameters with one correction. In all four rows of the journal's Table 5 for $\mathrm d_1$, the printed diameter is $n/6-9$. It should be $n/6+1$. For example, the article's Table 1 gives 18, 28 and 38 at $n=102,162,222$ respectively, agreeing with the corrected expression. The proof here establishes the correction at all applicable $n\ge218$.
+
+\textbf{Conjecture 3.} Theorem 2 determines the eventual maximum for isolated pentagons, including an infinite discrepancy with continuation of the two type-b expressions. Our width-ten cases at multiples of ten agree with Proposition 6. We specify all four winning cap shapes by their dual discs and step counts.
+
+\subhead{What the code checks}
+Use the \href{\home/all-orders}{public files} with an assertion-enabled Python 3.10 or later and C++17. From their directory, run \texttt{bash orders.sh}. The graph on page 1 can be checked alone with \texttt{python3 -I witness.py}.
+
+\begin{itemize}
+\item \texttt{layercheck.py} checks the small arithmetic cases, the short-cycle attachment positions, the exchange bounds and the wide strip estimates.
+\item \texttt{discs.py} and \texttt{cylinder.py} supply the caps and coordinates. \texttt{all.cpp} evaluates every required graph and checks the initial differences. \texttt{metrics.py} independently assembles the winning families and verifies the individual distance formulas.
+\item \texttt{ipcaps.py}, \texttt{ip.cc} and \texttt{isolation.py} check the IPR cases. \texttt{witness.py} reads and verifies the example without the generator.
+\item \texttt{bash cross.sh} checks the marked cap lists by a second construction from the interior out. \texttt{python3 structure.py} verifies the finite parts of pages 24--25.
+\end{itemize}
+
+The geometric reductions, completeness arguments and passages to unbounded lengths require mathematical review. These results are presented as computer-assisted proofs for review.
+\end{document}

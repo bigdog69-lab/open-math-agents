@@ -1,0 +1,27 @@
+0 3 caps 0
+1 2 caps 0
+0 4 caps 0
+1 3 caps 0
+2 2 caps 0
+0 5 caps 1 sizes 5 5 H 6 sequences 5 equal 5 graphs 70
+1 4 caps 0
+2 3 caps 0
+0 6 caps 6 sizes 6 16 H 7 sequences 216 equal 0 graphs 864 other minima 446508 64080 4320
+1 5 caps 1 sizes 6 6 H 7 sequences 6 equal 2 graphs 24 other minima 290160 40032 2592
+2 4 caps 1 sizes 4 4 H 6 sequences 6 equal 4 graphs 24 other minima 113040 14400 864
+3 3 caps 1 sizes 4 4 H 5 sequences 6 equal 6 graphs 24
+0 7 caps 28 sizes 9 29 H 8 sequences 5488 equal 0 graphs 33852 other minima 2289572 435056 48888
+1 6 caps 7 sizes 7 17 H 8 sequences 343 equal 0 graphs 2030 other minima 1714432 344336 42168
+2 5 caps 4 sizes 5 13 H 8 sequences 112 equal 0 graphs 632 other minima 1301976 279872 37464
+3 4 caps 3 sizes 5 11 H 7 sequences 63 equal 0 graphs 285 other minima 897664 218408 33096
+0 8 caps 94 sizes 10 44 H 9 sequences 70688 equal 0 graphs 675960 other minima 6271708 1144480 125952
+1 7 caps 30 sizes 8 30 H 9 sequences 7200 equal 0 graphs 67140 other minima 5364396 1008904 116352
+2 6 caps 23 sizes 6 26 H 8 sequences 4232 equal 0 graphs 33636 other minima 3843508 800320 102912
+3 5 caps 14 sizes 6 22 H 8 sequences 1568 equal 0 graphs 12320 other minima 3553564 753880 99456
+4 4 caps 19 sizes 6 24 H 6 sequences 2888 equal 0 graphs 16520 other minima 2244068 559648 86016
+0 9 caps 262 sizes 13 61 H 10 sequences 617796 equal 0 graphs 8976132 other minima 18871244 2884176 271512
+1 8 caps 99 sizes 11 45 H 10 sequences 88209 equal 0 graphs 1259280 other minima 17094748 2665008 258552
+2 7 caps 66 sizes 7 39 H 10 sequences 39204 equal 0 graphs 547536 other minima 15097508 2432304 245592
+3 6 caps 60 sizes 7 37 H 8 sequences 32400 equal 0 graphs 379929 other minima 10394324 1899648 217080
+4 5 caps 42 sizes 7 33 H 8 sequences 15876 equal 0 graphs 185556 other minima 10107440 1859760 214488
+PASS widths 3 to 9, sequences 886306, graphs 12191814, orders 50 to 536, also checked by ordinary BFS 3982

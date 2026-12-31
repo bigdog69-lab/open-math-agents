@@ -2,6 +2,8 @@
 
 [Read the proposed proof](Maximum.pdf) · [TeX source](Maximum.tex) · [Project question](https://lefttosolve.com/chemistry/p/fullerene-maximum-wiener-index-nanotubes) · [Check transcripts](checks.txt)
 
+**Further result.** [Extremal fullerenes and the Wiener index](all-orders/Orders.pdf) gives the proposed exact maximum, structure and distance parameters for every even order from 218. It also treats isolated pentagons from 12,000, with an explicit 294-atom example testing the extrapolation in the journal paper. [Further proof and verification files](all-orders/README.md)
+
 **Claim for review.** For every fullerene with $n=10k\ge 50$ atoms,
 
 $$
@@ -12,7 +14,7 @@ The width-five tube with pentagonal caps attains the bound. This is the multiple
 
 ## Why the check is finite
 
-The small orders use Table 3 of Dobrynin and Vesnin. The remaining argument applies for $n\ge170$.
+The small orders use Table 3 of the Dobrynin and Vesnin preprint, corresponding to Table 1 in the journal version. The remaining argument applies for $n\ge170$.
 
 * A short dual cycle either has six pentagons strictly on each side or cuts off a small disc. Without a six-against-six split of length at most seven, the first four distance layers and the fixed total incidence of pentagons yield a strict bound. The margin reduces to $n^3-150n^2-2515n-128775>0$.
 * Otherwise a shortest such cycle leads to a standard strip and two marked discs. A recursion enumerates their triangulations. Including all twists and residues gives 6,245 sequences. These can contain multiple representations of a single graph.

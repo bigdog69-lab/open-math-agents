@@ -1,0 +1,25 @@
+width 9 residue 6 p 0 coefficients 0 13311 -708804 leading 9 of 9
+width 10 residue 0 p 5 coefficients 75 1820 -97200 leading 5 of 68
+width 10 residue 2 p 1 coefficients 27 12764 -754764 leading 1 of 241
+width 10 residue 4 p 2 coefficients 48 7328 -387864 leading 2 of 373
+width 10 residue 6 p 1 coefficients 27 12764 -754572 leading 1 of 121
+width 10 residue 8 p 2 coefficients 48 7328 -388128 leading 2 of 403
+width 10 residue 10 p 5 coefficients 75 1820 -95400 leading 5 of 126
+width 10 residue 12 p 2 coefficients 48 7328 -388296 leading 2 of 133
+width 10 residue 14 p 1 coefficients 27 12764 -754632 leading 1 of 181
+width 10 residue 16 p 2 coefficients 48 7328 -387312 leading 2 of 13
+width 10 residue 18 p 1 coefficients 27 12764 -754512 leading 1 of 61
+PASS 1729 IPR sequences and all comparisons from order 12000.
+order 132 direct [(62097, 9)] formula in Proposition 7 62028
+order 150 direct [(86373, 6), (86379, 3)] formula in Proposition 7 86379
+order 168 direct [(116097, 6), (116100, 3)] formula in Proposition 7 116100
+order 186 direct [(151887, 9)] formula in Proposition 7 151887
+order 204 direct [(194376, 9)] formula in Proposition 7 194376
+order 222 direct [(244209, 9)] formula in Proposition 7 244209
+order 240 direct [(302034, 9)] formula in Proposition 7 302034
+order 258 direct [(368499, 9)] formula in Proposition 7 368499
+order 276 direct [(444252, 9)] formula in Proposition 7 444252
+order 294 direct [(529941, 9)] formula in Proposition 7 529911
+order 312 direct [(626214, 9)] formula in Proposition 7 626208
+order 402 direct [(1289019, 9)] formula in Proposition 7 1288419
+order 420 direct [(1462404, 9)] formula in Proposition 7 1462284
