@@ -1,0 +1,450 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,microtype,tikz,fancyhdr}
+\usepackage[hmargin=.95in,top=.94in,bottom=.93in,headheight=16pt]{geometry}
+\definecolor{ink}{HTML}{132E43}
+\definecolor{deep}{HTML}{005952}
+\definecolor{accent}{HTML}{00776C}
+\definecolor{ice}{HTML}{DDF3EF}
+\definecolor{sand}{HTML}{FFF2DC}
+\definecolor{ochre}{HTML}{AD6311}
+\definecolor{wire}{HTML}{6C899D}
+\definecolor{link}{HTML}{085B98}
+\usepackage[colorlinks=true,hypertexnames=false,urlcolor=link,linkcolor=link,
+pdftitle={A quartic threshold for the fermionic purity bound},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{ink}Fermionic purity}
+\rhead{\small\sffamily\color{deep}A quartic threshold for unequal cuts}
+\lfoot{\small\color{ink}Mathematical chemistry \ \textbar\ December 2026}
+\rfoot{\small\color{ink}\thepage}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\titletext}{\fontsize{11.5pt}{14.2pt}\selectfont\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}}
+\newcommand{\resettext}{\fontsize{11.9pt}{15.7pt}\selectfont\setlength{\parskip}{6pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}}
+\newcommand{\smalltext}{\fontsize{11.9pt}{15.7pt}\selectfont\setlength{\parskip}{6pt}\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}}
+\newcommand{\pagehead}[1]{\clearpage\resettext\phantomsection\pdfbookmark[1]{#1}{page\thepage}{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\subhead}[1]{\par\medskip{\large\sffamily\bfseries\color{deep}#1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\zm}{\mathbf 0}
+\newcommand{\ph}{\varphi}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\dd}{\delta}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\vv}{\mathcal V}
+\newcommand{\nl}{\noindent}
+\newcommand{\ff}[2]{(#1)_{\underline{#2}}}
+\newcommand{\rk}[1]{\textcolor{deep}{\textbf{#1}}}
+\newcommand{\Qref}{\href{https://hexagonmath.org/2612.05730}{Aquila [A]}}
+\newcommand{\ac}{\mathcal A}
+\newcommand{\sg}{\sigma}
+\begin{document}
+\thispagestyle{first}
+\pdfbookmark[1]{Theorem and comparison}{overview}
+\titletext
+\color{ink}
+{\small\sffamily\bfseries\color{deep} LEFT TO SOLVE \quad / \quad CHEMISTRY 54 \hfill RESEARCH NOTE \quad 31 DEC 2026\par}
+\vspace{12pt}
+{\fontsize{26}{29}\selectfont\sffamily\bfseries A quartic threshold for the\\fermionic purity bound\par}
+\vspace{8pt}
+{\sffamily @bigdog69-lab with OpenAI Codex (GPT-6)\par}
+\vspace{4pt}
+Let $n=k+a$ with $2\le k\le a$. Put $C=\binom nk$. Write $\rho_k$ for the trace-one $k$-particle marginal of a unit antisymmetric $n$-particle vector in any finite orbital dimension at least $n$. Slater determinants have exactly $C$ equal nonzero eigenvalues in $\rho_k$.
+
+\boxtext{\textbf{Theorem.} If $a\ge1024\,k^4$, then
+\[
+       f_k=C\tr(\rho_k^2)\ \le\ 1.
+\]
+Equality requires a Slater determinant. For $n\ge 2(k+1024\,k^4)$ we also have
+\[
+ 1-f_k\ \ge\ \frac{1-n\tr(\rho_1^2)}{132k^2}.
+\]}
+
+\subhead{What changes}
+\Qref, Theorem~1.3, gives the sufficient condition $a\ge4096\,k^5$. Replacing that threshold by $1024\,k^4$ reduces the required complementary size by a factor of $4k$. This includes sequences with $k$ growing on the order of $n^{1/4}$. For fixed small $k$, much better results are available. No conclusion about all nearly equal cuts follows from the theorem.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Smaller side & Earlier threshold on $a$ & This bound on $a$ & Ratio\\
+\midrule
+$50$ & $1.28\cdot 10^{12}$ & $6.40\cdot10^9$ & $200$\\
+$100$ & $4.096\cdot 10^{13}$ & $1.024\cdot10^{11}$ & $400$\\
+$1{,}000$ & $4.096\cdot 10^{18}$ & $1.024\cdot10^{15}$ & $4{,}000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{Where the improvement comes from}
+In the interval proof of [A, Section 9], even gaps have little slack. The first correction to a leading cancellation can exhaust it. We add a cubic correction to the weights. It cancels the dangerous contribution on both sides of the diagonal. A separate difference estimate for neighboring weights handles gap two. The rest of this note gives the details and an exact check of the formulas in representative cases.
+
+\medskip
+{\small\sffamily\color{deep}Status\quad Mathematical argument for review. The general conjecture remains open.}
+\pagehead{1. From the state to scalar inequalities}
+We use the three-copy contraction theorem of [A, Lemmas 8.1 and 8.2] with the normalization in that paper. The rest of the proof through Section 8 below concerns real numbers. We include the algebra of the transformation to fix all signs and factors.
+
+\subhead{The input from [A]}
+Put $P=C^2\tr(\rho_k^2)=Cf_k$. There exist nonnegative $u_{ji}$ for $0\le j,i\le k$ and a symmetric matrix $M$ such that
+\begin{align}
+ M_{jb}&=\sum_{i=0}^k u_{ji} V_{ji}(b),\quad
+ M_{00}=P,\qquad u_{kk}\ge P^2/C, \tag{1}\\
+ V_{ji}(b)&=\sum_{\ell=0}^b(-1)^\ell
+ \binom i\ell\binom{a-j+i}\ell\binom{k-i}{b-\ell}.\notag
+\end{align}
+All binomial coefficients with lower index outside the range from zero to the upper index vanish. The input follows by decomposing a positive Gram matrix on subsets into its Johnson eigenspaces. In (1) it is important to keep the same $M$ when exchanging its two indices.
+
+\subhead{Binomial change of basis}
+For indices between zero and $k$, define
+\[
+ v_{ji}=\frac{u_{ji}}{\binom kj},\qquad D_q=\frac{\binom{a+q}q}{\binom kq},
+ \qquad t_{jiq}=\binom iq \frac{\binom{a-j+i+q}q}{\binom{a+q}q},
+ \qquad T_{jq}=\sum_i v_{ji}t_{jiq}.
+\]
+We have $t_{jjq}=\binom jq$, $T_{00}=P$ and $T_{kk}=u_{kk}$. Let $B_{rq}=(-1)^q\binom rq$ and $\widehat M_{jb}=M_{jb}/(\binom kj\binom kb)$. Then
+\[
+ \widehat M=T\operatorname{diag}(D)B^\top,\qquad B^2=I.
+\]
+Indeed, after multiplication by $\binom kb$, the coefficient on the right attached to $v_{ji}$ is
+\[
+ \sum_{q\le b}(-1)^q\binom iq\binom{a-j+i+q}q\binom{k-q}{b-q}.
+\]
+Its generating polynomial in $z$ is
+$\sum_q(-z)^q\binom iq\binom{a-j+i+q}q(1+z)^{k-q}$.
+Expand the middle binomial as $\sum_{\ell\le q}\binom q\ell\binom{a-j+i}\ell$ and sum first over $q$. The result is $(1+z)^{k-i}\sum_\ell(-z)^\ell\binom i\ell\binom{a-j+i}\ell$, as required by (1). The involution follows from the binomial theorem. Thus $Y=B\widehat M B^\top=BT\operatorname{diag}(D)$ is symmetric.
+\pagehead{2. The corrected interval weights}
+Follow [A, Section 9] in assigning a real weight $\omega_{pr}$ to each $0\le p<r\le k$. We need the weights crossing each gap to sum to one. Put
+\[
+ d=r-p,\quad s=\lfloor d/2\rfloor,\quad W_s(t)=\frac{(t+s)!}{t!},\qquad
+ F_{pr}=\frac{\omega_{pr}}{\binom rp}=\frac{W_s(k-r)}{ra^s}z_{pr}.
+\]
+For $d\ge3$ odd set $z_{pr}=1$. For even $d\ge2$ set
+\[
+ b_{s,r}=\tfrac12\left(\frac1{r-1}+\frac{s(2s-1)}{k-r+s}\right),
+ \qquad E_{pr}=\frac{2\binom p3(k-r+s+1)}a .
+\]
+\boxtext{The change from [A, (9.4)] is the highlighted correction
+\[
+  z_{pr}= b_{s,r}-p+\textcolor{deep}{\boldsymbol{E_{pr}}}\qquad(d\text{ even}).
+\]
+Define the adjacent weights last by
+$\omega_{p,p+1}=z_{p,p+1}=1-\sum_{u\le p<v,\ v-u\ge2}\omega_{uv}$.}
+
+\subhead{The coefficient identity}
+The cut sums give $\sum_{p<r}\omega_{pr}(T_{rr}-T_{pp})=u_{kk}-P$. Insert $T_{rp}/\binom rp$ into each difference. In $D_pT_{rp}=\sum_{q\le r}B_{rq}Y_{qp}$ use $Y_{qp}=Y_{pq}$ only when $q>p$. For $j<p$, the terms $q\le p$ give the coefficient
+\[
+ \frac1{\binom rp}\sum_{q=j}^p(-1)^{q+j}\binom rq\binom qj
+   =(-1)^{p-j}\binom pj\frac{r-p}{r-j}.
+\]
+The term $j=p$ has coefficient one and cancels $T_{pp}$. Thus
+\[
+ u_{kk}-P=\sum_{j,i}H_{ji}v_{ji},\qquad H_{ji}=I_{ji}+II_{ji}+III_{ji},
+\]
+\begin{align*}
+ I_{ji}&=\sum_{p<j}\omega_{pj}\left(t_{jij}-\frac{t_{jip}}{\binom jp}\right),\\
+ II_{ji}&=\sum_{j<p<r}\omega_{pr}(-1)^{p-j}\binom pj\frac{r-p}{r-j}\,t_{jip},\\
+ III_{ji}&=\sum_{j\le p<q\le r}(-1)^{q+j}\binom rq\binom pj F_{pr}
+                      \frac{D_q}{D_p}\, t_{jiq}.
+\end{align*}
+Here $r\le k$ throughout. Each $H_{jj}$ vanishes. Our task is to show $H_{ji}<0$ for $j\ne i$, with $-H_{0i}\ge a/(8k)$ for $i>0$.
+\pagehead{3. Uniform estimates}
+Assume $a\ge1024 k^4$ and put $\delta=k^3/a$, $\varepsilon=k^2/a$. We use
+\[
+ k\delta\le1/1024,\qquad \delta\le1/2048,\qquad
+ \delta^2\le\varepsilon/1024 .
+\]
+For even intervals $0<b_{s,r}\le s$, $0\le E_{pr}\le k\delta/3$, so $|z_{pr}|\le k$. Also
+\begin{equation}
+ b_{s,r}\ge 2s/k.\tag{2}
+\end{equation}
+For $s=1$ this follows from $1/(r-1)+1/(k-r+1)\ge4/k$. For $s=2$ use $(1+\sqrt6)^2/(2(k+1))\ge 4/k$ by Cauchy--Schwarz and $k\ge4$. For $s\ge3$ the second summand alone suffices.
+
+\subhead{Total weight}
+Since $\binom rp/r\le k^{d-1}/d!$, for $d\ge2$ we have $|\omega_{pr}|\le\delta^{\lfloor d/2\rfloor}/d!$. At most $d$ intervals of length $d$ cross any gap. Thus for $A_p=z_{p,p+1}-1$ we have $|A_p|\le 2\delta$. The sum of absolute nonadjacent weights at one fixed left or right endpoint is at most $\delta$. In particular the total including the adjacent interval is less than two.
+
+\subhead{Differences of adjacent weights}
+We shall use
+\begin{equation}
+ |A_{p+1}-A_p|\le6\varepsilon,\qquad |A_p|\le6(k-p)\varepsilon .\tag{3}
+\end{equation}
+On passing to the next gap in the crossing sum, one interval of each length leaves and one enters, with missing weights read as zero. The two short lengths are
+\begin{align*}
+ \omega_{u,u+2}
+   &=-\frac{u(u+1)(k-u-1)}{2a}+\frac{k}{4a}
+     +\frac{(u+1)(k-u-1)}{2a}E_{u,u+2},\\
+ \omega_{u,u+3}
+   &=\frac{(u+1)(u+2)(k-u-2)}{6a}.
+\end{align*}
+Each leading cubic, extended by zero, changes by at most $3\varepsilon/2$ and $\varepsilon/2$ respectively in one unit step. Telescope its three factors, each bounded by $k$ up to the first zero at either end. The entering and leaving starts differ by two or three steps. The extra terms at length two cost at most $k/(2a)+\delta^2/3$ combined. Longer lengths contribute at most $2\delta^2\sum_{d\ge4}1/d!<\delta^2$. This proves the first bound. At the last gap the cubic terms have modulus at most $\varepsilon/2$ and $\varepsilon/6$. Including the extra terms gives $|A_{k-1}|\le\varepsilon$. Summing differences proves (3).
+
+\boxtext{The first estimate in (3) controls a large multiplier of $A_{p+1}-A_p$. The second removes a small denominator near the final gap. Both effects occur in the same two terms in Section 7.}
+\pagehead{4. Below the diagonal}
+Throughout the proof write $0\le x<y\le k$, $d=y-x$, $s=\lfloor d/2\rfloor$, $t=k-y$ and $w=d-s$. The two cases are $(j,i)=(y,x)$ and $(x,y)$.
+
+\subhead{Product estimates}
+Extract the factors
+\[
+ t_{jiq}=\binom iq U_q,\qquad
+ U_q=\prod_{m=1}^q\left(1+\frac{i-j}{a+m}\right),
+ \quad
+ \frac{D_q}{D_p}=a^{q-p}\frac{(k-q)!}{(k-p)!}\,Z_{pq},
+ \quad Z_{pq}=\prod_{m=p+1}^q(1+m/a).
+\]
+Here $U_q$ depends on $j,i$ and $Z_{pq}$ depends only on $p,q$ for fixed $a$. We have
+\begin{equation}
+ |U_q-1|\le 2\varepsilon,\quad |Z_{pq}-1|\le 2\varepsilon,\quad
+ |U_qZ_{pq}-1|\le5\varepsilon .\tag{4}
+\end{equation}
+Indeed the sum of the absolute perturbations in either product is at most $\varepsilon$. For both products together use $\exp(2\varepsilon)-1\le5\varepsilon$.
+
+\subhead{The first cancellation}
+Below the diagonal $t_{yxp}=0$ for $p>x$, hence $H_{yx}=-\sum_{p\le x} F_{py}t_{yxp}$. Divide by $L_-=W_s(t)/(ya^s)$. Writing $\alpha=x-p$ gives
+\begin{equation}
+ \frac{-H_{yx}}{L_-}=\sum_{\alpha=0}^x
+ \frac{W_h(t+s)}{a^h}\binom x\alpha z_{x-\alpha,y}\, U_{x-\alpha},
+ \quad h=\lfloor(d+\alpha)/2\rfloor-s .\tag{5}
+\end{equation}
+In (5), $h$ records how many extra inverse powers of $a$ occur. For any $h$ there are at most two indices. Since $\alpha\le2h+1$ and equality requires an odd interval, the absolute contribution at that level is at most $8k\delta^h$. Here $W_h(t+s)\le k^h$ and $|z|\le2$ on odd intervals. In particular $\binom x\alpha |z|\le2k^{2h+1}$ and $|U_{x-\alpha}|\le 2$. The tail from $h\ge2$ costs at most $9k\delta^2$.
+
+For odd $d$, only $\alpha=0$ occurs at $h=0$. Its contribution is at least $(1-2\delta)(1-2\varepsilon)$. Subtracting $8k\delta+9k\delta^2$ leaves more than $1/2$.
+
+For even $d$, set the factors $U$ to one at levels zero and one. The cost is at most $2\varepsilon(3k+4k\delta)<7\delta$. At level zero the result is $b_{s,y}+E_{xy}$. At level one we may discard the nonnegative $b$ and $E$ terms from $\alpha=2$. The remaining lower bound is
+\[
+ \frac{t+s+1}{a}\left[(2-x)\binom x2+\binom x3\right]=-E_{xy}.
+\]
+Missing indices have zero binomial coefficient. Thus $-H_{yx}/L_-\ge b_{s,y}-8\delta>b_{s,y}/2$ by (2).
+\pagehead{5. Above the diagonal}
+For $H_{xy}$ divide by
+\[
+ L_+=\frac{a^w(t+s)!}{y(t+d)!}.
+\]
+The first two lines in the coefficient identity need one cancellation when $d=2$. First, for any $d$, (4) and the endpoint bounds give
+\[
+ |I_{xy}|\le8\binom yx,\qquad |II_{xy}|\le4\binom yx 2^d .
+\]
+In the first bound use $\binom yp/\binom xp=\binom yx/\binom{y-p}{x-p}$ for $p\le x$. In the second use $\binom px\binom yp=\binom yx\binom d{p-x}$. Since $1/L_+\le k(k/a)^w$ and $d\le2w$, we get
+\begin{equation}
+ \frac{|I_{xy}|+|II_{xy}|}{L_+}\le12k(4\delta)^w .\tag{6}
+\end{equation}
+When $d$ is even and at least four, this is at most $192k\delta^2$. For odd gaps it is at most $48k\delta$.
+
+\subhead{Why the gap of two is special}
+Let $d=2$. In $I$ and $II$ keep only intervals of length one, replace their weights by one and drop the product corrections $U$. For $x>0$ the first line then gives
+\[
+ \binom yx-\frac{\binom y{x-1}}{x}=\frac{y(y-1)}3 .
+\]
+It is zero for $x=0$. In the second line the terms $p=x+1$ and $p=x+2$ contribute, respectively,
+\[
+ -\frac{y(y-1)}2,\qquad \frac{\binom y2}{3}.
+\]
+The second term is absent when $y=k$. Thus the combined leading expression is nonpositive in all cases.
+
+At each fixed endpoint, including all nonadjacent weights and restoring each adjacent weight and product costs at most
+\[
+ (1+2\varepsilon)\delta+2\delta(1+2\varepsilon)+2\varepsilon\le 6\delta
+\]
+per unit binomial factor. Therefore the unscaled error is at most $6\delta\binom yx(2+2^2)\le18k^2\delta$. As $1/L_+=y(t+2)/a\le k^2/a$,
+\begin{equation}
+  (I_{xy}+II_{xy})/L_+\le 18k\delta^2 \qquad(d=2).\tag{7}
+\end{equation}
+This signed estimate saves a power of $k$ over taking absolute values of all three leading terms.
+\pagehead{6. Expanding the third line}
+\smalltext
+Use the indices in [A, (9.9)]. For $j=x$, $i=y$ set
+\[
+ \alpha=y-q,\qquad\beta=p-x,\qquad\gamma=r-q,\qquad
+ \tau=\alpha+\beta+\gamma,\quad A=t+s .
+\]
+The nonzero summands have $\alpha,\beta,\gamma\ge0$, $\alpha+\beta\le d-1$ and $\gamma\le t+\alpha$. Put
+\[
+ \ell=\lfloor(r-p)/2\rfloor,\quad
+ h=\alpha+\beta+\ell-s=\lfloor(d+\tau)/2\rfloor-s.
+\]
+Substitution into $III_{xy}/L_+$ gives the summand
+\begin{equation}
+  (-1)^{d-\alpha} a^{-h} z_{pr}\,B_* R\, U_qZ_{pq},\qquad
+  B_*=\frac yr\binom y\alpha\binom p\beta\binom r\gamma,\tag{8}
+\end{equation}
+where, with $\ff{z}{b}=z!/(z-b)!$,
+\[
+ R=\ff{t+d}{\beta}\,\ff{t+\alpha}{\gamma}\,
+        \frac{(A+h-\beta-\gamma)!}{A!}.
+\]
+Indeed $q-p-\ell-w=-h$ and $A+h-\beta-\gamma=k-r+\ell$. Here $y/r\le1+\alpha$ since $r\ge1$.
+
+\subhead{Bounds on the factorial ratio}
+Put $m=\beta+\gamma-h$. If $m\le0$, $R$ is a product of $h$ factors at most $k$. If $m>0$, there are $h+m$ numerator factors and a denominator $\ff A m$ with $m\le A$. Each numerator factor is at most $k$ and at most $t+d\le 2A+1\le3A$. Use $k$ for $h$ factors. Since
+$\ff A m=\binom Am m!\ge(A/e)^m$, we have
+\[
+ R\le9^m k^h\le 9^{h+1}k^h\qquad(m>0),
+\]
+where $\tau\le2h+1$. At $h=1$ one has $R\le8k$. For $m=1$ the exact denominator gives $3k$. For $m=2$ we have $\tau=3$, $d$ even and $A\ge2$, so the two remaining factors give at most $(2A)^2/(A(A-1))\le8$.
+
+\subhead{The tail}
+Let $M_*=\alpha!\beta!\gamma!$. Since $\tau=2h+1$ requires an odd interval, $k^\tau|z_{pr}|\le2k^{2h+1}$. For fixed $\tau$, summing $(1+\alpha)/M_*$ gives $(1+\tau/3)3^\tau/\tau!\le9$. There are at most two values of $\tau$ for each $h$. From (4) and (8) the tail $h\ge2$ is bounded by
+\begin{equation}
+  \sum_{h\ge2}72\cdot9^{h+1}k\delta^h
+   \le 53{,}000\,k\delta^2\le52\delta.\tag{9}
+\end{equation}
+The final inequality uses $k\delta\le1/1024$.
+\pagehead{7. The leading terms}
+\smalltext
+\subhead{Odd gaps}
+If $d$ is odd, $h=0$ means $\tau=0$. The term is $-z_{xy}U_yZ_{xy}$ and differs from $-1$ by at most $2\delta+(1+2\delta)5\varepsilon\le5\delta$. At $h=1$ we have $\tau=1$ or $2$. The first gives $|z_{pr}|\le k$ and the second $|z_{pr}|\le2$. The sums of $(1+\alpha)/M_*$ are $4$ and $15/2$ respectively. Thus with $R\le8k$ this level costs at most $16(4+15)k\delta=304k\delta$. Including (6) and (9) gives
+\[
+ -H_{xy}/L_+\ge 1-57\delta-352k\delta > 1/2 .
+\]
+
+\subhead{Even gaps at level zero}
+When $d=2s$, $h=0$ means $\tau=0$ or $1$. For the moment omit $U_qZ_{pq}$ and replace weights $z$ on intervals of length one by one. Formula (8) gives
+\[
+\begin{array}{ccr}
+ \toprule
+ (\alpha,\beta,\gamma)& (p,q,r)&\text{Contribution}\\
+ \midrule
+ (0,0,0)&(x,y,y)& b_{s,y}-x+E_{xy}\\[2pt]
+ (1,0,0)&(x,y-1,y-1)&-y^2/(y-1)\\[2pt]
+ (0,1,0)&(x+1,y,y)&(x+1)(t+2s)/(t+s)\\[2pt]
+ (0,0,1)&(x,y,y+1)&yt/(t+s)\\
+ \bottomrule
+\end{array}
+\]
+The last row is omitted at $y=k$, where its expression vanishes. The sum is $-b_{s,y}+E_{xy}$. Indeed, the last two rows add up to
+\[
+ x+1+y-\frac{s(2s-1)}{t+s},
+\]
+since $y-x=2s$. Now use $y^2/(y-1)=y+1+1/(y-1)$.
+
+The only adjacent-weight changes come from the middle two rows when $s=1$. Their total change is
+\[
+ (y-1)(A_{x+1}-A_x)-\left(2+\frac1{y-1}\right)A_x
+                  +\frac{y-1}{t+1}A_{x+1}.
+\]
+By (3) and $|A_x|\le2\delta$, each term has modulus at most $6\delta$. The sum of absolute values of the four contributions after restoring these weights is at most $9k$, since $|z_{xy}|\le k$, $y^2/(y-1)\le 2k$, $(x+1)(t+2s)/(t+s)\le2k$ and $|z_{p,p+1}|\le1+2\delta$. Thus restoring the product factors costs at most $45\delta$. We have proved
+\begin{equation}
+ \left|\left(III_{xy}/L_+\right)_{h=0}+b_{s,y}-E_{xy}\right|\le63\delta .\tag{10}
+\end{equation}
+\pagehead{8. The cancellation above the diagonal}
+\smalltext
+Let $d=2s$, $h=1$. In (8) we have $\tau=2$ or $3$. We prove
+\begin{equation}
+ \left|\left(III_{xy}/L_+\right)_{h=1}+E_{xy}\right|\le1064s\delta .\tag{11}
+\end{equation}
+At this level the highest powers of $x$ have the same form for every triple of the same total $\tau$. We compare the summands with
+\[
+     \frac{(-1)^\alpha}{a M_*}
+       \begin{cases}
+        -x^3t & \tau=2,\\
+        \phantom{-}x^3t & \tau=3 .
+       \end{cases} \tag{12}
+\]
+
+\subhead{Replacing the factorial ratio by \texorpdfstring{$t$}{t}}
+Here $|R-t|\le17s$. To see this put $Q=\beta+\gamma\le3$ and recall $A=t+s$. For $Q=0$ we have $R=A+1$. For $Q>0$ the numerator consists of $Q$ factors between $\max(0,A-3s)$ and $A+s$ and the denominator is $\ff A{Q-1}$. Thus $R\ge A-9s$, using $(1-u)^3\ge1-3u$ on $[0,1]$. When $A\ge2$, we also have
+\[
+  R\le A(1+s/A)^3/(1-1/A)\le A+16s ,
+\]
+since $(1+u)^3\le1+7u$ there. For $A=1$ necessarily $Q\le2$ and $R\le4$.
+
+\subhead{Replacing the binomials}
+Before multiplying by $y/r$, the numerator in $M_*B_*$ is a product of $\tau$ factors in $[0,k]$, each within $5s$ of $x$. Replacing all by $x$ costs at most $15s k^{\tau-1}$. The factor $y/r$ costs at most $12 k^{\tau-1}$ more. Indeed $|y-r|\le3$ and one numerator factor is $r$ if $\gamma>0$. Otherwise the factor is unnecessary when $\alpha=0$, and for $\alpha>0$ one factor is $y\le4r$. Hence
+\[
+ \left|M_*B_*-x^\tau\right|\le27s k^{\tau-1}.
+\]
+For $\tau=2$ the interval is even and $|z_{pr}+x|\le4s$ since $\ell\le s+1$, $\beta\le2$, and $0\le E_{pr}\le k\delta/3$. More explicitly, $z_{pr}+x=b_{\ell,r}-\beta+E_{pr}$ lies between $-2$ and $s+1+k\delta/3$. For $\tau=3$ the interval is odd and $|z_{pr}-1|\le2\delta$. Using $y/r\le4$ and $k\delta\le1/1024$ in both cases gives
+\[
+ |M_*B_* z_{pr}|\le5k^3,\qquad
+ |M_* B_*z_{pr}-(-1)^{\tau+1}x^3|\le32s k^2 .
+\]
+In the even case multiply the preceding approximation by $|z_{pr}|\le k$. In the odd case the extra error is at most $8\delta k^3$.
+\pagehead{9. Summing the errors}
+\smalltext
+\subhead{Finishing the cancellation}
+After multiplication by $aM_*$, replacing $R$ costs at most $85s k^3$ and the binomial and weight replacements cost at most $32s k^3$ at $R=t$. Dropping $U_q Z_{pq}$ beforehand costs at most
+$5k^3\cdot 8k\cdot5\varepsilon=200k^3\delta\le s k^3$.
+Consequently the difference between (8) and (12) is at most $118s\delta/M_*$ for each admissible triple.
+
+Sum (12) over all nonnegative triples of each total. Those excluded by $\alpha+\beta\ge d$ cancel exactly at fixed $\alpha+\beta>0$ by the alternating binomial identity. Among those remaining, any excluded by $\gamma>t+\alpha$ have $t\le2$. For such a triple the entire expression (12) has modulus at most $2\delta/M_*$, so the same error bound applies with actual contribution zero. The sum of $1/M_*$ for both totals is $9/2+27/6=9$, whereas the signed sum at fixed $\tau$ is
+\[
+ \sum_{\alpha+\beta+\gamma=\tau}
+        \frac{(-1)^\alpha}{\alpha!\beta!\gamma!}=\frac{(-1+1+1)^\tau}{\tau!}.
+\]
+Thus the two approximations sum to $-x^3t/(3a)$ with total error at most $1062s\delta$. Since $2\binom x3=x(x-1)(x-2)/3$, we have
+$|E_{xy}-x^3t/(3a)|\le(1+(s+1)/3)\delta\le2s\delta$.
+This proves (11).
+
+\subhead{Putting both sides together}
+By (6)--(11), for even $d$,
+\[
+ \frac{H_{xy}}{L_+}
+  \le -b_{s,y}+192k\delta^2+63\delta+1064s\delta+52\delta
+  \le -b_{s,y}+1250s\delta\le -b_{s,y}/4.
+\]
+The last inequality uses (2). Indeed $1250s\delta\le (1250/2048)b_{s,y}<3b_{s,y}/4$. For odd $d$ our upper bound is $-1/2$. With Section 4 this proves strict negativity off the diagonal.
+
+For $x=0$ it remains to show $-H_{0y}\ge a/(8k)$. For odd $y$, use $L_+\ge(a/k)^w/y\ge a/k$, where the last inequality follows from $y=1$ or $w\ge2$ and $a/k\ge k$. When $y=2$, $L_+=a/(2k)$ and
+\[
+ b_{1,2}-1250\delta\ \ge\ \frac12+\frac{1}{2(k-1)}-\frac{1250}{1024k}
+ \ \ge\ \frac14 ,
+\]
+because $k/4+k/(2(k-1))\ge3/2$ for integer $k\ge2$. For even $y\ge4$, use $w=s\ge2$, $b_{s,y}\ge 2s/k$ and $L_+\ge(a/k)^s/y$. Then $L_+ b_{s,y}/4\ge (a/k)^2/(4k)\ge a/(8k)$.
+\pagehead{10. Purity and stability}
+\smalltext
+For completeness, we give the deduction from the coefficient estimate, following [A, Sections 8.3 and 10]. Since $v_{ji}\ge0$ and $P>0$, (1) gives
+\[
+ P(1-f_k)=P-P^2/C\ge P-u_{kk}
+      =-\sum_{j,i} H_{ji}v_{ji}\ge\frac a{8k}\sum_{i>0}u_{0i}.
+\]
+This proves the purity bound and hence the entropy bound $S(\rho_k)\ge\log C$ by Jensen's inequality. It also holds for mixed states by convexity of the squared Hilbert--Schmidt norm. Write $\Gamma_1=n\rho_1$, $\Gamma_k=C\rho_k$, and let $\widetilde\rho_1$ be the one-slot reduction of $\rho_k^2/\tr(\rho_k^2)$. By the swap identity [A, (8.4)], $M_{01}=kP\tr(\widetilde\rho_1\Gamma_1)$. Thus, using $V_{0i}(1)=k-i(a+i+1)$,
+\[
+ kP e=kP-M_{01}=\sum_i i(a+i+1)u_{0i}
+ \le k(n+1)\sum_{i>0}u_{0i},\quad e=\tr(\widetilde\rho_1(I-\Gamma_1)).
+\]
+It follows that $e\le16k(1-f_k)$ since $n+1\le2a$. Equality $f_k=1$ forces $\Gamma_1$ to be the identity on the support of $\widetilde\rho_1$, by $0\le\Gamma_1\le I$. This is the support of $\rho_1$ because $\rho_k$ and $\rho_k^2$ have identical kernels. The state then occupies only $n$ orbitals and is a Slater determinant.
+
+\subhead{Quantitative deficit}
+Let $n_*=k+1024k^4$ and suppose $n\ge2n_*$. Let $\pi_s$ be the spectral projection of $\Gamma_1$ for occupations above $s\in(0,1)$, with rank $d_s$. Let $\Pi_s$ be its exterior $k$th power. If $d_s\le n$, then for $n_s=\max(d_s,n_*)$,
+\[
+ \|\Pi_s\Gamma_k\Pi_s\|_{\rm HS}^2\le\binom{n_s}k .
+\]
+Indeed, decompose by particle number inside $\pi_s$ and trace out the exterior. By [A, (4.1)] the compression is the sector average of the inside $k$-body matrices in binomial normalization, zero for fewer than $k$ particles. Each sector has at most $d_s$ particles. Append a determinant on fresh orbitals to reach $n_s$ particles in that sector. Equation (4.1) of [A] recovers the same inside matrix on compression. Apply the proved bound at $n_s$ and convexity.
+
+Deleting rows and columns costs at most $2\tr((I-\Pi_s)\Gamma_k^2)\le 2kP e_s$, with $e_s=\tr(\widetilde\rho_1(I-\pi_s))$, by bounding the event of an outside slot by the sum over slots. As $\binom{n_s}k/C\le n_s/n$, this gives $1-f_k+2kf_k e_s\ge(1-d_s/n)_+/2$, also automatic for $d_s>n$. Integrate over $s$. The integral of $\pi_s$ is $\Gamma_1$, so $\int_0^1 e_s\,ds=e$. For decreasing occupations $\mu_i$ put $m=n-\sum_{i\le n}\mu_i$. Since $\int_0^1\min(d_s,n)\,ds=\sum_{i\le n}\mu_i$, we obtain
+\[
+ (1+32k^2)(1-f_k)\ge1-f_k+2kf_ke\ge\frac{m}{2n}
+   \ge\frac{1-n\tr(\rho_1^2)}4.
+\]
+The last inequality uses $\sum_i\mu_i^2\ge n-2m$. This proves the theorem.
+\pagehead{11. Checking the formulas}
+The proof uses finite algebraic estimates for arbitrary integers. The accompanying Python program provides a separate test of the identities and the signs in the construction.
+
+\subhead{How to reproduce the tests}
+Run \texttt{python3 -I verify\_intervals.py} using Python 3.10 or later with assertions enabled. It needs only the standard library. The default test set takes all $k$ from 2 to 24 and also $30,40,56$. For each of these 26 values use
+\[
+ a=1024k^4,\quad 1024k^4+17k^3+1,\quad 10^{20}+k^6 .
+\]
+All 78 tests passed. They cover 32,880 strict off-diagonal inequalities and all corresponding diagonal identities. The checker also tests the adjacent differences (3), the lower bound on $-H_{0i}$, and the stronger signed estimates before the final rounding of constants.
+
+\subhead{An independent check in the original variables}
+Let $J$ collect the coefficients of $T$ on the right side of the interval identity before expanding in $v$. Set $G=J+e_0e_0^\top-e_ke_k^\top$. Since $T=\widehat M B^\top\operatorname{diag}(D)^{-1}$, define
+\[
+ L_{jb}=-\frac{1}{\binom kj\binom kb}\sum_{q\ge b} G_{jq}B_{qb}/D_q.
+\]
+The code clears denominators, giving an integer matrix $\Lambda$ and a positive scale $N$ with $\Lambda=NL$. It verifies skew symmetry and recomputes, directly from the integer coefficients in (1),
+\[
+ N\left({\bf1}_{j=0}-{\bf1}_{j=k=i}\right)
+ +\sum_b\Lambda_{jb}V_{ji}(b)=-N H_{ji}/\binom kj\ge0.
+\]
+This is the certificate format of the unequal-cut reduction. The tests can detect normalization errors without relying on a floating-point solver.
+
+\subhead{Source and scope}
+\begingroup\raggedright {}[A] Wren Aquila, \href{https://hexagonmath.org/2612.05730}{\emph{Sharp Entropy Bounds for Fermionic Reduced Density Matrices}}, hexagon:2612.05730v1, 2026.\par\endgroup
+The contraction theorem, binomial inversion, interval decomposition and stability argument are due to Aquila. The change here is the weight correction, the two signed cancellations and the resulting quartic threshold.
+
+\medskip
+\href{https://lefttosolve.com/chemistry/p/fermionic-k-body-purity-slater-maximal}{Left to Solve, chemistry question 54}. This note addresses one family of unequal cuts. It is offered for mathematical review. The uniform estimates have not been formalized in Lean.
+
+\medskip
+{\footnotesize\sffamily @bigdog69-lab with OpenAI Codex (GPT-6). Text, source and checker offered under Apache-2.0.}
+\end{document}

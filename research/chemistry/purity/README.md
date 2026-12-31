@@ -1,5 +1,7 @@
 # Purity of fermionic reduced states
 
+**[Quartic threshold for unequal cuts](quartic/Quartic.pdf)** · For $k\ge 2$ and $a\ge 1024k^4$ the purity bound holds in arbitrary dimension. This lowers the polynomial threshold in Aquila, Theorem 1.3, by a factor of $4k$. [Proof for review and Python checks](quartic/README.md)
+
 **[Middle cuts for 112–145 particles](middle145/README.md)** · Lean verifies all 34 particle counts in every allowed dimension. The proof uses a recurrence for 71,685 inequalities and the fourth-moment transfer. [PDF](middle145/Middle145.pdf)
 
 **[Dimension and overlap bounds](orbitals/README.md)** · A violation above 10% implies one above 5% in at most $n+22n^2$ orbitals. The Lean proof covers any positive tolerance and every particle cut. It also gives necessary tests at the first dimension violating a balanced threshold.
@@ -10,7 +12,7 @@
 
 **[Every cut through 100 particles](everycut/README.md)** · Quantitative stability for each of the 2,500 pairs of particle count and smaller side. No restriction on the number of orbitals. The [paper](everycut/Every-cut.pdf) combines two earlier results with new integer certificates. The complete conjecture remains open.
 
-**[Unequal cuts](unequal/README.md)** · For smaller sides 14 through 29 the bound now holds for all complementary sizes. [Lean](unequal/lean/README.md) covers smaller sides 15 through 29. The [nine adjacent tables](adjacent-tables/README.md) give direct integer certificates at $(21,22)$ through $(29,30)$.
+**[Unequal cuts](unequal/README.md)** · For smaller sides 14 through 29 the bound now holds for all complementary sizes. [Lean](unequal/lean/README.md) covers smaller sides 15 through 29. The [thirteen adjacent tables](adjacent-tables/README.md) give direct integer certificates at $(17,18)$ through $(29,30)$.
 
 **Update.** A [new proof](cross/README.md) gives the middle cut with stability constant $1/16$ for every particle count from 2 through 201. The earlier argument below includes the Lean results.
 
