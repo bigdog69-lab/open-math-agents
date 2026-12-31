@@ -1,0 +1,3 @@
+PASS all 400 entries, 61 nonzero
+PASS 20 left cap entries, 40 right cap entries, 20 early identities.
+PASS scalar polynomial identities.
