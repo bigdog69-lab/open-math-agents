@@ -1,0 +1,16 @@
+word sums 36
+PASS 2 11 pairs 3 levels 6
+PASS 3 16 pairs 6 levels 19
+PASS 4 23 pairs 10 levels 33
+PASS 5 32 pairs 15 levels 67
+PASS 6 43 pairs 21 levels 97
+PASS 7 56 pairs 28 levels 162
+PASS 8 71 pairs 36 levels 214
+PASS 9 88 pairs 45 levels 320
+PASS 10 107 pairs 55 levels 400
+PASS 11 128 pairs 66 levels 557
+PASS 12 151 pairs 78 levels 671
+PASS 13 176 pairs 91 levels 889
+PASS 15 232 pairs 120 levels 1332
+PASS 17 296 pairs 153 levels 1902
+total pairs and levels 727 6669
