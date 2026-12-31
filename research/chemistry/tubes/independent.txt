@@ -1,0 +1,17 @@
+response check 5 5 graphs 40 positions 800
+response check 7 7 graphs 56 positions 1568
+response check 5 10 graphs 60 positions 1800
+response check 8 8 graphs 64 positions 2048
+response check 9 9 graphs 72 positions 2592
+phase 2 2 half K E C D 57 32 97 113
+anchor 2 (152, 0, 0, 1) 316 12984 0
+anchor 2 (149, 0, 1, 1) 311 12981 1
+anchor 2 (151, 0, 0, -1) 314 12987 3
+anchor 2 (148, 0, 1, -1) 309 12982 2
+anchor 6 (153, 0, 0, 1) 318 12984 0
+anchor 6 (150, 0, 1, 1) 313 12982 2
+collision 0 0 0 316 318 12984 626
+collision 1 0 0 332 334 14296 658
+PASS 194 steps in the example, 616 distinct transmissions
+PASS 392 sample graphs, by basic test ('axis', 10) ('divisor', 95) ('half', 145) ('other', 16) ('thin', 68) ('zero', 58)
+PASS cross-checks

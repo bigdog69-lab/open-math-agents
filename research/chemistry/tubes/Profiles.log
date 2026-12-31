@@ -1,0 +1,7 @@
+'Tube.phase_zero' depends on axioms: [propext, Quot.sound]
+'Tube.phase_axis' depends on axioms: [propext, Quot.sound]
+'Tube.small_multiplicity' depends on axioms: [propext, Quot.sound]
+'Tube.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tube.thin_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tube.half_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tube.divisor' depends on axioms: [propext, Classical.choice, Quot.sound]

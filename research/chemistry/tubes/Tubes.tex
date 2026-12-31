@@ -1,0 +1,462 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,microtype,tikz,fancyhdr}
+\usepackage[hmargin=.95in,top=.94in,bottom=.93in,headheight=16pt]{geometry}
+\definecolor{ink}{HTML}{132E43}
+\definecolor{deep}{HTML}{005952}
+\definecolor{accent}{HTML}{00776C}
+\definecolor{ice}{HTML}{DDF3EF}
+\definecolor{sand}{HTML}{FFF2DC}
+\definecolor{ochre}{HTML}{AD6311}
+\definecolor{wire}{HTML}{6C899D}
+\definecolor{link}{HTML}{085B98}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={Equal transmissions in capped fullerene nanotubes},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{ink}Transmission in fullerenes}
+\rhead{\small\sffamily\color{deep}Capped honeycomb cylinders}
+\lfoot{\small\color{ink}Mathematical chemistry \ \textbar\ December 2026}
+\rfoot{\small\color{ink}\thepage}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\resettext}{\fontsize{11.5pt}{14.2pt}\selectfont\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}}
+\newcommand{\smalltext}{\fontsize{10.9pt}{13pt}\selectfont\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\pagehead}[1]{\clearpage\resettext{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\subhead}[1]{\par\medskip{\large\sffamily\bfseries\color{deep}#1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\bc}{\mathcal B}
+\newcommand{\topic}{https://lefttosolve.com/chemistry/p/transmission-irregular-fullerene}
+\newcommand{\home}{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/tubes}
+\newcommand{\smcap}[1]{{\footnotesize\sffamily\bfseries\color{deep}#1}}
+\newcommand{\capline}[1]{\par{\small\color{ink}#1\par}}
+\newcommand{\defeq}{\mathrel{:=}}
+\begin{document}
+\raggedbottom
+\thispagestyle{first}
+\resettext
+\smcap{CHEMICAL GRAPH THEORY \quad / \quad PARTIAL RESULT FOR REVIEW}
+
+{\fontsize{26pt}{30pt}\selectfont\sffamily\bfseries\color{ink}
+Equal transmissions in capped\\fullerene nanotubes\par}
+\vspace{2pt}
+{\sffamily\color{deep}@bigdog69-lab with OpenAI Codex\quad\textbar\quad 31 December 2026}
+
+For an atom $v$, let $T(v)$ be the sum of the shortest bond distances from $v$ to all the atoms. Dobrynin and Vesnin ask whether a fullerene can have all $T(v)$ distinct. A long tube gives the distance sums plenty of room to spread. Nevertheless, the tube itself can force an exact tie, even when its caps are different.
+
+\boxtext{\textbf{Theorem.} Fix nonnegative tube indices $p,q$ with $5\le m=p+q$. If $\gcd(p,q)\in\{1,2,3,4,6\}$, a sufficiently long tube in a fullerene forces two distinct vertices to have equal transmission. The length threshold can be taken independently of both caps. With the finite checks in this note the conclusion holds for \textbf{every} pair with $5\le m\le19$.}
+
+The width convention and required annulus are specified on page 2. The result includes fullerenes with isolated pentagons. It leaves open the general \href{\topic}{existence question}, including molecules with short or absent tubes.
+
+\begin{center}
+\begin{tikzpicture}[x=1.48cm,y=.0295cm,font=\small,line cap=round,line join=round]
+\fill[wire!5,rounded corners=4pt] (-3.35,-9) rectangle (3.35,98);
+\foreach \a/\s in {0/{12\,984},32/{13\,016},64/{13\,048},96/{13\,080}}{
+ \draw[wire!30] (-3.35,\a)--(3.35,\a);
+ \node[anchor=east,ink] at (-3.36,\a){$\s$};}
+\foreach \j in {-3,...,3}{
+ \node[below,ink] at (\j,-10){$\j$};}
+\node[right,ink] at (3.33,-18){$j$};
+\draw[accent,line width=1.15pt] plot[samples=55,domain=-3:3,smooth] (\x,{8*\x*\x+2*\x});
+\draw[ochre,line width=1.05pt,dashed] plot[samples=55,domain=-3:3,smooth] (\x,{8*\x*\x+6*\x});
+\foreach \j in {-3,-2,-1,1,2,3}{
+ \fill[accent] (\j,{8*\j*\j+2*\j}) circle[radius=2pt];
+ \node[draw=ochre,fill=white,minimum size=3.9pt,inner sep=0pt] at (\j,{8*\j*\j+6*\j}){};}
+\draw[ink,line width=1pt,fill=white] (0,0) circle[radius=3.5pt];
+\fill[ink] (0,0) circle[radius=1.75pt];
+\node[ink,fill=white,rounded corners=2pt,inner sep=3pt] (tag) at (0,45) {$T(316)=T(318)$};
+\draw[ink!75,->,>=stealth] (tag.south)--(0,5);
+\draw[accent,line width=1pt] (3.55,80)--(3.93,80);
+\node[right,deep] at (3.95,80){$b=2$};
+\draw[ochre,dashed,line width=1pt] (3.55,57)--(3.93,57);
+\node[right,ochre] at (3.95,57){$b=6$};
+\end{tikzpicture}
+\end{center}
+
+\capline{\textbf{A tie in a 626-atom example.} The marked vertices both have transmission $12{,}984$. The end pieces contain 12 and 24 atoms. The calculation for this tube, including what happens as rings are inserted, appears on page 13.}
+
+\subhead{Why the middle matters}
+Successive differences of $T$ along each of $m$ helical paths form an arithmetic progression. This determines the sums up to one constant per path. A residue argument often forces equality for \emph{any} choices of the constants. In the exceptional cases through width 19, triangulating the two caps separately supplies enough information to complete the comparison.
+
+{\small \href{\home}{Source, exact programs and run logs}\quad $\cdot$\quad
+\href{https://github.com/bigdog69-lab/open-math-agents/blob/chemistry-evidence-20261226012654/research/chemistry/tubes/Profiles.lean}{Seven Lean lemmas} \quad $\cdot$\quad \href{\topic}{Left to Solve problem}\par}
+
+
+\pagehead{2\quad The tube and its two ends}
+A fullerene here is a finite 3-connected planar cubic graph with only pentagonal and hexagonal faces. Its planar dual is a triangulated sphere with degrees five and six. Take $0\le p\le q$ by exchanging coordinates and colors if needed. Write
+\[
+ m=p+q,\quad g=\gcd(p,q),\quad P=p/g,\quad Q=q/g,\quad t=P+Q.
+\]
+Work on the lattice $\Gamma=\Z^2/\langle(q,-p)\rangle$ with the two coordinate vectors $e_1,e_2$ and $\tau=e_1+e_2$. A site $z=(u,v)$ has level $i=Pu+Qv$. Each level contains $g$ sites, since on the plane equal levels differ by a multiple of $(Q,-P)$.
+
+\subhead{The annulus hypothesis}
+Keep the following triangles at every site of levels $0,\ldots,L-1$, with $L\ge 2t+1$.
+\[
+ A_z=(z,z+e_1,z+\tau),\qquad B_z=(z,z+e_2,z+\tau).
+\]
+We require this annulus embedded in the dual, with two disjoint simple rims and the two remaining discs as caps. Width $m$ counts edges on a rim. It is a combinatorial parameter. The left rim visits the sites of levels $0,\ldots,t-1$, taking $e_1$ when $i<Q$ and $-e_2$ otherwise. The level advances by $P\bmod t$. After $t$ steps the displacement is $(Q,-P)$, so the rim closes after $m$ steps. Reverse the construction on the right. There are $2gL$ tube atoms.
+
+\begin{center}
+\begin{tikzpicture}[x=1.43cm,y=1.43cm,font=\small,line cap=round,line join=round,>=stealth]
+\foreach \i in {0,...,5}{
+ \foreach \j in {0,1}{
+ \pgfmathsetmacro{\x}{\i-0.5*\j}
+ \pgfmathsetmacro{\y}{0.866*\j}
+ \draw[wire!65] (\x,\y)--++(1,0)--++(-.5,.866)--++(-1,0)--cycle (\x,\y)--++(.5,.866);
+ }}
+\filldraw[fill=ice,draw=accent] (2,0)--(3,0)--(2.5,.866)--cycle;
+\filldraw[fill=sand,draw=ochre] (2,0)--(1.5,.866)--(2.5,.866)--cycle;
+\foreach \i in {0,...,6}{
+ \foreach \j in {0,1,2}{
+ \fill[wire] ({\i-.5*\j},{.866*\j}) circle[radius=1.35pt];}}
+\draw[ink,->,line width=1.1pt] (2.50,.289)--(3,.577);
+\draw[ink,->,line width=1.1pt] (3,.577)--(2.5,1.155);
+\foreach \x/\y in {2.5/.289,3/.577,2.5/1.155,2/.577}{\fill[ink] (\x,\y) circle[radius=1.85pt];}
+\node[deep,below] at (2.48,.23){$A_z$};
+\node[ochre,above] at (1.97,.59){$B_z$};
+\node[below,ink] at (2,0){$z$};
+\node[above,ink] at (2.50,1.20){$A_{z+\tau}$};
+\draw[accent,->,line width=.9pt] (4,0)--(5,0) node[midway,below] {$e_1$};
+\draw[accent,->,line width=.9pt] (4,0)--(3.5,.866) node[midway,right] {$e_2$};
+\end{tikzpicture}
+\end{center}
+
+\capline{Adjacent triangles are adjacent atoms. The two highlighted triangles are $A_z$ and $B_z$. The arrows follow steps that will control their distance sums.}
+
+\subhead{Back on the molecular graph}
+In the infinite cylinder the neighbors of $A_z$ are $B_z,B_{z+e_1},B_{z-e_2}$. Restrict to the indicated levels. New neighbors in the caps meet the first or last $t$ levels only. Write $a,d$ for the numbers of atoms in the left and right caps, with
+\[
+ N=2gL+a+d.
+\]
+The distance argument in Sections 3--6 also allows arbitrary finite ends, provided the graph stays connected and the ends do not connect to one another outside the strip. A missing end is permitted. Section 7 also assumes $N$ even, automatic for cubic graphs. We use the dual discs in Sections 8--10.
+
+
+\pagehead{3\quad Distance in the infinite cylinder}
+Give a vertex the level of its site. In the plane, the distance from $A_0$ to $A_{(u,v)}$ is twice
+\[
+ \ell(u,v)=\max(|u|,|v|,|u-v|).
+\]
+Indeed each two steps allow the moves $\pm e_1,\pm e_2,\pm\tau$ or zero. For coordinates of like sign take all possible common steps first. For unlike signs use coordinate steps. To obtain cylinder distance, minimize over the possible lifts of the target.
+
+\subhead{Two estimates}
+For a difference of $j$ levels, the distance in the infinite cylinder satisfies
+\[
+ 2|j|/t-1\ \le\ \dist_\infty\ \le\ 2|j|/t+m+1. \tag{1}
+\]
+Each two steps change level by at most $t$, and one step by at most $t$. For the upper bound choose a lift with $|u-v|\le m/2$ for the displacement. Since $j/t$ is the weighted average $(pu+qv)/m$, both coordinates have absolute value at most $|j|/t+m/2$. The same-color calculation applies also to two $B$ vertices. One extra step changes color at a site.
+
+\subhead{A shortest path with prescribed first edge}
+For now take $p,q>0$. Use either of the two forward edges
+\[
+ A_z\longrightarrow B_{z+e_1},\qquad B_z\longrightarrow A_{z+e_2}.
+\]
+Put $K=\lceil q^2/g\rceil+t$. For an edge $x\to y$ every target at least $K$ levels above $x$ is exactly one step closer to $y$ than to $x$.
+
+For the first edge translate $z$ to zero. First consider an $A$ target at level $j$ with $gj\ge q^2$. A minimizing lift can be taken with $u>0$. In fact if $u\le0$ then $v\ge q$. Add multiples of $(q,-p)$ to obtain $1\le u'\le q$ and $0\le v'\le v$, using $gj\ge pq$. Thus $\ell(u',v')\le v\le\ell(u,v)$. A shortest two-step word to the chosen lift can start with $e_1$ or $\tau$, each of which begins through $B_{e_1}$. This proves the assertion. For a $B$ target apply the same argument to the penultimate vertex of a shortest path. It loses at most $t$ levels.
+
+Swap coordinates and colors for the other edge. In the swapped argument the deck step in the first coordinate is $p$ and the assumption $gj\ge q^2$ still suffices. Inversion of the lattice and exchange of colors interchange the endpoints, proving the corresponding assertion for targets at least $K$ levels below $y$.
+
+
+\pagehead{4\quad The effect of one step}
+A vertex at level $i$ has clearance $\min(i,L-1-i)$. We use three margins
+\[
+ E=\big(\lfloor(m+3)/4\rfloor+2\big)t,\qquad C=E+K+t,\qquad D=E+K+3t.
+\]
+If both vertices have clearance at least $E$, their distance is unchanged from the infinite cylinder. Here is a check for both the finite and infinite graphs. A path visiting the outer $t$ levels at one end has, if it avoids the other end, length at least
+$2|\Delta i|/t+4(E-t)/t-2$ by applying (1) up to its first and from its last visit. A path visiting both ends has a strip traversal of length at least $2(L-2t+1)/t-1$. In either case this exceeds the upper bound in (1), using $|\Delta i|\le L-1-2E$. Thus the shortest paths stay in the common region.
+
+\subhead{Gates}
+A band of $t$ consecutive levels separates the two sides, since a bond cannot jump across it. Place such a band at clearance at least $E$. For a central observer on one side and a target on the other, take the minimum, over band vertices, of the distance from the observer to that vertex plus the shortest remaining distance avoiding further band visits. This is exact by the last visit on a shortest path, even if some tails are impossible. Only the tail uses the target side of the band. In particular a common change in distance to all band vertices propagates to all targets beyond it.
+
+\subhead{Reflect the middle interval}
+Let $x\to y$ be a forward edge at levels $i,i+U$ with both clearances at least $C$. Take all levels from $i-K-t+1$ through $i+U+K+t-1$. This interval has clearance at least $E$. On the cylinder, inversion about the midpoint of the two sites and exchange of colors swap $x$ and $y$ and permute the interval. Distances to its vertices agree with cylinder distances. Thus their total contribution to $T(y)-T(x)$ vanishes.
+
+On its first and last $t$ levels the differences are respectively $+1$ and $-1$, by Section 3. These are gates. The remaining left and right vertices therefore contribute $+1$ and $-1$ apiece. There are $2g$ atoms per level, giving
+\[
+ \boxed{T(y)-T(x)=a-d+2g(2i+U+1-L)=4gi+2a-N+2g(U+1).} \tag{2}
+\]
+
+\subhead{A straight tube with $p=0$}
+The first edge $A_z\to B_{z+e_1}$ still works. In the lift argument $v=j$ and we can take $1\le u\le q$ when $j\ge q$. Inversion handles the other direction. The level-preserving symmetry $A_{u,v}\mapsto A_{v-u,v}$, $B_{u,v}\mapsto B_{v-u+1,v}$ exchanges this edge type with $A_z\to B_z$. Hence (2) holds for both by the same interval and gate argument, with $U=0$. The two $B$ neighbors are distinct and tied. Hereafter $p>0$.
+
+\pagehead{5\quad Quadratic profiles along helices}
+Write $c=0$ for color $A$ and $c=1$ for $B$. For an atom at site $(u,v)$ and level $i$, set
+\[
+ k=u-v-c\pmod m,\qquad H=2gi+c(q-p).
+\]
+The label $k$ is well defined because changing lift changes $u-v$ by a multiple of $m$. Each forward step preserves $k$ and adds $m$ to $H$. Two steps translate by $\tau$. For fixed $k,c$ we can choose the lift so $u-v$ has a specified value representing $k+c$. Thus all sites with this label and color lie on one orbit of $\tau$. The steps partition the cylinder into $m$ doubly infinite paths, called helices.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,>=stealth,line cap=round,line join=round]
+\foreach \y/\k/\c in {1.18/k/ink,0/{k+1}/accent}{
+ \node[anchor=east,\c] at (-.38,\y){$\k$};
+ \foreach \x in {0,3.2,6.4,9.6}{
+    \draw[\c,line width=1.2pt,->] (\x,\y)--++(1.33,.46);
+    \draw[\c,line width=1.2pt,->] ({\x+1.6},{\y+.53})--++(1.33,-.46);
+    \fill[\c] (\x,\y) circle[radius=2.4pt];
+    \node[above,\c] at ({\x+1.6},{\y+.53}){$B$};
+    \filldraw[draw=\c,fill=white,line width=.9pt] ({\x+1.6},{\y+.53}) circle[radius=2.25pt];}
+ \fill[\c] (12.8,\y) circle[radius=2.4pt];
+ \foreach \x in {0,3.2,6.4,9.6,12.8}{\node[below,\c] at (\x,\y){$A$};}
+}
+\draw[<->,wire] (3.2,-.64)--node[below,ink] {one period $\tau$}(6.4,-.64);
+\end{tikzpicture}
+\end{center}
+
+\capline{Two successive bonds advance the site by $\tau$. Each helix meets the $A$ sites of any $t$ consecutive levels exactly once.}
+
+\subhead{An invariant for the central part}
+Define the phase and the centered coordinate by
+\[
+ \eta=2p+2g-2gL-m,\qquad x=2H+\eta+a-d.
+\]
+Equation (2) says that when the two atoms have clearance at least $C$, the step adds $x+m$ to transmission and $2m$ to $x$. Thus
+\[
+ F(k)=4mT-x^2 \tag{3}
+\]
+is constant along the central part of the helix. For $A$ sites, $H=2p(u-v)+2mv$. Consequently $x\equiv 4pk+\eta+a-d\pmod{2m}$ on the whole helix. Every integer in this class occurs once on the infinite path, in order.
+
+\boxtext{Choose one sign for a helix and write $x=\pm(b+2mj)$, $j\in\Z$. Its transmission at that position, when central, is
+\[
+ T=mj^2+bj+c_k,\qquad c_k=(F(k)+b^2)/(4m).
+\]
+The constant is integral, since one central value suffices to check divisibility. A different choice of origin or sign can change $b$ and $c_k$.}
+
+For a single finite tube the available $j$ range over only an interval of integers. We next verify that extending a tube preserves all the differences of these constants while allowing arbitrary fixed positions to become central.
+
+\pagehead{6\quad Extending a tube without losing a tie}
+Take $L\ge L_0=2(D+2t)$ and choose one anchor per helix, the $A$ sites on $t$ consecutive levels at clearance at least $D$. Extend the left end by $-\tau$ and the right by $+\tau$, carrying the respective caps with them. Reindex by translating by $\tau$. Then $L$ grows by $2t$, $H$ of each anchor grows by $2m$, $\eta$ falls by $4m$, and $k,x$ are unchanged.
+
+\boxtext{\textbf{Stability.} Every anchor gains the same amount of transmission. Therefore all $F(k)$ gain a common constant. Any equality between two formal positions in Section 5 occurs in every sufficiently long extension.}
+
+\subhead{Proof of stability}
+Work before reindexing. Write $u_0,u_1$ for the lowest and highest anchor levels. Use a left gate of $t$ levels ending at $u_0-K-2t$, and a right gate of $t$ levels beginning at $u_1+K+2t$. These gates have clearance at least $E$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\foreach \y in {0,1.32}{
+ \fill[wire!12] (4.25,\y) rectangle +(4.9,.72);
+ \node[ink] at (6.7,{\y+.36}){fixed anchors};
+}
+\foreach \y/\x/\z in {1.32/1.7/9.15,0/.7/10.15}{
+ \fill[ice] (\x,\y) rectangle +(2.55,.72);
+ \fill[accent!44] ({\x+1.55},\y) rectangle +(1,.72);
+ \fill[sand] (\z,\y) rectangle +(2.55,.72);
+ \fill[ochre!40] (\z,\y) rectangle +(1,.72);
+ \node[ink] at ({\x+2.05},{\y+.36}){$S_-$};
+ \node[ink] at ({\z+.5},{\y+.36}){$S_+$};
+}
+\foreach \x in {3.25,9.15}{
+ \draw[wire!90,densely dashed] (\x,0) rectangle +(1,.72);
+ \node[ink] at ({\x+.5},.36){$+$};}
+\draw[->,accent,thick] (3.75,1.26)--(2.75,.77);
+\draw[->,ochre,thick] (9.65,1.26)--(10.65,.77);
+\node[deep] at (2.98,2.37){left gate};
+\node[ochre] at (10.43,2.37){right gate};
+\end{tikzpicture}
+\end{center}
+
+\capline{Move both gates $S_-,S_+$ and all targets beyond them outwards. The two bands just vacated must be counted once more. The anchors stay fixed.}
+
+For a given anchor, all targets strictly between the old gates keep their distances by Section 4. All targets in or beyond either gate, including those in a cap, may be paired with their translates one period further out. The distance to each translated gate vertex increases by two. Indeed, translate the observer oppositely on the infinite cylinder and apply the prescribed-edge result twice. The margins allow both steps. The new tails beyond the gates are identical by translation, giving the same increase for all paired targets by the gate formula.
+
+It remains to sum distances to the two extra bands, in the old gate positions. This uses only the infinite cylinder. Sliding the right band one level higher increases its sum by $4g$, since the entering level is the departing level translated by $\tau$ and each of its $2g$ vertices is two steps further. The same slide on the left decreases its sum by $4g$. A simultaneous shift thus preserves the combined sum. Moving from one anchor to another translates both bands by the same amount in coordinates relative to the observer. Intermediate shifts keep both bands at least $K+t$ levels away. This proves stability.
+
+With fixed caps, every longer length and attachment is obtained from some base length in $[L_0,L_0+2t)$ and a choice of rim identification. The shift is invertible on identifications. There are only finitely many such bases. For each one the available central positions expand in both directions without bound.
+
+\pagehead{7\quad When arithmetic alone forces a tie}
+Let $h=\gcd(2g,m)=\gcd(2p,m)$. As $k$ varies, the residues of $x$ in (3) form one class modulo $2h$ inside $\Z/(2m)$, each element repeated $h$ times. Choose a common orientation so this class contains $b$ with $0\le b\le h$. Since $N$ is even, $b\equiv m\equiv h\pmod2$. We compare formal profiles. Section 6 realizes any collision after sufficiently many extensions.
+
+For $b=0$, positions $-1,1$ agree. For $b=m$, positions $-1,0$ agree. In what follows suppose there is no tie between distinct vertices.
+
+\subhead{Two constraints on the constants}
+For profiles with the same positive slope $b$ on distinct helices, the constants must be distinct modulo $2b$. Otherwise
+\[
+ mj^2+bj+c_i=mj^2-bj+c_\ell
+ \quad\text{at}\quad j=(c_\ell-c_i)/(2b).
+\]
+For two slopes $b<b'$, constants across the two groups must be disjoint modulo $b'-b$ whenever equal arguments refer to different vertices. Indeed one can take $j=(c_i-c'_\ell)/(b'-b)$ in both profiles.
+
+\subhead{A slope below $h$}
+If $0<b<h$, the first constraint on the $h$ profiles gives $h\le2b$. Also take the $h$ profiles of slope $b'=2h-b$ by reversing the orientation at $b-2h$. At equal arguments the groups always refer to distinct vertices. Even if $h=m$ so they use the same helices, coincidence would require $2mj=-h$.
+
+Suppose $v=h-b$ divides $h$. Write $h=(s+1)v$, so $b=sv$, $b'=(s+2)v$ with $s\ge1$. Each occupied class modulo $2v$ holds at most $s$ constants of the first group or $s+2$ of the second, never both. The number of classes required is at least
+\[
+ h/s+h/(s+2)=2v+2v/(s(s+2))>2v,
+\]
+a contradiction.
+
+\subhead{The boundary slope $b=h<m$}
+The two residues $\pm h$ give $2h$ distinct helices of slope $h$ after reorientation. Their constants occupy every class modulo $2h$. Compare any profile at $3h$. It must share a class, contradicting the second constraint. If $m=2h$ this last profile uses a reversed helix from the first group, but equality of positions would require $j=-1/2$.
+
+\boxtext{For $h\in\{1,2,3,4,6,8,12\}$, every $b<h$ with $h-b$ even and $h\le2b$ passes the divisibility test. This proves the arithmetic assertion for the stated gcds. The seven results in \texttt{Profiles.lean} verify the integer arguments for abstract profiles.}
+
+\pagehead{8\quad Bounding the end pieces}
+We need a uniform conclusion over all possible caps. Work in the dual. A cap is a triangulated disc. Allow chords and arbitrary interior vertices of degree five or six. A boundary vertex of current degree $d_i$, counting the two boundary edges, has capacity $e_i=6-d_i$. Its number of extra neighbors in the disc must be $e_i$ or $e_i-1$, discarding negative choices. We also allow an exact prescription $e_i$ at some sites. Our capacities lie in $\{0,1,2,3\}$.
+
+For a polygon of length $n$ define
+\[
+ f=6+\sum_{i=1}^n(e_i-2).
+\]
+If the extra counts are $k_i$, Euler's formula gives the interior pentagon count as $6+\sum_i(k_i-2)$, since boundary degrees in the disc are $2+k_i$. Hence $f$ counts these pentagons plus the unspent capacities. Reject negative $f$ and any negative capacity.
+
+\subhead{Exhaustive rules at a vertex of capacity at most one}
+Write $v$ for this vertex and $u,w$ for its two boundary neighbors. At $n=3$ the single triangle is possible precisely when all three counts can be zero. Otherwise the following rules apply.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line join=round,line cap=round,font=\small]
+\foreach \d/\name in {0/Ear,4.6/New site,9.2/Chord}{
+\begin{scope}[xshift=\d cm]
+\draw[wire,line width=.7pt] (0,.67)--(.47,1.82)--(1.7,2.13)--(2.93,1.82)--(3.4,.67)--(1.7,0)--cycle;
+\ifdim\d pt=0pt
+\filldraw[fill=ice,draw=accent,line width=1.2pt] (0,.67)--(1.7,0)--(3.4,.67)--cycle;
+\else
+\ifdim\d pt<5pt
+\filldraw[fill=ice,draw=accent,line width=1pt] (0,.67)--(1.7,0)--(3.4,.67)--(1.7,1.12)--cycle;
+\draw[accent] (1.7,0)--(1.7,1.12);
+\fill[accent] (1.7,1.12) circle[radius=2pt];
+\else
+\fill[ice] (0,.67)--(.47,1.82)--(1.7,2.13)--(1.7,0)--cycle;
+\draw[ochre,thick] (1.7,0)--(1.7,2.13) node[above]{$z$};
+\fi\fi
+\foreach \x/\y in {0/.67,.47/1.82,1.7/2.13,2.93/1.82,3.4/.67,1.7/0}{\fill[ink] (\x,\y) circle[radius=1.85pt];}
+\node[below] at (1.7,0){$v$};
+\node[deep] at (1.7,-.76){\name};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Ear, $k_v=0$.} For $n>3$ remove $uvw$ and $v$, decreasing both neighboring capacities by one for their new boundary edge. The charge $f$ drops by $e_v$.
+
+\textbf{New site, $k_v=1$.} If the extra neighbor is interior, remove the two incident triangles and replace $v$ on the boundary by that neighbor, with capacity three. Decrease both adjoining capacities by one. Length and charge are unchanged.
+
+\textbf{Chord, $k_v=1$.} Otherwise the extra neighbor $z$ is a nonadjacent boundary vertex. Split along $vz$. In each child give $v$ exact capacity zero. For each allowed $k_z\ge1$ distribute $k_z-1$ in all ways as two exact capacities at $z$. The two lengths add to $n+2$ and each is at least three. The charges add to $f+k_z-e_z\le f$.
+
+These rules follow the fan of triangles at $v$. Every genuine filling follows one of the indicated branches. A possible overcount in a recursion for upper bounds would be harmless. The finite tests also check the discs that they actually generate.
+
+\pagehead{9\quad Finiteness after extending the strip}
+\subhead{With charge at most five}
+We claim that a filling has at most $5(n-2)^2$ triangles. If a capacity zero occurs, remove an ear. Otherwise the number of ones exceeds the number of threes. Ignoring twos, some two successive entries in cyclic order are ones. Allow the same one twice if it is the sole non-two entry. Use the first one.
+
+If the new-site rule is used and creates no zero, the gap of twos between the chosen ones shrinks. Indeed the first two in the gap becomes a one. For a single one surrounded by twos the rule creates two ones separated in one direction by $n-3$ twos. Continue with a shortened gap. Thus there can be at most $n$ successive new-site steps before an ear, chord or termination. This argument is for a choice of peeling order to bound size.
+
+For $n=3$ there is no chord, and if the single triangle is not used first, an interior vertex would require the new-site rule. After each such rule a new vertex of capacity three prevents completion by a single triangle. So only the single triangle can occur. For $n\ge4$ apply induction on the length. The successive rules cost at most $2n+1$ triangles before smaller polygons remain. Their total bound is at most $5(n-3)^2+5$ by convexity and the child lengths in Section 8. This suffices because $10(n-3)\ge2n+1$.
+
+\subhead{Starting with a fullerene cap}
+At a left rim site of level $i$, the strip has already supplied degree
+$3+\mathbf1_{i\ge P}+\mathbf1_{i\ge Q}$. Hence $f=6$. Ignoring twos, ones and threes alternate around the rim. Indeed levels below $P$ and at least $Q$ give opposite extremes. A step $+P$ from the middle can reach the upper range but cannot reach the lower. A step $-Q$ from the upper range returns to the lower range.
+
+Work through the $g$ sites at level $t-1$, all of capacity one. These are mutually nonadjacent on the rim. A new-site move preserves alternation: the new three is flanked on either side by a new one in place of a two, or an old three becomes a two. Completing all $g$ by new sites adds exactly the strip layer at level $-1$, since the opposite site at each fan is $z-\tau$. Relabel the rim and repeat.
+
+A finite cap eventually departs from these layers. An ear then leaves charge five. A chord splits into two charges each at least two, since the sum of $e_i-2$ on either open arc from the chosen one is zero or one. Each child thus has charge at most four. The preceding bound applies in both cases. The same argument at the right end leaves only finitely many cap pairs up to relabeling. Absorbing layers only increases $L$, so Section 6 now gives a threshold uniform in the original caps.
+
+\pagehead{10\quad Computing two ends separately}
+Among $0<p\le q$ with $5\le p+q\le19$, the five pairs on page 11 are the only ones outside Section 7. For each pair the program first verifies that no chord branch has a completion while processing the $g$ top sites of Section 9, up to the first ear. A first ear was already available at the start of that layer: the other processed sites are nonadjacent to it, and their replacement does not change its fan. Rotate by the level-preserving translation $(Q,-P)$ to put it first. The program then enumerates \emph{all} completions beyond this ear, including chord splits. There is no cap-size or depth cutoff.
+
+\subhead{A response for each cap}
+Use a free strip of length $L\ge L_0$ and write $T_{00}$ for its transmission. Attach only the left cap $A$ of size $a$, and put $\Psi_A=T_{A0}-T_{00}$. At an anchor of clearance at least $D$ this difference involves only the new cap and the targets at levels below $E$. Indeed the middle distances agree, and the rightmost distances agree by a gate just inside the right margin. A fixed left gate at levels $E,\ldots,E+t-1$ shows that $\Psi_A$ is independent of length at a fixed central site. Equation (2) gives its increment $a$ along central steps. Thus
+\[
+ R_A(k)=4(m\Psi_A-aH),\qquad F_0(k)=4mT_{00}-(2H+\eta)^2.
+\]
+Compute $R_A$ just at $L_0$ and $F_0$ at $L_0,\ldots,L_0+2t-1$, using breadth-first distances to the $A$-color anchors starting at level $D+t$.
+
+\subhead{Right attachment and addition}
+Choose $\alpha,\beta$ with $\alpha P+\beta Q=1$. A site has coordinates $(i,j)$ with $j=\beta u-\alpha v\bmod g$, so $u-v\equiv(\alpha-\beta)i+tj\pmod m$. To read the right cap $B$ as a left cap invert the dual about a point with doubled coordinates $(L+t-1,w)$, for some twist $w\bmod g$. The atom site goes to its image minus $\tau$ with colors exchanged. Its new $H$ is $-\eta-H$, and its new label is $\sigma-k$, where
+\[
+ \sigma=(\alpha-\beta)(L+t-1)+tw-1\pmod m .
+\]
+Changes from the two caps add by the same gates. Expanding (3) therefore gives
+\[
+ 4mT=x^2+F_0(k)+R_A(k)+R_B(\sigma-k)-2\eta(a+d)-(a-d)^2.
+\]
+Use only differences, so each response can be shifted by a common constant. Rotations by multiples of $t$ preserve the free profile and the phase on reindexed helices, and can be absorbed into the twist. Only $a,d\bmod 2m$ are needed for the residues of $x$. Swapping caps is allowed by inversion.
+
+\pagehead{11\quad The five finite checks}
+\subhead{Enumeration}
+\texttt{discs.py} uses the three rules in Section 8, storing a positive current degree for a free position and the negative of the capacity for an exact one. It discards impossible states and counts by recursion with memoization and an active-stack check. It tests every generated disc for the required boundary, vertex links, edge multiplicities, degrees and Euler count. \texttt{ports.py} converts these discs to lists of bonds. The table counts labeled fillings with the distinguished first ear, then distinct responses after Section 10.
+\begin{center}\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{rrrrrrr}
+\toprule
+$(p,q)$&$L_0$&Discs&Sizes&Responses&Direct comparisons&Max.\ $|x|$\\
+\midrule
+$(5,5)$&54&151&10--50&113&25,520&106\\
+$(7,7)$&62&2,745&16--120&2,254&20,322,064&718\\
+$(5,10)$&112&5,324&19--145&4,751&135,427,950&2,917\\
+$(8,8)$&64&8,341&18--164&7,093&99,570,048&842\\
+$(9,9)$&70&21,985&22--214&18,928&1,432,577,988&2,974\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subhead{Collision search}
+For $r$ responses there are $mr(r+1)$ cases: take unordered pairs with repetition, $2t$ base lengths and $g$ twists. Skip cases already proved by Section 7. The remaining cases are counted in the direct comparisons column.
+
+For each helix choose the smaller absolute phase $b_i$ and orient the profile as in Section 5. Subtract one common value and divide the resulting constant differences by $4m$ as in (3), checking divisibility. For two profiles, set the second argument to $\epsilon j+u$, where the first argument is $j$, $\epsilon=\pm1$ and $u$ is a small integer. The resulting equality is linear:
+\[
+ (b_i-\epsilon(2mu+b_\ell))j=c_\ell-c_i+mu^2+b_\ell u.
+\]
+The first pass hashes constants modulo $2b$ on the smallest-slope group, which is the comparison with $u=0$, $\epsilon=-1$. Remaining tests use exact integer division.
+
+\boxtext{\texttt{collision.cpp} rechecks every direct hit on distinct helices by equality of the two integer numerators $x^2+F_0+R_A+R_B$. All cases passed. Each hit used $|u|\le1$. The code would fail on any case left unresolved, so completeness does not rely on a conjecture about the search range.}
+
+The program requires enabled assertions. Graphs have fewer than 20,000 vertices. Offsets are bounded in absolute value by $10^{11}$ before normalization, and the final arguments by $10^7$ before squaring. The counts and products fit signed 64-bit integers. This completes the finite part of the theorem.
+
+\pagehead{12\quad A sufficient length}
+For clarity, the asymptotic conclusion can be made effective. These bounds are deliberately generous. For $p=0$ the argument on page 4 already works at $L\ge2C+1$. For the other indices in the theorem, define
+\[
+ \begin{aligned}
+ B&=2g+5(m-3)^2+5, \qquad N_*=2g(L_0+2t)+2B,\\
+ J&=\left\lceil (m+3)N_*+
+        \frac{(B+9m)^2+9m^2}{4m}\right\rceil,\\
+ X&=\max\{2974,(2J+3)m\}.
+ \end{aligned}
+\]
+Here $B$ bounds either cap after normalization. Before departure there are fewer than $g$ new-site steps in the last incomplete layer. The remaining cost of an ear or chord is bounded by $5(m-3)^2+5$ using Section 9 and the child lengths.
+
+\boxtext{One sufficient hypothesis on the original strip length is
+\[
+ L\ge L_0,\qquad 2g(L-1-2C)\ge X+m+B.
+\]
+The test is uniform in the caps and twist. It is intended to specify a finite bound. It can be much larger than necessary.}
+
+\subhead{Why the estimate works}
+On a base strip with $L_0\le L<L_0+2t$, take the $A$ anchors at levels $D+t$ through $D+2t-1$. The centered coordinate is
+\[
+ x=4g\big(i-(L-1)/2\big)+(2c-1)(q-p)+a-d.
+\]
+At these anchors $|x|\le B+9m$. Each pair is at distance at most $m+3$ by (1). Their transmissions differ by at most $(m+3)N_*$ by the triangle inequality. Each slope used by Section 7 is at most $3m$ in absolute value. From (3), any two corresponding constants differ by at most $J$. Thus the integer comparisons on that page require at most $J$ steps from the chosen origins, and $|x|\le(2J+3)m$. Section 11 gives $|x|\le2974$ for direct table hits.
+
+By stability, these same formal positions still give equality on the extended strip. The displayed formula for $x$ shows that the length hypothesis places them at clearance at least $C$, and the same holds for every position between each of them and its anchor. Normalizing the two caps only increases the available strip length. This proves the claim.
+
+\pagehead{13\quad An example and checks}
+\subhead{Two different caps on a $(1,7)$ tube}
+Use $L=295$, $g=1$, $a=12$ and $d=24$. In the program the caps are examples 8 and 20, counting from zero, in \texttt{fillings(1,7,55)}. Here $h=2$, $b=2$. The first four constants of slope two exhaust the four residues modulo four. The next slope is six.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+Site and level & Atom & Slope & Constant & Residue mod 4\\
+\midrule
+$A,152$&316&2&12,984&0\\
+$B,149$&311&2&12,981&1\\
+$A,151$&314&2&12,987&3\\
+$B,148$&309&2&12,982&2\\
+\midrule
+$A,153$&318&6&12,984&0\\
+$B,150$&313&6&12,982&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first and fifth rows already agree at argument zero. In this case $K=57$, $E=32$, $C=97$ and $D=113$. Direct shortest paths give 616 distinct transmissions among the 626 atoms and verify (2) on all 194 eligible steps. Adding one period at each end gives 658 atoms. The corresponding marked vertices, now numbered 332 and 334, both have transmission $14{,}296$.
+
+\subhead{Separate numerical checks}
+For each of the five finite cases, \texttt{independent.py} starts with up to three labeled cap responses printed by the C++ verifier. It pairs them in full triangulated spheres, covers all length residues and twists, and repeats the calculation after extension at both ends. It verifies the actual distances using the graph before and after cutting the rim bonds. This checks 292 graphs at 8,808 positions. A second sample tests 392 capped molecules with 14 different pairs of indices. The examples are diagnostic. The exhaustive part is the comparison on page 11.
+
+\subhead{Sources and verification scope}
+A.\,A.~Dobrynin and A.\,Yu.~Vesnin, \href{https://arxiv.org/abs/1905.01699}{On the Wiener complexity and the Wiener index of fullerene graphs} (2019) and \href{https://arxiv.org/abs/2107.10105}{On the Wiener $(r,s)$-complexity of fullerene graphs} (2021). See also the \href{\topic}{project statement}.
+
+The \href{\home}{repository} has a replay script and transcripts. Lean checks seven arithmetic lemmas with standard axioms. The graph arguments and completeness reasoning are presented here for review. The finite comparison uses ordinary exact-integer code.
+\end{document}
