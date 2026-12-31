@@ -1,0 +1,8 @@
+Triangular representation formula through 256 and residue checks through 30 passed.
+r 2 sizes 1241 1132 1167
+r 3 sizes 2614 2790 2501
+r 4 sizes 5694 5584 5599
+r 5 sizes 10598 10939 10746
+r 6 sizes 20236 20112 20394
+r 7 sizes 34860 34425 34210
+r 8 sizes 54882 55936 56450

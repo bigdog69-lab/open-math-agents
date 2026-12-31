@@ -1,0 +1,6 @@
+Surviving four-entry windows after zero to three extra edges at both ends: [15, 4, 2, 0]
+Checked straight connectors at every size from 14 to 120.
+Checked 2751 distinct decorated examples.
+Checked 128 longer examples.
+Counts by extra cells beyond 28: [1, 2, 6, 17, 45, 117, 305, 798, 2090, 5473, 14329, 37513]
+Minimum rational slack: 3423867/200000000000

@@ -1,0 +1,848 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,microtype,tikz,fancyhdr}
+\usepackage[hmargin=.95in,top=.94in,bottom=.93in,headheight=16pt]{geometry}
+\definecolor{ink}{HTML}{132E43}
+\definecolor{deep}{HTML}{005952}
+\definecolor{accent}{HTML}{00776C}
+\definecolor{ice}{HTML}{DDF3EF}
+\definecolor{sand}{HTML}{FFF2DC}
+\definecolor{ochre}{HTML}{AD6311}
+\definecolor{wire}{HTML}{6C899D}
+\definecolor{link}{HTML}{085B98}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={Convexity deficit in benzenoids},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{ink}Chemical graph theory}
+\rhead{\small\sffamily\color{deep}Benzenoid boundaries}
+\lfoot{\small\color{ink}Mathematical chemistry \ \textbar\ Benzenoids}
+\rfoot{\small\color{ink}\thepage}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\resettext}{\fontsize{11.5pt}{14.2pt}\selectfont\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}}
+\newcommand{\smalltext}{\fontsize{10.9pt}{13pt}\selectfont\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\pagehead}[1]{\clearpage\resettext{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\subhead}[1]{\par\medskip{\large\sffamily\bfseries\color{deep}#1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\bc}{\mathcal B}
+\newcommand{\topic}{https://lefttosolve.com/chemistry/p/benzenoid-convexity-deficit-unimodal}
+\newcommand{\home}{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/convexity-deficit}
+\newcommand{\smcap}[1]{{\footnotesize\sffamily\bfseries\color{deep}#1}}
+\newcommand{\capline}[1]{\par{\small\color{ink}#1\par}}
+\newcommand{\defeq}{\mathrel{:=}}
+\newcommand{\mm}{\mathrm{max}}
+\newcommand{\wt}[1]{\hfill{\normalfont\small\sffamily\color{accent}#1}}
+\newcommand{\articleurl}{https://doi.org/10.5562/cca3602}
+\newcommand{\arxivurl}{https://arxiv.org/abs/2003.09716}
+\newcommand{\dc}[1]{\textcolor{deep}{\textbf{#1}}}
+\newcommand{\cd}{\operatorname{cd}}
+\newcommand{\dir}{\mathrm D}
+\newcommand{\bs}{\boldsymbol}
+\begin{document}
+\raggedbottom
+\thispagestyle{first}
+\resettext
+\smcap{CHEMICAL GRAPH THEORY \quad / \quad RESEARCH NOTE FOR REVIEW}
+
+{\fontsize{25pt}{29pt}\selectfont\sffamily\bfseries\color{ink}
+How far from convex\\can a benzenoid be?\par}
+\vspace{2pt}
+{\sffamily\color{deep}@bigdog69-lab with OpenAI Codex\quad\textbar\quad 31 December 2026}
+
+A hexagonal patch can bend back toward itself. Its \emph{convexity deficit} measures how long a window of the boundary code we need before every such window has nonnegative total turn. Ba\v{s}i\'c and coauthors asked whether the numbers of patches rise to one peak and then fall. Their paper also recorded four patterns in the most extreme patches.
+
+\boxtext{\dc{The maximum is $2h-7$ for every $h\ge14$.} All maximizers in this range have a branched tree of hexagons. There are exponentially many, and some have nearly $h/2$ branch points. The only maximizer, at any size, with an interior vertex has six hexagons.}
+
+\par\smallskip\begin{center}
+\begin{tikzpicture}[x=0.65047cm,y=0.65047cm,line join=round,line cap=round]
+\path[fill=ice,draw=wire!88,line width=.5pt] (19.1398,0.0233)--(19.6009,0.3708)--(19.5306,0.9438)--(18.9991,1.1694)--(18.5380,0.8220)--(18.6084,0.2489)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (19.7416,-0.7753)--(20.2027,-0.4278)--(20.1324,0.1452)--(19.6009,0.3708)--(19.1398,0.0233)--(19.2102,-0.5497)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (19.3509,-1.6958)--(19.8120,-1.3484)--(19.7416,-0.7753)--(19.2102,-0.5497)--(18.7491,-0.8972)--(18.8195,-1.4702)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (15.9511,1.3769)--(16.4122,1.7243)--(16.3418,2.2974)--(15.8104,2.5230)--(15.3493,2.1755)--(15.4196,1.6025)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (16.5529,0.5782)--(17.0140,0.9257)--(16.9436,1.4987)--(16.4122,1.7243)--(15.9511,1.3769)--(16.0215,0.8038)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (17.1547,-0.2204)--(17.6158,0.1270)--(17.5455,0.7001)--(17.0140,0.9257)--(16.5529,0.5782)--(16.6233,0.0052)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (17.7565,-1.0190)--(18.2176,-0.6716)--(18.1473,-0.0985)--(17.6158,0.1270)--(17.1547,-0.2204)--(17.2251,-0.7935)--cycle;
+\path[fill=sand,draw=wire!88,line width=.5pt] (18.3584,-1.8177)--(18.8195,-1.4702)--(18.7491,-0.8972)--(18.2176,-0.6716)--(17.7565,-1.0190)--(17.8269,-1.5921)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (14.9586,1.2550)--(15.4196,1.6025)--(15.3493,2.1755)--(14.8178,2.4011)--(14.3567,2.0536)--(14.4271,1.4806)--cycle;
+\path[fill=ice,draw=wire!88,line width=.5pt] (17.9676,-2.7382)--(18.4287,-2.3907)--(18.3584,-1.8177)--(17.8269,-1.5921)--(17.3658,-1.9395)--(17.4362,-2.5126)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (13.9660,1.1331)--(14.4271,1.4806)--(14.3567,2.0536)--(13.8253,2.2792)--(13.3642,1.9318)--(13.4346,1.3587)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (12.9735,1.0113)--(13.4346,1.3587)--(13.3642,1.9318)--(12.8327,2.1573)--(12.3716,1.8099)--(12.4420,1.2368)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (11.9809,0.8894)--(12.4420,1.2368)--(12.3716,1.8099)--(11.8402,2.0355)--(11.3791,1.6880)--(11.4495,1.1150)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (10.9884,0.7675)--(11.4495,1.1150)--(11.3791,1.6880)--(10.8476,1.9136)--(10.3866,1.5662)--(10.4569,0.9931)--cycle;
+\path[fill=ice,draw=wire!88,line width=.5pt] (9.3940,1.4443)--(9.8551,1.7917)--(9.7847,2.3648)--(9.2533,2.5904)--(8.7922,2.2429)--(8.8626,1.6699)--cycle;
+\path[fill=sand,draw=wire!88,line width=.5pt] (9.9958,0.6456)--(10.4569,0.9931)--(10.3866,1.5662)--(9.8551,1.7917)--(9.3940,1.4443)--(9.4644,0.8712)--cycle;
+\path[fill=sand,draw=wire!88,line width=.5pt] (9.6051,-0.2749)--(10.0662,0.0726)--(9.9958,0.6456)--(9.4644,0.8712)--(9.0033,0.5238)--(9.0736,-0.0493)--cycle;
+\path[fill=ice,draw=wire!88,line width=.5pt] (10.2069,-1.0735)--(10.6680,-0.7260)--(10.5976,-0.1530)--(10.0662,0.0726)--(9.6051,-0.2749)--(9.6755,-0.8479)--cycle;
+\path[fill=ice,draw=wire!88,line width=.5pt] (8.0107,0.4019)--(8.4718,0.7494)--(8.4015,1.3224)--(7.8700,1.5480)--(7.4089,1.2005)--(7.4793,0.6275)--cycle;
+\path[fill=sand,draw=wire!88,line width=.5pt] (8.6125,-0.3967)--(9.0736,-0.0493)--(9.0033,0.5238)--(8.4718,0.7494)--(8.0107,0.4019)--(8.0811,-0.1711)--cycle;
+\path[fill=sand,draw=wire!88,line width=.5pt] (8.2218,-1.3172)--(8.6829,-0.9698)--(8.6125,-0.3967)--(8.0811,-0.1711)--(7.6200,-0.5186)--(7.6904,-1.0916)--cycle;
+\path[fill=ice,draw=wire!88,line width=.5pt] (8.8236,-2.1159)--(9.2847,-1.7684)--(9.2144,-1.1954)--(8.6829,-0.9698)--(8.2218,-1.3172)--(8.2922,-1.8903)--cycle;
+\path[fill=ice,draw=wire!88,line width=.5pt] (6.6275,-0.6405)--(7.0885,-0.2930)--(7.0182,0.2800)--(6.4867,0.5056)--(6.0256,0.1582)--(6.0960,-0.4149)--cycle;
+\path[fill=sand,draw=wire!88,line width=.5pt] (7.2293,-1.4391)--(7.6904,-1.0916)--(7.6200,-0.5186)--(7.0885,-0.2930)--(6.6275,-0.6405)--(6.6978,-1.2135)--cycle;
+\path[fill=sand,draw=wire!88,line width=.5pt] (6.8385,-2.3596)--(7.2996,-2.0121)--(7.2293,-1.4391)--(6.6978,-1.2135)--(6.2367,-1.5610)--(6.3071,-2.1340)--cycle;
+\path[fill=ice,draw=wire!88,line width=.5pt] (7.4404,-3.1582)--(7.9014,-2.8108)--(7.8311,-2.2377)--(7.2996,-2.0121)--(6.8385,-2.3596)--(6.9089,-2.9327)--cycle;
+\path[fill=ice,draw=wire!88,line width=.5pt] (5.2442,-1.6828)--(5.7053,-1.3354)--(5.6349,-0.7623)--(5.1035,-0.5367)--(4.6424,-0.8842)--(4.7127,-1.4573)--cycle;
+\path[fill=sand,draw=wire!88,line width=.5pt] (5.8460,-2.4815)--(6.3071,-2.1340)--(6.2367,-1.5610)--(5.7053,-1.3354)--(5.2442,-1.6828)--(5.3145,-2.2559)--cycle;
+\path[fill=sand,draw=wire!88,line width=.5pt] (5.4553,-3.4020)--(5.9164,-3.0545)--(5.8460,-2.4815)--(5.3145,-2.2559)--(4.8534,-2.6033)--(4.9238,-3.1764)--cycle;
+\path[fill=ice,draw=wire!88,line width=.5pt] (6.0571,-4.2006)--(6.5182,-3.8532)--(6.4478,-3.2801)--(5.9164,-3.0545)--(5.4553,-3.4020)--(5.5256,-3.9750)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (4.4627,-3.5239)--(4.9238,-3.1764)--(4.8534,-2.6033)--(4.3220,-2.3778)--(3.8609,-2.7252)--(3.9313,-3.2983)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (-0.1407,1.1461)--(0.3204,1.4936)--(0.2500,2.0666)--(-0.2814,2.2922)--(-0.7425,1.9447)--(-0.6722,1.3717)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (0.4611,0.3475)--(0.9222,0.6949)--(0.8518,1.2680)--(0.3204,1.4936)--(-0.1407,1.1461)--(-0.0704,0.5730)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (3.4702,-3.6457)--(3.9313,-3.2983)--(3.8609,-2.7252)--(3.3294,-2.4996)--(2.8684,-2.8471)--(2.9387,-3.4201)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (-1.1333,1.0242)--(-0.6722,1.3717)--(-0.7425,1.9447)--(-1.2740,2.1703)--(-1.7351,1.8229)--(-1.6647,1.2498)--cycle;
+\path[fill=ice,draw=wire!88,line width=.5pt] (0.0704,-0.5730)--(0.5315,-0.2256)--(0.4611,0.3475)--(-0.0704,0.5730)--(-0.5315,0.2256)--(-0.4611,-0.3475)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (2.4776,-3.7676)--(2.9387,-3.4201)--(2.8684,-2.8471)--(2.3369,-2.6215)--(1.8758,-2.9690)--(1.9462,-3.5420)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (-1.5240,0.1037)--(-1.0629,0.4512)--(-1.1333,1.0242)--(-1.6647,1.2498)--(-2.1258,0.9024)--(-2.0555,0.3293)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (1.4851,-3.8895)--(1.9462,-3.5420)--(1.8758,-2.9690)--(1.3444,-2.7434)--(0.8833,-3.0908)--(0.9536,-3.6639)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (-1.9147,-0.8168)--(-1.4536,-0.4693)--(-1.5240,0.1037)--(-2.0555,0.3293)--(-2.5165,-0.0181)--(-2.4462,-0.5912)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (-1.3129,-1.6154)--(-0.8518,-1.2680)--(-0.9222,-0.6949)--(-1.4536,-0.4693)--(-1.9147,-0.8168)--(-1.8444,-1.3898)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (-0.7111,-2.4141)--(-0.2500,-2.0666)--(-0.3204,-1.4936)--(-0.8518,-1.2680)--(-1.3129,-1.6154)--(-1.2426,-2.1885)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (-0.1093,-3.2127)--(0.3518,-2.8652)--(0.2814,-2.2922)--(-0.2500,-2.0666)--(-0.7111,-2.4141)--(-0.6407,-2.9871)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (0.4925,-4.0113)--(0.9536,-3.6639)--(0.8833,-3.0908)--(0.3518,-2.8652)--(-0.1093,-3.2127)--(-0.0389,-3.7857)--cycle;
+\draw[deep,line width=1.05pt] (19.0695,0.5964)--(19.6713,-0.2023);
+\draw[deep,line width=1.05pt] (19.6713,-0.2023)--(19.2805,-1.1228);
+\draw[deep,line width=1.05pt] (19.2805,-1.1228)--(18.2880,-1.2446);
+\draw[deep,line width=1.05pt] (15.8807,1.9499)--(16.4826,1.1513);
+\draw[deep,line width=1.05pt] (15.8807,1.9499)--(14.8882,1.8280);
+\draw[deep,line width=1.05pt] (16.4826,1.1513)--(17.0844,0.3526);
+\draw[deep,line width=1.05pt] (17.0844,0.3526)--(17.6862,-0.4460);
+\draw[deep,line width=1.05pt] (17.6862,-0.4460)--(18.2880,-1.2446);
+\draw[deep,line width=1.05pt] (18.2880,-1.2446)--(17.8973,-2.1651);
+\draw[deep,line width=1.05pt] (14.8882,1.8280)--(13.8956,1.7062);
+\draw[deep,line width=1.05pt] (13.8956,1.7062)--(12.9031,1.5843);
+\draw[deep,line width=1.05pt] (12.9031,1.5843)--(11.9106,1.4624);
+\draw[deep,line width=1.05pt] (11.9106,1.4624)--(10.9180,1.3406);
+\draw[deep,line width=1.05pt] (10.9180,1.3406)--(9.9255,1.2187);
+\draw[deep,line width=1.05pt] (9.3236,2.0173)--(9.9255,1.2187);
+\draw[deep,line width=1.05pt] (9.9255,1.2187)--(9.5347,0.2982);
+\draw[deep,line width=1.05pt] (9.5347,0.2982)--(10.1365,-0.5004);
+\draw[deep,line width=1.05pt] (9.5347,0.2982)--(8.5422,0.1763);
+\draw[deep,line width=1.05pt] (7.9404,0.9750)--(8.5422,0.1763);
+\draw[deep,line width=1.05pt] (8.5422,0.1763)--(8.1515,-0.7442);
+\draw[deep,line width=1.05pt] (8.1515,-0.7442)--(8.7533,-1.5428);
+\draw[deep,line width=1.05pt] (8.1515,-0.7442)--(7.1589,-0.8661);
+\draw[deep,line width=1.05pt] (6.5571,-0.0674)--(7.1589,-0.8661);
+\draw[deep,line width=1.05pt] (7.1589,-0.8661)--(6.7682,-1.7866);
+\draw[deep,line width=1.05pt] (6.7682,-1.7866)--(7.3700,-2.5852);
+\draw[deep,line width=1.05pt] (6.7682,-1.7866)--(5.7756,-1.9084);
+\draw[deep,line width=1.05pt] (5.1738,-1.1098)--(5.7756,-1.9084);
+\draw[deep,line width=1.05pt] (5.7756,-1.9084)--(5.3849,-2.8289);
+\draw[deep,line width=1.05pt] (5.3849,-2.8289)--(5.9867,-3.6276);
+\draw[deep,line width=1.05pt] (5.3849,-2.8289)--(4.3924,-2.9508);
+\draw[deep,line width=1.05pt] (4.3924,-2.9508)--(3.3998,-3.0727);
+\draw[deep,line width=1.05pt] (-0.2111,1.7191)--(0.3907,0.9205);
+\draw[deep,line width=1.05pt] (-0.2111,1.7191)--(-1.2036,1.5973);
+\draw[deep,line width=1.05pt] (0.3907,0.9205)--(0.0000,-0.0000);
+\draw[deep,line width=1.05pt] (3.3998,-3.0727)--(2.4073,-3.1945);
+\draw[deep,line width=1.05pt] (-1.2036,1.5973)--(-1.5944,0.6768);
+\draw[deep,line width=1.05pt] (2.4073,-3.1945)--(1.4147,-3.3164);
+\draw[deep,line width=1.05pt] (-1.5944,0.6768)--(-1.9851,-0.2437);
+\draw[deep,line width=1.05pt] (1.4147,-3.3164)--(0.4222,-3.4383);
+\draw[deep,line width=1.05pt] (-1.9851,-0.2437)--(-1.3833,-1.0424);
+\draw[deep,line width=1.05pt] (-1.3833,-1.0424)--(-0.7815,-1.8410);
+\draw[deep,line width=1.05pt] (-0.7815,-1.8410)--(-0.1796,-2.6396);
+\draw[deep,line width=1.05pt] (-0.1796,-2.6396)--(0.4222,-3.4383);
+\fill[accent] (19.0695,0.5964) circle[radius=2.0pt];
+\fill[ink] (19.6713,-0.2023) circle[radius=1.18pt];
+\fill[ink] (19.2805,-1.1228) circle[radius=1.18pt];
+\fill[ink] (15.8807,1.9499) circle[radius=1.18pt];
+\fill[ink] (16.4826,1.1513) circle[radius=1.18pt];
+\fill[ink] (17.0844,0.3526) circle[radius=1.18pt];
+\fill[ink] (17.6862,-0.4460) circle[radius=1.18pt];
+\fill[ochre] (18.2880,-1.2446) circle[radius=2.6pt];
+\fill[ink] (14.8882,1.8280) circle[radius=1.18pt];
+\fill[accent] (17.8973,-2.1651) circle[radius=2.0pt];
+\fill[ink] (13.8956,1.7062) circle[radius=1.18pt];
+\fill[ink] (12.9031,1.5843) circle[radius=1.18pt];
+\fill[ink] (11.9106,1.4624) circle[radius=1.18pt];
+\fill[ink] (10.9180,1.3406) circle[radius=1.18pt];
+\fill[accent] (9.3236,2.0173) circle[radius=2.0pt];
+\fill[ochre] (9.9255,1.2187) circle[radius=2.6pt];
+\fill[ochre] (9.5347,0.2982) circle[radius=2.6pt];
+\fill[accent] (10.1365,-0.5004) circle[radius=2.0pt];
+\fill[accent] (7.9404,0.9750) circle[radius=2.0pt];
+\fill[ochre] (8.5422,0.1763) circle[radius=2.6pt];
+\fill[ochre] (8.1515,-0.7442) circle[radius=2.6pt];
+\fill[accent] (8.7533,-1.5428) circle[radius=2.0pt];
+\fill[accent] (6.5571,-0.0674) circle[radius=2.0pt];
+\fill[ochre] (7.1589,-0.8661) circle[radius=2.6pt];
+\fill[ochre] (6.7682,-1.7866) circle[radius=2.6pt];
+\fill[accent] (7.3700,-2.5852) circle[radius=2.0pt];
+\fill[accent] (5.1738,-1.1098) circle[radius=2.0pt];
+\fill[ochre] (5.7756,-1.9084) circle[radius=2.6pt];
+\fill[ochre] (5.3849,-2.8289) circle[radius=2.6pt];
+\fill[accent] (5.9867,-3.6276) circle[radius=2.0pt];
+\fill[ink] (4.3924,-2.9508) circle[radius=1.18pt];
+\fill[ink] (-0.2111,1.7191) circle[radius=1.18pt];
+\fill[ink] (0.3907,0.9205) circle[radius=1.18pt];
+\fill[ink] (3.3998,-3.0727) circle[radius=1.18pt];
+\fill[ink] (-1.2036,1.5973) circle[radius=1.18pt];
+\fill[accent] (0.0000,-0.0000) circle[radius=2.0pt];
+\fill[ink] (2.4073,-3.1945) circle[radius=1.18pt];
+\fill[ink] (-1.5944,0.6768) circle[radius=1.18pt];
+\fill[ink] (1.4147,-3.3164) circle[radius=1.18pt];
+\fill[ink] (-1.9851,-0.2437) circle[radius=1.18pt];
+\fill[ink] (-1.3833,-1.0424) circle[radius=1.18pt];
+\fill[ink] (-0.7815,-1.8410) circle[radius=1.18pt];
+\fill[ink] (-0.1796,-2.6396) circle[radius=1.18pt];
+\fill[ink] (0.4222,-3.4383) circle[radius=1.18pt];
+\end{tikzpicture}\par
+\end{center}\vspace{-5pt}
+\capline{\smcap{At the extreme.} This 44-cell patch has deficit 81. Each of the nine gold dots marks a cell with three neighbors. The dark lines give the tree on the centers.}
+
+\subhead{What can we prove about the distribution?}
+Write $F(h,k)$ for the number at deficit $k$, up to all lattice symmetries. For all sufficiently large $h$, we obtain
+\[
+ F(h,0)<F(h,1)<F(h,2)<F(h,3)<F(h,4)<F(h,5).
+\]
+Every mode lies between $\lfloor h/10\rfloor$ and $(2-1/400)h-7$. The fraction of patches outside this interval is exponentially small. None of these statements assumes unimodality.
+
+\subhead{What remains open}
+The \href{\topic}{project question} asks for a dip followed by a rise, with the full row independently verified. We have no such row. Our results address the support, the initial rise and the location of the mode. They do not settle Conjecture 4.3 of the \href{\arxivurl}{source paper}. The \href{\home}{accompanying files} contain the constructions, enumerators and finite checks.
+
+\pagehead{Two walks on the same patch}
+A benzenoid here is a connected union of $h\ge2$ cells of the regular hexagonal tiling with no hole. This agrees with the project definition. Three cells meet at a tiling vertex, and any two there share an edge. The union has a simple outer boundary. Gluing the cell cycles along shared edges gives a 2-connected graph. Conversely the bounded faces in the graph definition give such a patch.
+
+\subhead{The outer walk}
+Traverse the boundary counterclockwise. A vertex of degree two gives a turn of $+1$ and a vertex of degree three gives $-1$, in units of $60^\circ$. Let $d_i$ count the edges from one degree-three vertex to the next. These edges follow a single hexagon. Thus $1\le d_i\le5$, as six would close the walk on one cell. With $n$ indices taken cyclically, put
+\[
+ b_i=d_i-2,\qquad \sum_i b_i=6,\qquad P=\sum_i d_i=2n+6 .
+\]
+Here $P$ is the perimeter in edges. Given a starting edge, the word determines the boundary and hence the whole patch. Free patches correspond to words up to cyclic shift and reversal.
+
+For a length $r$, call a window \emph{bad} if the sum of its $b_i$ is negative. The deficit $\cd$ is the first $r-1\ge0$ for which no length-$r$ window is bad. A bad window of length $r$ exists exactly when some length-$(n-r)$ window has sum at least seven. A good length need not make the next length good.
+
+\subhead{The walk on the centers}
+Take unit vectors in axial coordinates
+\[
+ D_0,\ldots,D_5=(1,0),(0,1),(-1,1),(-1,0),(0,-1),(1,-1)
+\]
+with the axes at $60^\circ$. Join neighboring occupied centers. This graph has $E$ edges, and its bounded faces are elementary triangles, one per interior tiling vertex. Indeed an empty center inside a circuit would be cut off from the exterior. Let $I$ count these interior vertices. Euler's formula and the perimeter give
+\[
+ E-h+1=I,\qquad 6h-2E=P,\qquad \boxed{n=2h-2-I}.
+\]
+Follow the occupied cell on the left of each outer run. At a degree-three vertex the walk switches between neighboring centers. If the incoming and outgoing neighbor rays at the current center have counterclockwise gap $g$ in sixth-turns, the exposed run has $g-1$ edges. The lifted heading $S_i$ leaving this center therefore satisfies
+\[
+ S_i-S_{i-1}=g-3=b_i,\qquad S_{i+n}=S_i+6.
+\]
+A return along the same edge uses $g=6$. When $I=0$ the centers form a tree. A leaf contributes $5$, a degree-two center contributes $2,2$ or $1,3$, and a branch contributes $1,1,1$. Adjacent occupied rays would create a triangle.
+
+\pagehead{The sharp upper bound}
+\dc{Four-entry lemma.} If $n\ge11$, every four successive digits sum to at most 14.
+
+Suppose their sum is $t\ge15$. Include three more outer edges at each end. The resulting $t+6\le26$ edges form a proper arc since $P\ge28$. All vertices on the arc must be distinct. The following finite test rules this out. For this test alone, use the six vectors of page 2 for \emph{tiling edges}, after a rotation and rescaling.
+\begin{enumerate}
+\item Choose the four digits from $\{1,\dots,5\}$ with sum at least 15. Start the first run in direction 0. A run of digit $d$ starting in direction $a$ takes directions $a,a+1,\ldots,a+d-1$ and leaves the next run starting at $a+d-2$.
+\item Extend backward from the first vertex in direction 4. Extend forward from the last in direction $t-8$. These first moves are forced by the two degree-three endpoints. At each further step try both turns $+1,-1$. Discard an arc as soon as two vertices agree.
+\end{enumerate}
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Extra edges on each end&0&1&2&3\\
+\midrule
+Four-digit words with a surviving arc&15&4&2&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The file \texttt{Windows.lean} verifies the last zero by kernel reduction. A separate Python implementation gives the intermediate counts.
+
+\subhead{Equality forces a branched tree}
+The four digits have total excess at most six. Their complementary length $n-4$ is good, so
+\[
+ \cd\le n-5=2h-7-I .
+\]
+For $h\ge14$ the case $n\le10$ is harmless since $\cd\le n-1\le9$. Thus equality at $2h-7$ requires $I=0$. The preceding length $n-5$ must be bad somewhere, so five successive digits must sum to at least 17.
+
+On a path the two terminal $5$'s are $h-1$ positions apart. Hence the five digits would have to be one $5$ and four $3$'s. A $353$ is impossible because the two visits to the same neighbor of the leaf have digits summing to four. The remaining possibility, up to reversal, is $53333$. Four successive positive turns on five center bonds put the endpoints a single step apart, giving an extra edge. This is the path obstruction in Proposition 4.2 of the source paper. It excludes all paths from equality.
+
+\pagehead{Attaining the bound at every size}
+Start with the following six centers in order, then take $h-10$ steps in direction $D_1$ from the last center to a point $B$.
+\[
+ (0,0),\ (-1,0),\ (-1,-1),\ (0,-2),\ (1,-2),\ (2,-2).
+\]
+Add the four centers $B+(1,0),B+(-1,1),B+(-2,1),B+(-2,0)$. For at least four steps the two ends have disjoint, nonadjacent extra cells. The first six centers form an induced path. The last four meet the connector only at $B$, with one single-cell branch and one arm of length three. The neighbor test is that a difference be one of the six $D_i$.
+
+\par\smallskip\begin{center}
+\begin{tikzpicture}[x=1.20818cm,y=1.20818cm,line join=round,line cap=round]
+\path[fill=ice,draw=wire!88,line width=.5pt] (-1.1295,0.2401)--(-1.3079,0.7892)--(-1.8726,0.9092)--(-2.2589,0.4802)--(-2.0805,-0.0689)--(-1.5158,-0.1890)--cycle;
+\path[fill=ice,draw=wire!88,line width=.5pt] (-0.1784,0.5491)--(-0.3568,1.0982)--(-0.9216,1.2182)--(-1.3079,0.7892)--(-1.1295,0.2401)--(-0.5647,0.1200)--cycle;
+\path[fill=ice,draw=wire!88,line width=.5pt] (-1.3374,-0.7381)--(-1.5158,-0.1890)--(-2.0805,-0.0689)--(-2.4668,-0.4980)--(-2.2884,-1.0471)--(-1.7237,-1.1671)--cycle;
+\path[fill=ice,draw=wire!88,line width=.5pt] (0.5647,-0.1200)--(0.3863,0.4291)--(-0.1784,0.5491)--(-0.5647,0.1200)--(-0.3863,-0.4291)--(0.1784,-0.5491)--cycle;
+\path[fill=sand,draw=wire!88,line width=.5pt] (2.4668,0.4980)--(2.2884,1.0471)--(1.7237,1.1671)--(1.3374,0.7381)--(1.5158,0.1890)--(2.0805,0.0689)--cycle;
+\path[fill=sand,draw=wire!88,line width=.5pt] (3.4179,0.8070)--(3.2395,1.3561)--(2.6748,1.4761)--(2.2884,1.0471)--(2.4668,0.4980)--(3.0316,0.3780)--cycle;
+\path[fill=ice,draw=wire!88,line width=.5pt] (-0.5942,-1.4072)--(-0.7726,-0.8581)--(-1.3374,-0.7381)--(-1.7237,-1.1671)--(-1.5453,-1.7162)--(-0.9806,-1.8363)--cycle;
+\path[fill=sand,draw=wire!88,line width=.5pt] (4.1610,0.1379)--(3.9826,0.6870)--(3.4179,0.8070)--(3.0316,0.3780)--(3.2100,-0.1711)--(3.7747,-0.2912)--cycle;
+\path[fill=ice,draw=wire!88,line width=.5pt] (0.1489,-2.0763)--(-0.0295,-1.5272)--(-0.5942,-1.4072)--(-0.9806,-1.8363)--(-0.8021,-2.3854)--(-0.2374,-2.5054)--cycle;
+\path[fill=wire!10,draw=wire!88,line width=.5pt] (1.1000,-1.7673)--(0.9216,-1.2182)--(0.3568,-1.0982)--(-0.0295,-1.5272)--(0.1489,-2.0763)--(0.7136,-2.1964)--cycle;
+\path[fill=wire!10,draw=wire!88,line width=.5pt] (2.0510,-1.4583)--(1.8726,-0.9092)--(1.3079,-0.7892)--(0.9216,-1.2182)--(1.1000,-1.7673)--(1.6647,-1.8874)--cycle;
+\path[fill=wire!10,draw=wire!88,line width=.5pt] (3.0021,-1.1493)--(2.8237,-0.6002)--(2.2589,-0.4802)--(1.8726,-0.9092)--(2.0510,-1.4583)--(2.6158,-1.5783)--cycle;
+\path[fill=sand,draw=wire!88,line width=.5pt] (3.9531,-0.8403)--(3.7747,-0.2912)--(3.2100,-0.1711)--(2.8237,-0.6002)--(3.0021,-1.1493)--(3.5668,-1.2693)--cycle;
+\path[fill=sand,draw=wire!88,line width=.5pt] (4.6963,-1.5094)--(4.5179,-0.9603)--(3.9531,-0.8403)--(3.5668,-1.2693)--(3.7452,-1.8184)--(4.3100,-1.9385)--cycle;
+\draw[deep,line width=1.05pt] (-1.6942,0.3601)--(-0.7431,0.6691);
+\draw[deep,line width=1.05pt] (-1.6942,0.3601)--(-1.9021,-0.6180);
+\draw[deep,line width=1.05pt] (-0.7431,0.6691)--(0.0000,0.0000);
+\draw[deep,line width=1.05pt] (-1.9021,-0.6180)--(-1.1590,-1.2872);
+\draw[deep,line width=1.05pt] (1.9021,0.6180)--(2.8532,0.9271);
+\draw[deep,line width=1.05pt] (2.8532,0.9271)--(3.5963,0.2579);
+\draw[deep,line width=1.05pt] (-1.1590,-1.2872)--(-0.4158,-1.9563);
+\draw[deep,line width=1.05pt] (3.5963,0.2579)--(3.3884,-0.7202);
+\draw[deep,line width=1.05pt] (-0.4158,-1.9563)--(0.5352,-1.6473);
+\draw[deep,line width=1.05pt] (0.5352,-1.6473)--(1.4863,-1.3383);
+\draw[deep,line width=1.05pt] (1.4863,-1.3383)--(2.4373,-1.0292);
+\draw[deep,line width=1.05pt] (2.4373,-1.0292)--(3.3884,-0.7202);
+\draw[deep,line width=1.05pt] (3.3884,-0.7202)--(4.1315,-1.3894);
+\fill[ink] (-1.6942,0.3601) circle[radius=1.18pt];
+\fill[ink] (-0.7431,0.6691) circle[radius=1.18pt];
+\fill[ink] (-1.9021,-0.6180) circle[radius=1.18pt];
+\fill[accent] (0.0000,0.0000) circle[radius=2.0pt];
+\fill[accent] (1.9021,0.6180) circle[radius=2.0pt];
+\fill[ink] (2.8532,0.9271) circle[radius=1.18pt];
+\fill[ink] (-1.1590,-1.2872) circle[radius=1.18pt];
+\fill[ink] (3.5963,0.2579) circle[radius=1.18pt];
+\fill[ink] (-0.4158,-1.9563) circle[radius=1.18pt];
+\fill[ink] (0.5352,-1.6473) circle[radius=1.18pt];
+\fill[ink] (1.4863,-1.3383) circle[radius=1.18pt];
+\fill[ink] (2.4373,-1.0292) circle[radius=1.18pt];
+\fill[ochre] (3.3884,-0.7202) circle[radius=2.6pt];
+\fill[accent] (4.1315,-1.3894) circle[radius=2.0pt];
+\node[above left=1.9pt,font=\sffamily\footnotesize\bfseries,text=ink,fill=white,inner sep=1pt] at (0.0000,0.0000) {start};
+\node[above right=1.9pt,font=\sffamily\footnotesize\bfseries,text=ink,fill=white,inner sep=1pt] at (3.3884,-0.7202) {$B$};
+\end{tikzpicture}\par
+\end{center}\vspace{-5pt}
+\capline{\smcap{Fourteen cells.} The two fixed ends are shaded. The three pale intermediate cells lie on the straight connector. Its last step reaches the branch point $B$.}
+
+Read the tree tour starting at $(0,0)$. The digit rule on page 2 gives
+\[
+ A\,U\,G\,V\,C,\qquad
+ A=533323,\quad G=151335111,\quad C=12111,\qquad
+ U=V=2^{h-11}.
+\]
+Exponents on words denote repetition. We give the check in a form that allows more general connectors. Assume both $U,V$ have excess zero, every prefix of $U$ has excess at least zero and every prefix of $V$ has excess at least $-1$. Write $u=|U|$, so $n=20+u+|V|$.
+
+\subhead{A witness for each complementary length}
+Every length from 5 to $n-1$ has a window of excess at least seven. Here is a complete list of choices.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Length & Window or rule\\
+\midrule
+$5$ & $51335$ inside $G$\\
+$6$ to $6+u$ & $A$ followed by a prefix of $U$\\
+$7+u$ & The last $3$ of $A$, then $U$, then $151335$\\
+$8+u$ to $15+u$ & $AU$ followed by 2 to 9 digits of $G$\\
+$15+u$ to $n-5$ & $AUG$ followed by a prefix of $V$\\
+$n-4$ to $n-1$ & Omit the last 4, 3, 2 or 1 digits of $C$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed $A$ has excess seven. The indicated prefixes of $G$ have excesses $2,1,2,3,6,5,4,3$. Each omitted suffix has negative excess. Taking complements proves that all lengths from 1 to $n-5$ are bad somewhere. This proves $m(h)=2h-7$ for every $h\ge14$.
+
+\pagehead{Extremizers with many branches}
+Replace the straight connector by a walk whose \emph{direction indices} are
+\[
+ 1^4\,2^5\,X\,2^5\,1^4,\qquad X\in\{2,3\}^*.
+\]
+At each change in the subword $2X2$, put an arbitrary arm of length $j\ge0$ at the turn. At a turn from 2 to 3 go in direction 1, and at a turn from 3 to 2 go in direction 4. Zero means no arm. Keep both end pieces. The size is
+\[
+ h=28+|X|+\sum j.
+\]
+\par\smallskip\begin{center}
+\begin{tikzpicture}[x=0.72559cm,y=0.72559cm,line join=round,line cap=round]
+\path[fill=ice,draw=wire!88,line width=.5pt] (17.4688,-0.4186)--(17.8978,-0.0323)--(17.7778,0.5324)--(17.2287,0.7108)--(16.7996,0.3245)--(16.9197,-0.2402)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (18.1379,-1.1618)--(18.5670,-0.7755)--(18.4469,-0.2107)--(17.8978,-0.0323)--(17.4688,-0.4186)--(17.5888,-0.9834)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (17.8289,-2.1128)--(18.2579,-1.7265)--(18.1379,-1.1618)--(17.5888,-0.9834)--(17.1598,-1.3697)--(17.2798,-1.9344)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (14.1742,0.6518)--(14.6033,1.0382)--(14.4832,1.6029)--(13.9341,1.7813)--(13.5051,1.3950)--(13.6251,0.8302)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (14.8433,-0.0913)--(15.2724,0.2950)--(15.1524,0.8597)--(14.6033,1.0382)--(14.1742,0.6518)--(14.2943,0.0871)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (15.5125,-0.8345)--(15.9415,-0.4481)--(15.8215,0.1166)--(15.2724,0.2950)--(14.8433,-0.0913)--(14.9634,-0.6561)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (16.1816,-1.5776)--(16.6107,-1.1913)--(16.4906,-0.6265)--(15.9415,-0.4481)--(15.5125,-0.8345)--(15.6325,-1.3992)--cycle;
+\path[fill=sand,draw=wire!88,line width=.5pt] (16.8507,-2.3208)--(17.2798,-1.9344)--(17.1598,-1.3697)--(16.6107,-1.1913)--(16.1816,-1.5776)--(16.3016,-2.1423)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (13.1961,0.4439)--(13.6251,0.8302)--(13.5051,1.3950)--(12.9560,1.5734)--(12.5269,1.1871)--(12.6470,0.6223)--cycle;
+\path[fill=ice,draw=wire!88,line width=.5pt] (16.5417,-3.2718)--(16.9708,-2.8855)--(16.8507,-2.3208)--(16.3016,-2.1423)--(15.8726,-2.5287)--(15.9926,-3.0934)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (12.2179,0.2360)--(12.6470,0.6223)--(12.5269,1.1871)--(11.9778,1.3655)--(11.5488,0.9791)--(11.6688,0.4144)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (11.2398,0.0281)--(11.6688,0.4144)--(11.5488,0.9791)--(10.9997,1.1576)--(10.5706,0.7712)--(10.6907,0.2065)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (10.2616,-0.1798)--(10.6907,0.2065)--(10.5706,0.7712)--(10.0216,0.9496)--(9.5925,0.5633)--(9.7125,-0.0014)--cycle;
+\path[fill=ice,draw=wire!88,line width=.5pt] (7.9452,1.0986)--(8.3743,1.4849)--(8.2542,2.0496)--(7.7051,2.2280)--(7.2761,1.8417)--(7.3961,1.2770)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (8.6143,0.3554)--(9.0434,0.7417)--(8.9234,1.3065)--(8.3743,1.4849)--(7.9452,1.0986)--(8.0653,0.5338)--cycle;
+\path[fill=sand,draw=wire!88,line width=.5pt] (9.2835,-0.3877)--(9.7125,-0.0014)--(9.5925,0.5633)--(9.0434,0.7417)--(8.6143,0.3554)--(8.7344,-0.2093)--cycle;
+\path[fill=sand,draw=wire!88,line width=.5pt] (8.9745,-1.3388)--(9.4035,-0.9525)--(9.2835,-0.3877)--(8.7344,-0.2093)--(8.3053,-0.5956)--(8.4254,-1.1604)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (9.6436,-2.0819)--(10.0726,-1.6956)--(9.9526,-1.1309)--(9.4035,-0.9525)--(8.9745,-1.3388)--(9.0945,-1.9035)--cycle;
+\path[fill=ice,draw=wire!88,line width=.5pt] (10.3127,-2.8251)--(10.7418,-2.4388)--(10.6217,-1.8740)--(10.0726,-1.6956)--(9.6436,-2.0819)--(9.7636,-2.6467)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (7.9963,-1.5467)--(8.4254,-1.1604)--(8.3053,-0.5956)--(7.7562,-0.4172)--(7.3272,-0.8036)--(7.4472,-1.3683)--cycle;
+\path[fill=ice,draw=wire!88,line width=.5pt] (6.3490,-1.0115)--(6.7781,-0.6251)--(6.6581,-0.0604)--(6.1090,0.1180)--(5.6799,-0.2683)--(5.7999,-0.8331)--cycle;
+\path[fill=sand,draw=wire!88,line width=.5pt] (7.0182,-1.7546)--(7.4472,-1.3683)--(7.3272,-0.8036)--(6.7781,-0.6251)--(6.3490,-1.0115)--(6.4691,-1.5762)--cycle;
+\path[fill=sand,draw=wire!88,line width=.5pt] (6.7092,-2.7057)--(7.1382,-2.3193)--(7.0182,-1.7546)--(6.4691,-1.5762)--(6.0400,-1.9625)--(6.1601,-2.5273)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (7.3783,-3.4488)--(7.8073,-3.0625)--(7.6873,-2.4978)--(7.1382,-2.3193)--(6.7092,-2.7057)--(6.8292,-3.2704)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (8.0474,-4.1920)--(8.4765,-3.8056)--(8.3564,-3.2409)--(7.8073,-3.0625)--(7.3783,-3.4488)--(7.4983,-4.0135)--cycle;
+\path[fill=ice,draw=wire!88,line width=.5pt] (8.7165,-4.9351)--(9.1456,-4.5488)--(9.0256,-3.9840)--(8.4765,-3.8056)--(8.0474,-4.1920)--(8.1674,-4.7567)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (5.7310,-2.9136)--(6.1601,-2.5273)--(6.0400,-1.9625)--(5.4909,-1.7841)--(5.0619,-2.1704)--(5.1819,-2.7352)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (4.7529,-3.1215)--(5.1819,-2.7352)--(5.0619,-2.1704)--(4.5128,-1.9920)--(4.0837,-2.3783)--(4.2038,-2.9431)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (-0.2401,1.1295)--(0.1890,1.5158)--(0.0689,2.0805)--(-0.4802,2.2589)--(-0.9092,1.8726)--(-0.7892,1.3079)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (0.4291,0.3863)--(0.8581,0.7726)--(0.7381,1.3374)--(0.1890,1.5158)--(-0.2401,1.1295)--(-0.1200,0.5647)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (3.7747,-3.3294)--(4.2038,-2.9431)--(4.0837,-2.3783)--(3.5346,-2.1999)--(3.1056,-2.5863)--(3.2256,-3.1510)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (-1.2182,0.9216)--(-0.7892,1.3079)--(-0.9092,1.8726)--(-1.4583,2.0510)--(-1.8874,1.6647)--(-1.7673,1.1000)--cycle;
+\path[fill=ice,draw=wire!88,line width=.5pt] (0.1200,-0.5647)--(0.5491,-0.1784)--(0.4291,0.3863)--(-0.1200,0.5647)--(-0.5491,0.1784)--(-0.4291,-0.3863)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (2.7966,-3.5373)--(3.2256,-3.1510)--(3.1056,-2.5863)--(2.5565,-2.4078)--(2.1274,-2.7942)--(2.2475,-3.3589)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (-1.5272,-0.0295)--(-1.0982,0.3568)--(-1.2182,0.9216)--(-1.7673,1.1000)--(-2.1964,0.7136)--(-2.0763,0.1489)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (1.8184,-3.7452)--(2.2475,-3.3589)--(2.1274,-2.7942)--(1.5783,-2.6158)--(1.1493,-3.0021)--(1.2693,-3.5668)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (-1.8363,-0.9806)--(-1.4072,-0.5942)--(-1.5272,-0.0295)--(-2.0763,0.1489)--(-2.5054,-0.2374)--(-2.3854,-0.8021)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (-1.1671,-1.7237)--(-0.7381,-1.3374)--(-0.8581,-0.7726)--(-1.4072,-0.5942)--(-1.8363,-0.9806)--(-1.7162,-1.5453)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (-0.4980,-2.4668)--(-0.0689,-2.0805)--(-0.1890,-1.5158)--(-0.7381,-1.3374)--(-1.1671,-1.7237)--(-1.0471,-2.2884)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (0.1711,-3.2100)--(0.6002,-2.8237)--(0.4802,-2.2589)--(-0.0689,-2.0805)--(-0.4980,-2.4668)--(-0.3780,-3.0316)--cycle;
+\path[fill=wire!9,draw=wire!88,line width=.5pt] (0.8403,-3.9531)--(1.2693,-3.5668)--(1.1493,-3.0021)--(0.6002,-2.8237)--(0.1711,-3.2100)--(0.2912,-3.7747)--cycle;
+\draw[deep,line width=1.05pt] (17.3487,0.1461)--(18.0179,-0.5970);
+\draw[deep,line width=1.05pt] (18.0179,-0.5970)--(17.7089,-1.5481);
+\draw[deep,line width=1.05pt] (17.7089,-1.5481)--(16.7307,-1.7560);
+\draw[deep,line width=1.05pt] (14.0542,1.2166)--(14.7233,0.4734);
+\draw[deep,line width=1.05pt] (14.0542,1.2166)--(13.0760,1.0087);
+\draw[deep,line width=1.05pt] (14.7233,0.4734)--(15.3924,-0.2697);
+\draw[deep,line width=1.05pt] (15.3924,-0.2697)--(16.0616,-1.0129);
+\draw[deep,line width=1.05pt] (16.0616,-1.0129)--(16.7307,-1.7560);
+\draw[deep,line width=1.05pt] (16.7307,-1.7560)--(16.4217,-2.7071);
+\draw[deep,line width=1.05pt] (13.0760,1.0087)--(12.0979,0.8007);
+\draw[deep,line width=1.05pt] (12.0979,0.8007)--(11.1197,0.5928);
+\draw[deep,line width=1.05pt] (11.1197,0.5928)--(10.1416,0.3849);
+\draw[deep,line width=1.05pt] (10.1416,0.3849)--(9.1634,0.1770);
+\draw[deep,line width=1.05pt] (7.8252,1.6633)--(8.4943,0.9201);
+\draw[deep,line width=1.05pt] (8.4943,0.9201)--(9.1634,0.1770);
+\draw[deep,line width=1.05pt] (9.1634,0.1770)--(8.8544,-0.7741);
+\draw[deep,line width=1.05pt] (8.8544,-0.7741)--(9.5236,-1.5172);
+\draw[deep,line width=1.05pt] (8.8544,-0.7741)--(7.8763,-0.9820);
+\draw[deep,line width=1.05pt] (9.5236,-1.5172)--(10.1927,-2.2603);
+\draw[deep,line width=1.05pt] (7.8763,-0.9820)--(6.8981,-1.1899);
+\draw[deep,line width=1.05pt] (6.2290,-0.4467)--(6.8981,-1.1899);
+\draw[deep,line width=1.05pt] (6.8981,-1.1899)--(6.5891,-2.1409);
+\draw[deep,line width=1.05pt] (6.5891,-2.1409)--(7.2582,-2.8841);
+\draw[deep,line width=1.05pt] (6.5891,-2.1409)--(5.6110,-2.3488);
+\draw[deep,line width=1.05pt] (7.2582,-2.8841)--(7.9274,-3.6272);
+\draw[deep,line width=1.05pt] (7.9274,-3.6272)--(8.5965,-4.3704);
+\draw[deep,line width=1.05pt] (5.6110,-2.3488)--(4.6328,-2.5568);
+\draw[deep,line width=1.05pt] (4.6328,-2.5568)--(3.6547,-2.7647);
+\draw[deep,line width=1.05pt] (-0.3601,1.6942)--(0.3090,0.9511);
+\draw[deep,line width=1.05pt] (-0.3601,1.6942)--(-1.3383,1.4863);
+\draw[deep,line width=1.05pt] (0.3090,0.9511)--(0.0000,-0.0000);
+\draw[deep,line width=1.05pt] (3.6547,-2.7647)--(2.6765,-2.9726);
+\draw[deep,line width=1.05pt] (-1.3383,1.4863)--(-1.6473,0.5352);
+\draw[deep,line width=1.05pt] (2.6765,-2.9726)--(1.6984,-3.1805);
+\draw[deep,line width=1.05pt] (-1.6473,0.5352)--(-1.9563,-0.4158);
+\draw[deep,line width=1.05pt] (1.6984,-3.1805)--(0.7202,-3.3884);
+\draw[deep,line width=1.05pt] (-1.9563,-0.4158)--(-1.2872,-1.1590);
+\draw[deep,line width=1.05pt] (-1.2872,-1.1590)--(-0.6180,-1.9021);
+\draw[deep,line width=1.05pt] (-0.6180,-1.9021)--(0.0511,-2.6453);
+\draw[deep,line width=1.05pt] (0.0511,-2.6453)--(0.7202,-3.3884);
+\fill[accent] (17.3487,0.1461) circle[radius=2.0pt];
+\fill[ink] (18.0179,-0.5970) circle[radius=1.18pt];
+\fill[ink] (17.7089,-1.5481) circle[radius=1.18pt];
+\fill[ink] (14.0542,1.2166) circle[radius=1.18pt];
+\fill[ink] (14.7233,0.4734) circle[radius=1.18pt];
+\fill[ink] (15.3924,-0.2697) circle[radius=1.18pt];
+\fill[ink] (16.0616,-1.0129) circle[radius=1.18pt];
+\fill[ochre] (16.7307,-1.7560) circle[radius=2.6pt];
+\fill[ink] (13.0760,1.0087) circle[radius=1.18pt];
+\fill[accent] (16.4217,-2.7071) circle[radius=2.0pt];
+\fill[ink] (12.0979,0.8007) circle[radius=1.18pt];
+\fill[ink] (11.1197,0.5928) circle[radius=1.18pt];
+\fill[ink] (10.1416,0.3849) circle[radius=1.18pt];
+\fill[accent] (7.8252,1.6633) circle[radius=2.0pt];
+\fill[ink] (8.4943,0.9201) circle[radius=1.18pt];
+\fill[ochre] (9.1634,0.1770) circle[radius=2.6pt];
+\fill[ochre] (8.8544,-0.7741) circle[radius=2.6pt];
+\fill[ink] (9.5236,-1.5172) circle[radius=1.18pt];
+\fill[accent] (10.1927,-2.2603) circle[radius=2.0pt];
+\fill[ink] (7.8763,-0.9820) circle[radius=1.18pt];
+\fill[accent] (6.2290,-0.4467) circle[radius=2.0pt];
+\fill[ochre] (6.8981,-1.1899) circle[radius=2.6pt];
+\fill[ochre] (6.5891,-2.1409) circle[radius=2.6pt];
+\fill[ink] (7.2582,-2.8841) circle[radius=1.18pt];
+\fill[ink] (7.9274,-3.6272) circle[radius=1.18pt];
+\fill[accent] (8.5965,-4.3704) circle[radius=2.0pt];
+\fill[ink] (5.6110,-2.3488) circle[radius=1.18pt];
+\fill[ink] (4.6328,-2.5568) circle[radius=1.18pt];
+\fill[ink] (-0.3601,1.6942) circle[radius=1.18pt];
+\fill[ink] (0.3090,0.9511) circle[radius=1.18pt];
+\fill[ink] (3.6547,-2.7647) circle[radius=1.18pt];
+\fill[ink] (-1.3383,1.4863) circle[radius=1.18pt];
+\fill[accent] (0.0000,-0.0000) circle[radius=2.0pt];
+\fill[ink] (2.6765,-2.9726) circle[radius=1.18pt];
+\fill[ink] (-1.6473,0.5352) circle[radius=1.18pt];
+\fill[ink] (1.6984,-3.1805) circle[radius=1.18pt];
+\fill[ink] (-1.9563,-0.4158) circle[radius=1.18pt];
+\fill[ink] (-1.2872,-1.1590) circle[radius=1.18pt];
+\fill[ink] (-0.6180,-1.9021) circle[radius=1.18pt];
+\fill[ink] (0.0511,-2.6453) circle[radius=1.18pt];
+\fill[ink] (0.7202,-3.3884) circle[radius=1.18pt];
+\end{tikzpicture}\par
+\end{center}\vspace{-5pt}
+\capline{\smcap{Decorated connector.} Here $X=23223$ and the arms have lengths $3,1,2,2$. The gold dots mark turns with arms and the fixed branch at $B$.}
+
+\subhead{Why no unwanted edges appear}
+In the middle part each step decreases $x$ by one. In going from a column to its left neighbor the height difference for an edge must be 0 or 1. Across a step 3 the right arm, if present, goes up, the left one down, and the base heights agree. Across a step 2 the right arm goes down, the left one up, and the left base is higher by one. In both cases only the bases can meet. Nonconsecutive columns cannot touch.
+
+The five slanting steps at each end keep all arms at horizontal distance at least two from the fixed ends, including the vertical runs. Near the lower end the slant starts at $(2,2)$ and continues to $(2-a,2+a)$ for $1\le a\le5$. Near the upper end it approaches $B+(0,-4)$ from $B+(a,-4-a)$. These formulas and the six neighbor differences exclude extra contacts at the joins. Thus the occupied centers again induce a tree.
+
+\subhead{Why the prefix bounds survive}
+Without arms the changes of direction in the connector give $U$ by adding two to each signed turn. Its running excess is the current direction index minus one. The reverse tour gives $V$ by reversing and negating the turns. Its running excess also equals the corresponding index minus one, read from the other end.
+
+At a decorated turn the side that carried $3$ instead carries $1\,2^{j-1}5\,2^{j-1}1$ for $j>0$. This changes no total and dips by one at the start. On $U$ these replacements occur at a change from 2 to 3, starting at height one. On $V$ the dip is at worst one below zero. The witness table still applies.
+
+\pagehead{Counting the extreme family}
+A free patch determines which connector and arms were used. The point is to recover them even when the starting vertex and orientation are forgotten.
+
+\begin{enumerate}
+\item The cyclic marker $51335$ occurs once and its reverse $53315$ does not occur. The start of $A$ is the unique $5333$. To see this, in either connector word isolated undecorated $3$'s cannot be consecutive, since the turns between 2 and 3 alternate in sign. The two turns next to the ends are separated from those in $2X2$ by straight steps. The blocks contributed by arms have no $3$. Checking the fixed joins leaves the adjacent $3$'s inside $A$ and $G$ only.
+\item These markers locate $A$ and $G$, and $C$ immediately precedes $A$. In each intervening word, a $5$ is an arm tip. Count the consecutive $2$'s on either side and include the immediately adjacent bounding $1$'s. This recovers the arm length and contracts its block to $3$. The contracted $U$ determines all directions, starting at 1. The two contracted tours identify at which turns each arm stood.
+\end{enumerate}
+This also proves injectivity when the word is considered up to reversal and cyclic shift.
+
+\subhead{An explicit exponential lower bound}
+Weight each extra cell beyond 28 by $z$. The two letters of $X$ give two states. A change carries the additional factor $a=(1-z)^{-1}$ for an arbitrary arm. The fixed state before and after $X$ is 2. With $T=\left(\begin{smallmatrix}1&a\\a&1\end{smallmatrix}\right)$, the counting series is
+\[
+ \sum_{\ell\ge0} z^\ell (T^{\ell+1})_{11}
+ =\frac12\left(\frac{2-z}{1-3z+z^2}-\frac{z}{1-z+z^2}\right).
+\]
+The first numerator and denominator give coefficients $2,5,13,34,\ldots$, the odd-index Fibonacci numbers starting at $\mathrm{Fib}_3$ with $\mathrm{Fib}_1=\mathrm{Fib}_2=1$. The second fraction has coefficients of magnitude at most one. Hence
+\[
+ F(h,2h-7)\ \ge\ \frac{\mathrm{Fib}_{2h-53}-1}{2}\qquad (h\ge28).
+\]
+
+\subhead{How many branch points?}
+Take $X=(32)^s$ with a one-cell arm at every change. There are $2s+1$ branch points at $h=28+4s$. Padding $X$ by up to three final $2$'s covers every size. A tree with degrees at most three and $b$ branch points has $b+2$ leaves, so $b\le(h-2)/2$. Thus the best possible branch fraction among extremizers tends to $1/2$.
+
+\pagehead{The remaining finite cases}
+To identify every exception it suffices to count through size 13. The table includes one more size as a check on the construction. The last column counts maximizers with at least one vertex off the outer face.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$h$ & All free patches & $m(h)$ & Maximizers & Interior\\
+\midrule
+2&1&0&1&0\\
+3&3&1&1&0\\
+4&7&2&2&0\\
+5&22&3&6&0\\
+6&81&4&16&1\\
+7&331&6&3&0\\
+8&1\,435&8&2&0\\
+9&6\,505&10&3&0\\
+10&30\,086&12&6&0\\
+11&141\,229&14&16&0\\
+12&669\,584&16&37&0\\
+13&3\,198\,256&18&102&0\\
+14&15\,367\,577&21&2&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subhead{How to reproduce the counts}
+The \texttt{census.cpp} search fixes the lowest, then leftmost cell at the origin. It maintains a list of possible additions in discovery order. When a candidate is chosen, all earlier candidates are excluded from its descendants. Each connected target has exactly one route through this tree, choosing the first available member of the target at each step. The coordinate encoding keeps all offsets inside the allocated box.
+
+On adding a cell with $e$ old neighbors and $t$ adjacent pairs among those neighbors, the hole count increases by $e-t-1$ by Euler characteristic. This is at least $-1$. We prune only if the remaining budget cannot fill the holes. For each hole-free patch we compute the deficit from all cyclic window sums. Its stabilizer size is the number of rotations and reversals of its word fixing it, by reconstruction from a directed start. Weighting by this size divided by 12 counts each free patch once.
+
+\boxtext{All maxima and multiplicities here agree with Table 3 of Ba\v{s}i\'c et al. The tree-only run also agrees at 15 and 16, where the upper bound proves that only trees need be counted for equality. Together with pages 3--6 this establishes the four extremal patterns at the end of their paper.}
+
+\pagehead{Growth of the whole population}
+We next bound how far the mode can approach either end. Let $Q_h$ count connected, hole-free patches up to translations, allowing $h=1$. With $T_h=\sum_k F(h,k)$ we have $Q_h/12\le T_h\le Q_h$ for $h\ge2$.
+
+\dc{Joining patches.} In the rightmost column of the first patch take the highest cell. Join it by one eastward edge of the center graph to the lowest cell of the leftmost column of the second patch. This is the only contact since a step eastward can keep height or decrease it by one. The join makes no hole, and the dividing line can be recovered by counting cells from the left until the first size is reached. Thus $Q_{a+b}\ge Q_aQ_b$. The bound by words of length at most $2h$ ensures finite exponential growth. Fekete's lemma gives a limit for $Q_h^{1/h}$.
+
+\subhead{A certificate that the limit is at least $24/5$}
+Restrict each column to span at most nine consecutive heights. Normalize its bottom to zero and keep the partition of its occupied intervals into connected components through the processed columns. Begin with one cell. Try every new column and relative shift $s$ giving a contact. An old interval $[a,b]$ and a new one $[c+s,d+s]$ touch exactly when
+\[
+ c+s\le b,\qquad d+s\ge a-1.
+\]
+Form a bipartite multigraph with old components on one side and new intervals on the other, one edge per touching pair of intervals. Require every old component to be touched and the multigraph to be a forest. Its components give the new partition.
+
+This test preserves the absence of holes. For one touching pair the cross edges join heights $(i,i)$ or $(i,i-1)$. Their height sums run through a consecutive interval of integers, with one edge for each sum. Consecutive edges complete a triangle, and every new triangle arises once this way. Thus edges minus triangles across the join equals the number of touching interval pairs. Starting from disjoint old components and new intervals, Euler characteristic drops by that number. A forest means the component count drops by the same amount.
+
+\subhead{Returning to a single cell}
+Let $A_{ij}$ count shifts from state $i$ to $j$, and $d_j$ the new column size. Put $M_{ij}=A_{ij}(5/24)^{d_j}$. The singleton state is 0. Two independent calculations give
+\[
+ \boxed{(M^{143})_{00}>1}.
+\]
+Concatenating $s$ such returns yields distinct fixed patches. The column data and shifts can be read back and the cuts are at fixed column indices. Hence $\sum_h Q_h(5/24)^h$ dominates $\frac5{24}\sum_{s\ge1}((M^{143})_{00})^s$. Divergence proves the bound.
+
+\pagehead{The left tail is exponentially small}
+\subhead{Details of the population check}
+Both programs find 1,353 reachable states, 802,674 ordered pairs with at least one transition and 2,066,327 transitions counting shifts. The following entries have been scaled by $10^{10}$.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+New columns & Backward lower bound & Exact value rounded down\\
+\midrule
+20&2\,789\,582\,093&2\,789\,616\,992\\
+40&3\,437\,188\,195&3\,437\,796\,159\\
+60&4\,236\,438\,385&4\,236\,583\,949\\
+143&10\,081\,927\,875&10\,082\,516\,676\\
+\bottomrule
+\end{tabular}
+\end{center}
+Start the backward calculation at $10^{10}$ times the singleton indicator. Each step rounds down, giving a lower bound by positivity.
+\[
+ v'_i=\sum_j A_{ij}\left\lfloor v_j 5^{d_j}/24^{d_j}\right\rfloor .
+\] The forward C++ calculation builds transitions directly on cells, checks Euler characteristic and multiplies by $24^9$ per step, keeping exact integer numerators.
+
+\subhead{Counting short good lengths}
+Suppose $r=k+1\le h/10$ is good. For $n\le6r$ the number of possible words is at most a polynomial factor times $5^{0.6h}$. Otherwise the cyclic sums
+\[
+ s_i=b_i+\cdots+b_{i+r-1}\ge0,\qquad \sum_i s_i=6r<n
+\]
+have at least one zero. Rotate to put it first. The first $r$ digits are a positive composition of $2r$ with fewer than $4^r$ choices. There are at most $\binom{n+6r}{6r}$ possibilities for the sums. This determines the rest of the word by $b_{i+r}=b_i+s_{i+1}-s_i$.
+
+For fixed $n,r$, use $\binom{a+b}{b}\le(a+b)^{a+b}/(a^ab^b)$, obtained by taking one term of a binomial expansion. This last bound increases in both arguments. Substituting $a=2h$, $b=0.6h$, the word count is bounded by
+\[
+ 4^r\binom{n+6r}{6r}\le
+ \left(\frac{4\cdot26^{26}}{20^{20}6^6}\right)^{h/10} < 4.8^h .
+\]
+Both bases, including $5^{0.6}$, are strictly below the lower bound for population growth. Summing over the polynomially many $n,r$ preserves this gap. Thus all deficits $k<\lfloor h/10\rfloor$ together have exponentially small relative frequency.
+
+\pagehead{Few patches have very few interior vertices}
+We bound the number with $I\le h/400$. Fix a spanning tree in the center graph. For each of the $I$ omitted edges whose tree path has length two or five, mark one internal vertex on that path. A vertex can receive several marks, but we record just one bit. The tree with its directions determines the occupied centers, so it suffices to overcount such marked trees.
+
+\subhead{Two restrictions at unmarked vertices}
+No two tree edges incident to an unmarked vertex use adjacent rays. Their endpoints would be neighbors and the omitted edge would have forced a mark on that vertex. Also no path has four consecutive turns of $+1$ through unmarked vertices, or four of $-1$. Its five steps would have adjacent endpoints, forcing a mark on the path. We relax every other geometric restriction.
+
+Root the tree and prescribe the incoming direction at a nonroot vertex. An unmarked vertex can have no child, a straight child, a left child, a right child, or both left and right. Left and right mean one sixth-turn from the incoming direction. For an ordered pair $i,j\in\{0,1,2,3\}$ record the maximal initial lengths of consecutive left and right turns on downward paths, stopping at a mark. A marked vertex has state $(0,0)$ and may use any subset of five directions.
+
+\subhead{A generating function with marks}
+Give each vertex weight $z$ and each marked vertex an additional factor $y$. Let $X_{ij}$ count these rooted subtrees, omitting the parent. With $S=\sum X_{ij}$ use the following recursions, with $0\le i,j\le2$ for incremented indices.
+\[
+\begin{aligned}
+ X_{00}&=z\big(1+S+y(1+S)^5\big),\\
+ X_{i+1,0}=X_{0,i+1}&=z\sum_{a=0}^3 X_{ia},\\
+ X_{i+1,j+1}&=z\sum_{a+b\le2}X_{ia}X_{jb}.
+\end{aligned}
+\]
+For the two-child term, the left subtree has state $(i,a)$ and the right has $(b,j)$. Traversing from the left subtree into the right one gives a left turn at their parent. The longest such constant run has length $a+1+b$, since reversal switches the sign. We used symmetry $X_{bj}=X_{jb}$. This proves that the recursion includes every tree we need.
+
+A root without an incoming edge is covered by $z(1+y)(1+S)^6$. This allows extra configurations and avoids any restriction at the root.
+
+\pagehead{A bound on every mode}
+\subhead{A rational certificate for the tree recursion}
+Set $z=50/233$ and $y=1/50\,000$. At these two arguments a componentwise upper bound for $X$ is
+\[
+ U=10^{-6}
+ \begin{pmatrix}
+ 513642&171229&77935&34437\\
+ 171229&117936&51030&22670\\
+ 77935&51030&21712&9662\\
+ 34437&22670&9662&4299
+ \end{pmatrix}.
+\]
+Indeed, inserting $U$ on the right of the recursion gives values strictly below $U$. After both sides are multiplied by $233/50$ the least slack is $3423867/200000000000$. All tests are rational and the inequalities are also checked in Lean. Starting at zero and iterating counts subtrees of successively bounded height. Nonnegative coefficients give a finite limit bounded by $U$.
+
+A tree with at most $h/400$ marks has weight at least $z^h y^{h/400}$. Thus the number of patches in question is at most
+\[
+ C\left(\frac{233}{50}\cdot 50000^{1/400}\right)^h,\qquad
+ C=z(1+y)\left(1+\sum U_{ij}\right)^6 .
+\]
+This base is strictly smaller than $24/5$ because $50000\cdot233^{400}<240^{400}$.
+
+\subhead{From a rare event to the mode}
+For large $h$, a deficit greater than $2h-7-h/400$ forces $I<h/400$ by the four-entry lemma. Together with the left-tail estimate, there are constants $C'>0$ and $0<\rho<1$ such that
+\[
+ \frac{1}{T_h}\!
+ \sum_{\substack{k<\lfloor h/10\rfloor\ \text{or}\\ k>2h-7-h/400}}\!\!
+ F(h,k)\ \le\ C'\rho^h .
+\]
+Here we can choose a population growth rate strictly between the larger tail base and $24/5$, using the limit on page 8. Polynomial factors can be absorbed by increasing $\rho$ slightly.
+
+\boxtext{There are at most $2h$ possible deficits. A mode has frequency at least $1/(2h)$, which eventually exceeds the entire relative mass in the two tails. Every mode therefore lies in the indicated interior interval for all sufficiently large $h$.}
+
+This argument locates every global maximum. It gives no monotonicity between two neighboring entries inside that interval.
+
+\pagehead{A short good length limits the shape}
+To compare the first few entries of a row we need polynomial estimates. For every fixed $1\le r\le5$ we first show that the number of size-$h$ patches with good length $r$ is
+\[
+ O_r(h^{3r}\log h).
+\]
+
+\subhead{Splitting the center walk}
+Extend the lifted headings $S_i$ periodically with drift six. Average $r$ consecutive headings, keeping the lift. Then
+\[
+ A_i=\frac{S_i+\dots+S_{i+r-1}}r,\qquad
+ r(A_{i+1}-A_i)=S_{i+r}-S_i\ge0,\qquad A_{i+n}=A_i+6.
+\]
+Starting at a jump, one circuit splits into at most $6r$ constant stretches, whose distinct means increase in an interval of length six, open at the upper end. On a stretch of more than $r$ positions the headings repeat with period $r$. The cyclic differences of the block, including the wrap, lie between $-1$ and 3. Record its number of full periods and a remainder of length below $r$. Keep shorter stretches of length at most $r$ in full. Apart from the repetition counts, only boundedly many patterns occur for fixed $r$. This follows by fixing the first heading modulo six and using bounded jumps between the bounded descriptions of the stretches.
+
+\subhead{Directions of the long stretches}
+If a mean is $q+m/r$, with $q$ integral and $0\le m<r$, rotate the block by $-q$ sixth-turns. Its displacement $(x,y)$ has $x,y\ge0$ and $x+y>0$. Within this sector the angle increases with $y/(x+y)$. These are the ranges, in order of increasing $m$.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+$r$&Minimum and maximum, equal values printed once\\
+\midrule
+1 & $0$\\
+2 & $0,\ 1/2$\\
+3 & $0,\ 1/3,\ 2/3$\\
+4 & $0,\ [1/4,1/3],\ 1/2,\ [2/3,3/4]$\\
+5 & $0,\ [0,1/4],\ [1/3,1/2],\ [1/2,2/3],\ [3/4,1]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a direct verification enumerate the $r$ cyclic differences in $\{-1,0,1,2,3\}^r$ summing to zero. Take partial sums as headings, subtract the floor of their mean, and sum the corresponding $D_i$. This is \texttt{directions.py}. It proves weak angular ordering after undoing the rotations. A given unoriented line accounts for at most two stretches when $r\le4$ and at most six when $r=5$, including ties across a sector boundary.
+
+\pagehead{An area argument for counting repetitions}
+Replace each whole number of periods by its chord. Each chord vector is a positive integer multiple of one of the finitely many nonzero vectors on the preceding page, after rotation. Delete all bounded leftover pieces and add their total vector once in angular order, omitting it if zero. The list closes and is cyclically ordered by angle. It bounds a convex polygon, possibly a segment traced both ways. Indeed relative to each side the heights of successive vertices first increase weakly and then decrease weakly to zero, so every other vertex is on the inner side of its line.
+
+\subhead{Why the polygon has area $O_r(h)$}
+The original patch has area proportional to $h$. Replacing its outer walk by the center tour changes signed area by $O(h)$. Connect the start of each outer run to the corresponding cell center. Between successive connections the two paths form a closed walk of bounded length, and summing their signed areas cancels the connections. The same argument for each full period and its chord costs $O_r(h)$ in total.
+
+Moving the bounded leftover vectors into one position changes area by $O_r(h)$ again. Swapping two adjacent vectors changes signed area by their determinant, there are only $O_r(1)$ leftover vectors, and total length is $O(h)$. This proves the claimed area estimate even if the center walk retraces edges.
+
+\subhead{The longest chord controls the others}
+Write $L$ for the longest of the periodic chords. Each nonparallel chord of length $M$ has endpoints differing in height above this longest side by at least $c_r M$, for a positive constant from the finite vector set. The polygon contains a triangle of base $L$ and height at least $c_r M$. Thus $LM=O_r(h)$.
+
+If there is no long stretch, or $L\le\sqrt h$, there are $O_r(h^{3r})$ choices for at most $6r$ repetitions. Otherwise split $L$ into dyadic ranges $B<L\le2B$ starting at $B=\sqrt h$. There are $p\le3r$ parallel chords, counting the longest. Each has $O_r(B)$ choices. Every other count has $O_r(h/B)$ choices. Since $B=O_r(h)$, padding to $6r$ factors only changes the constant. The number in a range is bounded by a constant times
+\[
+ B^p(h/B)^{6r-p}= h^{3r}(B/\sqrt h)^{2p-6r}\le h^{3r}.
+\]
+Summing the ranges gives the required $O_r(h^{3r}\log h)$ bound. All counts can include redundant encodings since we only need an upper bound.
+
+\pagehead{Many patches at each fixed deficit}
+We now prove, for every fixed $r\ge2$ and every $\eta>0$, that
+\[
+ F(h,r-1)\ \gg_{r,\eta}\ h^{3r-2-\eta}
+\]
+for all sufficiently large integers $h$. The ability to tune the size exactly matters when comparing neighboring columns of the same row.
+
+\subhead{Start with an almost regular hexagon}
+Set $R=\sqrt{h/3}$ and fix a small positive $\delta$ depending on $r$. In the triangular lattice of centers take consecutive sides $L_iD_i$ for $i=0,\ldots,5$. Choose $L_0,\ldots,L_3$ independently integral in $[(1+\delta)R,(1+\delta+\delta^2)R]$. Close the polygon with
+\[
+ L_4=L_0+L_1-L_3,\qquad L_5=L_2+L_3-L_0.
+\]
+All sides are $(1+\delta+O(\delta^2))R$. Fill the lattice points, including boundary points. With areas measured in fundamental parallelograms, a regular hexagon of side $t$ has area $3t^2$. By the polygon area formula and Pick's theorem the filled size $h_0$ has
+\[
+ \Delta=h_0-h=(6\delta+O(\delta^2))R^2+O(R),\qquad
+ 4\delta R^2\le\Delta\le10\delta R^2
+\]
+for small enough $\delta$ and then large enough $R$.
+
+\subhead{Cut each corner by a staircase}
+With incoming step $u=D_i$ and outgoing step $v=D_{i+1}$, replace the corner $u^p v^q$ by the word
+\[
+ \prod_{j=1}^{r-1}\big(v^j u^{r-j}\big)^{a_j}
+ \quad\text{in increasing order of }j,\qquad
+ p=\sum_j(r-j)a_j,\quad q=\sum_j j a_j .
+\]
+Use independent positive integers $a_{c,j}$ at the six corners $c$, suppressing $c$ when working locally. We will have $p+q<R/10$ at each.
+
+\begin{center}\begin{tikzpicture}[x=.64cm,y=.64cm,line join=round,line cap=round]
+\fill[sand] (-6.0000,0.0000)--(-5.5000,0.8660)--(-4.5000,0.8660)--(-3.5000,0.8660)--(-2.5000,0.8660)--(-2.0000,1.7321)--(-1.5000,2.5981)--(-0.5000,2.5981)--(0.5000,2.5981)--(1.0000,3.4641)--(1.5000,4.3301)--(2.0000,5.1962)--(3.0000,5.1962)--(0,0)--cycle;
+\draw[ochre,dashed,line width=.9pt] (-6,0)--(0,0)--(3.0000,5.1962);
+\fill[wire] (-5.0000,1.7321) circle[radius=1pt];
+\fill[wire] (-4.5000,2.5981) circle[radius=1pt];
+\fill[wire] (-4.0000,3.4641) circle[radius=1pt];
+\fill[wire] (-3.5000,4.3301) circle[radius=1pt];
+\fill[wire] (-3.0000,5.1962) circle[radius=1pt];
+\fill[ochre!65] (-5.0000,0.0000) circle[radius=1pt];
+\fill[wire] (-4.0000,1.7321) circle[radius=1pt];
+\fill[wire] (-3.5000,2.5981) circle[radius=1pt];
+\fill[wire] (-3.0000,3.4641) circle[radius=1pt];
+\fill[wire] (-2.5000,4.3301) circle[radius=1pt];
+\fill[wire] (-2.0000,5.1962) circle[radius=1pt];
+\fill[ochre!65] (-4.0000,0.0000) circle[radius=1pt];
+\fill[wire] (-3.0000,1.7321) circle[radius=1pt];
+\fill[wire] (-2.5000,2.5981) circle[radius=1pt];
+\fill[wire] (-2.0000,3.4641) circle[radius=1pt];
+\fill[wire] (-1.5000,4.3301) circle[radius=1pt];
+\fill[wire] (-1.0000,5.1962) circle[radius=1pt];
+\fill[ochre!65] (-3.0000,0.0000) circle[radius=1pt];
+\fill[wire] (-1.0000,3.4641) circle[radius=1pt];
+\fill[wire] (-0.5000,4.3301) circle[radius=1pt];
+\fill[wire] (0.0000,5.1962) circle[radius=1pt];
+\fill[ochre!65] (-2.0000,0.0000) circle[radius=1pt];
+\fill[ochre!65] (-1.5000,0.8660) circle[radius=1pt];
+\fill[ochre!65] (-1.0000,1.7321) circle[radius=1pt];
+\fill[wire] (0.0000,3.4641) circle[radius=1pt];
+\fill[wire] (0.5000,4.3301) circle[radius=1pt];
+\fill[wire] (1.0000,5.1962) circle[radius=1pt];
+\fill[ochre!65] (-1.0000,0.0000) circle[radius=1pt];
+\fill[ochre!65] (-0.5000,0.8660) circle[radius=1pt];
+\fill[ochre!65] (0.0000,1.7321) circle[radius=1pt];
+\fill[ochre!65] (0.0000,0.0000) circle[radius=1pt];
+\fill[ochre!65] (0.5000,0.8660) circle[radius=1pt];
+\fill[ochre!65] (1.0000,1.7321) circle[radius=1pt];
+\fill[ochre!65] (1.5000,2.5981) circle[radius=1pt];
+\fill[ochre!65] (2.0000,3.4641) circle[radius=1pt];
+\fill[ochre!65] (2.5000,4.3301) circle[radius=1pt];
+\draw[deep,line width=1.25pt] (-6.0000,0.0000)--(-5.5000,0.8660)--(-4.5000,0.8660)--(-3.5000,0.8660)--(-2.5000,0.8660)--(-2.0000,1.7321)--(-1.5000,2.5981)--(-0.5000,2.5981)--(0.5000,2.5981)--(1.0000,3.4641)--(1.5000,4.3301)--(2.0000,5.1962)--(3.0000,5.1962);
+\fill[ink] (-6.0000,0.0000) circle[radius=2.35pt];
+\fill[accent] (-5.5000,0.8660) circle[radius=1.35pt];
+\fill[accent] (-4.5000,0.8660) circle[radius=1.35pt];
+\fill[accent] (-3.5000,0.8660) circle[radius=1.35pt];
+\fill[ink] (-2.5000,0.8660) circle[radius=2.35pt];
+\fill[accent] (-2.0000,1.7321) circle[radius=1.35pt];
+\fill[accent] (-1.5000,2.5981) circle[radius=1.35pt];
+\fill[accent] (-0.5000,2.5981) circle[radius=1.35pt];
+\fill[ink] (0.5000,2.5981) circle[radius=2.35pt];
+\fill[accent] (1.0000,3.4641) circle[radius=1.35pt];
+\fill[accent] (1.5000,4.3301) circle[radius=1.35pt];
+\fill[accent] (2.0000,5.1962) circle[radius=1.35pt];
+\fill[ink] (3.0000,5.1962) circle[radius=2.35pt];
+\draw[->,ink] (-7.7,0)--(-6.25,0);
+\draw[->,ink] (3.1,5.369)--(3.7,6.41);
+\node[anchor=west,text=ink,font=\sffamily\small] at (5.1,4.8) {Period $r=4$};
+\node[anchor=west,text=deep,font=\small] at (5.1,3.55) {$vuuu\ \ v v u u\ \ v v v u$};
+\node[anchor=west,text=ochre,font=\sffamily\small] at (5.1,2.25) {15 centers removed};
+\node[anchor=west,text=ink,font=\sffamily\small] at (5.1,1.05) {12 steps on either route};
+\end{tikzpicture}\end{center}
+
+\pagehead{Controlling both the deficit and the area}
+Fill all lattice points of the cut polygon. Its boundary follows lattice edges. In the corner basis $(-u,v)$, the retained region near the staircase is an upper set in the coordinate order. The possible lattice bonds are the two coordinate steps and their sum, with both signs. The polygon is tiled by elementary triangles, and in this corner any bond or elementary triangle with all vertices retained lies on the retained side. The cuts are disjoint and far apart. On the straight portions the same property follows from convexity. Thus the occupied centers have the given boundary walk and no hole. In particular there is no bond across a discarded corner. Equivalently, every excluded center can continue through the discarded part to the exterior.
+
+\subhead{Exactly the prescribed deficit}
+At one corner label the headings $u,v$ by $i,i+1$. Advancing by $r$ positions can never decrease this lifted label. It moves to the same position in a block with at least as many initial $v$'s, or into the constant outgoing side. The incoming side has the smaller label. The straight portions separating the corners are longer than $r$. Hence $S_{i+r}-S_i\ge0$ at every position, using a consistent lift. But from the first $v$ in a block $vu^{r-1}$ each shift from 1 through $r-1$ decreases the label. Therefore $\cd=r-1$.
+
+The six long straight runs, each longer than $R/2$, identify the corner words because their internal runs have length below $r$. Each staircase starts with $v$ and ends with $u$. Reading the blocks recovers all exponents and restoring the six original corners recovers the lengths. At most 12 choices of initial direction and orientation can give the same free patch.
+
+\subhead{How many cells were removed?}
+The number of lattice boundary steps is unchanged. Thus Pick's theorem gives the loss of filled points as the area removed. Each inversion of $u,v$ compared with $u^p v^q$ contributes one unit, since interchanging adjacent steps exchanges a unit parallelogram. With $T(x)=x(x+1)/2$ the loss at a corner is
+\[
+ L_c=\sum_{j=1}^{r-1}j(r-j)T(a_{c,j})
+       +\sum_{1\le j<t\le r-1}j(r-t)a_{c,j}a_{c,t}.
+\]
+For a fixed $j$, every initial group of $v$'s precedes the $u$'s of its block and of all later blocks of this type. This gives the triangular number. All $v$'s of type $j$ precede all $u$'s of a later type $t$, giving the cross term.
+
+\pagehead{Hitting every sufficiently large size}
+Put $m=r-1$ and reserve $a_i=a_{i,1}$ at corners $1\le i\le4$ for tuning. Choose the remaining $6r-10$ exponents in $[1,B]$ for $B=\lfloor R^{1-\epsilon}\rfloor$, $0<\epsilon<1$. Use multiples of $m$ except at corner 5, where for $m>1$ we take $a_{5,1}\equiv1$ and $a_{5,m}\equiv\Delta$ modulo $m$.
+
+Let $F_0$ be the sum of the losses with the four reserved variables set to zero. Then $F_0=O_r(B^2)$ and $F_0\equiv\Delta\pmod m$. In the two exceptional positions the diagonal coefficients are $m$, and their mutual cross coefficient is one. This proves the congruence even for even $m$, without dividing a triangular number modulo $m$.
+
+For $i=1,\ldots,4$ the integers $t_i=m^{-1}\sum_{j=2}^{r-1}(r-j)a_{i,j}$ are $O_r(B)$. The required total loss is equivalent to
+\[
+ \sum_{i=1}^4 T(a_i+t_i)=
+ \frac{\Delta-F_0}{m}+\sum_{i=1}^4 T(t_i)=N,\qquad
+ N=\frac{\Delta}{m}+O_r(B^2)\asymp_{r,\delta}R^2 .
+\]
+\subhead{Four triangular numbers}
+There are $\sigma(2N+1)\ge2N+1$ ordered nonnegative representations of $N$ by four triangular numbers, where $\sigma$ sums the positive divisors. Indeed $8N+4$ as four squares requires all odd or all even entries by reduction modulo eight. Jacobi's four-square formula gives $8(1+2)\sigma(2N+1)$ representations. Subtract the $8\sigma(2N+1)$ all-even ones and divide by 16 for signs.
+
+Discard representations with a coordinate at most the corresponding $t_i$. For any such index there are $O_r(B)$ choices and $O_r(R)$ for one further coordinate. Two triangular numbers of given total $K\ge0$ give two squares of sum $8K+2$. By the two-square formula and the divisor bound this gives $O_{r,\epsilon}(R^{\epsilon/2})$ choices uniformly in $K=O_r(R^2)$. The discard count is $O_{r,\epsilon}(R^{2-\epsilon/2})=o(R^2)$.
+
+Thus $\gg_{r,\delta}R^2$ choices remain, all with $a_i>0$. Each $a_i\le\sqrt{2N}=O_r(\sqrt\delta\,R)$ for large $R$. Since $B=o(R)$, choosing $\delta$ sufficiently small first enforces $p+q<R/10$ as promised.
+
+\pagehead{The first five increases}
+\subhead{Counting the parameters}
+The four independent side lengths give $\gg_\delta R^4$ choices. Each unrestricted exponent still has $\gg_r B$ choices after its residue is fixed. Combining with the four triangular numbers, and allowing for the bounded multiplicity under symmetry, gives
+\[
+ F(h,r-1)\ \gg_{r,\delta,\epsilon}\ R^4 B^{6r-10}R^2
+ \ \gg_{r,\delta,\epsilon}\ h^{3r-2-(3r-5)\epsilon}.
+\]
+Taking $\epsilon$ sufficiently small proves the claimed lower estimate.
+
+\boxtext{For $1\le r\le5$, the upper bound for $F(h,r-1)$ is $O_r(h^{3r}\log h)$. The lower bound just proved with parameter $r+1$ gives $F(h,r)\gg_r h^{3r+1/2}$ by taking $\eta=1/2$. Hence $F(h,r-1)<F(h,r)$ for all sufficiently large $h$, simultaneously for all five comparisons.}
+
+\subhead{Where the angle argument stops}
+The construction works at every fixed deficit. The angle ordering on page 12 is more restrictive. For example, with period six consider the two cyclic lists of headings
+\[
+ (-2,1,1,1,0,-1),\qquad (-1,1,1,1,0,-1).
+\]
+Their means are 0 and $1/6$, and all cyclic successive differences are in $[-1,3]$. Yet the first displacement is $(2,1)$ and the second is $(3,1)$, in decreasing angular order. The local turn conditions by themselves no longer justify sorting the long chords. This example concerns the intermediate counting argument only. It makes no claim of a dip in the deficit distribution.
+
+\subhead{Sources and verification}
+The question and small-size comparisons are from N.~Ba\v{s}i\'c, S.~Berkemer, J.~Fallmann, P.~W.~Fowler, T.~Gatter, T.~Pisanski, N.~Retzlaff, P.~F.~Stadler and S.~S.~Zemlji\v{c}, \href{\articleurl}{\emph{Convexity Deficit of Benzenoids}} (2020). Proposition 4.2, Table 3 and Conjecture 4.3 refer to the \href{\arxivurl}{arXiv version}. The straight family on page 4 extends its 14-cell example. We use the classical Pick, Fekete, Jacobi and sum-of-two-squares formulas and the bound $\tau(n)=O_\alpha(n^\alpha)$ for each $\alpha>0$.
+
+The \href{\home}{release} separates kernel-checked finite statements, exact computer enumerations and mathematical arguments. The full argument is a proposal for independent review.
+\end{document}

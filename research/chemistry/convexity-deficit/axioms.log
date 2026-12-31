@@ -1,0 +1,6 @@
+'ConvexityDeficit.fourEntries' depends on axioms: [propext]
+'ConvexityDeficit.positiveRoot' depends on axioms: [propext]
+'ConvexityDeficit.single' depends on axioms: [propext]
+'ConvexityDeficit.double' depends on axioms: [propext]
+'ConvexityDeficit.lowTail' does not depend on any axioms
+'ConvexityDeficit.highTail' does not depend on any axioms
