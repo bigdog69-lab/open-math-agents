@@ -254,6 +254,47 @@ PASS 29 70 only degree 0 tested 1 positive 871
 PASS 29 71 only degree 0 tested 1 positive 871
 PASS 29 72 onward degree 52 tested 111 positive 46388
 COVERED k=29 a>=31 margin 1/1000
+PASS 30 32 only degree 0 tested 1 positive 931
+PASS 30 33 only degree 0 tested 1 positive 931
+PASS 30 34 only degree 0 tested 1 positive 931
+PASS 30 35 only degree 0 tested 1 positive 931
+PASS 30 36 only degree 0 tested 1 positive 931
+PASS 30 37 only degree 0 tested 1 positive 931
+PASS 30 38 only degree 0 tested 1 positive 931
+PASS 30 39 only degree 0 tested 1 positive 931
+PASS 30 40 only degree 0 tested 1 positive 931
+PASS 30 41 only degree 0 tested 1 positive 931
+PASS 30 42 only degree 0 tested 1 positive 931
+PASS 30 43 only degree 0 tested 1 positive 931
+PASS 30 44 only degree 0 tested 1 positive 931
+PASS 30 45 only degree 0 tested 1 positive 931
+PASS 30 46 only degree 0 tested 1 positive 931
+PASS 30 47 only degree 0 tested 1 positive 931
+PASS 30 48 only degree 0 tested 1 positive 931
+PASS 30 49 only degree 0 tested 1 positive 931
+PASS 30 50 only degree 0 tested 1 positive 931
+PASS 30 51 only degree 0 tested 1 positive 931
+PASS 30 52 only degree 0 tested 1 positive 931
+PASS 30 53 only degree 0 tested 1 positive 931
+PASS 30 54 only degree 0 tested 1 positive 931
+PASS 30 55 only degree 0 tested 1 positive 931
+PASS 30 56 only degree 0 tested 1 positive 931
+PASS 30 57 only degree 0 tested 1 positive 931
+PASS 30 58 only degree 0 tested 1 positive 931
+PASS 30 59 only degree 0 tested 1 positive 931
+PASS 30 60 only degree 0 tested 1 positive 931
+PASS 30 61 only degree 0 tested 1 positive 931
+PASS 30 62 only degree 0 tested 1 positive 931
+PASS 30 63 only degree 0 tested 1 positive 931
+PASS 30 64 only degree 0 tested 1 positive 931
+PASS 30 65 only degree 0 tested 1 positive 931
+PASS 30 66 only degree 0 tested 1 positive 931
+PASS 30 67 only degree 0 tested 1 positive 931
+PASS 30 68 only degree 0 tested 1 positive 931
+PASS 30 69 only degree 0 tested 1 positive 931
+PASS 30 70 only degree 0 tested 1 positive 931
+PASS 30 71 onward degree 54 tested 115 positive 51445
+COVERED k=30 a>=32 margin 1/1000
 f694e59307c2d00d05ec18114f2a3dc40b36c60639a0ed7f8f93dc6738123716 from-13-16.json
 c6af9f3d4ea7f8dd380156554005d411e2f026f4a69a20cbd25175e2595a4862 from-14-17.json
 62cdda898807dc82e3703cab1d1b3b7466e4cf5f1440e416cf25b0e0eb91ab20 from-15-18.json
@@ -271,6 +312,7 @@ f72b49d92212f0b256b93ec7322cc96dad848867143334496b0d31b6c319998b from-20-25.json
 245dcff562ed5a9922e16e6356cef926fdd52844a8d10fd089a51e0bdc1296ae from-27-74.json
 e2fe9582c9483846c23141d8ef31b857cfaf1d6345c88bc3589284a8f0caf3b4 from-28-73.json
 8a5d68b2d6543af15bd7192b59f4b268ffc33885c3139ca80f698a9772f9401d from-29-72.json
+3e84ed28c6fc67b377b84f7a827764e7aa27895022ed8c143fec34fdac7f9573 from-30-71.json
 98a29345ffbecc375dc2ecca5a06189ba07104bbd325b1297d2708d2ac20b790 point-14-16.json
 b54e6c18fd62bfd168e0ec4915150513512d6765983e15b181d0d8f43142e6d8 point-15-17.json
 3f4860937cff56d2bc4816353f8e526968b006808ba3af79dabf07576fe7e86a point-16-18.json
@@ -490,6 +532,45 @@ c86de2b0d9b084851fdaf3f3eaa58546a4daa00a064bcf40b2a07ce410f450cd point-29-65.jso
 5cb2b9f7dc590fb9654c8e4c1ae05d88f1057a0d803d3b9f5bad4090c795f498 point-29-69.json
 38352849f4d892910c7985a02cf255aa9ac089632744c02a93dd41b792d62e18 point-29-70.json
 745a22462aabb6da30bcf19de1785888773de0c331a655e4031f895c2e004340 point-29-71.json
+af246dfdb1cdf5b7a46ae1134935ea71242670ef8debc27cb0fd0d7fb8ba989e point-30-32.json
+b007010aa3eb0463ac8f15ea45451215f62414123193016b70f5efe5947cc31e point-30-33.json
+3622a5f91b4a6cf62e1e364c23d7a7fb11b613090822fb6b941dc6d48030025c point-30-34.json
+c83881b4a6634544f2866aa2be96da52f06374a7f6feaa5b76ae462a88f42d1f point-30-35.json
+c33a9c49ef7af47e18ac1bba2661504b1ac71c8dc2ae00b5e17a1985c8405f7a point-30-36.json
+09b68108b4807e5a5bc6f71be81375741d287c749d6935976896bcdb6ab95c75 point-30-37.json
+f9d4aeb8c58df1380b93795c707e85e862f400c7f2d5f6ecbad05657b51bbee1 point-30-38.json
+5821726724558f609a0d94d5c65fc9982fc0bc581dae959b81980b299e2355a7 point-30-39.json
+da3cf0ac744b35ba5dc5538744a72385dfeab0a0eda0fe484037d653f32ba71a point-30-40.json
+5d9cd14de76a006a696641e8222540fcb76d89929cf7027f7519ba0a40dd1f19 point-30-41.json
+3bda4da2dddb7b7e6ee6558d7d72d4a4e20791edfde5cd4a14896b7eeaea34fc point-30-42.json
+1f52e4d443945ed6dee2c2759868384c390c1f1ee5f8859f6cd337e593cee794 point-30-43.json
+b713b222fbced58fa04b84f01e99f3c6ed32579f15cbc9af7678ef4a6147b612 point-30-44.json
+47b2e004e8a07923e8c43cd85df1b0d68389bb4224098c2ff444b7c71a3b1549 point-30-45.json
+c2f368fdbc37c71a968cf81c56608a5e2f2ae1578e6ea03fdb8b92e97b4266ff point-30-46.json
+931934bcc58b3b86e1182655cbf9894874f96275a8fc5a1e9240df9b766c86d2 point-30-47.json
+11adf746560a87cdd970f9a9a4c00b7352530e514ba9ce27f1142fb8c86a891a point-30-48.json
+f0299001f4884274651942046b5daa45673262450a8a29d4b97689df5404849a point-30-49.json
+3bdde3fac074872d1b1c7e512b31f3a0bba535533797ed2dbc82619444d5a9a6 point-30-50.json
+27b272f7518b2f67aa848adf2299635d70b085ff10d697a38a190d0382f26df0 point-30-51.json
+5f35944d3b65054eed4f12e234119e69652e65dee3fd3249e4ec0aded029fb8a point-30-52.json
+3304671905860e05dba627877849b9c03125a8fcae2843aaac10d37374ac7134 point-30-53.json
+8a3fbb90428aa82ec733cd55281ad59a21b20ad003b14766c8d26fa0a68c54c3 point-30-54.json
+f97cd417b6ab092fd89dc58627fb8d3cd5298bb1b90631fbb0a693f7c822fa50 point-30-55.json
+df24ac5c0a0ceeeac0e8295bbbe95d4e76f152cf0c9947166b9db35c4f518e63 point-30-56.json
+df5c98d120ab4db7009f89e519d360d2966e7aa302d64f1d186a348d5c1ec5f4 point-30-57.json
+0889e7f4b52fc1d814fef61336e4513d25fc8095501ca66d0a75c3431d7d2be3 point-30-58.json
+21953df76372c7d8b722258006d4bbdaf6a5ebfc60a4c3c026a670cd51589689 point-30-59.json
+b9e64f82fb4245b46220028703de1ae7b9dfeb023dc21cb182cf6497311aaf0f point-30-60.json
+e278b0d02745c04063fa3c516439797fa5582b3caa676edfb0e59036e11bb2f9 point-30-61.json
+73b8cc4863300ecab863d2fe6f6451d1fba0a2890c95264974ce2ade6454fbfa point-30-62.json
+9ced62cc8bd47b26b19809e9ffcb8638fe265470f47ee636350be73d51eb41d8 point-30-63.json
+90ba3351c00744bb03528213e2eb4bcb01484acdc4eee68bd23cb6378eea0caf point-30-64.json
+ab6c89ad8a21ab0b93c186beac57420004c398d748d7c9c5c82131548d80d0b5 point-30-65.json
+ea66590a17fb3ef967d2bfb79fbabdacda2a46fe82a94b851723721d2916e5a8 point-30-66.json
+e511260e0d34f9121eb1914ade3b7865747652e5d15ee20566fad580a0c672ed point-30-67.json
+7cce41b6336fc8a63fb13e2fac0a72bca6c3a5e0db55ebfec2a3b92a830e595e point-30-68.json
+276db8dcf9e8e721bce6b59e81aef7be3b98b51a31fb698a4d89159721ea151d point-30-69.json
+c2cd54aa62f5ff5231003f462516bab41363d81bafdef5dcd072220dc5298ed2 point-30-70.json
 All exact checks passed.
 
 python3 polynomial.py
@@ -511,6 +592,7 @@ PASS from-26-60.json positive coefficients 33176
 PASS from-27-74.json positive coefficients 37240
 PASS from-28-73.json positive coefficients 41622
 PASS from-29-72.json positive coefficients 46335
+PASS from-30-71.json positive coefficients 51390
 PASS point-14-16.json positive coefficients 210
 PASS point-15-17.json positive coefficients 240
 PASS point-16-18.json positive coefficients 272
@@ -730,6 +812,45 @@ PASS point-29-68.json positive coefficients 870
 PASS point-29-69.json positive coefficients 870
 PASS point-29-70.json positive coefficients 870
 PASS point-29-71.json positive coefficients 870
+PASS point-30-32.json positive coefficients 930
+PASS point-30-33.json positive coefficients 930
+PASS point-30-34.json positive coefficients 930
+PASS point-30-35.json positive coefficients 930
+PASS point-30-36.json positive coefficients 930
+PASS point-30-37.json positive coefficients 930
+PASS point-30-38.json positive coefficients 930
+PASS point-30-39.json positive coefficients 930
+PASS point-30-40.json positive coefficients 930
+PASS point-30-41.json positive coefficients 930
+PASS point-30-42.json positive coefficients 930
+PASS point-30-43.json positive coefficients 930
+PASS point-30-44.json positive coefficients 930
+PASS point-30-45.json positive coefficients 930
+PASS point-30-46.json positive coefficients 930
+PASS point-30-47.json positive coefficients 930
+PASS point-30-48.json positive coefficients 930
+PASS point-30-49.json positive coefficients 930
+PASS point-30-50.json positive coefficients 930
+PASS point-30-51.json positive coefficients 930
+PASS point-30-52.json positive coefficients 930
+PASS point-30-53.json positive coefficients 930
+PASS point-30-54.json positive coefficients 930
+PASS point-30-55.json positive coefficients 930
+PASS point-30-56.json positive coefficients 930
+PASS point-30-57.json positive coefficients 930
+PASS point-30-58.json positive coefficients 930
+PASS point-30-59.json positive coefficients 930
+PASS point-30-60.json positive coefficients 930
+PASS point-30-61.json positive coefficients 930
+PASS point-30-62.json positive coefficients 930
+PASS point-30-63.json positive coefficients 930
+PASS point-30-64.json positive coefficients 930
+PASS point-30-65.json positive coefficients 930
+PASS point-30-66.json positive coefficients 930
+PASS point-30-67.json positive coefficients 930
+PASS point-30-68.json positive coefficients 930
+PASS point-30-69.json positive coefficients 930
+PASS point-30-70.json positive coefficients 930
 All polynomial checks passed.
 
 python3 -I compare.py
@@ -967,4 +1088,44 @@ MATCH point-29-69.json arrays 436 samples 1
 MATCH point-29-70.json arrays 436 samples 1
 MATCH point-29-71.json arrays 436 samples 1
 MATCH from-29-72.json arrays 436 samples 82
+MATCH point-30-32.json arrays 466 samples 1
+MATCH point-30-33.json arrays 466 samples 1
+MATCH point-30-34.json arrays 466 samples 1
+MATCH point-30-35.json arrays 466 samples 1
+MATCH point-30-36.json arrays 466 samples 1
+MATCH point-30-37.json arrays 466 samples 1
+MATCH point-30-38.json arrays 466 samples 1
+MATCH point-30-39.json arrays 466 samples 1
+MATCH point-30-40.json arrays 466 samples 1
+MATCH point-30-41.json arrays 466 samples 1
+MATCH point-30-42.json arrays 466 samples 1
+MATCH point-30-43.json arrays 466 samples 1
+MATCH point-30-44.json arrays 466 samples 1
+MATCH point-30-45.json arrays 466 samples 1
+MATCH point-30-46.json arrays 466 samples 1
+MATCH point-30-47.json arrays 466 samples 1
+MATCH point-30-48.json arrays 466 samples 1
+MATCH point-30-49.json arrays 466 samples 1
+MATCH point-30-50.json arrays 466 samples 1
+MATCH point-30-51.json arrays 466 samples 1
+MATCH point-30-52.json arrays 466 samples 1
+MATCH point-30-53.json arrays 466 samples 1
+MATCH point-30-54.json arrays 466 samples 1
+MATCH point-30-55.json arrays 466 samples 1
+MATCH point-30-56.json arrays 466 samples 1
+MATCH point-30-57.json arrays 466 samples 1
+MATCH point-30-58.json arrays 466 samples 1
+MATCH point-30-59.json arrays 466 samples 1
+MATCH point-30-60.json arrays 466 samples 1
+MATCH point-30-61.json arrays 466 samples 1
+MATCH point-30-62.json arrays 466 samples 1
+MATCH point-30-63.json arrays 466 samples 1
+MATCH point-30-64.json arrays 466 samples 1
+MATCH point-30-65.json arrays 466 samples 1
+MATCH point-30-66.json arrays 466 samples 1
+MATCH point-30-67.json arrays 466 samples 1
+MATCH point-30-68.json arrays 466 samples 1
+MATCH point-30-69.json arrays 466 samples 1
+MATCH point-30-70.json arrays 466 samples 1
+MATCH from-30-71.json arrays 466 samples 85
 All Lean payloads agree.
