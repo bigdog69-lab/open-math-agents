@@ -1,0 +1,9 @@
+PASS 21 22 square 484
+PASS 22 23 square 529
+PASS 23 24 square 576
+PASS 24 25 square 625
+PASS 25 26 square 676
+PASS 26 27 square 729
+PASS 27 28 square 784
+PASS 28 29 square 841
+PASS 29 30 square 900

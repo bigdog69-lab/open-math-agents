@@ -1,8 +1,8 @@
-# Lean proof for smaller sides 15 through 28
+# Lean proof for smaller sides 15 through 29
 
 [Offset.lean](Offset.lean) proves `FermionOffset.all_certificates` and `FermionOffset.nonadjacent` for $k=15,16$ and **every** $a\ge k+2$. It imports only the [merged parent](https://github.com/lefttosolve2/open-math-agents/blob/3f5e588ca45b148bd19c83c9d835fdd261021993/reductions/fermionic-k-body-purity-slater-maximal.R1.lean). The proof is independent of any pending files.
 
-[Complete.lean](Complete.lean) uses the balanced and adjacent results from the [earlier package](../../lean) to prove `FermionOffset.all_complements` for $k=15,16$ and **every** $a\ge k$. For the other sizes, the theorem names are `FermionOffset.all17` through `FermionOffset.all28`.
+[Complete.lean](Complete.lean) uses the balanced and adjacent results from the [earlier package](../../lean) to prove `FermionOffset.all_complements` for $k=15,16$ and **every** $a\ge k$. For the other sizes, the theorem names are `FermionOffset.all17` through `FermionOffset.all29`.
 
 | Smaller side | Checked module |
 |--:|:--|
@@ -18,6 +18,7 @@
 | 26 | [Verified26.lean](Verified26.lean) |
 | 27 | [Points27.lean](Points27.lean) and [Verified27.lean](Verified27.lean) |
 | 28 | [Points28.lean](Points28.lean) and [Verified28.lean](Verified28.lean) |
+| 29 | [Points29.lean](Points29.lean) and [Verified29.lean](Verified29.lean) |
 
 
 The conclusions hold for arbitrary finite orbital dimension $d\ge k+a$. The formal proof establishes the original purity inequality. The quantitative strengthening is proved in the [paper](../README.md).
@@ -26,11 +27,11 @@ The conclusions hold for arbitrary finite orbital dimension $d\ge k+a$. The form
 
 Each polynomial is unpacked from a natural number with a signed offset in each field. We prove the inequalities directly about the unpacked lists. Therefore even a mistake in encoding would still have to pass all the tests inside the kernel. A [separate Python comparison](../compare.py) checks these lists against the data in the paper up to a common positive scale.
 
-The point certificates use the constant term. For a polynomial covering a half-line we multiply by $k!$ to clear binomial denominators and use Kronecker substitution. We evaluate at $B=2^{512}$ through $k=23$, $B=2^{704}$ for $k=24,25,26$, and $B=2^{832}$ for $k=27,28$, while carrying an upper bound on the sum of absolute coefficients. If this bound is less than $B/2$, then the least digit is below $B/2$ exactly when the constant coefficient is nonnegative. We can divide by $B$ and repeat. The digit test ends with an exact zero check. The lemma `packed_sound` proves the implication from these integer comparisons to the coefficient test. The lemma `tail` then proves the inequality for arbitrary integer offsets.
+The point certificates use the constant term. For a polynomial covering a half-line we multiply by $k!$ to clear binomial denominators and use Kronecker substitution. We evaluate at $B=2^{512}$ through $k=23$, $B=2^{704}$ for $k=24,25,26$, and $B=2^{832}$ for $k=27,28,29$, while carrying an upper bound on the sum of absolute coefficients. If this bound is less than $B/2$, then the least digit is below $B/2$ exactly when the constant coefficient is nonnegative. We can divide by $B$ and repeat. The digit test ends with an exact zero check. The lemma `packed_sound` proves the implication from these integer comparisons to the coefficient test. The lemma `tail` then proves the inequality for arbitrary integer offsets.
 
-For $k=24,25,26$, [Quick.lean](Quick.lean) handles the finite point evaluations and [Wide.lean](Wide.lean) the larger polynomial radix. For $k=27,28$, [Series.lean](Series.lean) uses a three-term recurrence and [Spacious.lean](Spacious.lean) increases the radix. At $k=27$ Lean checks 45 individual cases from 29 to 73 and one polynomial covering all larger complements. At $k=28$ it checks the 43 individual cases from 30 to 72 and one polynomial starting at 73.
+For $k=24,25,26$, [Quick.lean](Quick.lean) handles the finite point evaluations and [Wide.lean](Wide.lean) the larger polynomial radix. For $k=27,28,29$, [Series.lean](Series.lean) uses a three-term recurrence and [Spacious.lean](Spacious.lean) increases the radix. At $k=27$ Lean checks 45 individual cases from 29 to 73 and one polynomial covering all larger complements. At $k=28$ it checks the 43 individual cases from 30 to 72 and one polynomial starting at 73. For $k=29$ it checks 41 individual cases from 31 to 71 and one polynomial starting at 72.
 
-The longest single module in our local replay, [Verified26.lean](Verified26.lean), took about 3 hours 26 minutes. For $k=27$ the two modules carrying numerical data took about 66 and 32 minutes. For $k=28$ the corresponding times were 78 and 34 minutes. These are serial Lean processes on a shared machine. Runtime and peak memory vary with Mathlib cache availability.
+The longest single module in our local replay, [Verified26.lean](Verified26.lean), took about 3 hours 26 minutes. For $k=27$ the two modules carrying numerical data took about 66 and 32 minutes. For $k=28$ the corresponding times were 78 and 34 minutes. The two $k=29$ modules took about 72 and 61 minutes. These are serial Lean processes on a shared machine. Runtime and peak memory vary with Mathlib cache availability.
 
 ## Reproduction
 
@@ -56,7 +57,7 @@ For the remaining physical bounds, build the earlier modules and the additions i
 ) || exit 1
 for m in Complete Larger17 Larger18 Larger19 Larger20 Larger21 \
          Larger22 Larger23 Quick Wide Verified24 Verified25 Verified26 \
-         Series Spacious Points27 Verified27 Points28 Verified28
+         Series Spacious Points27 Verified27 Points28 Verified28 Points29 Verified29
 do
   lean -j1 -DElab.async=false -DautoImplicit=false -o "$m.olean" "$m.lean" || exit 1
 done
@@ -93,5 +94,6 @@ lean -j1 -DElab.async=false -DautoImplicit=false -o MatchH4.olean MatchH4.lean
 'FermionOffset.all26' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FermionOffset.all27' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FermionOffset.all28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermionOffset.all29' depends on axioms: [propext, Classical.choice, Quot.sound]
 'proposed_H4' depends on axioms: [propext, Classical.choice, Quot.sound]
 ~~~
