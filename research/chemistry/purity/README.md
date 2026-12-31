@@ -1,5 +1,7 @@
 # Purity of fermionic reduced states
 
+**[Cubic threshold for unequal cuts](cubic/Cubic.pdf)** · For $k\ge 2$ and $a\ge 128k^3$ the purity bound holds in arbitrary dimension. This lowers the polynomial threshold in Aquila, Theorem 1.3, by a factor of $32k^2$. [Proof for review and integer checker](cubic/README.md)
+
 **[Quartic threshold for unequal cuts](quartic/Quartic.pdf)** · For $k\ge 2$ and $a\ge 1024k^4$ the purity bound holds in arbitrary dimension. This lowers the polynomial threshold in Aquila, Theorem 1.3, by a factor of $4k$. [Proof for review and Python checks](quartic/README.md)
 
 **[Middle cuts for 112–145 particles](middle145/README.md)** · Lean verifies all 34 particle counts in every allowed dimension. The proof uses a recurrence for 71,685 inequalities and the fourth-moment transfer. [PDF](middle145/Middle145.pdf)
