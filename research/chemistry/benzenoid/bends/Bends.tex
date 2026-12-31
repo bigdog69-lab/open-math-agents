@@ -1,0 +1,757 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,microtype,tikz,fancyhdr}
+\usepackage[hmargin=.95in,top=.94in,bottom=.93in,headheight=16pt]{geometry}
+\definecolor{ink}{HTML}{132E43}
+\definecolor{deep}{HTML}{005952}
+\definecolor{accent}{HTML}{00776C}
+\definecolor{ice}{HTML}{DDF3EF}
+\definecolor{sand}{HTML}{FFF2DC}
+\definecolor{ochre}{HTML}{AD6311}
+\definecolor{wire}{HTML}{6C899D}
+\definecolor{link}{HTML}{085B98}
+\usepackage[hypertexnames=false,colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={Zero magnetic flux in benzenoids with repeated bends},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{ink}Zero flux in benzenoids}
+\rhead{\small\sffamily\color{deep}Paths with repeated bends}
+\lfoot{\small\color{ink}Mathematical chemistry \ \textbar\ December 2026}
+\rfoot{\small\color{ink}\thepage}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\resettext}{\fontsize{11.5pt}{14.2pt}\selectfont\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}}
+\newcommand{\smalltext}{\fontsize{10.9pt}{13pt}\selectfont\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\pagehead}[1]{\clearpage\resettext{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\subhead}[1]{\par\medskip{\large\sffamily\bfseries\color{deep}#1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\zm}{\mathbf 0}
+\newcommand{\ph}{\varphi}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\URL}{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/benzenoid/bends}
+\newcommand{\step}[2]{\textbf{\color{deep}#1}\enspace #2}
+\newcommand{\Prev}{https://github.com/bigdog69-lab/open-math-agents/tree/81ca97926153a2000e7795add1d4c23224f05abe/research/chemistry/benzenoid/components}
+\newcommand{\Qsite}{https://lefttosolve.com/chemistry/p/benzenoid-zero-flux-minimises-huckel-energy}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\bb}[1]{\mathbf b_{#1}}
+\newcommand{\sm}{\mathsf S}
+\newcommand{\K}{\mathcal K}
+\newcommand{\T}{\mathsf T}
+\newcommand{\ee}[1]{\mathbf e_{#1}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ReH}{\operatorname{Re}_{\rm H}}
+\newcommand{\LHS}{\mathrm{L}}
+\newcommand{\RHS}{\mathrm{R}}
+\newcommand{\barv}[1]{\overline{#1}}
+\newcommand{\Strip}{https://github.com/bigdog69-lab/open-math-agents/tree/131400a1040362e02463cf98ff66e78de91ecc2b/research/chemistry/benzenoid/strips}
+\newcommand{\Cone}{\operatorname{cone}}
+\newcommand{\Cu}{\mathcal C}
+\newcommand{\Bu}{\mathcal B}
+\newcommand{\Lu}{\mathcal L}
+\newcommand{\mz}{\mathcal M}
+\newcommand{\Nm}{\mathcal N}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ddet}{\operatorname{det}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Vol}{\mathcal V}
+\begin{document}
+\thispagestyle{first}\resettext
+{\small\sffamily\bfseries\color{deep}MATHEMATICAL CHEMISTRY \hfill COMPUTER-ASSISTED PROOF}\par
+
+\vspace{8pt}
+{\fontsize{23.5}{27}\selectfont\sffamily\bfseries\color{ink} Zero magnetic flux in benzenoids\par}\vspace{2pt}
+{\fontsize{18}{21}\selectfont\sffamily\color{deep} Paths with repeated bends\par}
+\vspace{6pt}
+{\sffamily\small @bigdog69-lab with OpenAI Codex (GPT-6) \hfill December 2026}
+\medskip
+
+Consider a finite patch of hexagons in the honeycomb tiling. Require both the patch and the complementary cells to be connected by cell edges. A vertex is \emph{full} if all three incident cells are present. Join full vertices by the bonds between them.
+
+Along a path of full vertices record the left and right turns at its internal vertices. Call a run of two equal turns a \emph{bend} and a run of one turn a \emph{single}.
+
+\boxtext{\textbf{Theorem.} Suppose that each connected component of full vertices has at most nine vertices, or is a path satisfying the following conditions. Every run is a single or a bend. Between consecutive bends there are at least two singles. If there are bends, at least four singles precede the first and at least four follow the last.\par\smallskip
+For arbitrary phases $\theta_{vw}=-\theta_{wv}$ let $A_\theta$ have entries $e^{\ii\theta_{vw}}$ on bonds and zero elsewhere. Then
+\[
+                       \tr|A_\theta|\le\tr|A_0|.
+\]
+The H\"uckel energy in the convention of the project is minimized at zero flux.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.940,line join=round,line cap=round]
+\fill[white](0.0000,-0.0000)--(0.5000,0.8660)--(0.0000,1.7321)--(-1.0000,1.7321)--(-1.5000,0.8660)--(-1.0000,-0.0000)--cycle;
+\fill[white](15.0000,-0.0000)--(15.5000,0.8660)--(15.0000,1.7321)--(14.0000,1.7321)--(13.5000,0.8660)--(14.0000,-0.0000)--cycle;
+\fill[ice](1.5000,-0.8660)--(2.0000,-0.0000)--(1.5000,0.8660)--(0.5000,0.8660)--(0.0000,-0.0000)--(0.5000,-0.8660)--cycle;
+\fill[sand](7.5000,-0.8660)--(8.0000,-0.0000)--(7.5000,0.8660)--(6.5000,0.8660)--(6.0000,-0.0000)--(6.5000,-0.8660)--cycle;
+\fill[ice](13.5000,-0.8660)--(14.0000,-0.0000)--(13.5000,0.8660)--(12.5000,0.8660)--(12.0000,-0.0000)--(12.5000,-0.8660)--cycle;
+\fill[sand](0.0000,-1.7321)--(0.5000,-0.8660)--(0.0000,-0.0000)--(-1.0000,-0.0000)--(-1.5000,-0.8660)--(-1.0000,-1.7321)--cycle;
+\fill[ice](3.0000,-1.7321)--(3.5000,-0.8660)--(3.0000,-0.0000)--(2.0000,-0.0000)--(1.5000,-0.8660)--(2.0000,-1.7321)--cycle;
+\fill[ice](6.0000,-1.7321)--(6.5000,-0.8660)--(6.0000,-0.0000)--(5.0000,-0.0000)--(4.5000,-0.8660)--(5.0000,-1.7321)--cycle;
+\fill[ice](9.0000,-1.7321)--(9.5000,-0.8660)--(9.0000,-0.0000)--(8.0000,-0.0000)--(7.5000,-0.8660)--(8.0000,-1.7321)--cycle;
+\fill[ice](12.0000,-1.7321)--(12.5000,-0.8660)--(12.0000,-0.0000)--(11.0000,-0.0000)--(10.5000,-0.8660)--(11.0000,-1.7321)--cycle;
+\fill[sand](15.0000,-1.7321)--(15.5000,-0.8660)--(15.0000,-0.0000)--(14.0000,-0.0000)--(13.5000,-0.8660)--(14.0000,-1.7321)--cycle;
+\fill[ice](1.5000,-2.5981)--(2.0000,-1.7321)--(1.5000,-0.8660)--(0.5000,-0.8660)--(0.0000,-1.7321)--(0.5000,-2.5981)--cycle;
+\fill[ink!14](4.5000,-2.5981)--(5.0000,-1.7321)--(4.5000,-0.8660)--(3.5000,-0.8660)--(3.0000,-1.7321)--(3.5000,-2.5981)--cycle;
+\fill[ink!14](7.5000,-2.5981)--(8.0000,-1.7321)--(7.5000,-0.8660)--(6.5000,-0.8660)--(6.0000,-1.7321)--(6.5000,-2.5981)--cycle;
+\fill[ink!14](10.5000,-2.5981)--(11.0000,-1.7321)--(10.5000,-0.8660)--(9.5000,-0.8660)--(9.0000,-1.7321)--(9.5000,-2.5981)--cycle;
+\fill[ice](13.5000,-2.5981)--(14.0000,-1.7321)--(13.5000,-0.8660)--(12.5000,-0.8660)--(12.0000,-1.7321)--(12.5000,-2.5981)--cycle;
+\fill[ice](3.0000,-3.4641)--(3.5000,-2.5981)--(3.0000,-1.7321)--(2.0000,-1.7321)--(1.5000,-2.5981)--(2.0000,-3.4641)--cycle;
+\fill[ice](6.0000,-3.4641)--(6.5000,-2.5981)--(6.0000,-1.7321)--(5.0000,-1.7321)--(4.5000,-2.5981)--(5.0000,-3.4641)--cycle;
+\fill[ice](9.0000,-3.4641)--(9.5000,-2.5981)--(9.0000,-1.7321)--(8.0000,-1.7321)--(7.5000,-2.5981)--(8.0000,-3.4641)--cycle;
+\fill[ice](12.0000,-3.4641)--(12.5000,-2.5981)--(12.0000,-1.7321)--(11.0000,-1.7321)--(10.5000,-2.5981)--(11.0000,-3.4641)--cycle;
+\fill[sand](4.5000,-4.3301)--(5.0000,-3.4641)--(4.5000,-2.5981)--(3.5000,-2.5981)--(3.0000,-3.4641)--(3.5000,-4.3301)--cycle;
+\fill[sand](10.5000,-4.3301)--(11.0000,-3.4641)--(10.5000,-2.5981)--(9.5000,-2.5981)--(9.0000,-3.4641)--(9.5000,-4.3301)--cycle;
+\draw[wire,line width=.78pt](-1.0000,1.7321)--(0.0000,1.7321);
+\draw[wire,line width=.78pt](-1.0000,1.7321)--(-1.5000,0.8660);
+\draw[wire,line width=.78pt](0.0000,1.7321)--(0.5000,0.8660);
+\draw[wire,line width=.78pt](14.0000,1.7321)--(15.0000,1.7321);
+\draw[wire,line width=.78pt](14.0000,1.7321)--(13.5000,0.8660);
+\draw[wire,line width=.78pt](15.0000,1.7321)--(15.5000,0.8660);
+\draw[wire,line width=.78pt](-1.5000,0.8660)--(-1.0000,-0.0000);
+\draw[wire,line width=.78pt](0.5000,0.8660)--(1.5000,0.8660);
+\draw[wire,line width=.78pt](0.5000,0.8660)--(0.0000,-0.0000);
+\draw[wire,line width=.78pt](1.5000,0.8660)--(2.0000,-0.0000);
+\draw[wire,line width=.78pt](6.5000,0.8660)--(7.5000,0.8660);
+\draw[wire,line width=.78pt](6.5000,0.8660)--(6.0000,-0.0000);
+\draw[wire,line width=.78pt](7.5000,0.8660)--(8.0000,-0.0000);
+\draw[wire,line width=.78pt](12.5000,0.8660)--(13.5000,0.8660);
+\draw[wire,line width=.78pt](12.5000,0.8660)--(12.0000,-0.0000);
+\draw[wire,line width=.78pt](13.5000,0.8660)--(14.0000,-0.0000);
+\draw[wire,line width=.78pt](15.5000,0.8660)--(15.0000,-0.0000);
+\draw[wire,line width=.78pt](-1.0000,-0.0000)--(0.0000,-0.0000);
+\draw[wire,line width=.78pt](-1.0000,-0.0000)--(-1.5000,-0.8660);
+\draw[wire,line width=.78pt](0.0000,-0.0000)--(0.5000,-0.8660);
+\draw[wire,line width=.78pt](2.0000,-0.0000)--(3.0000,-0.0000);
+\draw[wire,line width=.78pt](2.0000,-0.0000)--(1.5000,-0.8660);
+\draw[wire,line width=.78pt](3.0000,-0.0000)--(3.5000,-0.8660);
+\draw[wire,line width=.78pt](5.0000,-0.0000)--(6.0000,-0.0000);
+\draw[wire,line width=.78pt](5.0000,-0.0000)--(4.5000,-0.8660);
+\draw[wire,line width=.78pt](6.0000,-0.0000)--(6.5000,-0.8660);
+\draw[wire,line width=.78pt](8.0000,-0.0000)--(9.0000,-0.0000);
+\draw[wire,line width=.78pt](8.0000,-0.0000)--(7.5000,-0.8660);
+\draw[wire,line width=.78pt](9.0000,-0.0000)--(9.5000,-0.8660);
+\draw[wire,line width=.78pt](11.0000,-0.0000)--(12.0000,-0.0000);
+\draw[wire,line width=.78pt](11.0000,-0.0000)--(10.5000,-0.8660);
+\draw[wire,line width=.78pt](12.0000,-0.0000)--(12.5000,-0.8660);
+\draw[wire,line width=.78pt](14.0000,-0.0000)--(15.0000,-0.0000);
+\draw[wire,line width=.78pt](14.0000,-0.0000)--(13.5000,-0.8660);
+\draw[wire,line width=.78pt](15.0000,-0.0000)--(15.5000,-0.8660);
+\draw[wire,line width=.78pt](-1.5000,-0.8660)--(-1.0000,-1.7321);
+\draw[wire,line width=.78pt](0.5000,-0.8660)--(1.5000,-0.8660);
+\draw[wire,line width=.78pt](0.5000,-0.8660)--(0.0000,-1.7321);
+\draw[wire,line width=.78pt](1.5000,-0.8660)--(2.0000,-1.7321);
+\draw[wire,line width=.78pt](3.5000,-0.8660)--(4.5000,-0.8660);
+\draw[wire,line width=.78pt](3.5000,-0.8660)--(3.0000,-1.7321);
+\draw[wire,line width=.78pt](4.5000,-0.8660)--(5.0000,-1.7321);
+\draw[wire,line width=.78pt](6.5000,-0.8660)--(7.5000,-0.8660);
+\draw[wire,line width=.78pt](6.5000,-0.8660)--(6.0000,-1.7321);
+\draw[wire,line width=.78pt](7.5000,-0.8660)--(8.0000,-1.7321);
+\draw[wire,line width=.78pt](9.5000,-0.8660)--(10.5000,-0.8660);
+\draw[wire,line width=.78pt](9.5000,-0.8660)--(9.0000,-1.7321);
+\draw[wire,line width=.78pt](10.5000,-0.8660)--(11.0000,-1.7321);
+\draw[wire,line width=.78pt](12.5000,-0.8660)--(13.5000,-0.8660);
+\draw[wire,line width=.78pt](12.5000,-0.8660)--(12.0000,-1.7321);
+\draw[wire,line width=.78pt](13.5000,-0.8660)--(14.0000,-1.7321);
+\draw[wire,line width=.78pt](15.5000,-0.8660)--(15.0000,-1.7321);
+\draw[wire,line width=.78pt](-1.0000,-1.7321)--(0.0000,-1.7321);
+\draw[wire,line width=.78pt](0.0000,-1.7321)--(0.5000,-2.5981);
+\draw[wire,line width=.78pt](2.0000,-1.7321)--(3.0000,-1.7321);
+\draw[wire,line width=.78pt](2.0000,-1.7321)--(1.5000,-2.5981);
+\draw[wire,line width=.78pt](3.0000,-1.7321)--(3.5000,-2.5981);
+\draw[wire,line width=.78pt](5.0000,-1.7321)--(6.0000,-1.7321);
+\draw[wire,line width=.78pt](5.0000,-1.7321)--(4.5000,-2.5981);
+\draw[wire,line width=.78pt](6.0000,-1.7321)--(6.5000,-2.5981);
+\draw[wire,line width=.78pt](8.0000,-1.7321)--(9.0000,-1.7321);
+\draw[wire,line width=.78pt](8.0000,-1.7321)--(7.5000,-2.5981);
+\draw[wire,line width=.78pt](9.0000,-1.7321)--(9.5000,-2.5981);
+\draw[wire,line width=.78pt](11.0000,-1.7321)--(12.0000,-1.7321);
+\draw[wire,line width=.78pt](11.0000,-1.7321)--(10.5000,-2.5981);
+\draw[wire,line width=.78pt](12.0000,-1.7321)--(12.5000,-2.5981);
+\draw[wire,line width=.78pt](14.0000,-1.7321)--(15.0000,-1.7321);
+\draw[wire,line width=.78pt](14.0000,-1.7321)--(13.5000,-2.5981);
+\draw[wire,line width=.78pt](0.5000,-2.5981)--(1.5000,-2.5981);
+\draw[wire,line width=.78pt](1.5000,-2.5981)--(2.0000,-3.4641);
+\draw[wire,line width=.78pt](3.5000,-2.5981)--(4.5000,-2.5981);
+\draw[wire,line width=.78pt](3.5000,-2.5981)--(3.0000,-3.4641);
+\draw[wire,line width=.78pt](4.5000,-2.5981)--(5.0000,-3.4641);
+\draw[wire,line width=.78pt](6.5000,-2.5981)--(7.5000,-2.5981);
+\draw[wire,line width=.78pt](6.5000,-2.5981)--(6.0000,-3.4641);
+\draw[wire,line width=.78pt](7.5000,-2.5981)--(8.0000,-3.4641);
+\draw[wire,line width=.78pt](9.5000,-2.5981)--(10.5000,-2.5981);
+\draw[wire,line width=.78pt](9.5000,-2.5981)--(9.0000,-3.4641);
+\draw[wire,line width=.78pt](10.5000,-2.5981)--(11.0000,-3.4641);
+\draw[wire,line width=.78pt](12.5000,-2.5981)--(13.5000,-2.5981);
+\draw[wire,line width=.78pt](12.5000,-2.5981)--(12.0000,-3.4641);
+\draw[wire,line width=.78pt](2.0000,-3.4641)--(3.0000,-3.4641);
+\draw[wire,line width=.78pt](3.0000,-3.4641)--(3.5000,-4.3301);
+\draw[wire,line width=.78pt](5.0000,-3.4641)--(6.0000,-3.4641);
+\draw[wire,line width=.78pt](5.0000,-3.4641)--(4.5000,-4.3301);
+\draw[wire,line width=.78pt](8.0000,-3.4641)--(9.0000,-3.4641);
+\draw[wire,line width=.78pt](9.0000,-3.4641)--(9.5000,-4.3301);
+\draw[wire,line width=.78pt](11.0000,-3.4641)--(12.0000,-3.4641);
+\draw[wire,line width=.78pt](11.0000,-3.4641)--(10.5000,-4.3301);
+\draw[wire,line width=.78pt](3.5000,-4.3301)--(4.5000,-4.3301);
+\draw[wire,line width=.78pt](9.5000,-4.3301)--(10.5000,-4.3301);
+\draw[deep,line width=1.68pt](0.0000,-0.0000)--(0.5000,-0.8660)--(1.5000,-0.8660)--(2.0000,-1.7321)--(3.0000,-1.7321)--(3.5000,-2.5981)--(4.5000,-2.5981)--(5.0000,-1.7321)--(6.0000,-1.7321)--(6.5000,-0.8660)--(7.5000,-0.8660)--(8.0000,-1.7321)--(9.0000,-1.7321)--(9.5000,-2.5981)--(10.5000,-2.5981)--(11.0000,-1.7321)--(12.0000,-1.7321)--(12.5000,-0.8660)--(13.5000,-0.8660)--(14.0000,-0.0000);
+\draw[ochre,line width=2.2pt](3.5000,-2.5981)--(4.5000,-2.5981);
+\draw[ochre,line width=2.2pt](6.5000,-0.8660)--(7.5000,-0.8660);
+\draw[ochre,line width=2.2pt](9.5000,-2.5981)--(10.5000,-2.5981);
+\filldraw[deep,draw=white,line width=.5pt](0.0000,-0.0000) circle (3.25pt);
+\filldraw[deep,draw=white,line width=.5pt](0.5000,-0.8660) circle (3.25pt);
+\filldraw[deep,draw=white,line width=.5pt](1.5000,-0.8660) circle (3.25pt);
+\filldraw[deep,draw=white,line width=.5pt](2.0000,-1.7321) circle (3.25pt);
+\filldraw[deep,draw=white,line width=.5pt](3.0000,-1.7321) circle (3.25pt);
+\filldraw[ochre,draw=white,line width=.5pt](3.5000,-2.5981) circle (3.25pt);
+\filldraw[ochre,draw=white,line width=.5pt](4.5000,-2.5981) circle (3.25pt);
+\filldraw[deep,draw=white,line width=.5pt](5.0000,-1.7321) circle (3.25pt);
+\filldraw[deep,draw=white,line width=.5pt](6.0000,-1.7321) circle (3.25pt);
+\filldraw[ochre,draw=white,line width=.5pt](6.5000,-0.8660) circle (3.25pt);
+\filldraw[ochre,draw=white,line width=.5pt](7.5000,-0.8660) circle (3.25pt);
+\filldraw[deep,draw=white,line width=.5pt](8.0000,-1.7321) circle (3.25pt);
+\filldraw[deep,draw=white,line width=.5pt](9.0000,-1.7321) circle (3.25pt);
+\filldraw[ochre,draw=white,line width=.5pt](9.5000,-2.5981) circle (3.25pt);
+\filldraw[ochre,draw=white,line width=.5pt](10.5000,-2.5981) circle (3.25pt);
+\filldraw[deep,draw=white,line width=.5pt](11.0000,-1.7321) circle (3.25pt);
+\filldraw[deep,draw=white,line width=.5pt](12.0000,-1.7321) circle (3.25pt);
+\filldraw[deep,draw=white,line width=.5pt](12.5000,-0.8660) circle (3.25pt);
+\filldraw[deep,draw=white,line width=.5pt](13.5000,-0.8660) circle (3.25pt);
+\filldraw[deep,draw=white,line width=.5pt](14.0000,-0.0000) circle (3.25pt);
+\end{tikzpicture}\par\smallskip
+\parbox{.96\linewidth}{\small Twenty full vertices in a patch of twenty-two cells. The three ochre pairs are bends. The intervening and terminal stretches have lengths $4,2,2,4$.}
+\end{center}
+
+There is no bound on the number of bends or components. A bend changes both the lengths of the outer arcs and the order of the determinant coordinates at a cut. We describe an exact transfer through this change and prove estimates uniform in the phases and in the positions of the bends.
+
+{\small We build on the \href{\Prev}{nine-vertex proof [N]} and \href{\Strip}{alternating-path proof [S]}. The \href{\URL}{accompanying checks} certify the finite algebra. The \href{\Qsite}{unrestricted problem} remains open here.}
+
+\pagehead{1. Weighted comparison and induction}
+We give the parts of the reduction needed for this extension. Throughout, determinants refer to the graph of all bonds of all chosen cells.
+
+\subhead{Data protected from changes}
+Fix $t>0$. Take real masses $r_i\ge1$ and nonnegative symmetric weights $W_{ij}$. Write $M$ for the matrix with diagonal $r_i$ and entries $\ii t W_{ij}e^{\ii\theta_{ij}}$ on bonds. The two colors of the graph give positive principal determinants. Indeed, scaling by the inverse square roots of the masses produces $I+\ii B$ with $B$ Hermitian and with spectrum paired as $\pm\lambda$.
+
+Require mass one at each full vertex and each neighbor of a full vertex, with unit weight on every bond incident to them. In addition, in every cell containing \textbf{at least two} full vertices, require mass one at every corner and unit weight on every bond of that cell. We prove for admissible data ordered entrywise as $r'\ge r$, $W'\ge W$ that
+\begin{equation}
+              \det M(\theta,W,r)\ \le\ \det M(0,W',r').             \tag{1}
+\end{equation}
+The extra protection will bound the effective coupling through two adjacent exterior vertices. The original unweighted data satisfy these requirements.
+
+\subhead{Cutting along a component}
+Induct on the number of cells. If all components already fall under [S], apply its weighted theorem, whose protection requirements are included here. This includes the case with no full vertex. Otherwise select a path component $D$ with bends and more than nine vertices.
+
+In the graph of cell centers each full vertex determines a triangle. Call the cells meeting $D$ the roots, and the neighbors outside $D$ of its vertices the ports. Delete the edges of all triangles for $D$. By [N, Section 2] each resulting piece is a smaller benzenoid containing exactly one root. Triangles for every other component retain all their edges, so such a component stays whole. No new full vertex can appear. The induction therefore needs no closure property for proper subpaths of $D$.
+
+For clarity, each simple cycle of cell centers is a sum modulo two of interior triangles. Every lattice point inside is chosen, by connectivity of the complement. The sums grouped by full component have disjoint edge supports, and each is even at every vertex. Only one can contribute to a simple cycle. That fact excludes any new connection between distinct roots after deletion. It also precludes a bond between distinct root cells outside the deleted edge set.
+
+\pagehead{2. Geometry of a bend}
+The triangles for the successive vertices of $D$ form a chain. Consecutive triangles share an edge, and no other pair does. For $h=|D|$ their union graph has $2h+1$ edges and cycle rank $h$. Indeed their boundaries are independent by peeling the chain from one end. They span the cycle space by the simple-cycle argument of Section 1. Hence there are $h+2$ roots. Starting from the first triangle, each successive triangle must introduce a new root.
+
+Consequently a root meets the full path in one run. A port belongs to just two roots and cannot neighbor two full vertices, by the three cells around a vertex. Along either side of the path, ports attached at positions $d$ bonds apart, consecutive on that side, bound a root with $d+1$ full corners. Its exterior arc has $L=3-d$ internal vertices. At each end use both ports of the endpoint, one on each side.
+
+To see the interval rule, follow a bond of $D$ with the root on a fixed side. At an internal vertex this root continues along the next bond exactly when the third bond, to the port, leaves on the opposite side. Thus its segment starts and stops at successive ports on the fixed side. No later return to the root is possible since each new triangle introduces a new cell. Each port terminates one such segment in each of its two roots.
+\begin{center}
+\begin{tikzpicture}[scale=1.51,line join=round,line cap=round]
+\filldraw[fill=ink!12,draw=wire,line width=1pt](4.5000,-2.5981)--(5.0000,-1.7321)--(4.5000,-0.8660)--(3.5000,-0.8660)--(3.0000,-1.7321)--(3.5000,-2.5981)--cycle;
+\filldraw[fill=sand,draw=wire,line width=1pt](4.5000,-4.3301)--(5.0000,-3.4641)--(4.5000,-2.5981)--(3.5000,-2.5981)--(3.0000,-3.4641)--(3.5000,-4.3301)--cycle;
+\draw[deep,line width=1.5pt](3.0000,-1.7321)--(3.5000,-2.5981)--(4.5000,-2.5981)--(5.0000,-1.7321);
+\draw[deep,line width=1.5pt](3.5000,-0.8660)--(4.5000,-0.8660);
+\draw[deep,line width=1.5pt](3.0000,-3.4641)--(3.5000,-4.3301)--(4.5000,-4.3301)--(5.0000,-3.4641);
+\draw[wire,dashed,thick](3.0000,-1.7321)--(2.0000,-1.7321);
+\draw[wire,dashed,thick](5.0000,-1.7321)--(6.0000,-1.7321);
+\draw[wire,dashed,thick](3.0000,-3.4641)--(2.0000,-3.4641);
+\draw[wire,dashed,thick](5.0000,-3.4641)--(6.0000,-3.4641);
+\draw[wire,dashed,thick](3.5000,-0.8660)--(2.5000,-0.8660);
+\draw[wire,dashed,thick](4.5000,-0.8660)--(5.5000,-0.8660);
+\filldraw[deep,draw=white,line width=.6pt](3.0000,-1.7321) circle (2.3pt);
+\node[text=ink,anchor=south east,font=\small] at (3.0000,-1.7321) {$M_0$};
+\filldraw[ochre,draw=white,line width=.6pt](3.5000,-2.5981) circle (2.3pt);
+\node[text=ink,anchor=east,font=\small] at (3.5000,-2.5981) {$M_1$};
+\filldraw[ochre,draw=white,line width=.6pt](4.5000,-2.5981) circle (2.3pt);
+\node[text=ink,anchor=west,font=\small] at (4.5000,-2.5981) {$M_2$};
+\filldraw[deep,draw=white,line width=.6pt](5.0000,-1.7321) circle (2.3pt);
+\node[text=ink,anchor=south west,font=\small] at (5.0000,-1.7321) {$M_3$};
+\filldraw[wire,draw=white,line width=.6pt](3.5000,-0.8660) circle (2.3pt);
+\node[text=ink,anchor=south,font=\small] at (3.5000,-0.8660) {$P_0$};
+\filldraw[wire,draw=white,line width=.6pt](4.5000,-0.8660) circle (2.3pt);
+\node[text=ink,anchor=south,font=\small] at (4.5000,-0.8660) {$P_3$};
+\filldraw[wire,draw=white,line width=.6pt](3.0000,-3.4641) circle (2.3pt);
+\node[text=ink,anchor=north east,font=\small] at (3.0000,-3.4641) {$P_1$};
+\filldraw[wire,draw=white,line width=.6pt](5.0000,-3.4641) circle (2.3pt);
+\node[text=ink,anchor=north west,font=\small] at (5.0000,-3.4641) {$P_2$};
+\filldraw[ink,draw=white,line width=.6pt](3.5000,-4.3301) circle (2.3pt);
+\node[text=ink,anchor=north,font=\small] at (3.5000,-4.3301) {$a$};
+\filldraw[ink,draw=white,line width=.6pt](4.5000,-4.3301) circle (2.3pt);
+\node[text=ink,anchor=north,font=\small] at (4.5000,-4.3301) {$b$};
+\node[text=ink,font=\small] at (4.0000,-1.7321) {$L=0$};
+\node[text=ink,font=\small] at (4.0000,-3.4641) {$L=2$};
+\end{tikzpicture}\par\smallskip
+\parbox{.92\linewidth}{\small Four consecutive full vertices $M_0,\ldots,M_3$ and their ports $P_i$. The equal turns at $M_1,M_2$ give the two roots on the common bond. Here $P_i$ is the port at $M_i$. On one side $P_0P_3$ is a direct bond. On the other $P_1,a,b,P_2$ form a three-bond arc.}
+\end{center}
+
+\subhead{The three possibilities in the interior}
+An ordinary interval has $d=2$ and $L=1$. Its sole exterior vertex has mass one by protection of the cell. The two sides of a bend have $d=1,3$, with $L=2,0$ respectively. No other interval is possible. In particular the bend affects exactly two consecutive columns. At each end, the cell between the two endpoint ports has $L=3$ and the next short arc has $L=2$, as in [S, Sections 2--3].
+
+\pagehead{3. The outer pieces}
+By [N, Sections 4--6], one can install the primed data outside $D$ and its ports, with zero internal phases and possibly new phases on the links to the ports, without decreasing the determinant. Here are the points ensuring that this procedure remains valid.
+
+\subhead{Using the induction hypothesis}
+When $L\le1$ no other cell can attach to the root within its piece. For $L=2,3$ eliminate the interior of that piece and also the rest of the graph apart from the two ports. The two interiors are disjoint. Write $S,T_0$ for their two-port responses. The determinant is the product of the two positive interior determinants and $\det(I+S+T_0)$. The Hermitian part of each response is positive semidefinite, by the inverse of a matrix with positive Hermitian part. The vertex colors give equal or opposite conjugate off-diagonal entries according as the ports have equal or opposite colors.
+
+The response $T_0$ can be represented inside the root piece by changing the port masses and the path between them through the former full corners. Its actual pairs of amplitudes can be chosen by [N, Section 5], with a limiting argument for a zero diagonal. Within this smaller piece the path vertices, including the ports, each belong to one cell only. On this root at most one corner can still be full, namely the middle exterior vertex when $L=3$. Thus the new protection does not constrain these changes. All other full components are intact. Applying (1) to the piece and undoing a diagonal gauge gives the asserted replacement. Repeat for each piece.
+
+In particular the sign of the response at physical zero phase is fixed, even if its interior is complicated. In the same-color case this response has real off-diagonal $h$. The comparison on the root piece with unit response diagonals for the surroundings and off-diagonal $-1$ versus $1$ gives $-(h-1)^2\le-(h+1)^2$, hence $h\le0$. This is the end sign from [N, Section 6].
+
+\subhead{A bound for every $L=2$ arc}
+Work now with the primed interiors. Put $u=1/t$ and divide the matrix by $t$. Leave the phases on the links aside for the moment. For $L=2$ the adjacent interior vertices $a,b$ have mass $u$ and a direct bond of amplitude one. Any attached cells meet the root across this bond. Removing the root leaves a connected benzenoid if the attachment is nonempty, since that is its only possible contact and the root is exposed to the complement. It contains the bond $ab$. No full component of the attachment was cut, since neither $a$ nor $b$ was full on this piece.
+\pagehead{4. From a bend to two columns}
+Eliminate the attachment except for $a,b$ at zero phase. Their matrix becomes
+\[
+          \begin{pmatrix}\alpha&\ii(1+j)\\
+                         \ii(1+j)&\beta\end{pmatrix},
+             \qquad \alpha,\beta\ge u,\quad j\in\mathbb R .
+\]
+The diagonal bounds and the off-diagonal form follow from accretivity and the vertex colors. Without an attachment take $j=0$. Otherwise apply (1) to the attachment with the same data on both sides, reversing the sign of the direct bond on the left. This does not change the eliminated determinant. Hence $(j-1)^2\le(j+1)^2$, so $j\ge0$. Eliminating $a,b$ now gives nonnegative diagonal increments $x,y$ at the ports and off-diagonal entry $-\ii r$ at zero phase, where
+\begin{equation}
+                 r=\frac{1+j}{\alpha\beta+(1+j)^2}\in(0,1].       \tag{2}
+\end{equation}
+At arbitrary remaining phases the off-diagonal entries have the same modulus. This argument applies at the ends too.
+
+\subhead{A fixed number of slots}
+For each interior full vertex take a column with three slots, one for each outer rail and one for the full vertex in the middle. Its active rail is the port attached to the vertex. The other rail carries an exterior vertex. At an ordinary column all three diagonals are $u$, and the middle has one rung to its active rail. Neighboring columns normally change active side.
+
+Within a bend eliminate the $L=2$ interior as above. On the inactive rail replace the direct $L=0$ link by a path with two new vertices of zero diagonal. Its signed amplitudes are $1,-1,1$ in order. The two new vertices have determinant one, and their Schur complement restores the original $\ii$ link. A link phase can be put on either outside bond. Thus a bend consists of two columns with diagonals
+\[
+           (u+x,u,0),\quad (u+y,u,0)
+\]
+in active, middle, inactive order. The three amplitudes between them are $(-r,1,-1)$. We call this cut the \emph{seam}. The active side stays the same across it. Elsewhere the three horizontal amplitudes are one. The common factors removed by elimination or scaling are positive and the same in the two determinants.
+
+\subhead{An example}
+In the figure of Section 2 the two new slots replace $P_0P_3$. They sit above $M_1,M_2$. The lower rail at these columns consists of $P_1,P_2$ with the additional diagonals from eliminating $a,b$ and the attachment. The other rail at the neighboring columns consists of $P_0,P_3$, so every bond entering or leaving the two-column region has the ordinary amplitude.
+
+\pagehead{5. The transfer at a seam}
+Use the twenty states of [S, Section 4]. At a cut the occupied row and column sets $I,J\subseteq\{0,1,2\}$ have equal size. The slots start at the active rail. At each step transpose the local roles of rows and columns. The factor $\gamma$ converts a signed minor to its coordinate.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}cllll@{}}\toprule
+Index&Name&$I$&$J$&$\gamma$\\\midrule
+$0$--$7$&$N_{4i+2j+k}$&bits $(i,j,k)$&same&$1$\\
+$8,9$&$C_s$&$\{0\}$&$\{1\}$&$-\ii$\\
+$10,11$&$E_s$&$\{1\}$&$\{2\}$&$\ii$\\
+$12$&$Z$&$\{0\}$&$\{2\}$&$1$\\
+$13$&$W$&$\{0,1\}$&$\{1,2\}$&$1$\\\bottomrule
+\end{tabular}
+\end{center}
+For $s=1$ add the remaining slot to both sets. Swapping $I,J$ in the last six states gives indices $14$ through $19$ with unchanged multipliers. Write $\bar j$ for the swapped index and use $\sm$ for the permutation reversing the three neutral bits or interchanging $C_s,E_s$ in either orientation. It fixes $Z,W$ and their swaps.
+
+\subhead{Two local matrices}
+First assume the usual change of active side after the column. With diagonal $(w,u,v)$ and rung phase $a$ use [S, equation (3)], taking the appropriate signed minor of
+\[
+                 \begin{pmatrix}w&\ii a&0\\ \ii\bar a&u&0\\0&0&v\end{pmatrix}.
+\]
+Explicitly, let $A,B$ be the outgoing slot sets before reflection. They must be disjoint from $I,J$ respectively. Put $L=(I\cup A)^c$, $V=(J\cup B)^c$. Take the minor on $L,V$ times
+\[
+  \operatorname{sgn}(I,L,A)\operatorname{sgn}(J,V,B)
+                         \,\gamma_{\rm next}/\gamma_{\rm old},
+\]
+sorting each group internally. The next sets are the reflections of $A,B$. The signs group slots by incoming, internal and outgoing use. Across the cut the exchange of the two equal wire groups has sign $(-1)^{|A|^2}$, canceled by the wire factor $\ii^{2|A|}$.
+
+At phase one denote the resulting matrix for $(w,v)=(u,u)$ by $T$. For $(u+x,0)$ denote it by $U+xK$. Affinity in $x$ follows from the minor formula.
+
+\subhead{Undoing the change of side}
+Let $J_0(j)=\sm(\bar j)$. This maps the two occupied sets to their reflections, undoing the ordinary relabeling. The changes in $\gamma$ are canceled by the two negative wire signs. The active wire contributes $r$ once per occupied active slot in the two sets. The seam thus acts by
+\[
+ H_r=\diag(r^{d_j})J_0,\qquad
+ d=(0,0,0,0,2,2,2,2,\;1,1,0,2,1,1,\;1,1,0,2,1,1).
+\]
+Indeed $H_r^t=\sm H_r\sm$. The program \texttt{entries.py} checks all signs and permutations directly, including the two new local matrices.
+
+\pagehead{6. Removing phases from short products}
+Choose a seam as a meeting point. Working separately from both ends, gauge each horizontal rail and the two bonds through the endpoint full vertex. The links of the end cap can then have their prescribed real amplitudes. Rung phases remain free, as does the end phase from [S]. A discrepancy between the two gauges is a unit phase on each of the three wires of the chosen seam. This changes $H_r$ only by diagonal factors of modulus one. Indeed each term at a cut uses the same sets of wires in the two directions, so their phase product depends only on the cut state.
+
+Read from either end using the convention of [S, Section 6]. If the row and column roles at the other end disagree, swap the two occupied sets. This conjugates the end vector and permutes the charged states. The zero-phase vectors are invariant under this swap. In particular, no parity restriction on the total number of columns is needed.
+
+\subhead{Charges}
+For $|a|=1$ write $Q(a),R(a)$ for diagonal matrices whose entries are powers of $a$. Use opposite exponents on swapped states.
+\[
+\begin{array}{c|ccccc}
+       &N_i&C_s&E_s&Z&W\\\hline
+ Q&0&1&0&1&1\\
+ R&0&0&1&1&1
+\end{array}
+\]
+For each local matrix $L=T,U,K$, its phased form and identities are
+\[
+      L(a)=R(a)LQ(a)^*,\qquad L R(a)=Q(a)L,\qquad
+      L^t=\sm L\sm.
+\]
+The charge identities follow from the occupied sets and are checked in \texttt{entries.py}. They hold by linearity for $U+xK$. In particular
+\begin{equation}
+ L_2(b)L_1(a)=D L_2L_1D^*,\qquad D=R(b)Q(a).                       \tag{3}
+\end{equation}
+For three columns the corresponding product has one internal phase. Up to diagonal unitaries on the left and right it is
+\begin{equation}
+       L_3 L_2 R(\zeta)L_1,\qquad\zeta=a/c,                       \tag{4}
+\end{equation}
+when the successive phases are $a,b,c$. Indeed the outer factors can be taken as $R(c)Q(b)$ and $R(b)^*Q(a)^*$. Reading a step in reverse transposes it with the two $\sm$ permutations and allows inversion of the phases.
+
+\boxtext{One obstruction comes from $T_{Z,Z}=-u$ and its swapped entry. Taking absolute values after each column would lose the cancellation needed for the comparison. We group columns into twos and threes and control a weighted squared norm at the cuts.}
+
+\pagehead{7. A local inequality for a whole path}
+Write $p$ for the zero-phase prefix from one end and $\sm q$ for the column form of the zero-phase row from the far end. If the actual prefix is $w$, define
+\[
+        F(p,q;w)=\sum_j(\sm q)_j\,\frac{|w_j|^2}{p_j},
+        \qquad B=(\sm q)^t p.
+\]
+The number $B$ is independent of the cut and equals the reduced zero-phase determinant. All weights at physical cuts used here are positive, as proved below. At the optional earlier start omit any zero of $p$, where $w$ is zero too.
+
+\subhead{A two-sided test}
+For a step, let $p$ refer to its input and $q'$ to its output. After removing outer diagonal unitaries, let $L_\zeta$ be the actual product, with $L_1$ its zero-phase value. Set $M_\zeta=\sm L_\zeta$. The test for all complex $f,g$ is
+\begin{equation}
+ \sum_{i,j}q'_i p_j\left[
+   (M_1)_{ij}(|f_j|^2+|g_i|^2)
+   -2\Re\!\left(\bar g_i(M_\zeta)_{ij}f_j\right)\right]\ge0 .     \tag{5}
+\end{equation}
+At the optional earlier start, the neutral $f_j$ can be required equal. When $\zeta=1$ this is a signed Laplacian with weights $q'_i(M_1)_{ij}p_j$.
+
+The new zero-phase prefix is $p'=L_1p$, and $\sm q=L_1^t\sm q'$. Use the actual input divided by $p$, after its diagonal phase adjustment, for $f$. Then the $|f_j|^2$ terms sum to $F(p,q;w)$. Minimizing over each $g_i$ gives precisely this quantity minus the next norm, since its quadratic coefficient is $q'_i(\sm p')_i$. Hence (5) proves contraction. It is bilinear in $p,q'$ at fixed $f,g$, so testing generators of their cones suffices. Interchanging the two ends takes the adjoint of $M_\zeta$.
+
+\subhead{Crossing or meeting at a seam}
+A scaled permutation $H_r$ preserves $F$ exactly, by cancellation of the same positive scale in the weights. The same holds with wire phases. At the chosen meeting seam take one prefix across it. If the two arriving vectors are $w,z$, the absolute contraction $|(\sm z)^t w|$ is bounded by the geometric mean of the two norms by Cauchy--Schwarz. Thus it suffices that both starting norms be at most $B$, and that (5) hold between the ends and this seam.
+\pagehead{8. End conditions}
+We record the precise inputs from [S, Sections 3, 6, 8--11] so their applicability to a bent path can be checked. All parameters here refer to one end. Write $p,q$ for its two diagonal parameters, $-c$ for the same-color response, $-r$ for the signed through amplitude of its short arc, and $b$ for the diagonal added to the first column. The letter $r$ is local to the end. In particular $0<r\le1$ by (2). The matrix, couplings and increment are
+\[
+ \begin{pmatrix}p&\ii&-c/z\\\ii&u&\ii\\-cz&\ii&q\end{pmatrix},\quad
+ \ii\diag(-r,1,1),\qquad \diag(b,0,0),\qquad |z|=1 .
+\]
+The end responses in [S] imply, with $d=q-u$, $v=1-ub$,
+\begin{equation}
+ 0\le uc\le\tfrac12,\quad b\ge ur^2,\quad
+ p\ge u+c^2/d+ur^2/v,\qquad u^2 c^2\le ud(1-ud).                  \tag{6}
+\end{equation}
+The inverses giving the diagonal responses have positive Hermitian part, so $d>0$. Also $v>0$ since the through coupling is nonzero. For the norm estimates one can use $c>0$ and take limits if necessary. For example, at $c=0$ move $ud$ slightly into $(0,1)$ and increase $p$ as needed for (6), with changes tending to zero.
+
+\subhead{The starting vector}
+Let $w(z)$ be the cofactor vector given in [S, equation (5)] and $x=w(1)$. Write $P_0=pq-c^2$. Its first eight entries before adding the increment are
+\[
+ (uP_0+p+q+c(z+z^{-1}),\,up+1,\,P_0,\,p,\,
+                     r^2(uq+1),\,r^2u,\,r^2q,\,r^2).
+\]
+Add $b$ times the first four to the last four. The next six are
+\[
+       (r(q+cz),\,r,\,p+cz,\,r^2+b(p+cz),\,r(1-ucz),\,rcz).
+\]
+The remaining entries are their complex conjugates. When the number of singles at this end is even we use one additional algebraic column. The identity $w(z)=T y(z)$ in [S, Section 6] gives $|y(z)|=y(1)$ entrywise, with $y(z)$ constant in $z$ on neutral states. Its starting norm is exactly $B$.
+
+\pagehead{9. Why each end estimate still applies}
+For a physical start at $x$, let $s$ be the zero-phase transfer from the opposite end all the way to this cut, before applying the near end vector. The calculation in [S, equations (10)--(12)] uses only (6) and
+\begin{equation}
+                  s_{10}\ge2u s_{12},\qquad s_0s_1\ge u s_{12}^2. \tag{7}
+\end{equation}
+The first inequality follows from the cone checks below. For the second, take the unphased far matrix $G$ with unit outgoing wires at the cut. In its interior eliminate every pair of artificial zero-mass vertices, which are away from the outgoing wires. Their joint principal determinant is one and the elimination restores purely imaginary symmetric bonds. It preserves all outgoing cofactors. The resulting matrix has Hermitian part at least $uI$, using $(p-u)(q-u)\ge c^2$ for the far end.
+
+The cut cofactor expansion gives $s_0=\det G$, $s_1/s_0$ a diagonal entry of $G^{-1}$ at an outer wire, and $s_{12}/s_0$ the modulus of the entry between the two outer wires. Thus $\ReH(G^{-1})\succeq u G^{-*}G^{-1}$ proves the second inequality. There is no condition on how many seams have been passed. Hence by [S, Sections 10--11],
+\[
+                       F(x,s;w(z))\le B .
+\]
+For reference, put $X=x_0,\ Y=x_4,\ \delta=|1-z|^2$. The difference divided by $c\delta$ when nonzero is bounded below by
+\[
+ (2-4c/X)s_0+b(2-4bc/Y)s_1+
+       2r\frac{q}{q+c}s_{10}-\frac{2ru}{1-uc}s_{12}.
+\]
+Here $X\ge4c$ and the second coefficient is at least $4ur^2/3$, by evaluating the increasing function $2b-4b^2c/(r^2(1+uq)+bX)$ at $b=ur^2$. By (7) it suffices that $8/7+2q/(q+c)\ge 1/(1-uc)$. With $a=d/c$ we have $uc\le a/(1+a^2)$ and $q/c\ge a$. The resulting cubic $15a^3-21a^2+7a+1$ is positive for $a\ge0$, as shown in [S].
+
+\boxtext{This completes the analytic end comparison conditional on positivity, (7) and the short-step tests (5). We next give the finite lists for all these tests.}
+
+\pagehead{10. Nonnegative cones at the cuts}
+Fix $u>0$. Vectors in this section are invariant under the state swap. Write $\bb i$ for the unit vector at $i$ and $\bar i$, counting a neutral position only once. For any finite list, its cone consists of all nonnegative real combinations. All inequalities used to place polynomial vectors in cones are checked coefficient by coefficient in $u$.
+
+\subhead{The end and long lists}
+Let $\Bu$ be the list in [S, Section 8] with $Y_*$ omitted. Its fifteen vectors are given in \texttt{basis.py}, by dropping the last entry of \texttt{cap\_rays()}. The explicit decomposition [S, equation (8)] puts $x$ in its cone, using $r\le1$. For an optional earlier start, [S, Section 9] gives four vectors for $y(1)$, in \texttt{pre\_rays()}. The residual uses only nonnegative rows of $\sm T^2$. Include it in (5) by adding its nonnegative terms, since the incoming neutral values coincide.
+
+The common long list is $\Lu=\{T^6\bb i:0\le i<14\}$. For $j=0,\ldots,5$ use $\Bu_j=T^j\Bu$. Once a nonnegative prefix has passed six ordinary columns it lies in the cone of $\Lu$ by considering the last six columns. Nonnegativity at every preceding cut is needed for this argument.
+
+\subhead{Leaving a seam}
+If $q$ is the incoming zero-phase vector just before a bend, write
+\[
+       J_0 Uq=a+b+c,\qquad J_0 Kq=d,
+\]
+where $a,b,c$ are supported on seam exponents $0,1,2$ respectively. Here $d$ is supported on exponent $0$. At the seam the outgoing vector with increment $x$ is
+\begin{equation}
+ H_r(U+xK)q=(1-r)a+r(a+b)+r^2c+x d.                            \tag{8}
+\end{equation}
+Every coefficient is nonnegative by (2). Since $Kb=Kc=0$, after the second half with increment $y$ the six generators needed are
+\begin{equation}
+                Ua,\quad U(a+b),\quad Uc,\quad Ka,\quad Ud,\quad Kd. \tag{9}
+\end{equation}
+The coefficients in this order are $1-r,r,r^2,y,x,xy$. In particular $U(a+b)$ always has a positive coefficient.
+
+\pagehead{11. A cone after any number of bends}
+Label the first fourteen coordinates of a swap-invariant vector
+\[
+                     (X,Y,H,A,B,L,R,N,C,F,E,G,Z,W).
+\]
+These are local coordinate names. Let $\Cu$ be the seventeen generators below, specified in \texttt{reach.py}. They cover all nonnegative vectors satisfying
+\begin{equation}
+\begin{aligned}
+ X&\ge E+uY,             &Y&\ge uE+F/2,     & E/2&\le A\le E,\\
+ B&\ge G,                &G/2&\le N\le G,   & C&\ge uF+W,\\
+ 3(F-uW)&\ge2Z,          & E&\ge2uZ+(4+2u^2)W+uF .
+\end{aligned}                                                          \tag{10}
+\end{equation}
+First take the six free coordinates $0,2,4,5,6,8$, the slack in $Y$ supplied by $u\bb0+\bb1$, and two rays with $B=G=2$ and $N=1,2$. For the remaining eight, take either extreme $A=E/2,E$ with
+\[
+ (F,Z,W,\epsilon)\in\{(0,0,0,1),(1,0,0,0),(2,3,0,0),(u,0,1,0)\},
+\]
+where $\epsilon$ is the slack in the last inequality. Fill the other lower bounds at equality and set unused coordinates to zero. The triples $(F,Z,W)$ follow by allocating $W$, then $Z$, then the excess of $F$. Convex combinations of the two extreme choices realize any allowed $A$. Positive rescaling of rays clears denominators.
+
+\subhead{Closing the induction along the path}
+Use $\Cu_j=T^j\Cu$ for $0\le j\le5$ and subscript $6$ for $\Lu$ on either list, representing all distances at least six. The possible inputs to a bend have generators in
+\[
+      \bigcup_{j=2}^{6}\Cu_j \ \cup\ \bigcup_{j=4}^{6}\Bu_j .
+\]
+For each of the 91 distinct inputs, \texttt{reach.py} checks nonnegativity in (8) and (10) for every output in (9). It checks strict positivity of $U(a+b)$ and its first five ordinary iterates. The two lists and their first five iterates are nonnegative with $E\ge2uZ$, as is $\Lu$, whose entries are strictly positive.
+
+Starting at $x$, positivity persists under $T$ and $U$ because the only signed row in each orientation takes the value $E-uZ+W$. All other rows have positive entries somewhere. Equation (8) transmits positive weights across a seam since $r>0$. The check of (9) gives strict positivity after the second half. This proves by induction the claimed coverage, positivity and the first inequality in (7).
+\pagehead{12. Three additional covers}
+When just two singles separate bends, testing (5) on the entire cone (10) loses useful relations between entries. We give three more lists. Each covers the actual outputs (9), so one may freely choose the most convenient list for a given step. All three include the five unit generators at $0,2,4,6,8$. These cover $Uc,Ka,Kd$, as checked by \texttt{special.py}.
+
+\subhead{A common parametrization}
+The other three outputs $Ua,U(a+b),Ud$ have the form $\Vol(a,b,e,f,g,m,n,z,w)$ defined by
+\begin{align*}
+ (E,F,G,Z,W)&=(e,f,g,z,w),\\
+ Y&=ue+a,          & L&=ug+b,\\
+ A&=e-m,           & N&=g-n,\\
+ X&=e+uY+m,        & B&=g+uL+n,\\
+ H&=uA,            & R&=uN,\qquad C=uf+w .
+\end{align*}
+From here to the end of Section 13, $a,b$ within $\Vol$ denote scalar parameters. The map is linear at fixed $u$. For all 91 inputs the program verifies this equality and the conditions
+\begin{equation}
+  a\ge f/2,\quad b\ge0,\quad 0\le m\le e/2,\quad
+      0\le n\le g/2,\quad 3(f-uw)\ge2z,                            \tag{11}
+\end{equation}
+as well as the extra inequalities below. All nine parameters are nonnegative.
+
+\subhead{Cover $\mathcal P_1$}
+Here the additional conditions used are
+\[
+            e\ge5w+2uz,\qquad 2w\le m\le(e-w)/2 .
+\]
+Use $w$ copies of the ray with $w=1$, $f=u$, $a=u/2$, $e=5$, $m=2$, and all other parameters zero. The residual has $w=0$, $e\ge2uz$, $0\le m\le e/2$. Generate it by the $z$ ray $(z,f,a,e)=(3,2,1,6u)$ plus independent slacks in $f$ (with $a=f/2$), $a$ and $e$. Use both extreme values of $m$. The $b$ parameter is free, and $(g,n)$ has the rays $(1,0),(2,1)$. This is the list \texttt{cover1()} up to rescaling.
+
+\pagehead{13. Allocating a shared slack}
+\subhead{Cover $\mathcal P_2$}
+Use (11) and the following inequalities from \texttt{verify\_special()}.
+\[
+      e\ge 2uz+(4+2u^2)w+uf,\qquad (2a-f)+g\ge\tfrac65 z .
+\]
+Generate $(f,z,w)$ using $(1,0,0),(2,3,0),(u,0,1)$, as in Section 11. At the $z$ ray the amount $6z/5$ can be placed entirely into $2a-f$ or entirely into $g$. The inequality guarantees some split using at most the available quantities. Take nonnegative combinations of these two extreme allocations. Include separate slacks for $a,b,e,g$. Use $m=0$ or $e/2$ and $n=0$ or $g/2$ independently on every ray. Convex combinations realize all intermediate values, including when some parameters vanish. This gives \texttt{cover2()}.
+
+\subhead{Cover $\mathcal P_3$}
+For $Ua,U(a+b)$ use (11) and
+\[
+                        e\ge 2uz+(3+2u^2)w+ua .
+\]
+Proceed as before with the same three triples, placing $a$ first at its minimum $f/2$. For an increment in $a$, supply $u$ times that increment in $e$. Then use free increments of $b,e,g$ and both extremes of $m,n$.
+
+For $Ud$ the additional relations are instead
+\[
+ w=m=n=0,\quad z=f,\quad a\ge\tfrac85 f,\quad b\ge uf,
+                  \qquad e\ge\max(3uf,u(a+f)).
+\]
+Use the two rays with $(a,f)=(8,5),(2,1)$, in each case with $z=f$, $b=uf$, $e=3uf$ and all remaining parameters zero. Their mixtures realize $8f/5\le a\le2f$. Above $2f$ use the same increment in $a$ as in the preceding paragraph. The available $e$ covers this increase. The remaining slacks are those already allowed. This gives \texttt{cover3()}.
+
+\boxtext{The three lists, including their five unit generators, have sizes $15,21,20$. These additional covers exploit exact identities between boundary minors. The original list $\Cu$ still handles induction along arbitrarily long paths.}
+
+\pagehead{14. An additional end cover}
+One more list is used when an end is near a pair of bends separated by just two singles. We need this list only after three or four ordinary steps. We give its decomposition to avoid assuming that a general vector in the end cone has all these properties.
+
+Use the parameters in Section 8 with $z=1$ for the end phase. Define a linear function of five nonnegative variables by the tuple
+\[
+\begin{aligned}
+  D(P,C,F,Z,W)=\big(&u^2 P+P+2C+uF,\ uP+F,\ uP,\ P,\\
+              &0,0,0,0,\ uF+W,\ F,\ P+C,\ 0,\ Z,\ W\big).
+\end{aligned}
+\]
+For the actual vector $x$ set $F=r$, $Z=r(1-uc)$, $W=rc$. Then
+\[
+ r=Z+uW,\quad P_*=p-2ur\ge0,\qquad C_*=c-W\ge0.
+\]
+Indeed (6) yields $P_*\ge c^2/d$ since $u+ur^2\ge2ur$ and $v\le1$. In particular
+\[
+                \tfrac49 P_*+q-ur\ \ge\ \tfrac43 c .              \tag{12}
+\]
+In fact $q-ur=d+u(1-r)\ge d$, so (12) is the arithmetic-geometric mean bound applied to $4c^2/(9d)$ and $d$.
+
+Use the four vectors
+\[
+\begin{array}{rl}
+ D(1,0,0,0,0)       &-\frac49\bb0,\\
+ D(0,1,0,0,0)       &+\frac43\bb0,\\
+ D(2u,0,1,1,0),     &\\
+ D(2u^2,1,u,0,1)    &+\frac43\bb0
+\end{array}
+\quad\text{with coefficients}\quad
+\begin{array}{l}
+ P_*,\\ C_*,\\ Z,\\ W .
+\end{array}
+\]
+Before the $\bb0$ adjustments their sum is $D(p,c,r,Z,W)$. The actual $X$ covers the adjusted value since their difference is
+\[
+           u(P_0-up)+q-ur+\tfrac49P_*-\tfrac43 c\ge0
+\]
+by (12) and $P_0=pq-c^2\ge up$. At $Y$ we used $up+r\le up+1$ and at $C$ we used $r(u+c)\le r(q+c)$. All residuals are nonnegative and confined to the unit states
+\[
+                     0,1,2,4,5,6,7,8,11.
+\]
+Together these give the thirteen rays $\mathcal D$ in \texttt{far.py}. The cofactor bound (12) is useful here because an independent allocation of $p,q,c$ would discard their correlation.
+\pagehead{15. Grouping the columns}
+The two halves of a bend are always separated by its seam. Give each half the nearest single in the stretch on its own side. The precise grouping below can absorb a further single into one such group. All groups can be read in either direction by Section 7 except the special group starting with $y$, which is read inward.
+
+\subhead{From an end to the first bend}
+Let $s\ge4$ count the singles. The last single goes with the near half of the bend. Partition the other $s-1$ columns into pairs, inserting the extra algebraic column first if $s$ is even. For each ordinary pair let $j$ count the real singles between the end and this pair, $k$ the singles between the pair and the bend.
+\[
+        j+k=s-2\ge2,\qquad k\ge1\ \text{odd}.
+\]
+Test $\Bu_j$ against $\Cu_k$. For the pair with the extra column use $j=-1$ and the four earlier-start vectors, with $k=s-1\ge3$. As usual distances of six or more all have subscript six.
+
+\subhead{Between two bends}
+Now $s\ge2$ is the number of intervening singles. Measure $j,k$ from the respective completed bends to an ordinary group. In the diagrams $h$ is a half, $t$ a single and a bar separates groups.
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}ccl@{}}\toprule
+$s$&Example&Rule\\\midrule
+Even&$ht\mid tt\mid th$&Pair all remaining singles.\\
+$3$&$htt\mid th$&Use one mixed triple.\\
+Odd, at least $5$&$ht\mid ttt\mid tt\mid th$&Place a triple after $ht$, then pairs.\\\bottomrule
+\end{tabular}
+\end{center}
+
+In the even case $j,k$ are odd and positive for ordinary pairs. In the last case the ordinary triple has $j=1,k=s-4$ and the following pairs have $j=4,6,\ldots$, $k$ odd and positive. Test $\Cu_j$ against $\Cu_k$ in all these cases. In the mixed triple one argument is at the seam and the other is at distance one from the other bend.
+
+\boxtext{The lists in \texttt{steps.ordinary} and \texttt{triples.triples} include all the indicated ordinary tests, up to symmetry of the two arguments. The mixed and half-column tests require one further choice of generators.}
+
+\pagehead{16. Choosing the arguments at a seam}
+Look at a group containing a half. On one side of the group is a seam. The zero-phase argument from beyond this seam has passed the opposite half of the \emph{same} bend. On the other side of the group the argument comes from a completed bend or an end.
+
+\subhead{The seam argument}
+For the input to the opposite half, make one of two choices.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item If the next stretch beyond the seam has exactly two singles between bends, use $T^2\mathcal P_3$.
+\item Otherwise use $\Cu_3,\ldots,\Cu_6$ or $\Bu_4,\ldots,\Bu_6$, as appropriate.
+\end{itemize}
+Apply (8) to each input, keeping $a,a+b,d$. The omitted $c$ has seam exponent two. It gives only nonnegative terms in (5) by Sections 17--18. After removing repetitions and zeros the two choices give lists of $60$ and $222$ seam vectors, respectively, called \texttt{s2} and \texttt{s3}.
+
+\subhead{The other argument}
+For a pair read $t$ then $h$ toward the seam. Write $j$ for the number of singles before $t$, counted from the other bend or the end. Thus $j=s-1$. Use the following lists according to the seam argument.
+\begin{center}
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{@{}lll@{}}\toprule
+Origin and distance & Against \texttt{s2} & Against \texttt{s3} \\\midrule
+Bend, $j=1,2$ & $T^j\mathcal P_j$ & $T^j\mathcal P_j$\\
+Bend, $j=3$ & $T^3\mathcal P_3$ & $\Cu_3$\\
+Bend, $j\ge4$ & $\Cu_j$ & $\Cu_j$\\
+End, $j=3,4$ & $T^j\mathcal D$ & $\Bu_j$\\
+End, $j\ge5$ & $\Bu_j$ & $\Bu_j$\\\bottomrule
+\end{tabular}
+\end{center}
+For a mixed triple read $h,t,t$ starting at the seam. Test both seam lists against $\Cu_1$. The lists above contain the arguments even if either neighboring bend is the first or last in the molecule. There is no requirement that the two arguments be independent.
+
+The program \texttt{steps.links} enumerates $107\cdot60+116\cdot222$ pairs. The special end case in \texttt{far.py} adds $2\cdot13\cdot60$. The mixed triples use $(60+222)\cdot17$ pairs. All vector polynomials used for weights have nonnegative coefficients.
+\pagehead{17. The two-column tests}
+By (3) the phases are removed by diagonal unitaries, so the summand of (5) is a real weight times $|f_j-g_i|^2$. Use
+\[
+             S=\sm T^2,\qquad M=\sm UT
+\]
+for the ordinary and half-column cases. The extra part $x\sm KT$ is entrywise nonnegative and hence harmless. The same is true of all rows of $M$ of seam exponent two, as checked in \texttt{boundary.py}. This justifies omitting $c$ in Section 16 for pairs.
+
+\subhead{Keeping enough positive edges}
+Put $\mathcal R=\{0,1,8,9,10,11,12,13\}$. Retain the entries on the rectangle shown below and a second copy with all indices swapped by $i\mapsto\bar i$.
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}lll@{}}\toprule
+Step&Rows $i$&Columns $j$\\\midrule
+Ordinary & $\mathcal R$&$\mathcal R$\\
+Toward a seam & $\mathcal R\cup\{3\}$&$\mathcal R\cup\{4\}$\\
+Earlier start & $\mathcal R$ & $\{0,1,3,9,10,12\}$\\\bottomrule
+\end{tabular}
+\end{center}
+Outside the two copies the remaining weights are nonnegative. For the earlier start use the support and residual statement of Section 10 and merge the three neutral input nodes into one. The two rectangles overlap only on neutral pairs. Split these edges equally and then double the weights in each copy. It suffices to test one copy by swap invariance of the two weight vectors. The variables themselves may be arbitrary on that copy.
+
+\subhead{Grounding one vertex}
+Delete nodes with zero weight. The remaining matrix has diagonal entries equal to incident weight sums and off-diagonal entries equal to negatives of edge weights. Divide each row by the corresponding positive $q'_i$ or $p_j$ to limit degrees. At the earlier start divide only on the output side. This scales each principal determinant by a positive number.
+
+For each connected component of the polynomial support graph delete one node and take all leading principal determinants of the remaining matrix. The programs check that these polynomials in $u$ are nonzero and have nonnegative coefficients. They are strictly positive for every $u>0$. By Sylvester's criterion the grounded symmetric matrix is positive definite. The full form is nonnegative since subtracting the value at the deleted node from every variable leaves all differences unchanged.
+
+\pagehead{18. The three-column tests}
+Let $\Pi_+,\Pi_-,\Pi_0$ project to the three exponents $1,-1,0$ of $R$. In (4) take $L_3=L_2=T$ and $L_1=L$, with $L=T$ or $U$. Thus
+\[
+ M_\zeta=B+\zeta G+\zeta^{-1}G^-,\qquad
+       (B,G,G^-)=(S\Pi_0 L,S\Pi_+ L,S\Pi_- L).
+\]
+Here $B$ is entrywise nonnegative, $G^-_{ij}=G_{\bar i\bar j}$ and $B_{ij}=B_{\bar i\bar j}$. For $L=K$ both charged matrices vanish and $B$ is nonnegative. For $L=U$ the columns of $G$ with seam exponent two vanish. These checks dispose of the $xK$ term and of $c$ in (8).
+
+\subhead{One orientation}
+For $T$ use $\mathcal R$ on both sides. Enlarge both sets by index 3 when both arguments come from $\Cu_1$. For $U$ take rows $0,1,8,9,10,12,13$ and the same columns plus 3. The whole support of $G$ lies in this rectangle. Use the same two copies as before, allocating $G$ to the first and $G^-$ to the second. Retain $B$ on each rectangle with shared entries halved. After doubling, write $b,\eta$ for these allocated entries of $B,G$. Each term of the first form, before the factor $q'_i p_j$, is
+\[
+ (b+\eta)(|f_j|^2+|g_i|^2)-2\Re(\bar g_i(b+\zeta \eta)f_j).
+\]
+The discarded terms are nonnegative. Swapping indices and inverting $\zeta$ gives the other copy.
+
+\subhead{Recovering the whole phase interval}
+Scale the rows as before, putting output indices first. In each support component take leading determinants, now without grounding. Each is a Laurent polynomial in $\zeta$ invariant under $\zeta\mapsto1/\zeta$ by transposition before row scaling. The rank of $G$ is at most four since $\Pi_+$ has rank four. Each phase-dependent block retains this bound after restriction and scaling. Multilinearity gives degree at most four in either direction, hence degree at most four in $t=2-\zeta-\zeta^{-1}$.
+
+Evaluate at $\zeta=1,2,3,4,5$, using the formal reciprocal in the opposite block. The implementation multiplies input rows by $\zeta$ and divides out the resulting power in each minor. The five distinct values of $t$ determine the polynomial exactly. The support graph is also exact since an entry times $\zeta$ has degree at most two.
+\pagehead{19. Sign certificates and conclusion}
+For each determinant $P(u,t)$ of Section 18 interpolate the polynomial
+\[
+                      (1+s)^4 P\left(u,\frac{4s}{1+s}\right).
+\]
+After clearing positive denominators the checks in \texttt{triples.py} find only nonnegative coefficients in $u,s$. For every proper leading minor the constant coefficient in $s$ is a nonzero polynomial. Thus for $u>0$ and $0\le t<4$ all proper leading principal determinants of the unscaled Hermitian matrix are positive and its determinant is nonnegative. The last Schur complement proves positive semidefiniteness. Singletons have zero diagonal by direct check. Continuity gives the endpoint $t=4$. This proves (5) at every unit phase.
+
+\subhead{Finite checks}
+The counts below are for tests on pairs of generators. A single test generally involves many leading determinants.
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}lrll@{}}\toprule
+Step & Tests & Script & Transcript\\\midrule
+Ordinary pair & $6{,}252$ & \texttt{steps.py} & \texttt{ordinary.txt}\\
+Half and single & $32{,}172$ & \texttt{steps.py} & \texttt{half.txt}\\
+Additional end pairs & $1{,}560$ & \texttt{far.py} & \texttt{far.txt}\\
+Ordinary triple & $918$ & \texttt{triples.py} & \texttt{straight.txt}\\
+Mixed triple & $4{,}794$ & \texttt{triples.py} & \texttt{mixed.txt}\\\midrule
+Total & $45{,}696$ &&\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{Closing the proof}
+Start at each end by Section 8 or 9 and advance to the meeting seam. Sections 10--18 give all the contractions of Section 7. The resulting bound on the absolute determinant is (1) for the reduced problem. Restore the common positive factors and use Section 3. This completes the induction.
+
+Take the unweighted data and integrate. For a bipartite Hermitian adjacency matrix the paired eigenvalues give
+\[
+             \tr|A|=\frac2\pi\int_0^\infty
+                 \log\det(I+\ii t A)\,\frac{\dd t}{t^2}.
+\]
+Indeed each pair contributes $\log(1+t^2\lambda^2)$ under the integral, and integration by parts gives $2|\lambda|$ after the prefactor. The theorem follows. \hfill$\square$
+
+\pagehead{20. Reproduction and scope}
+The \href{\URL}{accompanying directory} includes a standalone source for this note and the complete checks for the extension. Use Python 3 with \texttt{python-flint} and assertions enabled. Run \texttt{sh run.sh} to recompute and compare the exact transcripts.
+
+\subhead{Which parts are checked}
+\texttt{entries.py} derives the $800$ local entries and $20$ seam transformations from permutations and signed minors. The end vectors use the independent expansion in [S]. The files \texttt{reach.py} and \texttt{special.py} check the cone inequalities and support. The sign checks use the polynomial matrices described above. The grouping argument for arbitrary lengths is in Section 15. The auxiliary script \texttt{coverage.py} also checks the list choices through length $32$ for each stretch.
+
+By default \texttt{leading.py} uses fraction-free elimination in $\mathbb Z[u]$ with exact divisions. Every leading minor can also be found by evaluating over several finite fields, using \texttt{FAST=1 sh run.sh} with a C++17 compiler and GMP. To compare both methods at every call use \texttt{FAST=2 sh run.sh}.
+
+\subhead{Why the optional reconstruction is exact}
+Take a power of two $m$ strictly larger than the sum of maximum entry degrees over rows, counting a zero row as degree zero. Use primes below $2^{30}$ with $m\mid p-1$, checking primality and the exact order of each chosen root of unity. Evaluate on all $m$ powers of the root and interpolate. This recovers each coefficient modulo $p$. At a zero pivot compute subsequent leading minors separately with pivoting.
+
+Let $b_i$ be the maximum of one and the sum of absolute values of all coefficients in row $i$. In the determinant expansion the absolute value of any coefficient of any leading minor is bounded by $\prod b_i$. Use a product of primes greater than twice this bound. The signed integer representative then gives the exact coefficient. No decision depends on a sampled real parameter or numerical tolerance.
+
+\subhead{Sources and scope}
+{\small [N] @bigdog69-lab with OpenAI Codex, \href{\Prev}{\emph{Zero magnetic flux in benzenoids. Up to nine full vertices per component}}, building on work including @damred and @yhay81.
+
+[S] Same authors, \href{\Strip}{\emph{Zero magnetic flux in benzenoids. Components with arbitrarily long zigzag paths}}. Both notes are dated 31 December 2026.
+
+This computer-assisted proof is submitted for human review. The analytic reductions have not been formalized in Lean. For the \href{\Qsite}{project question} contributed by @nlhoahiep, general large components including more closely spaced bends remain open here.}
+\end{document}

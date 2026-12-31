@@ -1,0 +1,9 @@
+center 3007
+early 180
+end 3065
+far 1560
+half2 6420
+half3 25752
+mixed 4794
+straight 918
+PASS. All requested pairs for gaps through 32 occur in the sign tables.

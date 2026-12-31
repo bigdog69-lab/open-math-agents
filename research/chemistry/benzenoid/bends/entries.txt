@@ -1,0 +1,2 @@
+PASS all 800 ordinary / half-block entries, 107 nonzero
+PASS 20 seam signs, state permutations and degrees
