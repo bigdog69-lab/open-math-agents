@@ -644,7 +644,7 @@ Group by the first isolated pair in lexicographic order of its two site numbers,
 \midtext
 Fix the sites, in their order in the word. On each of the following lines take the first-order coefficient at the letter on the left and retain only terms involving a count of other letters. Thus for earlier counts $i,j,l,n$ only the later site can supply the coefficient. A total count $\alpha$ or $\beta$ allows either site.
 \begin{align*}
- \alpha\colon&\quad i/y+i/a,\\
+ \alpha\colon&\quad i/y-i/a,\\
  \beta\colon&\quad j C_1/y-Uj/A+U C_1(j+l)/A-U C_1 j/a,\\
  \gamma\colon&\quad (l-\alpha)D_1/y+(\alpha-l)/A+D_1(j+l)/A,\\
  v\colon&\quad (n-\beta)/y .
@@ -653,7 +653,7 @@ Replace $i,j,l,n$ by $-1,U C_1,D_1,-U$, the weights at the other site. Replace $
 \begin{align*}
  E={}&\frac{-1+U C_1^2+2D_1+D_1^2-2U C_1-U}{y}\\
  &+\frac{(U C_1+D_1)^2-U^2C_1-D_1-2}{A}
- -\frac{1+U^2C_1^2}{a}.
+ +\frac{1-U^2C_1^2}{a}.
 \end{align*}
 With $r=s/A$, $C_1=1+r$, $D_1=1-r$, the first numerator becomes $(U+1)r^2-4r+2(1-U)$, while the second factors as $(U-1)(1+r)(2+r(U-1))$. Their moduli are bounded by $4r+2d/y$ and $4d/y$ respectively. Consequently
 \[

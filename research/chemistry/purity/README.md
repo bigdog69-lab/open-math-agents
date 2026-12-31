@@ -1,6 +1,8 @@
 # Purity of fermionic reduced states
 
-**[Quadratic threshold for unequal cuts](quadratic/Quadratic.pdf)** · For $k\ge 2$ and $a\ge 2^{26}k^2$ the purity bound holds in arbitrary dimension. The new threshold improves on the cubic one for $k>524{,}288$. [Proof for review and integer checker](quadratic/README.md)
+**[Smaller quadratic threshold](threshold/Threshold.pdf)** · For $k\ge 2$ and $a\ge 256k^2$ the purity bound holds in arbitrary finite dimension. This matches the cubic threshold at two and improves it thereafter. [Proof for review, code and exact checks](threshold/README.md)
+
+**[Quadratic threshold for unequal cuts](quadratic/Quadratic.pdf)** · For $k\ge 2$ and $a\ge 2^{26}k^2$ the purity bound holds in arbitrary dimension. This earlier threshold improves on the cubic one for $k>524{,}288$. [Proof for review and integer checker](quadratic/README.md)
 
 **[Cubic threshold for unequal cuts](cubic/Cubic.pdf)** · For $k\ge 2$ and $a\ge 128k^3$ the purity bound holds in arbitrary dimension. This lowers the polynomial threshold in Aquila, Theorem 1.3, by a factor of $32k^2$. [Proof for review and integer checker](cubic/README.md)
 

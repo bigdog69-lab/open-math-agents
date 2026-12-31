@@ -1,0 +1,1052 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,microtype,tikz,fancyhdr}
+\usepackage[hmargin=.95in,top=.94in,bottom=.93in,headheight=16pt]{geometry}
+\definecolor{ink}{HTML}{112E39}
+\definecolor{deep}{HTML}{115962}
+\definecolor{accent}{HTML}{177864}
+\definecolor{ice}{HTML}{E2F3ED}
+\definecolor{sand}{HTML}{FFF2DC}
+\definecolor{ochre}{HTML}{AD6311}
+\definecolor{wire}{HTML}{6C899D}
+\definecolor{link}{HTML}{1554A3}
+\usepackage[colorlinks=true,hypertexnames=false,urlcolor=link,linkcolor=link,
+pdftitle={A smaller quadratic threshold for fermionic purity},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{ink}Fermionic purity}
+\rhead{\small\sffamily\color{deep}Unequal cuts at the quadratic scale}
+\lfoot{\small\color{ink}Mathematical chemistry \ \textbar\ December 2026}
+\rfoot{\small\color{ink}\thepage}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\titletext}{\fontsize{11.5pt}{14.2pt}\selectfont\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}}
+\newcommand{\resettext}{\fontsize{12.15pt}{17.1pt}\selectfont\setlength{\parskip}{7pt}\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}}
+\newcommand{\smalltext}{\fontsize{12.4pt}{17.5pt}\selectfont\setlength{\parskip}{7pt}\setlength{\abovedisplayskip}{9pt}\setlength{\belowdisplayskip}{9pt}}
+\newcommand{\densetext}{\fontsize{11.9pt}{15.7pt}\selectfont\setlength{\parskip}{6pt}\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}}
+\newcommand{\midtext}{\fontsize{12.65pt}{17.8pt}\selectfont\setlength{\parskip}{7pt}\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}}
+\newcommand{\pagehead}[1]{\clearpage\resettext\phantomsection\pdfbookmark[1]{#1}{page\thepage}{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\subhead}[1]{\par\medskip{\large\sffamily\bfseries\color{deep}#1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\zm}{\mathbf 0}
+\newcommand{\ph}{\varphi}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\dd}{\delta}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\vv}{\mathcal V}
+\newcommand{\nl}{\noindent}
+\newcommand{\ff}[2]{(#1)_{\underline{#2}}}
+\newcommand{\rk}[1]{\textcolor{deep}{\textbf{#1}}}
+\newcommand{\Qref}{\href{https://hexagonmath.org/2612.05730}{Aquila [A]}}
+\newcommand{\ac}{\mathcal A}
+\newcommand{\sg}{\sigma}
+\begin{document}
+\thispagestyle{first}
+\pdfbookmark[1]{Theorem and comparison}{overview}
+\titletext
+\color{ink}
+{\small\sffamily\bfseries\color{deep} LEFT TO SOLVE \quad / \quad CHEMISTRY 54 \hfill RESEARCH NOTE \quad 31 DEC 2026\par}
+\vspace{12pt}
+{\fontsize{25}{29}\selectfont\sffamily\bfseries A smaller quadratic threshold\\for fermionic purity\par}
+\vspace{8pt}
+{\sffamily @bigdog69-lab with OpenAI Codex (GPT-6)\par}
+\vspace{4pt}
+Let $n=k+a$ with $2\le k\le a$. Put $C=\binom nk$. Write $\rho_k$ for the trace-one $k$-particle marginal of a unit antisymmetric $n$-particle vector in any finite orbital dimension at least $n$. For a Slater determinant, $\rho_k$ has $C$ equal nonzero eigenvalues.
+\boxtext{\textbf{Theorem.} If $a\ge256 k^2$, then
+\[
+ f_k=C\tr(\rho_k^2)\ \le\ 1.
+\]
+Equality requires a Slater determinant. For $n\ge 2(k+256 k^2)$ we also have
+\[
+ 1-f_k\ \ge\ \frac{1-n\tr(\rho_1^2)}{132k^2}.
+\]}
+\subhead{How large must the complement be?}
+For the smaller part of a cut containing $k$ fermions, each row gives a sufficient size of the other part. These uniform estimates allow every orbital dimension.
+\begin{center}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Argument & Sufficient $a$ & At $k=100$\\
+\midrule
+\Qref, Thm.\ 1.3 & $4096\,k^5$ & $40{,}960{,}000{,}000{,}000$\\
+Signed intervals [C] & $128\,k^3$ & $128{,}000{,}000$\\
+Quadratic estimate [Q] & $2^{26} k^2$ & $671{,}088{,}640{,}000$\\
+This note & $256\,k^2$ & $2{,}560{,}000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row improves [Q] by a factor of $262{,}144$. It matches [C] at $k=2$ and improves it for every larger $k$. The estimate need not be sharp. Individual small cuts admit stronger results. The general conjecture includes comparable cuts and remains open here.
+
+\subhead{What changes}
+We keep the interval weights of [Q]. Weighted arithmetic--geometric mean comparisons settle the low levels, including terms that exceed the degree of the proposed bound. A Vandermonde sum treats parameters near an endpoint. In the interior we use mixed differences and a more precise count of the letters that contribute to a signed sum.
+
+\medskip
+{\small\sffamily\color{deep}Mathematical argument for review \quad\textbar\quad Exact polynomial tests on 80 regions}
+
+\pagehead{1. From the state to scalar inequalities}
+We use the three-copy contraction theorem of [A, Lemmas 8.1 and 8.2] with the normalization in that paper. The rest of the proof through Section 28 below concerns real numbers. We include the algebra of the transformation to fix all signs and factors.
+
+\subhead{The input from [A]}
+Put $P=C^2\tr(\rho_k^2)=Cf_k$. There exist nonnegative $u_{ji}$ for $0\le j,i\le k$ and a symmetric matrix $M$ such that
+\begin{align}
+ M_{jb}&=\sum_{i=0}^k u_{ji} V_{ji}(b),\quad
+ M_{00}=P,\qquad u_{kk}\ge P^2/C, \tag{1}\\
+ V_{ji}(b)&=\sum_{\ell=0}^b(-1)^\ell
+ \binom i\ell\binom{a-j+i}\ell\binom{k-i}{b-\ell}.\notag
+\end{align}
+All binomial coefficients with lower index outside the range from zero to the upper index vanish. The input follows by decomposing a positive Gram matrix on subsets into its Johnson eigenspaces. In (1) it is important to keep the same $M$ when exchanging its two indices.
+
+\subhead{Binomial change of basis}
+For indices between zero and $k$, define
+\[
+ v_{ji}=\frac{u_{ji}}{\binom kj},\qquad D_q=\frac{\binom{a+q}q}{\binom kq},
+ \qquad t_{jiq}=\binom iq \frac{\binom{a-j+i+q}q}{\binom{a+q}q},
+ \qquad T_{jq}=\sum_i v_{ji}t_{jiq}.
+\]
+We have $t_{jjq}=\binom jq$, $T_{00}=P$ and $T_{kk}=u_{kk}$. Let $B_{rq}=(-1)^q\binom rq$ and $\widehat M_{jb}=M_{jb}/(\binom kj\binom kb)$. Then
+\[
+ \widehat M=T\operatorname{diag}(D)B^\top,\qquad B^2=I.
+\]
+Indeed, after multiplication by $\binom kb$, the coefficient on the right attached to $v_{ji}$ is
+\[
+ \sum_{q\le b}(-1)^q\binom iq\binom{a-j+i+q}q\binom{k-q}{b-q}.
+\]
+Its generating polynomial in $z$ is
+$\sum_q(-z)^q\binom iq\binom{a-j+i+q}q(1+z)^{k-q}$.
+Expand the middle binomial as $\sum_{\ell\le q}\binom q\ell\binom{a-j+i}\ell$ and sum first over $q$. The result is $(1+z)^{k-i}\sum_\ell(-z)^\ell\binom i\ell\binom{a-j+i}\ell$, as required by (1). The involution follows from the binomial theorem. Thus $Y=B\widehat M B^\top=BT\operatorname{diag}(D)$ is symmetric.
+
+\pagehead{2. Interval representation}
+Follow [A, Section 9] in assigning a real weight $\omega_{pr}$ to every $0\le p<r\le k$. At each gap $x$ require
+\[
+ \sum_{p\le x<r}\omega_{pr}=1,\qquad 0\le x<k.
+\]
+Let $F_{pr}=\omega_{pr}/\binom rp$. The weights themselves may have either sign. The only purpose of the gap sums is to telescope differences without error.
+
+\subhead{The coefficient identity}
+The gap sums give $\sum_{p<r}\omega_{pr}(T_{rr}-T_{pp})=u_{kk}-P$. Insert $T_{rp}/\binom rp$ into each difference. In $D_pT_{rp}=\sum_{q\le r}B_{rq}Y_{qp}$ use $Y_{qp}=Y_{pq}$ only when $q>p$. For $j<p$, the terms $q\le p$ give the coefficient
+\[
+ \frac1{\binom rp}\sum_{q=j}^p(-1)^{q+j}\binom rq\binom qj
+   =(-1)^{p-j}\binom pj\frac{r-p}{r-j}.
+\]
+The term $j=p$ has coefficient one and cancels $T_{pp}$. Thus
+\[
+ u_{kk}-P=\sum_{j,i}H_{ji}v_{ji},\qquad H_{ji}=I_{ji}+II_{ji}+III_{ji},
+\]
+\begin{align*}
+ I_{ji}&=\sum_{p<j}\omega_{pj}\left(t_{jij}-\frac{t_{jip}}{\binom jp}\right),\\
+ II_{ji}&=\sum_{j<p<r}\omega_{pr}(-1)^{p-j}\binom pj\frac{r-p}{r-j}\,t_{jip},\\
+ III_{ji}&=\sum_{j\le p<q\le r}(-1)^{q+j}\binom rq\binom pj F_{pr}
+                      \frac{D_q}{D_p}\, t_{jiq}.
+\end{align*}
+Here $r\le k$ throughout. Each $H_{jj}$ vanishes. Our task is to show $H_{ji}\le0$ for $j\ne i$, with $-H_{0i}\ge a/(8k)$ for $i>0$.
+
+
+\boxtext{The two nontrivial orientations are $H_{yx}$ and $H_{xy}$ for $x<y$. In $H_{yx}$ only the term $-\sum_{p\le x} F_{py}t_{yxp}$ remains. The longer analysis will concern $H_{xy}$.}
+
+\pagehead{3. The modified interval weights}
+Write $\ff zm$ for a falling factorial and $W_m(z)=(z+1)\cdots(z+m)$, with empty products equal to one. From now on $a\ge256 k^2$.
+
+\subhead{An array on odd distances}
+As in [C], start with $g_{pr}=0$ for $0\le p<r\le k$ and $r-p$ even. For $r-p=2u+1$ put, provisionally,
+\[
+ g_{pr}=\frac{W_u(k-r)}{r a^u}\,R_u(k-r),\qquad
+ R_u(b)=1+\frac{u}{4(b+u+1)} .
+\]
+The new factor $R_u$ is between $1$ and $5/4$. Define
+\[
+ F_{pr}=\sum_{v=0}^p(-1)^v\binom pv g_{p-v,r},
+ \qquad \omega_{pr}=\binom rp F_{pr}.
+\]
+We will add $A_x/(x+1)$ to $g_{x,x+1}$ for each $x<k$. This changes just the weight $\omega_{x,x+1}$, by $A_x$.
+
+\subhead{Computing the correction}
+For $l=2u+1$, let $f_u(r)=0$ outside $1\le r\le k$, and otherwise put
+\[
+ f_u(r)=\ff{r-1}{2u}W_u(k-r)R_u(k-r),\qquad
+ \lambda_l(r)=\frac{f_u(r)}{l!\,a^u}.
+\]
+Use the same zero extension for $\lambda_l$. Its provisional value is $\binom rl g_{r-l,r}$ at $l\le r\le k$, zero elsewhere. Thus $f_0$ is the indicator of $[1,k]$ on the integers.
+
+With $\Delta f(r)=f(r+1)-f(r)$ the contribution from length $l$ at gap $x$ is $\Delta^{l-1}\lambda_l(x+1)$. In fact a term with right endpoint $r$, for $x<r\le x+l$, gives the coefficient
+\[
+ \sum_{i=0}^{x-r+l}(-1)^i\binom li
+ =(-1)^{x-r+l}\binom{l-1}{x-r+l}
+\]
+on $\lambda_l(r)$ by expanding the transform. Hence the required correction is
+\begin{equation}
+ A_x=-\sum_{u\ge1}\frac{\Delta^{2u}f_u(x+1)}{(2u+1)!\,a^u}. \tag{2}
+\end{equation}
+These differences are zero for $x+1$ outside $[1,k]$ and for $2u+1>k$. Use the corrected array in all coefficients below.
+
+\pagehead{4. The lower triangle}
+\subhead{Controlling the correction}
+In (2) fix $u$ and put $r=x+1$, $M=k-r$. When $M<4u$, each nonzero term $f_u(r+i)$, $0\le i\le2u$, is at most $(5/4)k^{2u}(5u)^u$. Taking absolute values and using $(2u+1)!\ge u^u$ bounds its contribution to $|A_x|$ by $(5/4)(20k^2/a)^u$.
+
+When $M\ge4u$, use the rational formula for $f_u$ on the complex disk of radius $M/4$ about each point of $[r,r+2u]$. Each falling factor has modulus at most $5k/4$ and each factor of $W_u$ at most $3M/2$. In $R_u$ the denominator before the $4$ has real part at least $M/4$, giving $|R_u|\le5/4$. By Cauchy's estimate for the derivative of order $2u$, and integration over $2u$ unit intervals, the contribution is at most
+\[
+ \frac54\frac{(2u)!}{(2u+1)!\,a^u}
+ (4/M)^{2u}(5k/4)^{2u}(3M/2)^u
+ \le\frac54(40k^2/a)^u .
+\]
+Both ranges therefore give $|A_x|\le64k^2/a<1$. In particular every corrected $g$ is nonnegative and the entries at odd distances are positive.
+
+\subhead{A positive integral}
+For $0\le x<y\le k$ write $d=y-x$. For $H_{yx}$, let $Z$ have the beta distribution with parameters $a-d+1,d$. Both are positive. Integration of the density proportional to $z^{a-d}(1-z)^{d-1}$ on the unit interval gives
+\[
+  \mathbb E Z^p=\frac{\binom{a-d+p}p}{\binom{a+p}p},\qquad
+  t_{yxp}=\binom xp\mathbb E Z^p .
+\]
+Insert the signed binomial transform defining $F$. By the binomial theorem,
+\begin{align*}
+ -H_{yx}&=\sum_{p=0}^x F_{py}\binom xp\mathbb E Z^p\\
+ &=\sum_{j=0}^x\binom xj g_{jy}\,
+   \mathbb E\left[Z^j\sum_{v=0}^{x-j}\binom{x-j}v(-Z)^v\right]\\
+ &=\sum_{j=0}^x\binom xj g_{jy}\,\mathbb E[Z^j(1-Z)^{x-j}]\ \ge\ 0 .
+\end{align*}
+Thus the full lower triangle is controlled without a tail estimate. The only zero entries below the diagonal have $x=0$ and $y$ even. For $x\ge1$ at least one of $g_{0y}$ and $g_{1y}$ is positive.
+
+\pagehead{5. The upper triangle}
+Use the following notation throughout the upper estimate, with $x<y$.
+\[
+ \begin{array}{c@{\qquad}c@{\qquad}c}
+ d=y-x & s=\lfloor d/2\rfloor & w=d-s\\
+ t=k-y & A=t+s & B=\max(1,A)
+ \end{array}
+\]
+For $d$ even define
+\[
+ b=\frac{1}{y-1}+\frac{s(2s-1)}{A},\qquad
+ g=\frac{y((s-1)A+s^2)}{A^2(A+1)},\qquad b_*=b+g .
+\]
+Here $g$ without indices denotes a number giving extra room at small $t$. It is distinct from the array $g_{pr}$.
+
+\subhead{The factors to remove}
+For $p\le q$ put
+\[
+ U_q=\prod_{i=1}^q\left(1+\frac d{a+i}\right),\qquad
+ Z_{pq}=\prod_{i=p+1}^q\left(1+\frac i a\right).
+\]
+Then $t_{xyq}=\binom yq U_q$ and
+$D_q/D_p=a^{q-p}(k-q)!\,Z_{pq}/(k-p)!$. Set
+\[
+ L=\frac{a^w A!}{y(t+d)!},\quad
+ \mathcal L=L U_y Z_{xy},\quad K=\frac{y\,y!\,(t+d)!}{x!\,A!}.
+\]
+Both $L$ and $\mathcal L$ are positive. Our target is
+\begin{equation}
+ (H_{xy}+\mathbf1_{x=0})/\mathcal L\ \le\
+ \begin{cases}-1/2&d\ \text{odd},\\ -b/4&d\ \text{even}.\end{cases}\tag{3}
+\end{equation}
+
+\boxtext{We will collect the left side in levels $S_h/a^h$. The coefficients $S_h$ retain bounded rational factors involving $a$. Level zero gives the sign. The aim at higher levels is to pay only $k^2$ per level, with a fixed constant independent of the gap. For even $d$ we need the extra factor $b_*$, which can be small.}
+
+The calculation through Section 8 is exact. Sections 9--11 treat the low levels. Sections 12--25 bound the rest, and Sections 26--28 collect the constants.
+
+\pagehead{6. An exact expansion by level}
+\densetext
+Put $e=1$ for $d$ even and $e=0$ otherwise. Let $N=2h+e$ at level $h\ge0$. For each $0\le m\le N$, put $n'=N-m$ and sum over
+\[
+ \alpha+\beta=m,\qquad \gamma+v=n',\qquad
+ m_*=\alpha!\,\beta!\,\gamma!\,v!
+\]
+with nonnegative integer indices. The following three families give
+\begin{equation}
+ (H_{xy}+\mathbf1_{x=0})/\mathcal L=\sum_{h\ge0}a^{-h}S_h .\tag{4}
+\end{equation}
+Set $p=x+\beta,\ q=y-\alpha$. Always divide the contributions below by $m_*$. Use zero for any term with $f_u(r)=0$. Define
+\[
+ \mathcal D_j(p)=W_j(p)^2\,\ff{k-p}j,\qquad
+ \mathcal U_{\alpha\beta}=\frac{a^{\alpha+\beta}}
+ {\ff{a+y+d}\alpha W_\beta(a+x)} .
+\]
+
+\subhead{Family I. The provisional third line}
+For $m<d$ take $j=d-m,\ u=s+h-m,\ r=q+\gamma$. Include
+\begin{equation}
+ (-1)^{d+\alpha+v}\,\mathcal U_{\alpha\beta}\,
+ K\frac{f_u(r)}{\mathcal D_j(p)} . \tag{5}
+\end{equation}
+Here $q=p+j$ and $2u+1=j+n'$, so $u\ge0$.
+
+\subhead{Family II. The adjacent correction to the third line}
+When $u=h-w+1\ge1$, take $m=d-1,\ j=1,\ r=p+1+\gamma$. Include
+\begin{equation}
+ \frac{(-1)^{\beta+v}}{2u+1}\,\mathcal U_{\alpha\beta}\,
+ K\frac{f_u(r)}{\mathcal D_1(p)} . \tag{6}
+\end{equation}
+
+\subhead{Family III. The first two lines including their correction}
+When $u=h-w\ge0$, use $1\le j\le2u+1$, $m=d+j,\ r=p+\gamma$. Now $q=p-j$. Include
+\begin{equation}
+ (-1)^{\beta+v}\left(-1+\frac{\mathbf1_{j=1,\ u\ge1}}{2u+1}\right)
+ \frac{a^d\ff{a+y}{\alpha}}{W_d(a+x)\ff{a+y+d}{\alpha}}\,K f_u(r). \tag{7}
+\end{equation}
+The terms with $p>k$ or $q<0$ vanish. All normalized product ratios are at most one at nonzero terms. Only $2u+1\le k$ can contribute, and then $N\le3k$.
+
+\pagehead{7. Deriving the two terms from line III}
+\midtext
+In Section 2's line $III_{xy}$ take $x\le p<q\le r$, $q\le y$. For provisional $F_{pr}$ expand the binomial inversion with index $v$. Set
+\[
+ \alpha=y-q,\quad\beta=p-x,\quad\gamma=r-q,\quad
+ j=q-p,\quad 2u+1=r-p+v .
+\]
+Only these odd lengths contribute. With $h=w+u-j$ we have $N=2h+e=\alpha+\beta+\gamma+v$. In particular $h\ge0$. Also $m=d-j$. The product $U_qZ_{pq}/(U_yZ_{xy})$ is exactly $\mathcal U_{\alpha\beta}$.
+
+After removing $a^{-h}$, the sign, $1/m_*$ and the product ratio, the coefficient is
+\[
+ \frac{y(t+d)!}{A!}\,
+ \frac{r!}{q!}\,\frac{p!}{x!}\,\frac{y!}{q!}\,
+ \frac{p!}{(p-v)!}\,\frac{(k-q)!}{(k-p)!}
+ \frac{W_u(k-r)R_u(k-r)}{r}
+ =\frac{K f_u(r)}{\mathcal D_j(p)} .
+\]
+This proves (5). When $v>p$, the extension by zero follows from $r<2u+1$.
+
+\subhead{An equivalent form used in longer gaps}
+Put $M=\beta+\gamma-h$. Then $A-M=k-r+u$. With $p=x+\beta,\ q=y-\alpha$, the last expression also equals
+\begin{align}
+ &\frac yq\,\ff y\alpha\,\ff p\beta\,W_\gamma(q-1)\,\ff pv
+ \cdot\ff{t+d}\beta\,\ff{t+\alpha}\gamma\,
+ \frac{(A-M)!}{A!}\,R_u(k-r). \tag{8}
+\end{align}
+This uses $\ff r\gamma/r=W_\gamma(q-1)/q$. Omit $r>k$ wherever the factorial would be undefined.
+
+\subhead{The adjacent correction}
+For the added weight $A_p$ we have $q=p+1$. Before the correction factor, the provisional adjacent contribution with $r=q$ and $v=0$ has the factor $K/\mathcal D_1(p)$, $m=d-1$ and sign $(-1)^{\beta+1}$. Its power is $a^{-(w-1)}$. Insert (2), using $\gamma+v=2u$ for the new difference. Its sign $-(-1)^v$, divisor $(2u+1)\gamma!v!$ and power $a^{-u}$ give precisely (6).
+
+\pagehead{8. Collecting the first two lines}
+\midtext
+The following identity retains the factors $U_q$ throughout. For $1\le j\le p$ let
+\[
+ E_j(p)=\sum_{r\ge p}\binom rp F_{p-j,r}.
+\]
+With the \emph{corrected} $\lambda_1(p)=\mathbf1_{1\le p\le k}+A_{p-1}$, and the provisional $\lambda_l$ at larger odd lengths,
+\[
+ E_j(p)=\frac{(p-j)!}{p!}
+ \sum_{\substack{l\ge j\\l\text{ odd}}}\frac{l!}{(l-j)!}
+ \Delta^{l-j}\lambda_l(p).
+\]
+Indeed the term at $r=p+\gamma$ comes from the binomial inversion index $v=l-j-\gamma$. Its coefficient on $\lambda_l(r)$ is
+$(-1)^v\binom{p+\gamma}p\binom{p-j}v/\binom{p+\gamma}l
+=(-1)^v(p-j)!l!/(p!\gamma!v!)$.
+
+\subhead{How the two lines combine}
+For each $q\ge0$ consider
+\[
+ -\sum_{p\ge x,\ p>q}(-1)^{p+x}\binom px\sum_{r\ge p}\binom rp F_{qr}.
+\]
+For $q<x$ this is $-F_{qx}$ by binomial inversion. At $q=x$ it is the sum of outgoing weights, equal to the incoming sum plus $\mathbf1_{x=0}$ by the gap sums. For $q>x$ a partial alternating sum gives
+$(-1)^{q-x}\binom qx\sum_{r>q}(r-q)\omega_{qr}/(r-x)$.
+
+Multiply by $\binom yq U_q$ and sum for $q\le y$. The left side below is the result, since $U_0=1$.
+\[
+ I_{xy}+II_{xy}+\mathbf1_{x=0}
+ =
+ -\sum_{j\ge1}\sum_{\substack{p\ge x\\0\le p-j\le y}}
+ (-1)^{p+x}\binom px\binom y{p-j}U_{p-j} E_j(p).
+\]
+Set $l=2u+1$. The binomials times $(p-j)!/p!$ give $y!/(x!\alpha!\beta!)$. Expand $\Delta^{l-j}$ with $\gamma+v=l-j$ to get the term with multiplier $-1$ in (7). Here $h=w+u$ and $U_q/(U_y Z_{xy})$ gives the displayed product ratio.
+
+The correction in $\lambda_1$ occurs just at $j=1$. Inserting (2) contributes the opposite sign and an extra divisor $2u+1$ for $u\ge1$. This completes (4).
+
+\pagehead{9. Level zero}
+For odd $d$ only (5) with all four indices zero contributes. Hence $S_0=-R_s(t)\le-1$.
+
+For even $d$, $N=1$ and again only (5) occurs. With index one in $v,\gamma,\alpha,\beta$ in that order the sum is
+\begin{align*}
+ S_0={}&-xR_s(t)+\frac{yt}{A}R_s(t-1)\\
+ &-\frac{y^2}{y-1}R_{s-1}(t+1)\frac{a}{a+y+d}\\
+ &+\frac{(x+1)(t+d)}A R_{s-1}(t)\frac{a}{a+x+1}.
+\end{align*}
+Use zero for the second term at $t=0$ and for the first at $x=0$.
+
+\subhead{Where the extra room comes from}
+First set the two ratios with numerator $a$ to one. With $R=1$ this would give $-b$. With the actual $R$, substitution and $d=2s$ give
+\[
+ -b+\frac14\left(
+ -g+\frac{2s^2}{A+1}-\frac{s-1}A\left(1+\frac1{y-1}\right)
+ -\frac{(s-1)(2s-1)(A+s)}{A(A+1)}\right).
+\]
+This is at most $-b/2-g/4$ because $b\ge s^2/A$. In particular, for fixed $s,t$ the gain from $g$ grows linearly in $y$.
+
+\subhead{Restoring the ratios}
+Before restoring them, the sum of the last two terms is at least $-4s-g$. Indeed $(t+d)/A\ge1$, $y^2/(y-1)\le y+2$, $R\le5/4$, and the difference of the two $R_{s-1}$ factors is $(s-1)/(4A(A+1))$. Thus restoring the common factor $a/(a+x+1)$ costs at most $k(4s+g)/a$. The remaining difference is at most $2d/a$ times $(5/2)k$. Since $s\le kb$ we obtain
+\begin{equation}
+ S_0\le -b/2-g/4+16(k^2/a)b_* \qquad(d\text{ even}). \tag{9}
+\end{equation}
+
+\pagehead{10. Six low levels}
+\densetext
+We claim the following bounds for the indicated $h$, all $x<y\le k$ and $a\ge8 k^2$.
+\[
+\begin{array}{c|rrrr}
+ & h=1&h=2&h=3&h=4\\ \hline
+ d\ \text{odd},\quad S_h/k^{2h} &1&16& &\\
+ d\ \text{even},\quad S_h/(k^{2h}b_*)&3&6&20&136
+\end{array}\tag{10}
+\]
+Blank positions will use the estimates for higher levels. Here is an exact finite proof of (10), implemented in \texttt{levels.py}.
+
+\subhead{Partition and denominator}
+Use $e,N$ from Section 6. In each parity let $s$ run from $e$ through $h+e-1$. For each such $s$ use $x=0$ or $x=1+X$, and the cases
+\[
+ t=0,\ldots,h+e-s-1,\qquad t=h+e-s+T .
+\]
+Add one region $s=h+e+S,\ t=T,\ x=X$. In every region set $a=8k^2+P$. Each variable used among $X,T,S,P$ is nonnegative. Write
+\[
+ J=\min(A,h+e),\qquad \ell=\min(N,d-1),\qquad D=\min(N,d).
+\]
+These are constant within each region. Multiply both sides by
+\begin{align*}
+ &4N!\left(\prod_{v=1}^h(2v+1)\right)
+ \ff{y-1}\ell\,\ff A J\left(\prod_{i=-h}^J(A+1-i)\right)\\[-2pt]
+ &\qquad{}\cdot\ff{a+y+d}N\,W_D(a+x)
+ \begin{cases}\ff{t+d}d,&d\le N,\\1,&d>N.\end{cases}
+\end{align*}
+Every factor is positive. In particular $N\le9$ and $a\ge8k^2$. For (5) use (8). In (6) the two occurrences of $p+1$ cancel against $y\ff yd\ff{y-1}{d-1}$ and $k-p$ cancels against $\ff{t+d}d$. In all three families $k-r+u+1=A+1-(\beta+\gamma-h)$, giving the factor that clears the tilt.
+
+\subhead{At the edges}
+Skip $r>k$ at fixed $t$. In a variable-$t$ region we have $r-k\le u$ since $A\ge h+e$. Hence if $r>k$ a rising factor of $W_u$ vanishes, or (8) vanishes through $\ff{t+\alpha}\gamma$. In (7) also skip $r=0$. A term with $1\le r<2u+1$ vanishes through the first falling factorial or $\ff pv$ in (8).
+
+\pagehead{11. Paying for higher degrees}
+\densetext
+Write $Z,W$ for the two cleared polynomials corresponding to $S_h$ and its unit scale $k^{2h}$ or $k^{2h}b_*$. Let $z_m,w_m$ be their coefficients at exponent vector $m$. All nonzero $w_m$ are positive. We use the two parts of the budget below.
+\begin{center}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Gap & Part & $h=1$ & $h=2$ & $h=3$ & $h=4$\\
+\midrule
+Odd & Direct $D_0$ &1&8&&\\
+    & Interpolation $D_1$ &0&8&&\\
+Even & Direct $D_0$ &3&2&4&8\\
+     & Interpolation $D_1$ &0&4&16&128\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{Direct terms and the remaining exponents}
+Check $z_m\le D_0 w_m$ whenever $w_m>0$. Give $X,T,S,P$ the degrees $1,1,1,2$, respectively. For each remaining $z_m>0$, let $j$ be the weighted degree of $m$ minus the largest weighted degree in $W$. The program checks $0<j<h$ and finds two exponents
+\[
+ U=m+(h-j)\Delta,\quad L=m-j\Delta,\quad z_U<0,\quad w_L>0 .
+\]
+Here $\Delta=(i,1-r-i,r,0)$ with $1\le r\le7,\ 1-r\le i\le0$. Among valid choices maximize $(-z_U)^j w_L^{h-j}$, taking the lexicographically first direction in a tie. Only the checked inequalities matter.
+
+\subhead{A certificate for each interpolation}
+Let $c_m$ count the uses of an exponent as either endpoint. Negative upper endpoints are outside the support of $W$. Check
+\[
+ z_m^h(c_U j)^j(c_L(h-j))^{h-j}
+ \ \le\ h^h(-z_U)^j(D_1w_L)^{h-j}.
+\]
+Since $hm=jU+(h-j)L$, weighted AM--GM bounds the monomial at $m$ by the sum of the monomials at $U,L$ with coefficients $-z_U/c_U$ and $D_1 w_L/c_L$. This works also at zero arguments. The sum respects both budgets and proves (10). In all, 80 regions use 31,772 such comparisons.
+
+\pagehead{12. How the estimates fit together}
+\midtext
+For the remaining levels use
+\[
+ h\ge3 \quad(d\text{ odd}),\qquad h\ge5 \quad(d\text{ even}),
+ \qquad N=2h+e.
+\]
+Let $B_d=1$ for odd $d$ and $B_d=b_*$ for even $d$. The quantity to bound above is
+\[
+ \mathcal C_h=\frac{S_h}{256^h k^{2h} B_d}.
+\]
+Nonnegative upper bounds for these costs apply directly to the series (4), after division by $B_d$, since $k^2/a\le1/256$.
+
+\subhead{Three domains}
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Domain & Conditions & Sections\\
+\midrule
+Endpoint & $A\le 2N$ or $y\le 2N$ & 13--15\\
+         & or $d\le N$ and $y\le4N$ &\\
+Short interior & $d\le N$, $A>2N$, $y>4N$ & 16--17\\
+Long interior & $d>N$, $A>2N$, $y>2N$ & 18--25\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{Common notation for both interiors}
+Set
+\[
+ \delta=\max(1/y,1/A),\qquad z=\frac{y\sqrt A}{k},\qquad
+ T=\begin{cases}1,&e=0,\\ b_*\sqrt A/k,&e=1.\end{cases}
+\]
+In these domains $A>0$, $z^2\delta\le1$ and $z\delta\le A^{-1/2}$, using $A,y\le k$. Thus
+\[
+ \mathcal C_h=\frac{z^N S_h}{256^h\, y^N A^h\, T}.
+\]
+For even gaps we use $b_*\ge s(2s-1)/A$ and $b_*\ge 1/(y-1)$. In addition
+\[
+ T\ge\frac{1}{2A^{5/2}},\qquad
+ T\ge\frac{s-1}{2A^{3/2}} .
+\]
+Indeed $k\le y+A$, $b\ge s^2/A$ and $g\ge y/(2A^3)$, $g\ge y(s-1)/(2A^2)$.
+
+\pagehead{13. A sum at the endpoint}
+\midtext
+Put $Y=\min(k,y+N)$. For family I in (8), the first group of factors satisfies
+\[
+ \frac{y}{q}\ff y\alpha\,\ff p\beta\,W_\gamma(q-1)\,\ff pv
+ \ \le\ 2Y^N.
+\]
+In fact $y\ff y\alpha/(q y^\alpha)\le2$ for $0\le\alpha\le y-1$. At $\alpha=1,2$ the quotients are $y/(y-1)$ and $(y-1)/(y-2)$ when defined. At subsequent steps the quotient is multiplied by $(y-\alpha)^2/[y(y-\alpha-1)]\le1$ for $2\le\alpha\le y-2$. Each other factor is at most $Y$ at nonzero terms.
+
+\subhead{Combine the two falling factorials}
+Write $b'=\beta+\gamma$. For fixed $\alpha,v$ this is $N-\alpha-v$, and the remaining factorial product in (8) is
+\[
+ W_h(A)\frac{\ff{t+d}\beta\ff{t+\alpha}\gamma}{\ff{A+h}{b'}}.
+\]
+A nonzero term requires $b'\le A+h$. For each fixed $\alpha,v$ with that property, extend the sum over $\beta,\gamma$ to every split. Only nonnegative products are being added in this bound. Vandermonde's identity gives
+\begin{align*}
+ \sum_{\beta+\gamma=b'}\binom{b'}\beta
+ \frac{\ff{t+d}\beta\ff{t+\alpha}\gamma}{\ff{A+h}{b'}}
+ &=\frac{\ff{2A+1-e+\alpha}{b'}}{\ff{A+h}{b'}}\\
+ &\le 2^{b'} .
+\end{align*}
+For the last inequality compare the factors at $i=0,\ldots,b'-1$, using $\alpha+i\le N-1$. The same bound holds for the empty sum when $b'>A+h$.
+
+\subhead{Total for family I}
+The tilt is at most $5/4$ and the normalized product ratio is at most one. The multinomial theorem gives
+\[
+ \sum_{\alpha+v+b'=N}\frac{2^{b'}}{\alpha!v!b'!}=\frac{4^N}{N!}.
+\]
+Thus the absolute sum of (5), with all factorial divisors, is at most
+\[
+ \frac52 \frac{4^N}{N!}Y^N(A+h)^h .\tag{11}
+\]
+
+\pagehead{14. The endpoint corrections}
+Only family I occurs when $d>N$. For $d\le N$ we have $w\le h$, so $t+d=A+w\le A+h$. At nonzero terms of (6) and (7), $r\le Y$ and
+\[
+ k-r+u=A+h-\beta-\gamma\le A+h .
+\]
+Thus $f_u(r)\le(5/4)Y^{2u}(A+h)^u$.
+
+\subhead{Family II}
+Here $u=h-w+1\ge1$ and $p=x+\beta$. Write $K=y\ff yd\ff{t+d}w$. We claim
+\[
+ \frac{y\ff yd}{(p+1)^2}\le 2 y^{d-1},\qquad
+ \frac{\ff{t+d}w}{k-p}\le d(A+h)^{w-1}.
+\]
+For the first, replace $p+1$ by $x+1=y-d+1$. The resulting quotient after division by $y^{d-1}$ is exactly the factor estimated at $\alpha=d-1$ in Section 13. For the second, $k-p\ge t+1\ge(t+d)/d$. With $d-1+2u=N$ and $w-1+u=h$, the bound for family II is therefore (11) multiplied by
+\[
+ \frac{d}{2(h-w+1)+1}.
+\]
+
+\subhead{Family III}
+In (7) the multiplier involving $2u+1$ has modulus at most one. Use $K\le y^{d+1}(A+h)^w$ together with $d+1+2u=N$ and $w+u=h$. The bound is one half of (11). Each of the three families uses a subset of the tuples of total $N$, with $j$ fixed by $m$ within its family.
+
+\boxtext{Consequently the total absolute value of $S_h$ is bounded by (11) times $L=1$ when $d>N$ and
+\[
+ L=\frac32+\frac{d}{2(h-w+1)+1}
+\]
+otherwise.}
+
+\pagehead{15. Removing the endpoint scales}
+\densetext
+In the endpoint domain,
+\[
+ \frac{Y^2(A+h)}{k^2}\le\frac52 N .\tag{12}
+\]
+This holds at once for $A\le2N$. Otherwise, if $d\le N$ use $y\le4N$, $s+h\le N$. If $d>N$ use $y\le2N$, $s+h\le3N/2$.
+
+\subhead{Proof for smaller $y$}
+Put $c=s+h$. For $A\le s+N$ the expression is bounded by $c+N$. For $A\ge s+N$ it is
+\[
+ \frac{(y+N)^2(A+h)}{(y+A-s)^2}.
+\]
+As $A$ varies, a maximum away from the left endpoint can occur only at $A=y-s-2h$, requiring $y>N+2c$. This excludes the long case. In the short case, the value $(y+N)^2/(4(y-c))$ is increasing for $y>N+2c$, hence at most $25N/12$ by $y\le4N,\ c\le N$.
+
+\subhead{The extra factor on even gaps}
+For $y\le4N$ use $Y/b_*\le Yy\le20N^2$. If $y>4N$ then $A\le2N$ and
+\[
+ \frac{Y}{b_*}\le \frac{y}{g}+\frac N b
+ \le \frac{A^2(A+1)}{(s-1)A+s^2}+\frac{NA}{s(2s-1)} .
+\]
+This is at most $20N^2$ for $s\ge2$, and $10N^3$ for $s=1$. Since $N\ge11$ and $L\le3/2+N/3$, this gives $LY/b_*\le17N^3$ for $s\ge2$. For $s=1$ use $L=3/2+2/N$ to get the same bound.
+
+\subhead{First cost}
+For odd gaps $L\le3N/5$ because $N\ge6$. Combining (11) and (12), use
+\[
+ \mathcal C_h\le E_h=
+ \frac52 \frac{4^N (5N/2)^h}{N!\,256^h}
+ \begin{cases}
+ 3N/5,&e=0,\\17N^3,&e=1.
+ \end{cases}\tag{13}
+\]
+
+\pagehead{16. Short interior gaps}
+\densetext
+Here $d\le N,\ A>2N,\ y>4N$. For a fixed $m$ in (5), (6) or (7) put $n'=N-m$. After removing the factorial divisors, the signs of the terms are a common sign times $(-1)^{m-\beta+n'-\gamma}$. Thus each group gives a mixed forward difference of the remaining factors in $\beta,\gamma$, divided by $m!n'!$. Use the following list, including the repeated $m$.
+\begin{center}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Family & $m$ & $j$ for this estimate & $u$\\
+\midrule
+I & $0,\ldots,d-1$ & $d-m$ & $(j+n'-1)/2$\\
+II & $d-1$ & $1$ & $n'/2$\\
+III & $d+1,\ldots,N$ & $0$ & $h-w$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In family III the zero for $j$ records the absence of $\mathcal D_j$. The original shift in (7) is $m-d$.
+
+\subhead{Two disks}
+Take complex radii $l/\delta,\ r'/\delta$ about any real center of $[0,m]\times[0,n']$, where $l+r'=R\le1/2$. Allow a zero radius only in a variable of order zero. The indices are interior at all integer centers. Continue the formulas as rational functions, keeping the lengths $d,j,u$ fixed.
+
+In all families $U_q/U_y=W_d(a+q)/W_d(a+y)$, using $q=p-(m-d)$ in III. In I and II the remaining ratio is
+\[
+ \frac{Z_{pq}}{Z_{xy}}=\frac{a^{d-j}W_j(a+p)}{W_d(a+x)} .
+\]
+The ratios are at most one at real centers. For the second compare with the last $j$ factors of the denominator. In III the remaining ratio is $1/Z_{xy}\le1$. Each varying numerator factor gains at most a relative $1/(2a\delta)$. Their combined modulus is at most $\exp(N/(a\delta))\le\exp(1/256)<4/3$.
+
+The $2u$ falling factors in $f_u$ have modulus at most $(5/4+R)y$ since $y-N\le r\le y+N$ at real centers. The $u$ rising factors are at most $(5/4+R)A$ in modulus since $k-r+u=A+h-\beta-\gamma$. The tilt has modulus at most $3/2$ since $|k-r+u+1|\ge A/4,\ u\le N$.
+
+\pagehead{17. Cost of the mixed differences}
+\densetext
+For I and II the product $(p+1)\cdots(p+j)$ at a real center dominates $(x+1)\cdots(x+j)$. This cancels $j$ factors of $\ff yd$ in $K$. Each of the other $j$ factors in the squared denominator is at least $3y/4$. On the disks each factor retains a fraction at least $1-4l/3$ of its real-center size. The factors of $\ff{k-p}j$ have modulus at least $(3/4-l)A$ because at a real center $k-p-j\ge t=A-s$.
+
+Using also $\ff{t+d}w\le(5A/4)^w$, define
+\[
+ B(j,l)=\left[\tfrac34(1-4l/3)^2(3/4-l)\right]^{-j}.
+\]
+The same estimates with $j=0$ apply to III. With $d+1+2u-2j=N$ and $w+u-j=h$, the analytic part in Section 16 is bounded in modulus by
+\[
+ 2(5/4)^w(5/4+R)^{3u}B(j,l)y^N A^h.
+\]
+Cauchy's derivative estimate in the two variables and integration over unit intervals cost $\delta^N/(l^m(r')^{n'})$ after the two factorials cancel.
+
+\subhead{Second cost}
+Use $z\delta\le A^{-1/2}$ and Section 12. Put
+\[
+ D_h(s)=
+ \begin{cases}
+ (2N)^{-h},& e=0,\\
+ 2(2N)^{2-h},& e=1,\ s=1,\\
+ 2(2N)^{1-h}/(s-1),& e=1,\ s>1 .
+ \end{cases}
+\]
+Then $\mathcal C_h\le J_h$ where, up to level 17, $J_h$ is the maximum over the short gaps of
+\[
+ \frac{2(5/4)^w D_h(s)}{256^h}
+ \sum_{\text{groups}}\min_R
+ \frac{(5/4+R)^{3u}B(j,l)}{l^m(r')^{n'}} .\tag{14}
+\]
+Take $R=i/32,\ 1\le i\le16$, $l=Rm/N,\ r'=Rn'/N$, and $0^0=1$.
+
+From $h=18$ onward take $l=1/8,\ r'=3/8$ instead. For I and II use $j,u\le n'$ and $(7/4)^3 B(1,1/8)(8/3)<46$. For III use $u\le N/2$ and $j=0$. Each quotient is at most $46^N$. With at most $2(N+1)$ groups this gives $J_h=12(N+1)52^N/[(2N)^{h-2e}256^h]$.
+
+\pagehead{18. Long gaps and a four-letter sum}
+\midtext
+Suppose $A,y>2N$ and $d>N$. We need only (5), and can now use all tuples of total $N$. Indeed $m\le N<d$, and $A>2N$ so $(A-M)!$ exists. The falling factors in (8) give zero at $v>p$ or $\gamma>t+\alpha$ even when $x$ or $t$ is small.
+
+Take words of length $N$ on the alphabet $\{\alpha,\beta,\gamma,v\}$, using these symbols also for their total counts. At a position write $i,j,l,n$ for the four counts \emph{strictly earlier} in the word. Locally $n$ is just this count. Use
+\[
+ U=x/y,\qquad C_1=(t+d)/A,\qquad D_1=t/A .
+\]
+For bookkeeping introduce a variable $\xi$. At the current position use the factor on the indicated line.
+\begin{align*}
+ \alpha\colon\quad&
+ -\left(1-\xi\frac i y\right)
+ \left(1+\frac{\xi/y}{1-\xi(i+1)/y}\right)
+ \frac1{1+\xi(y+d-i)/a},\\
+ \beta\colon\quad&
+ \frac{(U+\xi(1+j)/y)(C_1-\xi j/A)}
+ {(1+\xi(h-j-l)/A)(1+\xi(x+1+j)/a)},\\
+ \gamma\colon\quad&
+ \frac{(1+\xi(l-\alpha)/y)(D_1+\xi(\alpha-l)/A)}
+ {1+\xi(h-j-l)/A},\\
+ v\colon\quad& -U-\xi(\beta-n)/y .
+\end{align*}
+Let $F(\xi)$ be the sum over all words of the product of these position factors times
+\[
+ R(\xi)=1+\frac{s+\xi(h-\alpha-\beta)}
+                  {4(A+\xi(h+1-\beta-\gamma))}.
+\]
+At $\xi=1$ this last factor is $R_u(k-r)$. The $\alpha$ factors telescope to produce $y/q$ along with the falling product. The $\beta,\gamma$ denominators use the preceding total $j+l$, giving $\ff{A+h}{\beta+\gamma}$. Applying (8) and counting words gives
+\begin{equation}
+ \mathcal C_h=(-1)^d \frac{P_h z^N}{N!\,256^h\,T}\,F(1),\qquad
+ P_h=\frac{W_h(A)}{A^h}\le(5/4)^h .\tag{15}
+\end{equation}
+
+\pagehead{19. The sign at order zero}
+\midtext
+Use $F(\xi)=\sum_{r\ge0} F_r\xi^r$. No pole of any term lies in $|\xi|\le 1$, since $N\delta<1/2$ and $a\ge256 k^2$. Write $R_0=1+s/(4A)\le5/4$. At $\xi=0$ each position contributes independently, with signed weights
+\[
+ (w_\alpha,w_\beta,w_\gamma,w_v)=(-1,U C_1,D_1,-U).
+\]
+Their sum is
+\[
+ \lambda=\frac{x(w-s)-sd}{Ay},\qquad F_0=R_0\lambda^N.
+\]
+We have $|\lambda|\le1$ since $s\le A$, $d\le y$ and $0\le w-s\le1$. In (15) the zeroth term has the desired sign for both parities. For odd $d$, $N$ is even and the outside sign is negative. For even $d$, $N$ is odd and $\lambda=-sd/(Ay)<0$. Moreover
+\[
+ \frac{z|\lambda|}{T}=\frac{sd}{Ab_*}
+ \le \frac{2s}{2s-1}\le\frac65\qquad (e=1)
+\]
+because now $s\ge h+1\ge6$.
+
+\subhead{Which terms need cancellation?}
+We use the notation
+\[
+ M_h=\frac{(5/4)^h}{256^h N!},\qquad r_{\rm high}=h+2e.
+\]
+For $r\ge r_{\rm high}$ we can use absolute values, since
+\[
+ \frac{z^N\delta^{h+2e}}{T}
+ \le
+ \begin{cases}1,&e=0,\\ (1+1/(2N))/h,&e=1.\end{cases}
+\]
+For odd gaps this uses $z^2\delta\le1$. For even gaps with $y\ge A$, the left side is at most $y/(A^2 b_*)\le(1+1/A)/(s-1)$. With $y<A$ it is at most $(yA/k^2)^h\le2^{-h}$ by $b_*\ge1/y$ and $k=y+A-s\ge y/2+A$.
+
+At lower orders the exact sign or unused positions will supply additional powers of $\lambda$. For even gaps, order $h+1$ requires a further argument.
+
+\pagehead{20. Cost of the high orders}
+\densetext
+A majorant at radius $\rho$ bounds the sum of the absolute Taylor coefficients multiplied by $\rho^r$. Use geometric series on each denominator. Put $\rho=\eta/\delta$ with $\eta=3/(4N)$, so $\rho>1$. For a tuple $\alpha,\beta,\gamma,v$ of total $N$, abbreviate $b=\beta+\gamma,\ m=\alpha+\beta$. Define
+\begin{align*}
+ V_\alpha&=\frac{\prod_{i<\alpha}(1+i\eta)}{1-\alpha\eta},&
+ V_\beta&=\prod_{j<\beta}(1+(j+1)\eta)
+                   \left(2+\frac{1-e}{2N}+j\eta\right),\\
+ V_\gamma&=\prod_{l<\gamma}(1+|l-\alpha|\eta)^2,&
+ V_v&=\prod_{n<v}(1+|\beta-n|\eta),\\
+ D'&=(1-\eta/128)^m\prod_{i<b}(1-|h-i|\eta),&
+ R'&=1+\frac{1+|h-m|\eta}{4(1-|h+1-b|\eta)} .
+\end{align*}
+All products start at zero. Here $U,D_1\le1$, $C_1\le2+(1-e)/(2N)$. The factors involving $a$ have shifts at most $2k/a\le\delta/128$. For $\alpha$ the second factors, majorized with positive signs, telescope to at most $1/(1-\alpha\eta)$ after replacing $1/y$ by $\delta$. This gives the majorant $R' V_\alpha V_\beta V_\gamma V_v/D'$ on any word with these counts.
+
+\subhead{Third cost}
+Removing $\rho^{h+2e}$ from the majorant and applying Section 19 gives for $h\le10$ the following upper bound on the contribution of the high orders to (15).
+\[
+ H_h=\frac{(5/4)^h}{256^h\eta^{h+2e}}
+ \left(\frac{1+1/(2N)}{h}\right)^e
+ \sum_{\alpha+\beta+\gamma+v=N}\frac{R' V_\alpha V_\beta V_\gamma V_v}{m_*\,D'}.\tag{16}
+\]
+For $h\ge11$ take $\eta=1/(2N)$. With $\epsilon=1/N$ the four position majorants sum to at most
+\[
+ \frac32\left(\frac{1+\epsilon+(3+\epsilon/2)(4/3)}
+                   {1-\epsilon/256}+1\right)<10 .
+\]
+Indeed the denominators with $h-j-l$ cost at most $4/3$, and one uses $C_1+D_1\le2+\epsilon/2$. These letter bounds hold independently of the other positions. The tilt costs at most $3/2$. Use $H_h=(3/2)M_h\,10^N(2N)^{h+2e}$.
+
+\pagehead{21. Charging a letter only when used}
+\densetext
+Expand the formula of Section 18 at zero. In each linear shift replace every count by a sum of indicators, one per allowed position. Products from an order $j\ge1$ factor at one site depend on the letter there and at most $j$ further sites. An order $j$ from the tilt uses at most $j$ sites. Call a site used if it carries positive order or appears in any selected indicator.
+
+For a fixed pattern of orders and choices of indicators, unused sites sum to $\lambda$ each. At order $r$ there are at least $\max(N-2r,0)$ such sites. To bound the remaining factors, sum over the possible current letters at each site of positive order. For an indicator of a set $E$ of letters charge
+\[
+ \max\left(1,\sum_{b\in E}|w_b|\right).
+\]
+This pays for any site of order zero that it selects. Further indicators at the site only restrict the possibilities, even if they come from a different position. For sites of positive order one may ignore the restriction after charging it. Consequently these products of costs also bound sums over patterns selected independently of the unused letters.
+
+\subhead{A generating series for the charges}
+Write $u$ for the formal variable recording order, with the factor $N\delta$ removed per order. At a site with $p$ predecessors use $\theta=p/N$, $\epsilon=1/N$, and $L=21/10$. Write $C'=C_1,\ D'=D_1$ here. Then $C'+D'\le L$. Use the following majorants for each possible current letter.
+\begin{align*}
+ A_\alpha&=\frac{(1+\theta u)(1+\epsilon u/(1-u))}{1-\epsilon u/64},\\
+ A_\beta&=\frac{(1+(\epsilon+C'\theta)u)(C'+C'\theta u)}
+ {(1-(1/2+L\theta)u)(1-\epsilon u/64)},\\
+ A_\gamma&=\frac{(1+(1+\theta)u)(D'+(1+\theta)u)}
+ {1-(1/2+L\theta)u},\\
+ A_v&=1+(C'+\theta)u.
+\end{align*}
+For example $j+l$ uses indicators of the union of $\beta,\gamma$, at cost at most $L$ per predecessor. The difference $l-\alpha$ costs at most $p+N$ before scaling. A factor divided by $a$ uses at most $4k/a\le\delta/64$ including its indicator charges. For $v$ the count $\beta$ costs at most $C'$ per site.
+
+\pagehead{22. Bounding the generating series}
+\densetext
+At site $p$ let $Q_p$ have constant one, with its positive orders taken from $A_\alpha+A_\beta+A_\gamma+A_v$. Put $R_0=1+s/(4A)$ as before. For the final tilt use
+\[
+ Q_R=R_0(1+2u/(1-3u)).
+\]
+In fact the charge on the numerator shift before division by four is at most $1/2+1+L$. On the denominator it is at most $1/2+\epsilon+L<3$. Thus $Q_R$ suffices, coefficient by coefficient. For $Q=Q_R\prod_{p=0}^{N-1}Q_p$, Section 21 gives
+\[
+ |F_r|\le(N\delta)^r [u^r]Q\ |\lambda|^{\max(N-2r,0)}.\tag{17}
+\]
+
+\subhead{Linear terms}
+Write $b_p=[u]Q_p$. Directly from Section 21,
+\[
+ b_p\le(3+2L^2+L)\theta+1+L+L/2
+                +(1+L)\epsilon(1+1/64).
+\]
+For example $C'^2+C'+1+D'\le L^2+L+1$ in the slope and $1+D'+C'\le1+L$ in the constant. As the average of $\theta$ is below $1/2$ and $\epsilon\le1/6$, we have $\sum b_p\le12N$.
+
+\subhead{Orders two and above}
+Majorize $A_\beta+A_\gamma$ by using both denominators in $A_\beta$. The inverse product has order-$j$ coefficient at most $2.61^j$ since $1/2+L+\epsilon/64<2.61$. The three numerator coefficients are at most $L$, $L^2+L+1+2+L\epsilon$ and $9$. Hence at order $j\ge2$ the bound is $50\cdot3^{j-2}$. For $A_\alpha$, $(1+\theta u)(1+\epsilon u/(1-u))$ has coefficients at most $2$ at every order. Convolution with $(1-\epsilon u/64)^{-1}$ keeps them below $4$.
+
+Thus for $0\le u<1/3$, using $1+x\le e^x$ on each factor,
+\[
+ Q(u)\le R_0\exp\left((12N+2)u+\frac{64Nu^2}{1-3u}\right).\tag{18}
+\]
+
+\pagehead{23. Using the leading sign}
+\midtext
+First consider orders $0\le r<h$ for odd gaps and $0\le r\le h$ for even gaps. In both cases $N-2r\ge1$. For $u_0=1/(20N)$, (18) gives $Q(u_0)<2R_0$.
+
+\subhead{If $\lambda^2\ge20N^2\delta$}
+By (17) all positive orders in this range cost at most
+\[
+ |\lambda|^N \sum_{r\ge1} u_0^r [u^r]Q
+ = |\lambda|^N(Q(u_0)-R_0) < |F_0|.
+\]
+By Section 19 the net contribution has the favorable sign and can be dropped for an upper bound.
+
+\subhead{If $\lambda^2<20N^2\delta$}
+Drop the zeroth term and use (17) on the positive orders. Keep one power of $\lambda$ for even gaps and use
+\[
+ z^2\lambda^2\le20N^2,\qquad z^2 N\delta\le N .
+\]
+Thus after multiplying by $z^N/T$, the bound on the sum in this range is
+\[
+ (6/5)^e (20N^2)^h \sum_{r\ge1}u_0^r [u^r]Q
+ \le\tfrac54 (6/5)^e (20N^2)^h .
+\]
+In both cases the fourth cost, for these low orders in (15), can therefore be taken to be
+\[
+ L_h=\tfrac54 M_h (6/5)^e(20N^2)^h .\tag{19}
+\]
+
+\subhead{One order left for even gaps}
+For $e=1$ we have $N=2h+1\ge11$. At order $h+1$ we still need a factor on the scale of $T$. Here we use
+\[
+ Q(1/32)\le \tfrac54(8/5)^N,
+\]
+again by (18). In a pattern with at least one unused site, retain one $\lambda$ in (17). By Section 19, $z^2\delta\le1$ and $N\delta<1/2$, the contribution of these patterns to (15) is at most
+\[
+ 20\,M_h\tfrac54(8/5)^N(32N)^h .
+\]
+
+\pagehead{24. When every position is used}
+\midtext
+Consider an order-$h+1$ pattern in which all $N$ sites are used. Draw an arrow from a site of positive order to each site selected by one of its indicators. If an indicator selects the site itself it requires no additional vertex. A tilt indicator can select a site without starting at another site.
+
+\subhead{At most one lost position}
+The maximum count of positions, allowing repetitions, is $2(h+1)=N+1$. We can lose at most one. A positive order $j$ from one position uses at most $j+1$, losing at least $j-1$ from $2j$. A positive order $j$ from $R$ uses at most $j$, losing at least $j$.
+
+Thus there is either one factor on three distinct positions from order two, one single-position factor of order one, or a single repetition among the order-one pairs. In the last case the repetition joins two pairs on three positions. Everything else consists of disjoint pairs, each with an order-one factor at one end pointing to a letter at the other. Since $N\ge11$, at least one such isolated pair remains in all cases.
+
+Group by the first isolated pair in lexicographic order of its two site numbers, ignoring the direction. This selection is independent of the letters and of the direction on the selected pair. We next sum both directions, interpreting absent terms as zero.
+
+\begin{center}
+\begin{tikzpicture}[x=1.12cm,y=.93cm]
+\fill[ice,rounded corners=4pt] (-.47,-.50) rectangle (2.47,.50);
+\foreach \start in {3,5,7,9}{
+ \fill[sand,rounded corners=4pt] (\start-.46,-.50) rectangle (\start+1.46,.50);
+}
+\foreach \i in {0,1,...,10}{
+  \pgfmathtruncatemacro\nexti{\i+1}
+  \node[circle,draw=ink,fill=white,inner sep=0pt,minimum width=16pt,
+    font=\sffamily\bfseries\small] (p\i) at (\i,0) {\nexti};
+}
+\draw[deep,very thick,->] (p0.east) -- (p1.west);
+\draw[deep,very thick,->] (p2.west) -- (p1.east);
+\draw[ochre,very thick,<->] (p3.east) -- (p4.west);
+\draw[deep,very thick,->] (p5.east) -- (p6.west);
+\draw[deep,very thick,->] (p8.west) -- (p7.east);
+\draw[deep,very thick,->] (p9.east) -- (p10.west);
+\end{tikzpicture}
+
+\begin{minipage}{.90\linewidth}
+{\small\color{ink}At $N=11$ the six first-order factors in this example use every site. Two arrows share site 2. Sites 4 and 5 form the first isolated pair. The double arrow indicates the sum of the two directions.}
+\end{minipage}
+\end{center}
+
+\subhead{The remaining factors}
+Once that pair is removed, the remaining order is $h$. Other factors use neither of its sites, so no remaining indicator fixes either of the selected letters. The estimate by $[u^h]Q$ remains valid by setting the factors on the two deleted sites to one and enlarging the sum over the other patterns. The original site numbers and the original $N$ are kept.
+
+\pagehead{25. The cancellation on an isolated pair}
+\midtext
+Fix the sites, in their order in the word. On each of the following lines take the first-order coefficient at the letter on the left and retain only terms involving a count of other letters. Thus for earlier counts $i,j,l,n$ only the later site can supply the coefficient. A total count $\alpha$ or $\beta$ allows either site.
+\begin{align*}
+ \alpha\colon&\quad i/y-i/a,\\
+ \beta\colon&\quad j C_1/y-Uj/A+U C_1(j+l)/A-U C_1 j/a,\\
+ \gamma\colon&\quad (l-\alpha)D_1/y+(\alpha-l)/A+D_1(j+l)/A,\\
+ v\colon&\quad (n-\beta)/y .
+\end{align*}
+Replace $i,j,l,n$ by $-1,U C_1,D_1,-U$, the weights at the other site. Replace $\alpha,\beta$ by $-2,2U C_1$ for the two directions. Summing the four lines gives
+\begin{align*}
+ E={}&\frac{-1+U C_1^2+2D_1+D_1^2-2U C_1-U}{y}\\
+ &+\frac{(U C_1+D_1)^2-U^2C_1-D_1-2}{A}
+ +\frac{1-U^2C_1^2}{a}.
+\end{align*}
+With $r=s/A$, $C_1=1+r$, $D_1=1-r$, the first numerator becomes $(U+1)r^2-4r+2(1-U)$, while the second factors as $(U-1)(1+r)(2+r(U-1))$. Their moduli are bounded by $4r+2d/y$ and $4d/y$ respectively. Consequently
+\[
+ z^2|E|\le \frac{(6y+2A)d}{k^2}+\frac{5}{k}\le 12d/k.
+\]
+There are at most $N^2/2$ choices of sites. By Section 24 the remaining cost, before the prefactor in (15), is at most
+\[
+ (N\delta)^h [u^h]Q\le \tfrac54(8/5)^N(32N\delta)^h .
+\]
+Use $z^{N-2}\delta^h\le1/\sqrt A$ and
+\[
+ \frac{d}{k\sqrt A\,T}
+ =\frac{d}{A b_*}\le\frac{2}{2s-1}\le\frac2N.
+\]
+Multiplication gives a factor at most $12N$ for the isolated-pair estimate. Adding Section 23's bound with a site unused gives the fifth cost, covering all of order $h+1$ in even gaps,
+\[
+ P'_h=(12N+20)M_h\tfrac54(8/5)^N(32N)^h .\tag{20}
+\]
+Put $P'_h=0$ for odd gaps.
+
+\pagehead{26. Combining the estimates}
+\midtext
+For $h\ge3$ on odd gaps or $h\ge5$ on even gaps, we have shown
+\[
+ \mathcal C_h\le E_h+J_h+L_h+P'_h+H_h=:\mathcal B_h .
+\]
+The first cost suffices at an endpoint. The second suffices for a short interior gap. The last three cover a long interior gap. All costs are nonnegative, so adding them is harmless.
+
+\subhead{Where the bounds come from}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Cost & Sections & Main estimate\\
+\midrule
+$E_h$ & 13--15 & Vandermonde's identity, (13)\\
+$J_h$ & 16--17 & Mixed Cauchy bounds, (14)\\
+$L_h$ & 21--23 & Leading sign and unused sites, (19)\\
+$P'_h$ & 23--25 & The isolated-pair sum, (20)\\
+$H_h$ & 19--20 & Absolute Taylor majorant, (16)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{Largest early contributions}
+Here are upper bounds rounded upward for the first two levels of each analytic tail, computed with the stated divisors $256^h$.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.29}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Gap & $h$ & $E_h$ & $J_h$ & $L_h$ & $P'_h$ & $H_h$\\
+\midrule
+Odd  & 3 & .01031 & .00892 & .07544 & 0 & .02221\\
+Odd  & 4 & .00073 & .00111 & .04731 & 0 & .00229\\
+Even & 5 & .08503 & .02125 & .00866 & .01257 & .00638\\
+Even & 6 & .00422 & .00148 & .00487 & .00112 & .00043\\
+\bottomrule
+\end{tabular}
+\end{center}
+The combination uses exact fractions. The program \texttt{budgets.py} evaluates every entry through level 18, using the simpler bound of Section 20 for $H_h$ starting at level 11 and the simpler bound of Section 17 for $J_h$ starting at level 18. The next section bounds the entire remaining sum.
+
+\pagehead{27. Bounding the infinite tail}
+\midtext
+When $h$ increases by one, $N$ increases by two. From $h\ge18$ we have $N\ge36$. The following table gives upper bounds on the ratio of the next cost to the current one, for either fixed parity. Omit the identically zero cost $P'_h$ for odd gaps.
+\begin{center}
+\renewcommand{\arraystretch}{1.65}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Cost & Bound on the next ratio\\
+\midrule
+$E_h$ & $2\cdot3\cdot16\cdot(5/2)/[256(N+1)]$\\
+$J_h$ & $2\cdot52^2/[256(2N)]$\\
+$L_h$ & $(5/4)\cdot20\cdot(15/2)(N+2)/[256(N+1)]$\\
+$P'_h$ & $2\cdot(5/4)(8/5)^2\cdot32\cdot3/[256(N+1)]$\\
+$H_h$ & $(5/4)\cdot100\cdot2\cdot4/[256(N+1)]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For these comparisons use $(1+2/N)^h\le\exp(1)<3$ and $(1+2/N)^{2h}\le\exp(2)<15/2$. The additional two powers in the high-order estimate still give $(1+2/N)^{h+2e}<4$. In the first row $(1+2/N)^3<2$ and in the fourth the linear factor grows by less than two. In the second row increasing $2N$ in the old denominator can only help.
+
+\subhead{Exact comparisons}
+Each entry is below $4/5$ at $N=36$ and does not increase thereafter. Thus for either parity
+\[
+ \sum_{h\ge18}\mathcal B_h\le 5\mathcal B_{18}.
+\]
+The checks in \texttt{budgets.py} use rational arithmetic throughout. Where a bound on $\exp(x)$ for $x\ge0$ is needed numerically, the program sums through order 17, then bounds the tail from term 18 by a geometric series of ratio $x/19$.
+
+\pagehead{28. Completing the coefficient estimate}
+Apply Sections 26 and 27 with (10). We now return to the normalization in (3), keeping the $a$ dependence in $S_h$ as in (4). Every coefficient estimate used to bound the tail is one-sided.
+
+\subhead{Odd gaps}
+The total cost above level zero is bounded by
+\[
+ \frac1{256}+\frac{16}{256^2}
+ +\sum_{h=3}^{17}\mathcal B_h+5\mathcal B_{18}
+ <0.2666 <\frac12 .
+\]
+Here $S_0\le-1$, giving the odd part of (3).
+
+\subhead{Even gaps}
+Now include the error term of (9). The total cost in units of $b_*$ is bounded by
+\[
+ \frac{16}{256}+\frac3{256}+\frac6{256^2}
+ +\frac{20}{256^3}+\frac{136}{256^4}
+ +\sum_{h=5}^{17}\mathcal B_h+5\mathcal B_{18}
+ <0.2291 <\frac14 .
+\]
+Since $b_*=b+g$, (9) gives an upper bound of $-b/2-g/4+(b+g)/4=-b/4$, proving the even part of (3).
+
+\subhead{At the zero endpoint}
+When $x=0$, we have $d=y$ and
+\[
+ \mathcal L\ge L\ge \frac{(a/k)^w}{y}.
+\]
+For $y=1$ this gives $-H_{01}\ge a/(2k)$. For $y=2$, use $b\ge1$, giving $-H_{02}\ge a/(8k)$. For larger $y$ use $y\le2w$ and
+\[
+ (a/k)^{w-1}\ge y(y-1)/2\qquad (w\ge2).
+\]
+Indeed the right side is at most $w(2w-1)$, whose successive ratios are at most three starting at $w=2$, while $a/k\ge6$. With $b\ge1/(y-1)$ for even gaps this proves the estimate in both parities.
+\boxtext{Together with Sections 2 and 4, this proves $H_{jj}=0$, $H_{ji}\le0$ for $i\ne j$, and $-H_{0i}\ge a/(8k)$ for $i>0$.}
+
+\pagehead{29. Purity and stability}
+\densetext
+For completeness, we give the deduction from the coefficient estimate, following [A, Sections 8.3 and 10]. Since $v_{ji}\ge0$ and $P>0$, (1) gives
+\[
+ P(1-f_k)=P-P^2/C\ge P-u_{kk}
+      =-\sum_{j,i} H_{ji}v_{ji}\ge\frac a{8k}\sum_{i>0}u_{0i}.
+\]
+This proves the purity bound and hence the entropy bound $S(\rho_k)\ge\log C$ by Jensen's inequality. It also holds for mixed states by convexity of the squared Hilbert--Schmidt norm. Write $\Gamma_1=n\rho_1$, $\Gamma_k=C\rho_k$, and let $\widetilde\rho_1$ be the one-slot reduction of $\rho_k^2/\tr(\rho_k^2)$. By the swap identity [A, (8.4)], $M_{01}=kP\tr(\widetilde\rho_1\Gamma_1)$. Thus, using $V_{0i}(1)=k-i(a+i+1)$,
+\[
+ kP e=kP-M_{01}=\sum_i i(a+i+1)u_{0i}
+ \le k(n+1)\sum_{i>0}u_{0i},\quad e=\tr(\widetilde\rho_1(I-\Gamma_1)).
+\]
+It follows that $e\le16k(1-f_k)$ since $n+1\le2a$. Equality $f_k=1$ forces $\Gamma_1$ to be the identity on the support of $\widetilde\rho_1$, by $0\le\Gamma_1\le I$. This is the support of $\rho_1$ because $\rho_k$ and $\rho_k^2$ have identical kernels. The state then occupies only $n$ orbitals and is a Slater determinant.
+
+\subhead{Quantitative deficit}
+Let $n_*=k+256k^2$ and suppose $n\ge2n_*$. Let $\pi_s$ be the spectral projection of $\Gamma_1$ for occupations above $s\in(0,1)$, with rank $d_s$. Let $\Pi_s$ be its exterior $k$th power. If $d_s\le n$, then for $n_s=\max(d_s,n_*)$,
+\[
+ \|\Pi_s\Gamma_k\Pi_s\|_{\rm HS}^2\le\binom{n_s}k .
+\]
+Indeed, decompose by particle number inside $\pi_s$ and trace out the exterior. By [A, (4.1)] the compression is the sector average of the inside $k$-body matrices in binomial normalization, zero for fewer than $k$ particles. Each sector has at most $d_s$ particles. Append a determinant on fresh orbitals to reach $n_s$ particles in that sector. Equation (4.1) of [A] recovers the same inside matrix on compression. Apply the proved bound at $n_s$ and convexity.
+
+Deleting rows and columns costs at most $2\tr((I-\Pi_s)\Gamma_k^2)\le 2kP e_s$, with $e_s=\tr(\widetilde\rho_1(I-\pi_s))$, by bounding the event of an outside slot by the sum over slots. As $\binom{n_s}k/C\le n_s/n$, this gives $1-f_k+2kf_k e_s\ge(1-d_s/n)_+/2$, also automatic for $d_s>n$. Integrate over $s$. The integral of $\pi_s$ is $\Gamma_1$, so $\int_0^1 e_s\,ds=e$. For decreasing occupations $\mu_i$ put $m=n-\sum_{i\le n}\mu_i$. Since $\int_0^1\min(d_s,n)\,ds=\sum_{i\le n}\mu_i$, we obtain
+\[
+ (1+32k^2)(1-f_k)\ge1-f_k+2kf_ke\ge\frac{m}{2n}
+   \ge\frac{1-n\tr(\rho_1^2)}4.
+\]
+The last inequality uses $\sum_i\mu_i^2\ge n-2m$. This proves the theorem.
+
+\pagehead{30. Reproduction and sources}
+\densetext
+The proof uses two finite calculations. Run them with Python 3.10 or newer and assertions enabled. Both use exact arithmetic. The only external dependency is \texttt{python-flint}, tested with version 0.9.0.
+
+\subhead{Part of the proof}
+\texttt{python3 levels.py} establishes (10) by expanding integer polynomials and checking the interpolations in Section 11. It prints one line per region with $h,e$, the lower values of $s,t$, the flag for $x=1+X$, the two support sizes and the number of interpolation checks.
+
+\texttt{python3 -I budgets.py} repeats the scalar estimates and checks the two comparisons in Section 28. It requires only the standard library. Decimal values in its output are for display.
+
+\subhead{Additional checks}
+\texttt{python3 samples.py} compares the cleared expressions with separate rational sums at 480 points, including boundaries of the regions.
+
+\texttt{python3 -I verify.py} checks gap corrections, the beta integral, the first row, the full coefficient matrix, and the original integer skew comparison. The 78 instances use $k=2,\ldots,24,30,40,56$ and
+\[
+ a=256 k^2,\qquad 273 k^2+1,\qquad 10^{20}+k^5.
+\]
+They give 32,880 off-diagonal checks, including 32,259 strict inequalities.
+
+\texttt{python3 -I crosscheck.py} compares the level and interval formulas for 727 pairs and sums all words at 36 parameter choices. The general estimates need mathematical review.
+
+\subhead{Sources and scope}
+\begingroup\raggedright\small
+{}[A] Wren Aquila, \href{https://hexagonmath.org/2612.05730}{\emph{Sharp Entropy Bounds for Fermionic Reduced Density Matrices}}, hexagon:2612.05730v1, 2026. The contraction theorem, interval representation and stability deduction follow this paper.\par
+{}[C] @bigdog69-lab with OpenAI Codex (GPT-6), \href{https://github.com/bigdog69-lab/open-math-agents/tree/aa8324bff5be1ce7861c765cb2326b34d0e0f8b0/research/chemistry/purity/cubic}{\emph{A cubic threshold for the fermionic purity bound}}, 31 December 2026. The signed transform and lower integral follow this note.\par
+{}[Q] Same authors, \href{https://github.com/bigdog69-lab/open-math-agents/tree/7c718164193d67277867b745b8aeb33abf568724/research/chemistry/purity/quadratic}{\emph{A quadratic threshold for the fermionic purity bound}}, 31 December 2026. We use the same weights, expansion by levels and correct the sign of $i/a$ in Section 19. The absolute bound is unchanged.\par
+\endgroup
+\href{https://lefttosolve.com/chemistry/p/fermionic-k-body-purity-slater-maximal}{Left to Solve, chemistry question 54}. This proof is outside Lean. The unrestricted conjecture remains open here.
+
+{\footnotesize\sffamily @bigdog69-lab with OpenAI Codex (GPT-6). Text, source and checkers offered under Apache-2.0.}
+\end{document}

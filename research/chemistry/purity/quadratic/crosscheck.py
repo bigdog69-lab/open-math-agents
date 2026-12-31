@@ -94,14 +94,41 @@ def interaction(k,a,x,y):
  def change(anchor,partner,earlier):
   i,j,l,n=[int(z==partner and earlier)for z in range(4)]
   alpha=int(partner==0);beta=int(partner==1)
-  if anchor==0:return F(i,y)+F(i,a)
+  if anchor==0:return F(i,y)-F(i,a)
   if anchor==1:return F(j,y)*C-u*j/A+u*C*(F(j+l,A)-F(j,a))
   if anchor==2:return F(l-alpha,y)*D+F(alpha-l,A)+D*F(j+l,A)
   return F(n-beta,y)
+ def derivative(anchor,partner,earlier):
+  # At each position write the factor as num(z)/den(z).
+  # Both polynomials have degree <=2. The symmetric difference
+  # at +/-1 thus gives their exact derivatives at zero, even if a
+  # denominator happens to vanish away from the origin.
+  i,j,l,n=[int(b==partner and earlier)for b in range(4)]
+  alpha=int(partner==0)+int(anchor==0)
+  beta=int(partner==1)+int(anchor==1)
+  h=3
+  def factor(z):
+   if anchor==0:
+    return -(y-z*i)**2*a,y*(y-z*(i+1))*(a+z*(y+d-i))
+   if anchor==1:
+    return (x+z*(1+j))*(t+d-z*j)*a,y*(A+z*(h-j-l))*(a+z*(x+1+j))
+   if anchor==2:
+    return (y+z*(l-alpha))*(t+z*(alpha-l)),y*(A+z*(h-j-l))
+   return -(x+z*(beta-n)),y
+  p,q=factor(0)
+  assert F(p,q)==weights[anchor]
+  plus,bplus=factor(1)
+  minus,bminus=factor(-1)
+  return F((plus-minus)*q-p*(bplus-bminus),2*q*q)
+ for i in range(4):
+  base=derivative(i,None,False)
+  for j in range(4):
+   for e in (0,1):
+    assert change(i,j,e)==derivative(i,j,e)-base
  pair=sum((change(i,j,0)+change(i,j,1))*weights[j] for i in range(4)for j in range(4))
  B=-1+u*C*C+2*D+D*D-2*u*C-u
  R=(u*C+D)**2-u*u*C-D-2
- assert pair==B/y+R/A-(1+u*u*C*C)/a
+ assert pair==B/y+R/A+(1-u*u*C*C)/a
  assert abs(pair)*y*y*A<=12*d*k
 
 def test(k,a):
