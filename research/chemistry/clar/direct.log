@@ -1,0 +1,4 @@
+PASS connected skew shapes up to 5 by 5 3323
+PASS weighted example (20, 325, 324, 343)
+PASS 32 cells, unweighted example (7016, 29404, 51020, 47354, 25354, 7868, 1344, 110, 3)
+PASS direct strip checks 588

@@ -1,0 +1,468 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,microtype,tikz,fancyhdr}
+\usepackage[hmargin=.95in,top=.94in,bottom=.93in,headheight=16pt]{geometry}
+\definecolor{ink}{HTML}{132E43}
+\definecolor{deep}{HTML}{005952}
+\definecolor{accent}{HTML}{00776C}
+\definecolor{ice}{HTML}{DDF3EF}
+\definecolor{sand}{HTML}{FFF2DC}
+\definecolor{ochre}{HTML}{AD6311}
+\definecolor{wire}{HTML}{6C899D}
+\definecolor{link}{HTML}{085B98}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={Unimodality of Clar cover counts for families of benzenoids},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{ink}Chemical graph theory}
+\rhead{\small\sffamily\color{deep}Clar cover counts}
+\lfoot{\small\color{ink}Mathematical chemistry \ \textbar\ Hexagonal systems}
+\rfoot{\small\color{ink}\thepage}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\resettext}{\fontsize{11.5pt}{14.2pt}\selectfont\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}}
+\newcommand{\smalltext}{\fontsize{11.6pt}{14.4pt}\selectfont\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\room}{\fontsize{12.5pt}{16.8pt}\selectfont\setlength{\parskip}{7pt}\setlength{\abovedisplayskip}{9pt}\setlength{\belowdisplayskip}{9pt}}
+\newcommand{\medroom}{\fontsize{11.9pt}{15.6pt}\selectfont\setlength{\parskip}{6.7pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}}
+\newcommand{\pagehead}[1]{\clearpage\room{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\subhead}[1]{\par\medskip{\large\sffamily\bfseries\color{deep}#1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\topic}{https://lefttosolve.com/chemistry/p/clar-covering-polynomial-unimodal}
+\newcommand{\home}{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/clar}
+\newcommand{\smcap}[1]{{\footnotesize\sffamily\bfseries\color{deep}#1}}
+\newcommand{\capline}[1]{\par{\small\color{ink}#1\par}}
+\newcommand{\defeq}{\mathrel{:=}}
+\newcommand{\mm}{\mathrm{max}}
+\newcommand{\wt}[1]{\hfill{\normalfont\small\sffamily\color{accent}#1}}
+\newcommand{\dc}[1]{\textcolor{deep}{\textbf{#1}}}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\So}{\v{S}olt\'es}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Del}{\Delta_x}
+\newcommand{\ex}{\varepsilon}
+\newcommand{\step}[1]{\textcolor{deep}{\textbf{#1}}}
+\newcommand{\paren}[1]{\mathbf1_{\{#1\}}}
+\newcommand{\hruleline}{\par{\color{wire}\hrule}\vspace{4pt}}
+\newcommand{\ZZ}{\operatorname{ZZ}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\Exp}{\mathbb{E}}
+\newcommand{\e}{\mathbf{e}}
+\newcommand{\f}{\mathbf{f}}
+\newcommand{\len}{\ell}
+\newcommand{\hex}[3]{
+  \begin{scope}[shift={({#1+.5*(#2)},{.866025404*(#2)})}]
+    \filldraw[draw=wire,fill=#3,line width=.55pt]
+     (30:.57735)--(90:.57735)--(150:.57735)--(210:.57735)--(270:.57735)--(330:.57735)--cycle;
+  \end{scope}
+}
+\begin{document}
+\raggedbottom
+\thispagestyle{first}\resettext
+
+\smcap{MATHEMATICAL CHEMISTRY \quad / \quad PARTIAL RESULTS FOR REVIEW}
+
+\vspace{4pt}
+{\fontsize{26pt}{30pt}\selectfont\sffamily\bfseries\color{ink}
+When do Clar cover counts\\rise and then fall?\par}
+\vspace{3pt}
+{\sffamily\color{deep}@bigdog69-lab with OpenAI Codex\quad\textbar\quad 1 January 2027}
+
+A Clar cover uses disjoint edges and hexagons to cover each vertex exactly once. Let $c_k$ count covers with $k$ hexagons. Zhang and Zhang asked whether the counts always increase up to some index and then decrease, with ties allowed. We assume the hexagonal system is finite, connected, has no holes and has a perfect matching.
+
+\begin{center}
+\begin{tikzpicture}[x=.57cm,y=.57cm,line cap=round]
+\begin{scope}[shift={(0,0)}]
+\foreach \i/\j in {1/3,1/4,1/5,2/2,2/3,2/4,3/1,3/2,3/3,3/4,4/1,4/2} {\hex{\i}{-\j}{ice}}
+\node[font=\small,ink] at (.8,-5.9) {Skew board};
+\end{scope}
+\begin{scope}[shift={(7,-4.33)}]
+\foreach \y/\l/\r in {0/0/4,1/-1/4,2/-1/4,3/-1/3,4/-2/2}
+\foreach \x in {\l,...,\r} {\hex{\x}{\y}{ice}}
+\node[font=\small,ink] at (2,-1.57) {Regular strip};
+\end{scope}
+\begin{scope}[shift={(15.8,-4.33)}]
+\foreach \y/\l/\r in {0/0/3,1/-1/3,2/-2/3,3/-2/2,4/-2/1}
+\foreach \x in {\l,...,\r} {\hex{\x}{\y}{ice}}
+\node[font=\small,ink] at (1.5,-1.57) {Hexagonal flake};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\boxtext{\dc{Main results.} We prove unimodality for three overlapping families. The results include systems with vertices shared by three faces. We also show that log-concavity can fail by an unbounded factor even for ordinary hexagonal flakes. The unrestricted question remains open.}
+
+\subhead{Families covered}
+\dc{Skew boards.} For a connected skew Young diagram in the orientation shown, the counts are ultra log-concave in the number of rows. The proof allows arbitrary nonnegative column weights on selected hexagons. It uses the rook matroid of Alexandersson and Jal.
+
+\dc{Regular strips.} We give a uniform length bound beyond which every fixed strip pattern has log-concave counts. A finite check then proves log-concavity at every length for strips with at most 13 tiers.
+
+\dc{Hexagonal flakes.} Write the side lengths as $a,b,n,a,b,n$ in cyclic order with $a\le b\le n$. Unimodality holds whenever $ab\le 100$, for arbitrarily large $n$. A finite difference argument certifies all those lengths at once.
+
+\dc{A diagnostic example.} The final counts for the flake $O(8,8,13)$ are $47{,}773$, $212$, $1$. They strictly decrease, yet $212^2<47{,}773$. A search based only on violations of log-concavity can therefore give false leads.
+
+\medskip
+{\small\href{\topic}{Project question}\quad\textbar\quad
+\href{\home}{Proof, source code and exact checks}\quad\textbar\quad
+\href{https://arxiv.org/abs/1912.03680}{Conjecture 4.2 of Li, Liu and Wang}}
+
+\pagehead{1 \quad Hexagons on a skew board}\medroom
+Take a skew diagram $B=\lambda/\mu$. In row $i$ its cells are the integer pairs $(i,j)$ with $\mu_i<j\le\lambda_i$. Both sequences are weakly decreasing. Assume there are $r$ nonempty consecutive rows and that the diagram is connected by shared sides of squares. Give the cells the product order, increasing in both coordinates.
+
+Use unit center steps $\e,\f$ meeting at $120^\circ$ and put a regular hexagon at $i\e+j\f$ for each cell. In axial coordinates with axes at $60^\circ$, these centers are $(i,-j)$. Neighbors differ by $\pm\e,\pm\f$ or $\pm(\e+\f)$. Each line parallel to $\f$ cuts out just one interval of cells, so every missing cell can reach the exterior. The graph is connected and has no cut vertex, since adjoining a polygon along an edge preserves this property.
+
+\begin{center}
+\begin{tikzpicture}[line cap=round]
+\begin{scope}[x=.57cm,y=-.57cm]
+\foreach \i/\j in {1/3,1/4,1/5,2/2,2/3,2/4,3/1,3/2,3/3,3/4,4/1,4/2}
+ \draw[wire,fill=ice] (\j,\i) rectangle ++(1,1);
+\foreach \i/\j in {1/5,2/3,4/2}\fill[deep] ({\j+.5},{\i+.5}) circle (2.6pt);
+\node[font=\small,ink] at (3.5,6) {Antichain of size three};
+\end{scope}
+\draw[->,wire,thick] (4.2,-1.65)--(5.45,-1.65);
+\begin{scope}[shift={(7.5,-.3)},x=.59cm,y=.59cm]
+\foreach \i/\j in {1/3,1/4,1/5,2/2,2/3,2/4,3/1,3/2,3/3,3/4,4/1,4/2}{\hex{\i}{-\j}{ice}}
+\foreach \i/\j in {1/5,2/3,4/2}\fill[deep] ({\i-.5*\j},{-.8660254*\j}) circle(2.6pt);
+\node[font=\small,ink] at (1,-5.29) {Three flippable faces};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\dc{Rectangle property.} Two comparable cells contain their whole coordinate rectangle in $B$. In fact the left endpoints can only decrease down the rows and all intervening right endpoints reach the later cell. In particular any diagonal pair of neighbors has both intervening cells. All unit coordinate steps inside this rectangle are available.
+
+\dc{A reference matching.} A side of a hexagon is named by its outward normal. Put in all sides with normal $\e+\f$, together with all exposed $-\e$ and $-\f$ sides. Call this set $M_0$. At a vertex shared by three cells just the diagonal edge is used. At a vertex belonging to one cell, exactly one of its incident sides is in the alternating triple $\{\e+\f,-\e,-\f\}$, and both sides are exposed.
+
+At a vertex of two cells, their shared side cannot be diagonal by the rectangle property. For a shared $\e$ side the two exterior sides at one end have normals $\e+\f$ and $\f$, and at the other end $-\f$ and $-\e-\f$. Exactly one edge is used at either end. Interchanging $\e,\f$ covers the remaining case. Thus $M_0$ is a perfect matching.
+
+\begin{center}
+\begin{tikzpicture}[scale=.81,line cap=round]
+\foreach \j/\t in {0/{$\e$},60/{$-\f$},120/{$-\e-\f$},180/{$-\e$},240/{$\f$},300/{$\e+\f$}}{
+ \draw[wire] ({\j-30}:1)--({\j+30}:1);
+ \node[font=\small,ink] at (\j:1.5) {\t};
+}
+\foreach \j in {60,180,300}\draw[ochre,very thick] ({\j-30}:1)--({\j+30}:1);
+\foreach \j in {0,120,240}\draw[deep,very thick] ({\j-30}:1)--({\j+30}:1);
+\node[text width=7cm,align=left,anchor=west,font=\small,ink] at (3,0) {On a lone hexagon $M_0$ uses the \textcolor{ochre}{ochre} sides. Switching to the \textcolor{deep}{green} sides increases its face coordinate by one. We use the same signs at every hexagon.};
+\end{tikzpicture}
+\end{center}
+
+\pagehead{2 \quad Matchings, ideals and marked faces}
+An ideal of $B$ is a subset closed under moving to smaller cells in the product order. We first identify perfect matchings with ideals, keeping track of which hexagons are available for a Clar cover.
+
+\dc{Face coordinates.} For a cell $p$, let $D_p$ have coefficient $+1$ on its three sides with normals $\e,\f,-\e-\f$, coefficient $-1$ on the opposite triple and zero elsewhere. Write matchings as edge indicators. Every perfect matching $M$ has a unique expansion
+\[
+ M=M_0+\sum_{p\in B}h_pD_p,\qquad h_p\in\mathbb Z.
+\]
+Indeed, orient all edges from black to white in the bipartite honeycomb. The difference $M-M_0$ is an integral circulation. The vectors $D_p$ are the consistently oriented facial boundaries up to a common sign. They are an integral basis since each simple cycle is the signed sum of its enclosed faces, and in a relation the coefficients must agree across every edge, with coefficient zero on the exterior.
+
+On an interior side in direction $\e$, the new value is $h_p-h_{p+\e}$. On exposed sides in directions $+\e,-\e$ it is $h_p,1-h_p$ respectively. The same holds for $\f$. Reading along each row therefore gives nonincreasing integral values from at most one to at least zero. The rectangle property now shows that $I=\{p:h_p=1\}$ is an ideal.
+
+Conversely any ideal gives valid edge indicators on these four types of sides. An interior diagonal has value $1-h_p+h_{p+\e+\f}$, also zero or one. The exposed diagonal sides have values $1-h_p$ and $h_p$. The circulation preserves all vertex sums, so the assignment is a perfect matching.
+
+\subhead{Recovering covers}
+When a Clar cover uses a hexagon, fill its six vertices with the positive triple of that hexagon. This gives a perfect matching with some cells marked. A positive triple is present exactly when one can switch it to the opposite triple. In face coordinates this lowers $h_p$ by one, which is possible exactly for a maximal member of $I$.
+
+Any two distinct maximal members are incomparable, so their hexagons share no edge and hence no vertex in this lattice. Mark any subset of them. Replacing each marked triple by its hexagon gives the inverse to filling. Every ideal is determined by the antichain $A$ of its maximal members. We obtain the multivariate identity
+\[
+ \boxed{\displaystyle
+ \sum_{\text{Clar covers }C}\ \prod_{p\text{ a hexagon of }C} x_p
+ =\sum_{A\text{ an antichain of }B}\ \prod_{p\in A}(1+x_p).}
+\]
+
+\pagehead{3 \quad Ultra log-concavity on skew boards}
+A sequence $c_0,\ldots,c_r$ is ultra log-concave of order $r$ if it has interval support and $c_k/\binom{r}{k}$ is log-concave. For an ordinary log-concave sequence $b$, this means $b_k^2\ge b_{k-1}b_{k+1}$ at interior indices. With interval support it implies unimodality by comparing successive ratios.
+
+\boxtext{\dc{Theorem 1.} In the orientation of Section 1, give each selected hexagon in column $j$ a weight $w_j\ge 0$ and multiply the weights in a cover. The totals by number selected are ultra log-concave of order $r$. With weights depending on rows instead, the order is the number of columns.}
+
+Antichains of the product order are exactly non-nesting rook placements. No two cells share a row or column, and the occupied columns must decrease as the occupied rows increase. In particular the occupied rows and columns determine the placement uniquely.
+
+Alexandersson and Jal [AJ, Theorem 3.3 and Eq. (4)] show that the unused rows together with the occupied columns form the bases of a matroid of rank $r$. Denote its homogeneous basis generator by $B(\mathbf u,\mathbf v)$, with row and column variables respectively. If $F(x)$ is our weighted cover polynomial, Section 2 gives
+\[
+ z^r F(x/z)
+   =\sum_A z^{r-|A|}\!\prod_{j\text{ occupied by }A}(z+w_jx)
+   =B\big((z)_i,(z+w_jx)_j\big).
+\]
+By Br\"and\'en and Huh [BH], a matroid basis generator is Lorentzian, and a nonnegative linear substitution preserves this property. In two variables the resulting coefficient sequence is ultra log-concave of the homogeneous degree. This proves the first claim. Transpose the diagram and interchange the center directions for the second. In the unweighted case both conclusions apply.
+
+\subhead{Limits of the conclusion}
+\dc{Independent cell weights.} On a $3\times3$ board give cell $(1,1)$ weight $200$, all cells with $i+j=4$ weight $7$ and the rest weight $1$. The identity of Section 2 gives
+\[
+ F(x)=20+325x+324x^2+343x^3.
+\]
+The strict valley uses nonuniform cell weights. It leaves the original problem intact.
+
+\dc{Real roots.} Take $\lambda=(8,8,8,8,8,8,7,6,5)$ and $\mu=(7,6,6,5,4,3,2,1,0)$. By [AJ, Corollary 5.10] the rook polynomial has a nonreal root. Translation by one preserves that obstruction. Our independent cover counts for these 32 hexagons are
+\[
+ (7016,29404,51020,47354,25354,7868,1344,110,3).
+\]
+
+\pagehead{4 \quad A length theorem for finite posets}
+Let $P$ be any finite poset of size $s\ge1$ and $[n]=\{1,\ldots,n\}$. Let $\Omega^\circ_Q(n)$ count strictly order-preserving maps to $[n]$ from a subset $Q$ with the induced order. Put
+\[
+ A_j(n)=\sum_{\substack{Q\subseteq P\\ |Q|=j}}\Omega^\circ_Q(n),
+ \qquad F_n(x)=\sum_{j=0}^s A_j(n)(1+x)^j
+             =\sum_{k=0}^s c_k(n)x^k.
+\]
+Here $A_j$ counts size-$j$ antichains in $P\times[n]$. Project the antichain onto $P$ and use $n+1$ minus the second coordinate as the label. Projection is injective on any antichain, and the labels then increase strictly on comparable pairs. This gives a bijection.
+
+\boxtext{\dc{Theorem 2.} All the coefficients of $F_n$ are positive and form a log-concave sequence whenever
+\[
+ n\ge s,\qquad 4n+5-3s\ge (s+1)^{3/2}.
+\]
+In particular the conclusion holds at every sufficiently large length for every fixed poset.}
+
+\subhead{An extension inequality}
+From now on take $n\ge s$. Every induced poset admits a strict labeling by using a linear extension. In particular all $A_j$ and $c_k$ are positive. We suppress their argument $n$. For $0\le j<s$ we claim
+\[
+ (s-j)(n-j) A_j \ \le\ (j+1)^2 A_{j+1}. \tag{1}
+\]
+
+Fix $Q$ of size $j$ and $v\notin Q$. Group the labelings of $Q$ by their ordered lists of nonempty color classes, ignoring the values of the colors. A list with $u$ classes contributes $\binom{n}{u}$ labelings. Insert $v$ as a singleton right after the last class that contains a predecessor of $v$, or at the start if no predecessor occurs.
+
+The class of any successor comes later than every predecessor class by transitivity. Thus the insertion is valid. Deleting the singleton recovers the original list, and the new list contributes $\binom{n}{u+1}$ labelings. The ratio is
+\[
+ \frac{n-u}{u+1}\ \ge\ \frac{n-j}{j+1}.
+\]
+Summing first over lists, then over $Q,v$, counts every enlarged subset $j+1$ times on the enlarged side and every initial subset $s-j$ times on the other side. This proves (1).
+
+\pagehead{5 \quad From extensions to log-concavity}
+Fix $0\le k\le s-2$ and let $L$ have probabilities $\Prb(L=j)=\binom jk A_j/c_k$ for $j\ge k$. Write
+\[
+ D=s-L,\quad M=s-k,\quad \mu=\Exp D,\quad
+ \beta=\frac{s}{n-s+1},\quad p=\frac{\beta}{1+\beta}=\frac{s}{n+1}.
+\]
+Multiplying (1) by the binomial weight and using
+$\binom jk/\binom{j+1}k=(j+1-k)/(j+1)$ gives, for $r=1,\ldots,M$ and $j=s-r$,
+\[
+ r\Prb(D=r)\le
+ \frac{j+1}{n-j}(M-r+1)\Prb(D=r-1)
+ \le\beta(M-r+1)\Prb(D=r-1).
+\]
+Sum once as written and once after multiplying by $r$. This yields
+\[
+ \mu\le\beta(M-\mu),\qquad
+ \Exp D^2\le\beta\,\Exp\big[(D+1)(M-D)\big].
+\]
+Consequently $\mu\le pM$ and
+\[
+ \Var D\ \le\ p(M-\mu)+(pM-\mu)\mu .
+\]
+Put $h=\sqrt{1-p}$ and $t=\mu/M<1$. Since $(1-h)^2-t(p-t)/(1-t)=(1-t-h)^2/(1-t)$, it follows that
+\[
+ \frac{\Var D}{M-\mu}\ \le\ p+M(1-h)^2. \tag{2}
+\]
+\subhead{Two successive ratios}
+Applying the binomial ratio formula twice gives
+\[
+ \frac{c_{k+1}}{c_k}=\frac{M-\mu}{k+1},\qquad
+ \frac{c_{k+2}}{c_{k+1}}=
+ \frac{M-\mu-1+\Var D/(M-\mu)}{k+2}.
+\]
+Indeed the second numerator is $\Exp[(M-D)(M-D-1)]/\Exp[M-D]$.
+The desired comparison holds if
+$\Var D/(M-\mu)\le1+(M-\mu)/(k+1)$. As $M-\mu\ge h^2M$, (2) shows it suffices that
+\[
+  M(k+1)(1-h)^2\le (s+1)h^2.
+\]
+Now $M+(k+1)=s+1$, so it is enough to have $\sqrt{s+1}(1-h)\le2h$. Substituting $h^2=1-s/(n+1)$ and squaring nonnegative quantities gives exactly $4n+5-3s\ge(s+1)^{3/2}$. This proves Theorem 2. The one-element case has no interior comparison.
+
+\pagehead{6 \quad Regular strips and the finite test}
+Use Langner and Witek's regular strips [LW]. The first and last horizontal rows both contain $n$ hexagons. At each step to the next row each endpoint moves left or right by half the distance between adjacent centers. There are $t$ rows, called tiers. Assume there is a perfect matching. Write $\ell_i$ for the length of row $i$ and put
+\[
+ h_i=\ell_i+1-n,\qquad s=\sum_{i=1}^t h_i .
+\]
+Here $h_i$ denotes an interface order, unrelated to Section 2's face coordinates.
+
+\dc{The strip identity.} There are $\ell_i+1$ vertical edges in interface $i$. By [LW, Theorems 4 and 6], $h_i$ counts the matched ones. Thus $h_1=h_t=1$, the $h_i$ are nonnegative and adjacent heights differ by at most one. In [LW, Definition 16 and Theorem 24] the Clar polynomial is precisely $F_n$ from Section 4 for the following poset.
+\begin{itemize}
+\item Place $h_i$ entries in tier $i$, in order. Interleave the entries of any two neighboring tiers to make one chain, alternating between the two. Begin in the taller tier. For equal positive heights begin in the tier whose first interface edge is farther left.
+\item Take the transitive closure of these orders. Within each tier the chain order follows from interleaving whenever its height exceeds one. A neighboring height zero allows at most one entry.
+\end{itemize}
+Consequently Theorem 2 gives the asserted length bound for strips, irrespective of the number of tiers. A zero tier separates disjoint posets and $F_n$ multiplies over components. Each positive component starts and ends at height one.
+
+\subhead{Why componentwise log-concavity suffices}
+For a nonnegative sequence $a$ of finite interval support, log-concavity is equivalent to nonnegative two-by-two minors of $(a_{j-i})_{i,j\in\mathbb Z}$, using zero extension. Adjacent minors give necessity of the local inequalities. Conversely, if a minor has positive off-diagonal product, all four entries are positive and comparison of successive ratios gives its sign. Matrix multiplication convolves the sequences. The two-by-two Cauchy--Binet formula has only finitely many nonzero summands here and preserves the signs. Convolution also preserves interval support.
+
+\boxtext{\dc{Theorem 3, with exact computation.} For every length, a regular strip has log-concave Clar counts when each run of positive interface orders has at most 13 tiers. This includes all regular strips with at most 13 tiers.}
+
+\pagehead{7 \quad A transfer with positive additions}
+The same transfer computes both the strip and flake results. Write $\mathcal I(P)$ for the ideals of $P$. Index a polynomial vector $X_n$ by these ideals. Its entry $X_n(I)$ counts ideals in $P\times[n]$ whose bottom layer is $I$, weighting each maximal element by $1+x$. At $n=0$ use only the empty ideal with weight one. Then
+\[
+ F_n(x)=\sum_{I\in\mathcal I(P)}X_n(I),\qquad
+ X_{n+1}(I)=\sum_{J\subseteq I}(1+x)^{|\max(I)\setminus J|}X_n(J).
+ \tag{3}
+\]
+All sums over $I,J$ here use ideals. An ideal is determined by its maximal elements. When a new layer $I$ goes underneath $J$, all old maximal elements remain maximal, and the new ones are precisely the maximal elements of $I$ missing from $J$.
+
+\subhead{Two sweeps}
+List all covers $K\to K\cup\{v\}$ of the ideal lattice, grouped by $v$ in a linear extension of $P$. Let $Y$ be a mutable copy of $X_n$.
+
+\dc{Forward.} For every cover in order, add its source entry into its destination. A path of additions from $J$ to $I$ in this order is forced to insert the elements of $I\setminus J$ in extension order. This is always possible and unique for $J\subseteq I$. Within a group no entry is both source and destination. Now $Y(I)=\sum_{J\subseteq I}X_n(J)$. In particular the full ideal holds $F_n$.
+
+\dc{Backward.} Traverse the same covers in reverse order and add $x$ times the source into the destination. An increasing path of ideals can add comparable elements only smaller first. The reverse extension forbids this, so every added set is an antichain. In a path ending at $I$ it is a subset $S$ of $\max(I)$, since no element of $I$ above an added one could have been present at the start. Conversely any such $S$ gives the unique reverse path from $I\setminus S$. The result at $I$ is
+\[
+  \sum_{S\subseteq\max(I)} x^{|S|}
+            \sum_{J\subseteq I\setminus S} X_n(J)=X_{n+1}(I).
+\]
+
+\subhead{Exact arithmetic}
+For all lengths through $N$ each coefficient is at most $(1+2N)^s$ by projection of a marked antichain to $P$. Each position is absent or has a level and one marking bit. All intermediate sums are nonnegative and increase to the respective sweep outputs. The forward outputs sum over only some bottom layers. The C++ programs use enough whole GMP limbs per coefficient for this bound and check the carry at each addition. A shift by one coefficient implements multiplication by $x$.
+
+\pagehead{8 \quad Exhausting the strip patterns}
+A positive run of $t$ tiers is encoded by $t-1$ steps from height one back to one, staying positive. Use \texttt{U,D} for changes by $+1,-1$. For a tie use \texttt{L,R} when the earlier or later tier comes first, respectively. All such words are tested, allowing any restrictions imposed by physical realizability to be dropped safely.
+
+If an ideal takes prefixes of sizes $j_i$ in the tiers, interleaving is exactly the condition
+\[
+ 0\le j_i\le h_i,\qquad j_{i+1}-j_i\in\{0,\delta_i\},\qquad
+ \delta_i=\begin{cases}1&\text{step \texttt{U} or \texttt{R}},\\
+                        -1&\text{step \texttt{D} or \texttt{L}}.\end{cases}
+\]
+Recursing on these two choices generates each ideal once. Reducing one prefix by one gives a cover when the resulting vector is legal. To order the added entries $(i,j)$, take $o_1=0$, $o_{i+1}=o_i-\delta_i$ and sort by $(2(j-1)+o_i,i)$. The first coordinate increases by one at each interleaved step, so this is a linear extension.
+
+Duality swaps \texttt{L,R}. Reversing the tiers and taking the dual reverses the word and swaps \texttt{U,D}. Both preserve $F_n$, using reversal of $[n]$ when dualizing. Use the lexicographically first word of each orbit. For every representative, check all lengths $1$ through $N$, where $N+1$ is the first $n\ge s$ satisfying Theorem 2. All 231,648,248 interior comparisons on the positive support passed. The check covered 10,879,771 representative and length pairs.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+Tiers & Words & Orbits & Largest $s$ & Largest $N$ & Comparisons\\
+\midrule
+1--6 & 196 & 64 & 12 & 19 & 3{,}232 \\
+7 & 429 & 126 & 16 & 28 & 15{,}026 \\
+8 & 1{,}430 & 375 & 20 & 37 & 69{,}021 \\
+9 & 4{,}862 & 1{,}282 & 25 & 50 & 356{,}155 \\
+10 & 16{,}796 & 4{,}262 & 30 & 64 & 1{,}684{,}971 \\
+11 & 58{,}786 & 14{,}938 & 36 & 82 & 8{,}221{,}981 \\
+12 & 208{,}012 & 52{,}234 & 42 & 100 & 38{,}720{,}876 \\
+13 & 742{,}900 & 186{,}616 & 49 & 123 & 182{,}576{,}986 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\capline{Computed with \texttt{strips.cpp}. The words are two-colored Motzkin paths. Replacing up, down and the two level steps by $UU,DD,UD,DU$, then adding an initial up and final down, bijects them with Dyck paths of semilength $t$. The program checks the Catalan count.}
+
+\pagehead{9 \quad Flakes with two bounded sides}
+Let $O(a,b,n)$ be the convex hexagonal flake with successive side lengths $a,b,n,a,b,n$ in cells, counting both endpoints of a side. For example $O(2,2,2)$ has seven cells. By symmetry take $1\le a\le b\le n$. Chen, Dong and Tang [CDT, Eq. (3.18)] specialize [LW] to give
+\[
+ \ZZ(O(a,b,n),x)=F_n(x)\quad\text{for } P=[a]\times[b].
+\]
+\boxtext{\dc{Theorem 4, with exact computation.} The Clar cover counts of $O(a,b,n)$ are unimodal whenever $ab\le 100$. For $a\ge3$ in that range they satisfy $c_k^2>c_{k-1}c_{k+1}$ at every $1\le k\le\lfloor ab/2\rfloor$.}
+
+For $a\le2$ the real-rootedness theorem [CDT, Theorem 3.18] gives the conclusion by shifting the argument and applying Newton's inequalities. Now suppose $a\ge3$. Take $s=ab$ and $q=\lfloor s/2\rfloor$. For all $k\ge q$ we have $c_k\ge c_{k+1}$ since $\binom jk\ge\binom j{k+1}$ for $j\le s$. This is the usual right-half argument.
+
+\subhead{A certificate for unbounded lengths}
+The color-class expansion in Section 4 writes $A_j(n)$ as a fixed linear combination of $\binom nu$ for $0\le u\le j$. Hence the polynomial
+\[
+ D_k(n)=c_k(n)^2-c_{k-1}(n)c_{k+1}(n)
+\]
+has degree at most $2s$. For each $k=1,\ldots,q$, compute its values at $n=b,\ldots,b+2s$ by (3). Form consecutive differences, each time recording the first entry. All $2s+1$ entries recorded for each $k$ were strictly positive. Newton interpolation now gives
+\[
+ D_k(b+m)=\sum_{i=0}^{2s}\binom mi\Delta^i D_k(b)>0
+ \quad(m=0,1,\ldots),\qquad \Delta D(n)=D(n+1)-D(n).
+\]
+The test also gives $c_q(b)>0$, which persists by embedding labelings in larger alphabets. Thus the support includes the whole initial segment through $q$. Its successive ratios can cross one at most once, and the remaining counts decrease weakly. This proves the theorem.
+
+The check uses 97 pairs $(a,b)$, 12,165 polynomial rows and 437,344 positive difference entries. Section 12 describes how to reproduce the calculation. The separate failure of log-concavity in Section 10 occurs far to the right of the indices certified here.
+
+\pagehead{10 \quad A sharp drop on ordinary flakes}
+Now take $a,b\ge 3$, $n=a+b-3$, $s=ab$, $d=s-2$ and $u=a+b$. Write $A_j=A_j(n)$ for the strict labeling counts on $P=[a]\times[b]$.
+
+\boxtext{\dc{Theorem 5.} The degree is $d$, $c_d=1$, $c_{d-1}=u^2-3u+4$, and
+\[
+ c_{d-2}\ \ge\
+ 2\left(\binom{u}{a}-u-1\right)+(d-1)(c_{d-1}-d)+\binom d2 .
+\]
+In particular $c_dc_{d-2}/c_{d-1}^2$ is unbounded among these flakes.}
+
+The top two unshifted counts also follow from the near-maximum counts of [CDT, Corollary 2.7 and Lemma 3.2]. We give a direct proof to fix the normalization and explain the next layer.
+
+\dc{Two blanks.} Write $q=(1,1)$ and $r=(a,b)$. Every monotone path from $q$ to $r$ has $n+2$ vertices, so at least two must be blank in any strict labeling to $[n]$. Two boundary paths meet only at $q,r$. With two blanks these endpoints are therefore forced. Every path uses all labels in order and every retained cell lies on a path. Thus $f_0(i,j)=i+j-2$ is the unique labeling, so $A_d=1$.
+
+\dc{Three blanks, both endpoints blank.} Write $e$ for the extra blank. Restriction of $f_0$ gives one labeling for each of $d$ possible $e$. Any point on a full path avoiding $e$ still has its prescribed label. For a point $v\ne e$ to have no such path, $e$ must be unavoidable either before $v$ or after it. A rectangle with both dimensions at least two has two internally disjoint boundary paths between opposite corners. Thus the only exceptions lie along one boundary ray beyond $e$.
+
+For example, if $e=(i,1)$ with $2\le i<a$, the points $(t,1)$ for $t>i$ can have value $f_0-1$ or $f_0$. A path through the three blanks leaves $n-1$ entries and bounds the change by one in this direction. The lowered points must be an initial segment of that ray. Every such choice works, since the blank permits the drop and all off-ray successors are unchanged. This gives $a-i$ extra choices. Reflecting the argument for the remaining sides, exchanging upper and lower labels when reversing the order, gives altogether
+\[
+ d+2\binom{a-1}{2}+2\binom{b-1}{2}.
+\]
+The two other corners contribute only their original restriction.
+
+\pagehead{11 \quad Counting near-maximal labelings}
+\dc{Three blanks, one or no endpoint blank.} If neither endpoint is blank, the two boundary paths require at least four blanks. If one endpoint is blank, the other two blanks must be on opposite boundary paths and meet every full path. They are either the two immediate successors of $q$ or the two immediate predecessors of $r$.
+
+Indeed, otherwise choose an available first neighbor and an available last neighbor. Connect them through $(2,2)$ and $(a-1,b-1)$ in the interior, which has no blanks. The resulting full path has just one blank. This reasoning also works when the two interior points coincide.
+
+In each of the four configurations the blanks occupy two whole ranks. Each full path encounters exactly two blanks, so the remaining labels are forced by their ranks and give a valid labeling. We have proved
+\[
+ A_{d-1}=d+2\binom{a-1}{2}+2\binom{b-1}{2}+4.
+\]
+Shifting the polynomial gives $c_{d-1}=d+A_{d-1}=u^2-3u+4$.
+
+\subhead{Four blanks and a free choice of upper set}
+Omit $q,r$ and the two immediate predecessors of $r$. Choose an upper set containing $r$ and both predecessors but excluding $q$. On all retained cells of this set raise $f_0$ by one. Strict increase is preserved, and removing the two predecessors provides the necessary headroom. The result determines the upper set, as membership is fixed at the four blank cells.
+
+The grid has $\binom{a+b}{a}$ upper sets by the boundary-path bijection. A set missing at least one predecessor is confined to the last row or to the last column. The two lists have $b+1$ and $a+1$ entries, with the empty set and $\{r\}$ in common. Also exclude the full grid. Thus $\binom{a+b}{a}-a-b-1$ choices remain. Dualizing the grid and complementing the labels gives a disjoint family, now omitting both successors of $q$. Therefore
+\[
+ A_{d-2}\ge 2\left(\binom{a+b}{a}-a-b-1\right),\qquad
+ c_{d-2}=A_{d-2}+(d-1)A_{d-1}+\binom d2 .
+\]
+For $b=a$, the central binomial coefficient is at least $4^a/(2a+1)$ whereas $c_{d-1}^2$ is quartic in $a$. This proves Theorem 5. In particular an arbitrarily severe failure of the local log-concavity inequality is consistent with a strictly decreasing final triple.
+
+\pagehead{12 \quad Reproduction and cross-checks}\medroom
+\dc{Flake certificate.} The program \texttt{boxes.cpp} lists rectangle ideals by nonincreasing row lengths and sweeps covers in row-major order, then in reverse. In an $a$ by $b_{\max}$ rectangle, each $a$ by $b$ subrectangle anchored at the minimum is itself an ideal. Restricting (3) to its lower interval gives exactly the smaller calculation. Thus each line of the table needs only one run.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$a$ & $b_{\max}$ & Pairs & Rows evaluated & Positive differences\\
+\midrule
+3 & 33 & 31 & 3,379 & 112,681\\
+4 & 25 & 22 & 2,574 & 88,814\\
+5 & 20 & 16 & 2,016 & 71,016\\
+6 & 16 & 11 & 1,463 & 52,239\\
+7 & 14 & 8 & 1,184 & 45,288\\
+8 & 12 & 5 & 805 & 32,840\\
+9 & 11 & 3 & 543 & 24,416\\
+10 & 10 & 1 & 201 & 10,050\\
+\midrule
+\multicolumn{2}{l}{Total} & 97 & 12,165 & 437,344\\
+\bottomrule
+\end{tabular}
+\end{center}
+The Python verifier \texttt{certify.py} uses exact integers for all differences. For each row it also checks $c_0$ against MacMahon's product $\prod_{i=1}^a\prod_{j=1}^b(n+i+j-1)/(i+j-1)$ for boxed plane partitions. It records a digest of all coefficient rows for each pair and reports the first failure of full log-concavity in the sample, if any.
+
+\dc{Direct graph check.} Choose the first uncovered vertex and try every incident edge and every incident hexagon still wholly uncovered. A hexagon contributes a factor of $x$ and its weight. Memoizing the remaining vertex set gives an independent computation. The program \texttt{direct.py} agrees on all 3,323 connected normalized skew shapes fitting in five rows and five columns, both examples in Section 3, and 588 strip cases through six tiers for lengths one to three.
+
+\dc{Independent top counts.} The program \texttt{tops.py} scans the rectangle in row-major order, retaining the largest earlier label weakly northwest of each position and the number of blanks so far. Each new label must exceed the running maximum. It must leave room for every remaining step to the opposite corner except the unused budget of blanks. This test cannot discard a valid labeling. With at most four blanks it gives the following last three counts.
+\[
+\begin{array}{c|rrr}
+ (a,b,n)&c_{d-2}&c_{d-1}&c_d\\\hline
+ (7,7,11)&19{,}011&158&1\\
+ (8,8,13)&47{,}773&212&1\\
+ (10,10,17)&427{,}991&344&1\\
+ (14,14,25)&80{,}479{,}651&704&1
+\end{array}
+\]
+
+\pagehead{13 \quad Scope and sources}
+The \href{\topic}{project} asks for a strict decline followed later by a strict rise, or a general proof that no such pair exists. We have neither. Our positive results restrict possible counterexamples. The failures of log-concavity in this paper concern a stronger conjecture already known to be false.
+
+A length bound has a useful practical consequence. For any fixed positive tier pattern, even one beyond the computed range, there is a finite list of lengths on which to decide unimodality. Theorem 2 supplies its upper endpoint without an assumption on the geometry of the interface poset. Theorem 4 uses a different certificate because it would be wrong to require full log-concavity in the flake family.
+
+\subhead{Mathematical inputs}
+\smalltext
+\dc{[ZZ]} H.~Zhang and F.~Zhang, \emph{The Clar covering polynomial of hexagonal systems}, I, Discrete Applied Mathematics 69 (1996), 147--167, and III, Discrete Mathematics 212 (2000), 261--269. See also G.~Li, L.~L.~Liu and Y.~Wang, \href{https://arxiv.org/abs/1912.03680}{\emph{Analytic properties of sextet polynomials of hexagonal systems}}, Section 4. The right-half decrease is due to Zhang and Zhang.
+
+\dc{[LW]} J.~Langner and H.~A.~Witek, \href{https://doi.org/10.46793/match.87-3.585L}{\emph{ZZ Polynomial of Regular $m$-tier Benzenoid Strips as Extended Strict Order Polynomials of Associated Posets, Part 1}}, MATCH 87 (2022), 585--620. Definitions of regular strips and interface posets, Theorems 4, 6 and 24.
+
+\dc{[CDT]} X.~Chen, Y.~Dong and S.~Tang, \href{https://arxiv.org/abs/2609.28983}{\emph{Antichain polynomials of products of chains and minuscule posets}}, v1 (2026). See Sections 2 and 3, especially Eq.~(3.18) for ordinary flakes and Theorem 3.18 for one side of size at most two.
+
+\dc{[AJ]} P.~Alexandersson and A.~Jal, \href{https://arxiv.org/abs/2410.00127}{\emph{Rook matroids and log-concavity of $P$-Eulerian polynomials}}, Theorem 3.3, Eq.~(4), Corollaries 4.1 and 5.10. The board giving a nonreal root is theirs.
+
+\dc{[BH]} P.~Br\"and\'en and J.~Huh, \href{https://arxiv.org/abs/1902.03719}{\emph{Lorentzian polynomials}}, Annals of Mathematics 192 (2020), 821--891. We use their matroid theorem, preservation under nonnegative linear substitutions and the two-variable characterization.
+
+\subhead{Related work and review status}
+Sellitto's 52-cell example disproves log-concavity. The \href{https://github.com/FormalChem/FormalChem-Research/tree/main/studies/zz-unimodality-log-concavity}{FormalChem Collaboration} gives unbounded failure for combs and reports a Lean proof of unimodality for all catacondensed systems. Our large defects are on convex flakes. We make no priority claim.
+
+Sections 1--5 and 10--11 are mathematical arguments. Theorems 3 and 4 also rely on finite integer calculations. The \href{\home}{accompanying files} give reproducible programs and reference outputs. Independent mathematical and computational review is welcome.
+
+\end{document}
