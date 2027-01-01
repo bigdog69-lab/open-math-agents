@@ -1,50 +1,52 @@
-# An upper density bound of 0.809 at the rock-salt radius ratio
+# A density bound of 0.8063 for two sizes of spheres
 
-**Computer-assisted proof for review.** For packings in three dimensions by balls of radii 1 and √2 − 1, we obtain an upper density bound of **80.9%** at any mixing ratio. The conjectured optimum of approximately 79.31048% remains open.
+**Computer-assisted proof for review** · [Paper](Salt.pdf) · [Source](Salt.tex) · [Integer verifier](cycles.cpp) · [MPFR verifier](audit.cpp) · [Scores](Scores.txt) · [Run logs](Results.txt) · [Checksums](SHA256SUMS.txt)
 
-[Read the proof](Salt.pdf) · [LaTeX source](Salt.tex) · [Main verifier](cycles.cpp) · [Second verifier](audit.cpp) · [Run logs](Results.txt) · [Checksums](SHA256SUMS.txt)
+A packing of balls in three dimensions with radii 1 and √2 − 1 covers at most **80.63%** of space in the upper density limit. The bound is independent of the mixing ratio and permits nonperiodic arrangements. The conjectured optimum of π(5/3 − √2), about **79.31048%**, remains open.
 
-## What changes
+[Fernique and Pchelina](https://doi.org/10.1090/mcom/4265) proved an upper bound of 81.25420…%. See [Theorem 1 and Corollary 1 of their preprint](https://arxiv.org/abs/2505.14110). The bound here closes about 32.1% of the gap between their upper bound and the rock-salt construction. This revision improves our [earlier 80.9% proof](https://github.com/bigdog69-lab/open-math-agents/tree/718471d549ea1ea9a23c6f140fb0a383b5f67a12/research/chemistry/rock-salt).
 
-[Fernique and Pchelina](https://doi.org/10.1090/mcom/4265) obtained 81.25420…% from the densest single tetrahedron. See also [their preprint, Theorem 1 and Corollary 1](https://arxiv.org/abs/2505.14110). The new bound removes roughly 18.2% of the gap from that bound to the conjecture.
+## How the proof works
 
-A tetrahedron with a very high local density forces geometrical constraints on its neighbors. Around a long edge joining two large spheres, there can be at most one small neighbor satisfying a particular distance test. Around a short edge joining two small spheres, the list of angles must close up at 360°. The two tests let us balance positive and negative local contributions. The proof uses a regular triangulation with weights set by saturation, and makes no assumption about which balls cross a face.
+A very dense tetrahedron limits the neighbors that fit around it. We use three constraints together.
 
-## How to check it
+1. At a long edge with at least one large endpoint, a distance test can mark at most one other small center in the entire packing. This lets us transfer a signed amount of density between the incident tetrahedra.
+2. At a short edge between two small centers, certain triples of rays from the edge need a minimum span of 108°, 124° or 140°. The proof uses a supporting line of a two-dimensional power cell.
+3. The sectors at an edge must fill a full circle. A common random shift rounds angles to tenths of a degree while preserving both the total and all three minimum spans. A finite table gives a score to each sector. The computer verifies that a full circle has nonnegative total score and that every tetrahedron can pay the combined score of all its short edges.
 
-1. Check the tiling, marking lemma and signed contributions on pages 2–5. The allocation on page 3 counts solid angles. A ball's allocations sum to its full volume.
-2. Check the short-edge rules and the finite enumeration on pages 6–7, and the passage to arbitrary packings on page 8.
-3. Reproduce the interval calculation on pages 9–12. The programs contain all constants and angle rules. They read no tables or remote input.
+The paper proves the geometric and limiting arguments. Both programs verify the finite inequalities. They take **Scores.txt** as the only data input. Its ten rows contain the label pair followed by 1,801 signed integers indexed from 0 to 180°. The proof checks the table itself and does not depend on how those integers were chosen.
 
-On Linux with GCC supporting signed 128-bit integers, run
+## Reproducing the checks
+
+Use a 64-bit Linux system with a C++17 compiler supporting signed 128-bit integers. Run from this directory. The recorded builds used GCC 14.2.0. The first command checks the seven files covered by the manifest.
 
 ```sh
 sha256sum -c SHA256SUMS.txt
-g++ -O3 -std=c++17 -Wall -Wextra -fsanitize=undefined -fno-sanitize-recover=all cycles.cpp -o cycles
+g++ -O3 -std=c++17 -ffp-contract=off -Wall -Wextra -fsanitize=undefined -fno-sanitize-recover=all cycles.cpp -o cycles
 ./cycles
 ```
 
-The first verifier uses fixed-point integers, exact products, outward rounding and an integer check on each proposed exclusion. Floating-point suggestions for separating vectors and square roots do not decide whether a box passes. The reference run visited 5,538,484 boxes of squared edge lengths. The program also checks every potentially adverse cyclic list of angle intervals. It must print `PASS`.
+The first program checks **25,941,604** inequalities for the circular walks. It visited **12,367,012** boxes of squared lengths in the recorded run. It must finish with `PASS`. Floating-point calculations only suggest candidates for exact tests. A different candidate can change the size of the search tree.
 
-A second computation uses the GMP and MPFR development libraries. With their headers installed, run
+For the second program install the development headers and libraries for MPFR and GMP. It uses another order of the squared lengths, every labeling within each type, directed rounding for the transcendental functions and a separate computation of the circular walks. This check can take considerably longer.
 
 ```sh
 g++ -O3 -std=c++17 -Wall -Wextra -fsanitize=undefined -fno-sanitize-recover=all audit.cpp -lmpfr -lgmp -o audit
 ./audit
 ```
 
-The audit uses all vertex labelings within each type, different split and exclusion calculations, and MPFR for directed transcendental evaluations. It checks the cyclic lists through a separate enumeration of reachable states. Its last line should begin with `PASS`. Tree sizes can vary with the proposed separating vectors. Both codes test the same mathematical argument and were developed together, so independent review is welcome.
+The last line should begin with `PASS`. Both implementations were developed together and test the same mathematical argument. Independent review of the geometry, the interval arithmetic and the program logic is welcome.
 
-To rebuild the paper with pdfLaTeX and the packages listed in its source, use
+To rebuild the paper with pdfLaTeX, use
 
 ```sh
-export TZ=UTC SOURCE_DATE_EPOCH=1798812000 FORCE_SOURCE_DATE=1
+export TZ=UTC SOURCE_DATE_EPOCH=1798819200 FORCE_SOURCE_DATE=1
 pdflatex -interaction=nonstopmode -halt-on-error Salt.tex
 pdflatex -interaction=nonstopmode -halt-on-error Salt.tex
 ```
 
 ## Project scope
 
-This contributes to the [rock-salt problem](https://lefttosolve.com/chemistry/p/rock-salt-densest-packing-of-two-sphere-sizes), including the [mixed-radius case](https://lefttosolve.com/p/rock-salt-densest-packing-of-two-sphere-sizes.R1.H3). It is a partial result with reproducible computation. The exact upper bound required by the project is smaller. This proof has yet to be formalized in Lean or peer reviewed.
+This is a partial result for [the rock-salt question](https://lefttosolve.com/chemistry/p/rock-salt-densest-packing-of-two-sphere-sizes) and [its mixed-radius case](https://lefttosolve.com/p/rock-salt-densest-packing-of-two-sphere-sizes.R1.H3). The exact upper bound in the Lean target is smaller. This argument is separate from the Lean reduction to finite counting inequalities. It has yet to be formalized or peer reviewed.
 
 Prepared by bigdog69-lab with OpenAI Codex, 1 January 2027.

@@ -14,7 +14,7 @@
 \definecolor{wire}{HTML}{67818F}
 \definecolor{link}{HTML}{0A5489}
 \usepackage[colorlinks=true,urlcolor=link,linkcolor=link,
-pdftitle={An upper density bound of 0.809 for binary sphere packings at the rock-salt radius ratio},
+pdftitle={An upper density bound of 0.8063 for binary sphere packings at the rock-salt radius ratio},
 pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \lhead{\small\sffamily\color{blue}Sphere packings \enspace / \enspace Rock salt}
@@ -55,7 +55,7 @@ pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
 \thispagestyle{first}
 {\sffamily\bfseries\color{teal}DISCRETE GEOMETRY \enspace / \enspace COMPUTER-ASSISTED PROOF FOR REVIEW}\par\vspace{10pt}
 {\fontsize{26pt}{29pt}\selectfont\sffamily\bfseries\color{ink}
-An upper density bound of 0.809\\
+An upper density bound of 0.8063\\
 for binary sphere packings at\\
 the rock-salt radius ratio\par}
 \bodyfont
@@ -63,7 +63,7 @@ the rock-salt radius ratio\par}
 \call{\fact{Theorem.} Let $U$ be the union of any packing of closed balls in $\RR^3$ with radii in $\{1,\sqrt2-1\}$ and pairwise disjoint interiors. Then
 \[
   \limsup_{t\to\infty}\frac{\vol(U\cap B(0,t))}{\vol(B(0,t))}
-   \ \le\ \frac{809}{1000}.
+   \ \le\ \frac{8063}{10000}.
 \]
 The bound holds at every mixing ratio, with no periodicity assumption.}
 \subh{How much of the gap does this close?}
@@ -72,22 +72,22 @@ The rock-salt arrangement puts a small sphere in each octahedral hole of an FCC 
  d_{\rm RS}=\frac{\pi}{3\sqrt2}\bigl(1+(\sqrt2-1)^3\bigr)
       =\bigl(\tfrac53-\sqrt2\bigr)\pi=0.7931048178\ldots .
 \]
-\fp{} [1] proved the upper bound $0.8125420278\ldots$. The present bound removes about $18.2\%$ of the intervening gap. The conjecture that $d_{\rm RS}$ is optimal remains open.
+\fp{} [1] proved the upper bound $0.8125420278\ldots$. The present bound removes about $32.1\%$ of the intervening gap. The conjecture that $d_{\rm RS}$ is optimal remains open.
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm]
 \draw[wire,line width=1.1pt] (0,0)--(13.6,0);
-\draw[teal,line width=3.4pt] (10.63,0)--(12.755,0);
-\foreach \x/\col in {1.09/blue,10.63/teal,12.755/ochre}
+\draw[teal,line width=3.4pt] (9.01,0)--(12.755,0);
+\foreach \x/\col in {1.09/blue,9.01/teal,12.755/ochre}
  {\draw[\col,line width=1pt] (\x,-.16)--(\x,.16);\fill[\col] (\x,0) circle (.09);}
 \node[anchor=west,font=\small\sffamily,text=blue] at (0,.55) {Rock salt \ \ 79.31048\%};
-\node[anchor=east,font=\small\sffamily\bfseries,text=teal] at (10.8,-.56) {This bound \ \ 80.90000\%};
+\node[anchor=east,font=\small\sffamily\bfseries,text=teal] at (9.21,-.56) {This bound \ \ 80.63000\%};
 \node[anchor=east,font=\small\sffamily,text=ochre] at (13.6,.55) {Prior bound [1] \ \ 81.25420\%};
 \end{tikzpicture}
 \end{center}
-\subh{The geometric idea}
-A very dense tetrahedron restricts the shapes of the tetrahedra around its edges. We exploit this twice. A long edge admits at most one exceptional small neighbor. Around a short edge, a cyclic list of sectors has to close up at exactly $360^\circ$. These constraints let us average local density excesses against unavoidable losses.
+\subh{What makes a local estimate stronger}
+A very dense tetrahedron restricts the shapes of the tetrahedra around its edges. We exploit this twice. A long edge admits at most one exceptional small neighbor. At a short edge, the sectors have to fill a circle and some triples of neighbors require a minimum angular separation. These constraints let us average local density excesses against unavoidable losses.
  
-The finite computation uses squared edge lengths and exact integer bounds. The accompanying source and a second implementation make the calculation reproducible. This is a partial result for \proj{} and awaits independent review.
+The local estimates use squared edge lengths and integer bounds. Two implementations and their input table accompany the proof. This is a partial result for \proj{} and awaits independent review.
 
 \page{1\enspace A triangulation from saturation}
 \airy
@@ -114,7 +114,7 @@ Use a single order on centers. Triangulate each cell by coning its first vertex 
 For a tetrahedron $T$ write $V$ for its volume, $\Omega_i$ for the solid angle at $A_i$, and $s_{ij}=|A_i-A_j|^2$. Put
 \[
   Q(T)=\tfrac13\sum_i R_i^3\Omega_i,\qquad
-  \rho(T)=Q(T)/V,\qquad \bb=809/1000 .
+  \rho(T)=Q(T)/V,\qquad \bb=8063/10000 .
 \]
 $Q$ allocates to $T$ a sector of each incident ball. Its essential property is that summing a ball's allocations over the star of its center recovers the whole ball volume. No assertion about how a ball intersects the opposite face is needed.
 \subh{A necessary matrix condition}
@@ -126,7 +126,7 @@ Every $T$ inherits a point $y$ with all four centers active. Consequently
 Indeed $M$ is the Gram matrix of the vectors $A_i-y$ plus $(-q(y))\mathbf1\mathbf1^t$. The distance bounds follow from separation and $|A_i-y|^2=w_i+q(y)$. Both numerical verifiers work on this enlarged domain. We only need necessary constraints, since every feasible tetrahedron lies in the enlarged domain.
 
 \subh{Why an individual bound falls short}
-Write $L$ for a large and $S$ for a small center. The following rounded examples explain the two adjustments. A contact has length $R_i+R_j$. The numbers here are illustrative and play no role as hypotheses.
+Write $L$ for a large and $S$ for a small center. The following rounded examples explain the adjustments. A contact has length $R_i+R_j$. The numbers here are illustrative and play no role as hypotheses.
 \begin{center}
 \begin{tabular}{@{}llrr@{}}
 \toprule
@@ -138,59 +138,67 @@ $LSSS$ & None & $0.806503$ & $79.81^\circ$ at $SS$\\
 \bottomrule
 \end{tabular}
 \end{center}
-The first shape is the extremal example of [1], at the boundary of our domain. The second also exceeds $\bb$. Four copies of its short-edge angle already exceed one revolution. A quantitative proof must handle all perturbations, other types and nearly flat sectors.
-\call{We first transfer surplus around long $LL$ edges. We then divide what remains among short $SS$ edges and verify a finite list of angular inequalities.}
+The first shape is the extremal example of [1], at the boundary of our domain. All three exceed $\bb$. Four copies of the second short-edge angle exceed one revolution. To use this obstruction we must account for perturbations, other types and nearly flat sectors.
+\call{We first transfer surplus around long $LL$ and $LS$ edges. At short $SS$ edges we assign a signed amount to each sector and verify a finite set of angular inequalities.}
 
 \page{3\enspace One small neighbor can be exceptional}
-\airy
-Let $\Ledge$ consist of all $LL$ edges $AB$ with $\ell=|A-B|\in[2.68,2.705]$. Set the origin at the midpoint of $AB$, and put $h^2=2-\ell^2/4$. For another center $X$ define
+\bodyfont
+Let $\Ledge$ consist of the edges in the two windows below. Write $\ell=|A-B|$, $s=\ell^2$ and take $A$ to be a large center. Each row gives the length window, the threshold $\tau$ for marking a neighbor, and the parameters for the next page. All terminating decimals in the proof are exact unless expressly rounded.
+\begin{center}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Pair & $[\ell_0,\ell_1]$ & $\tau$ & $s_*$ & $\lambda_*$ & $k$ & $\epsilon$\\
+\midrule
+$LL$ & $[2.680,2.701]$ & $.016$ & $7.243$ & $.00686$ & $.265$ & $-1$ \\
+$LS$ & $[2.054,2.078]$ & $.021$ & $4.277$ & $.01017$ & $.096$ & $+1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Measure coordinates from the point $(1-t)A+tB$ where the powers of $A,B$ agree. Define
 \[
- m_X=\frac{|A-X|^2+|B-X|^2}{2}=|X|^2+\ell^2/4.
+ t=\frac{s+2-w_B}{2s},\quad h^2=2-t^2s,\qquad d=4r^2-2\sqrt3\,r h.
 \]
-\fact{Marking rule.} Mark a small center $X$ for this edge if
-\[
- e_X=m_X-2 < 4r^2-2\sqrt3\,r h .
- \tag{1}
-\]
-\fact{Lemma.} At most one small center in the whole packing is marked for a given $AB\in\Ledge$.
+Here $0<t<1$ and $.404<h<.453$. Indeed $h^2=2-(s+2-w_B)^2/(4s)$ decreases over each window, and substitution at the endpoints suffices. This gives $h<\sqrt3\,r$ and $d>\tau$ in both rows, using $.4142135<r<.4142136$.
 
-\textit{Proof.} Take the power point $p$ of any incident tetrahedron. It lies in the perpendicular bisector plane and $|p|^2=h^2+q(p)\le h^2$. For any small center $X$, including one outside this tetrahedron, the power inequality at $p$ gives
+Use $s_{AX}=|A-X|^2$ even for pairs outside the tiling. For every small center $X$ other than $A,B$ put
 \[
- 2p\cdot X\le |X|^2+h^2-4r^2=2h^2+e_X-4r^2 .
- \tag{2}
+ e_X=(1-t)(s_{AX}-2)+t(s_{BX}-w_B)=|X|^2-h^2\ge0.
 \]
-Suppose $X,Y$ are both marked and $e=\max(e_X,e_Y)$. Since $h<\sqrt3\,r$, the right side of (2) is strictly negative for both points. In particular $p\ne0$. With $Z=(X+Y)/2$, averaging (2) and using Cauchy--Schwarz yields
+\fact{Marking rule.} Mark $X$ at $AB$ if $e_X<\tau$. For distinct small centers $X,Y$ other than $A,B$ we claim
 \[
- |Z|\ \ge\ \frac{4r^2-e-2h^2}{2h}.
+             X\ne Y\quad\Longrightarrow\quad(e_X+e_Y)/2\ge d .
+             \tag{1}
 \]
-The parallelogram identity now gives
+\textit{Proof of (1).} Take a defining power point $p$ of an incident tetrahedron. It is perpendicular to $AB$ in these coordinates and $|p|^2=h^2+q(p)\le h^2$. The power inequality against any small $X$ gives
 \[
- \frac{|X-Y|^2}{4}\le h^2+e-|Z|^2
- \le 4r^2-\frac{(4r^2-e)^2}{4h^2}<r^2 ,
+               2p\cdot X\le |X|^2+h^2-4r^2=2h^2+e_X-4r^2.       \tag{2}
+\]
+If $e=(e_X+e_Y)/2<d$, the average right side is negative. For $Z=(X+Y)/2$ this yields $|Z|\ge(4r^2-e-2h^2)/(2h)$. The parallelogram identity gives
+\[
+  |X-Y|^2/4=h^2+e-|Z|^2\le 4r^2-(4r^2-e)^2/(4h^2)<r^2 ,
 \]
 contradicting separation. \hfill$\square$
 
-\subh{The consequence for tetrahedra}
-Call an incident tetrahedron marked at $AB$ if it contains a marked small center. If there is a marked neighbor $X$, all marked tetrahedra there must contain the same triangle $ABX$. Since such a face has two sides, at most two tetrahedra are marked. This is the only place we use emptiness of the power sphere against centers outside a single tetrahedron.
+Thus at most one small center in the entire packing is marked at this edge. If any mark exists, a small $X$ with $e_X<2d-\tau$ must itself be the mark.
 
 \page{4\enspace Balancing the long edges}
-\airy
-Write $s=\ell^2$ and set
+\dense
+At $AB\in\Ledge$ use the row for its type and put
 \[
- \lambda(s)=\frac{363}{100000}\min\left(1,\max\left(0,
-                 \frac{2500s-17956}{149}\right)\right)
- \qquad (AB\in\Ledge).
+ \lambda(s)=\lambda_*\min\bigl(1,\max(0,(s-\ell_0^2)/(s_*-\ell_0^2))\bigr),
+ \quad b(x)=\min(k,\max(-k,x)).
 \]
-This coefficient rises from zero at $s=7.1824$ to its maximum at $s=7.242$. It is zero outside the stated length window. For each incident tetrahedron write $\alpha$ for its interior dihedral angle at $AB$. Define the signed term
+If there is no mark at $AB$, set all charges there to zero. Otherwise let $X$ be the unique mark. For a tetrahedron $T$ containing the edge, with interior dihedral angle $\alpha$ there, define
 \[
- c_{AB}(T)=\lambda(s)
+ c_{AB}(T)=\lambda(s)\sin\alpha\,
  \begin{cases}
- -\sin\alpha\cos\alpha &\text{if marked at }AB,\\
- \sin\alpha &\text{otherwise.}
+      \epsilon\,b(\cos\alpha) & X\in T\text{ as a vertex},\\
+      1 & \text{otherwise.}
  \end{cases}                                                   \tag{3}
 \]
+The triangle $ABX$, if present, is incident to exactly two tetrahedra. Thus at most two sectors get the first rule.
 \begin{center}
-\begin{tikzpicture}[scale=.91]
+\begin{tikzpicture}[scale=.78]
 \fill[ice] (0,0)--(-73:1.7) arc(-73:73:1.7)--cycle;
 \foreach \a in {-73,0,73,135,222}{\draw[ink,line width=.8pt] (0,0)--(\a:1.85);}
 \draw[teal,line width=1.2pt] (0,0)--(1.85,0);
@@ -204,107 +212,170 @@ This coefficient rises from zero at $s=7.1824$ to its maximum at $s=7.242$. It i
 The ray to $X$ belongs to two shaded sectors. The remaining sectors cover the complementary angle. Their sine contributions pay for any deficit in the shaded sectors.};
 \end{tikzpicture}
 \end{center}
-\fact{Lemma.} At any long edge, $\sum_{T\supset AB} c_{AB}(T)\ge0$.
+\fact{Lemma.} For each long edge, $\sum_{T\supset AB} c_{AB}(T)\ge0$.
 
-\textit{Proof.} Since $|\sin(u+v)|\le|\sin u|+|\sin v|$, the unmarked sines sum to at least the absolute sine of the total marked angle. This suffices for zero or one marked sector. For two marked sectors use
+\textit{Proof.} Write $f(x)=\sin x\,b(\cos x)$. We claim
 \[
- \sin\alpha\cos\alpha+\sin\beta\cos\beta
-  =\sin(\alpha+\beta)\cos(\alpha-\beta)
-  \le |\sin(\alpha+\beta)| .
+                  |f(x)+f(y)|\le|\sin(x+y)|,\quad 0\le x,y\le\pi .
 \]
-Multiplication by the common nonnegative coefficient proves the claim. \hfill$\square$
+For $x,y\le\pi/2$, the sum is nonnegative and at most
+$\sin x\cos x+\sin y\cos y=\sin(x+y)\cos(x-y)$. For two obtuse angles reflect both across $\pi/2$, using $f(\pi-x)=-f(x)$.
 
-Define the remaining surplus
-\[
- F(T)=\bb V-Q(T)-\sum_{\substack{e\in\Ledge\\ e\subset T}}c_e(T).   \tag{4}
-\]
-It may be negative. We next show that the deficits in (4) can be covered around short edges.
+In the remaining case set $z=\pi-y$ with $x,z\in[0,\pi/2]$. On this interval $f$ is the minimum of $\sin x\cos x$ and $k\sin x$. Each function varies by at most $|\sin(x-z)|$ between $x,z$. For the first, use the factor $\cos(x+z)$. For the second, $|\sin x-\sin z|\le|\sin(x-z)|$ by the half-sum formula. Taking a minimum preserves this bound.
 
-\page{5\enspace A rule for the short edges}
-\mathtext
-Let $\Sedge$ be the $SS$ edges of length at most $17/20$. Let $n(T)$ count such edges in $T$. For $n(T)>0$ allocate to each of them the same score
+The sines of the remaining sectors sum to at least the absolute sine of their total angle by subadditivity. Since all sectors sum to $2\pi$, this covers any loss on the two exceptional sectors. For just one, use $|f(x)|\le\sin x$. \hfill$\square$
 \[
-                       g(T)=10^6 F(T)/n(T).
+        F(T)=\bb V-Q(T)-\sum_{\substack{e\in\Ledge\\e\subset T}}c_e(T).    \tag{4}
 \]
-Fix one such edge $AB$. In the circular order of the incident faces, label the ray to a third center $X$ by the following rule, using $m_X$ as on page 4.
-\[
- j(X)=\begin{cases}
-  0&\text{large and }m_X\le2.13,\\
-  1&\text{small and }m_X\le0.84,\\
-  2&\text{otherwise.}
- \end{cases}
-\]
-For a sector $T=ABXY$ let $ij$ be the sorted labels of $X,Y$ and let $a$ be the interior dihedral angle at $AB$, measured in degrees.
+The surplus $F$ can still be negative. We next balance it around short edges.
 
-\subh{Local inequalities verified by computation}
-If $n(T)=0$, then $F(T)\ge0$. Otherwise, for each short edge, at least one of the following holds.
-\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\topsep}{0pt}
-\item $g(T)\ge1125$.
-\item $ij=22$ and $g(T)\ge25a$.
-\item A row of the table has these labels, $a$ in its closed interval, and $g(T)$ at least its score. Where rows overlap it suffices to verify one.
-\end{enumerate}
+\page{5\enspace Power constraints at a short edge}
+\bodyfont
+Take the short edges $\Sedge$ to be those of type $SS$ with $\ell\le17/20$. Fix such an edge $AB$, put $s=\ell^2$ and place the origin at its midpoint. In a plane perpendicular to $AB$, the faces through this edge project to rays from the origin. A face $ABX$ contributes one ray. Following them around the circle lists all incident tetrahedra, one per sector between successive rays.
+
+For each vertex $X$ of such a face, define its mean squared distance to the endpoints, signed axial coordinate and squared distance to the line by
+\[
+ m_X=(s_{AX}+s_{BX})/2,\qquad
+ u_X=(s_{AX}-s_{BX})/(2\ell),\qquad H_X=m_X-s/4-u_X^2.
+\]
+Write $U_X$ for its projected unit direction, so the projection is $\sqrt{H_X} U_X$. The plane of projection contains every power point $p$ from an incident tetrahedron. Since $|p|^2+s/4-4r^2=q(p)$, we have
+\[
+   p\cdot U_X\le C_X,\qquad C_X=\frac{m_X-s/2+4r^2-w_X}{2\sqrt{H_X}} .
+   \tag{5}
+\]
+This is the power inequality at $X$. Equality holds when $X$ belongs to that tetrahedron. A single $p$ therefore satisfies the inequalities for \emph{all} rays and attains equality for its two sector boundaries.
+\subh{Four labels for the rays}
 \begin{center}
-\setlength{\tabcolsep}{6.5pt}
-\begin{tabular}{@{}crr@{\hspace{24pt}}crr@{}}
+\begin{tabular}{@{}ccll@{}}
 \toprule
-Pair & Degrees & Score & Pair & Degrees & Score\\
+Label & Radius & Condition & Consequence\\
 \midrule
-00 & $[95,96]$ & $-375$ & 02 & $[139,163]$ & $160$ \\
-00 & $[150,163]$ & $0$ & 02 & $[40,170]$ & $750$ \\
-00 & $[90,101]$ & $620$ & 11 & $[58,152]$ & $210$ \\
-00 & $[83,163]$ & $750$ & 11 & $[32,145]$ & $510$ \\
-00 & $[94,98]$ & $285$ & 11 & $[0,180]$ & $750$ \\
-01 & $[79,81]$ & $100$ & 12 & $[34,106]$ & $175$ \\
-01 & $[75,85]$ & $450$ & 12 & $[29,154]$ & $510$ \\
-01 & $[40,180]$ & $750$ & 12 & $[0,180]$ & $750$ \\
-01 & $[78,83]$ & $310$ & 12 & $[33,145]$ & $325$ \\
-01 & $[130,159]$ & $225$ & 22 & $[16,135]$ & $445$ \\
-02 & $[59,62]$ & $155$ & 22 & $[29,160]$ & $445$ \\
-02 & $[72,75]$ & $170$ & 22 & $[0,180]$ & $750$ \\
-02 & $[54,78]$ & $485$ &  & &  \\
+$0$ & $1$ & $m_X\le2.13$ & $C_X\le .180$\\
+$1$ & $r$ & $m_X\le .84$ & $C_X\le .315$\\
+$2$ & either & remaining, $C_X< .54$ & \\
+$3$ & either & remaining, $C_X\ge .54$ & \\
 \bottomrule
 \end{tabular}
 \end{center}
-\call{There is one negative row. Its angle exceeds $90^\circ$, so it occurs at most three times around the edge. All other rows have a nonnegative score.}
-
-\page{6\enspace Closing the circle}
-\airy
-\fact{Proposition.} Assuming the local inequalities on page 6, the sum of $g(T)$ at every short edge is nonnegative.
-
-\textit{Proof.} Select a valid option for each sector. If no sector uses the negative row, we are done. If any sector pays $1125$, it covers the three possible negative scores. Otherwise rotate the cycle to start with a negative row, traversed from label 0 to label 0.
-
-Delete all sectors assigned the continuous bound $25a$. These are loops at label 2. Let $l,h$ be the sums of the lower and upper angles of the retained rows, and $w$ their total score. Necessarily $l\le360$. If label 2 is never visited, we also require $h\ge360$. If it is visited, the deleted sectors must together pay at least $25\max(0,360-h)$. The finite check allows arbitrary such deletions whenever the label occurs.
-
-\subh{The full enumeration}
-Start at $(j,l,h,w,f)=(0,95,96,-375,\mathrm{false})$. Here $j$ is the last label and $f$ records a visit to label 2. Apply the following recursion, which is \code{cycles} in the main verifier.
-\begin{center}
-\begin{minipage}{.94\linewidth}
-\small\ttfamily
-\begin{tabbing}
-xx\=xx\=xx\=xx\=\kill
-If $l>360$ or $w\ge1125$, return.\\
-If $j=0$ and $w<0$ and ($f$ or $h\ge360$),\\
-\> require $w+25\max(0,360-h)\ge0$.\\
-For each row with labels $j,k$ in either order,\\
-\> interval $[a,b]$ and score $c$, recurse at\\
-\> $(k,l+a,h+b,w+c,f\ \mathrm{or}\ k=2)$.
-\end{tabbing}
-\end{minipage}
-\end{center}
-The cost cutoff is safe because the total possible debit is at most $1125$. Every positive lower angle increases the integer $l$. A zero lower angle adds $750$ to $w$, so the search terminates. Every possibly adverse closed list is checked, including lists that visit label 0 before their last sector.
-
-As an example, two $00$ sectors from $[95,96]$ and two $01$ sectors from $[79,81]$ can have a negative sum of tabulated scores. Together they cover at most $354^\circ$. With no visit to label 2 the uncovered angle rules out this list.
-
-The recursion makes $150{,}433$ calls with no failed requirement. A second implementation uses a set of reachable states, capping $h$ at 360. Both prove that every closing list has nonnegative total score. \hfill$\square$
-
-\page{7\enspace From the edge sums to density}
-\airy
-\fact{Putting the inequalities together.} For a tetrahedron $T$ with short edges, (4) reads
+To check the first two rows, use $|u_X|\le(m_X-w_X)/\ell$ since both squared distances are at least $w_X$. For label 0 we have
 \[
-  \bb V-Q(T)=\sum_{e\in\Ledge,\ e\subset T} c_e(T)
-       +10^{-6}\sum_{e\in\Sedge,\ e\subset T} g(T).
+ H_X\ge 2-.181-(.13/.828)^2,\qquad 2\sqrt{H_X}C_X<.474 .
 \]
-For the other tetrahedra it holds with $\ge$ in place of equality by the local bound $F(T)\ge0$. Each contribution sums to a nonnegative number whenever we include a whole edge star.
+For label 1, $H_X\ge m_X-.216$ and $2\sqrt{H_X}C_X\le m_X-.343$. The square of this last upper bound divided by $4(m_X-.216)$ increases on $[4r^2,.84]$ and at $.84$ is less than $.315^2$.
+
+Call labels 0 and 1 \emph{near}. A ray of label 3 will be called \emph{high}. The labels depend on the face alone and agree from both sides.
+
+\page{6\enspace How much room does a high ray need?}
+\bodyfont
+\fact{Gap lemma.} Consider a circular arc from a near ray of label $i$ to a near ray of label $j$. If its interior contains any high ray, its angle $\theta$ is at least $\gamma_i+\gamma_j$, where
+\[
+                   \gamma_0=70^\circ,\qquad \gamma_1=54^\circ.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=.93]
+\fill[ice] (0,0)--(-60:2.42) arc(-60:60:2.42)--cycle;
+\draw[teal,thick] (-60:2.42) arc(-60:60:2.42);
+\foreach \a in {-60,60}{\draw[ink,very thick,-{Latex}] (0,0)--(\a:2.9);}
+\draw[ochre,very thick,-{Latex}] (0,0)--(12:2.95);
+\draw[teal,thick] (-60:.95) arc(-60:12:.95);
+\draw[blue,thick] (12:1.32) arc(12:60:1.32);
+\node[teal] at (-26:.65) {$x$};
+\node[blue] at (35:.84) {$\theta{-}x$};
+\node[ink,anchor=west] at (-60:2.92) {$U_i$};
+\node[ink,anchor=west] at (60:2.92) {$U_j$};
+\node[ochre,anchor=west] at (12:2.99) {$U_F$};
+\fill[ink] (0,0) circle (1.9pt);
+\node[ink,anchor=east] at (-.15,0) {$AB$};
+\node[anchor=west,align=left,text width=7.6cm,ink,font=\small\sffamily] at (4.58,0) {A proposed arrangement in the normal plane\\[6pt]
+The high ray $F$ lies between two near rays. A power point must reach its supporting line while obeying both outer inequalities. Too narrow an arc makes this impossible.};
+\end{tikzpicture}
+\end{center}
+\textit{Proof.} For ease of notation use the subscripts $i,j$ for the two endpoints. By the previous page $C_i\le .54\cos\gamma_i$, and likewise at $j$. For instance the degree-six lower cosine polynomial on $[0,\pi/2]$ gives $\cos70^\circ>.341$ and $\cos54^\circ>.587$.
+
+Suppose $\theta<\gamma_i+\gamma_j$. Write $\theta=\beta+\eta$ with $0<\beta<\gamma_i$ and $0<\eta<\gamma_j$. Measure $x\in(0,\theta)$ to the high ray $F$ from the first endpoint. Since $\theta<\pi$, the two coefficients below are positive.
+\[
+ U_F=\frac{\sin(\theta-x)}{\sin\theta}U_i+
+                       \frac{\sin x}{\sin\theta}U_j .
+\]
+Take a power point for either sector next to $F$. Using (5) at all three rays gives
+\[
+ .54\le C_F=p\cdot U_F
+   < .54\,\frac{\sin(\theta-x)\cos\beta+\sin x\cos\eta}{\sin\theta}
+   = .54\cos(x-\beta)\le .54 .
+\]
+This contradiction proves the lemma. \hfill$\square$
+
+\call{The three minimum spans are $140^\circ$, $124^\circ$ and $108^\circ$. They will survive the rounding in the next step because every span is an integer number of tenths of a degree.}
+
+\page{7\enspace Assigning a score to each sector}
+\airy
+The data file \code{Scores.txt} gives one row for each unordered pair $ij$ of labels. The row starts with $i,j$ and continues with 1,801 signed integers $a_{ij}(k)$ for $0\le k\le1800$. Extend by symmetry and linear interpolation. A sector in $T$ at $e\in\Sedge$ with bounding labels $i,j$ and angle $\alpha$ receives the score
+\[
+                  g_e(T)=a_{ij}(1800\alpha/\pi).
+\]
+The table is a certificate. Its construction need not be trusted. Every entry lies between $-3200$ and $3200$. Only pairs $00,01$ can have negative entries, and only at $k>600$. The code checks these conditions directly.
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Sector & Angle, rounded & Bounding labels & Score\\
+\midrule
+$LLSS$ at contact & $95.38^\circ$ & $00$ & $-1053$\\
+$LSSS$ at contact & $79.81^\circ$ & $01$ & $-13$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row has the stated constant score throughout the bracketing tenth of a degree. The second tetrahedron has three short edges, with the same score on each. We need two inequalities for the argument.
+\[
+ \sum_{T\supset e}g_e(T)\ge0\quad(e\in\Sedge),\qquad
+ 10^6 F(T)\ge \sum_{\substack{e\subset T\\e\in\Sedge}}g_e(T).      \tag{6}
+\]
+An empty sum on the right means that $F(T)$ must be nonnegative. The local inequality is checked on pages 11--14. We first prove the edge inequality.
+\subh{Rounding a whole revolution at once}
+List the successive cumulative angles $0=x_0<\cdots<x_m=3600$ at the edge, in tenths of a degree. Use one uniform $u\in[0,1)$ and replace each $x_j$ by $\lfloor x_j+u\rfloor$. The resulting integer increments still sum to $3600$. They lie in $[0,1800]$, with zero allowed.
+
+Each rounded increment takes only the two bracketing values and has the correct mean, by $\mathbb E\lfloor x+u\rfloor=x$. Its expected score is exactly the interpolated score. A difference of cumulative angles at least an integer $q$ stays at least $q$ after rounding. In particular the gap lemma still applies, retaining the original order and labels. It remains to prove nonnegativity for the integer walks.
+
+\page{8\enspace A finite check for all circular walks}
+\dense
+A negative walk must visit label 0, so start it there before rounding. Walks that avoid label 0 have no negative terms. Between successive near labels $i,j\in\{0,1\}$, we bound the cost from below by a function $B_{ij}(n)$ of the total rounded angle $n$. We deliberately allow extra walks to simplify this step.
+
+\subh{Compressing a string of labels 2 and 3}
+Let $w(k)$ be the least of $a_{22}(k),a_{23}(k),a_{33}(k)$. Set $W(0)=0$ and, for $1\le n\le3600$, take
+\[
+       W(n)=\min_{1\le k\le\min(n,1800)}\bigl(w(k)+W(n-k)\bigr).
+\]
+This bounds from below the cost of any string of sectors entirely between non-near labels. We discard zero increments for this step since their cost is nonnegative. We even let adjacent sectors disagree about the label of their shared ray.
+
+For each $i,j,n$ use the permitted set of interior labels
+\[
+ R=\begin{cases}
+       \{2\} & n<10(\gamma_i+\gamma_j)\quad\text{with the angles in degrees},\\
+       \{2,3\} & \text{otherwise}.
+    \end{cases}
+\]
+The restriction in the first case follows from the gap lemma. Write $b_i(k)=\min_{h\in R}a_{ih}(k)$. For a segment with at least one interior ray use the lower bound
+\[
+      \min_{\substack{0\le k,l\le1800\\ k+l\le n}}
+                 \bigl(b_i(k)+W(n-k-l)+b_j(l)\bigr).
+\]
+This also covers a single interior ray since $W(0)=0$. Let $B_{ij}(n)$ be this bound or, if smaller and $n\le1800$, the cost $a_{ij}(n)$ of a direct step.
+
+\subh{Telescoping around the edge}
+The main program computes integer potentials $P_i(x)$ by shortest paths from label 0, for integer totals $0\le x\le3600$. Zero-angle segments have nonnegative costs. Between two near labels a single zero-angle transfer suffices at any fixed total. The program then checks all $25{,}941{,}604$ inequalities
+\[
+         P_j(x+n)-P_i(x)\le B_{ij}(n)
+   \qquad (i,j\in\{0,1\},\quad x,n\ge0,\quad x+n\le3600).
+\]
+It finds $P_0(3600)=P_0(0)=0$. The differences telescope along any closed walk starting at label 0. Thus its score is nonnegative. Taking expectations proves the first part of (6). The second program keeps the actual labels inside each string and checks the minimum return cost directly.
+
+\page{9\enspace From the edge sums to density}
+\airy
+\fact{Putting the inequalities together.} Combining (4) and (6) gives, for every tetrahedron $T$,
+\[
+ \bb V-Q(T)\ge \sum_{\substack{e\in\Ledge\\e\subset T}}c_e(T)
+        +10^{-6}\sum_{\substack{e\in\Sedge\\e\subset T}}g_e(T).     \tag{7}
+\]
+For either kind of edge, the corresponding terms sum to a nonnegative quantity whenever we include all tetrahedra incident to that edge.
 
 \subh{The boundary term}
 Take all tetrahedra with at least one vertex in the closed ball of radius $t+1$ around the origin. Call this finite collection $\T_t$ and put $D=2\sqrt2$. All these tetrahedra lie in the ball of radius $t+1+D$. Every ball meeting $B(0,t)$ has its center's entire star in $\T_t$. Consequently
@@ -315,7 +386,7 @@ This remains true for the initial packing if we compute the right side in its sa
 
 A counted incidence at an edge with an incomplete star has both edge endpoints outside the closed ball of radius $t+1$. Those endpoints are within radius $t+1+D$. There are $O(t^2)$ such possible endpoints by $2r$-separation, comparing disjoint radius-$r$ balls with the enlarged annulus. Each center belongs to a uniformly bounded number of tetrahedra, since its neighbors are $2r$-separated in a ball of radius $D$.
 
-The terms $c_e(T)$ are uniformly bounded by (3). So are $Q$, $V$ and $10^{-6}g(T)$ by their definitions, even on nearly flat tetrahedra. Thus all incomplete stars together can cost at most $O(t^2)$. Summing gives
+The terms $c_e(T)$ are uniformly bounded by (3). So are $Q$, $V$ and $10^{-6}g_e(T)$ by their definitions, even on nearly flat tetrahedra. Thus all incomplete stars together can cost at most $O(t^2)$. Summing gives
 \[
  \vol\bigl(U\cap B(0,t)\bigr)
  \ \le\ \bb\,\vol B(0,t+1+D)+O(t^2).
@@ -324,12 +395,12 @@ Division by $\vol B(0,t)$ and passage to the upper limit prove the theorem, subj
 
 \call{The argument uses local finiteness and the vanishing relative volume of a fixed-width boundary layer. It allows infinite nonperiodic mixtures, arbitrarily thin tetrahedra and ties in the power diagram.}
 
-\page{8\enspace Certifying the six-dimensional domain}
+\page{10\enspace Certifying the six-dimensional domain}
 \bodyfont
-The rest of the proof verifies the local inequalities on page 6. We search over closed boxes in the six squared edge lengths, initially using the bounds on page 3 with outward rounding. Vertices are indexed $0,1,2,3$ with all large ones first.
+The rest of the proof verifies the local inequality in (6). We search over closed boxes in the six squared edge lengths, initially using the bounds on page 3 with outward rounding. Vertices are indexed $0,1,2,3$ with all large ones first.
 
 \subh{Coverage}
-For each of the five types the first pass imposes $s_{ij}\ge(17/20)^2$ on every $SS$ edge and proves $F\ge0$. The three types with at least two small centers have a second pass. Choose any short edge, relabel it $23$, and impose only $s_{23}\le(17/20)^2$ beyond the initial bounds. The score of this distinguished edge is checked. Every short edge can be so chosen.
+For each of the five types the first pass imposes $s_{ij}\ge(17/20)^2$ on every $SS$ edge and proves $F\ge0$. The three types with at least two small centers have a second pass. Choose any short edge, relabel it $23$, and impose only $s_{23}\le(17/20)^2$ beyond the initial bounds. Page 14 gives the test with this edge distinguished. Every short edge can be so chosen.
 
 The main implementation orders its six variables as $01,02,12,03,13,23$. It may sort the three edges among three equal vertices, or choose a longest cross edge as $02$ when there are two of each size. For four equal vertices in the first pass one can take $01$ longest and $02$ longest among the four edges adjacent to it, by swapping the endpoints of the two opposite edges. In the second pass both endpoint pairs can be swapped if they have matching radii, so the largest cross edge can be placed at $02$. With one large center only $2,3$ are swapped in this pass, to ensure $s_{12}\ge s_{13}$. The audit uses no ordering constraints.
 
@@ -346,7 +417,7 @@ At vertex $3$ form the $3$-by-$3$ edge Gram matrix $H_{ij}=(s_{i3}+s_{j3}-s_{ij}
 
 By separate concavity the minimum on a box occurs at a corner. Evaluate the 64 corners, replacing any negative lower bound by zero, then take the downward square root. This step is valid even when corners fail the triangle inequalities.
 
-\page{9\enspace Solid angles without division by volume}
+\page{11\enspace Solid angles without division by volume}
 \bodyfont
 At one vertex let $x,y,z$ denote the three incident lengths and $a,b,c$ the \emph{squared} lengths of the respectively opposite edges. Define
 \[
@@ -372,9 +443,9 @@ Start with the lower endpoints $u,d$. For $u>0$, replacing $d$ by $d+\sqrt{d^2+u
 \[
   \frac{16}{d}\sum_{j=0}^{6}\frac{(-x^2)^j}{2j+1},\qquad 0\le x\le\tfrac13 .
 \]
-This is the alternating upper Taylor polynomial for $\arctan(x)/x$ with its prefactor. Horner evaluation alternates upper and lower rounding. The audit instead factors the denominator polynomial as $2D=(x+y)(y+z)(z+x)-ax-by-cz$ and upward-rounded MPFR \code{atan2}.
+This is the alternating upper Taylor polynomial for $\arctan(x)/x$ with its prefactor. Horner evaluation alternates upper and lower rounding. The audit instead factors the denominator polynomial as $2D=(x+y)(y+z)(z+x)-ax-by-cz$ and uses upward-rounded MPFR \code{atan2}.
 
-\page{10\enspace Computing the edge terms}
+\page{12\enspace Evaluating the long-edge charges}
 \bodyfont
 For any distinguished edge $AB$ with squared length $s=\ell^2$, let the other vertices be $X,Y$. In coordinates along the edge, measured from its midpoint, write
 \[
@@ -389,49 +460,79 @@ Here $H_X$ is the squared distance to the line. In a nondegenerate tetrahedron $
                   \cos\alpha=\frac{N}{2P},\qquad U_T=\ell P\sin\alpha .
 \]
 Use outward arithmetic in these formulas. Subdivide when positive lower bounds needed for a division are missing.
-
-\subh{Long edges}
-For an ordinary incidence $c/V=6\lambda/(\ell P)$. For a marked incidence it is $-3\lambda N/(\ell H_X H_Y)$. The former always bounds the latter from above since $-\cos\alpha\le1$. Thus use the ordinary upper bound unless (1) is certified for a small endpoint opposite the edge. Restrict $s$ to the window when computing its contribution and include zero whenever absence is possible. The increasing ramp needs only endpoint evaluation. This gives a lower bound on
+When $s$ meets a long-edge window, first restrict it to that window. On the omitted portion the charge is zero. For an edge in the window set $A_0=6\lambda/(\ell P)$. The three possible contributions to $c/V$ are
 \[
-                 \delta=\bb-\rho(T)-\sum_{e\in\Ledge,\ e\subset T}c_e(T)/V .
+          0,\qquad A_0,\qquad
+          A_0\, b\bigl(\epsilon N/(2P)\bigr).
 \]
-\subh{Short edges}
-For $\delta$ bounded below by $\delta_0\ge0$ use $g\ge10^6\delta_0\,\underline U_T/(6n_{\max})$, with $n_{\max}$ counting all possibly short edges. When $\delta_0<0$, the code requires type $LLSS$ in this pass, so $n=1$. Use $g\ge10^6\delta_0\,\overline{\ell P}/6$. Check every possible label pair against a row enclosing the entire angular interval, comparing cosines on $[0,\pi]$.
+The last formula uses oddness of $b$. The ordinary term $A_0$ is always an upper bound for all three, even when the box does not determine the mark.
+\subh{When the last formula suffices}
+Compute the lower bound on $d$ at the smallest allowed $s$ and upper bounds on $e_X$ for the opposite small vertices. In the expression for $e_X$, each squared distance minus its corresponding weight is nonnegative, so the two products can be bounded separately.
+\begin{itemize}
+\setlength{\itemsep}{3pt}
+\item If some $e_X<\tau$ is certified, this is a marked sector and the last formula applies.
+\item If some $e_X<2d-\tau$ is certified, (1) implies that either this very $X$ is marked or the entire edge is inactive. The last formula and zero suffice.
+\item Otherwise use the ordinary upper bound.
+\end{itemize}
+Before clipping, the signed expression is $3\epsilon\lambda N/(\ell H_XH_Y)$. Clipping it between $-kA_0$ and $kA_0$ is monotone in each of the three inputs. The main code uses these bounds directly, while the audit clips the cosine first. In each case include zero if the edge could be outside the window.
 
-For the continuous rule on pair $22$, concavity of sine gives $\sin\alpha\ge a/90$ for $a\le90$ and $\sin\alpha\ge a/140$ for $a\le120$, where $a$ is the angle in degrees. In the second case $\sin(120^\circ)=\sqrt3/2>120/140$. Thus it suffices to certify
+Subtracting upper bounds for $\rho$ and these normalized charges from $\bb$ yields a lower bound $\delta_0$ on $F(T)/V$. The first pass only requires $\delta_0\ge0$.
+
+\page{13\enspace Checking the short-edge scores}
+\bodyfont
+Write $n$ for the number of short edges of the tetrahedron. In this pass the distinguished edge is short, so $n\ge1$. For this edge use the formulas on page 13 to bound its cosine. If either height may vanish, subdivide unless an angle-free test already suffices. Check all possible labels from (5) and the table on page 6. Outward bounds on the angle, in tenths of a degree, give integer endpoints enclosing it. Maximize the table entries throughout this integer range, which also bounds the interpolation.
+
+\subh{Equal shares}
+It suffices to prove $10^6 F(T)/n\ge g_e(T)$ at each distinguished edge $e$. Write $n_-$ for the count of definitely short edges including $e$, and $n_+$ for the count of all possibly short ones. Bounds on $U_T=6V$ give
 \[
- 10^6\delta_0\,\underline{\ell P}\ \ge\ 6n_{\max}\cdot25\cdot d,
- \qquad d=90\ \text{or}\ 140,
+ \frac{10^6 F(T)}{n}\ \ge\
+ \begin{cases}
+    10^6\delta_0\,\underline U_T/(6 n_+) & \delta_0\ge0,\\
+    10^6\delta_0\,\overline U_T/(6 n_-) & \delta_0<0 .
+ \end{cases}
 \]
-in the corresponding range. This covers arbitrarily small angles without needing a bound on how many sectors there are.
+In the second case bound $U_T$ from above by evaluating $\ell\sqrt{P^2-N^2/4}$ with outward rounding. Clamping a negative upper bound on the radicand to zero is harmless, since the radicand is nonnegative on every realizable tetrahedron.
 
-\page{11\enspace Reproducing the computation}
+\subh{Very small angles}
+For pairs $22,23,33$ the verified table inequality $a_{ij}(k)\le8k$ gives $g_e(T)\le80a$ at angle $a$ in degrees. For $a\le30,60,90,120$ respectively, $\sin\alpha\ge a/d$ with $d=60,70,90,140$ by concavity and the endpoint sines. Hence for $\delta_0\ge0$ a sufficient test is
+\[
+                 10^6\delta_0\,\underline{\ell P}
+                    \ \ge\ 6 n_+\cdot 80d .
+\]
+This works even for boxes reaching a zero angle.
+
+\subh{Checking the combined score}
+If the equal-share test fails, a second test can certify (6) directly. Sum upper bounds on the scores at \emph{all} possibly short edges, taking the maximum with zero at each edge that may be absent. Use the same volume bounds without dividing by the number of edges. If no test succeeds, split the box.
+
+This combination is sound. If a tetrahedron violated (6), some short edge would exceed its equal share. Choose that edge as distinguished. Neither test could pass at the box containing this tetrahedron.
+
+\page{14\enspace Reproducing the computation}
 \bodyfont
 \subh{Main verifier}
 Use a C++17 compiler with signed 128-bit integers and run with overflow checks enabled. The companion README gives the exact commands. Fixed-point numbers are integers in units of $2^{-36}$. Products and quotients use directed integer division. Square-root guesses are corrected and checked by exact squaring. The determinant uses a common cubic scale and an extra factor of four. No trigonometric library routine certifies a bound in this implementation.
 
-For angles at integer degrees enclose $\pi$ between $3.14159265358$ and $3.14159265359$, reflect into the first quadrant and enclose cosine between the Taylor polynomials of degrees 18 and 16. Every undecided box splits at an interior midpoint of a coordinate with large relative width. Both closed children must pass. Exhausting a depth or precision limit fails the verification.
+For multiples of $0.1^\circ$ enclose $\pi$ between $3.14159265358$ and $3.14159265359$, reflect into the first quadrant and enclose cosine between the Taylor polynomials of degrees 18 and 16. Every undecided box splits at an interior midpoint of a coordinate with large relative width. Both closed children must pass. Exhausting a depth or precision limit fails the verification.
 \begin{center}
 \small
 \begin{tabular}{@{}ccrrrr@{}}
 \toprule
 Small & Pass & All boxes & Matrix cuts & Local bounds & Depth\\
 \midrule
-0 & First & 137 & 3 & 66 & 10\\
-1 & First & 85,623 & 13,705 & 29,107 & 71\\
-2 & First & 157,269 & 28,127 & 50,508 & 43\\
-2 & Short & 564,075 & 69,256 & 212,782 & 81\\
-3 & First & 76,925 & 15,056 & 23,407 & 31\\
-3 & Short & 1,479,343 & 197,773 & 541,899 & 61\\
-4 & First & 11,375 & 2,028 & 3,660 & 33\\
-4 & Short & 3,163,737 & 382,084 & 1,199,785 & 72\\
+0 & First & 149 & 3 & 72 & 10 \\
+1 & First & 157,327 & 22,861 & 55,803 & 75 \\
+2 & First & 204,513 & 30,256 & 72,001 & 46 \\
+2 & Short & 4,383,567 & 398,846 & 1,792,938 & 88 \\
+3 & First & 135,475 & 19,416 & 48,322 & 35 \\
+3 & Short & 3,654,501 & 372,123 & 1,455,128 & 86 \\
+4 & First & 11,721 & 2,092 & 3,769 & 33 \\
+4 & Short & 3,819,759 & 511,903 & 1,397,977 & 67 \\
 \bottomrule
 \end{tabular}
 \end{center}
 These are counts from one replay, including internal boxes. A different floating-point suggestion can change the tree. Every leaf must still have a verified matrix cut or a certified local inequality.
 
 \subh{Second implementation}
-The MPFR audit uses $2^{-33}$ edge units, another edge order and splitting rule, plane rotations to suggest separating vectors, and directed 64-bit-precision arithmetic for angles and scores. It makes no symmetry cuts. The two programs share the mathematics and table. Agreement checks implementation errors but cannot exclude an error in the common argument.
+The MPFR audit uses $2^{-33}$ edge units, another edge order and splitting rule, plane rotations to suggest separating vectors, and directed 64-bit-precision arithmetic for angles and scores. It makes no symmetry cuts. Both implementations use the same mathematical argument and score table. Agreement checks implementation errors but cannot exclude an error in the common argument.
 
 \subh{References}
 {\small

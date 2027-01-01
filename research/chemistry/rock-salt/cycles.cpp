@@ -186,93 +186,151 @@ struct View{
  }
 };
 
-// lambda = (363/100000) times clamp((2500 s - 17956)/149,0,1),
-// on lengths [67/25,541/200] and zero elsewhere.  Here s is squared length.
-constexpr I num=363;
-I ramp(I s,bool up){
- I a=min(149*Q,max(I(0),2500*s-17956*Q));
- return up?ce(W(num)*a,14900000):fl(W(num)*a,14900000);
+
+// Edge length limits and ramp peak have denominators 1000,1000,1000,
+// respectively; the peak is in squared length. Cosine clip in thousandths.  The mark threshold is
+// in thousandths.  The maximum coefficient is in hundred-thousandths.
+struct Rule{I low,high,peak,mark,k,clip;};
+constexpr Rule pairL={2680,2701,7243,16,686,265};
+constexpr Rule pairM={2054,2078,4277,21,1017,96};
+I ramp(I s,const Rule& p,bool up){
+ I l=p.low*p.low,b=p.peak*1000-l;
+ check(p.k>0&&b>0&&p.high*p.high>l&&0<p.mark,"ramp data");
+ I a=min(b*Q,max(I(0),1000000*s-l*Q));
+ return up?ce(W(p.k)*a,b*100000):fl(W(p.k)*a,b*100000);
 }
 I longCharge(const Box& b,int e){
- if(small(B[e])||625*b.u[e]<4489*Q||40000*b.l[e]>292681*Q)return 0;
- I wlo=max(b.l[e],fl(4489*Q,625)),whi=min(b.u[e],ce(292681*Q,40000));
- I L=rd(wlo),U=ru(whi);
- View v(b,e,wlo,whi);
+ int A0=A[e],B0=B[e];
+ if(small(A0))return 0;
+ bool mix=small(B0);
+ Rule p=mix?pairM:pairL;
+ I s0=p.low*p.low*Q,s1=p.high*p.high*Q;
+ if(1000000*b.u[e]<s0||1000000*b.l[e]>s1)return 0;
+ I bot=max(b.l[e],fl(s0,1000000)),top=min(b.u[e],ce(s1,1000000));
+ check(bot<=top && bot>2*Q,"long edge squared");
+ I L=rd(bot),U=ru(top);
+ View v(b,e,bot,top);
  if(min(v.lo[0],v.lo[1])<=Q/1000)return BIG;
  I d=md(L,rd(md(v.lo[0],v.lo[1])));
  if(d<=0)return BIG;
- I lmin=(40000*b.u[e]>292681*Q)?0:ramp(b.l[e],false),lmax=ramp(whi,true);
+ I lmin=1000000*b.u[e]>s1?0:ramp(b.l[e],p,false);
+ I lmax=ramp(top,p,true);
  I ordinary=du(6*lmax,d);
- I cut=2*Q+w0-mu(mu(2*ru(3*Q),r1),ru(2*Q-fl(wlo,4)));
- bool marked=(small(A[5-e])&&v.av[0]<cut)||(small(B[5-e])&&v.av[1]<cut);
- if(!marked)return ordinary;
- I n=v.twiceDotLow(b,e);
- I den=n>=0?mu(U,mu(v.hi[0],v.hi[1])):md(L,md(v.lo[0],v.lo[1]));
+ // The foot is t of the way from the large endpoint to the second.
+ // h^2=2-(s+2-w_B)^2/(4s) is decreasing on both windows.
+ I t0=Q/2,t1=Q/2,h2=2*Q-fl(bot,4);
+ if(mix){
+   t0+=dd(2*Q-w1,2*top);
+   t1+=du(2*Q-w0,2*bot);
+   I ta=Q/2+dd(2*Q-w1,2*bot);
+   h2=2*Q-md(bot,md(ta,ta));
+ }
+ check(h2>0&&t0>0&&t1<Q,"foot");
+ I cut=w0-mu(mu(2*ru(3*Q),r1),ru(h2));
+ check(1000*cut>p.mark*Q,"small-neighbor uniqueness");
+ bool marked=false,near=false;
+ for(int i=0;i<2;++i){
+   int j=(i==0?A:B)[5-e];
+   if(!small(j))continue;
+   I f=b.u[idx(A0,j)]-2*Q, g=b.u[idx(B0,j)]-weight(B0,false);
+   I z=mu(Q-t0,max(I(0),f))+mu(t1,max(I(0),g));
+   if(1000*z<p.mark*Q)marked=true;
+   if(1000*z<2000*cut-p.mark*Q)near=true;
+ }
+ if(!near)return ordinary;
+ // With no certified mark, a near neighbor implies that either
+ // all charges vanish or this incidence itself is marked.
+ if(!marked)lmin=0;
+ I n=mix?v.twiceDotHigh(b,e):-v.twiceDotLow(b,e);
+ I den=n<0?mu(U,mu(v.hi[0],v.hi[1])):md(L,md(v.lo[0],v.lo[1]));
  if(den<=Q/100000)return ordinary;
- return min(ordinary,ce(-W(3)*(n>=0?lmin:lmax)*n,den));
+ // Clamp the signed cosine once multiplied by lambda and divided
+  // by the positive common volume factor.
+  check(p.clip>0&&p.clip<=1000,"clip");
+  I m=ce(W(3)*(n<0?lmin:lmax)*n,den);
+  I big=mu(U,ru(mu(v.hi[0],v.hi[1])));
+  I bottom=ce(-W(6*p.clip)*lmin*Q,1000*big);
+  return max(bottom,min(m,ce(W(p.clip)*ordinary,1000)));
 }
 
-constexpr I target=809*Q/1000;
-constexpr int rate=25;
-struct Row{int i,j,a,b,c;};
-constexpr Row rule[]={
- {0,0,95,96,-375},
- {0,0,150,163,0},
- {0,1,79,81,100},
- {0,1,75,85,450},
- {0,2,59,62,155},
- {0,2,72,75,170},
- {0,2,54,78,485},
- {0,2,139,163,160},
- {1,1,58,152,210},
- {1,2,34,106,175},
- {2,2,16,135,445},
- {0,0,90,101,620},
- {0,1,40,180,750},
- {0,2,40,170,750},
- {0,0,83,163,750},
- {1,1,32,145,510},
- {1,2,29,154,510},
- {2,2,29,160,445},
- {0,0,94,98,285},
- {0,1,78,83,310},
- {1,2,0,180,750},
- {1,1,0,180,750},
- {2,2,0,180,750},
- {1,2,33,145,325},
- {0,1,130,159,225},
-};
-constexpr int cap=-3*rule[0].c;
-I visits=0;
-// Enumerate every potentially adverse walk after rotating to start
-// with row zero. The continuous pieces can be deleted at label 2.
-void cycles(int i,int lo,int hi,int cost,bool far){
- ++visits;
- if(cost>=cap||lo>360)return;
- if(i==0 && cost<0 && (far||hi>=360))
-  check(cost+rate*max(0,360-hi)>=0,"adverse short-edge walk");
- for(Row r:rule)if(r.i==i||r.j==i){
-  int j=r.i+r.j-i;
-  cycles(j,lo+r.a,hi+r.b,cost+r.c,far||j==2);
- }
+
+constexpr I target=8063*Q/10000;
+constexpr int classes=4,K=10,M=180*K,T=2*M,rate=8,cap=3200;
+int cost[classes][classes][M+1];
+bool far(int i){return i>=2;}
+constexpr int reach[2]={70*K,54*K};
+int center[T+1],tip[2][2][T+1],bridge[2][2][T+1],walk[2][T+1];
+int outside(int a,int high,int k){
+ int c=cost[a][2][k];
+ return high?min(c,cost[a][3][k]):c;
 }
 void walks(){
- for(Row r:rule)check(0<=r.i&&r.i<=r.j&&r.j<=2&&0<r.a+int(r.c>=cap/3)
-                        &&0<=r.a&&r.a<=r.b&&r.b<=180&&r.c>=rule[0].c,"rules");
- check(rule[0].i==0&&rule[0].j==0&&rule[0].a>90&&rule[0].c<0,"initial rule");
- for(size_t k=1;k<sizeof(rule)/sizeof(Row);++k)check(rule[k].c>=0,"debit rule");
- cycles(0,rule[0].a,rule[0].b,rule[0].c,false);
- std::printf("Walk calls %lld\n",(long long)visits);
+ FILE* f=std::fopen("Scores.txt","r");
+ check(f,"Scores.txt");
+ for(int i=0;i<classes;i++)for(int j=i;j<classes;j++){
+   int x,y;
+   check(std::fscanf(f,"%d%d",&x,&y)==2&&x==i&&y==j,"labels");
+   for(int k=0;k<=M;k++){
+     int c;check(std::fscanf(f,"%d",&c)==1&&c>=-cap&&c<=cap,"score range");
+     check(c>=0||(i==0&&j<=1&&k>60*K),"debit");
+     if(far(i)&&far(j))check(c<=k*rate,"slope");
+     cost[i][j][k]=cost[j][i][k]=c;
+   }
+ }
+ std::fclose(f);
+ // Collapse any string of non-near rays. Allow its internal sectors
+ // arbitrary labels 2 or 3, even if the endpoints do not match.
+ constexpr int big=100000000;
+ int w[M+1];
+ for(int k=0;k<=M;k++)w[k]=min({cost[2][2][k],cost[2][3][k],cost[3][3][k]});
+ center[0]=0;
+ for(int n=1;n<=T;n++){
+   int c=big;
+   for(int k=1;k<=min(n,M);k++)c=min(c,w[k]+center[n-k]);
+   center[n]=c;
+ }
+ for(int a=0;a<2;a++)for(int b=0;b<2;b++)for(int n=0;n<=T;n++){
+   int c=big;
+   for(int k=0;k<=min(n,M);k++)c=min(c,outside(a,b,k)+center[n-k]);
+   tip[a][b][n]=c;
+ }
+ for(int a=0;a<2;a++)for(int j=0;j<2;j++)for(int n=0;n<=T;n++){
+   int c=n<=M?cost[a][j][n]:big;
+   // A path with a high ray has total angle at least the indicated sum.
+   int b=n>=reach[a]+reach[j];
+   for(int k=0;k<=min(n,M);k++)c=min(c,tip[a][b][n-k]+outside(j,b,k));
+   bridge[a][j][n]=c;
+ }
+ // Minimum cost from a near large center, alternating positive
+ // increments with the closure of the zero increments.
+ int toll=bridge[0][1][0];
+ check(toll==bridge[1][0][0]&&toll>=0,"zero edges");
+ walk[0][0]=0;walk[1][0]=toll;
+ for(int n=1;n<=T;n++){
+   int b[2]={big,big};
+   for(int i=0;i<2;i++)for(int j=0;j<2;j++)
+    for(int k=1;k<=n;k++)b[j]=min(b[j],walk[i][n-k]+bridge[i][j][k]);
+   for(int j=0;j<2;j++)walk[j][n]=min(b[j],b[1-j]+toll);
+ }
+ check(walk[0][T]>=0,"angular total");
+ // Check the potentials even if the minimizing procedure is changed.
+ I count=0;
+ for(int i=0;i<2;i++)for(int j=0;j<2;j++)for(int k=0;k<=T;k++)
+   for(int x=0;x+k<=T;x++){
+    check(walk[j][x+k]-walk[i][x]<=bridge[i][j][k],"angular potential");
+    ++count;
+   }
+ std::printf("Verified %lld potential inequalities. Returning cost %d.\n",
+             (long long)count,walk[0][T]);
 }
-
-// cosines at integer degrees, by Taylor polynomials of orders 16 and
+// cosines at tenths of degrees, by Taylor polynomials of orders 16 and
 // 18, evaluated on [0,pi/2] and reflected into the other quadrant.
-I coslo[181],coshi[181];
+I coslo[M+1],coshi[M+1];
 void cosines(){
  const I p=fl(W(314159265358LL)*Q,100000000000LL);
  const I q=ce(W(314159265359LL)*Q,100000000000LL);
- for(int a=0;a<=90;++a){
-  I x=fl(p*a,180),y=ce(q*a,180);
+ for(int a=0;a<=90*K;++a){
+  I x=fl(p*a,M),y=ce(q*a,M);
   I l=md(x,x),u=mu(y,y);
   I low=Q,high=Q;
   for(int k=9;k>=1;--k){
@@ -282,60 +340,125 @@ void cosines(){
    high=k==9?Q:Q-fl(md(l,low),d);
    low=t;
   }
-  if(a==90)low=high=0;
+  if(a==90*K)low=high=0;
   if(a==0)low=high=Q;
   coslo[a]=low;coshi[a]=high;
-  coslo[180-a]=-high;coshi[180-a]=-low;
+  coslo[M-a]=-high;coshi[M-a]=-low;
  }
 }
 
 
 bool markedEdge;
 constexpr I shortFloor=289*Q/400,shortCeil=(289*Q+399)/400;
-// mask of possible classes of a ray, using the mean squared distance
-// from its center to the endpoints 2,3 of the short edge
-int labels(const Box& b,int i){
- int a=idx(i,2),d=idx(i,3);
- I cutoff=(small(i)?84:213)*2*Q;
- int mask=0;
- if(100*(b.l[a]+b.l[d])<=cutoff)mask|=small(i)?2:1;
- if(100*(b.u[a]+b.u[d])>cutoff)mask|=4;
+int ray(const Box& b,int e,int i,const View& v,int k){
+ int a=idx(i,A[e]),d=idx(i,B[e]);
+ I l=b.l[a]+b.l[d],h=b.u[a]+b.u[d];
+ I cut=(small(i)?84:213)*Q;
+ int mask=50*l<=cut?(small(i)?2:1):0;
+ if(50*h>cut){
+   // Test whether the support (mean - length^2/2 + wS - wi)
+   // divided by twice the projected height is at least 54/100.
+   I lo=fl(l-b.u[e],2),hi=ce(h-b.l[e],2);
+   if(!small(i)){lo+=w0-2*Q;hi+=w1-2*Q;}
+   if(50*lo<54*ru(v.hi[k]))mask|=4;
+   if(50*hi>=54*rd(v.lo[k]))mask|=8;
+ }
  return mask;
 }
+int lowerAngle(I co){
+ int l=0,h=M+1;
+ while(h>l+1){int m=(l+h)/2;if(coslo[m]>=co)l=m;else h=m;}
+ return l;
+}
+int upperAngle(I co){
+ int l=-1,h=M;
+ while(h>l+1){int m=(l+h)/2;if(coshi[m]<=co)h=m;else l=m;}
+ return h;
+}
+// Maxima for intervals of angular indices. Each layer doubles the length.
+int cache[classes][classes][11][M+1];
+void tables(){
+ for(int i=0;i<classes;i++)for(int j=0;j<classes;j++){
+  for(int k=0;k<=M;k++)cache[i][j][0][k]=cost[i][j][k];
+  for(int h=1;(1<<h)<=M+1;h++){
+   check(h<11,"levels");
+   for(int k=0;k+(1<<h)<=M+1;k++)
+    cache[i][j][h][k]=max(cache[i][j][h-1][k],cache[i][j][h-1][k+(1<<(h-1))]);
+  }
+ }
+}
+int bound(int i,int j,int l,int u){
+ check(0<=l&&l<=u&&u<=M,"indices");
+ int h=0;
+ while((2<<h)<=u-l+1)++h;
+ return max(cache[i][j][h][l],cache[i][j][h][u+1-(1<<h)]);
+}
+// Upper bound on the price at one short edge. All other lengths
+// are unchanged, and the number of small centers stays fixed.
+int edgePrice(const Box& b,int e){
+ View v(b,e,b.l[e],b.u[e]);
+ if(min(v.lo[0],v.lo[1])<=Q/10000)return cap;
+ I d=rd(md(v.lo[0],v.lo[1])),D=ru(mu(v.hi[0],v.hi[1]));
+ if(d<=0)return cap;
+ I z=v.twiceDotLow(b,e),Z=v.twiceDotHigh(b,e);
+ I co=max(-Q,dd(z,2*(z>=0?D:d))),Co=min(Q,du(Z,2*(Z>0?d:D)));
+ int l=lowerAngle(Co),h=upperAngle(co);
+ if(l>h)return cap;
+ int x=ray(b,e,A[5-e],v,0),y=ray(b,e,B[5-e],v,1);
+ check(x&&y,"labels");
+ int r= -cap;
+ for(int i=0;i<classes;i++)if((x>>i)&1)
+  for(int j=0;j<classes;j++)if((y>>j)&1)r=max(r,bound(i,j,l,h));
+ return r;
+}
+bool joint(const Box& b,I dr,I u){
+ if(typ<=2)return false;
+ int r=0;
+ for(int e=5;e>=0;e--)if(small(A[e])&&400*b.l[e]<=289*Q){
+    int x=edgePrice(b,e);
+    if(400*b.u[e]>289*Q)x=max(0,x);
+    r+=x;
+  }
+  return W(1000000)*dr*u>=W(6*r)*Q*Q;
+}
+
 bool shortRule(const Box& b,I dr,I u){
- int n=0;  // upper bound on number of edges sharing the surplus
- for(int e=0;e<6;++e)if(small(A[e])&&400*b.l[e]<=289*Q)++n;
+ int n=0;
+  for(int e=0;e<6;++e)if(small(A[e]) &&
+      (dr>=0?400*b.l[e]<=289*Q:(e==5||400*b.u[e]<=289*Q)))++n;
  check(n>0,"short edge count");
  I L=rd(b.l[5]),U=ru(b.u[5]);
- View v(b,5,b.l[5],b.u[5]);
  I val=0;
  if(dr>=0){
   val=fl(W(1000000)*md(dr,u),6*n);
   if(val>=cap*Q)return true;
- }else if(typ!=2)return false;
+ }
+ View v(b,5,b.l[5],b.u[5]);
  if(min(v.lo[0],v.lo[1])<=Q/10000)return false;
  I d=rd(md(v.lo[0],v.lo[1])),D=ru(mu(v.hi[0],v.hi[1]));
  if(d==0)return false;
  if(dr<0){
-  // 6V = length times the product of heights times sin(theta)
-  check(n==1,"one short edge");
-  val=fl(W(1000000)*md(dr,mu(U,D)),6);
-  if(val<rule[0].c*Q)return false;
+  // Upper bound including the sine for sectors close to a straight angle.
+  I a=max({I(0),v.twiceDotLow(b,5),-v.twiceDotHigh(b,5)});
+  I area2=mu(D,D)-fl(md(a,a),4);
+  u=mu(U,ru(max(I(0),area2)));
+  val=fl(W(1000000)*md(dr,u),6*n);
+  if(val< -cap*Q)return false;
  }
  I z=v.twiceDotLow(b,5),Z=v.twiceDotHigh(b,5);
  I co=max(-Q,dd(z,2*(z>=0?D:d))),Co=min(Q,du(Z,2*(Z>0?d:D)));
  bool linear=false;
  if(dr>=0&&2*co>=-Q){
-  I denom=co>=0?90:140;
-  linear=W(1000000)*md(dr,md(L,d))>=W(6*n*rate)*denom*Q;
+  I denom=co>=coshi[300]?60:co>=coshi[600]?70:co>=0?90:140;
+  linear=W(1000000)*md(dr,md(L,d))>=W(6*n*rate*K)*denom*Q;
  }
- int k0=labels(b,0),k1=labels(b,1);
- for(int i=0;i<3;++i)if((k0>>i)&1)for(int j=0;j<3;++j)if((k1>>j)&1){
-  if(i==2&&j==2&&linear)continue;
-  bool ok=false;
-  for(Row r:rule)if(r.i==min(i,j)&&r.j==max(i,j)&&val>=r.c*Q
-                    &&Co<=coslo[r.a]&&co>=coshi[r.b]){ok=true;break;}
-  if(!ok)return false;
+ int k0=ray(b,5,0,v,0),k1=ray(b,5,1,v,1);
+ int l=lowerAngle(Co),h=upperAngle(co);
+ check(0<k0&&0<k1,"sector labels");
+ if(l>h)return false;
+ for(int i=0;i<classes;++i)if((k0>>i)&1)for(int j=0;j<classes;++j)if((k1>>j)&1){
+  if(far(i)&&far(j)&&linear)continue;
+  if(val<bound(i,j,l,h)*Q)return joint(b,dr,u);
  }
  return true;
 }
@@ -391,7 +514,7 @@ void run(Box b,int depth){
  run(b,depth+1);run(c,depth+1);
 }
 int main(){
- walks();cosines();
+ walks();cosines();tables();
  for(typ=0;typ<=4;++typ)for(int pass=0;pass<1+(typ>=2);++pass){
   markedEdge=pass;
   Box b;

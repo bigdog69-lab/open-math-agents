@@ -65,69 +65,73 @@ J sq(const J& x){
  return {0,max(timesUp(x.h,x.h),timesUp(x.l,x.l))};
 }
 const J r=rt(2)-1,ws=4*sq(r),r3=sq(r)*r;
-const R goal=R(809)/1000;
-struct Band{int x,y,a,b,w;};
-const vector<Band> bands={
- {0,0,95,96,-375},
- {0,0,150,163,0},
- {0,1,79,81,100},
- {0,1,75,85,450},
- {0,2,59,62,155},
- {0,2,72,75,170},
- {0,2,54,78,485},
- {0,2,139,163,160},
- {1,1,58,152,210},
- {1,2,34,106,175},
- {2,2,16,135,445},
- {0,0,90,101,620},
- {0,1,40,180,750},
- {0,2,40,170,750},
- {0,0,83,163,750},
- {1,1,32,145,510},
- {1,2,29,154,510},
- {2,2,29,160,445},
- {0,0,94,98,285},
- {0,1,78,83,310},
- {1,2,0,180,750},
- {1,1,0,180,750},
- {2,2,0,180,750},
- {1,2,33,145,325},
- {0,1,130,159,225},
-};
-constexpr int costCap=1125;
-R loCos[181],hiCos[181];
+const R goal=R(8063)/10000;
+constexpr int costCap=3200,N=4,D=1800;
+int bands[N][N][D+1];
+R loCos[D+1],hiCos[D+1];
+bool distant(int j){return j>=2;}
 void configure(){
  insist(sizeof(long)>=8);
  R p,q;
  mpfr_const_pi(p.f,down);mpfr_const_pi(q.f,up);
- for(int i=0;i<=180;++i){
-  J a=J(p,q)*i/180;
-  mpfr_cos(loCos[i].f,a.h.f,down);mpfr_cos(hiCos[i].f,a.l.f,up);
+ for(int i=1;i<D;++i){
+  J theta=J(p,q)*i/D;
+  mpfr_cos(loCos[i].f,theta.h.f,down);mpfr_cos(hiCos[i].f,theta.l.f,up);
  }
- loCos[0]=hiCos[0]=1;loCos[180]=hiCos[180]=-1;loCos[90]=hiCos[90]=0;
- // Independent discrete test via state closure.  Use the label,
- // capped interval totals, cost and far flag.
- using State=array<int,5>;
- set<State> known;
- vector<State> todo;
- for(auto b:bands){
-  insist(0<=b.a&&b.a<=b.b&&b.b<=180);
-  if(b.w<0){
-   insist(b.x==0&&b.y==0&&b.a>90&&b.w>=-costCap/3);
-   todo.push_back({0,b.a,b.b,b.w,0});
+ loCos[0]=hiCos[0]=1;loCos[D]=hiCos[D]=-1;loCos[D/2]=hiCos[D/2]=0;
+ FILE* f=fopen("Scores.txt","r");insist(f!=nullptr);
+
+ for(int i=0;i<N;i++)for(int j=i;j<N;j++){
+   int u,v;insist(fscanf(f,"%d%d",&u,&v)==2&&u==i&&v==j);
+   for(int a=0;a<=D;a++){
+    int b;insist(fscanf(f,"%d",&b)==1&&abs(b)<=costCap);
+    if(b<0)insist(i==0&&j<=1&&a>600);
+    if(distant(i)&&distant(j))insist(b<=8*a);
+    bands[i][j][a]=bands[j][i][a]=b;
+   }
+
+ }
+ fclose(f);
+ // Preserve the actual labels along each chain of non-near rays.
+ // First build the prices of all excursions returning to the near set.
+ constexpr int inf=20000000,totalAngle=2*D;
+ int gap[2]={700,540};
+ static int ex[2][2][totalAngle+1];
+ for(int i=0;i<2;i++)for(int j=0;j<2;j++)for(int k=0;k<=totalAngle;k++)
+  ex[i][j][k]=k<=D?bands[i][j][k]:inf;
+ for(int a=0;a<2;a++)for(int last=2;last<=3;last++){
+  int f[totalAngle+1][N];
+  for(int n=0;n<=totalAngle;n++)for(int j=2;j<=last;j++)
+    f[n][j]=n<=D?bands[a][j][n]:inf;
+  for(int n=0;n<=totalAngle;n++){
+    if(last==3){
+     f[n][2]=min(f[n][2],f[n][3]+bands[2][3][0]);
+     f[n][3]=min(f[n][3],f[n][2]+bands[2][3][0]);
+    }
+    for(int i=2;i<=last;i++)for(int j=0;j<=last;j++){
+     int lo=j>=2?1:last==3?max(0,gap[a]+gap[j]-n):0;
+     for(int k=lo;k<=min(D,totalAngle-n);k++){
+      int &z=j>=2?f[n+k][j]:ex[a][j][n+k];
+      z=min(z,f[n][i]+bands[i][j][k]);
+     }
+    }
   }
  }
- while(!todo.empty()){
-  auto state=todo.back();todo.pop_back();
-  if(!known.insert(state).second)continue;
-  auto [j,l,h,w,f]=state;
-  if(j==0&&w<0)insist(f? w+25*(360-h)>=0 : h<360);
-  for(auto v:bands)if(v.x==j||v.y==j){
-   int k=v.x+v.y-j;
-   if(w+v.w<costCap&&l+v.a<=360)todo.push_back({k,l+v.a,min(360,h+v.b),w+v.w,f||k==2});
-  }
+ // Join successive excursions.  The two directions have identical cost.
+ for(int i=0;i<=1;i++)for(int j=0;j<=1;j++){
+   insist(ex[i][j][0]>=0);
+   for(int k=0;k<=totalAngle;k++)insist(ex[i][j][k]==ex[j][i][k]);
  }
- printf("Reachable states: %zu\n",known.size());fflush(stdout);
+ int best[totalAngle+1][2];
+ for(auto& row:best)row[0]=row[1]=inf;
+ best[0][0]=0;
+ for(int x=0;x<=totalAngle;x++){
+  for(int j:{0,1})best[x][j]=min(best[x][j],best[x][1-j]+ex[1-j][j][0]);
+  for(int i=0;i<2;i++)for(int j=0;j<2;j++)for(int k=1;k+x<=totalAngle;k++)
+    best[x+k][j]=min(best[x+k][j],best[x][i]+ex[i][j][k]);
+ }
+ insist(best[totalAngle][0]>=0);
+ printf("Minimum returning score %d\n",best[totalAngle][0]);fflush(stdout);
 }
 // Lexicographic edges AB AC AD BC BD CD (different from main checker)
 constexpr int a[6]={0,0,0,1,1,2},b[6]={1,2,3,2,3,3};
@@ -216,70 +220,132 @@ struct Shape{
   good=true;
  }
 };
-J window=J(R(4489)/625,divUp(R(292681),40000));
 R longTerm(J s[6],int e){
- J w=s[e];
- if(w.h<window.l||window.h<w.l)return 0;
- s[e]={max(w.l,window.l),min(w.h,window.h)};
+ J in=s[e];
+ bool mix=isS(b[e]);
+ int l=mix?2054:2680,h=mix?2078:2701,peak=mix?4277:7243;
+ J mark=J(mix?21:16)/1000;
+ J low=sq(J(l)/1000),high=sq(J(h)/1000);
+ if(in.h<low.l||high.h<in.l)return 0;
+ s[e]={max(in.l,low.l),min(in.h,high.h)};
  Shape v(s,e);
- if(!v.good){s[e]=w;return 100;}
- J lambda=(2500*s[e]-17956)/149;
+ if(!v.good){s[e]=in;return 100;}
+ J lambda=(s[e]-low)/(J(peak)/1000-low);
  lambda.h=min(R(1),max(R(0),lambda.h));
  lambda.l=min(R(1),max(R(0),lambda.l));
- // Test for cutoff using exact multiplication by a small integer
- // (the endpoint here is 33-bit fixed-point).
- if(292681<timesUp(w.h,R(40000)))lambda.l=0;
- lambda=lambda*363/100000;
+ if(high.l<in.h)lambda.l=0;
+ lambda=lambda*(mix?1017:686)/100000;
  R cost=(6*lambda/(v.len*v.product)).h;
- J cut=2+ws-2*rt(3)*r*rt(2-s[e]/4);
- if((isS(a[5-e])&&v.mean[0].h<cut.l)||(isS(b[5-e])&&v.mean[1].h<cut.l))
-  cost=min(cost,(-3*lambda*v.twice/(v.len*v.height[0]*v.height[1])).h);
- s[e]=w;
+ J w=mix?ws:J(2);
+ J t=(s[e]+2-w)/(2*s[e]);
+ J z(s[e].l,s[e].l);
+ J hh=2-sq(z+2-w)/(4*z);
+ J cut=ws-2*rt(3)*r*rt(hh);
+ insist(mark.h<cut.l);
+ bool maybe=false,sure=false;
+ for(int j:{a[5-e],b[5-e]})if(isS(j)){
+  J m=(1-t)*(s[edge(a[e],j)]-2)+t*(s[edge(b[e],j)]-w);
+  if(m.h<mark.l)sure=true;
+  if((m+mark).h<(2*cut).l)maybe=true;
+ }
+ if(maybe){
+  if(!sure)lambda.l=0;
+  J factor=(mix?1:-1)*v.twice/(2*v.product);
+  J clip=J(mix?96:265)/1000;
+  factor.l=min(clip.l,max(R(0)-clip.h,factor.l));
+  factor.h=min(clip.h,max(R(0)-clip.l,factor.h));
+  J term=6*lambda*factor/(v.len*v.product);
+  cost=min(cost,term.h);
+ }
+ s[e]=in;
  return cost;
 }
-vector<int> classes(int k,const J& m){
- R l=m.l*100,u=timesUp(m.h,100),c=isS(k)?84:213;
+vector<int> classes(int k,const Shape& v,int i,const J& edgeSquare){
+ const J& m=v.mean[i];
+ R l=m.l*100,u=timesUp(m.h,100);
+ R bound=isS(k)?84:213;
  vector<int> result;
- if(l<=c)result.push_back(isS(k)?1:0);
- if(c<u)result.push_back(2);
+ if(l<=bound)result.push_back(isS(k)?1:0);
+ if(bound<u){
+   J w=isS(k)?ws:J(2);
+   J support=(m-edgeSquare/2+ws-w)/(2*rt(v.height[i]));
+   J test=100*support;
+   if(test.l<54)result.push_back(2);
+   if(54<=test.h)result.push_back(3);
+ }
+ insist(!result.empty());
  return result;
 }
+int price(J s[6],int e){
+ Shape v(s,e);
+ if(!v.good)return costCap;
+ J co=v.twice/(2*v.product);
+ int lo=0,hi=D;
+ for(int jump=1024;jump>0;jump>>=1){
+  if(lo+jump<=D&&co.h<=loCos[lo+jump])lo+=jump;
+  if(hi>=jump&&hiCos[hi-jump]<=co.l)hi-=jump;
+ }
+ if(hi<lo)return costCap;
+ int high= -costCap;
+ for(int i:classes(a[5-e],v,0,s[e]))for(int j:classes(b[5-e],v,1,s[e]))
+  for(int k=lo;k<=hi;k++)high=max(high,bands[i][j][k]);
+ return high;
+}
+bool total(const Box& t,J s[6],R budget){
+ if(kSmall<3)return false;
+ int sum=0;
+ for(int e=0;e<6;e++)if(isS(a[e])&&400*t.l[e]<=289*scale){
+   int x=price(s,e);
+   if(289*scale<400*t.h[e])x=max(x,0);
+   sum+=x;
+ }
+ return sum<=budget;
+}
+
 bool ok(const Box& t){
  R u=lower(t),occ=occupied(t,u);
  if(50<=occ)return false;  // this includes the failure flag 100
  R delta=goal-occ;
  J s[6];for(int i=0;i<6;++i)s[i]={fixed(t.l[i]),fixed(t.h[i])};
- for(int e=0;e<6;++e)if(!isS(b[e])){
+ for(int e=0;e<6;++e)if(!isS(a[e])){
   R z=longTerm(s,e);
   if(50<=z)return false;
   delta=delta-z;
  }
  if(passNo==0)return 0<=delta;
  int m=0;
- for(int e=0;e<6;++e)if(isS(a[e])&&400*t.l[e]<=289*scale)++m;
+ for(int e=0;e<6;++e)if(isS(a[e]) &&
+    (0<=delta ? 400*t.l[e]<=289*scale : (e==5||400*t.h[e]<=289*scale)))++m;
  insist(m>0);
  R val=delta*u*1000000/(6*m);
  if(0<=delta&&costCap<=val)return true;
  Shape v(s,5);if(!v.good)return false;
  J area=v.len*v.product;
  if(delta<0){
-  if(kSmall!=2||m!=1)return false;
-  val=delta*area.h*1000000/6;
-  if(val<-375)return false;
+  R f=minusUp(sq(v.product).h,(sq(v.twice)/4).l);
+  u=timesUp(v.len.h,rootUp(max(R(0),f)));
+  val=delta*u*1000000/(6*m);
+  if(val< -costCap)return false;
  }
  J co=v.twice/(2*v.product);
  R z=max(R(-1),co.l),Z1=min(R(1),co.h);
  bool regular=false;
  if(0<=delta&&R(-1)/2<=z){
   R minRate=delta*area.l*1000000/(6*m);
-  regular=(0<=z?90:140)*25<=minRate;
+  regular=(hiCos[300]<=z?60:hiCos[600]<=z?70:0<=z?90:140)*80<=minRate;
  }
- for(int i:classes(0,v.mean[0]))for(int j:classes(1,v.mean[1])){
-  if(i==2&&j==2&&regular)continue;
-  bool hit=false;
-  for(auto b:bands)if(min(i,j)==b.x&&max(i,j)==b.y&&
-            b.w<=val&&Z1<=loCos[b.a]&&hiCos[b.b]<=z){hit=true;break;}
-  if(!hit)return false;
+ int lo=0,hi=D;
+ if(hiCos[900]<=z)hi=900;
+ if(Z1<=loCos[900])lo=900;
+ int end=hi;
+ for(int step=1024;step;step/=2){
+   if(lo+step<=end&&Z1<=loCos[lo+step])lo+=step;
+   if(hi-step>=0&&hiCos[hi-step]<=z)hi-=step;
+ }
+ if(hi<lo)return false;
+ for(int i:classes(0,v,0,s[5]))for(int j:classes(1,v,1,s[5])){
+  if(distant(i)&&distant(j)&&regular)continue;
+  for(int d=lo;d<=hi;d++)if(val<bands[i][j][d])return total(t,s,delta*u*1000000/6);
  }
  return true;
 }
