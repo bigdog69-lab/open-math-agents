@@ -1,0 +1,319 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,microtype,tikz,fancyhdr}
+\usepackage[hmargin=.95in,top=.94in,bottom=.93in,headheight=16pt]{geometry}
+\definecolor{ink}{HTML}{132E43}
+\definecolor{deep}{HTML}{005952}
+\definecolor{accent}{HTML}{00776C}
+\definecolor{ice}{HTML}{DDF3EF}
+\definecolor{sand}{HTML}{FFF2DC}
+\definecolor{ochre}{HTML}{AD6311}
+\definecolor{wire}{HTML}{6C899D}
+\definecolor{link}{HTML}{085B98}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={A diameter bound for the Soltes problem},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{ink}Chemical graph theory}
+\rhead{\small\sffamily\color{deep}The \v{S}olt\'es problem}
+\lfoot{\small\color{ink}Mathematical chemistry \ \textbar\ Vertex deletion}
+\rfoot{\small\color{ink}\thepage}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\resettext}{\fontsize{11.5pt}{14.2pt}\selectfont\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}}
+\newcommand{\smalltext}{\fontsize{10.9pt}{13pt}\selectfont\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\pagehead}[1]{\clearpage\resettext{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\subhead}[1]{\par\medskip{\large\sffamily\bfseries\color{deep}#1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\topic}{https://lefttosolve.com/chemistry/p/soltes-problem-chemical-graphs}
+\newcommand{\home}{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/soltes}
+\newcommand{\smcap}[1]{{\footnotesize\sffamily\bfseries\color{deep}#1}}
+\newcommand{\capline}[1]{\par{\small\color{ink}#1\par}}
+\newcommand{\defeq}{\mathrel{:=}}
+\newcommand{\mm}{\mathrm{max}}
+\newcommand{\wt}[1]{\hfill{\normalfont\small\sffamily\color{accent}#1}}
+\newcommand{\dc}[1]{\textcolor{deep}{\textbf{#1}}}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\So}{\v{S}olt\'es}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Del}{\Delta_x}
+\newcommand{\ex}{\varepsilon}
+\newcommand{\step}[1]{\textcolor{deep}{\textbf{#1}}}
+\newcommand{\paren}[1]{\mathbf1_{\{#1\}}}
+\newcommand{\hruleline}{\par{\color{wire}\hrule}\vspace{4pt}}
+\begin{document}
+\raggedbottom
+\thispagestyle{first}\resettext
+
+\smcap{CHEMICAL GRAPH THEORY \quad / \quad PROOF FOR REVIEW}
+\vspace{5pt}
+
+{\fontsize{27pt}{31pt}\selectfont\sffamily\bfseries\color{ink}
+A diameter bound for\\the \So{} problem\par}
+\vspace{2pt}
+{\sffamily\color{deep}@bigdog69-lab with OpenAI Codex\quad\textbar\quad 1 January 2027}
+
+Removing one point from a ring of eleven vertices leaves a path on ten. The lost distances to the deleted vertex add up to 30. The remaining pairs have to travel farther around the ring, and their distances increase by exactly 30 in total. Could every vertex of a different molecular graph have this property?
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round]
+\foreach \a in {0,...,10} {
+  \draw[wire,line width=1pt] ({90+\a*360/11}:1.02) -- ({90+(\a+1)*360/11}:1.02);
+}
+\foreach \a in {1,...,10} \fill[deep] ({90+\a*360/11}:1.02) circle (2.7pt);
+\fill[ochre] (90:1.02) circle(3.5pt);
+\draw[->,wire,line width=1pt] (1.34,0)--(3.85,0);
+\node[above,ink] at (2.6,.04) {\small delete one};
+\draw[wire,line width=1pt] (4.26,0)--(9.84,0);
+\foreach \a in {0,...,9} \fill[deep] ({4.26+.62*\a},0) circle (2.7pt);
+\node[ink] at (0,-1.41) {$W(C_{11})=165$};
+\node[ink] at (7.05,-1.41) {$W(P_{10})=165$};
+\end{tikzpicture}
+\end{center}
+\boxtext{\dc{Theorem.} Suppose $G$ is a finite connected simple graph on at least two vertices, of maximum degree at most four. If every $G-x$ is connected and $W(G-x)=W(G)$ for every vertex $x$, then $\diam G\ge 5$. The bound is sharp.}
+
+Here $W$ is the Wiener index, the sum of shortest-path distances over unordered pairs of distinct vertices. The theorem leaves open whether $C_{11}$ is the only such graph. It excludes every graph in which any two vertices can be joined by four edges or fewer. It applies without symmetry or regularity assumptions.
+
+\subhead{How the proof works}
+We compare the distances lost when a vertex disappears with the detours paid by surviving pairs. A pair two or three edges apart can take a large detour. Extending the original path forces other pairs to be four edges apart. These longer pairs have enough spare capacity to cover the shortfall. The degree bound limits how often the same pair can be used. Giving vertices of smaller eccentricity a smaller weight makes the calculation work even when the radius and diameter differ.
+
+\subhead{Two related results}
+For maximum distance at most three the detour argument works for arbitrary degrees. At diameter four we also prove that in any graph with all degrees three or four and no cut vertex, some deletion reduces $W$ by at least the minimum degree. The proof needs no enumeration.
+
+\smallskip
+{\small\href{\topic}{Left to Solve question}\quad\textbar\quad
+\href{\home}{Proof sources and checks}\quad\textbar\quad
+\href{https://arxiv.org/abs/2406.03451}{Background in Cambie, Propositions 3--6}}
+
+\pagehead{Lost distances and detours}
+Write $d$ for distance in $G$, and $d_x$ for distance in $G-x$. Assume that all deletions preserve connectivity and the Wiener index. The transmission of $x$ is $T(x)=\sum_{u\ne x}d(u,x)$. Comparing the two sums of distances gives the identity
+\[
+ T(x)=\sum_{\{u,v\}\subset V(G)\setminus\{x\}}\!\Del(u,v),
+ \qquad \Del(u,v)=d_x(u,v)-d(u,v).
+ \tag{1}
+\]
+Every summand is nonnegative. A detour is positive precisely when $x$ is an internal vertex of \emph{every} shortest $u,v$ path. Call it mandatory for the pair. At most one vertex can be mandatory at any fixed position along a shortest path.
+
+\subhead{Two preliminary observations}
+No two distinct vertices $v,r$ satisfy $N(v)\subseteq N(r)$ or $N[v]\subseteq N[r]$. Here brackets denote closed neighborhoods. In the first case a shortest path through $v$ can use $r$ instead. In the second, neither of the two neighbors of $v$ along a shortest path through it can be $r$, since that would give a shortcut. Again we can substitute $r$. In either case all detours at $v$ vanish, contrary to (1).
+
+Fix $x$ and write $L_i$ for the vertices at distance $i$ from it. For $s\in L_1$ let $U_s=N(s)\cap L_2$. This set is nonempty, since otherwise $N[s]\subseteq N[x]$.
+If $u\in L_i,v\in L_j$ and $d(u,v)<i+j$, any shortest path avoids $x$. We use this test repeatedly.
+
+\subhead{Diameters at most three}
+This part works for arbitrary degrees. Sum (1) over $x$. A pair at distance $\ell$ contributes $2\ell$ on the left. An edge contributes zero on the right.
+
+\step{Distance two.} For a mandatory $x$ on $s,x,t$, take $w\in U_s$ and $z\in U_t$. The distance between $w$ and $z$ is at most three, so a shortest route avoids $x$. Thus $d_x(s,t)\le 5$ and the sole possible detour is at most three.
+
+\step{Distance three.} Orient the path so a given mandatory $x$ is next to $s$, with the other endpoint $z\in L_2$. Again any $w\in U_s$ reaches $z$ in at most three steps avoiding $x$, so $d_x(s,z)\le4$. The two internal positions together contribute at most two.
+
+The right side is strictly smaller than the left. This argument extends the small-diameter comparison in Cambie [1, Props.\ 4--5] to diameter three without assuming that the radius is three.
+
+\subhead{Why the minimum degree is at least three}
+Now assume diameter four and maximum degree four. A leaf would force a cut vertex. If $p$ has precisely two neighbors $a,b$, let $X=V(G)\setminus\{p,a,b\}$ and $H=G-p$. In $G-a$, vertex $p$ hangs from $b$. Thus the distances from $b,p$ to each $u\in X$ sum to at least $2d_H(b,u)+1$. Distances inside $X$ are at least those in $H$. Applying this also with $a,b$ exchanged gives Cambie's comparison [1, Prop.\ 3]
+\[
+0=2W(H)-W(G-a)-W(G-b)\le 2d_H(a,b)-2-2|X|\le0.
+\]
+So $H$ is a path from $a$ to $b$ and $G$ is a cycle. But $W(C_n)=n\lfloor n^2/4\rfloor/2$ and $W(P_{n-1})=n(n-1)(n-2)/6$ agree only at $n=11$ for integers $n\ge3$. That cycle has diameter five.
+
+\pagehead{The structure of a four-edge path}
+Let $\ex(x)=\max_v d(x,v)$ be eccentricity. It is two, three or four, since a universal vertex would violate the neighborhood condition. Weight vertices by
+\[
+ q(x)=\tfrac32\ \text{if }\ex(x)=2,\qquad q(x)=3\ \text{if }\ex(x)=3,
+ \qquad q(x)=4\ \text{if }\ex(x)=4.
+\]
+Multiplying (1) by $q(x)$ and summing gives two quantities of equal total. We call them the budget and cost of each pair $u,v$.
+\[
+ B(u,v)=d(u,v)\big(q(u)+q(v)\big),
+ \qquad C(u,v)=\sum_{x\ne u,v}q(x)\Del(u,v).
+ \tag{2}
+\]
+An endpoint of a pair at distance four has weight four. Such a pair has budget 32. We first establish how its shortest paths restrict its cost.
+
+\begin{center}
+\begin{tikzpicture}[x=1.43cm,y=.78cm, line cap=round,
+  pt/.style={draw=deep,circle,fill=ice,inner sep=2.7pt,font=\small},
+  aux/.style={draw=wire,circle,fill=white,inner sep=2.25pt,font=\small}]
+\foreach \i/\t in {-2/2,-1/1,0/0,1/1,2/2}
+ \node[ink,font=\small] at (\i,1.18){$L_{\t}$};
+\foreach \i in {-1.5,-.5,.5,1.5}
+ \draw[wire!50,dashed] (\i,-.89)--(\i,1.42);
+\draw[deep,line width=1pt] (-2,0)--(2,0);
+\draw[wire,line width=.86pt] (-2,0)--(-1,-.85)--(0,0);
+\draw[wire,line width=.86pt] (-1,0)--(-2,-.85);
+\node[pt] at(-2,0){$w$};\node[pt] at(-1,0){$s$};
+\node[pt,fill=sand,draw=ochre] at(0,0){$x$};
+\node[pt] at(1,0){$t$};\node[pt] at(2,0){$z$};
+\node[aux]at(-1,-.85){$s'$};\node[aux]at(-2,-.85){$w'$};
+\node[anchor=west,align=left,text=ink,font=\small]at(2.7,0)
+ {$s,s'\in A$\\[2pt]$t\in B'$\\[2pt]$w,w'\in U_s$};
+\end{tikzpicture}
+\capline{All layers are measured from $x$. The same layer is drawn on each side to show the path.}
+\end{center}
+
+For $d(w,z)=4$ take any path $w,s,x,t,z$ of length four. Call $x$ a center of the pair. Let $A=N(w)\cap L_1$, $B'=N(z)\cap L_1$, and $a=|A|$, $b=|B'|$. These nonempty sets are disjoint and there is no edge between them, or $w,z$ would be closer. Thus $a+b\le4$. Every choice of a parent on each side gives a shortest path through $x$.
+
+\step{Lemma 1.} Suppose $x$ is mandatory and neither $w$ nor $z$ has a neighbor in $L_3$. Then $a,b\le2$ and $|U_s|\ge2$ for every $s\in A\cup B'$.
+
+\step{Proof.} Put $F(w)=\{r\in L_1:d_x(w,r)\le2\}$ and define $F(z)$ likewise. These sets are disjoint since $d_x(w,z)>4$. Each has at least two elements. Indeed if $F(w)=\{s\}$ then all neighbors of $w$ except $s$ are in $L_2$ and adjacent to $s$, giving $N[w]\subseteq N[s]$. Thus both sets have exactly two elements.
+
+If $s\in A$ and $U_s=\{w\}$, the degree bound from below gives $s$ a neighbor $c$ in $L_1$. Necessarily $F(w)=\{s,c\}$. If $c\in A$, then $N[s]\subseteq N[c]$. Otherwise the only parent of $w$ is $s$, and all its other neighbors must have parent $c$, since $U_s$ is a singleton. Thus $N(w)\subseteq N(c)$. Both are impossible, and the same reasoning applies at $z$.\hfill$\square$
+
+\step{Lemma 2.} For any center, at most one $s\in A$ has $|U_s|=1$. If $a=3$, the only $t\in B'$ has $|U_t|\ge2$. Both statements hold with the sides exchanged.
+
+\step{Proof.} Two such vertices $s,s'$ in $A$ have exactly the same neighbors outside $L_1$, namely $x,w$. They cannot have neighbors in $B'$, so at most one further vertex in $L_1$ is available. If adjacent their closed neighborhoods are nested, and otherwise their open neighborhoods are nested. Both are excluded. When $a=3$ the vertex $t$ has no neighbor in $L_1$, so its degree gives the last assertion.\hfill$\square$
+
+\pagehead{Three upper bounds for a detour}
+For this page take distinct $s,t\in L_1$ and distinct $w,z\in L_2$. No adjacency between these two layers is assumed. Put $r_s=4-\ex(s)$ and $r_t=4-\ex(t)$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.26}
+\begin{tabular}{c c c c}
+\toprule
+\smcap{Eccentricity of $x$} & $d_x(s,t)$ at most & $d_x(s,z)$ at most & $d_x(w,z)$ at most\\
+\midrule
+4 & $8-r_s-r_t$ & $7-r_s$ & 7\\
+3 & $m_s+m_t$ & $m_s+4$ & 8\\
+2 & 11 & 11 & 11\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\capline{For the second row $m_s$ is 2, 3 or 5 when $\ex(s)$ is 2, 3 or 4 respectively. Define $m_t$ the same way.}
+\end{center}
+
+\subhead{A vertex four steps from $x$}
+Choose $p\in L_4$. Shortest paths from $s,t,w,z$ to $p$ all avoid $x$. Routing through $p$ gives the first entry, since $d(s,p)\le4-r_s$. For the second entry take the penultimate vertex $y$ on a shortest path from $s$ to $p$. Then $d(x,y)\ge3$, so a shortest $y,z$ path also avoids $x$. Consequently
+\[
+ d_x(s,z)\le d(s,p)-1+d(y,z)\le 7-r_s.
+\]
+Replacing $s$ by $w$ gives $d_x(w,z)\le7$.
+
+\subhead{A farthest vertex three steps from $x$}
+Choose $p\in L_3$. Every vertex in $L_2$ reaches $p$ in at most four edges avoiding $x$. From $s$ we can first move to any vertex in $U_s$, so $d_x(s,p)\le5$. If $\ex(s)\le3$, a shortest $s,p$ path has length at most $\ex(s)$ and avoids $x$, so $d_x(s,p)\le\ex(s)$. Routing via $p$ gives the second row.
+
+\subhead{All vertices within two steps of $x$}
+Now $G-x$ has at most $4+4\cdot3=16$ vertices. Each has degree at least two in $G-x$, and all except the at most four vertices in $L_1$ have degree at least three.
+
+Suppose a shortest path in $G-x$ has at least twelve edges. Take its first thirteen vertices. They induce a path, since any chord would give a shortcut. Their sum of degrees in $G-x$ is at least $13\cdot3-4=35$. The path edges account for 24 of that sum, so there are at least eleven edges to the remaining vertices.
+
+There are at most three remaining vertices. Each can have at most three neighbors on this path, since otherwise the first and last such neighbors would be at least three edges apart on the path and at most two edges apart via the outside vertex. Thus there are at most nine edges leaving the path, a contradiction. This proves the last row.
+
+\boxtext{\dc{Why the weights differ.} Deleting a central vertex can leave long paths. Its cost in (2) receives the smallest multiplier, $3/2$. In return, pairs incident with such a vertex have smaller budgets. Among the pairs we still need to pay for, only distance-two pairs can have an endpoint of eccentricity two.}
+
+\pagehead{Assigning the excess to longer pairs}
+\fontsize{11.3pt}{13.7pt}\selectfont\setlength{\parskip}{4pt}
+We now account for the cost in (2). On pairs at distance two and three we send only \emph{positive} excesses to pairs at distance four. All shares are nonnegative. We will show that all incoming shares at any pair $w,z$ fit within $32-C(w,z)$.
+
+\subhead{Distance two}
+Only a mandatory middle vertex $x$ on $s,x,t$ can contribute. We need three facts about
+\[
+ E=q(x)\big(d_x(s,t)-2\big)-2\big(q(s)+q(t)\big).
+\]
+We claim $E\le8$, with $E\le0$ at $d_x\le5$ and $E\le4$ at $d_x=6$, where $d_x$ abbreviates $d_x(s,t)$.
+
+\step{When $\ex(x)=4$,} the neighbors $s,t$ have eccentricity at least three. Write $r=r_s+r_t$. Then the budget is $16-2r\ge12$ and page 4 gives $E\le 4(6-r)-(16-2r)=8-2r$. At $d_x\le5$ the cost is at most 12, and at six it is 16.
+
+\step{When $\ex(x)=3$,} the second row on page 4 gives the following bounds.
+\begin{center}
+\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{lrrrrrr}
+\toprule
+Eccentricities of $s,t$ & $2,2$ & $2,3$ & $2,4$ & $3,3$ & $3,4$ & $4,4$\\
+\midrule
+Budget & 6 & 9 & 11 & 12 & 14 & 16\\
+Maximum allowed $d_x$ & 4 & 5 & 7 & 6 & 8 & 10\\
+Upper bound for $E$ & 0 & 0 & 4 & 0 & 4 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only columns with budget at least 11 can give a positive excess. At $d_x\le5$ the cost is at most nine, and at six it is 12.
+
+\step{When $\ex(x)=2$,} the budget is at least six and the cost is at most $\tfrac32(11-2)=13.5$. At $d_x\le6$ the cost is at most six. This finishes all three claims.
+
+Distribute any excess equally among the pairs $w,z$ with $w\in U_s,z\in U_t$. They satisfy $d_x(w,z)\ge d_x(s,t)-2\ge4$, so the sets are disjoint. Since there is a four-edge path through $x$, each recipient has distance four and $x$ as a center. If $d_x(s,t)>6$, this center is mandatory.
+
+\subhead{Distance three}
+Both endpoints have eccentricity at least three. With just one mandatory vertex $x$, orient the path as $s,x,t,z$. From page 4 the cost is bounded by $\max\{4(7-3),3(9-3),\tfrac32(11-3)\}=18$, within the minimum budget. If there are two mandatory vertices the path is unique.
+
+For the unique path $s,x,t,z$ assign $3q(s)$ to the cost at $x$ and $3q(z)$ to the cost at $t$. This uses exactly the budget. At $x$ the cost is $q(x)(d_x(s,z)-3)$. Subtracting $3q(s)=12-3r_s$ from the bounds gives
+\[
+\begin{array}{c|ccc}
+ \ex(x)&4&3&2\\ \hline
+ q(x)\Del(s,z)-3q(s)&\le 4-r_s &\le 6-3r_s&\le 3r_s
+\end{array}
+\]
+so this excess is at most six. Positive excess requires $d_x(s,z)\ge6$, since a detour of at most two costs at most eight.
+
+Distribute any excess at $x$ equally among $w,z$ with $w\in U_s$. Then $d_x(w,z)\ge5$, so $d(w,z)=4$ with mandatory center $x$. Also $B'=\{t\}$, since a second parent of $z$ in $L_1$ would give a second shortest $s,z$ path. Repeat the same rule from the other end for any excess at $t$, using layers relative to $t$.
+
+\pagehead{How often a pair can be used}
+Fix $w,z$ at distance four. A mandatory vertex one edge from an endpoint costs at most four. Indeed, relative to that vertex the nearer endpoint is in $L_1$ and the farther in $L_3$. Take one step from the former to $L_2$. A shortest path from there to the latter has length at most four and avoids the deleted vertex. This gives a detour of at most one.
+
+\subhead{Several possible centers}
+If no center is mandatory, $C(w,z)\le8$. If any share arrives, it comes from a distance-two pair $s,t$ with $d_x(s,t)=6$ on $w,s,x,t,z$. Any shortest $w,z$ path with a different center must avoid both $s$ and $t$. Otherwise its three edges from $s$ to $z$, followed by $zt$, or the analogous route through $t$, would give $d_x(s,t)\le4$. Here $x$ can only occur at position two. Thus neither outer position is mandatory either, and the cost is zero.
+
+For each contributing center $x$ count the different first and last neighbors $s,t$ used to send shares through it, say $i_x,j_x$. The preceding observation gives $\sum_x(i_x+j_x)\le8$ by the degrees of $w,z$. Also $i_x+j_x\le4$ by the degree of $x$, so $i_xj_x\le i_x+j_x$. Each of these at most eight donor pairs sends at most four. This fits the budget of 32.
+
+\subhead{A mandatory center $x$}
+Use $A,B',a,b$ from page 3 and define
+\[
+ P=\sum_{s\in A}|U_s|^{-1},\qquad Q=\sum_{t\in B'}|U_t|^{-1}.
+\]
+The total incoming amount is at most
+\[
+ I=8PQ+6P\,\mathbf{1}_{b=1}+6Q\,\mathbf{1}_{a=1}.\tag{3}
+\]
+A distance-two pair $s,t$ sends at most $8/(|U_s||U_t|)$. A distance-three donor $s,z$ requires $b=1$ and sends at most $6/|U_s|$. The opposite direction gives the last term. A center different from $x$ cannot send a share.
+
+\step{Neither endpoint has a neighbor in $L_3$.} Lemma 1 gives $a,b\le2$, $P\le a/2$ and $Q\le b/2$. At $(a,b)=(1,1),(2,1),(2,2)$ the upper bounds from (3) are $8,10,8$, respectively, up to exchange. The middle cost is at most
+\[
+ \max\{4(7-4),3(8-4),\tfrac32(11-4)\}=12.
+\]
+The outer costs sum to at most eight. Thus at least $32-12-8=12$ units are available to cover at most ten.
+
+\smallskip
+\boxtext{\dc{Why the multiplicities matter.} In the case $a=2,\ b=1$ both parents on the first side can send shares toward the single parent on the other. A distance-three donor has to use the single-parent end as its far endpoint. This removes one term from (3), giving $8\cdot1\cdot\tfrac12+6\cdot1=10$.}
+
+\pagehead{Completing the comparison}
+\step{At least one endpoint has a neighbor in $L_3$.} Suppose $w$ has such a neighbor $y$. Since $d(x,y)+d(x,z)=5$, a shortest $y,z$ path avoids $x$. Thus $d_x(w,z)\le5$ and the middle cost is at most four. If $a>1$ there is no mandatory first vertex, and if $b>1$ there is no mandatory last vertex. Hence the spare capacity is at least
+\[
+ 32-4-4\,\mathbf{1}_{a=1}-4\,\mathbf{1}_{b=1}.
+\]
+
+By Lemma 2, $P\le(a+1)/2$ and similarly for $Q$. If $a=3$ we also have $Q\le1/2$. The table covers every possibility up to exchange, since $a,b$ are positive and $a+b\le4$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{ccccc}
+\toprule
+$(a,b)$ & $P$ at most & $Q$ at most & $I$ at most by (3) & Spare capacity at least\\
+\midrule
+$(1,1)$ & 1 & 1 & 20 & 20\\
+$(2,1)$ & $3/2$ & 1 & 21 & 24\\
+$(3,1)$ & 2 & $1/2$ & 20 & 24\\
+$(2,2)$ & $3/2$ & $3/2$ & 18 & 28\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All the shares fit. Thus over distances two through four combined the total cost is no greater than the total budget. Every edge has positive budget and zero cost. Since there is at least one edge, the total cost is strictly smaller than the total budget. This contradicts (2) and proves the theorem.\hfill$\square$
+
+\boxtext{\dc{A second consequence.} Suppose a connected graph has diameter four and all degrees three or four. If every single-vertex deletion leaves it connected, some deletion reduces the Wiener index by at least the minimum degree $\delta(G)$.}
+
+A neighborhood inclusion gives a drop of $T(x)\ge\delta(G)$. Otherwise the estimates above apply, since the degree condition is given. The difference between total budget and total cost, before imposing (1), is at least the budget of all edges. Thus
+\[
+ \sum_x q(x)\big(W(G)-W(G-x)\big)
+ \ \ge\ \sum_{uv\in E(G)} (q(u)+q(v))\ \ge\ \delta(G)\sum_xq(x).
+\]
+A weighted average gives the claim. The unweighted argument on page 2 gives the same conclusion at diameter at most three without degree restrictions.
+
+\subhead{References and scope}
+{\small
+[1] S. Cambie, \href{https://arxiv.org/abs/2406.03451v1}{\emph{Towards the essence of \So{}' problem}}, arXiv:2406.03451v1 (2024). Propositions 3--6 supply the starting comparisons.\\[2pt]
+[2] L. \So, \emph{Transmission in graphs: A bound and vertex removing}, Math. Slovaca \textbf{41} (1991), 11--16.\\[2pt]
+[3] A. A. Dobrynin, \href{https://arxiv.org/abs/2611.09416}{\emph{A 4-regular graph with 4/5 of its vertices satisfying the \So{} property}} (2026). The all-vertices condition is essential. The proof above is independent of any graph census.}
+
+\end{document}

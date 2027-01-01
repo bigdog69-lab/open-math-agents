@@ -1,0 +1,14 @@
+PASS excess <=8, tied center <=4, single charge <=18, per-end excess <=6
+neither 1 1 incoming <= 8 spare >= 12
+neither 2 1 incoming <= 10 spare >= 16
+neither 2 2 incoming <= 8 spare >= 20
+L3 neighbor 1 1 incoming <= 20 spare >= 20
+L3 neighbor 2 1 incoming <= 21 spare >= 24
+L3 neighbor 2 2 incoming <= 18 spare >= 28
+L3 neighbor 3 1 incoming <= 20 spare >= 24
+PASS multiple centers <= 32
+73 U??h???c??@?C?A@?KAD?[O?@YC?B?H?FAG??B_O 4 0 1
+3352 P?S`k_h@???@_@o?G@O?g?ES 8 0 1
+190357 P`AC@LoE??_?A??aG__?[A@o 8 6 1
+graphs 200000 D4 82800 without inclusions 65860 paying graphs 134 transfers 182 tied recipients 100 maxima in half-units 8 6 32
+PASS 138 cycle and chord tests, every deletion.

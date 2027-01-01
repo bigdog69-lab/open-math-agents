@@ -1,0 +1,5 @@
+G 4820 negative 0 zero 0 positive 4820
+K 4820 negative 0 zero 0 positive 4820
+C 10144 negative 0 zero 0 positive 10144
+W 10144 negative 152 zero 1 positive 9991
+PASS 29928 rows. One rim equality at (480,150,3), none at hubs.
