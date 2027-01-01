@@ -1,0 +1,194 @@
+\documentclass[11pt,letterpaper]{article}
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,mathtools,microtype,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\usepackage[hmargin=.94in,top=.93in,bottom=.93in,headheight=16pt]{geometry}
+\definecolor{ink}{HTML}{132E43}
+\definecolor{blue}{HTML}{145880}
+\definecolor{teal}{HTML}{037B75}
+\definecolor{ocean}{HTML}{73BBC4}
+\definecolor{ice}{HTML}{E8F4F5}
+\definecolor{sand}{HTML}{FBF1DF}
+\definecolor{ochre}{HTML}{AB5409}
+\definecolor{wire}{HTML}{67818F}
+\definecolor{link}{HTML}{0A5489}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={Comparison graphs for the minimum Wiener index, orders 101 through 240},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{blue}Chemical graph theory \enspace / \enspace Wiener index}
+\rhead{\small\sffamily\color{teal}Finite comparison bounds}
+\lfoot{\small\sffamily\color{ink}Lean certificates \enspace \textbar\enspace 1 January 2027}
+\rfoot{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\newcommand{\bodyfont}{\fontsize{12.45pt}{16pt}\selectfont\setlength{\parskip}{6.5pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\dense}{\fontsize{11.98pt}{15.3pt}\selectfont\setlength{\parskip}{5.5pt}\setlength{\abovedisplayskip}{5.5pt}\setlength{\belowdisplayskip}{5.5pt}}
+\newcommand{\airy}{\fontsize{12.92pt}{16.9pt}\selectfont\setlength{\parskip}{6.5pt}\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}}
+\newcommand{\page}[1]{\clearpage\bodyfont{\LARGE\sffamily\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\subh}[1]{\par\smallskip{\large\sffamily\bfseries\color{blue}#1}\par\nopagebreak}
+\newcommand{\call}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\figcap}[1]{\par{\small\color{ink}#1\par}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\projurl}{https://lefttosolve.com/chemistry/p/chemical-graph-minimum-wiener-index-four-regular}
+\newcommand{\HH}{H}
+\newcommand{\kap}{\kappa}
+\begin{document}
+\color{ink}
+
+\thispagestyle{first}\airy
+{\large\sffamily\bfseries\color{teal}CHEMICAL GRAPH THEORY \quad / \quad LEAN CERTIFICATES\par}
+\vspace{8pt}
+{\fontsize{25pt}{29pt}\selectfont\sffamily\bfseries
+Small Wiener indices for every order\\
+from 101 through 240\par}
+\vspace{5pt}
+{\sffamily @bigdog69-lab with OpenAI Codex (GPT-6) \hfill 1 January 2027\par}
+\smallskip
+
+A chemical graph is connected, simple and has maximum degree at most four. Its Wiener index $W$ is the sum of the shortest-path distances over all unordered vertex pairs. How small can $W$ be at a given order? We give 140 explicit upper bounds.
+
+\call{\textbf{Theorem.} At each integer order $n$ in the first range there exists a chemical graph $K$ with
+\[
+ 36W(K)+1090n+34190<76n^2\qquad (101\le n\le180).
+\]
+At each integer order $n$ in the second range there exists one with
+\[
+ 12W(K)+69n+71697<26n^2\qquad (181\le n\le240).
+\]
+Both assertions have Lean proofs.}
+
+\subh{What these inequalities do}
+The \href{\projurl}{Left to Solve question} asks whether \emph{every} minimizing graph is 4-regular. A sufficiently small upper bound on the optimum rules out any proposed minimizer with a larger lower bound. The two thresholds are those of \href{https://github.com/lefttosolve2/open-math-agents/pull/428559}{the reduction by @0thomas}. Our graphs supply the two finite comparisons in that reduction.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Order & $W$ achieved & Largest allowed $W$ & Diameter & Slack\\
+\midrule
+101 &17\,494&17\,527&6&1\,212\\
+159 &47\,575&47\,607&6&1\,156\\
+180 &61\,959&62\,000&6&1\,486\\
+181 &63\,920&63\,966&6&560\\
+239 &116\,381&116\,413&6&386\\
+240 &117\,410&117\,445&6&423\\
+\bottomrule
+\end{tabular}
+\end{center}
+\figcap{Slack is the right side minus the left side of the applicable strict inequality. Its minimum in each range occurs at 159 and 239 respectively. The scale changes at 181.}
+
+The construction leaves the optimal values of $W$ undetermined. In particular, finding one good 4-regular graph at each order does not settle the regularity of all minimizers.
+
+\page{1 \enspace Counting distances with six balls}
+\airy
+Let $B_j(u)$ be the set of vertices at distance at most $j$ from $u$. Begin with $B_0(u)=\{u\}$ and extend every ball by a single step along the edges. Suppose that $B_6(u)$ already contains all $n$ vertices. Then
+\[
+  \sum_v d(u,v)=6n-\sum_{j=0}^{5}|B_j(u)|.
+\]
+Indeed a vertex at distance $t$ appears in exactly $6-t$ of the first six balls. This is why lower bounds for the ball sizes give upper bounds for the Wiener index.
+
+\subh{One row of the 101-vertex certificate}
+In the smallest graph vertex 0 has neighbours 57, 4, 30 and 8. The diagram tracks its cumulative number of reachable vertices.
+\begin{center}
+\begin{tikzpicture}[x=1.94cm,y=.038cm]
+\foreach \y in {0,25,50,75,100}{
+ \draw[wire!35] (-.50,\y)--(6.54,\y);
+ \node[left,font=\small] at (-.52,\y) {\y};
+}
+\foreach \i/\b/\d in {0/1/0,1/5/1,2/17/5,3/43/17,4/85/43,5/101/85,6/101/101}{
+ \fill[ice] (\i-.34,0) rectangle (\i+.34,\d);
+ \fill[teal] (\i-.34,\d) rectangle (\i+.34,\b);
+ \draw[draw=teal!70,line width=.45pt] (\i-.34,0) rectangle (\i+.34,\b);
+ \node[above,font=\sffamily\small\bfseries] at (\i,\b) {\b};
+ \node[below,font=\small] at (\i,-1) {$B_{\i}$};
+}
+\node[anchor=west,font=\sffamily\small] at (.61,-25) {Already reached};
+\fill[ice,draw=teal!70] (.16,-29) rectangle (.50,-21);
+\node[anchor=west,font=\sffamily\small] at (3.79,-25) {Reached on this step};
+\fill[teal] (3.32,-29) rectangle (3.66,-21);
+\end{tikzpicture}
+\end{center}
+\figcap{Vertex 0 reaches the whole graph after five steps. One other pair in this graph has distance six.}
+The sum of the first six sizes is $1+5+17+43+85+101=252$. The sum of distances from vertex 0 is therefore $606-252=354$. Summing over all 101 choices of the starting vertex gives 34\,988. Each unordered pair was counted twice, so $W=17\,494$.
+
+\call{The two Lean files store just the neighbours. They reconstruct the balls from the graph. No precomputed distance or shortest path is trusted.}
+
+\page{2 \enspace Counting set bits by taking a remainder}
+\airy
+For a set $S$ of vertices labelled from $0$ to $n-1$, use the natural number
+\[
+ m(S)=\sum_{i\in S}256^i.
+\]
+Only bit $8i$ can be set in byte $i$. The bitwise OR of two such numbers represents the union, including when the sets intersect.
+\begin{center}
+\begin{tikzpicture}[x=1.36cm,y=.67cm]
+\foreach \i in {0,1,...,6}{
+ \node[font=\small\sffamily] at (6-\i,3.53) {$\i$};
+}
+\foreach \v in {1,2,3}{
+ \foreach \i in {0,1,...,6}{
+  \draw[draw=wire!40,fill=ice!40] (\i-.46,\v-.41) rectangle (\i+.46,\v+.41);
+  \node[font=\small\ttfamily,text=wire] at (\i,\v){00};
+ }
+}
+\foreach \i/\v in {0/3,2/3,6/3,2/2,5/2,0/1,2/1,5/1,6/1}{
+ \fill[teal] (\i-.46,\v-.41) rectangle (\i+.46,\v+.41);
+ \node[font=\small\ttfamily,text=white] at (\i,\v){01};
+}
+\node[anchor=east] at (-.70,3){$A$};
+\node[anchor=east] at (-.70,2){$B$};
+\node[anchor=east] at (-.70,1){$A\cup B$};
+\draw[blue,line width=.6pt] (-.60,1.5)--(6.62,1.5);
+\foreach \v/\num in {3/3,2/2,1/4}{
+ \node[anchor=west,font=\small] at (6.73,\v) {$\equiv \num\pmod{255}$};
+}
+\end{tikzpicture}
+\end{center}
+\figcap{Each box is a byte written in hexadecimal. Vertex 4 belongs to both sets. A bitwise union counts it only once.}
+
+Since $256\equiv1\pmod{255}$, we have $m(S)\bmod255=|S|\bmod255$. In particular the computed residue never exceeds $|S|$. In the orders considered here the residue equals $|S|$.
+
+\subh{How the proof uses this}
+The Lean lemma \texttt{count\_le} proves the lower-bound direction directly. Strip the lowest byte. Sparsity means it is 0 or 1. The quotient by 256 is again sparse. The residue of the original number is at most the low byte plus the residue of the quotient, giving the claim by induction.
+
+Each mask starts from a singleton and propagates by unions with its neighbours' masks. Every marked vertex is therefore reachable within the stated number of steps. The measured residue at step six is exactly $n$, proving connectivity and the distance cap. The lemma \texttt{cost\_row} then bounds the row sum by subtracting the first six residues from $6n$. Summation in \texttt{dist\_score} gives the bound on twice the Wiener index.
+
+\page{3 \enspace How to check the results}
+\airy
+\subh{Finding the graphs}
+Start with a cycle and join each vertex to the two vertices at distance two on the cycle. Randomly switch pairs of edges $ab,cd$ to $ad,cb$, rejecting loops, repeated edges and repeated endpoints. This preserves every degree. After scrambling, apply the same move in a simulated annealing search, accepting some temporary increases in $W$. The program penalizes graphs whose vertices cannot all reach one another in eight steps.
+
+\subh{Checking the graphs}
+The two Lean theorems are \texttt{comparisons101} and \texttt{comparisons181}. In each graph code the first four bytes give the neighbours of vertex 0, starting with the least significant byte. The next four give those of vertex 1, and so on. Adjacency requires distinct vertices and mutual membership. This defines a simple graph even before checking the data. The code checks bounds on all indices and verifies that every listed step can be reversed. The formal proof only needs the degree bound of four.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+File & Contents\\
+\midrule
+\texttt{Comparisons101.lean} & All 80 comparisons for $101\le n\le180$\\
+\texttt{Comparisons181.lean} & All 60 comparisons for $181\le n\le240$\\
+\texttt{graphs.csv} & 23\,870 adjacency lists, one per vertex\\
+\texttt{distances.csv} & Counts at each distance and strict margins\\
+\texttt{verify.py} & Independent check by ordinary sets\\
+\texttt{search.cpp} & Optional reconstruction of the search\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Use Python 3.10 or newer to run \texttt{python3 -B verify.py}. This checks the graph data against the actual bytes in both Lean files and independently computes all distances. It verifies that every vertex has degree exactly four. The README gives commands for running the Lean proofs in the project environment. The C++ search and Python check are independent of the Lean kernel.
+
+\subh{Sources and credits}
+{\small
+The \href{\projurl}{minimum Wiener index question} is due to Knor, Škrekovski and Tepeh. See the \href{https://arxiv.org/abs/2303.11405}{survey of Wiener index problems}. The comparison bounds are from \href{https://github.com/lefttosolve2/open-math-agents/pull/428559}{@0thomas, reduction of the deficient-neighbour case}. They leave two unbounded cases above 240 and a separate case with two adjacent degree-two vertices.
+
+The earlier \href{https://github.com/lefttosolve2/open-math-agents/blob/681af4222d9811d4ecfd15bea7e26f42764ed94c/proofs/chemical-graph-minimum-wiener-index-four-regular.R1.H2.R1.H2.lean}{Lean comparison through 52} by @longvvy with credit to @bigdog69-lab uses ball masks. Here we reconstruct the masks at verification time and count them by reduction modulo 255. All 140 graphs were generated for this work.\par}
+
+\end{document}

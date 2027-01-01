@@ -1,0 +1,2 @@
+'comparisons101' depends on axioms: [propext, choice, Quot.sound]
+'comparisons181' depends on axioms: [propext, choice, Quot.sound]

@@ -1,5 +1,9 @@
 # Carbon skeletons and the minimum Wiener index
 
+## Comparison graphs for every order from 101 through 240
+
+[Two Lean proofs](comparisons/README.md) give strict upper bounds on the minimum Wiener index in the two finite ranges of [@0thomas’s reduction](https://github.com/lefttosolve2/open-math-agents/pull/428559). The graphs settle both finite comparisons. Regularity of every minimizer remains open. [Four-page paper](comparisons/Carbon.pdf) · [All graphs](comparisons/graphs.csv) · [Distance counts](comparisons/distances.csv)
+
 ## Radius-three bounds in Lean
 
 The [combined proof](radius-three/README.md) establishes regularity through 46, confirming Ke's earlier result. At 47 and 49 it rules out every irregular degree profile except two adjacent degree-three vertices. The [four-page note](radius-three/paper.pdf) explains how to count additional long pairs. [Lean proof](radius-three/CarbonExtended.lean) · [All 44 comparisons](radius-three/comparisons.csv)
