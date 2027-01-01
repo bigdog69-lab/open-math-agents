@@ -1,0 +1,284 @@
+\documentclass[11pt,letterpaper]{article}
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,mathtools,microtype,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\usepackage[hmargin=.94in,top=.93in,bottom=.93in,headheight=16pt]{geometry}
+\definecolor{ink}{HTML}{132E43}
+\definecolor{blue}{HTML}{145880}
+\definecolor{teal}{HTML}{037B75}
+\definecolor{ocean}{HTML}{73BBC4}
+\definecolor{ice}{HTML}{E8F4F5}
+\definecolor{sand}{HTML}{FBF1DF}
+\definecolor{ochre}{HTML}{AB5409}
+\definecolor{wire}{HTML}{67818F}
+\definecolor{link}{HTML}{0A5489}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={Switching knots by interchanging two lattice steps},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{blue}Lattice polygons \enspace / \enspace Knot types}
+\rhead{\small\sffamily\color{teal}A crossing change in four steps}
+\lfoot{\small\sffamily\color{ink}Knot entropy \enspace \textbar\enspace 1 January 2027}
+\rfoot{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\newcommand{\bodyfont}{\fontsize{12.45pt}{16pt}\selectfont\setlength{\parskip}{6.5pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\dense}{\fontsize{11.98pt}{15.3pt}\selectfont\setlength{\parskip}{5.5pt}\setlength{\abovedisplayskip}{5.5pt}\setlength{\belowdisplayskip}{5.5pt}}
+\newcommand{\airy}{\fontsize{12.92pt}{16.9pt}\selectfont\setlength{\parskip}{6.5pt}\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}}
+\newcommand{\page}[1]{\clearpage\bodyfont{\LARGE\sffamily\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\subh}[1]{\par\smallskip{\large\sffamily\bfseries\color{blue}#1}\par\nopagebreak}
+\newcommand{\call}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\figcap}[1]{\par{\small\color{ink}#1\par}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\projurl}{https://lefttosolve.com/chemistry/p/knotted-polygon-growth-rate-equals-unknot}
+\newcommand{\HH}{H}
+\newcommand{\kap}{\kappa}
+\newcommand{\prurl}{https://github.com/lefttosolve2/open-math-agents/pull/425347}
+\newcommand{\purl}{https://lefttosolve.com/p/knotted-polygon-growth-rate-equals-unknot.R2.H2.R1.H2.R1.H1}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\nline}{\vspace{2pt}}
+\begin{document}
+\color{ink}
+
+\thispagestyle{first}
+\dense
+{\color{teal}\small\sffamily\bfseries LATTICE POLYGONS\quad/\quad KNOT ENTROPY\par}
+\vspace{10pt}
+{\fontsize{24}{27}\sffamily\bfseries Switching knots by interchanging\\two lattice steps\par}
+\vspace{3pt}
+{\sffamily @bigdog69-lab with OpenAI Codex (GPT-6)\hfill 1 January 2027\par}
+\vspace{5pt}
+A polygon in $\ZZ^3$ takes at least three unit steps along coordinate axes, visits distinct vertices and closes at its starting point. Its \emph{word} lists the successive step vectors, including the closing step. We may start at the origin by translation.
+
+\call{\textbf{Theorem.} From any $n$-step polygon we can construct a representative of the same knot type and turn it into an unknot by at most $n^2/18$ swaps. Each swap interchanges steps $i$ and $i+3$. Every intermediate word represents a simple polygon, all of the same even length
+\[
+ M\ \le\ \frac{5n^2}{9}+6n.
+\]
+The pairs of swapped positions are disjoint.}
+
+\subh{The local move}
+Consider a crossing of two strands in a planar diagram. Leave one strand at height zero. For the other use a bridge two steps long at height $+1$ or $-1$. In unit coordinate vectors the two words are
+\[
+  \begin{array}{ccccc}
+   +e_3 & u & u & -e_3 &\qquad \text{over},\\
+   -e_3 & u & u & +e_3 &\qquad \text{under},
+  \end{array}
+ \qquad u\in\{e_1,-e_1\}.
+\]
+The endpoints agree. Swapping the first and last letters changes the crossing. We construct a diagram where this can be done at all crossings independently.
+
+\subh{What this proves for Left to Solve}
+This gives a mathematical proof of the \href{\purl}{generation hypothesis H1} in \href{\prurl}{@PythonProgrammer77's reduction}. That step allows us to change representatives before making a switch. The new representative can be longer than the input.
+
+The \href{\projurl}{original question} compares the exponential growth rates of fixed knot types. The companion step H2 in that reduction asks for a sufficiently large fraction of switchable polygons. Constructing representatives does not give this fraction. The paper is for independent review. The general question remains open.
+
+\page{1 \enspace A diagram with separated crossings}
+\dense
+Let $a,b,c$ count unit steps parallel to the three axes. By cyclic rotation put the largest count last, so $a+b+c=n$ and $c\ge n/3$. Write $H$ for the difference between the largest and smallest third coordinates. The polygon must climb and descend this far, hence $2H\le c$. Set $L=3(H+1)$ and apply the invertible map
+\[
+  (x,y,z)\longmapsto (Lx+3z,\ Ly+3z,\ z).
+\]
+It preserves knot type. Vary the scale continuously from $1$ to $L$ and the two shear coefficients from $0$ to $3$.
+
+\subh{Looking down the third axis}
+In the first two coordinates, steps in the $x$ and $y$ directions become horizontal and vertical segments of length $L$. On a layer of height $z$ both grid coordinates are congruent to $3z$ modulo $L$ at the original vertices. Distinct layers have distinct residues. Segments in one layer have only the original incidences. In different layers parallel segments are disjoint. A crossing must be transverse and internal to both segments, at a point of $3\ZZ^2$. No third segment passes there.
+
+\begin{center}
+\begin{tikzpicture}[x=.34cm,y=.34cm]
+\draw[wire!40,step=1] (-.2,-.2) grid (4.2,4.2);
+\draw[blue,very thick,-{Latex[length=2mm]}] (0,0) -- (3,3);
+\draw[blue,very thick] (-2,0)--(0,0) (3,3)--(3,5);
+\fill[ink](0,0)circle(2pt) (3,3)circle(2pt);
+\node[below,font=\small\sffamily] at (1.5,-.48) {One rising edge};
+\draw[wire,thick,-{Latex}] (6,1.6)--(8,1.6);
+\begin{scope}[xshift=3.55cm]
+\draw[wire!40,step=1] (-.2,-.2) grid (4.2,4.2);
+\foreach \i in {0,1,2}{\path[fill=ice] (\i,\i)--(\i,\i+1)--(\i+1,\i+1)--cycle;}
+\draw[wire,dashed] (0,0)--(3,3);
+\draw[blue,very thick] (-2,0)--(0,0) (3,3)--(3,5);
+\draw[teal,very thick] (0,0)--(0,1)--(1,1)--(1,2)--(2,2)--(2,3)--(3,3);
+\fill[ink](0,0)circle(2pt) (3,3)circle(2pt);
+\node[below,font=\small\sffamily] at (1.5,-.48) {Three small detours};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subh{The slanted steps}
+A third-axis step projects onto the diagonal of a $3$-by-$3$ square. The open square meets no horizontal or vertical segment. Such segments lie on grid lines of $3\ZZ^2$. At an interior point of a side, a segment must run along that side. Its residue fixes the height, and it must be incident to the original endpoint on the side. The two unused corners may be crossing points.
+
+The squares of different columns are disjoint since $3H<L$. On a common column, consecutive height intervals meet at just their common corner. Simplicity then forces the corresponding edges to be consecutive. We can replace each diagonal by a staircase without introducing crossings.
+
+\page{2 \enspace Independent crossing choices}
+\dense
+\subh{Making the planar walk}
+Traverse a slanted edge from low to high. Subdivide its projection into three diagonals of unit squares. Replace each by a horizontal and a vertical step, in either order. For the first and last steps choose directions perpendicular to the incident planar edges there, if any. Reverse the path if travelling down. Only the first and last unit steps lie on the boundary of the large square, and neither overlaps another strand.
+
+Give the staircase its original endpoint heights, changing height by $1/6$ per step on the way up. Each pair of steps together with the old diagonal bounds a triangle in space. Its interior misses the rest of the knot by the square argument. Sliding across these triangles is an ambient isotopy (Appendix). In particular the new projection represents the old knot with the original crossing choices.
+
+\subh{Making the lattice family}
+All crossings are between an original horizontal and an original vertical edge of the projection. Each is at least three units along each strand from a corner, and successive crossings on one strand are at least three units apart. Give the planar walk height zero except for the following detours on the horizontal strands.
+
+\begin{center}
+\begin{tikzpicture}[x=.68cm,y=.68cm,cap=round,join=round]
+\foreach \x/\s/\lab in {0/1/Over,8/-1/Under}{
+\begin{scope}[shift={(\x,0)}]
+\draw[wire!36,dashed] (-2.9,0)--(2.9,0);
+\draw[blue,very thick] (-1.0,-.48)--(1.0,.48);
+\draw[teal,ultra thick] (-2.55,0)--(-1,0)--(-1,\s)--(1,\s)--(1,0)--(2.55,0);
+\foreach \a in {-1,0,1}{\fill[teal](\a,\s)circle(2.15pt);}
+\foreach \a in {-1,1}{\fill[ink](\a,0)circle(2.15pt);}
+\fill[blue](0,0)circle(2.1pt);
+\node[font=\bfseries\small\sffamily] at (0,1.52) {\lab};
+\end{scope}}
+\draw[wire,thick,{Latex}-{Latex}] (3,0)--(5,0);
+\node[font=\footnotesize\sffamily] at (4,-.6) {one swap};
+\end{tikzpicture}
+\end{center}
+
+One step before a crossing, climb to $+1$ for over or drop to $-1$ for under. Travel two horizontal steps and return to zero. Each diagram choice now gives a simple lattice polygon. The only double visits in projection are the crossings and the consecutive vertices of the new height steps. The actual vertices at each double visit have distinct heights.
+
+The new height steps project to points. They can be replaced by short sloping ramps using triangle slides in disjoint neighbourhoods, without moving a crossing. Each ramp uses less than half a unit on either side of the step. The ramps put the knot back over the same planar walk, with the prescribed height order at each crossing.
+
+\call{Each choice adds exactly two steps at each crossing. The word positions are consequently fixed across all choices. A change of sign swaps just the two height steps.}
+
+\page{3 \enspace Why the assignments work}
+\dense
+\subh{Preserving the knot type}
+Here is an explicit way to compare two height functions above the same projected walk. Suppose the height order agrees at each double point. Find continuous functions $A>0$ and $B$ on the plane such that the fibre map
+\[
+      z\ \longmapsto\ A(p)z+B(p)
+\]
+takes the first heights above $p$ to the second. At a crossing choose $A$ as the ratio of the new height difference to the old one. Otherwise $A$ may be set to one at each corner. Interpolate $\log A$ on each segment between these marked points. Then $B$ on the walk is forced by one height pair, and consistent at double points by construction.
+
+Both $\log A$ and $B$ extend continuously to the plane, by the Tietze theorem for the closed projected graph. Varying the multiplier from $1$ to $A$ and the shift from zero to $B$ by linear interpolation gives an ambient isotopy. This proves in particular that choosing all the old overpasses in the new family preserves the input knot.
+
+\subh{Reaching the unknot}
+Choose a base point away from crossings and traverse the walk. At each crossing put the first visit above the second. This is the \href{https://arxiv.org/abs/0705.3337}{descending diagram construction}. With the opposite orientation, the prescription at every crossing is reversed. Of the two prescriptions, one differs from the input at no more than half the crossings.
+
+For completeness choose a short straight subarc containing the base point in its interior and free of crossings. Make the height increase linearly in arclength from zero to one there and decrease linearly in arclength on the rest. This preserves the descending height order. At each intermediate height $s$ the curve now has two points, with planar coordinates $a(s),b(s)$ considered as complex numbers. Translate $a(s)$ to zero and multiply by
+\[
+      C(s)=\frac{\min(s,1-s)}{b(s)-a(s)}.
+\]
+This multiplier is nonzero and has finite nonzero limits at both ends. Indeed the two branches are straight near each end with separate positions at each nearby height. Extend $a,C$ constantly beyond the interval, using the limits. A continuous logarithm of $C$ exists along the interval.
+
+Thus $(w,s)\mapsto\bigl(\exp(t\log C(s))\cdot(w-t a(s)),s\bigr)$ is an ambient isotopy for $0\le t\le 1$. Its final image of the curve is a triangle in a vertical plane. A rotation, a translation and a radial rescaling carry this triangle to the unit square (Appendix).
+
+\page{4 \enspace Bounds and the induction step}
+\bodyfont
+\subh{Counting the steps}
+The projection has $C$ crossings. Each pair consisting of an original $x$ step and an original $y$ step contributes at most once. Thus
+\[
+  C\le ab\le (a+b)^2/4\le n^2/9.
+\]
+The shorter route to a descending diagram needs at most $\lfloor C/2\rfloor$ swaps. Each of the $a+b$ planar steps contributes $L$ letters, the staircases contribute six per third-axis step, and the bridges contribute two per crossing. Hence all $2^C$ assignments have the same length
+\begin{align*}
+ M&=3(H+1)(a+b)+6c+2C\\
+  &\le \tfrac32 c(n-c)+3(n-c)+6c+\tfrac12(n-c)^2\\
+  &\le \tfrac12 n^2+\tfrac12 nc-c^2+6n\\
+  &\le \tfrac59 n^2+6n .
+\end{align*}
+The quadratic in $c$ decreases for $c\ge n/3$. Every step vector occurs as often as its negative, so $M$ is even.
+
+\subh{The precise quantifiers in H1}
+Let $P(d,q)$ be any predicate on rooted polygons, assumed true on the unit square. Assume the propagation rule of \href{\purl}{H1}. If two words of a common length differ by a swap, then $P$ propagates from any representative of the second knot type to any representative of the first.
+
+Take an arbitrary input $q$. Apply the construction, translating each lift so that its initial vertex is zero. This translation preserves knot type and the direction word. At the descending end of the chain use the square as representative of that knot type. At the original end use $q$. At every intermediate stage take the constructed polygon itself. Apply the propagation rule backwards once per swap. It follows that $P(d,q)$ holds.
+
+If no swap is required, the input is already an unknot. In this case take both witnesses to be the square and choose $i=j$. The resulting transposition is the identity, as allowed by the statement. This also covers planar inputs and the case $n=4$.
+
+\call{The induction uses only representatives of the same knot type at the two ends. The predicate itself need not be invariant under ambient isotopy.}
+
+\page{5 \enspace A worked example}
+\dense
+Start from $(0,0,0)$. Visit rows $0,2,4,1,3$ in that order. In row $i$, travel at height zero from column $i$ to column $j=i+2\bmod5$. Climb to height one, move in that column to row $j$ and descend. This gives a simple polygon of length $34$.
+
+\begin{center}
+\begin{tikzpicture}[x=.187cm,y=.187cm,line cap=round,line join=round]
+\draw[teal,line width=1.3pt] (0,0)--(1,0)--(1,1)--(2,1)--(2,2)--(3,2)--(3,3)--(4,3)--(4,4)--(5,4)--(5,6)--(6,6)--(6,21)--(36,21)--(36,6)--(37,6)--(37,7)--(38,7)--(38,8)--(39,8)--(39,9)--(40,9)--(40,10)--(41,10)--(41,12)--(42,12)--(42,27)--(72,27)--(72,12)--(71,12)--(71,10)--(69,10)--(69,9)--(68,9)--(68,7)--(66,7)--(66,6)--(65,6)--(65,4)--(64,4)--(64,3)--(63,3)--(63,18)--(18,18)--(18,3)--(19,3)--(19,4)--(20,4)--(20,5)--(21,5)--(21,6)--(22,6)--(22,7)--(23,7)--(23,9)--(24,9)--(24,24)--(54,24)--(54,9)--(53,9)--(53,7)--(51,7)--(51,6)--(50,6)--(50,4)--(48,4)--(48,3)--(47,3)--(47,1)--(46,1)--(46,0)--(45,0)--(45,15)--(0,15)--cycle;
+\draw[white,line width=3.15pt] (24,20.08)--(24,21.92);
+\draw[blue,line width=1.4pt] (24,19.80)--(24,22.20);
+\draw[ochre,line width=.92pt] (24,21)circle[radius=1.15];
+\draw[ochre,thin,shorten <=4.1pt] (24,21)--(17.50,25.50)node[circle,fill=ochre,inner sep=2pt,text=white,font=\small\bfseries]{1};
+\draw[white,line width=3.15pt] (54,17.08)--(54,18.92);
+\draw[blue,line width=1.4pt] (54,16.80)--(54,19.20);
+\draw[ochre,line width=.92pt] (54,18)circle[radius=1.15];
+\draw[ochre,thin,shorten <=4.1pt] (54,18)--(59.50,22.50)node[circle,fill=ochre,inner sep=2pt,text=white,font=\small\bfseries]{2};
+\draw[white,line width=3.15pt] (42,17.08)--(42,18.92);
+\draw[blue,line width=1.4pt] (42,16.80)--(42,19.20);
+\draw[white,line width=3.15pt] (36,17.08)--(36,18.92);
+\draw[blue,line width=1.4pt] (36,16.80)--(36,19.20);
+\draw[white,line width=3.15pt] (24,17.08)--(24,18.92);
+\draw[blue,line width=1.4pt] (24,16.80)--(24,19.20);
+\draw[ochre,line width=.92pt] (24,18)circle[radius=1.15];
+\draw[ochre,thin,shorten <=4.1pt] (24,18)--(29.50,12.00)node[circle,fill=ochre,inner sep=2pt,text=white,font=\small\bfseries]{3};
+\draw[white,line width=3.15pt] (42,23.08)--(42,24.92);
+\draw[blue,line width=1.4pt] (42,22.80)--(42,25.20);
+\draw[white,line width=3.15pt] (42,14.08)--(42,15.92);
+\draw[blue,line width=1.4pt] (42,13.80)--(42,16.20);
+\draw[white,line width=3.15pt] (36,14.08)--(36,15.92);
+\draw[blue,line width=1.4pt] (36,13.80)--(36,16.20);
+\draw[white,line width=3.15pt] (24,14.08)--(24,15.92);
+\draw[blue,line width=1.4pt] (24,13.80)--(24,16.20);
+\draw[white,line width=3.15pt] (18,14.08)--(18,15.92);
+\draw[blue,line width=1.4pt] (18,13.80)--(18,16.20);
+\draw[white,line width=3.15pt] (6,14.08)--(6,15.92);
+\draw[blue,line width=1.4pt] (6,13.80)--(6,16.20);
+\fill[ink](0,0)circle(1.8pt)node[below right,font=\footnotesize\sffamily]{Start};
+\end{tikzpicture}
+\end{center}
+\figcap{The lifted diagram in projection. At all eleven crossings the horizontal strand initially goes under. The numbers mark the three crossings changed to make the diagram descending from the indicated start.}
+
+There are $a=12$, $b=10$, $c=12$ and $H=4$ after the cyclic rotation. The planar walk has length $402$. Adding the eleven bridges gives $424$ letters. Positions are numbered from zero.
+
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Change & Crossing point & Planar visits $(x,y)$ & Letters exchanged\\
+\midrule
+1 & $(24,21)$ & $45,261$ & $44,47$\\
+2 & $(54,18)$ & $186,300$ & $187,190$\\
+3 & $(24,18)$ & $216,258$ & $223,226$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subh{Reproducing the checks}
+Run \texttt{python3 -B lifts.py} and \texttt{python3 -B audit.py} with Python 3.10 or later. The first command checks this example, including all 2,048 choices of signs. The second enumerates all 51,840 rooted oriented polygons through length ten and checks 108,048 sign assignments. These tests cover simplicity and word identities. The argument on the preceding pages supplies the topology.
+
+\subh{What to check in a lift}
+In the projected vertex list of the lifted polygon, each point occurs at most twice. Every repeated point is either a height step (two consecutive indices) or a crossing. At each crossing just one of the two visits is at the middle of a bridge. No two nonzero-height vertices project to the same point. These checks use the resulting polygon alone, together with the indicated positions of the swaps.
+
+\page{Appendix \enspace Two elementary isotopies}
+\dense
+\subh{Replacing one side of a triangle by the other two}
+Suppose the closed triangle touches the rest of the polygon only at the endpoints of the side being moved. Choose affine coordinates so that the side goes from $(0,0,0)$ to $(1,0,0)$ and the third vertex is $(1/2,0,1)$. Work in these coordinates by conjugation.
+
+At $0<x<1$ put $h=2\min(x,1-x)$. The segment
+\[
+ S_x=\{(x,0,z):0\le z\le h\}
+\]
+is disjoint from the compact union $R$ of all other sides. Set $\delta(x)=\min(h,\operatorname{dist}(S_x,R)/3)$. This is positive and continuous, since the segment endpoints vary continuously.
+
+Fix $x,y$. Keep the height coordinate unchanged outside $[-\delta,h+\delta]$. Inside this interval, use the increasing piecewise linear map fixing both endpoints and sending $0$ to
+\[
+ t h\max(0,1-|y|/\delta),\qquad 0\le t\le1,
+\]
+with one linear piece on each side of $0$. Use the identity outside $0<x<1$. Both the map and its inverse extend continuously at the ends because displacement is bounded by $h$. Every moved point is within $\sqrt2\,\delta$ of $S_x$, so $R$ stays fixed. The final image is the desired two sides. Reversing the isotopy permits the opposite move.
+
+For a vertical step with straight horizontal continuation on either side, take short stubs of those continuations. In their vertical plane, the two stubs and the step form three sides of a convex quadrilateral. Two inverse triangle moves replace them by the fourth side, a ramp between the outer endpoints. Both triangles are confined to the same small strip.
+
+\subh{Moving a triangle onto the square}
+Rotate the triangle into the plane of the square. Translate an interior point to the centre of the square. From this common centre, every unit direction $u$ has positive, continuous radial lengths $r_T(u)$ and $r_S(u)$ to the two boundaries. Multiply distances on that ray by $(1-t)+t r_S(u)/r_T(u)$ and leave the perpendicular coordinate fixed. This is a continuous family of homeomorphisms, with inverse given by reciprocal scaling. Translations and rotations themselves have paths from the identity.
+
+\subh{Sources}
+{\small
+The generation step is due to \href{\prurl}{@PythonProgrammer77}. For the descending construction see \href{https://arxiv.org/abs/0705.3337}{M.~Ozawa, \emph{Ascending number of knots and links}, Section~1}. For the growth-rate problem see \href{https://arxiv.org/abs/2204.06186}{Beaton et al., \emph{Entanglement statistics of polymers in a lattice tube and unknotting of 4-plats}, Conjecture~1}. Only the exponential rate is asked here.\par}
+
+\end{document}

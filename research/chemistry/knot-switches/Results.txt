@@ -1,0 +1,11 @@
+grid 5 2 input 34 output 424 crossings 11 swaps 3 direction forward
+crossings [(45, 261, -1), (186, 300, -1), (198, 90, -1), (204, 60, -1), (216, 258, -1), (282, 96, -1), (345, 87, -1), (351, 63, -1), (363, 255, -1), (369, 225, -1), (381, 21, -1)]
+changes [(44, 47), (187, 190), (223, 226)]
+grid 7 2 input 54 output 876 crossings 21 swaps 6 direction forward
+grid 7 3 input 62 output 988 crossings 23 swaps 7 direction forward
+grid 9 4 input 98 output 1884 crossings 39 swaps 12 direction forward
+length 4 inputs 24 assignments 24 by crossing count {0: 24}
+length 6 inputs 264 assignments 372 by crossing count {0: 180, 1: 72, 2: 12}
+length 8 inputs 3312 assignments 5952 by crossing count {0: 1728, 1: 1056, 2: 528}
+length 10 inputs 48240 assignments 101700 by crossing count {0: 21540, 1: 16560, 2: 8640, 3: 1440, 4: 60}
+PASS short polygons
