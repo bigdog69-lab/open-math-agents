@@ -1,0 +1,20 @@
+Walk calls 150433
+small=0 pass=0 nodes=137 PSD cuts=3 inequality=66 max depth=10
+small=1 pass=0 nodes=85623 PSD cuts=13705 inequality=29107 max depth=71
+small=2 pass=0 nodes=157269 PSD cuts=28127 inequality=50508 max depth=43
+small=2 pass=1 nodes=564075 PSD cuts=69256 inequality=212782 max depth=81
+small=3 pass=0 nodes=76925 PSD cuts=15056 inequality=23407 max depth=31
+small=3 pass=1 nodes=1479343 PSD cuts=197773 inequality=541899 max depth=61
+small=4 pass=0 nodes=11375 PSD cuts=2028 inequality=3660 max depth=33
+small=4 pass=1 nodes=3163737 PSD cuts=382084 inequality=1199785 max depth=72
+PASS
+Reachable states: 4171
+small 0 pass 0: 1247 boxes, 47 separated, depth 24
+small 1 pass 0: 467119 boxes, 71362 separated, depth 84
+small 2 pass 0: 581967 boxes, 87501 separated, depth 49
+small 2 pass 1: 1894619 boxes, 217240 separated, depth 85
+small 3 pass 0: 422063 boxes, 72828 separated, depth 38
+small 3 pass 1: 3873943 boxes, 502068 separated, depth 68
+small 4 pass 0: 167295 boxes, 26496 separated, depth 33
+small 4 pass 1: 10658749 boxes, 1287840 separated, depth 75
+PASS (MPFR 4.2.2)

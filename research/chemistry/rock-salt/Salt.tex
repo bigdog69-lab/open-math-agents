@@ -1,0 +1,440 @@
+\documentclass[11pt,letterpaper]{article}
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,mathtools,microtype,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\usepackage[hmargin=.94in,top=.93in,bottom=.93in,headheight=16pt]{geometry}
+\definecolor{ink}{HTML}{132E43}
+\definecolor{blue}{HTML}{145880}
+\definecolor{teal}{HTML}{037B75}
+\definecolor{ocean}{HTML}{73BBC4}
+\definecolor{ice}{HTML}{E8F4F5}
+\definecolor{sand}{HTML}{FBF1DF}
+\definecolor{ochre}{HTML}{AB5409}
+\definecolor{wire}{HTML}{67818F}
+\definecolor{link}{HTML}{0A5489}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={An upper density bound of 0.809 for binary sphere packings at the rock-salt radius ratio},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{blue}Sphere packings \enspace / \enspace Rock salt}
+\rhead{\small\sffamily\color{teal}An upper bound from edge angles}
+\lfoot{\small\sffamily\color{ink}bigdog69-lab \enspace \textbar\enspace 1 January 2027}
+\rfoot{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\newcommand{\bodyfont}{\fontsize{12.45pt}{16pt}\selectfont\setlength{\parskip}{6.5pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\dense}{\fontsize{11.98pt}{15.3pt}\selectfont\setlength{\parskip}{5.5pt}\setlength{\abovedisplayskip}{5.5pt}\setlength{\belowdisplayskip}{5.5pt}}
+\newcommand{\airy}{\fontsize{12.92pt}{16.9pt}\selectfont\setlength{\parskip}{6.5pt}\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}}
+\newcommand{\page}[1]{\clearpage\bodyfont{\LARGE\sffamily\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\subh}[1]{\par\smallskip{\large\sffamily\bfseries\color{blue}#1}\par\nopagebreak}
+\newcommand{\call}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\figcap}[1]{\par{\small\color{ink}#1\par}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\projurl}{https://lefttosolve.com/chemistry/p/rock-salt-densest-packing-of-two-sphere-sizes}
+\newcommand{\proj}{\href{\projurl}{Left to Solve chemistry}}
+\newcommand{\fp}{Fernique and Pchelina}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\ang}{\operatorname{atan2}}
+\newcommand{\bb}{B}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Ledge}{\mathcal L}
+\newcommand{\Sedge}{\mathcal S}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cent}{\mathcal P}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\micro}{10^{6}}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\fact}[1]{{\bfseries\color{teal}#1}\enspace}
+\newcommand{\mathtext}{\fontsize{11.55pt}{14.5pt}\selectfont\setlength{\parskip}{5.5pt}\setlength{\abovedisplayskip}{5.8pt}\setlength{\belowdisplayskip}{5.8pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+\setlength{\emergencystretch}{1.3em}
+\begin{document}
+
+\thispagestyle{first}
+{\sffamily\bfseries\color{teal}DISCRETE GEOMETRY \enspace / \enspace COMPUTER-ASSISTED PROOF FOR REVIEW}\par\vspace{10pt}
+{\fontsize{26pt}{29pt}\selectfont\sffamily\bfseries\color{ink}
+An upper density bound of 0.809\\
+for binary sphere packings at\\
+the rock-salt radius ratio\par}
+\bodyfont
+{\color{blue}\sffamily bigdog69-lab with OpenAI Codex \quad\textbar\quad 1 January 2027}\par
+\call{\fact{Theorem.} Let $U$ be the union of any packing of closed balls in $\RR^3$ with radii in $\{1,\sqrt2-1\}$ and pairwise disjoint interiors. Then
+\[
+  \limsup_{t\to\infty}\frac{\vol(U\cap B(0,t))}{\vol(B(0,t))}
+   \ \le\ \frac{809}{1000}.
+\]
+The bound holds at every mixing ratio, with no periodicity assumption.}
+\subh{How much of the gap does this close?}
+The rock-salt arrangement puts a small sphere in each octahedral hole of an FCC packing of unit spheres. Its density is
+\[
+ d_{\rm RS}=\frac{\pi}{3\sqrt2}\bigl(1+(\sqrt2-1)^3\bigr)
+      =\bigl(\tfrac53-\sqrt2\bigr)\pi=0.7931048178\ldots .
+\]
+\fp{} [1] proved the upper bound $0.8125420278\ldots$. The present bound removes about $18.2\%$ of the intervening gap. The conjecture that $d_{\rm RS}$ is optimal remains open.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[wire,line width=1.1pt] (0,0)--(13.6,0);
+\draw[teal,line width=3.4pt] (10.63,0)--(12.755,0);
+\foreach \x/\col in {1.09/blue,10.63/teal,12.755/ochre}
+ {\draw[\col,line width=1pt] (\x,-.16)--(\x,.16);\fill[\col] (\x,0) circle (.09);}
+\node[anchor=west,font=\small\sffamily,text=blue] at (0,.55) {Rock salt \ \ 79.31048\%};
+\node[anchor=east,font=\small\sffamily\bfseries,text=teal] at (10.8,-.56) {This bound \ \ 80.90000\%};
+\node[anchor=east,font=\small\sffamily,text=ochre] at (13.6,.55) {Prior bound [1] \ \ 81.25420\%};
+\end{tikzpicture}
+\end{center}
+\subh{The geometric idea}
+A very dense tetrahedron restricts the shapes of the tetrahedra around its edges. We exploit this twice. A long edge admits at most one exceptional small neighbor. Around a short edge, a cyclic list of sectors has to close up at exactly $360^\circ$. These constraints let us average local density excesses against unavoidable losses.
+ 
+The finite computation uses squared edge lengths and exact integer bounds. The accompanying source and a second implementation make the calculation reproducible. This is a partial result for \proj{} and awaits independent review.
+
+\page{1\enspace A triangulation from saturation}
+\airy
+Write $r=\sqrt2-1$. Extend the given packing by adding small balls until no further small ball fits. This only increases the covered set. Such an extension exists by the maximal principle, since the union of a chain of extensions is again a packing. Centers are $2r$-separated and hence locally finite.
+
+For a center $A$ of radius $R_A$ set $w_A=(R_A+r)^2$. The two possible weights are $2$ and $4r^2$. Define
+\[
+ f_A(y)=2y\cdot A-|A|^2+w_A,\qquad
+ f(y)=\max_A f_A(y),\qquad q(y)=|y|^2-f(y).
+\]
+Thus $q(y)=\min_A(|y-A|^2-w_A)<0$. Indeed otherwise a small ball centered at $y$ would fit. Every maximizer of $f_A(y)$ is within $\sqrt2$ of $y$, so the maximum is locally over a finite list. Let $I(y)$ be its set of maximizing centers and $C(y)=\conv I(y)$.
+
+\subh{Why these cells tile space}
+For any $x$ minimize $f(y)-2y\cdot x$ over $y$. A minimum exists by continuity and $f(y)>|y|^2$. At a minimum $x\in C(y)$. Otherwise strict separation gives a direction $u$ with $u\cdot(A-x)<0$ for all active $A$, and a small step along $u$ decreases the objective. Thus the cells cover space.
+
+For $A\in I(y)$ we have $2(z-y)\cdot A\le f(z)-f(y)$ with equality exactly for $A\in I(z)$. The reverse inequality holds on $I(z)$. Hence two cells meet in the common face spanned by their shared active centers, or are disjoint. A compact set meets just finitely many distinct cells, since a cell lies within $\sqrt2$ of its defining point. The full-dimensional cells therefore suffice to cover space by closure.
+
+At $y=A$ the unique active center is $A$. Its own power is negative and every competitor has nonnegative power by separation. Consequently all centers are vertices and no active center is redundant.
+
+\subh{Handling ties}
+Use a single order on centers. Triangulate each cell by coning its first vertex over the recursively triangulated facets that omit it. By induction on face dimension, the construction restricts to the same triangulation of every shared face. It gives a locally finite face-to-face tetrahedral tiling $\T$ without adding vertices. Each tetrahedron has diameter at most $2\sqrt2$. At each edge the interior dihedral angles sum to $2\pi$, and at each vertex the solid angles sum to $4\pi$.
+
+\page{2\enspace What one tetrahedron can tell us}
+For a tetrahedron $T$ write $V$ for its volume, $\Omega_i$ for the solid angle at $A_i$, and $s_{ij}=|A_i-A_j|^2$. Put
+\[
+  Q(T)=\tfrac13\sum_i R_i^3\Omega_i,\qquad
+  \rho(T)=Q(T)/V,\qquad \bb=809/1000 .
+\]
+$Q$ allocates to $T$ a sector of each incident ball. Its essential property is that summing a ball's allocations over the star of its center recovers the whole ball volume. No assertion about how a ball intersects the opposite face is needed.
+\subh{A necessary matrix condition}
+Every $T$ inherits a point $y$ with all four centers active. Consequently
+\begin{align*}
+ (R_i+R_j)^2 &\le s_{ij}\le (R_i+R_j+2r)^2,\\
+ M_{ij}&=\tfrac12(w_i+w_j-s_{ij}),\qquad s_{ii}=0,\qquad M\succeq 0.
+\end{align*}
+Indeed $M$ is the Gram matrix of the vectors $A_i-y$ plus $(-q(y))\mathbf1\mathbf1^t$. The distance bounds follow from separation and $|A_i-y|^2=w_i+q(y)$. Both numerical verifiers work on this enlarged domain. We only need necessary constraints, since every feasible tetrahedron lies in the enlarged domain.
+
+\subh{Why an individual bound falls short}
+Write $L$ for a large and $S$ for a small center. The following rounded examples explain the two adjustments. A contact has length $R_i+R_j$. The numbers here are illustrative and play no role as hypotheses.
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Type & Edges away from contact & $\rho(T)$ & Relevant angle\\
+\midrule
+$LLLS$ & One $LL$ at $4\sqrt{2r/(1+2r)}$ & $0.812542$ & $72.97^\circ$ at that $LL$\\
+$LLSS$ & None & $0.810466$ & $95.38^\circ$ at $SS$\\
+$LSSS$ & None & $0.806503$ & $79.81^\circ$ at $SS$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first shape is the extremal example of [1], at the boundary of our domain. The second also exceeds $\bb$. Four copies of its short-edge angle already exceed one revolution. A quantitative proof must handle all perturbations, other types and nearly flat sectors.
+\call{We first transfer surplus around long $LL$ edges. We then divide what remains among short $SS$ edges and verify a finite list of angular inequalities.}
+
+\page{3\enspace One small neighbor can be exceptional}
+\airy
+Let $\Ledge$ consist of all $LL$ edges $AB$ with $\ell=|A-B|\in[2.68,2.705]$. Set the origin at the midpoint of $AB$, and put $h^2=2-\ell^2/4$. For another center $X$ define
+\[
+ m_X=\frac{|A-X|^2+|B-X|^2}{2}=|X|^2+\ell^2/4.
+\]
+\fact{Marking rule.} Mark a small center $X$ for this edge if
+\[
+ e_X=m_X-2 < 4r^2-2\sqrt3\,r h .
+ \tag{1}
+\]
+\fact{Lemma.} At most one small center in the whole packing is marked for a given $AB\in\Ledge$.
+
+\textit{Proof.} Take the power point $p$ of any incident tetrahedron. It lies in the perpendicular bisector plane and $|p|^2=h^2+q(p)\le h^2$. For any small center $X$, including one outside this tetrahedron, the power inequality at $p$ gives
+\[
+ 2p\cdot X\le |X|^2+h^2-4r^2=2h^2+e_X-4r^2 .
+ \tag{2}
+\]
+Suppose $X,Y$ are both marked and $e=\max(e_X,e_Y)$. Since $h<\sqrt3\,r$, the right side of (2) is strictly negative for both points. In particular $p\ne0$. With $Z=(X+Y)/2$, averaging (2) and using Cauchy--Schwarz yields
+\[
+ |Z|\ \ge\ \frac{4r^2-e-2h^2}{2h}.
+\]
+The parallelogram identity now gives
+\[
+ \frac{|X-Y|^2}{4}\le h^2+e-|Z|^2
+ \le 4r^2-\frac{(4r^2-e)^2}{4h^2}<r^2 ,
+\]
+contradicting separation. \hfill$\square$
+
+\subh{The consequence for tetrahedra}
+Call an incident tetrahedron marked at $AB$ if it contains a marked small center. If there is a marked neighbor $X$, all marked tetrahedra there must contain the same triangle $ABX$. Since such a face has two sides, at most two tetrahedra are marked. This is the only place we use emptiness of the power sphere against centers outside a single tetrahedron.
+
+\page{4\enspace Balancing the long edges}
+\airy
+Write $s=\ell^2$ and set
+\[
+ \lambda(s)=\frac{363}{100000}\min\left(1,\max\left(0,
+                 \frac{2500s-17956}{149}\right)\right)
+ \qquad (AB\in\Ledge).
+\]
+This coefficient rises from zero at $s=7.1824$ to its maximum at $s=7.242$. It is zero outside the stated length window. For each incident tetrahedron write $\alpha$ for its interior dihedral angle at $AB$. Define the signed term
+\[
+ c_{AB}(T)=\lambda(s)
+ \begin{cases}
+ -\sin\alpha\cos\alpha &\text{if marked at }AB,\\
+ \sin\alpha &\text{otherwise.}
+ \end{cases}                                                   \tag{3}
+\]
+\begin{center}
+\begin{tikzpicture}[scale=.91]
+\fill[ice] (0,0)--(-73:1.7) arc(-73:73:1.7)--cycle;
+\foreach \a in {-73,0,73,135,222}{\draw[ink,line width=.8pt] (0,0)--(\a:1.85);}
+\draw[teal,line width=1.2pt] (0,0)--(1.85,0);
+\draw[teal,line width=1pt] (-73:.72) arc(-73:73:.72);
+\node[teal] at (36:1.10) {$\alpha$};
+\node[teal] at (-36:1.10) {$\beta$};
+\fill[ink] (0,0) circle (.075);
+\node[anchor=east,ink,font=\small] at (-.39,0) {$AB$};
+\node[anchor=west,teal,font=\small] at (1.85,0) {$X$};
+\node[align=left,anchor=west,text width=8.6cm,font=\small\sffamily,ink] at (3.3,0) {Section normal to the long edge\\[5pt]
+The ray to $X$ belongs to two shaded sectors. The remaining sectors cover the complementary angle. Their sine contributions pay for any deficit in the shaded sectors.};
+\end{tikzpicture}
+\end{center}
+\fact{Lemma.} At any long edge, $\sum_{T\supset AB} c_{AB}(T)\ge0$.
+
+\textit{Proof.} Since $|\sin(u+v)|\le|\sin u|+|\sin v|$, the unmarked sines sum to at least the absolute sine of the total marked angle. This suffices for zero or one marked sector. For two marked sectors use
+\[
+ \sin\alpha\cos\alpha+\sin\beta\cos\beta
+  =\sin(\alpha+\beta)\cos(\alpha-\beta)
+  \le |\sin(\alpha+\beta)| .
+\]
+Multiplication by the common nonnegative coefficient proves the claim. \hfill$\square$
+
+Define the remaining surplus
+\[
+ F(T)=\bb V-Q(T)-\sum_{\substack{e\in\Ledge\\ e\subset T}}c_e(T).   \tag{4}
+\]
+It may be negative. We next show that the deficits in (4) can be covered around short edges.
+
+\page{5\enspace A rule for the short edges}
+\mathtext
+Let $\Sedge$ be the $SS$ edges of length at most $17/20$. Let $n(T)$ count such edges in $T$. For $n(T)>0$ allocate to each of them the same score
+\[
+                       g(T)=10^6 F(T)/n(T).
+\]
+Fix one such edge $AB$. In the circular order of the incident faces, label the ray to a third center $X$ by the following rule, using $m_X$ as on page 4.
+\[
+ j(X)=\begin{cases}
+  0&\text{large and }m_X\le2.13,\\
+  1&\text{small and }m_X\le0.84,\\
+  2&\text{otherwise.}
+ \end{cases}
+\]
+For a sector $T=ABXY$ let $ij$ be the sorted labels of $X,Y$ and let $a$ be the interior dihedral angle at $AB$, measured in degrees.
+
+\subh{Local inequalities verified by computation}
+If $n(T)=0$, then $F(T)\ge0$. Otherwise, for each short edge, at least one of the following holds.
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\topsep}{0pt}
+\item $g(T)\ge1125$.
+\item $ij=22$ and $g(T)\ge25a$.
+\item A row of the table has these labels, $a$ in its closed interval, and $g(T)$ at least its score. Where rows overlap it suffices to verify one.
+\end{enumerate}
+\begin{center}
+\setlength{\tabcolsep}{6.5pt}
+\begin{tabular}{@{}crr@{\hspace{24pt}}crr@{}}
+\toprule
+Pair & Degrees & Score & Pair & Degrees & Score\\
+\midrule
+00 & $[95,96]$ & $-375$ & 02 & $[139,163]$ & $160$ \\
+00 & $[150,163]$ & $0$ & 02 & $[40,170]$ & $750$ \\
+00 & $[90,101]$ & $620$ & 11 & $[58,152]$ & $210$ \\
+00 & $[83,163]$ & $750$ & 11 & $[32,145]$ & $510$ \\
+00 & $[94,98]$ & $285$ & 11 & $[0,180]$ & $750$ \\
+01 & $[79,81]$ & $100$ & 12 & $[34,106]$ & $175$ \\
+01 & $[75,85]$ & $450$ & 12 & $[29,154]$ & $510$ \\
+01 & $[40,180]$ & $750$ & 12 & $[0,180]$ & $750$ \\
+01 & $[78,83]$ & $310$ & 12 & $[33,145]$ & $325$ \\
+01 & $[130,159]$ & $225$ & 22 & $[16,135]$ & $445$ \\
+02 & $[59,62]$ & $155$ & 22 & $[29,160]$ & $445$ \\
+02 & $[72,75]$ & $170$ & 22 & $[0,180]$ & $750$ \\
+02 & $[54,78]$ & $485$ &  & &  \\
+\bottomrule
+\end{tabular}
+\end{center}
+\call{There is one negative row. Its angle exceeds $90^\circ$, so it occurs at most three times around the edge. All other rows have a nonnegative score.}
+
+\page{6\enspace Closing the circle}
+\airy
+\fact{Proposition.} Assuming the local inequalities on page 6, the sum of $g(T)$ at every short edge is nonnegative.
+
+\textit{Proof.} Select a valid option for each sector. If no sector uses the negative row, we are done. If any sector pays $1125$, it covers the three possible negative scores. Otherwise rotate the cycle to start with a negative row, traversed from label 0 to label 0.
+
+Delete all sectors assigned the continuous bound $25a$. These are loops at label 2. Let $l,h$ be the sums of the lower and upper angles of the retained rows, and $w$ their total score. Necessarily $l\le360$. If label 2 is never visited, we also require $h\ge360$. If it is visited, the deleted sectors must together pay at least $25\max(0,360-h)$. The finite check allows arbitrary such deletions whenever the label occurs.
+
+\subh{The full enumeration}
+Start at $(j,l,h,w,f)=(0,95,96,-375,\mathrm{false})$. Here $j$ is the last label and $f$ records a visit to label 2. Apply the following recursion, which is \code{cycles} in the main verifier.
+\begin{center}
+\begin{minipage}{.94\linewidth}
+\small\ttfamily
+\begin{tabbing}
+xx\=xx\=xx\=xx\=\kill
+If $l>360$ or $w\ge1125$, return.\\
+If $j=0$ and $w<0$ and ($f$ or $h\ge360$),\\
+\> require $w+25\max(0,360-h)\ge0$.\\
+For each row with labels $j,k$ in either order,\\
+\> interval $[a,b]$ and score $c$, recurse at\\
+\> $(k,l+a,h+b,w+c,f\ \mathrm{or}\ k=2)$.
+\end{tabbing}
+\end{minipage}
+\end{center}
+The cost cutoff is safe because the total possible debit is at most $1125$. Every positive lower angle increases the integer $l$. A zero lower angle adds $750$ to $w$, so the search terminates. Every possibly adverse closed list is checked, including lists that visit label 0 before their last sector.
+
+As an example, two $00$ sectors from $[95,96]$ and two $01$ sectors from $[79,81]$ can have a negative sum of tabulated scores. Together they cover at most $354^\circ$. With no visit to label 2 the uncovered angle rules out this list.
+
+The recursion makes $150{,}433$ calls with no failed requirement. A second implementation uses a set of reachable states, capping $h$ at 360. Both prove that every closing list has nonnegative total score. \hfill$\square$
+
+\page{7\enspace From the edge sums to density}
+\airy
+\fact{Putting the inequalities together.} For a tetrahedron $T$ with short edges, (4) reads
+\[
+  \bb V-Q(T)=\sum_{e\in\Ledge,\ e\subset T} c_e(T)
+       +10^{-6}\sum_{e\in\Sedge,\ e\subset T} g(T).
+\]
+For the other tetrahedra it holds with $\ge$ in place of equality by the local bound $F(T)\ge0$. Each contribution sums to a nonnegative number whenever we include a whole edge star.
+
+\subh{The boundary term}
+Take all tetrahedra with at least one vertex in the closed ball of radius $t+1$ around the origin. Call this finite collection $\T_t$ and put $D=2\sqrt2$. All these tetrahedra lie in the ball of radius $t+1+D$. Every ball meeting $B(0,t)$ has its center's entire star in $\T_t$. Consequently
+\[
+ \vol\bigl(U\cap B(0,t)\bigr)\le\sum_{T\in\T_t}Q(T).
+\]
+This remains true for the initial packing if we compute the right side in its saturated extension.
+
+A counted incidence at an edge with an incomplete star has both edge endpoints outside the closed ball of radius $t+1$. Those endpoints are within radius $t+1+D$. There are $O(t^2)$ such possible endpoints by $2r$-separation, comparing disjoint radius-$r$ balls with the enlarged annulus. Each center belongs to a uniformly bounded number of tetrahedra, since its neighbors are $2r$-separated in a ball of radius $D$.
+
+The terms $c_e(T)$ are uniformly bounded by (3). So are $Q$, $V$ and $10^{-6}g(T)$ by their definitions, even on nearly flat tetrahedra. Thus all incomplete stars together can cost at most $O(t^2)$. Summing gives
+\[
+ \vol\bigl(U\cap B(0,t)\bigr)
+ \ \le\ \bb\,\vol B(0,t+1+D)+O(t^2).
+\]
+Division by $\vol B(0,t)$ and passage to the upper limit prove the theorem, subject only to the finite local inequalities. \hfill$\square$
+
+\call{The argument uses local finiteness and the vanishing relative volume of a fixed-width boundary layer. It allows infinite nonperiodic mixtures, arbitrarily thin tetrahedra and ties in the power diagram.}
+
+\page{8\enspace Certifying the six-dimensional domain}
+\bodyfont
+The rest of the proof verifies the local inequalities on page 6. We search over closed boxes in the six squared edge lengths, initially using the bounds on page 3 with outward rounding. Vertices are indexed $0,1,2,3$ with all large ones first.
+
+\subh{Coverage}
+For each of the five types the first pass imposes $s_{ij}\ge(17/20)^2$ on every $SS$ edge and proves $F\ge0$. The three types with at least two small centers have a second pass. Choose any short edge, relabel it $23$, and impose only $s_{23}\le(17/20)^2$ beyond the initial bounds. The score of this distinguished edge is checked. Every short edge can be so chosen.
+
+The main implementation orders its six variables as $01,02,12,03,13,23$. It may sort the three edges among three equal vertices, or choose a longest cross edge as $02$ when there are two of each size. For four equal vertices in the first pass one can take $01$ longest and $02$ longest among the four edges adjacent to it, by swapping the endpoints of the two opposite edges. In the second pass both endpoint pairs can be swapped if they have matching radii, so the largest cross edge can be placed at $02$. With one large center only $2,3$ are swapped in this pass, to ensure $s_{12}\ge s_{13}$. The audit uses no ordering constraints.
+
+\subh{Separating impossible boxes}
+A suggested integer vector $v$ suffices to discard a box if the upper endpoint of
+\[
+ v^t M v=\left(\sum_i v_i\right)\left(\sum_i w_i v_i\right)
+                         -\sum_{i<j}s_{ij}v_i v_j
+\]
+is strictly negative. The upper endpoint uses the sign of each coefficient. Floating point can suggest a vector, but its success is checked with integers. An unsuccessful suggestion never removes a box.
+
+\subh{A lower bound for $U_T=6V$}
+At vertex $3$ form the $3$-by-$3$ edge Gram matrix $H_{ij}=(s_{i3}+s_{j3}-s_{ij})/2$ for $i,j<3$. Then $U_T^2=\det H$. As a function of any one squared length $s_{ij}$ this determinant is a quadratic with leading coefficient $-s_{kl}/4$, where $kl$ is the opposite edge. This follows by changing the base vertex, which preserves the determinant by an integral change of basis of determinant $\pm1$.
+
+By separate concavity the minimum on a box occurs at a corner. Evaluate the 64 corners, replacing any negative lower bound by zero, then take the downward square root. This step is valid even when corners fail the triangle inequalities.
+
+\page{9\enspace Solid angles without division by volume}
+\bodyfont
+At one vertex let $x,y,z$ denote the three incident lengths and $a,b,c$ the \emph{squared} lengths of the respectively opposite edges. Define
+\[
+ D=xyz+\tfrac12\bigl[x(y^2+z^2-a)+y(z^2+x^2-b)+z(x^2+y^2-c)\bigr].
+\]
+The solid angle formula of van Oosterom and Strackee [2] is $\Omega=2\ang(U_T,D)$, with the two-argument angle in $(0,\pi)$. In particular
+\[
+ \rho(T)=4\sum_i R_i^3 f(U_T,D_i),\qquad
+ f(u,d)=\frac{\ang(u,d)}{u}=\int_d^\infty\frac{dt}{u^2+t^2}.
+\]
+The last equality for $u>0$ proves monotonicity in both arguments, including negative $d$. At $u=0,d>0$ the limiting upper bound is $1/d$. At $u=0,d\le0$ subdivide.
+
+\subh{A sharp lower bound for each denominator}
+$D$ decreases in each opposite squared length and increases in every incident length throughout the physical edge ranges. For example
+\[
+ \frac{\partial D}{\partial x}
+       =\tfrac12\bigl((y+z)^2-a\bigr)+x(y+z)>0.
+\]
+Indeed $y+z$ is at least the sum of the two opposite radii plus twice the current radius, and $\sqrt a$ is at most the sum of those radii plus $2r$. Evaluate at the three lower incident and three upper opposite limits. Even if outward rounding extends a limit slightly, the derivative stays positive there, since the last summand is at least $8r^2$ on the exact ranges and each squared endpoint is extended by less than $10^{-7}$.
+
+\subh{The angle calculation in the main verifier}
+Start with the lower endpoints $u,d$. For $u>0$, replacing $d$ by $d+\sqrt{d^2+u^2}$ halves the angle. Round down at each of four replacements. Each lower endpoint yields an upper bound by monotonicity. If a safe positive denominator is unavailable, subdivide. With $x=u/d$ after these steps, the bound used for $f$ is
+\[
+  \frac{16}{d}\sum_{j=0}^{6}\frac{(-x^2)^j}{2j+1},\qquad 0\le x\le\tfrac13 .
+\]
+This is the alternating upper Taylor polynomial for $\arctan(x)/x$ with its prefactor. Horner evaluation alternates upper and lower rounding. The audit instead factors the denominator polynomial as $2D=(x+y)(y+z)(z+x)-ax-by-cz$ and upward-rounded MPFR \code{atan2}.
+
+\page{10\enspace Computing the edge terms}
+\bodyfont
+For any distinguished edge $AB$ with squared length $s=\ell^2$, let the other vertices be $X,Y$. In coordinates along the edge, measured from its midpoint, write
+\[
+ u_X=\frac{s_{AX}-s_{BX}}{2\ell},\quad
+ H_X=m_X-s/4-u_X^2, 
+\]
+\[
+ N=H_X+H_Y+(u_X-u_Y)^2-s_{XY},\quad P=\sqrt{H_XH_Y}.
+\]
+Here $H_X$ is the squared distance to the line. In a nondegenerate tetrahedron $P>0$ and
+\[
+                  \cos\alpha=\frac{N}{2P},\qquad U_T=\ell P\sin\alpha .
+\]
+Use outward arithmetic in these formulas. Subdivide when positive lower bounds needed for a division are missing.
+
+\subh{Long edges}
+For an ordinary incidence $c/V=6\lambda/(\ell P)$. For a marked incidence it is $-3\lambda N/(\ell H_X H_Y)$. The former always bounds the latter from above since $-\cos\alpha\le1$. Thus use the ordinary upper bound unless (1) is certified for a small endpoint opposite the edge. Restrict $s$ to the window when computing its contribution and include zero whenever absence is possible. The increasing ramp needs only endpoint evaluation. This gives a lower bound on
+\[
+                 \delta=\bb-\rho(T)-\sum_{e\in\Ledge,\ e\subset T}c_e(T)/V .
+\]
+\subh{Short edges}
+For $\delta$ bounded below by $\delta_0\ge0$ use $g\ge10^6\delta_0\,\underline U_T/(6n_{\max})$, with $n_{\max}$ counting all possibly short edges. When $\delta_0<0$, the code requires type $LLSS$ in this pass, so $n=1$. Use $g\ge10^6\delta_0\,\overline{\ell P}/6$. Check every possible label pair against a row enclosing the entire angular interval, comparing cosines on $[0,\pi]$.
+
+For the continuous rule on pair $22$, concavity of sine gives $\sin\alpha\ge a/90$ for $a\le90$ and $\sin\alpha\ge a/140$ for $a\le120$, where $a$ is the angle in degrees. In the second case $\sin(120^\circ)=\sqrt3/2>120/140$. Thus it suffices to certify
+\[
+ 10^6\delta_0\,\underline{\ell P}\ \ge\ 6n_{\max}\cdot25\cdot d,
+ \qquad d=90\ \text{or}\ 140,
+\]
+in the corresponding range. This covers arbitrarily small angles without needing a bound on how many sectors there are.
+
+\page{11\enspace Reproducing the computation}
+\bodyfont
+\subh{Main verifier}
+Use a C++17 compiler with signed 128-bit integers and run with overflow checks enabled. The companion README gives the exact commands. Fixed-point numbers are integers in units of $2^{-36}$. Products and quotients use directed integer division. Square-root guesses are corrected and checked by exact squaring. The determinant uses a common cubic scale and an extra factor of four. No trigonometric library routine certifies a bound in this implementation.
+
+For angles at integer degrees enclose $\pi$ between $3.14159265358$ and $3.14159265359$, reflect into the first quadrant and enclose cosine between the Taylor polynomials of degrees 18 and 16. Every undecided box splits at an interior midpoint of a coordinate with large relative width. Both closed children must pass. Exhausting a depth or precision limit fails the verification.
+\begin{center}
+\small
+\begin{tabular}{@{}ccrrrr@{}}
+\toprule
+Small & Pass & All boxes & Matrix cuts & Local bounds & Depth\\
+\midrule
+0 & First & 137 & 3 & 66 & 10\\
+1 & First & 85,623 & 13,705 & 29,107 & 71\\
+2 & First & 157,269 & 28,127 & 50,508 & 43\\
+2 & Short & 564,075 & 69,256 & 212,782 & 81\\
+3 & First & 76,925 & 15,056 & 23,407 & 31\\
+3 & Short & 1,479,343 & 197,773 & 541,899 & 61\\
+4 & First & 11,375 & 2,028 & 3,660 & 33\\
+4 & Short & 3,163,737 & 382,084 & 1,199,785 & 72\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are counts from one replay, including internal boxes. A different floating-point suggestion can change the tree. Every leaf must still have a verified matrix cut or a certified local inequality.
+
+\subh{Second implementation}
+The MPFR audit uses $2^{-33}$ edge units, another edge order and splitting rule, plane rotations to suggest separating vectors, and directed 64-bit-precision arithmetic for angles and scores. It makes no symmetry cuts. The two programs share the mathematics and table. Agreement checks implementation errors but cannot exclude an error in the common argument.
+
+\subh{References}
+{\small
+[1] T.\ Fernique and D.\ Pchelina, \emph{On dense tetrahedra in binary sphere packings}, Mathematics of Computation, \href{https://doi.org/10.1090/mcom/4265}{doi 10.1090/mcom/4265}, \href{https://arxiv.org/abs/2505.14110}{arXiv 2505.14110}, Theorem 1 and Corollary 1. The numerical conclusion of [1] is used only for comparison.\par
+[2] A.\ van Oosterom and J.\ Strackee, \emph{The solid angle of a plane triangle}, IEEE Transactions on Biomedical Engineering 30 (1983), 125--126, \href{https://doi.org/10.1109/TBME.1983.325207}{doi 10.1109/TBME.1983.325207}.\par}
+\end{document}
