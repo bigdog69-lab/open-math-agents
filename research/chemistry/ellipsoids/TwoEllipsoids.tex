@@ -1,0 +1,627 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,mathtools,microtype,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\usepackage[hmargin=.94in,top=.93in,bottom=.93in,headheight=16pt]{geometry}
+\definecolor{ink}{HTML}{132E43}
+\definecolor{blue}{HTML}{145880}
+\definecolor{teal}{HTML}{037B75}
+\definecolor{ocean}{HTML}{73BBC4}
+\definecolor{ice}{HTML}{E8F4F5}
+\definecolor{sand}{HTML}{FBF1DF}
+\definecolor{ochre}{HTML}{AB5409}
+\definecolor{wire}{HTML}{67818F}
+\definecolor{link}{HTML}{0A5489}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={The densest periodic packing with two equal-volume ellipsoids per cell},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{blue}Discrete geometry \enspace / \enspace Ellipsoid packings}
+\rhead{\small\sffamily\color{teal}Two particles per cell}
+\lfoot{\small\sffamily\color{ink}Research note for review \enspace \textbar\enspace 1 January 2027}
+\rfoot{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\newcommand{\bodyfont}{\fontsize{12.45pt}{16pt}\selectfont\setlength{\parskip}{6.5pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\dense}{\fontsize{11.98pt}{15.3pt}\selectfont\setlength{\parskip}{5.5pt}\setlength{\abovedisplayskip}{5.5pt}\setlength{\belowdisplayskip}{5.5pt}}
+\newcommand{\airy}{\fontsize{12.92pt}{16.9pt}\selectfont\setlength{\parskip}{6.5pt}\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}}
+\newcommand{\page}[1]{\clearpage\bodyfont{\LARGE\sffamily\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\subh}[1]{\par\smallskip{\large\sffamily\bfseries\color{blue}#1}\par\nopagebreak}
+\newcommand{\call}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\figcap}[1]{\par{\small\color{ink}#1\par}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\projurl}{https://lefttosolve.com/chemistry/p/ellipsoids-denser-than-0-77074}
+\newcommand{\HH}{H}
+\newcommand{\kap}{\kappa}
+\begin{document}
+\color{ink}
+
+\thispagestyle{first}\airy
+{\large\sffamily\bfseries\color{teal}DISCRETE GEOMETRY \quad / \quad PERIODIC PACKINGS\par}
+\vspace{6pt}
+{\fontsize{24.3pt}{28.1pt}\selectfont\sffamily\bfseries
+The densest periodic packing with two\\
+equal-volume ellipsoids per cell\par}
+\vspace{3pt}
+{\sffamily @bigdog69-lab with OpenAI Codex (GPT-6) \hfill 1 January 2027\par}
+\smallskip
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i in {0,...,4}{
+ \foreach \j in {0,...,1}{
+   \pgfmathsetmacro{\ax}{1.42*\i}
+   \pgfmathsetmacro{\ay}{1.42*\j}
+   \begin{scope}[shift={(\ax,\ay)},rotate=-45]
+   \draw[fill=ice,draw=teal,line width=.8pt] (0,0) ellipse (1.0041 and .5797);
+   \fill[teal] (0,0) circle (1.5pt);
+   \end{scope}
+ }}
+\foreach \i in {0,...,3}{
+ \begin{scope}[shift={({.71+1.42*\i},.71)},rotate=45]
+ \draw[fill=ochre,fill opacity=.13,draw=ochre,line width=.85pt] (0,0) ellipse (1.0041 and .5797);
+ \fill[ochre] (0,0) circle (1.5pt);
+ \end{scope}
+}
+\draw[blue,dashed,thick] (1.42,0) rectangle (2.84,1.42);
+\begin{scope}[shift={(7.28,0)}]
+\node[anchor=west,font=\small\sffamily\bfseries,text=blue] at (0,1.85) {View along the layer normal};
+\foreach \y/\col/\lab in {1.24/teal/lower layer,.64/ochre/upper layer}{
+ \fill[\col] (.15,\y) circle (2.4pt);
+ \node[anchor=west,text=\col,font=\small\sffamily] at (.38,\y) {\lab};
+}
+\draw[blue,dashed,thick] (0,.04) -- (.33,.04);
+\node[anchor=west,font=\small\sffamily] at (.38,.04) {one planar cell};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\figcap{The two layers of the attaining packing have the same planar period. Their projected ellipses overlap. At the actual separation, each ellipsoid touches six neighbours in its own layer and four in each adjacent layer.}
+
+\subh{Proposed theorem}
+Suppose a packing in $\RR^3$ consists of all lattice translates of two ellipsoids of equal volume. The centres may have any offset and the ellipsoids may differ in shape or orientation. Its density is at most
+\[
+ \boxed{\displaystyle \frac{\pi}{6H}=0.770731577660887016\ldots}
+\]
+The bound is attained by congruent ellipsoids. Here $H$ is the exact constant on page 2.
+
+The construction is due to Donev, Stillinger, Chaikin and Torquato [1]. Our contribution is the proposed upper bound. We find a common direction for slicing both ellipsoids, then use the possible displacement of their planar sections to control tilt. The proof includes a finite calculation with rational arithmetic.
+
+\call{\textbf{Scope.} Any example exceeding $0.77074$ in the \href{\projurl}{Left to Solve question} must use at least three particles per cell. A one-particle packing has a two-particle description by doubling one period. The unrestricted problem, including general cells with three or more particles, remains open here. This argument awaits independent review and has not been formalized in Lean.}
+
+\page{1 \enspace The contact equation}
+Put $\kap(t)=\sqrt{1-4t^2/3}$ on $|t|\le\sqrt3/2$. Let $\xi$ be the root between $0.29$ and $0.30$ of
+\[
+  1-2\xi-2\xi^2-12\xi^3+6\xi^4=0.
+\]
+The polynomial changes sign and is strictly decreasing there. Define $H,\delta$ by
+\[
+ H+\delta=\frac{\sqrt3}{2}\sqrt{1-3\xi^2},
+ \qquad H-\delta=\frac{\sqrt3}{2}\sqrt{2\xi-\xi^2}.
+\]
+In particular, $.67935<H<.67936$ and $.06925<\delta<.06926$. Write
+\[
+ P(r)=\frac{1}{\sqrt3}\kap(H+r)+\kap(H-r).
+\]
+This strictly concave function has maximum $1$ at $r=\delta$. Indeed its two summands there are $\xi,1-\xi$, and the equation for the root gives
+$(H+\delta)(1-\xi)=3\xi(H-\delta)$, precisely $P'(\delta)=0$.
+
+\subh{The crystal in a convenient affine frame}
+Use horizontal periods $(1,0),(0,1)$ and vertical period $2H$. Place the two centres at $(0,0,0)$ and $(1/2,1/2,H)$. Each particle is half its \emph{diameter ellipsoid}. The two diameter ellipsoids are the unit balls of
+\[
+ x^2+y^2\pm xy+\tfrac43 z^2.
+\]
+Both forms have determinant one and are interchanged by a quarter-turn. Each particle has volume $\pi/6$. The two families separately pack because a nonzero horizontal period has squared length at least one in each form, and $2H>\sqrt3/2$.
+
+For unlike particles, only consecutive layers can meet. In horizontal coordinates $X=x+y$, $Y=x-y$ their centre differences are the integer pairs of odd coordinate sum. At a common height, the two sections in their own centred coordinates have equations
+\[
+ 3X^2+Y^2\le \kap(H+r)^2,\qquad X^2+3Y^2\le \kap(H-r)^2.
+\]
+Here $H+r$ and $H-r$ are twice the respective vertical distances from the two centres, taken towards each other. Their sum set has coordinate extents $P(r)$ and $P(-r)$. Neither exceeds one, so its interior contains no odd-sum pair. This proves packing. For example, at $r=\delta$ the rightmost points on the $X$-axis add to $(1,0)$, which is attained only on the boundary. The four signed unit vectors along the axes give tangencies. The density is $\pi/(6H)$.
+
+\page{2 \enspace An ellipsoid inside a sum}
+A positive definite matrix $C$ describes the body
+\[
+ E(C)=\{x:x^\top C^{-1}x\le1\}.
+\]
+Its support in direction $w$ is the maximum of $w^\top x$ over this set, namely $h_C(w)=\sqrt{C[w]}$, with $C[w]=w^\top Cw$. For
+\[
+ K=\tfrac12\big(E(C_1)+E(C_2)\big)
+\]
+the support $h_K$ is the average of the two supports. This is the set of relative centre positions for which the particles $E(C_i)/2$ meet. Relative positions in its interior give an overlap of interiors, by convexity and positive rescaling.
+
+\subh{A common quadratic approximation}
+Make an invertible linear change of variables carrying $C_1,C_2$, by congruence, to $I$ and $\diag(\sigma_i^2)$, respectively, with $\sigma_i>0$. Whitening the first ellipsoid and rotating gives such coordinates. In this frame set
+\[
+ G=\diag\big((1+\sigma_i)^2/4\big).
+\]
+In the original frame use the inverse change on $G$. The triangle inequality for $w$ and $v=(\sigma_i w_i)_i$ in the diagonal frame gives
+\[
+ h_G(w)=\tfrac12\|w+v\|\ \le\ \tfrac12(\|w\|+\|v\|)=h_K(w).
+\]
+Thus $E(G)\subseteq K$, by separation. The support comparison is invariant under the change of frame, with the dual change on $w$.
+
+\subh{Control of the loss for equal volumes}
+Suppose $\prod_i\sigma_i=1$. Set
+\[
+ T=\sqrt{\det G/\det C_1}
+   =\prod_i\frac{1+\sigma_i}{2}
+   =\prod_i\cosh\big(\tfrac12\log\sigma_i\big)\ \ge1.
+\]
+For $l=\min_i\sigma_i$, $u=\max_i\sigma_i$, the inequality
+$(\sigma_i-l)(u-\sigma_i)\ge0$ gives
+$(l+u)\langle w,v\rangle\ge\|v\|^2+lu\|w\|^2$. The cosine between the two nonzero vectors is at least
+\[
+ \frac{2\sqrt{lu}}{l+u}=\frac{1}{\cosh(\tfrac12\log(u/l))}
+ \ \ge\ \frac1{2T-1}.
+\]
+For the last inequality use $2\cosh a\cosh b=\cosh(a-b)+\cosh(a+b)$ on the extreme factors. Therefore, using $2\|w\|\|v\|\le\|w\|^2+\|v\|^2$,
+\[
+ \boxed{\quad h_K(w)^2\ \le\ (2-1/T)\,G[w].\quad} \tag{1}
+\]
+
+\page{3 \enspace Two planar covering bounds}
+For a lattice $\Lambda$, its covering radius is the supremum of the distance of a point to $\Lambda$. Its dual consists of the vectors with integral inner product against every lattice vector. We will use two estimates for the covering radius $\rho$ of the \emph{dual} of a planar lattice of area $g$ and squared minimum $s$.
+
+Take a shortest vector, necessarily primitive, and extend to a basis. Subtraction of a multiple of the first vector and a reflection put the two basis vectors in the form $\sqrt{s}(1,0)$ and $\sqrt{s}(f,\sqrt{u})$, where
+\[
+ 0\le f\le\tfrac12,\qquad u=(g/s)^2,\qquad f^2+u\ge1.
+\]
+In particular $u\ge3/4$. Rounding first to the nearest row of the dual and then to the nearest point on that row gives
+\[
+ \rho^2\le\frac{1}{4s}+\frac{s}{4g^2}.
+ \tag{2}
+\]
+Indeed the dual basis consists of $(1,-f/\sqrt{u})/\sqrt s$ and $(0,1/\sqrt u)/\sqrt s$. The row spacing is $1/\sqrt{s}$ and the spacing along a row is $1/\sqrt{su}$.
+
+\subh{The reduced angle}
+Triangulate a dual parallelogram using the sum of its basis vectors as diagonal. Either triangle is covered by equal balls about its vertices with radius its circumradius. To see this, use the barycentric average of the squared distances from a point of the triangle to the vertices. This equals the squared circumradius less the squared distance to the circumcentre. The side lengths and area give
+\[
+ \rho^2\le\frac{(u+f^2)(u+(1-f)^2)}{4su^2}
+       \le \frac{1}{2s}. \tag{3}
+\]
+For the second inequality the expression decreases in $u$. At $u=1-f^2$ it is $1/[2s(1-f)(1+f)^2]$, and $(1-f)(1+f)^2\ge1$.
+
+If $s>g$, the first expression in (3) is largest at $f=k=\sqrt{1-(g/s)^2}$. Indeed the numerator is $u^2+u-2u f(1-f)+f^2(1-f)^2$, decreasing with $f$ on the allowed interval. Thus
+\[
+ \rho^2\le \frac1{2s(1-k)(1+k)^2},\qquad 0<k\le\tfrac12.
+ \tag{4}
+\]
+These estimates use only shortest-vector reduction in the plane.
+
+\page{4 \enspace A short common direction}
+Send the period lattice to $\ZZ^3$ by a linear map. Density and equal volume are preserved. Write the particles as translates of $E(C_i)/2$ and put $F_i=C_i^{-1}$. Thus
+\[
+ \det F_i=D^2,\qquad F_i[v]\ge1\quad(0\ne v\in\ZZ^3).
+\]
+The second condition follows from nonoverlap with translates of the same particle. The density is $\pi/(3D)$. Suppose, towards a contradiction, that $D<2H<1.359$.
+
+The offset of the two families is outside $\operatorname{int}(K)+\ZZ^3$. In particular the ellipsoid $E(G)\subseteq K$ from Section 2 does not cover by lattice translates of its interior. The lattice $G^{-1/2}\ZZ^3$ therefore has covering radius $\mu\ge1$. Its dual $\Lambda=G^{1/2}\ZZ^3$ has determinant $\Delta=T/D$.
+
+\subh{Claim}
+If $\lambda$ is the length of a shortest nonzero vector of $\Lambda$, then
+\[
+ \lambda^2<\frac{T}{2T-1}. \tag{5}
+\]
+By (1), a primitive $z\in\ZZ^3$ attaining $G[z]=\lambda^2$ then satisfies
+$h_K(z)<1$. That is the common direction we need.
+
+\subh{Projection and rounding}
+Project $\Lambda$ orthogonally off a shortest vector. This gives a planar lattice since the shortest vector extends to a basis. Take a shortest projected vector of length $p$, and let $q$ be the perpendicular spacing in that plane. Lifting the second vector with first component of magnitude at most $\lambda/2$ and reducing the planar basis gives
+\[
+ p\ge\tfrac{\sqrt3}{2}\lambda,\qquad q\ge\tfrac{\sqrt3}{2}p,\qquad
+ \Delta=\lambda p q .
+\]
+The first vector and that lift generate the lattice in their span and have squared minimum $s=\lambda^2$ and area $\lambda p$. Projecting $\Lambda^*$ onto that span gives exactly the planar dual. Each corresponding lift in $\Lambda^*$ can then be adjusted in the perpendicular direction by all multiples of $1/q$. Both assertions follow by taking the basis dual to the three successive vectors.
+
+By (2) and (3),
+\[
+ 1\le\mu^2\le \min\left\{\frac1{2s},\frac1{4s}+\frac1{4p^2}\right\}
+             +\frac1{4q^2}. \tag{6}
+\]
+In particular, $q\ge3\lambda/4$ implies $s\le17/18$.
+
+\page{5 \enspace From a direction to layers}
+Assume $T/(2T-1)\le s\le17/18$. If $p\le\lambda$, the right side of (6) is at most
+\[
+ f(s)=\frac1{2s}+\frac{s^2}{4\Delta^2}.
+\]
+This convex function is less than one at both endpoints. At the lower one its value is
+\[
+ 1-\frac1{2T}+\frac{D^2}{4(2T-1)^2}<1
+\]
+since $T\ge1$ and $D^2<2$. At $17/18$ use $\Delta>1/1.359$.
+
+If $p\ge\lambda$, use the upper bound
+\[
+ \frac1{4s}+\frac1{4p^2}+\frac{s p^2}{4\Delta^2},
+ \qquad s\le p^2\le\frac{2\Delta}{\sqrt3\lambda}.
+\]
+This is convex in $p^2$. The lower endpoint gives $f(s)$ again. At the upper endpoint it equals
+\[
+ \frac1{4s}+\frac{7\lambda}{8\sqrt3\Delta}
+ <\frac12-\frac1{4T}+\frac{.687}{T}<1.
+\]
+Both cases contradict (6), proving (5).
+
+\subh{Normalize the horizontal period}
+Choose unimodular coordinates with third covector $z$ as above. Multiply the third coordinate by $D$, so the lattice now has planar period $\ZZ^2$ and vertical period $D$. The determinant of each new quadratic form is one. Let $A,B$ be the horizontal restrictions of the new forms, and put $a=\sqrt{\det A}$ and $b=\sqrt{\det B}$, interchanging the ellipsoids to have $a\le b$.
+
+The $33$ entry of an inverse form is its corresponding principal cofactor. Consequently the two vertical support heights of the diameter ellipsoids are $a,b$, and in the earlier notation these equal $D\sqrt{C_i[z]}$. In particular,
+\[
+ a+b=2D h_K(z)<2D<2.718.
+\]
+Both horizontal forms have minimum at least one on $\ZZ^2$, so $a,b\ge\sqrt3/2$ by planar reduction. Select a layer of the first family and a nearest layer of the other family. Their vertical gap $h$ is at most $D/2<H$. The rest of the proof excludes this gap.
+
+\page{6 \enspace The section lemma}
+\call{\textbf{Layer obstruction.} Let two planar arrays of ellipsoids have common horizontal period $\ZZ^2$, with one centre per array per horizontal cell. Suppose their diameter forms have determinant one, horizontal restrictions $A,B$ of lattice minimum at least one, and $a+b\le 2.718$. If the vertical gap satisfies $0\le h<H$, two ellipsoids from different arrays overlap in their interiors.}
+\subh{Tilts give affine motion}
+Completing the square, the first diameter form has the expression
+\[
+ A[X-zg]+\frac{z^2}{a^2},\qquad X\in\RR^2,\quad z\in\RR .
+\]
+Here $g\in\RR^2$ is arbitrary. The coefficient of $z^2$ after completion is fixed by the determinant. There is a corresponding expression with $B,b$ and a possibly different tilt vector.
+
+Choose a reference gap $H_0\ge H$ and two positive heights $t$ and $2H_0-t$, smaller than $a$ and $b$ respectively. In the actual arrays use a common horizontal plane at distance $ht/(2H_0)$ from the first layer towards the second. The distance from the second is $h(2H_0-t)/(2H_0)$. After centring, the actual sections strictly contain the ellipses
+\[
+ \tfrac{k_1}{2}E(A^{-1}),\quad \tfrac{k_2}{2}E(B^{-1}),\qquad
+ k_1=\sqrt{1-t^2/a^2},\quad k_2=\sqrt{1-(2H_0-t)^2/b^2}.
+\]
+Indeed the actual heights in diameter units have an additional factor $h/H_0<1$. This also covers coincident layers.
+
+The relative horizontal centre is an affine function $s(t)$ by the completed squares. Write $K_t$ for the sum of the two displayed ellipses. It suffices to prove, for each such affine function, that
+\[
+ s(t)\in K_t+\ZZ^2\qquad\text{for at least one admissible }t. \tag{7}
+\]
+The strict enlargement then gives a common interior point of the actual ellipsoids.
+
+
+\begingroup\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\begin{scope}[xslant=.52]
+ \draw[draw=teal,fill=ice,thick] (0,0) ellipse (1.22 and 1.13);
+ \draw[teal,dashed] (0,-1.13)--(0,1.13);
+ \fill[teal] (0,0) circle (1.9pt);
+ \draw[teal,very thick] (-1.016,.625)--(1.016,.625);
+ \fill[blue] (0,.625) circle (2.2pt);
+\end{scope}
+\begin{scope}[shift={(4.24,1.32)},xslant=-.4]
+ \draw[draw=ochre,fill=sand,thick] (0,0) ellipse (1.34 and 1.09);
+ \draw[ochre,dashed] (0,-1.09)--(0,1.09);
+ \fill[ochre] (0,0) circle (1.9pt);
+ \draw[ochre,very thick] (-1.032,-.695)--(1.032,-.695);
+ \fill[blue] (0,-.695) circle (2.2pt);
+\end{scope}
+\draw[blue,thin,densely dashed] (-1.78,.625)--(6.08,.625);
+\draw[blue,<->] (.325,.69) -- (4.518,.69) node[midway,above,font=\small] {$s(t)$};
+\draw[wire,thin] (0,0)--(-1.9,0);
+\draw[wire,thin] (4.24,1.32)--(-1.9,1.32);
+\draw[wire,<->] (-1.75,0)--(-1.75,1.32) node[midway,left,fill=white,inner sep=1pt] {$h$};
+\node[align=left,anchor=west,text width=6cm,font=\small\sffamily] at (6.48,.64) {In a vertical view, the section centres move on straight lines. The horizontal offset is affine in the slicing height.};
+\end{tikzpicture}\par\endgroup
+\subh{Two ways to force an intersection}
+In Sections 7--9 we set $H_0=.67936$ and find individual sections that cover the whole plane by lattice translates. A small region of parameters remains. There we use $H_0=H$ and the affine dependence on $t$ to establish (7), even when no individual section is known to cover.
+
+\page{7 \enspace A three-parameter covering test}
+Rotate $K_t$ by $90^\circ$ in the plane. This preserves the integer lattice and replaces $A^{-1}$ by $A/a^2$, and likewise for $B$. Thus the rotated body is the half-sum of two ellipses with matrices $c^2 A,d^2 B$, where $c=k_1/a$, $d=k_2/b$. Set
+\[
+ L^2=\tr((\adj A)B)+2ab,\qquad L\ge2\sqrt{ab}.
+\]
+The inequality follows by applying arithmetic-geometric mean to the two eigenvalues of $A^{-1}B$.
+
+\subh{An inscribed ellipse}
+Section 2, now without the equal-volume estimate, supplies an ellipse $E(M)$ in the rotated body. It has
+\[
+ \begin{split}
+ M&=uA+vB,\qquad u=\tfrac14(c^2+2cdb/L),\quad
+ v=\tfrac14(d^2+2cda/L),\\
+ g&=\sqrt{\det M}=\tfrac14(ac^2+bd^2+cdL).
+ \end{split}\tag{8}
+\]
+For verification, carry $A,B$ by congruence to $I,\diag(r_1^2,r_2^2)$ with $r_i>0$. Then $r_1r_2=b/a$, $r_1+r_2=L/a$. The new matrix is diagonal with entries $(c+dr_i)^2/4$, proving both formulas after transforming back.
+
+Let $s$ be the minimum of $M$ on nonzero lattice vectors. Since $s\ge u+v$, take any positive lower bound $m\le u+v$. The covering radius of the transformed period lattice $M^{-1/2}\ZZ^2$ satisfies the bounds in Section 3, with dual area $g$ and squared minimum $s$. A radius at most one proves (7).
+
+\subh{Two sufficient tests}
+\textbf{Rounding.} It suffices that $2m>1$ or $4m>1+(m/g)^2$. The former follows from (3). In the latter case, if $m\le1/2$ then $g>1/2$. For $m\le s\le g$, (2) decreases with $s$. For $s\ge g$ use (3).
+
+\textbf{Angle.} Suppose $g\le G<m$. Take $0\le k_0\le\sqrt{1-(G/m)^2}$. If $k_0>1/2$ the parameters are impossible. Otherwise (4) proves covering when
+\[
+ 2m\min\{(1-k_0)(1+k_0)^2,9/8\}>1 .
+\]
+The polynomial in braces, as a function of $k_0$, has its interior maximum at $1/3$, so the endpoints bound it below over $[k_0,1/2]$.
+
+\page{8 \enspace A test along one lattice row}
+Large $L$ can mean that the two ellipses lean in very different directions. To use the entire sum, take a shortest vector for $M$ as first covector and extend it to unimodular coordinates. The two matrices $A,B$ in (8), carried by this dual coordinate change, have forms
+\[
+ \begin{pmatrix}x^2 &px^2\\ px^2&p^2x^2+a^2/x^2\end{pmatrix},
+ \qquad
+ \begin{pmatrix}y^2 &qy^2\\ qy^2&q^2y^2+b^2/y^2\end{pmatrix},
+ \qquad x,y\ge1.
+\]
+Then
+\[
+ s=u x^2+v y^2,\qquad L^2=(ay/x+bx/y)^2+x^2y^2(p-q)^2.
+\]
+If $\underline g>1/2$ is a lower bound for $g$, failure of covering requires
+\[
+ s\le s_*=\frac{\underline g}{2\underline g+\sqrt{4\underline g^2-1}} .
+\]
+Indeed, for $s>s_*$ apply the rounding test with the lower bound $s$ itself on the squared minimum. This is the smaller root of $4s=1+(s/\underline g)^2$.
+
+\subh{The width on a line}
+On the line of first coordinate $j$ the full ellipse $E(c^2 A)$ has section centre $pj$ in the second coordinate and half-length
+\[
+ F(a,c,x,j)=\frac{a}{x^2}\sqrt{c^2x^2-j^2}.
+\]
+Choose $\epsilon>0$ with $\min(c,d)>1/2+\epsilon$. For $|j|\le1/2$ use the two allocations $(j+\epsilon,j-\epsilon)$ and $(j-\epsilon,j+\epsilon)$ to the two full ellipses. In their half-sum the two interval centres are separated by $|p-q|\epsilon$. Convexity gives a section of length at least
+\[
+ |p-q|\epsilon+\frac12\sum_{\sigma=\pm1}
+ \big[F(a,c,x,\tfrac12+\sigma\epsilon)+F(b,d,y,\tfrac12+\sigma\epsilon)\big].\tag{9}
+\]
+For each ellipse the paired lengths are even and concave as a function of $j$, so the minimum occurs at an endpoint. An expression above one ensures a full cover. Any first coordinate can be brought into $[-1/2,1/2]$ by an integer shift, and every second coordinate is hit modulo one.
+
+\begingroup\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\draw[wire,dashed,line width=.55pt] (-.6,0)--(8.7,0);
+\draw[teal,line width=2.6pt] (0,.50)--(4.66,.50);
+\draw[ochre,line width=2.6pt] (3.12,-.50)--(8.10,-.50);
+\foreach \x/\y/\col in {2.33/.5/teal,5.61/-.50/ochre}{
+  \draw[\col] (\x,0)--(\x,\y);
+  \fill[\col] (\x,\y) circle (2pt);
+}
+\draw[blue,<->] (2.33,0)--(5.61,0) node[midway,fill=white,font=\small,inner sep=2.5pt] {$|p-q|\epsilon$};
+\draw[wire,thin] (0,.42)--(0,-.99) (8.1,-.58)--(8.1,-.99);
+\draw[ink,|<->|] (0,-.90)--(8.1,-.90) node[midway,fill=white,inner sep=2.4pt,font=\small\sffamily] {Guaranteed length on the row};
+\node[anchor=west,text width=6.2cm,font=\small\sffamily] at (8.96,-.15) {The two allocations give intervals on the same line, drawn apart for clarity. Convexity fills any gap.};
+\end{tikzpicture}\par\endgroup
+
+\page{9 \enspace Verification of the parameter boxes}
+The program \texttt{sections.py} proves that a section covers unless
+\[
+ \boxed{\quad b\le .911,\qquad 1.96\le L\le2.24.\quad} \tag{10}
+\]
+Here are the details of the finite part. The variables are $a,b,z=1/L$. The initial box uses $.86602\le a\le1.359$, $.86602\le b\le2.718-.86602$, $0\le z\le .578$. It contains every case because $a\ge\sqrt3/2$, $a\le b$, $a+b\le2.718$ and $4abz^2\le1$. We retain closed boxes and clip by these inequalities. Each split bisects one interval, keeping the midpoint in both children.
+
+\subh{Rational bounds}
+For each trial $t$, bound $c=\sqrt{a^2-t^2}/a^2$ at the endpoints of the $a$ interval and at its possible maximum $a^2=2t^2$. Do the same for $d$ with $2H_0-t$. All expressions in (8) have positive terms. Use interval endpoints, with $1/L=z$ for $u,v$ and $L=1/z$ for $g$. At $z=0$ as a lower endpoint we need no upper bound for $g$.
+
+For (9) let $\underline u,\underline v$ be positive lower bounds and $S$ an upper bound on $s_*$. Then
+\[
+ x\le X=\sqrt{(S-\underline v)/\underline u},\qquad
+ y\le Y=\sqrt{(S-\underline u)/\underline v},\qquad
+ xy\le W=\frac{S}{2\sqrt{\underline u\underline v}}.
+\]
+Round $X,Y,W$ up. Maximize $ay/x+bx/y$ at the endpoints of $1/X\le y/x\le Y$, using upper heights. With upper bound $Z<L$, we have $|p-q|\ge\sqrt{L^2-Z^2}/W$. For $F$, use lower $a,c$ and the worse endpoint of $1\le x\le X$. Its square as a function of $1/x^2$ is concave.
+
+\subh{Exhaustion}
+All arithmetic uses fractions. The lower square root of $p/q$ is
+$\lfloor\sqrt{\lfloor 10^{32}p/q\rfloor}\rfloor/10^{16}$, and adding $10^{-16}$ gives an upper bound. With 353 splits the 354 leaves are
+\[
+ \underbrace{187}_{\text{rounding}}+\underbrace{97}_{\text{angle}}
+ +\underbrace{18}_{\text{row}}+\underbrace{52}_{\text{passed to (10)}} .
+\]
+The list of trial heights and offsets affects only how fast the tests close a box. Any unresolved box aborts the proof.
+\call{\textbf{A second arithmetic check.} The separate implementation \texttt{fixed.py} bounds each step on a grid of spacing $10^{-8}$ and uses a discrete list of trial upper bounds in place of the root formula for $s_*$. It closes 579 boxes by rounding, 201 by the angle test and 27 by the row test, leaving 81 boxes for the same analytic argument. The two subdivisions need not agree.}
+
+\page{10 \enspace The only remaining pair of triangles}
+\dense
+Suppose (10) holds. Reduce $A$ on a lattice basis as on page 4 and write its entries as $x,y$ on the diagonal and $z\ge0$ off-diagonal, with $1\le x\le y$ and $z\le x/2$. Since $xy-z^2=a^2\le.911^2$,
+\[
+ x<1.053,\quad y\le a^2/x+x/4<1.081,\quad z>.412 .
+\]
+Here $3x^2/4\le a^2$ and $a^2/x+x/4$ decreases in the indicated range. Put
+\[
+ u=x-1,\quad v=y-1,\quad w=x+y-2z-1,\quad e=u+v+w.
+\]
+These are nonnegative, measuring excess squared lengths on $e_1,e_2,e_1-e_2$. The bounds above give $e<1$. Then
+\[
+ a^2=\tfrac34+\tfrac e2+\tfrac{2uv+2vw+2wu-u^2-v^2-w^2}{4}
+ \ \ge\ D(e):=\tfrac34+\tfrac e2-\tfrac{e^2}4 ,
+\]
+so $e\le1-2\sqrt{1-a^2}<.176$.
+
+\subh{Compare the ideal forms}
+Let $A_0$ be obtained by setting the three excesses to zero, in this same basis. Then
+\[
+ (1-e/3)A_0\ \preceq\ A\ \preceq\ (1+e)A_0 .
+\]
+For $w$ alone this follows on the directions $(1,\pm1)$. The permutations of the triangle with vertices $0,e_1,e_2$ permute its three unoriented edge vectors by unimodular linear maps. Thus the same estimate applies to each excess, and the perturbations add. Define $B_0$ in the same way from $B$, possibly on a different basis.
+
+The mixed term $\tr((\adj A)B)$ is monotone in both forms, since the two-dimensional adjugate is a quarter-turn congruence. For $A_0,B_0$ it equals half the sum of the $B_0$ squared lengths of the three short vectors of $A_0$. Each ideal form has just three unoriented vectors of squared length one. All other nonzero vectors have squared length at least three, directly from $i^2+ij+j^2$.
+
+If all three are common, $L^2\le1.5(1.176)^2+2(.911)^2<1.96^2$. If none are common the ideal mixed term is at least $9/2$. With one common vector, take it as $e_1$ in the displayed ideal basis. Then $B_0$ has first entry one, off-diagonal $k+1/2$ for an integer $k$, and determinant $3/4$. Indeed the common vector extends to its own triangular basis. The choices $k=0,\pm1$ give at least two common vectors, and otherwise the mixed term is $1.5+k^2$. Thus with at most one common vector,
+$L^2\ge(9/2)(1-.176/3)^2+1.5>2.24^2$.
+
+Exactly two vectors are common. They form a lattice basis. Choose signs so the third short vector for $A_0$ is their difference. For $B_0$ it must be their sum.
+
+\begingroup\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s/\a/\b/\col in {0/1/0/teal,4.8/0/1/ochre}{
+\begin{scope}[shift={(\s,0)}]
+\draw[wire!55] (0,0) rectangle (2.35,1.78);
+\draw[blue,very thick] (2.35,0)--(0,0)--(0,1.78);
+\draw[\col,line width=1.5pt] (0,1.78*\a)--(2.35,1.78*\b);
+\foreach \x/\y in {0/0,0/1.78,2.35/0,2.35/1.78}{\fill[ink] (\x,\y) circle (1.7pt);}
+\node[left,font=\small] at (0,0) {$0$};
+\node[right,font=\small] at (2.35,0) {$e_1$};
+\node[left,font=\small] at (0,1.78) {$e_2$};
+\end{scope}}
+\node[fill=white,text=teal,font=\small] at (1.175,.89) {$e_1-e_2$};
+\node[fill=white,text=ochre,font=\small] at (5.975,.89) {$e_1+e_2$};
+\node[anchor=west,align=left,text width=6.6cm,font=\small\sffamily] at (8.3,.89) {The two ideal forms have two short directions in common. Their third short directions are different diagonals of one cell.};
+\end{tikzpicture}\par\endgroup
+
+\page{11 \enspace A moving point in a planar hole}
+Use the common basis and coordinates $X=x+y,\ Y=x-y$. Under this map $\ZZ^2$ becomes the integer pairs of even coordinate sum. Take $H_0=H$ and $t=H+r$. We work throughout $|r|\le .102$, where both heights are admissible. The two summands of $K_t$ have the form
+\[
+ \begin{split}
+ (3+2f-w)X^2+(1+w)Y^2+2(u-v)XY &\le k_1^2,\\
+ (1+w')X^2+(3+2f'-w')Y^2+2m'XY &\le k_2^2 .
+ \end{split} \tag{11}
+\]
+Here $f=u+v$, $e=f+w<.176$, with primes for $B$, and $|m'|\le f'$. The excesses may have been permuted by the new basis. The factors $1/2$ of the actual sections are included in (11).
+
+In these coordinates add $(1,0)$ to the centre $s(t)$, which changes the target parity from even to odd. Since $K_t$ is centrally symmetric, (7) now asks whether a translate of $K_t$ about the new centre contains a point of the odd-sum lattice. Assume (7) fails for every $r$. We show that one fixed choice of even-sum translation puts the moving centre near the origin throughout.
+
+\subh{A uniform disk in the sum}
+For $0\le t<\sqrt3/2$ put
+\[
+ k(t,e)=\sqrt{1-t^2/D(e)},\qquad
+ \gamma(t)=\min_{s\in\{0,.176\}}\frac{k(t,s)}{\sqrt{1+s}} .
+\]
+We have $k(t,e)/\sqrt{1+e}\ge\gamma(t)$ throughout the interval, because $1-t^2/D(e)-\gamma(t)^2(1+e)$ is concave in $e$ and nonnegative at both ends. Section 10 therefore gives ellipses of the ideal shapes inside (11), with right sides $\gamma(H+r)^2,\gamma(H-r)^2$.
+
+For $r\ge0$ the sum contains the disk of radius
+\[
+ R(r)=\gamma(H+r)+\gamma(H-r)/\sqrt3 .
+\]
+Indeed the sum of the two supports is concave in the squared first coordinate of a unit direction, so its minimum is axial. Use $R(|r|)$ for negative $r$. Each function in the minimum defining $\gamma$ is decreasing and concave in $t$. Their minimum is also decreasing and concave. Consequently, $R$ is concave on $[0,.102]$. At $0,.06926,.102$ the radii exceed $.96,.895,.84$, respectively. Hence the radius exceeds $.84$ throughout, and $.895$ when $|r|\le\delta$. The endpoint checks use the larger height $.67936$ and appear in \texttt{constants.py}.
+
+\page{12 \enspace Controlling the tilt}
+Translate the centre into the diamond $|X|+|Y|\le1$ by the even-sum lattice. Put $M=\max(|X|,|Y|)$. Its distance squared to a nearest odd-sum point is at most
+\[
+ (1-M)^2+\min(M,1-M)^2.
+\]
+For $M\ge 1/2$ this is at most $1/2$. For $M\le1/2$ it decreases with $M$. The disk bounds imply $M<.18$ throughout, and $M<.115$ when $|r|\le\delta$. In particular the moving centre never meets the boundary of a diamond. By continuity we can make the same translation throughout, so
+\[
+ X(r)=X(0)+g_1 r,\qquad Y(r)=Y(0)+g_2 r .\tag{12}
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.56,>=Stealth]
+\draw[wire,dashed] (1,0)--(0,1)--(-1,0)--(0,-1)--cycle;
+\foreach \a/\b in {1/0,-1/0,0/1,0/-1}{
+ \fill[ochre] (\a,\b) circle (1.7pt);
+ \draw[ochre!46,line width=.65pt] (\a,\b) circle (.84);
+}
+\draw[teal,fill=ice,fill opacity=.65] (-.18,-.18) rectangle (.18,.18);
+\draw[blue,line width=1.2pt,->] (-.08,-.14) -- (.08,.14);
+\draw[wire] (.18,.18)--(1.98,1.18)--(2.2,1.18);
+\node[anchor=west,font=\small\sffamily] at (2.24,1.18) {All possible offsets};
+\draw[wire] (1,0)--(2.2,0);
+\node[anchor=west,font=\small\sffamily] at (2.24,0) {Neighbouring lattice point};
+\draw[wire] (.84,-1)--(2.2,-1.2);
+\node[anchor=west,font=\small\sffamily] at (2.24,-1.2) {Radius $.84$ exclusion disks};
+\end{tikzpicture}
+\end{center}
+\figcap{The centre must avoid four disks. The affine motion in the small central square is the horizontal displacement caused by the two tilts.}
+
+\subh{The two opposing contacts}
+For $.039\le r\le .100$, compare $(X(r),Y(r))$ with the two points $(\pm1,0)$. At parameter $-r$ compare with $(0,\pm1)$. We will show that for any $r_1,r_2$ in this range, failure of (7) implies
+\[
+\begin{aligned}
+ |X(r_1)|+|Y(-r_2)| <{}& 2-P(r_1)-P(r_2)\\
+ &+.65\big(Y(r_1)^2+X(-r_2)^2\big).
+\end{aligned}\tag{13}
+\]
+This compares two different planes through the particles. The strict sign follows because the centre lies strictly outside each closed translated sum.
+
+\page{13 \enspace Axial and transverse estimates}
+\dense
+Write $t_+=H+r$, $t_-=H-r$ and $\kap_\pm=\kap(t_\pm)$ for $.039\le r\le.100$. The two axial radii in the $X$ direction in (11) are at least
+\[
+ N=\frac{k(t_+,e)}{\sqrt{3+2f-w}},\qquad
+ W=\frac{k(t_-,e')}{\sqrt{1+w'}} .
+\]
+Their unperturbed sum is $P(r)$. We claim
+\[
+ N\ge\kap_+/\sqrt3+.066 f+.227w,\qquad
+ W\ge\kap_-+.149 f'-.223w'.\tag{14}
+\]
+Concavity of $k(t,s)$ in $s$ gives a lower bound by its chord from $0$ to $.176$. Its slope increases with $t$, as follows by differentiating the endpoint difference. The following bounds, including all rounding directions, are verified by \texttt{constants.py}.
+\[
+\begin{array}{c|ccc}
+ t&\text{chord slope at least}&k(t,0)\text{ range}& k(t,.176)\text{ at most}\\ \hline
+ t_+& .321& [.436,.559]&.616\\
+ t_-& .162& [.673,.744]&1
+\end{array}
+\]
+For $N$, multiply the chord by the tangent lower bound $(1-(2f-w)/6)/\sqrt3$ for the inverse square root. The coefficients of $f,w$ are at least $(.321-.616/3)/\sqrt3$ and $(.321+.436/6)/\sqrt3$. For $W$, divide the gain $.162e'$ by $\sqrt{1.176}$ and use $1-w'/2$ on the unperturbed part. This proves (14).
+
+\subh{Moving off the axis}
+For an ellipse $LX^2+2mXY+JY^2\le k^2$ the reach in either horizontal direction at transverse displacement $y$ is at least
+\[
+ \frac{k}{\sqrt L}-\frac{|m|}{L}|y|-
+ \frac{J y^2}{\sqrt L(k+\sqrt{k^2-Jy^2})},
+\]
+by solving the quadratic and dropping the nonnegative term $m^2y^2/L$ inside the root. All roots here are real. Allocate $.8Y$ to the first ellipse and $.2Y$ to the second. For $|Y|<.18$ the total loss is at most
+\[
+ (.29 f+.20 f')|Y|+.65Y^2 .
+\]
+Indeed $L\ge2.824$, $J\le1.176$, $k\ge.436$ for the first ellipse, and $L\ge1$, $J\le3.352$, $k\ge.673$ for the second. Substitution gives a combined quadratic coefficient less than $.632$.
+
+The sum therefore reaches both ways at least $P(r)+.227w-.223w'-.65Y^2$, since the gains in $f,f'$ absorb the linear loss. The nearer of $(\pm1,0)$ has axial distance $1-|X|$, strictly larger than this reach. Reverse axes and roles at $-r_2$. Adding removes any loss in $w,w'$ since $.227>.223$. This proves (13).
+
+\page{14 \enspace Closing the tilt argument}
+\airy
+First take $r_1=r_2=\delta$ in (13). The sharper disk bound and $P(\delta)=1$ give
+\[
+ U=|X(\delta)|+|Y(-\delta)|<2(.65)(.115)^2<.018 .
+\]
+From (12), comparing the positions at $\delta$ and $-\delta$, both $|g_i|$ are less than $(.115+.018)/(2\delta)<1$.
+
+On $[.039,.100]$,
+\[
+ |P''(r)|\le \frac43\left(\frac1{\sqrt3(.436)^3}+
+                               \frac1{(.673)^3}\right)<14.
+\]
+Since $P'(\delta)=0$, we have $1-P(r)\le7(r-\delta)^2$.
+
+\subh{Choose the two section heights separately}
+Set $\eta_i=.03|g_i|$. Choose $r_1$ from $\delta\pm\eta_1$ to maximize $|X(r_1)|$ and $r_2$ from $\delta\pm\eta_2$ to maximize $|Y(-r_2)|$. All choices belong to the interval just used. With $V=g_1^2+g_2^2$, the left side of (13) becomes exactly
+\[
+ U+.03V .
+\]
+For the two transverse terms we have
+\[
+ \begin{split}
+ |Y(r_1)| &\le |Y(-\delta)|+.169|g_2|,\\
+ |X(-r_2)|&\le |X(\delta)|+.169|g_1|,
+ \end{split}
+\]
+because $2\delta+.03<.169$. The sum of their squares is at most
+$(.018+2\cdot.169)U+.169^2 V$. Thus (13) yields
+\[
+ \begin{split}
+ U+.03V&<.65(.018+2\cdot.169)U\\
+        &\hspace{12mm}+\big(7\cdot.03^2+.65\cdot.169^2\big)V\\
+        &\le U+.03V,
+ \end{split}
+\]
+a contradiction even when both $U$ and $V$ vanish.
+
+\call{This completes the layer obstruction of Section 6. By the common direction of Sections 4--5, no two-particle packing as in the theorem has $D<2H$. The construction of Section 1 attains equality.}
+
+\page{15 \enspace Other stacks and how to check the result}
+\subh{An extension with a layer hypothesis}
+The layer obstruction did not require a two-particle period. By uniform scaling make the volume of each ellipsoid $\pi/6$. Next map the common horizontal period to $\ZZ^2$, rescaling the vertical coordinate reciprocally to the planar area change so as to preserve volume. Suppose a periodic stack has one centre per layer per horizontal cell. If, for each consecutive pair, the two vertical support heights of the diameter ellipsoids sum to at most $2.718$, then each gap is at least $H$. For $m$ layers in a period its vertical component is at least $mH$, even if there is a horizontal shift. The density is at most $\pi/(6H)$.
+
+For arbitrary cells with more than two particles we have no argument guaranteeing that such a direction exists. The \href{\projurl}{project question} asks for an explicit periodic packing above $0.77074$. The present work excludes two-particle cells and the stack family just described.
+
+\subh{Replay of the finite steps}
+From this paper's directory, on Python 3.10 or later with assertions enabled, run
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\texttt{python3 -B sections.py} & All 354 terminal boxes in Section 9\\
+\texttt{python3 -B fixed.py} & Second check of Section 9\\
+\texttt{python3 -B constants.py} & Root enclosure and scalar inequalities\\
+\bottomrule
+\end{tabular}
+\end{center}
+The programs require only the standard library. They neither download data nor read precomputed tables. The first checks the three covering tests and the reduction to (10). The third verifies the quoted numerical margins, including the final tilt inequalities. It bounds $\pi$ with the alternating series in Machin's identity. The continuous geometric arguments in the paper require mathematical review.
+
+\subh{Sources and credit}
+{\small
+[1] A. Donev, F. H. Stillinger, P. M. Chaikin and S. Torquato, \emph{Unusually Dense Crystal Packings of Ellipsoids}, Physical Review Letters \textbf{92}, 255506 (2004). \href{https://doi.org/10.1103/PhysRevLett.92.255506}{Journal} \enspace \href{https://arxiv.org/abs/cond-mat/0403286}{Preprint under the title Superdense Crystal Packings of Ellipsoids}. The construction and its density are theirs.
+
+[2] A. Bezdek and W. Kuperberg, \emph{Dense Packing of Space with Various Convex Solids} (2010), \href{https://arxiv.org/abs/1008.2398}{arXiv:1008.2398}. Survey of the packing problem.
+
+[3] W. Jin, Y. Jiao, L. Liu, Y. Yuan and S. Li, \emph{Dense crystalline packings of ellipsoids}, Physical Review E \textbf{95}, 033003 (2017). \href{https://doi.org/10.1103/PhysRevE.95.033003}{Journal} \enspace \href{https://arxiv.org/abs/1608.07697}{Preprint}. Includes an alternative family with a larger basis.
+\par}
+
+\end{document}
