@@ -1,0 +1,477 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,microtype,tikz,fancyhdr}
+\usepackage[hmargin=.95in,top=.94in,bottom=.93in,headheight=16pt]{geometry}
+\definecolor{ink}{HTML}{132E43}
+\definecolor{deep}{HTML}{175977}
+\definecolor{accent}{HTML}{097565}
+\definecolor{ice}{HTML}{DCECFA}
+\definecolor{sand}{HTML}{FFF2DC}
+\definecolor{ochre}{HTML}{AD6311}
+\definecolor{wire}{HTML}{6C899D}
+\definecolor{link}{HTML}{085B98}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={An upper bound of 56 facets for three-dimensional Dirichlet stereohedra},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{ink}Discrete geometry}
+\rhead{\small\sffamily\color{deep}Dirichlet stereohedra}
+\lfoot{\small\color{ink}Crystallographic orbits \ \textbar\ Facet bounds}
+\rfoot{\small\color{ink}\thepage}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\resettext}{\fontsize{11.5pt}{14.2pt}\selectfont\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}}
+\newcommand{\smalltext}{\fontsize{11.6pt}{14.4pt}\selectfont\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\room}{\fontsize{12.5pt}{16.8pt}\selectfont\setlength{\parskip}{7pt}\setlength{\abovedisplayskip}{9pt}\setlength{\belowdisplayskip}{9pt}}
+\newcommand{\medroom}{\fontsize{11.9pt}{15.6pt}\selectfont\setlength{\parskip}{6.7pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}}
+\newcommand{\pagehead}[1]{\clearpage\room{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\subhead}[1]{\par\medskip{\large\sffamily\bfseries\color{deep}#1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\topic}{https://lefttosolve.com/chemistry/p/dirichlet-stereohedron-more-than-38-facets}
+\usepackage{mathtools}
+\definecolor{tealhi}{HTML}{50BDB0}
+\definecolor{bluehi}{HTML}{7EADDB}
+\definecolor{warmhi}{HTML}{F6B260}
+\newcommand{\home}{https://github.com/bigdog69-lab/open-math-agents/tree/chemistry-evidence-20261226012654/research/chemistry/facets}
+\newcommand{\capline}[1]{\par{\small\color{ink}#1\par}}
+\newcommand{\dc}[1]{\textcolor{deep}{\textbf{#1}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\st}{\operatorname{Stab}}
+\newcommand{\tpose}{^{\mathsf T}}
+\newcommand{\pg}[2]{\pagehead{#1\quad #2}\medroom}
+\newcommand{\smallpage}{\fontsize{11.25pt}{13.9pt}\selectfont\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\newcommand{\ident}{\mathrm{Id}}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\emphline}[1]{{\large\sffamily\bfseries\color{accent}#1}}
+\newcommand{\overlinegroup}[1]{\overline{#1}}
+\begin{document}
+\thispagestyle{first}
+\medroom
+{\sffamily\bfseries\small\color{accent}DISCRETE GEOMETRY \quad / \quad 1 JANUARY 2027 \qquad\hfill COMPUTER-ASSISTED PROOF FOR REVIEW}
+
+\vspace{8pt}
+{\fontsize{26pt}{29pt}\selectfont\sffamily\bfseries\color{ink}
+At most 56 facets for a three-dimensional\\[2pt]
+Dirichlet stereohedron\par}
+\vspace{4pt}
+{\color{deep}bigdog69-lab with OpenAI Codex \hfill
+\href{\topic}{Question}\enspace $\cdot$\enspace
+\href{\home}{Proof files}\enspace $\cdot$\enspace
+\href{\home/reproduce.sh}{Reproduction script}}
+
+\bigskip
+\boxtext{\dc{Theorem.} Let $G$ be a discrete group of Euclidean isometries of $\R^3$ with compact quotient. For any point $p$, the Voronoi cell of $p$ in the single orbit $Gp$ has at most \textbf{56} two-dimensional faces.}
+
+The bound in the series of Bochi\c{s}, Sabariego and Santos is 92. Engel's example has 38 facets. Our argument narrows the possible maximum to
+\[
+             \boxed{38\ \le\ \max_{G,p} f_2\bigl(\operatorname{Vor}_{Gp}(p)\bigr)
+                     \ \le\ 56.}
+\]
+Whether a cell with 39 or more facets exists remains open.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}[shift={(-3.84,0)}]\input{cell1.tex}\end{scope}
+\begin{scope}[shift={(3.84,0)}]\input{cell2.tex}\end{scope}
+\end{tikzpicture}
+\end{center}
+\capline{\dc{One cell, opposite views.} A rational example matching the known record. At $p=(9,44,45)/259$ in $I4_132$ we find 70 vertices, 106 edges and 38 facets. The teal, blue and amber facets have 28, 20 and 16 sides. Some short edges are indistinguishable at this scale. Page 13 gives an exact check.}
+
+\subhead{How the upper bound works}
+A facet needs a point equidistant from two orbit sites and strictly farther from every other site. Over whole regions of the free parameters, we rule out such a point by expressing one bisector normal as a nonnegative combination of others and comparing offsets. A fourth coordinate can handle a variable axial scale. A separate calculation at points fixed by symmetries avoids assuming that a split orbit keeps all its old adjacencies.
+
+The proof uses the crystallographic classification, bounds for the remaining groups and a finite calculation with integers. It is open for independent review. The programs are outside a proof assistant.
+
+\pg{1}{Which space groups still need a bound?}
+\smallpage
+Let $C(p)$ consist of all $X$ satisfying $\norm{X-p}\le\norm{X-q}$ for all $q\in Gp$. There is one site per distinct orbit point, even when several motions give that point. A facet is a face of dimension two. We use the usual classification of three-dimensional space groups in conventional settings.
+
+\subhead{Reduction by the published tables}
+Table 2 of Bochi\c{s} and Santos [II], repeated in [IV], has exactly nine noncubic entries above 50. For full cubic groups [III, Theorem 1.3] gives 25. For quarter cubic groups use [IV, Table 1]. The two rows we leave to that table are $I2_13$ (No.~199), bounded by 46, and $I4_132$ (No.~214), bounded by 55. Numbers identify space-group types. We combine each enantiomorphic pair on one line.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{r l r r r r}
+\toprule
+Type & Symbol & Hall no. & $|G/\Z^3|$ & Earlier bound & Here\\
+\midrule
+70 & $Fddd$ &335&32&70&56\\
+88 & $I4_1/a$&364&16&70&56\\
+92, 96 & $P4_12_12$&369&8&64&56\\
+98 & $I4_122$&375&16&70&56\\
+122 & $I\overline4 2d$&399&16&70&56\\
+142 & $I4_1/acd$&428&32&80&56\\
+167 & $R\overline3 c$&460&36&79&56\\
+178, 179 & $P6_122$&472&12&78&56\\
+180, 181 & $P6_222$&474&12&78&54\\
+\midrule
+198 & $P2_13$&492&12&69&56\\
+205 & $Pa\overline3$&501&24&86&56\\
+206 & $Ia\overline3$&502&48&57&56\\
+213, 212 & $P4_132$&509&24&92&56\\
+220 & $I\overline4 3d$&516&48&76&56\\
+230 & $Ia\overline3 d$&530&96&68&56\\
+\bottomrule
+\end{tabular}
+\end{center}
+\capline{The fourth column counts motions modulo integral translations, including centering. The last column gives upper bounds. In No.~180 the calculation gives 52 for trivial stabilizer and the elementary estimate on page 4 gives 54 for the other points.}
+
+\subhead{Why the scope of the earlier results matters}
+The appendix to [III] corrects the assumption in [II] concerning points with a nontrivial stabilizer. For the global bound we use the corrected statement. An orbit can be represented with trivial stabilizer, apart from exceptional cubic families. In the latter case the full cubic bound is 12 and the quarter cubic exceptions are in types 220 and 230 [III, Theorem A.5 and Lemma A.6]. We check these types directly. Page 10 also deals with stabilizers in all the other rows above.
+
+\pg{2}{Coordinates and the metric}
+\resettext
+In conventional coordinates let a group element be $g=(R,t)$, acting by $gp=Rp+t$. The subgroup of integral translations is normal. Representatives have $0\le t_j<1$ in twelfths of a period. We use a positive definite form $B$ with $R\tpose BR=B$ and write $\norm{v}_B^2=v\tpose Bv$.
+
+\subhead{The settings}
+The listed Hall numbers specify the origins and axes. We use origin choice 1 for 70, 88 and 142, and the hexagonal setting for 167. The full generator list is in \texttt{groups.txt}. For instance in No.~213 one can recover all 24 operations by multiplication modulo the integral translations.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{ll}
+\toprule
+Types & Form, up to overall scale\\
+\midrule
+70 & $\operatorname{diag}(a,b,c)$\\
+88, 92, 98, 122, 142 & $\operatorname{diag}(a,a,c)$\\
+167, 178, 180 & $\begin{pmatrix} 2a&-a&0\\-a&2a&0\\0&0&c\end{pmatrix}$\\
+198, 205, 206, 213, 220, 230 & $I_3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are the allowed invariant metrics. The parameters are positive. In No.~70 the whole list of motions is invariant under simultaneous permutation of the axes. Hence take $a\ge b\ge c$. For Nos.~96, 179, 181 and 212, central inversion sends the corresponding group in the table to its mirror, by $(R,t)\mapsto(R,-t)$ modulo integral shifts. We check those identities explicitly.
+
+\subhead{What is imported}
+We use the identification of the conventional groups and the published reduction on page 2. The operation lists were obtained from the Hall settings in spglib 2.8.0 [S]. The calculation uses integer generators. \texttt{tables.py} closes them modulo $\Z^3$, verifies the orders, tests all products and verifies invariance of the metric generators. Exact elimination on the six entries of a symmetric form checks that they span the invariant subspace. An optional comparison against the database checks every entry of each group, including the mirrors and the example in No.~214.
+
+\boxtext{\dc{Metric cones.} In No.~70 use the rays $I_3$, $\operatorname{diag}(1,1,0)$ and $\operatorname{diag}(1,0,0)$. In each two-scale case use the horizontal form and the unit vertical form separately. For the cubic system use $I_3$. Singular matrices at the ends of a cone serve to test linear inequalities. The actual metric is always positive definite.}
+
+\pg{3}{Bounding possible neighbours}
+\smallpage
+A site $q\ne p$ gives a facet if and only if there exists a witness $X$ with
+\[
+  \norm{X-p}_B=\norm{X-q}_B<\norm{X-r}_B\quad(r\in Gp\setminus\{p,q\}).
+\]
+Indeed, distinct bisectors with $p$ cannot coincide. A relative interior point of the facet works. Conversely the strict inequalities persist on a small disc in the bisector, by local finiteness. The number of facets therefore equals the number of such neighbours.
+
+\subhead{Translations and parity}
+Write $\tr$ for the full lattice of translations in $G$. For $w\in\tr\setminus\{0\}$ compare $p$ with $p\pm w$ and $q$ with $q\pm w$. At a witness, both $|\ip{X-p}{w}_B|$ and $|\ip{X-q}{w}_B|$ are at most $\norm{w}_B^2/2$. Subtracting gives
+\[
+       |\ip{q-p}{w}_B|\le\norm w_B^2 .
+       \tag{1}
+\]
+Equality requires $q=p\pm w$ by strictness against other sites.
+
+In any coset of $\tr$ different from $p+\tr$, two neighbours cannot differ by $2w$. Otherwise (1) would have equality. This gives at most eight neighbours per coset. In $p+\tr$ no nonzero vector in $2\tr$ is possible. In each other class modulo $2\tr$ at most one opposite pair occurs. Indeed, suppose $u,v$ represent the same class, $u\ne\pm v$. Then $r=(u+v)/2$ and $s=(u-v)/2$ are nonzero translations. For $p+u$ to be a neighbour, (1) with $r$ gives $\ip r s_B<0$. For $p+v$ it gives $\ip r s_B>0$.
+
+If $h=|\st_G(p)|$ and the point group has size $a$, there are $a/h$ site cosets. We recover the bound $14+8(a/h-1)=8a/h+6$. This already suffices when $a\le12$ and $h\ge2$.
+
+\subhead{Same-height neighbours}
+In the noncubic groups consider the motions preserving the last coordinate everywhere. They give a transitive periodic planar set in the layer of $p$. A same-layer facet from this set projects onto a planar Voronoi edge, since its bisector is vertical. There are at most six such edges. On a sufficiently large translation torus with $V,E,F$ vertices, edges and cells we have $V-E+F=0$ and $3V\le2E$, hence $2E/F\le6$. All cells have the same degree.
+
+For trivial stabilizer we may pool these operations with a cap of six, and apply the parity caps to the remaining operations alone. This can overcount, which is harmless.
+
+\subhead{A finite list of shifts}
+For the orthogonal axes (1) gives $|(q-p)_i|\le1$. For the triangular net write the first two components as $(x,y)$. The three translations along $(1,0),(0,1),(1,1)$ give $|2x-y|,|2y-x|,|x+y|\le2$, so $|x|,|y|\le4/3$. The vertical bound remains one. Each row of $R$ has absolute sum at most two, $p\in[0,1]^3$ and the fractional shift is in $[0,1)^3$. An integer component of magnitude at least five would violate these bounds. We try every integer shift in $[-4,4]^3$.
+
+\pg{4}{Covering a continuum of sites}
+\resettext
+The unit cell and a cone of metrics are continuous parameter spaces. We subdivide them into regions and keep every operation that could give a facet anywhere in a region. The following observation permits strict inequalities in the interiors.
+
+\subhead{Persistence at constant stabilizer}
+Fix a metric and a site $p$ with a facet to $gp$. Choose a witness in the relative interior. In a neighbourhood where the same motions fix $p$, project the witness orthogonally onto the moving bisector. This varies continuously with both the metric and the site, since $gp\ne p$. All the strict comparisons persist. Indeed, the metrics in a small neighbourhood have a common positive lower eigenvalue, so only finitely many translates could compete in a bounded neighbourhood of the witness.
+
+Apply this to the finite set of all neighbours. After a sufficiently small change preserving the stabilizer they all remain distinct neighbours. Thus a dense set suffices within a stratum of constant stabilizer. In particular we can omit subdivision walls and metric equalities there. Page 10 explains how we cover the other strata.
+
+\subhead{Cubes and triangular prisms}
+For the orthogonal settings, divide each unit coordinate into four intervals, or eight in Nos.~213 and 230. Each operation permutes the resulting cubes modulo integral translations. Keep the least centre per orbit in lexicographic order. The program checks that all these orbits partition the grid. In each retained cube order the three fractional increments from a chosen corner in all six ways. This gives six tetrahedra.
+
+In the hexagonal settings the horizontal projections have fundamental triangles with the following vertices, in units of $1/24$.
+\begin{center}
+\begin{tabular}{rlll}
+\toprule
+No.& $A$ & $B$ & $C$\\
+\midrule
+167 & $(0,0)$ & $(8,4)$ & $(8,8)$\\
+178, 180 & $(0,0)$ & $(12,0)$ & $(16,8)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\texttt{domains.py} checks that the images have total area one with disjoint interiors modulo integral translations, using separating edges. Shifts beyond three units cannot overlap by the checked coordinate ranges. A horizontal motion may change the height, so we retain the entire unit interval vertically.
+
+Split the height into 24 equal intervals. For bottom triangle $ABC$ and top triangle $A'B'C'$, take $ABCC'$, $ABB'C'$ and $AA'B'C'$. Their sections at fixed horizontal barycentric coordinates partition the vertical interval at the weights of $C$ and $B+C$.
+
+\pg{5}{Half-turns cut down the candidates}
+\medroom
+For Nos.~98, 142, 167, 178 and 180 we use a rectangular half-turn test in vertical planes, following the rotation methods of [II--IV]. We test only general positions. By persistence we can avoid grid lines simultaneously for $p$ and all candidate images, since each extra condition removes a plane.
+
+Choose an integral horizontal translation $w$ and the unit vertical translation $e$. Suppose a half-turn of the group reverses both and has translation part $u w+v e$. The turn fixes the perpendicular coordinate. In the plane take orthogonal coordinates in units of $w,e$. All points
+\[
+                   ((u+i)/2,(v+j)/2),\qquad i,j\in\Z,
+\]
+are projected centres of half-turns, by composing with translations. Draw the rectangular grid through these points. A site with projected coordinates $(x,z)$ off the grid has tile indices $(\lfloor2x-u\rfloor,\lfloor2z-v\rfloor)$.
+
+\begin{center}
+\begin{tikzpicture}[x=.86cm,y=.74cm]
+\foreach \i/\j in {0/0,1/0,-1/0,0/1,0/-1}
+  \fill[ice] (\i,\j) rectangle ++(1,1);
+\fill[tealhi!55] (0,0) rectangle (1,1);
+\draw[wire,thin] (-1,-1) grid[step=1] (2,2);
+\foreach \i in {-1,0,1,2} \foreach \j in {-1,0,1,2}
+  \fill[deep] (\i,\j) circle (1.45pt);
+\fill[ink] (.35,.47) circle (2.3pt) node[right]{$p$};
+\draw[->,ochre,thick] (.35,.47) -- (1.65,1.53);
+\fill[ochre] (1.65,1.53) circle (2.1pt);
+\node[ochre] at (1.52,1.24){$p'$};
+\node[anchor=west,text width=9.9cm,align=left] at (2.68,.5)
+{\small The five shaded tiles form the allowed cross. In the northeast diagonal tile, the half-turn image $p'$ about the shared corner is closer than $p$. The drawing suppresses the unchanged perpendicular coordinate.};
+\end{tikzpicture}
+\end{center}
+
+Translation comparisons bound the displacement from the site to a witness by half a period on either axis. Hence only the home tile and its eight neighbours can occur. In a diagonal tile, subtract the common corner. The two displacement vectors to site and witness have opposite coordinate signs. Their dot product is negative even on a bounding ray away from the corner. The half-turn then gives a strictly closer site. The farthest edges of the four arms are unreachable by the half-period bound. Their remaining outer edges border the forbidden diagonal tiles.
+
+Thus a witness projects into the interior of the cross except possibly at grid vertices. The inverse images of those vertices are lines, which cannot cover an open piece of a facet. Choose a witness avoiding them for both sites and all the finitely many tests. The two open crosses overlap. They must share a tile, so the Manhattan distance between the site indices is at most two.
+
+The code takes $2x=2\ip{p}{w}_B/\norm w_B^2$. It checks each turn and offset in \texttt{rectangles}. For integer-scaled corner values with minimum $a$ and maximum $b>a$, the floor on the open simplex lies from $\lfloor a/S\rfloor$ through $\lfloor(b-1)/S\rfloor$, with $S=1536$. We discard a pair only when the sum of the two minimum index separations exceeds two.
+
+\pg{6}{Certificates using three or four sites}
+\medroom
+For a motion $i$, put $w_i=ip-p$ and $b_i^B=\norm{ip}_B^2-\norm p_B^2$. The difference in squared distances to $ip$ and $p$ is
+\[
+         \rho_i^B(p,X)=b_i^B-2w_i\tpose BX.
+\]
+Both $w_i$ and $b_i^B$ are affine functions of $p$. In the latter, the quadratic terms cancel by $R_i\tpose B R_i=B$. All these identities hold separately for every ray of the metric cone.
+
+\boxtext{\dc{Exclusion test.} For a candidate $v$ take competing operations $i$ whose sites are distinct from $p$ and $vp$. Suppose, for each parameter choice under consideration, there are $\lambda_i\ge0$ with at least one positive and
+\[
+          w_v=\sum_i\lambda_i w_i,
+          \qquad b_v^B\ge\sum_i\lambda_i b_i^B.
+          \tag{2}
+\]
+Then $v$ cannot give a facet.}
+
+Indeed, at a witness for $v$, every $\rho_i^B$ would be strictly positive. But (2) would give $0=\rho_v^B\ge\sum_i\lambda_i\rho_i^B>0$. This argument permits equality in the offset comparison. The competing sites can be any orbit points, including ones already excluded as neighbours.
+
+\subhead{Three competitors}
+Take three independent columns $w_1,w_2,w_3$. Use Cramer's rule to express $w_v$ in them. Since $B$ does not occur in the linear system, the same coefficients work throughout the metric cone when the offset comparisons hold at all its generating rays. This is the principal test.
+
+\subhead{Four competitors}
+Write $B=\alpha H+\gamma Z$ with $H$ horizontal and $Z=\operatorname{diag}(0,0,1)$. In Nos.~98 and 167 we sometimes need a different choice of coefficients. Use four independent columns
+\[
+               (w_i,b_i^Z)\in\R^4
+\]
+to express $(w_v,b_v^Z)$. Then the vertical term cancels exactly, leaving just the inequality for $H$. In particular the test works for every positive ratio $\gamma/\alpha$, no matter how small or large.
+
+The choice of competitors is a search heuristic. We rank sites by distance from the pair midpoint in a representative metric at the parameter barycentre. We keep an operation when the search fails to find a certificate.
+
+\boxtext{\dc{A simple equality case.} In a square lattice take $w_v=(1,1)$ and the two coordinate unit vectors as competitors. Their sum is $w_v$ and their squared lengths add to $\norm{w_v}^2$. The diagonal cell touches at a corner. The strict comparison against both competitors rules out a shared edge. The same distinction matters in dimension three.}
+
+\pg{7}{Proving signs on whole tetrahedra}
+\medroom
+Write the four parameter corners as $p_j$. For an affine function $f$, use its homogeneous form $\sum_{j=0}^3 z_j f(p_j)$ with $z_j>0$. Dividing by $\sum z_j$ gives its value at the corresponding point. The expressions below are homogeneous, so we can work without division.
+
+For dimension $d=3$ or $4$, write $D$ for the determinant of the competing columns and $D_i$ for its value with column $i$ replaced by the candidate. The determinants have degree $d$. For each required metric ray $B$ the polynomial
+\[
+          L^B=D\,b_v^B-\sum_{i=1}^d D_i b_i^B
+          \tag{3}
+\]
+has degree $d+1$. In dimension four only $B=H$ is needed.
+
+\subhead{The signed coefficient test}
+Choose $\sigma\in\{1,-1\}$ by evaluating $D$ at $z=(1,1,1,1)$. Discard the proposed certificate if the result is zero. Require all coefficients of
+\[
+          \sigma D,\quad \sigma D_1,\ldots,\sigma D_d,
+          \quad\text{and all required }\sigma L^B
+\]
+to be nonnegative. Require some $\sigma D_i$ to be positive at $(1,1,1,1)$. Since all $z_j$ are positive, the denominator stays nonzero and at least one numerator stays nonzero. Taking $\lambda_i=D_i/D$ proves (2). A failed test says nothing about whether the candidate really occurs.
+
+\subhead{Two ways to check the coefficients}
+\texttt{check.cpp} uses multilinearity, choosing a corner independently in each column. It collects terms with the same multiplicities. In degree three the code encodes the counts of indices 1, 2 and 3 in base five, reserving space for multiplication by the offset. In degree four it uses base six. The total degree determines the count of index zero.
+
+\texttt{audit.hpp} independently evaluates the full determinants, including (3) as an augmented determinant. For any homogeneous $P$ of degree $m$ and $|\nu|=m$, forward differences give
+\[
+      \nu!\,[z^\nu]P =
+      \sum_{0\le\beta\le\nu}(-1)^{m-|\beta|}
+                  \binom{\nu}{\beta}P(\beta).
+\]
+Every other monomial of degree $m$ is killed in at least one coordinate. This calculation reconstructs the signs from the original operations and parameter corners. It checks each accepted certificate before use.
+
+In the audit, for $s=\sum\beta_j>0$ use $p'=\sum\beta_j p_j$ and $q'=R p'+s t$. The homogeneous entry for the offset is $(\norm{q'}_B^2-\norm{p'}_B^2)/s$. The division is exact by cancellation of the quadratic term. The all-zero index contributes zero.
+
+\pg{8}{Bounding the witness directly}
+\medroom
+In two cubic groups, Nos.~213 and 230, some parameter tetrahedra benefit from a further test. Here the metric is the identity. We cover the possible positions of the witness $X$ by cubes. The test is effective even near a parameter value where many sites touch the same sphere.
+
+\subhead{Initial cube}
+Let $m$ be the coordinatewise midpoint of the bounding box of the current parameter tetrahedron, rounded down in units of $1/S$. Check that every corner lies within $1/3$ of $m$ in each coordinate. Unit translations force $\norm{X-p}_\infty\le1/2$, so the cube of half-width one about $m$ contains every possible witness.
+
+\subhead{Range tests}
+For fixed $p_j$ each power difference is affine in $X$. For a cube of centre $Y$ and half-width $r$ the exact interval for site $i$ at that corner is
+\[
+ [L_{ij},U_{ij}] =
+ \rho_i(p_j,Y) \ +\ [-2r\norm{w_i(p_j)}_1,\ 2r\norm{w_i(p_j)}_1].
+\]
+At any fixed $X$ in the cube, the value at an interior parameter is a combination of the four corner values with strictly positive weights.
+
+\begin{itemize}
+\item If for some $i$ every $U_{ij}\le0$ and one is negative, then $p$ loses to that site throughout. Discard the cube.
+\item If for some $i$ every $L_{ij}\ge0$ and one is positive, then site $i$ cannot tie anywhere in the cube. Remove it from the local list.
+\item At a terminal cube consider candidate $v$. For any other listed site $i$, form the upper endpoints for the \emph{difference} $\rho_i-\rho_v$ by the same formula using $w_i-w_v$. If these endpoints are all nonpositive, site $v$ cannot beat $i$ strictly. Remove $v$.
+\end{itemize}
+
+After six bisections in all coordinates, the half-width is $1/64$. Take the union of the remaining candidate lists. A subtree can be skipped once all its candidates have already appeared in that union. A surviving motion must also have a surviving inverse, since applying the inverse to a witnessing pair interchanges their roles.
+
+\boxtext{The direct calculation is a one-sided bound. The test does not infer that the remaining sites can share facets simultaneously, or even individually.}
+
+\pg{9}{Points fixed by symmetries}
+\resettext
+At a site with stabilizer order $h>1$, an arbitrary perturbation can split one site into several. The proof on page 5 allows perturbation only with the same stabilizer. The estimate $8a/h+6$ handles every nontrivial stabilizer for Nos.~70, 88, 92, 98, 122, 167, 178 and 180. We calculate the other seven cases separately. This includes No.~198 as an additional check even though $a=12$ there.
+
+\subhead{Rational enumeration of fixed sets}
+For each representative $(R,t)$ with $R\ne I_3$, solve
+\[
+       (I_3-R)p=t+k,\qquad k\in\Z^3,\qquad 0\le p_j\le1.
+\]
+For a row $c$ on the left, keep integers $k_i$ such that $t_i+k_i$ lies between the sums of the negative and the positive entries of $c$. This necessary test leaves a finite list. Rational elimination in \texttt{axes.py} verifies that every consistent system has rank at least two. Its intersection with the cube is empty, a point or a segment.
+
+Include all singletons, both ends of each segment, and every intersection between distinct segments. Identical segments are stored once. Two supporting lines that coincide have the same intersection with the cube. All remaining intersections have dimension zero. Along the relative interior of a segment, away from these finitely many points, precisely the same operations fix the site. Check a whole segment with this common stabilizer, and check every listed point separately.
+
+\subhead{Counting with multiplicity}
+For a fixed representative there is at most one integer shift that fixes $p$. On a segment it must work at both endpoints with the same shift. We compute the order $h$ in this way. Every distinct orbit point $q$ has exactly $h$ representatives as a full group motion taking $p$ to $q$. For a neighbour, all $h$ pass the shift bound on page 4.
+
+Operations acting identically on the input corners act identically on their affine hull. Group them when searching for competitors. Discard motions that give $p$ identically. Take the equivalence relation generated by equal images and the pairing of each motion with its inverse. Within any class the neighbour predicate is constant. One successful exclusion removes the class.
+
+In these runs we count the remaining motions and divide by $h$, rounding down. No parity or horizontal cap is used in this division. A segment has each endpoint listed twice as a corner. A singleton has four copies of its only point. The positive-weight polynomial test remains valid for both conventions.
+
+\pg{10}{The finite calculation}
+\smallpage
+Each node has parameter corners, a metric cone and possible motions. Start with the shifts on page 4. Drop a motion if it fails (1) on the open simplex, including the equality exception, or fails a half-turn test. Require the inverse as well. The translation test is affine. If equality throughout the simplex requires a specific displacement, the code checks it at every corner. An accidental coincidence at a lower-dimensional parameter is covered by persistence or by page 10.
+
+Use the certificates on pages 7--8. Apply page 9 where required from depth ten. If the resulting count is at most 56 the node is finished. Otherwise bisect a longest parameter edge, measured in the ordinary coordinate norm. This always produces two covering children. For a segment just halve it. At depths 2, 7 and 12, when there is more than one metric ray, a split of the metric cone can take the place of a parameter split. A singleton may split the cone earlier.
+
+Replace either one of two rays by their sum to form the two children. This covers the cone by comparing the two coefficients of the original rays. Inherit the remaining operations. If the depth, node or exact divisibility limit prevents completing a necessary split, verification fails.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.025}
+\begin{tabular}{r r r r r r r}
+\toprule
+&\multicolumn{4}{c}{Trivial stabilizer}&\multicolumn{2}{c}{Fixed sets}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+Type & Roots & Nodes & Triples & Four-site & Roots & Nodes\\
+\midrule
+70&18&98&2709&0&--&--\\
+88&24&332&1598&0&--&--\\
+92&48&116&384&0&--&--\\
+98&24&528&999&138&--&--\\
+122&24&244&1156&0&--&--\\
+142&12&56&590&0&118&142\\
+167&72&232&4450&540&--&--\\
+178&72&72&0&0&--&--\\
+180&72&72&0&0&--&--\\
+198&48&156&1398&0&33&35\\
+205&24&54&1975&0&34&36\\
+206&12&36&2262&0&96&150\\
+213&144&1622&13605&0&113&219\\
+220&12&134&3434&0&123&249\\
+230&36&290&13806&0&280&622\\
+\midrule
+Total&642&4042&48366&678&797&1453\\
+\bottomrule
+\end{tabular}
+\end{center}
+\capline{Counts of successful exclusions by triples and quadruples refer to general positions. Fixed sets used another 31,303 triples. The witness search ran 82 times for No.~213 and 19 times for No.~230. A dash denotes use of page 4 alone.}
+
+All 3,467 leaves pass. This proves the bound for the table on page 2. Together with the remaining cases covered there, it proves the theorem.\hfill$\square$
+
+\pg{11}{Integer arithmetic and stopping rules}
+\resettext
+The main calculation uses signed integers with $S=1536$ units per conventional period. The initial coordinates and translations are exactly representable. A bisection is used only when its endpoints have an exactly representable midpoint. All rectangle floors use mathematical division, including at negative coordinates.
+
+\subhead{Bounds on intermediate values}
+For the supplied inputs a corner $p$ has components between 0 and $S$. In every tested form the code checks $|(w_i)_j|\le3S$. Thus $|(ip+p)_j|\le5S$. Metric rays start with absolute entries at most two. At most three additions are made along any path, so the entries are at most 16 in magnitude. For one offset we can use
+\[
+   |(ip-p)\tpose B(ip+p)|\ \le\ 2160S^2 .
+\]
+It is accumulated in signed 64-bit arithmetic. The three-coordinate determinants, including a sum over at most $4^3$ choices of corners, have magnitude bounded by $6(12S)^3<4\cdot10^{13}$. The products with offsets use signed 128-bit arithmetic. Ranking distances and witness tests also accumulate products in at least 64 bits.
+
+\subhead{Largest determinants}
+For dimension four the two offset columns are especially simple. The vertical one is at most $15S^2$ and the horizontal one at most $90S^2$ in absolute value. An upper bound on an expanded coefficient of the augmented determinant is
+\[
+   4^5\cdot 5!\,(3S)^3(15S^2)(90S^2)<10^{33}.
+\]
+The independent differences use evaluation weights of total at most five and a sum of absolute binomial weights at most $2^5$. Replacing $4^5$ by $2^5\cdot 5^5$ above still gives less than $10^{35}$. All these bounds fit in a signed 128-bit integer.
+
+\subhead{What counts as a successful run}
+The reproduction script restricts each group run to depth 16 and 30,000 visited nodes. The deepest successful run uses depth 11. Any outstanding region causes a nonzero exit. The audited and basic runs give identical transcripts. The extra run with undefined-behaviour checks also gives the same transcript.
+
+\boxtext{The result depends on the inequalities and on exhaustion of the parameter cover. The number of operations tested, the search order and the list of observed facet counts by themselves give no upper bound.}
+
+\pg{12}{An exact 38-facet control}
+\resettext
+The upper-bound code deliberately overcounts. We therefore include a separate exact calculation of a cell attaining the known record in the group used by Engel [E]. This is an illustrative point, with no claim of priority or of matching Engel's coordinates. Take No.~214, Hall setting 510, with
+\[
+       B=I_3,\qquad p=(9,44,45)/259.
+\]
+The orbit has 48 sites per conventional unit cube. The positions were located by numerical search. The following verification uses only integers and rational numbers.
+
+\subhead{Building the cell}
+Use $S'=3108$, a common denominator of the generators and $p$. Write $v=S'(q-p)$ and $Y=2S'(X-p)$. Then the inequalities are $v\tpose Y\le v\tpose v$. Start with the six planes of $[-S',S']^3$ from the axis translations. Keep all nonzero displacements $v$ with $\norm v_\infty\le S'$. This gives 414 inequalities, including the initial six. For every $X$ in this box in the rescaled coordinates, a closest lift of each orbit site modulo integral translations can be chosen in that list, or at $p$ itself. Indeed the lift can be within half a unit of $X$ in every coordinate.
+
+Insert inequalities in order of squared length. If an inequality cuts the polyhedron, keep the feasible old vertices and add every feasible intersection of the new plane with two independent old planes giving a nonsingular triple. These are all possible new vertices. Compute the intersections by integer determinants with positive common denominator. At the end check all 414 inequalities at all vertices.
+
+\subhead{Reading the result}
+Each plane containing three noncollinear vertices gives a facet. Intersect pairs of facets to find the edges and follow the edge cycles around each facet. The numbers are
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Sides & 3 & 4 & 5 & 6 & 8 & 16 & 20 & 28\\
+\midrule
+Facets & 12 & 11 & 6 & 5 & 1 & 1 & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 212 edge incidences give 106 edges, which agree with the direct count. There are 70 vertices. Euler's relation gives $70-106+38=2$. Coning the triangulated boundary to $p$ gives volume exactly $1/48$, as required by transitivity.
+
+\boxtext{\dc{A check on the scale.} The neighbour giving the 28-sided facet has displacement $(129,-279,129)/3108$. All 38 neighbour displacements and the corresponding side counts appear in \texttt{example.log}.}
+
+\pg{13}{Reproduction and references}
+\resettext
+Use a 64-bit Linux environment with Bash, Python 3.10 or later and a C++17 compiler with signed \texttt{\_\_int128} and the usual GCC builtins. The checker takes all data from this directory. Do not disable assertions. The database comparison is optional.
+
+\begin{center}
+\begin{minipage}{.90\linewidth}
+\begin{verbatim}
+sha256sum -c SHA256SUMS.txt
+bash reproduce.sh audit
+bash reproduce.sh sanitize
+python3 -B tables.py --compare
+\end{verbatim}
+\end{minipage}
+\end{center}
+The last command uses spglib 2.8.0. \texttt{reproduce.sh basic} omits the forward-difference audit. All modes check the operation tables, run the upper-bound calculation, compare the transcript and check the 38-facet example. Figure generation is separate.
+
+\subhead{Where to inspect the argument}
+\texttt{groups.txt} and \texttt{tables.py} give the group inputs. \texttt{domains.py} generates the open regions and rectangular grids. \texttt{axes.py} handles fixed sets. \texttt{check.cpp} performs subdivision, candidate filtering and sign verification. \texttt{audit.hpp} provides the second sign calculation. \texttt{totals.py} checks coverage and counts. \texttt{example.py} verifies the lower-bound example. \texttt{diagram.py} produces the two drawings from its vertices.
+
+\subhead{References}
+{\small
+[E] P. Engel, \emph{\"Uber Wirkungsbereichsteilungen von kubischer Symmetrie}, Zeitschrift f\"ur Kristallographie \textbf{154} (1981), 199--215. See also [IV], p.~1, for the record and space group.
+
+[II] D. Bochi\c{s} and F. Santos, \href{https://arxiv.org/abs/math/0204231}{\emph{On the number of facets of three-dimensional Dirichlet stereohedra II: Non-cubic groups}}, Beitr\"age zur Algebra und Geometrie \textbf{47} (2006), 89--120. We use Table 2.
+
+[III] P. Sabariego and F. Santos, \href{https://arxiv.org/abs/math/0608039}{\emph{On the number of facets of three-dimensional Dirichlet stereohedra III: Full cubic groups}}, arXiv:math/0608039v2, 2008. We use Theorem 1.3 and the appendix on nontrivial stabilizers.
+
+[IV] P. Sabariego and F. Santos, \href{https://arxiv.org/abs/0708.2114}{\emph{On the number of facets of three-dimensional Dirichlet stereohedra IV: Quarter cubic groups}}, arXiv:0708.2114. We use Tables 1 and 2 and compare with Theorem 1.3.
+
+[S] A. Togo, K. Shinohara and I. Tanaka, \href{https://arxiv.org/abs/1808.01590}{\emph{Spglib: a software library for crystal symmetry search}}, arXiv:1808.01590. We use the Hall-number database and conventional crystallographic coordinates.}
+
+\capline{\dc{Scope.} We offer this partial answer for review. It does not exhibit a cell with more than 38 facets.}
+
+\end{document}
