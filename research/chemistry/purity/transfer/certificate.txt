@@ -1,0 +1,4 @@
+29 finite indices, 1769 strictly positive coefficients
+Positive coefficients on both halves: 8 8
+Stability coefficient before rounding down: 61/25000
+PASS

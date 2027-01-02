@@ -1,0 +1,4 @@
+1769 polynomial evaluations against direct central coefficients
+Both degree-seven changes of variable match
+1465 central coefficients, 87788 summand identities
+PASS

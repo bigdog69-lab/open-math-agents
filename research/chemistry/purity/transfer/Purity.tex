@@ -1,0 +1,528 @@
+\documentclass[11pt,letterpaper]{article}
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,mathtools,microtype,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\usepackage[hmargin=.94in,top=.93in,bottom=.93in,headheight=16pt]{geometry}
+\definecolor{ink}{HTML}{132E43}
+\definecolor{blue}{HTML}{145880}
+\definecolor{teal}{HTML}{037B75}
+\definecolor{ocean}{HTML}{73BBC4}
+\definecolor{ice}{HTML}{E8F4F5}
+\definecolor{sand}{HTML}{FBF1DF}
+\definecolor{ochre}{HTML}{AB5409}
+\definecolor{wire}{HTML}{67818F}
+\definecolor{link}{HTML}{0A5489}
+\usepackage[hypertexnames=false,colorlinks=true,urlcolor=link,linkcolor=link,
+pdftitle={Purity of fermionic marginals at positive filling and beyond},
+pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{blue}Fermions \enspace / \enspace Particle marginals}
+\rhead{\small\sffamily\color{teal}Purity at and away from the middle cut}
+\lfoot{\small\sffamily\color{ink}bigdog69-lab \enspace \textbar\enspace 2 January 2027}
+\rfoot{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\newcommand{\bodyfont}{\fontsize{12.55pt}{17.3pt}\selectfont\setlength{\parskip}{6.5pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\dense}{\fontsize{12.3pt}{16.7pt}\selectfont\setlength{\parskip}{5.5pt}\setlength{\abovedisplayskip}{5.5pt}\setlength{\belowdisplayskip}{5.5pt}}
+\newcommand{\airy}{\fontsize{12.92pt}{16.9pt}\selectfont\setlength{\parskip}{6.5pt}\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}}
+\newcommand{\page}[1]{\clearpage\bodyfont\phantomsection\pdfbookmark[1]{#1}{page\thepage}{\LARGE\sffamily\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\subh}[1]{\par\smallskip{\large\sffamily\bfseries\color{blue}#1}\par\nopagebreak}
+\newcommand{\call}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\figcap}[1]{\par{\small\color{ink}#1\par}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\projurl}{https://lefttosolve.com/chemistry/p/fermionic-k-body-purity-slater-maximal}
+\newcommand{\proj}{\href{\projurl}{Left to Solve chemistry}}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\fact}[1]{{\bfseries\color{teal}#1}\enspace}
+\newcommand{\mathtext}{\fontsize{11.55pt}{14.5pt}\selectfont\setlength{\parskip}{5.5pt}\setlength{\abovedisplayskip}{5.8pt}\setlength{\belowdisplayskip}{5.8pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+\setlength{\emergencystretch}{1.3em}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\B}{\binom}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\com}[2]{\big[#1,#2\big]}
+\newcommand{\fall}[2]{#1^{\underline{#2}}}
+\newcommand{\hil}{\mathcal H}
+\newcommand{\evurl}{https://github.com/bigdog69-lab/open-math-agents/tree/b93d47a33503bb39dd6c94cee7c581bc53c99352/research/chemistry/purity}
+\pdfstringdefDisableCommands{\def\enspace{ }}
+\begin{document}
+
+\thispagestyle{first}
+\pdfbookmark[1]{Theorems A and B}{overview}
+{\sffamily\bfseries\color{teal}QUANTUM CHEMISTRY \enspace / \enspace RESEARCH NOTE FOR REVIEW}\par\vspace{10pt}
+{\fontsize{26pt}{29pt}\selectfont\sffamily\bfseries\color{ink}
+Purity of fermionic marginals\\
+at positive filling and beyond\par}
+\bodyfont
+{\color{blue}\sffamily bigdog69-lab with OpenAI Codex \quad\textbar\quad 2 January 2027}\par
+\vspace{4pt}
+Let $\psi$ be a unit vector of $n$ fermions in $d$ orbitals. Let $\rho_r$ be its trace-one marginal on $r$ particle slots. A single Slater determinant has $f_r=1$, where
+\[
+              f_r=\B nr\tr(\rho_r^2),\qquad Z=1-f_1 .
+\]
+The conjecture of Reuvers and the related questions of Carlen, Lieb and Reuvers ask how pure these marginals can be. We give two sufficient conditions for $f_r\le1$.
+
+\call{\fact{A.\ Equal halves.} For $n=2k\ge146$ and $n\le d\le2n$,
+\[
+                       1-f_k\ge Z/500 .
+\]
+This result has an explicit threshold and an exact arithmetic certificate. It covers the high-filling case of an open step on \proj{}.}
+
+\call{\fact{B.\ All cuts.} There is an absolute $c>0$ such that for all sufficiently large $n$ and $n\le d\le c\,n^{7/6}$, the conjecture holds at \emph{every} cut, with equality at a proper cut only for a Slater determinant.}
+
+The second result uses our earlier estimate [3] for small cuts. Using the small-cut theorem of Aquila [1] alone in its place gives exponent $16/15$. Both versions include every fixed positive lower bound on $n/d$ for large enough $n$. The constants in B are asymptotic and give no practical particle threshold here.
+
+\subh{Two mechanisms}
+For A, a sign in an odd transfer between copies removes all disjoint index pairs. This bounds the spectral weights that can raise the middle purity. For B, a different pairing of the two copies controls the second differences of $f_r$. A high peak must then affect an average over nearby cuts.
+
+{\small\color{ink}These are partial results for the unrestricted problem. This note uses the stated results of preprints and awaits independent review. The code checks the finite calculations.}\par
+
+\page{1\enspace Normalization and scope}
+\bodyfont
+Take $\hil=\CC^d$ with orthonormal modes numbered $1,\ldots,d$. Identify $\bigwedge^n\hil$ with the antisymmetric subspace of $\hil^{\otimes n}$ by the isometry sending an ordered basis wedge to the normalized alternating tensor. Put
+\[
+    \Gamma_r=\B nr\rho_r,\qquad
+    P_r=\tr(\Gamma_r^2)=\B nr f_r,\qquad f_0=f_n=1.
+\]
+Complementary marginals have the same nonzero eigenvalues by the Schmidt decomposition. Thus $P_r=P_{n-r}$ and $f_r=f_{n-r}$.
+
+Write $a_j^\dagger,a_j$ for creation and annihilation on exterior Fock space. They satisfy $\{a_j,a_\ell^\dagger\}=\delta_{j\ell}$ and $\{a_j,a_\ell\}=0$. For an ordered subset $I$ write $a_I^\dagger$ for the product of its creators in increasing order and $a_I$ for its adjoint. The Gram matrix of the $a_I\psi$, $|I|=r$, is $\Gamma_r$ up to transposition. Indeed contraction on a basis wedge selects the indicated subset with its shuffle sign. Splitting the normalized tensor into $r$ and $n-r$ slots gives each such selection the factor $\B nr^{-1/2}$. In particular
+\[
+        P_r=\sum_{|I|=|J|=r}
+                    |\langle a_I\psi,a_J\psi\rangle|^2.          \tag{1}
+\]
+\subh{What does the deficit measure?}
+In a natural orbital basis, diagonalizing $\Gamma_1$, write $p_u=\|a_u\psi\|^2$. Each $p_u\in[0,1]$ is the probability of occupation at $u$. Then
+\[
+             \sum_u p_u=n,\qquad n Z=\sum_u p_u(1-p_u).
+\]
+Thus $Z=0$ exactly when all occupations are certain, which means a single determinant up to phase. In that case $\Gamma_r$ projects onto the $r$-subsets of the occupied space, giving $f_r=1$.
+
+\subh{Reading the two proofs}
+Sections 2--8 prove A. Sections 9--12 prove B separately, using a second decomposition and the average and small-deficit bounds of [1]. Section 13 records consequences for mixtures and for the project. The final page lists references and verification commands.
+
+\page{2\enspace Moving particles between copies}
+\dense
+Here are the two-copy identities of [1, Section 4], in the conventions of (1). On the ordinary tensor product of two exterior Fock spaces set
+\[
+ T=\sum_u a_u^\dagger\otimes a_u,\quad \Phi=\psi\otimes\psi,\quad
+ V_r=\frac{\|T^{[r]}\Phi\|^2}{\B nr},\qquad T^{[r]}=T^r/r!.
+\]
+Transfers on distinct modes commute because two signs cancel. Repetition gives zero. The divided power therefore equals $\sum_{|I|=r}a_I^\dagger\otimes a_I$ up to one overall sign. Normal ordering gives
+\[
+ \B nr V_r=\sum_{j=0}^r(-1)^j\B{n-j}{r-j}P_j,\qquad
+ V_r=\sum_{j=0}^r(-1)^j\B rj f_j .                             \tag{2}
+\]
+For the first equality, commuting annihilators past creators leaves $j$ uncontracted indices on each side with sign $(-1)^j$. The common contracted indices on the other copy count $(r-j)$-subsets of the $n-j$ remaining particles. The resulting sum is (1). See [1, Lemma 4.1] for the operator identity.
+
+\subh{Spectral weights}
+The commutator $[T,T^\dagger]$ is the difference in particle numbers. On equal initial particle numbers put $K=T^\dagger T$. Commuting through $r$ transfers gives
+\[
+  (T^\dagger)^r T^r=\prod_{\ell=0}^{r-1}\big(K-\ell(\ell+1)\big).
+\]
+Indeed $K T^r=T^r(K-r(r+1))$ on this subspace. At $r=n+1$ the product vanishes. Let $w_i$ be the squared norm of the projection of $\Phi$ onto the eigenvalue $\lambda_i=i(i+1)$ of $K$, taking zero for absent eigenvalues. They sum to one, and
+\[
+ V_r=\sum_{i=0}^n w_i B_r(i),\qquad
+ B_r(i)=\frac{\B ir\B{i+r}r}{\B nr},\qquad B_1(i)=X_i=\lambda_i/n . \tag{3}
+\]
+In particular $\sum_iw_iX_i=V_1=Z$. The generating polynomial satisfies
+\[
+ F(t)=\sum_{r=0}^n P_rt^r(1-t)^{n-r}
+ =\sum_{r=0}^n\B nr V_r(-t)^r=\sum_i w_i L_i(1-2t),              \tag{4}
+\]
+where $L_i$ denotes the Legendre polynomial with $L_i(1)=1$. Use (2) and the binomial expansion of $L_i$ at 1. Thus $0\le F(t)\le1$ on $[0,1]$ by positivity of the left side and $|L_i(x)|\le1$ on $[-1,1]$.
+
+\page{3\enspace Why odd transfers help}
+\bodyfont
+From here through Section 8 take $n=2k\ge146$. Add unused modes so that $d=2n$. This does not change the nonzero marginal spectra. Define
+\[
+ M_b=\sup f_b(x)
+\]
+over unit states of $n-1$ fermions in $2n$ orbitals.
+
+\call{\fact{Lemma.} For $r$ odd, $1\le r\le n$, one has $V_r\le r M_{r-1} Z$.}
+
+\textit{Proof.} Expand the transfer norm in the natural orbital basis. By the divided-power formula,
+\[
+ \B nr V_r=\sum_{|I|=|J|=r}
+    \langle a_I^\dagger\psi,a_J^\dagger\psi\rangle
+    \langle a_I\psi,a_J\psi\rangle .                            \tag{5}
+\]
+When $I,J$ are disjoint, $a_Ia_J^\dagger=-a_J^\dagger a_I$ since $r$ is odd. Their contribution is $-|\langle a_I\psi,a_J\psi\rangle|^2$. Discard these terms. For each remaining pair take the absolute value, then sum over every common mode $u$. Overcounting is harmless after this step.
+
+For fixed $u$ bound the resulting sum by the product of the Hilbert--Schmidt norms of the two Gram matrices restricted to $I,J$ containing $u$. Deleting $u$ from the labels in the annihilation matrix yields the $(r-1)$-particle matrix of $a_u\psi$ up to transposition and row and column signs. Its norm is at most
+\[
+               p_u\sqrt{\B{n-1}{r-1}M_{r-1}}.
+\]
+For the creation matrix use the unitary $D=\prod_{j=1}^{2n}(a_j+a_j^\dagger)$, which exchanges particles and holes. Each annihilator is conjugated to its creator up to a fixed sign. The vector $D\psi$ again has $n$ particles and $\|a_uD\psi\|^2=1-p_u$. The other norm is thus at most the same square root times $1-p_u$. These estimates also hold for zero vectors by homogeneity.
+
+For clarity, the restriction to sets containing $u$ has exactly the same norm as the full smaller Gram matrix. All rows or columns of that smaller matrix indexed by a set containing $u$ are zero because $a_u^2=0$.
+
+Sum over $u$ and use $\sum_u p_u(1-p_u)=n Z$. Dividing by $\B nr$ proves the claim. \hfill$\square$
+
+
+\page{4\enspace Bounding the moments}
+\bodyfont
+We will use three bounds on (3), all proportional to $Z$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Moment & Upper bound & Input\\
+\midrule
+$V_2$ & $1.552 Z$ & Goel's two-particle estimate [2]\\
+$V_7$ & $7 Z$ & Section 3 and cut 6 of [1]\\
+$\displaystyle\sum_{\substack{9\le r\le n\\r\text{ odd}}}2^{-r} V_r$
+& $.10 Z$ & Section 3 and cut 8 of [1]\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subh{The second transfer}
+By [2, Theorem 1.1], $4D_2\ge(n-16)\Delta$, with $D_2=\B n2(1-f_2)$ and $\Delta=nZ$. By (2),
+\[
+ V_2=1-2f_1+f_2
+     \le\left(\frac32+\frac{15}{2(n-1)}\right)Z
+     \le1.552Z .
+\]
+\subh{The odd transfers}
+Aquila [1, Theorem 1.3] proves $M_6,M_8\le1$. For larger indices we only need $M_{r-1}\le3\sqrt r$. In fact (4) for $N=n-1$ particles, at $t=b/N$ with $b=r-1$, gives
+\[
+ f_b\B Nb t^b(1-t)^{N-b}\le1 .
+\]
+If $1\le b<N$, the binomial mass is at least
+\[
+ \frac{\exp(-1/(12b)-1/(12(N-b)))}{\sqrt{2\pi b(1-b/N)}}
+     \ \ge\ \frac{1}{3\sqrt b}
+\]
+by Stirling's bounds. At the endpoints $f_b=1$. Hence the coefficient of $Z$ in the odd tail is at most
+\[
+ \frac{9}{512}+\sum_{\substack{r\ge11\\r\text{ odd}}}
+       \frac{3r\sqrt r}{2^r}
+ \le \frac{9}{512}+\frac{110}{2048}\frac{1}{1-13/40}<.10 .
+\]
+The successive ratio is at most $(13/11)^{3/2}/4<13/40$.
+
+\page{5\enspace The middle coefficient}
+\dense
+Define $U_r(i)=2^{-r}B_r(i)$ and $Q_i=\sum_{r=0}^n U_r(i)$. Extract the middle Bernstein coefficient from (4) by substituting $t=z/(1+z)$, then multiplying by $(1+z)^n$. Thus $f_k=\sum_i w_i R_i$, with
+\[
+ R_i=\frac{[z^k](1+z)^n L_i((1-z)/(1+z))}{\B nk}.
+\]
+\call{For odd $i$ one has $R_i=0$. For $i=2m$ one has
+\[
+        R_i=(-1)^m c_i Q_i,\qquad c_i=2^{-i}\B i m .          \tag{6}
+\]}
+\subh{A recurrence for $R_i$}
+Use the coefficient integral on $z=e^{2\mathrm{i}\theta}$ with $|\theta|<\pi/2$, where $\mathrm{i}^2=-1$. The factor $z^{-k}$ cancels the phase of $(1+z)^n$. With $u=-\tan\theta$ the result is the integral of $L_i(\mathrm{i}u)$ against the probability density proportional to $(1+u^2)^{-k-1}$ on the real line. Its normalization follows by taking $i=0$. This proves the odd case.
+
+For $i+2\le n$ integrate the derivative of $(1+u^2)^{-k}L_{i+1}(\mathrm{i}u)$. Both boundary terms vanish. Writing $x=\mathrm{i}u$ and using
+$(1-x^2)L'_{i+1}=(i+1)(L_i-xL_{i+1})$
+gives zero mean for $(n-i-1)xL_{i+1}+(i+1)L_i$. Substitute
+$(2i+3)xL_{i+1}=(i+2)L_{i+2}+(i+1)L_i$ to obtain
+\[
+ (n-i-1)(i+2)R_{i+2}=-(i+1)(n+i+2)R_i .
+\]
+
+\subh{A recurrence for $Q_i$}
+For $i+2\le n$ the binomial ratios in (3) give
+\begin{align*}
+ &(n-i-1)U_r(i+2)-(n+i+2)U_r(i)\\
+ &\hspace{35mm}=(2i+3)\big(U_{r-1}(i+1)-U_r(i+1)\big).
+\end{align*}
+Use zero for $U_{-1}$. For $1\le r\le i+2$, divide by $U_{r-1}(i+1)$ and clear $2r(n+1-r)$. The three numerators for $U_r(i+2),U_r(i),U_r(i+1)$ are $(i+r+2)(i+r+1)$, $(i+2-r)(i+1-r)$ and $(i+1+r)(i+2-r)$. For $r=0$ check directly. Summation yields $(n-i-1)Q_{i+2}=(n+i+2)Q_i$, also [1, Lemma 5.2]. Since $Q_0=R_0=1$ and $c_{i+2}/c_i=(i+1)/(i+2)$ for even $i$, (6) follows.
+
+\page{6\enspace A pointwise certificate}
+\bodyfont
+Fix $0\le i\le n$. Suppress $i$ on $U_r,B_r,X$. We claim that
+\begin{equation}
+ R_i\le 1-.485X+.28 B_2+.004 B_7+
+          .20\sum_{\substack{9\le r\le n\\r\text{ odd}}} U_r .   \tag{7}
+\end{equation}
+Every decimal in this certificate is an exact rational number. At $i=0$ there is equality. The first three terms on the right alone are positive, since
+\[
+  B_2=\frac{X(X-2/n)}{2(1-1/n)},\qquad
+  1-.485X+.28 B_2\ge 1-.49X+.14X^2>0 .
+\]
+By (6), only positive multiples of four remain. The next two sections verify them without an upper limit on $n$.
+
+\subh{How the certificate gives the theorem}
+Average (7) against $w_i$. Equations (3) and (4) and the moment estimates of Section 4 imply
+\[
+ \begin{aligned}
+ f_k
+ &\le1-.485 Z+.28 V_2+.004 V_7+
+          .20\sum_{\substack{9\le r\le n\\r\text{ odd}}}2^{-r}V_r\\
+ &\le 1-\big(.485-.28\cdot1.552-.004\cdot7-.20\cdot.10\big)Z\\
+ &= 1-\frac{61}{25000}Z\le1-Z/500 .
+ \end{aligned}
+\]
+\subh{Why a tail term is needed}
+At $n=146$, direct evaluation of the central coefficients gives the following rounded values. They illustrate the calculation and are not used as estimates.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$i$ & 16 & 20 & 24 & 28 & 32\\
+\midrule
+$R_i$ & .498 & .742 & 1.261 & 2.431 & 5.300\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the notation of the project, iteration of the first recurrence in Section 5 gives $R_{2m}=(-1)^m\B{k+m}m\B km/\B{2k}{2m}$. The successive ratios agree, and both expressions start at 1.
+
+At large $i$, controlling $V_2$ alone does not suffice. The tail in (7) grows at the scale of $Q_i$, while the ratio $|R_i|/Q_i$ decreases along even indices.
+
+\page{7\enspace Twenty-nine finite indices}
+\airy
+Take $i=4,8,\ldots,116$. Since $n\ge146$, $n$ need not be enumerated. We check a polynomial inequality at each of these indices.
+
+Write $\fall nr=n(n-1)\cdots(n-r+1)$, with $\fall n0=1$. For these $i$ the right side of (7) minus its left side is
+\[
+ \sum_{r=0}^i (b_r/1000-c_i)\,U_r,\quad
+ U_r=\frac{\B ir\B{i+r}r\,r!}{2^r\fall nr}.
+\]
+The nonzero $b_r$ are
+\[
+ b_0=1000,\quad b_1=-970,\quad b_2=1120,\quad b_7=512,
+ \quad b_r=200\ \ (r\ge9\text{ odd}).
+\]
+Indeed $X=2U_1$, $B_2=4U_2$ and $B_7=128U_7$. The coefficient $c_i$ in (6) is the same in every summand.
+
+\subh{One integer recurrence}
+Set $t=n-146$, $A_{-1}(t)=0$. For $r=0,\ldots,i$ put
+\[
+\begin{aligned}
+ A_r(t)&=(147-r+t) A_{r-1}(t)\\
+ &\quad+\left(2^i b_r-1000\B i{i/2}\right)
+         \B ir\B{i+r}r\,r!\,2^{i-r}.
+\end{aligned}
+\]
+Induction gives $A_i(t)$ equal to the margin in (7) times the positive integer $1000\cdot 2^{2i}\fall ni$. Multiplication by $147-r+t=n-r+1$ accounts for the new denominator in all earlier terms. The function \code{small} in \code{certificate.py} performs this recurrence on lists of integers.
+
+\call{All $1{,}769$ coefficients over the 29 polynomials are strictly positive. This proves (7) for these indices at every $t\ge0$.}
+The separate script \code{crosscheck.py} uses the direct central coefficient, testing $i+1$ values for each degree-$i$ polynomial. The proof only needs the coefficient calculation.
+
+\page{8\enspace All larger indices}
+\dense
+For even $i\ge120$ one has $c_i\le c_{120}<.073$ by the ratio of consecutive central binomial factors. It is enough to bound $.073\sum_r U_r$ by the right side of (7). For $0\le r<i$,
+\[
+ \frac{U_{r+1}}{U_r}=
+       \frac{(i-r)(i+r+1)}{2(r+1)(n-r)}.                         \tag{8}
+\]
+
+\subh{Paying for even indices with adjacent odd ones}
+At even $8\le r<i$, dividing the adjacent ratios gives
+\[
+ \frac{U_r^2}{U_{r-1}U_{r+1}}
+ \le (1+1/r)(1+1/(i-r))\le27/16.
+\]
+Thus $U_r\le.65(U_{r-1}+U_{r+1})$ by AM--GM. Also $U_i\le U_{i-1}$ by (8) at $r=i-1$. In the resulting bound for $\sum_{r=7}^i U_r$, each odd $r\ge9$ receives coefficient at most $1+.65+1=2.65$. Index 7 receives at most $1+.65$. Hence
+\[
+ .073\sum_{r=7}^i U_r\le
+ .162 U_7+.20\sum_{\substack{9\le r\le n\\r\text{ odd}}}U_r .
+\]
+This leaves $.004 B_7-.162U_7=.35U_7$ for the remaining terms.
+
+\subh{A polynomial of degree seven}
+For $0\le r\le6$, (8) and $n\ge146$ give $U_r\le(.52 X)^r/r!$ by replacing the numerator in each ratio by $i(i+1)$ and $n-r$ by $n-5$ in the first six ratios. Also $U_7\ge(.49 X)^7/7!$, since the subtractions $r(r+1)$ from $i(i+1)$ are at most $42$ and $i(i+1)\ge120\cdot121$. It remains to check
+\[
+ p(X)=1-.49X+.14X^2+.35\,\frac{(.49X)^7}{7!}
+                      -.073\sum_{r=0}^6\frac{(.52X)^r}{r!}>0 .
+\]
+Both $p(10+t)$ and $(1+t)^7p(10/(1+t))$ have all eight coefficients positive, as verified over the rationals by \code{seventh}. These two changes cover $X>0$, and $p(0)=.927$. This proves (7) and completes Theorem A. \hfill$\square$
+
+
+\page{9\enspace A second pairing of the copies}
+\dense
+We now prove B independently of A. Return to arbitrary $d\ge n$. Replace $\Phi$ by $\xi=\psi\otimes\overline\psi$, conjugating the second space, and write
+\[
+ C=\sum_u a_u\otimes\overline{a_u},\qquad C^{[s]}=C^s/s!,
+ \qquad [C,C^\dagger]=d-N_1-N_2 ,
+\]
+where $N_1,N_2$ are the two number operators. Indeed different modes commute in these paired operators, and the equal-mode commutator is $1$ minus the two occupations. Use $D=C^\dagger$, with the same divided-power convention.
+
+For each bidegree $(j,j)$ call vectors in $\ker C$ primitive. For a primitive vector $v$ of that bidegree the commutator gives
+\[
+ C D^{[b]}v=(d-2j-b+1)D^{[b-1]}v,\quad b\ge1,\qquad
+ \|D^{[b]}v\|^2=\B{d-2j}b\|v\|^2 .
+\]
+The first identity follows by summing $d-2j-2s$ for $0\le s<b$ and dividing by $b$. The norm identity follows by adjunction. In particular $b=1$ excludes nonzero primitive vectors with $2j>d$.
+
+\subh{A positive expansion}
+Split each bidegree orthogonally as $\ker C\oplus\operatorname{im}D$, starting at $(n,n)$ and continuing downwards. This gives
+\[
+      \xi=\sum_{j=0}^{\min(n,d-n)}D^{[n-j]}v_j,\qquad Cv_j=0.
+\]
+The range restriction follows from the norm formula. Descendants of distinct primitive degrees in a common bidegree are orthogonal by adjunction and the lowering identity. Applying $C^{[n-r]}$ kills all terms with $j>r$. On the others it gives $\B{d-r-j}{n-r}D^{[r-j]}v_j$.
+
+Now $\|C^{[n-r]}\xi\|^2=P_{n-r}=P_r$ by (1), since the two contractions in each summand are conjugates. To square each term use
+\[
+ \B{d-r-j}{n-r}\B{d-2j}{r-j}=\B{d-2j}{n-j}\B{n-j}{r-j}.
+\]
+This gives
+\[
+ f_r=\sum_j H_j p_j(r),\qquad H_j=\B{d-2j}{n-j}^{\!2}\|v_j\|^2,\qquad
+ p_j(r)=\frac{\B{n-j}{r-j}^{\!2}}{\B{d-2j}{r-j}\B nr}              \tag{9}
+\]
+for $r\ge j$, with $p_j(r)=0$ below $j$. We will exploit the nonnegative weights $H_j$ without estimating their sizes.
+
+\page{10\enspace Controlling downward curvature}
+\bodyfont
+Set $A_r=r(n+1-r)$, $h=d-n$ and $z_j=j(d+1-j)$. For $j\le r$ and $1\le r<n$ the successive ratios of (9) are
+\[
+ \frac{p_j(r-1)}{p_j(r)}=1+\frac{hr-z_j}{A_r},\qquad
+ \frac{p_j(r+1)}{p_j(r)}=\frac{A_{r+1}}{A_{r+1}+h(r+1)-z_j}.
+\]
+The first holds also at $r=j$, where it is zero. The second denominator is $y=(r+1-j)(d-r-j)>0$. Write $\Delta^2p(r)=p(r-1)-2p(r)+p(r+1)$. Then
+\[
+ \begin{aligned}
+ \frac{\Delta^2p_j(r)}{p_j(r)}
+  &=\frac{y}{A_r}+\frac{A_{r+1}}{y}-1-\frac{A_{r+1}+h}{A_r}\\
+  &\ge-\frac{h+(\sqrt{A_{r+1}}-\sqrt{A_r})^2}{A_r}.
+ \end{aligned}
+\]
+For $r<j$ the second difference itself is nonnegative. Summing proves
+\call{\[
+ \Delta^2 f_r\ \ge\
+    -\frac{h+(\sqrt{A_{r+1}}-\sqrt{A_r})^2}{A_r}\ f_r .
+\]}
+\subh{What this means near a cut}
+Fix $4\le k\le n/2$. On $k/2\le r\le3k/2$ we have $A_r\ge kn/8$ and
+\[
+ (\sqrt{A_{r+1}}-\sqrt{A_r})^2
+         \le |A_{r+1}-A_r|=|n-2r|\le n .
+\]
+Let $M$ be the largest $f_r$ among all cuts, including the endpoints, of all pure unit states with the given $n,d$. This is a maximum by compactness and $M\ge1$. Hence on this interval
+\[
+                  \Delta^2 f_r\ge -B M,\qquad B=16d/(kn).
+\]
+We have allowed a factor of two to simplify the extension off the interval.
+
+\page{11\enspace From nearby cuts to a single cut}
+\dense
+For any of these states write $q=(f_{k+1}-f_{k-1})/2$. We have, for every integer $s$ with $0\le k+s\le n$,
+\[
+        f_{k+s}\ge f_k+q s-\tfrac12 BM s^2.                    \tag{10}
+\]
+On $|s|\le k/2$ the sequence $f_{k+s}+BM s^2/2$ is convex by Section 10. Its consecutive slopes are nondecreasing and $q$ lies between the slopes adjacent to zero. This proves (10) on the interval. For $|s|\ge k/2$, use $B\ge16/k$ and $|q|\le M/2$. Then $1+|s|/2-8s^2/k\le0$, so the right side is nonpositive.
+
+\begin{center}
+\begin{tikzpicture}[x=0.84cm,y=2.6cm]
+  \fill[ice](-6.6,0) rectangle (6.6,1.10);
+  \draw[wire!70] (0,0)--(0,1.07);
+  \draw[wire!90] (-6.6,0)--(6.6,0);
+  \foreach \s in {-6,-3,0,3,6}{
+    \draw[wire](\s,0)--(\s,-.035);
+    \node[below,ink,font=\footnotesize] at (\s,-.035) {$\s$};
+  }
+  \draw[ochre,thick,domain=-6:6,samples=50] plot(\x,{.90-.02*\x*\x});
+  \foreach \s in {-6,...,6}\fill[teal] (\s,{.90-.009*\s*\s}) circle(2.4pt);
+  \node[right,ink,font=\small] at (6.75,0) {$s$};
+  \node[right,teal,font=\small] at (6.75,.61) {$f_{k+s}/M$};
+  \node[right,ochre,font=\small] at (6.75,.23) {lower bound};
+\end{tikzpicture}
+\end{center}
+\figcap{Illustration of (10) with $q=0$ and $B=.04$. The dots form a sample sequence satisfying the curvature inequality. No physical state is assumed.}
+
+For any law of $J$ on $\{0,\ldots,n\}$ of mean $k$, (10) gives
+\[
+           f_k\le \E f_J+\frac{8d}{kn}M\operatorname{Var}(J).
+\]
+\subh{Two estimates from Aquila}
+By [1, Proposition 3.1], there is an absolute $C_1$ such that for any fixed $a\ge2$ and sufficiently large $k$ depending on $a$, uniformly for $n\ge2k$, there exists a mean-$k$ law with
+\[
+            \operatorname{Var}(J)\le4a k^{2/3},\qquad
+            \E f_J\le1-Z/1280+C_1 a^{-3/4}.
+\]
+Consequently
+\call{\[
+       f_k\le1-Z/1280+C_1 a^{-3/4}
+                            +\frac{32 a d}{n k^{1/3}} M .       \tag{11}
+\]}
+Also, by [1, Proposition 3.2], there is an absolute $C_4\ge1$ such that for each state and sufficiently large $k\le n/2$,
+\[
+              f_k\le 1-Z/2560+C_4 Z^2(1+M).                   \tag{12}
+\]
+Here we used that the auxiliary state in that proposition is a unit vector of the \emph{same} $n$-particle space. We use (12) for small $Z$ and (11) for larger $Z$.
+
+\page{12\enspace Closing the maximum argument}
+\dense
+Take $k$ to be the size of the smaller part of a proper cut. For all sufficiently large $n$, we use either of these small-cut inputs, each uniform over $d$.
+\begin{center}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Source & $\beta$ & $\kappa$ & Sufficient condition when $k\ge2$ & Bound\\
+\midrule
+{[3]} & $1/2$ & $1/32$ & $n\ge2(k+256 k^2)$ & $1-f_k\ge Z/(132 k^2)$\\
+{[1, (1.4)]} & $1/5$ & $1/8$ & $n\ge2(k+4096 k^5)$ & $1-f_k\ge Z/(132 k^2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each row $2\le k\le\kappa n^\beta$ ensures its sufficient condition. For $k=1$ the deficit is $Z$.
+
+\subh{Fix the constants in order}
+Put $z_0=1/(10240 C_4)$, then fix $a\ge2$ so that $C_1a^{-3/4}\le z_0/5120$. Choose $c>0$ with $32ac\le\kappa^{1/3} z_0/5120$. Assume
+\[
+                    d\le c\,n^{1+\beta/3}.
+\]
+For $k>\kappa n^\beta$ both (11) and (12) apply once $n$ is sufficiently large. The coefficient of $M$ in (11) is at most $z_0/5120$.
+
+\subh{Exclude an excess}
+If $M>1$, the maximizing state has $Z>0$ and the maximizing cut must have $k>\kappa n^\beta$. If $Z\ge z_0$, (11) implies
+\[
+  (1-z_0/5120)(M-1)\le -Z/1280+2z_0/5120<0 .
+\]
+If $0<Z<z_0$, (12) instead implies
+\[
+  (1-C_4 Z^2)(M-1)\le-Z/2560+2C_4 Z^2<0 .
+\]
+Both coefficients on the left are positive. This proves $M=1$.
+
+Apply the same inequalities again to any state. In both cases at these larger cuts we get $1-f_k\ge Z/5120$. Combining with the small cuts gives
+\[
+                   1-f_k\ge\frac{Z}{5120+132 k^2}.
+\]
+This proves B with the first row and its stated variant with the second. \hfill$\square$
+
+
+\page{13\enspace Consequences and limits}
+\dense
+\subh{All middle cuts at or above half filling}
+Let $n=2k-1\ge145$. Adjoin a new occupied orbital by wedging $\psi$ with its unit basis vector. In the new $2k$-particle state, $\Gamma'_k$ is block diagonal with blocks $\Gamma_k,\Gamma_{k-1}$, up to a unitary identification. Indeed the two groups of contracted subsets, according to the presence of the new orbital, leave that orbital in orthogonal occupation sectors. The one-particle matrix just gains an eigenvalue 1. Thus
+\[
+                  f'_k=f_k=f_{k-1},\qquad Z'=\frac n{n+1}Z.
+\]
+If $d\le2n+1$ then $d+1\le 2(n+1)$. The unrounded coefficient in Section 6 gives $1-f_{k-1}\ge Z/500$ since $(61/25000)(145/146)>1/500$. For smaller particle counts our earlier finite result [4] gives $1-f_{\lfloor n/2\rfloor}\ge Z/16$ through $n=201$, with no restriction on $d$. Together with A this yields
+\call{For every $n\ge2$ and $d\le2n+(n\bmod 2)$, one has $1-f_{\lfloor n/2\rfloor}\ge Z/500$.}
+
+\subh{Mixtures and entropy}
+At each proper cut covered by the results, convexity of squared Hilbert--Schmidt norm gives $f_r\le1$ also for mixtures. Equality forces all pure states in a spectral ensemble to be Slater determinants with identical $r$-particle marginals. Their one-particle marginals then coincide, hence so do their occupied spaces. They describe one ray. The entropy bound $S(\rho_r)\ge\log\B nr$ follows from $S(\rho_r)\ge-\log\tr(\rho_r^2)$ by Jensen's inequality, with the same equality case.
+
+\subh{Connection with a project step}
+The \href{https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/fermionic-k-body-purity-slater-maximal.R1.H2.R3.H4.R1.H4.R1.lean}{high-filling hypothesis H1} on \proj{} has $n=2k\ge146$ and $d\le2n$. Write $W$ for its local cross term called $Z$. The project identity \code{ExteriorCuts.split\_purity} gives $f_k=P+Q+2W$. The assumptions $a+b=1$ and $b(P+W)=a(Q+W)$ imply $Q+W=b f_k$. Thus A gives the required $Q+W\le b$ since $b>0$. This is a mathematical implication. The article does not give a Lean proof of H1. The general question still allows arbitrarily many orbitals.
+
+\page{14\enspace Sources and verification}
+\bodyfont
+\subh{Inputs}
+[1] Wren Aquila, \href{https://hexagonmath.org/2612.05730}{\emph{Sharp entropy bounds for fermionic reduced density matrices}}, 2612.05730v1, December 2026. Used for fixed small cuts, an alternative small-cut threshold, the transfer identities, and Propositions 3.1 and 3.2. Sections 10 and 11 convert the averaged estimate into a pointwise purity bound.
+
+[2] Dave Goel, \href{https://doi.org/10.5281/zenodo.25452018}{\emph{The Carlen--Lieb--Reuvers (2016) Purity and Entropy Conjectures Are True for Fermionic Reduced Density Matrices}}, v4. We use only the inequality $4D_2\ge(n-16)\Delta$ from Theorem 1.1, for pure states and $n\ge146$.
+
+[3] bigdog69-lab with OpenAI Codex, \href{\evurl/threshold}{\emph{A smaller quadratic threshold for fermionic purity}}, 31 December 2026. The estimate for $n\ge2(k+256k^2)$ is used to get exponent $7/6$ in B.
+
+[4] bigdog69-lab with OpenAI Codex, \href{\evurl/cross}{\emph{Purity at the middle cut for 2 to 201 fermions}}, December 2026. Used only in the combined result in Section 13.
+
+\subh{Reproducing the checks}
+Run these from the accompanying directory with standard Python 3.11 or later. No third-party packages are required.
+\begin{quote}\ttfamily
+python3 -I certificate.py\\
+python3 -I crosscheck.py\\
+python3 -I states.py
+\end{quote}
+\code{certificate.py} proves the finite polynomial claims of Sections 7 and 8 by exact arithmetic. The other two are independent checks of parts of the argument. The first compares the polynomial values with the original coefficient extraction and tests both recurrences on a finite range. The second uses 68 small states with Gaussian integer amplitudes, normalizing through squared norms.
+
+The examples cannot establish either theorem. The scripts do not check the cited papers, the exterior algebra arguments or the asymptotic estimates.
+
+\end{document}
