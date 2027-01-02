@@ -65,8 +65,8 @@ J sq(const J& x){
  return {0,max(timesUp(x.h,x.h),timesUp(x.l,x.l))};
 }
 const J r=rt(2)-1,ws=4*sq(r),r3=sq(r)*r;
-const R goal=R(8063)/10000;
-constexpr int costCap=3200,N=4,D=1800;
+const R goal=R(8060)/10000;
+constexpr int costCap=3500,N=8,D=1800;
 int bands[N][N][D+1];
 R loCos[D+1],hiCos[D+1];
 bool distant(int j){return j>=2;}
@@ -92,29 +92,56 @@ void configure(){
 
  }
  fclose(f);
- // Preserve the actual labels along each chain of non-near rays.
- // First build the prices of all excursions returning to the near set.
+ // Convolve the two exterior sectors of a near-to-near excursion
+ // first. We keep the two endpoint labels, then add the interior cost.
  constexpr int inf=20000000,totalAngle=2*D;
  int gap[2]={700,540};
  static int ex[2][2][totalAngle+1];
  for(int i=0;i<2;i++)for(int j=0;j<2;j++)for(int k=0;k<=totalAngle;k++)
   ex[i][j][k]=k<=D?bands[i][j][k]:inf;
- for(int a=0;a<2;a++)for(int last=2;last<=3;last++){
-  int f[totalAngle+1][N];
-  for(int n=0;n<=totalAngle;n++)for(int j=2;j<=last;j++)
-    f[n][j]=n<=D?bands[a][j][n]:inf;
-  for(int n=0;n<=totalAngle;n++){
-    if(last==3){
-     f[n][2]=min(f[n][2],f[n][3]+bands[2][3][0]);
-     f[n][3]=min(f[n][3],f[n][2]+bands[2][3][0]);
-    }
-    for(int i=2;i<=last;i++)for(int j=0;j<=last;j++){
-     int lo=j>=2?1:last==3?max(0,gap[a]+gap[j]-n):0;
-     for(int k=lo;k<=min(D,totalAngle-n);k++){
-      int &z=j>=2?f[n+k][j]:ex[a][j][n+k];
-      z=min(z,f[n][i]+bands[i][j][k]);
+ int inner[2][totalAngle+1];
+ for(int mode=0;mode<2;mode++){
+   inner[mode][0]=0;
+   for(int k=1;k<=totalAngle;k++)inner[mode][k]=inf;
+   for(int d=1;d<=D;d++){
+     int v=inf;
+     for(int i=mode+2;i<N;i++)for(int j=mode+2;j<N;j++)v=min(v,bands[i][j][d]);
+     insist(0<=v&&v<=costCap);
+     for(int k=d;k<=totalAngle;k++)
+       inner[mode][k]=min(inner[mode][k],v+inner[mode][k-d]);
+   }
+ }
+ // Verify the derivative estimates in tenths of a degree for each
+ // 0.01 unit of support. A rational upper bound for pi suffices.
+ const int cut0[7]={0,0,0,540,620,640,660};
+ const int units[7]={0,0,0,12,15,17,19};
+ auto gapBound=[&](int i,int j){
+   int t=0;
+   for(int k=min(i,j)+1;k<max(i,j);k++){
+     int from=cut0[k],to=k==6?690:cut0[k+1];
+     Z z=Z(22)*units[k];
+     insist(z*z*(718*718-from*from)<Z(18000*7)*(18000*7));
+     t+=units[k]*((to-from)/10);
+   }
+   return t;
+ };
+ for(int a=0;a<2;a++)for(int b=0;b<2;b++){
+  for(int first=2;first<N;first++)for(int last=2;last<N;last++){
+   int outer[totalAngle+1];
+   fill(outer,outer+totalAngle+1,inf);
+   for(int x=0;x<=D;x++){
+     int w=bands[a][first][x];
+     for(int z=0;z<=D;z++)
+        outer[x+z]=min(outer[x+z],w+bands[last][b][z]);
+   }
+   int start=(first==2&&last==2)?0:gap[a]+gap[b];
+   int through=gapBound(2,first)+gapBound(last,2);
+   for(int y=gapBound(first,last);y<=totalAngle;y++){
+     int c=inner[y<through][y];
+     for(int u=max(0,start-y);u+y<=totalAngle;u++){
+       ex[a][b][y+u]=min(ex[a][b][y+u],c+outer[u]);
      }
-    }
+   }
   }
  }
  // Join successive excursions.  The two directions have identical cost.
@@ -234,7 +261,7 @@ R longTerm(J s[6],int e){
  lambda.h=min(R(1),max(R(0),lambda.h));
  lambda.l=min(R(1),max(R(0),lambda.l));
  if(high.l<in.h)lambda.l=0;
- lambda=lambda*(mix?1017:686)/100000;
+ lambda=lambda*(mix?1017:746)/100000;
  R cost=(6*lambda/(v.len*v.product)).h;
  J w=mix?ws:J(2);
  J t=(s[e]+2-w)/(2*s[e]);
@@ -263,15 +290,19 @@ R longTerm(J s[6],int e){
 vector<int> classes(int k,const Shape& v,int i,const J& edgeSquare){
  const J& m=v.mean[i];
  R l=m.l*100,u=timesUp(m.h,100);
- R bound=isS(k)?84:213;
+ R bound=isS(k)?84:209;
  vector<int> result;
  if(l<=bound)result.push_back(isS(k)?1:0);
  if(bound<u){
    J w=isS(k)?ws:J(2);
    J support=(m-edgeSquare/2+ws-w)/(2*rt(v.height[i]));
    J test=100*support;
-   if(test.l<54)result.push_back(2);
-   if(54<=test.h)result.push_back(3);
+   int edge[]={0,0,0,54,62,64,66,69};
+   for(int t=2;t<N;t++){
+     if(t>2 && test.h<edge[t])continue;
+     if(t+1<N && edge[t+1]<=test.l)continue;
+     result.push_back(t);
+   }
  }
  insist(!result.empty());
  return result;

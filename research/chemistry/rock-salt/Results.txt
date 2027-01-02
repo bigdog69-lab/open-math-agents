@@ -1,20 +1,20 @@
 Verified 25941604 potential inequalities. Returning cost 0.
 small=0 pass=0 nodes=149 PSD cuts=3 inequality=72 max depth=10
-small=1 pass=0 nodes=157327 PSD cuts=22861 inequality=55803 max depth=75
-small=2 pass=0 nodes=204513 PSD cuts=30256 inequality=72001 max depth=46
-small=2 pass=1 nodes=4383567 PSD cuts=398846 inequality=1792938 max depth=88
-small=3 pass=0 nodes=135475 PSD cuts=19416 inequality=48322 max depth=35
-small=3 pass=1 nodes=3654501 PSD cuts=372123 inequality=1455128 max depth=86
-small=4 pass=0 nodes=11721 PSD cuts=2092 inequality=3769 max depth=33
-small=4 pass=1 nodes=3819759 PSD cuts=511903 inequality=1397977 max depth=67
+small=1 pass=0 nodes=157815 PSD cuts=22836 inequality=56072 max depth=66
+small=2 pass=0 nodes=232649 PSD cuts=31261 inequality=85064 max depth=46
+small=2 pass=1 nodes=4153851 PSD cuts=411060 inequality=1665866 max depth=85
+small=3 pass=0 nodes=136461 PSD cuts=19527 inequality=48704 max depth=35
+small=3 pass=1 nodes=3738183 PSD cuts=294759 inequality=1574333 max depth=73
+small=4 pass=0 nodes=11741 PSD cuts=2095 inequality=3776 max depth=33
+small=4 pass=1 nodes=3472833 PSD cuts=289581 inequality=1446836 max depth=65
 PASS
 Minimum returning score 0
-small 0 pass 0: 1339 boxes, 55 separated, depth 25
-small 1 pass 0: 914567 boxes, 128186 separated, depth 90
-small 2 pass 0: 780317 boxes, 94178 separated, depth 62
-small 2 pass 1: 17239483 boxes, 1526687 separated, depth 90
-small 3 pass 0: 974069 boxes, 107699 separated, depth 45
-small 3 pass 1: 9118577 boxes, 870834 separated, depth 86
-small 4 pass 0: 172463 boxes, 27197 separated, depth 34
-small 4 pass 1: 14171291 boxes, 1875698 separated, depth 70
+small 0 pass 0: 1349 boxes, 55 separated, depth 25
+small 1 pass 0: 929801 boxes, 129868 separated, depth 78
+small 2 pass 0: 900227 boxes, 97901 separated, depth 69
+small 2 pass 1: 15676495 boxes, 1432075 separated, depth 95
+small 3 pass 0: 982167 boxes, 108253 separated, depth 45
+small 3 pass 1: 9658305 boxes, 720154 separated, depth 79
+small 4 pass 0: 172823 boxes, 27263 separated, depth 34
+small 4 pass 1: 13002103 boxes, 978603 separated, depth 65
 PASS (MPFR 4.2.2)

@@ -191,7 +191,7 @@ struct View{
 // respectively; the peak is in squared length. Cosine clip in thousandths.  The mark threshold is
 // in thousandths.  The maximum coefficient is in hundred-thousandths.
 struct Rule{I low,high,peak,mark,k,clip;};
-constexpr Rule pairL={2680,2701,7243,16,686,265};
+constexpr Rule pairL={2680,2701,7243,16,746,265};
 constexpr Rule pairM={2054,2078,4277,21,1017,96};
 I ramp(I s,const Rule& p,bool up){
  I l=p.low*p.low,b=p.peak*1000-l;
@@ -254,16 +254,20 @@ I longCharge(const Box& b,int e){
 }
 
 
-constexpr I target=8063*Q/10000;
-constexpr int classes=4,K=10,M=180*K,T=2*M,rate=8,cap=3200;
+constexpr I target=8060*Q/10000;
+constexpr int classes=8,K=10,M=180*K,T=2*M,rate=8,cap=3500;
 int cost[classes][classes][M+1];
 bool far(int i){return i>=2;}
 constexpr int reach[2]={70*K,54*K};
-int center[T+1],tip[2][2][T+1],bridge[2][2][T+1],walk[2][T+1];
-int outside(int a,int high,int k){
- int c=cost[a][2][k];
- return high?min(c,cost[a][3][k]):c;
+// For any two successive rays the angular separation dominates the
+// difference of support angles. These lower bounds are in tenths of a degree.
+constexpr int steps[classes]={0,0,0,0,96,126,160,217};
+constexpr int threshold[classes]={0,0,0,54,62,64,66,69};
+int separation(int a,int b){
+ if(a>b)swap(a,b);
+ return b<=a+1?0:steps[b]-steps[a+1];
 }
+int center[2][T+1],tip[2][classes][T+1],bridge[2][2][T+1],walk[2][T+1];
 void walks(){
  FILE* f=std::fopen("Scores.txt","r");
  check(f,"Scores.txt");
@@ -278,28 +282,42 @@ void walks(){
    }
  }
  std::fclose(f);
- // Collapse any string of non-near rays. Allow its internal sectors
- // arbitrary labels 2 or 3, even if the endpoints do not match.
+ // Mode 0 allows all interior rays to take any far label. Mode 1
+ // requires every interior ray to be high (label at least three).
  constexpr int big=100000000;
- int w[M+1];
- for(int k=0;k<=M;k++)w[k]=min({cost[2][2][k],cost[2][3][k],cost[3][3][k]});
- center[0]=0;
- for(int n=1;n<=T;n++){
+ for(int h=0;h<2;h++){
+  int w[M+1];
+  for(int k=0;k<=M;k++){
+   w[k]=big;
+   for(int i=2+h;i<classes;i++)for(int j=i;j<classes;j++)w[k]=min(w[k],cost[i][j][k]);
+  }
+  center[h][0]=0;
+  for(int n=1;n<=T;n++){
    int c=big;
-   for(int k=1;k<=min(n,M);k++)c=min(c,w[k]+center[n-k]);
-   center[n]=c;
+   for(int k=1;k<=min(n,M);k++)c=min(c,w[k]+center[h][n-k]);
+   center[h][n]=c;
+  }
  }
- for(int a=0;a<2;a++)for(int b=0;b<2;b++)for(int n=0;n<=T;n++){
-   int c=big;
-   for(int k=0;k<=min(n,M);k++)c=min(c,outside(a,b,k)+center[n-k]);
-   tip[a][b][n]=c;
+ // b is the last far label. Index 1 denotes the special case with
+ // no high rays. In that case the first and last far labels equal 2.
+ for(int a=0;a<2;a++)for(int b=1;b<classes;b++){
+  auto u=tip[a][b];
+  for(int n=0;n<=T;n++)u[n]=big;
+  for(int f=2;f<(b==1?3:classes);f++){
+   int m=b==1?0:separation(f,b);
+   int g=b==1?0:separation(f,2)+separation(2,b);
+   for(int k=0;k<=M;k++)for(int y=m;y+k<=T;y++){
+     // If the string goes through label 2 then its span is at least g.
+     u[k+y]=min(u[k+y],cost[a][f][k]+center[y<g][y]);
+   }
+  }
  }
- for(int a=0;a<2;a++)for(int j=0;j<2;j++)for(int n=0;n<=T;n++){
-   int c=n<=M?cost[a][j][n]:big;
-   // A path with a high ray has total angle at least the indicated sum.
-   int b=n>=reach[a]+reach[j];
-   for(int k=0;k<=min(n,M);k++)c=min(c,tip[a][b][n-k]+outside(j,b,k));
-   bridge[a][j][n]=c;
+ for(int i=0;i<2;i++)for(int j=0;j<2;j++)for(int n=0;n<=T;n++){
+   int c=n<=M?cost[i][j][n]:big;
+   for(int b=1;b<(n>=reach[i]+reach[j]?classes:2);b++)
+    for(int k=0;k<=min(n,M);k++)
+     c=min(c,tip[i][b][n-k]+cost[j][b==1?2:b][k]);
+   bridge[i][j][n]=c;
  }
  // Minimum cost from a near large center, alternating positive
  // increments with the closure of the zero increments.
@@ -353,15 +371,18 @@ constexpr I shortFloor=289*Q/400,shortCeil=(289*Q+399)/400;
 int ray(const Box& b,int e,int i,const View& v,int k){
  int a=idx(i,A[e]),d=idx(i,B[e]);
  I l=b.l[a]+b.l[d],h=b.u[a]+b.u[d];
- I cut=(small(i)?84:213)*Q;
+ I cut=(small(i)?84:209)*Q;
  int mask=50*l<=cut?(small(i)?2:1):0;
  if(50*h>cut){
-   // Test whether the support (mean - length^2/2 + wS - wi)
-   // divided by twice the projected height is at least 54/100.
+   // Compare the support against each cutoff using outward bounds.
    I lo=fl(l-b.u[e],2),hi=ce(h-b.l[e],2);
    if(!small(i)){lo+=w0-2*Q;hi+=w1-2*Q;}
-   if(50*lo<54*ru(v.hi[k]))mask|=4;
-   if(50*hi>=54*rd(v.lo[k]))mask|=8;
+   const I p=rd(v.lo[k]),q=ru(v.hi[k]);
+   for(int t=2;t<classes;t++){
+     if(t>2 && 50*hi<threshold[t]*p)continue;
+     if(t+1<classes && 50*lo>=threshold[t+1]*q)continue;
+     mask|=1<<t;
+   }
  }
  return mask;
 }
