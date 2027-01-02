@@ -1,5 +1,7 @@
 # Purity of fermionic reduced states
 
+**[Uniform purity at large particle numbers](stability/Stability.pdf)** · Proposed asymptotically sharp stability constants at all cuts, without an upper bound on the orbital dimension. No explicit particle threshold. [Paper for review, sources and checks](stability/README.md)
+
 **[Positive filling and beyond](transfer/Purity.pdf)** · Equal halves at $n\ge146$, $d\le2n$ by a bound for odd transfers. A separate argument covers every cut for all sufficiently large $n$ and $d\le c n^{7/6}$, with an absolute $c>0$. [Proof for review and exact checks](transfer/README.md)
 
 **[Smaller quadratic threshold](threshold/Threshold.pdf)** · For $k\ge 2$ and $a\ge 256k^2$ the purity bound holds in arbitrary finite dimension. This matches the cubic threshold at two and improves it thereafter. [Proof for review, code and exact checks](threshold/README.md)

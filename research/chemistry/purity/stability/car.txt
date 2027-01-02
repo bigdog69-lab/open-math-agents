@@ -1,0 +1,4 @@
+1 modes: 16 ordered pairs of normal monomials, 2 Fock inputs each. PASS
+2 modes: 256 ordered pairs of normal monomials, 4 Fock inputs each. PASS
+3 modes: 4096 ordered pairs of normal monomials, 8 Fock inputs each. PASS
+4 modes: 65536 ordered pairs of normal monomials, 16 Fock inputs each. PASS

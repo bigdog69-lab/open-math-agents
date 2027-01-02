@@ -1,0 +1,72 @@
+\section{An estimate for a family of operators}\label{sec:family}
+
+Our goal is the following estimate up to logarithmic powers of the cut size.
+\begin{proposition}\label{high}
+For $1\le j\le J_0$ and $a=2j-1$ or $2j$,
+\[
+             \|W(v)\xi\|\le T_a\|v\|,\qquad \xi\in\mathcal A_j .
+\]
+\end{proposition}
+
+We use induction on $j$. The pair of degrees at $j=1$ follows from the anticommutation relations and Lemma~\ref{smallq}. Fix $j\ge2$ and assume the estimate through $2j-2$. In this section a \emph{lower degree letter} means $W(v)/T_a$, $\|v\|\le1$, $a\le2j-2$. Fix $\xi\in\mathcal A_j$ and abbreviate $m=m_0$, $T=T_{2j-2}$. We first prove a bound for positive linear combinations of squares at level $2j-2$. Its dependence on the operator norm of the coefficients is essential. We adapt the Gaussian symmetrization and marked-pair argument of \cite[Section 5.3]{zhao}.
+
+\vb{Continuation of a product.}
+If $V$ is an average of words in lower degree letters and $F$ a word of such letters, with combined length at most $3m$, then
+\begin{equation}\label{cont}
+             \|FV\xi\|\le\|V\xi\|+\exp(-L^{70}).
+\end{equation}
+Indeed, until the intermediate norm falls below $\theta$, every normalized intermediate vector belongs to $\mathcal A_{j-1}$ by concatenation of the entire expression. Thus the inductive bound applies to each next letter. After such a fall the product has final norm at most $\theta\exp(CmJ_0\log L)\le\exp(-L^{70})$. In particular a single word applied to $\xi$ has norm at most one, including in the latter case.
+
+\vb{Swapping two letters.}
+If one of two lower degree letters has even degree, their commutator is a sum of products of two lower degree letters with total absolute coefficient weight at most $k^{-1/3}$. For positive degrees $a,b$, by the coefficient relations this weight is at most
+\begin{equation}\label{ratios}
+       2\sum_{h=1}^{\min(a,b)}(16J_0)^h\,
+          \frac{T_{a-h}T_{b-h}}{T_a T_b}.
+\end{equation}
+The one-step ratios are $L^{15}/\sqrt n$ at even degree and $L^{-5}$ at odd degree. Every two-step ratio is $L^{10}/\sqrt n$. The term $h=1$ therefore costs $O(J_0 L^{30}/\sqrt n)$, $h=2$ costs $O(J_0^2 L^{20}/n)$, and each further pair of drops uses the latter factor. These bounds imply the assertion. They also hold for the expression \eqref{ratios} if the two starting degrees are as high as $2j$ with one even. Use of the induction bound in such a case will be specified separately.
+
+\begin{lemma}\label{family}
+For a positive operator $H_*=\sum_i g_i v_i v_i^*$ on $\bigwedge^{2j-2} V_0$ in an orthonormal eigenbasis,
+\begin{equation}\label{fam}
+ \sum_i g_i\|W(v_i)\xi\|^2
+        \le 8e T^2\left(\|H_*\|+\frac{\tr H_*}{m}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Normalize $\sum_i g_i=1$, the zero case being immediate. Write
+\[
+  \lambda=\max_i g_i,\qquad
+  \beta=4e(\lambda+1/m),\qquad U_i=W(v_i)/T.
+\]
+For $s$ independent indices $I$ with probabilities $g_i$, let $V_I$ be the average of the $s!$ products of the corresponding $U_i$ in all orders, including repetitions. We first show
+\begin{equation}\label{sym}
+                  \E\|V_I\xi\|^2\le [e(\lambda+1/s)]^s
+                         \quad(1\le s\le m).
+\end{equation}
+Take independent standard circular complex Gaussians $z_i$ with $\E|z_i|^2=1$. The squared norm on $\xi$ of the $s$th power of $\sum_i\sqrt{g_i}z_i U_i$, averaged over the $z_i$, equals $s!\E\|V_I\xi\|^2$. Indeed a vector of multiplicities $s_i$ gives $s!/\prod s_i!$ orderings, and the distinct monomials are orthogonal with squared norms $\prod s_i!$. By orthonormality the linear combination divided by $\sqrt R$, $R=\sum_i g_i |z_i|^2$, is a lower degree letter almost surely. Its $s$th power on $\xi$ thus has norm at most one. Integration by parts in the independent exponential variables $|z_i|^2$ gives
+\[
+ \E R^{u+1}=\E R^u+
+  u\,\E\left[R^{u-1}\sum_i g_i^2|z_i|^2\right]
+ \le(1+u\lambda)\E R^u\qquad(u\ge1).
+\]
+Use $\E R=1$ and $s!\ge(s/e)^s$ to obtain \eqref{sym}.
+
+\vb{Controlling unsymmetrized products.}
+Consider a product of at most $2m$ lower degree letters, with $s\le m$ disjoint pairs of positions marked. Put $U_i^*$ and $U_i$ at the two positions of each marked pair, in either order, drawing $i$ independently for each pair. Unmarked letters are fixed. We claim that the modulus of the averaged inner product of the product on $\xi$ against $\xi$ is at most
+\[
+                              2^m\beta^s .
+\]
+For $s=0$ this follows from the word bound. Proceed by induction on $s$. Choose separate orders of the marked adjoints and of the marked direct letters and sort them to the far left and far right respectively. Use adjacent swaps determined by positions, keeping the unmarked letters in order. At most $4m^2$ swaps are needed. In the telescoping difference there is a single commutator per term, involving at least one marked letter, which has even degree. Condition on the sampled values for the one or two marked pairs involved. Remove both marks of each of these pairs. The untouched samples remain independent even if some of the values agree. By the swap estimate, followed by induction with fewer marks, the total error divided by $2^m\beta^s$ is at most
+\[
+         4m^2 k^{-1/3}\max(\beta^{-1},\beta^{-2})=o(1).
+\]
+
+Now average the two chosen orders independently. The resulting expectation is
+$\E\inn{V_I\xi}{F V_I\xi}$ for a fixed unmarked word $F$. Its modulus is at most $\E\|V_I\xi\|^2+\exp(-L^{70})$ by \eqref{cont} and the word bound. By \eqref{sym}, after division by $2^m\beta^s$ this is at most
+\[
+        2^{-m}(m/s)^s+2^{-m}m^m\exp(-L^{70})=o(1)
+\]
+uniformly in $1\le s\le m$. Here $(m/s)^s\le e^{m/e}$ and $m\log m=o(L^{70})$. This proves the induction claim.
+
+Finally let $P_*=\sum g_i U_i^* U_i$. The expansion of $\inn{\xi}{P_*^m\xi}$ is a word average with $m$ marked pairs. Jensen's inequality on its spectral measure gives $\inn{\xi}{P_*\xi}\le 2\beta$. Rescaling gives \eqref{fam}.
+\end{proof}

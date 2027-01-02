@@ -1,0 +1,41 @@
+\thispagestyle{plain}
+\noindent{\small\bfseries\sffamily\color{lake}MATHEMATICAL PHYSICS \enspace / \enspace RESEARCH MANUSCRIPT FOR REVIEW}
+\par\vspace{10pt}
+{\raggedright\sffamily\bfseries\fontsize{25.5}{29.5}\selectfont\color{ink}
+\noindent A uniform purity bound for\\large fermion systems\par}
+\vspace{9pt}
+\noindent{\sffamily\color{ocean}Prepared by OpenAI Codex for bigdog69-lab\hfill January 2027}
+\par\noindent{\color{lake}\rule{\linewidth}{1.05pt}}
+\par\smallskip
+\noindent
+For a pure state of $n$ fermions put $f_r=\binom nr\tr\rho_r^2$, where $\rho_r$ is its trace-one marginal on $r$ particle slots. A Slater determinant has $f_r=1$. We propose an asymptotically sharp bound, uniform over orbital dimensions and cuts $1\le r<n$,
+\[
+ 1-f_r\ \ge\ \bigl(1-c_k-o(1)\bigr)(1-f_1),
+ \qquad k=\min(r,n-r),\quad n\to\infty .
+\]
+Here $0\le c_k\le1/2$ and $c_k\to0$. We give a formula for each $c_k$ and examples showing sharpness. In particular the argument would settle Slater maximality for all sufficiently large particle numbers. It gives no numerical threshold.
+
+\vb{Why nearby cuts matter.}
+Aquila controlled the average over a window of width $k^{1/3}$ around the desired cut. We sharpen the average using Goel's fixed-order method. To prevent a spike at one cut we maximize a corrected purity and show that particle counts and pair occupations concentrate there. A large occupation then propagates the height of the maximum. When all such tests are small, a many-copy inequality of Zhao and Yu and a version of their field estimates force a contradiction. A separate transfer calculation handles the limit $f_1\to1$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.85cm,>=Stealth,font=\small\sffamily]
+\node[fill=sky,rounded corners=2pt,inner sep=7pt,text width=5.4cm,align=center] (m) at (0,2.35)
+{Maximize the excess over $f_1$\\ with a weight on cut size};
+\node[fill=mist,rounded corners=2pt,inner sep=7pt,text width=4.1cm,align=center] (a) at (-5.1,.28)
+{Many particles in a\\ moderate number of modes};
+\node[fill=mist,rounded corners=2pt,inner sep=7pt,text width=4.1cm,align=center] (b) at (0,.28)
+{Diffuse occupations,\\ one large pair mode};
+\node[fill=mist,rounded corners=2pt,inner sep=7pt,text width=4.1cm,align=center] (c) at (5.1,.28)
+{All quadratic\\ tests small};
+\foreach \p in {a,b,c}{\draw[slate,->] (m.south) -- ++(0,-.33) -| (\p.north);}
+\node[align=center,text=lake] at (-5.1,-1.07) {Every nearby cut\\ stays high};
+\node[align=center,text=lake] at (0,-1.07) {Every second cut\\ stays high};
+\node[align=center,text=lake] at (5.1,-1.07) {Intermediate cuts\\ are too small};
+\end{tikzpicture}
+\end{center}
+\par\smallskip
+\panel{\textbf{Status.} This is an AI-generated mathematical manuscript. The argument uses recent preprints and needs independent checking. It does not give a Lean verification. In particular the quantifier \emph{sufficiently large} is weaker than the all-$n$ target in \href{https://lefttosolve.com/chemistry/p/fermionic-k-body-purity-slater-maximal}{Left to Solve chemistry}.}
+\vb{Reading guide.}
+Theorem~\ref{main} and the formula for $c_k$ are on page~\pageref{main}. The additive bound begins on page~\pageref{additive}. Relative errors and examples begin on page~\pageref{sec:sharp}. The final page lists the checks and the precise sources used.
+\clearpage

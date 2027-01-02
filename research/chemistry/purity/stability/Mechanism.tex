@@ -1,0 +1,103 @@
+\section{The statement and the maximizing sequence}\label{sec:statement}
+
+Write $H$ for a complex one-particle space. We give increasing coordinate wedges norm one. A state is a positive trace-one operator on $\bigwedge^n H$, viewed inside the $n$th tensor power by normalized antisymmetrization. For the trace-one marginal $\rho_r$ obtained by retaining $r$ slots write
+\[
+ \Gamma_r=\B nr \rho_r,\qquad f_r=\B nr\tr\rho_r^2,\qquad
+ \ga=\Gamma_1,\qquad Z=1-f_1.
+\]
+Thus $0\le\ga\le I$, $\tr\ga=n$, and $n Z=\tr(\ga-\ga^2)$. We take $f_0=1$. For a pure state $f_n=1$ and $f_r=f_{n-r}$ by the Schmidt decomposition.
+
+For $j\ge1$ set
+\begin{equation}\label{profile}
+ H_j(t)=\int_0^{2\pi}(t+(1-t)\cos u)^j\,\frac{du}{2\pi},
+ \qquad c_j=\max_{0\le t\le1}\frac{H_j(t)-t}{1-t},
+\end{equation}
+with value $1-j$ at $t=1$ by continuity. Set $c_0=1$. For even $j=2v\ge2$, convexity gives $H_j(t)\le t+(1-t)H_j(0)$, hence
+\[
+ c_{2v}=4^{-v}\binom{2v}v,\qquad 0\le c_{2v+1}\le c_{2v}.
+\]
+The second assertion uses $H_{2v+1}\le H_{2v}$ on $[0,1]$ and the value at zero. In particular $c_1=0$, $c_2=1/2$, $c_3=1/40$ and $c_j\to0$. For $j=3$ the quotient in \eqref{profile} is $t(1-5t)/2$.
+
+\begin{theorem}\label{main}
+Uniformly over separable $H$, pure states on $\bigwedge^n H$ and cuts $1\le r<n$, writing $k=\min(r,n-r)$, one has
+\begin{equation}\label{goal}
+             1-f_r\ \ge\ (1-c_k-o(1))Z\qquad(n\to\infty).
+\end{equation}
+The constants are asymptotically sharp. More precisely the infimum of $(1-f_r)/Z$ over dimensions and pure states with $Z>0$ equals $1-c_k+o(1)$ uniformly in $r$.
+\end{theorem}
+
+\begin{corollary}\label{purity}
+For all sufficiently large $n$, every state, pure or mixed, has $f_r\le1$ at every proper nonempty cut. Equality holds exactly for pure states given by single Slater determinants. The Rényi entropy of order two and the von Neumann entropy are both at least $\log\binom nr$, with the same equality case.
+\end{corollary}
+
+We refer to \cite{clr,reuvers} for the motivating questions. Aquila \cite{aquila} obtained the von Neumann conclusion for large $n$. Our target is the purity question left open at growing cuts in that work. We use the fixed-order method of Goel \cite{goel}, several transfer estimates of Aquila and two methods of Zhao and Yu \cite{zhao} from their work on Yang's different, largest-eigenvalue problem. We specify each use below.
+
+\vb{Reduction to finite dimension.}
+We first work with pure states in finite dimension. The asserted pure-state inequality passes to general pure states by normalized projections onto increasing finite-dimensional orbital spaces. These converge in norm, the density matrices and marginals converge in trace norm, and purity is continuous in that norm. For a general state, use a spectral decomposition and convexity of the squared Hilbert--Schmidt norm. Since $1-c_k\ge1/2$, equality for large $n$ forces all pure components to have $Z=0$ and to have identical $r$-particle marginals, by the variance identity in a Hilbert space. The latter gives identical one-body matrices. When $Z=0$, the one-body matrix is a rank-$n$ projection. The state has no particles outside its range and its top exterior power is one-dimensional. Conversely a determinant gives $\Gamma_r$ equal to a rank-$\binom nr$ projection. This also proves the entropy assertion since $S(\rho_r)\ge-\log\tr\rho_r^2$.
+
+\subsection{The additive bound at growing cuts}
+We first prove a result without a factor of $Z$ in the error.
+\begin{proposition}\label{additive}
+For pure states with $k=\min(r,n-r)\to\infty$, one has $f_r\le f_1+o(1)$, uniformly in $n$ and in dimension.
+\end{proposition}
+The argument occupies Sections~\ref{sec:statement}--\ref{sec:end}. We give the fixed-order version with error $o(1)$ in Section~\ref{sec:dilute}. Section~\ref{sec:sharp} upgrades both errors when $Z\to0$ and gives the sharpness examples.
+
+Suppose that Proposition~\ref{additive} fails. There exist $\delta>0$, cuts $K\to\infty$, particle numbers $n\ge2K$, finite dimensions $d\ge n$ and pure states with $f_K-f_1\ge\delta$. Use weights $b_r=\min(r,n-r,K)/K$. At each $n,d,K$ choose a unit $n$-form $\psi$ and $k\le n/2$ such that
+\begin{equation}\label{max}
+ b_k M=\max_{\|x\|=1,\ 1\le r<n} b_r\bigl(f_r(x)-f_1(x)\bigr)\ \ge\ \delta,
+ \qquad M=f_k(\psi)-f_1(\psi).
+\end{equation}
+We used complementation at the maximum. The weights keep $k\to\infty$ since $f_r\lesssim\sqrt{1+r}$ by \eqref{leg} below. Unspecified purities refer to $\psi$. We have $M\ge\delta$ and, uniformly for $k/2\le r\le3k/2$,
+\begin{equation}\label{nearmax}
+ \sup_{\|x\|=1} f_r(x)\lesssim_\delta M,\quad
+ M\le f_k\le M+1,\quad f_r\le f_k+2M |r-k|/k .
+\end{equation}
+Indeed $b_k/b_r\le 1+2|r-k|/k$ on this range. We write $L=\log k$ and allow constants depending on $\delta$ and fixed window parameters, independent of $d,n,k$. Limits may be taken on subsequences.
+
+For fixed $b\ge2$ and all sufficiently large $k$ depending on $b$, use Aquila's integer random variable $J$ \cite[Proposition 3.1]{aquila}. We will show
+\begin{align}
+ &\E J=k,\qquad \vr J\le4b k^{2/3},\qquad
+     \Pr(J\equiv k\bmod 2)=1/2+o(1),\label{avg}\\
+ &\limsup_{k\to\infty}(\E f_J-f_1)\lesssim b^{-3/4}.\label{avg0}
+\end{align}
+Here the implicit constant in \eqref{avg0} is absolute. The mean and variance are from that proposition. Section~\ref{sec:dilute} proves the parity assertion and \eqref{avg0}. Our task is to connect the average to the height at the maximum.
+
+\subsection{Split matrices}
+Let $L_v$ denote exterior multiplication by $v$ and $\iota_v=L_v^*$, with inner products linear in the second slot. For a basis vector indexed by $i$ we also write $a_i=\iota_{e_i}$. The canonical anticommutation relations give $\{a_i,a_j^*\}=\delta_{ij}I$ and $\{a_i,a_j\}=0$. For an operator $H_0$ on $H$ let $\widehat H_0=\sum (H_0)_{ij}a_i^*a_j$ be its additive action. Write $N_E$ for the additive action of projection on a subspace $E$.
+
+For an $n$-form $x$, form $D_r(x)$ with rows indexed by increasing $r$-sets, columns by increasing $(n-r)$-sets, and entry $x_{IJ}$, using alternation and zero for a repeated index. Put
+\[
+ A_r(x)=\B nr^{-1/4}D_r(x),\qquad v_r=A_r(\psi)A_r(\psi)^* .
+\]
+We write $\|\cdot\|_p$ for Schatten norms and use $\|\cdot\|$ without subscript for vector and operator norms. By the normalized slot split, $D_rD_r^*=\Gamma_r$ for a unit vector. Therefore
+\[
+ \|v_r\|_2^2=\|A_r(\psi)\|_4^4=f_r,\qquad
+ \|A_r(x)\|_4\lesssim M^{1/4}\|x\|
+\]
+where the bound on $A_r(x)$ uses \eqref{nearmax} and is asserted for $k/2\le r\le3k/2$. The column Gram matrix is the transpose of the corresponding complementary matrix, up to the canceled global signs.
+
+The following are the two observables used to test the maximum, on any particle sector.
+\begin{equation}\label{tests}
+ T=N_E\quad(E\subset H),\qquad
+ T=Q_w=L_w\iota_w\quad(w\in\bigwedge^2H,\ \|w\|=1).
+\end{equation}
+Use $T_r$ for restriction to degree $r$ and put $\mu=\inn{\psi}{T_n\psi}/n$. Both $T_r$ are positive with norm at most $r$. For the second, use the skew normal form $w=\sum_j b_j e_{2j-1}e_{2j}$ with $b_j\ge0$, $\sum b_j^2=1$ and juxtaposition denoting the wedge product. Indeed one can maximize a coefficient on orthonormal pairs, vary the two vectors separately to see that all mixed coefficients with the remaining space vanish, and continue by induction. Cauchy--Schwarz bounds $\|\iota_w x\|^2$ by the sum of the squared coordinate pair contractions, at most $r\|x\|^2/2$. Also
+\begin{equation}\label{comm}
+ [\iota_w,L_w]=\sum_j b_j^2 (I-N_{\mathrm{span}(e_{2j-1},e_{2j})}),\qquad
+ \|[\iota_w,L_w]\|\le1 .
+\end{equation}
+
+\begin{proposition}[Concentration at the maximum]\label{conc}
+For each test in \eqref{tests} put $X=T_n/n$. Uniformly in that test,
+\begin{equation}\label{ctail}
+ \|\Id_{\{|X-\mu|> k^{-2/5}\}}\psi\|\le \exp(-L^{100}).
+\end{equation}
+For $k/2\le r\le3k/2$, putting $a=n-r$ and $A=A_r(\psi)$, we have
+\begin{equation}\label{crow}
+ \|(T_r/r-\mu) A\|_4+
+ \|A(T_a^{\mathsf T}/a-\mu)\|_4
+ \ \lesssim\ k^{-2/5} M^{1/4}.
+\end{equation}
+\end{proposition}
+
+Sections~\ref{sec:split} and \ref{sec:concentration} prove this proposition. The normalization $Q_w/r$ in \eqref{crow} is important. An ordinary two-particle sampling probability would have two powers of the sampling fraction. The fourth norm leads to a different scaling.

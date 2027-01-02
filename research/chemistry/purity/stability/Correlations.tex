@@ -1,0 +1,38 @@
+\section{An intermediate order forced by a large cut}\label{sec:orders}
+The next step connects a possible maximum to a much smaller order. We use a many-copy inequality from the work of Zhao and Yu on Yang's conjecture. We need neither their large-cut conclusion nor their hypothesis of a maximizing volume triple. We state the particular input explicitly.
+
+For a unit homogeneous form $x$ of degree $n$, let
+\[
+ U_x(\theta)=\sum_{j=0}^n\B nj f_j(x)
+             (\sin^2\theta)^j(\cos^2\theta)^{n-j}.
+\]
+By \eqref{rotation} this is a rotation matrix coefficient of the doubled state, with the choice of sine and cosine interchangeable by complementation. It lies in $[0,1]$. We use the following inequality, proved for unit even forms in \cite[Section 3, many-copy estimate]{zhao}. For positive even $m$ and $0<\theta\le\pi/4$,
+\begin{equation}\label{many}
+ U_x(\theta)^{4m}\le
+ \prod_{j=0}^{m-1} U_x\left(2\arcsin\frac{\sin\theta\,\cos^j\theta}{\sqrt2}\right).
+\end{equation}
+In that proof one compresses the rotation against $x$ on the second copy to a self-adjoint operator. Jensen's inequality applied to its even power gives the lower bound for successive rotations with fresh copies. The upper bound uses the norm inequality for products of even forms applied to the Majorana moments of the input states. This is the inequality immediately preceding the small-angle estimate in that section. The version cited is fixed in the references.
+
+For odd degree, wedge one additional occupied orbital orthogonal to the original space. The $j$-particle matrix then has blocks $\Gamma_j$ and $\Gamma_{j-1}$ according as the orbital is absent or present, with out-of-range matrices zero. Thus the new polynomial in \eqref{leg} is the old one multiplied by $t+(1-t)$ and the return is unchanged. One may also append unused orbitals. This proves the form of \eqref{many} we need.
+
+\begin{lemma}\label{mid}
+With $L=\log k$ and $k\to\infty$ as in \eqref{max}, some $j\asymp L^3$ satisfies
+\begin{equation}\label{wanted}
+                    f_j\ge\exp(-C L^2)
+\end{equation}
+with constants allowed to depend on $\delta$.
+\end{lemma}
+\begin{proof}
+Take $\sin^2\theta=k/n$. The term of index $k$ gives $U_\psi(\theta)\gtrsim k^{-1/2}$ since $f_k\ge\delta$ and the binomial probability at its mean has this lower bound. Let $h=-2\log\cos\theta\in(0,\log2]$ and take the least positive even $m$ at least $(\log(k/L^3)+4)/h$. At least $2/h$ of the indices $0\le j<m$ satisfy
+$e^{-4}L^3\le k e^{-jh}\le L^3$.
+Since $m=O(L/h)$ and each factor in \eqref{many} is at most one, some corresponding angle $\phi$ satisfies
+\[
+ U_\psi(\phi)\ge \exp(-C L^2),\qquad
+ e^{-4}L^3\le n\sin^2\phi\le2L^3 .
+\]
+For the second assertion use $\sin^2(2\arcsin\sqrt{x/2})=2x-x^2$ for $0\le x\le1$.
+
+Let $B$ have binomial law of mean $\nu=n\sin^2\phi$ with $n$ trials. Outside $[\nu/2,3\nu/2]$ the expectation of $f_B$ is at most $O(\sqrt{1+\nu}\,e^{-\nu/24})$, by the binomial Chernoff bounds, $f_i\lesssim\sqrt{1+i}$ and Cauchy--Schwarz. This is negligible compared to $\exp(-C L^2)$. Since $\E f_B=U_\psi(\phi)$, the result follows.
+\end{proof}
+
+We next show that the concentration restrictions derived in Section~\ref{sec:propagate} force a much smaller upper bound throughout this range. The proof adapts the normal product induction in \cite[Section 5]{zhao}. We give the argument because our states maximize a different functional and their particle number may be arbitrarily large compared with $k$. In particular we normalize the operators used to generate test vectors so that their crude norm bounds have no positive power of $n$.

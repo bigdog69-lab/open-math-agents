@@ -1,0 +1,46 @@
+\clearpage
+\section*{A guide for checking the argument}
+\addcontentsline{toc}{section}{A guide for checking the argument}
+\markright{Verification and sources}
+\vb{Logical dependencies.}
+For the additive assertion in Proposition~\ref{additive}, the main steps to check are the pair insertion bound \eqref{Zpow}, concentration by splitting the maximum in \eqref{splitmax}, and the signed error in \eqref{drift} when the recurrence is summed. The average \eqref{avg0} holds for arbitrary states in the pure-state argument and is independent of these steps. Section~\ref{sec:orders} and the operator induction in Sections~\ref{sec:fields}--\ref{sec:end} exclude the remaining diffuse case. For the relative assertion, Section~\ref{sec:sharp} uses the additive result only after it has been established. In particular the high-index term in \eqref{bridge} uses \eqref{coarse} on an auxiliary state. The argument makes no assumption of a sharp bound at smaller particle numbers.
+
+\vb{Accompanying exact tests.}
+The three Python scripts use the standard library. They test signs, normalizations and selected examples. None of these finite calculations establishes the limiting arguments or replaces proof checking.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.19\linewidth}p{.75\linewidth}@{}}
+\toprule
+\textsf{Script} & \textsf{What it checks}\\\midrule
+\texttt{car.py} & Exhaustive exchange, product and adjoint identities on up to four orbitals, including repeated physical indices.\\[3pt]
+\texttt{split.py} & Small complex examples of the two-copy rotation, projected pairs, repeated defects, compressed count, adjacent pair transfer and many-copy comparison.\\[3pt]
+\texttt{spectral.py} & Transfer moments before and after the change of vacuum, the beta multipliers and averaging law, and the contraction of the seven-particle example above.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The preprints below are cited at specific versions for reproducibility. This manuscript makes no claim of peer review or formal verification of those inputs.
+\begin{thebibliography}{9}
+\bibitem{clr} E.~A. Carlen, E.~H. Lieb and R. Reuvers.
+\emph{Entropy and entanglement bounds for reduced density matrices of fermionic states}.
+\href{https://arxiv.org/abs/1403.3816v3}{arXiv 1403.3816v3}.
+
+\bibitem{reuvers} R. Reuvers.
+\emph{An algorithm to explore entanglement in small systems}.
+\href{https://arxiv.org/abs/1711.07943v3}{arXiv 1711.07943v3}, Conjecture 5.10.
+
+\bibitem{aquila} W. Aquila.
+\emph{Sharp entropy bounds for fermionic reduced density matrices}.
+\href{https://hexagonmath.org/2612.05730}{Hexagon 2612.05730v1}, 22 December 2026.
+We use the transfer representation in Section 4, coefficient bounds and averaging law of Sections 5 and 6, and few-excitation estimates in Section 7.
+
+\bibitem{goel} D. Goel.
+\emph{The Carlen--Lieb--Reuvers (2016) purity and entropy conjectures are true for fermionic reduced density matrices}.
+\href{https://doi.org/10.5281/zenodo.25452018}{Zenodo 25452018}, v4. We use the fixed-order estimates of Sections 6.1--6.4. The independent-leaf limit in Section~\ref{sec:dilute} is a consequence of those estimates.
+
+\bibitem{zhao} T. Zhao and N. Yu.
+\emph{Sharp Yang bounds for growing even fermionic cuts}.
+\href{https://github.com/trzstony/yang-even-cuts/blob/7be675b06143cc85b78b6fe3c7e8639c76059c31/Yang-B26.tex}{Version 3, 31 December 2026}.
+Section 3 supplies the many-copy inequality. Sections~\ref{sec:fields}--\ref{sec:end} adapt the coefficient algebra, operator-family bound and induction in Section 5 of that paper. Here concentration comes from the fourth-norm split and the splitting estimate \eqref{splitmax}.
+\end{thebibliography}

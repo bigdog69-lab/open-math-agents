@@ -1,0 +1,71 @@
+\section{Bounding the average by one-particle purity}\label{sec:dilute}
+Here we prove \eqref{avg0} and the parity assertion for any sequence of pure states with $k\to\infty$ and $n\ge2k$. No maximizing property is needed.
+
+\subsection{Fixed orders}
+For every fixed $j\ge0$ we claim
+\begin{equation}\label{evenfixed}
+                   f_j\le f_1+c_j(1-f_1)+o(1).
+\end{equation}
+We detail the deduction from Goel's fixed-order results \cite[Sections 6.1--6.4]{goel}. It matters here that we take inner products between \emph{independent} samples of the ensemble in that work.
+
+Write $\mathcal E_j$ for the array of expectations of the normally ordered monomials with $j$ creations followed by $j$ removals, with both lists ordered arbitrarily, retaining all tuples. Its squared Hilbert--Schmidt norm is $(j!)^2\tr\Gamma_j^2$ by antisymmetry and the split formula. We use the finite adaptive ensemble lemma and the approximate Wick expansion on regular leaves in \cite[Sections 6.2 and 6.3]{goel}. For clarity, their joint consequence at each fixed $j\ge2$ is the following. There is a probability distribution on pairs $(G,F)$ of normal and anomalous two-field arrays such that
+\begin{align}
+ &0\le G\le I,\quad \|F\|\le1,\quad
+       \|G\|_2^2+\|F\|_2^2\le n+o(n),\label{leaf1}\\
+ &\|\E G-\ga\|_2=o(\sqrt n),\qquad
+       \|\mathcal E_j-\E W_j(G,F)\|_2=o(n^{j/2}).\label{leaf2}
+\end{align}
+Here a consistent transpose of the one-body matrices is immaterial. The array $W_j$ sums the signed products over pairings of the $2j$ positions. A creation-removal pair contributes $G$, a pair of removals contributes $F$, and a pair of creations contributes its adjoint with the appropriate order. These are arrays on the same index sets as the fields. Indeed one takes the two-field arrays of a regular leaf, setting both to zero on the exceptional leaves. The exceptional mass is $o(1)$ and the uniform field bound of \cite[Section 6.1]{goel} bounds its discarded contribution after normalization. The positive contraction property of the generalized one-particle Gram matrix gives \eqref{leaf1}, since the leaves have particle numbers $n+o(n)$. The ensemble estimate is simultaneous at the two orders in \eqref{leaf2}.
+
+Take independent pairs $(G,F),(G',F')$. Squaring the second approximation in \eqref{leaf2} amounts to averaging $\inn{W_j(G,F)}{W_j(G',F')}$ up to $o(n^j)$. Different pairings contribute $O_j(n^{j-1})$ in absolute value. Indeed their union consists of alternating cycles on the slots, at most $j-1$ cycles if the pairings differ. Each gives a trace bounded by $O(n)$ using Hilbert--Schmidt norms on two factors and operator norms on the others. For identical pairings, set
+\[
+  t=\tr(GG')/n,\qquad B=|\inn{F}{F'}|/n ,
+\]
+where the second inner product is Hilbert--Schmidt. Then $t,B\ge0$, $t+B\le1+o(1)$ by \eqref{leaf1} and Cauchy--Schwarz, and $\E t=\|\E G\|_2^2/n=f_1+o(1)$ by \eqref{leaf2}. A pairing with $v$ anomalous creation pairs also has $v$ anomalous removal pairs. Its contribution in modulus is $n^j t^{j-2v}B^{2v}$. There are $(j!)^2/((j-2v)!4^v(v!)^2)$ such pairings. Dividing by $(j!)^2\binom nj\sim j!n^j$ gives
+\[
+ f_j\le \E\sum_{2v\le j}\binom{j}{2v}4^{-v}\binom{2v}v
+                  t^{j-2v} B^{2v}+o(1).
+\]
+The polynomial has nonnegative coefficients. Put $t'=\min(t,1)$. Replacing $t,B$ by $t',1-t'$ gives an upper bound up to $o(1)$, since both variables were at most their replacements plus $o(1)$ and the order is fixed. The result inside the expectation is $H_j(t')$, by integrating powers of the cosine in \eqref{profile}. Thus it is at most $t'+c_j(1-t')$. This proves \eqref{evenfixed}, with $j=0,1$ immediate.
+
+\subsection{The bottom of the transfer spectrum}
+The transfer expansion \cite[Section 4]{aquila} gives numbers $\pi_i\ge0$ of sum one such that
+\begin{equation}\label{leg}
+ F(t)=\sum_{j=0}^n\B nj f_j t^j(1-t)^{n-j}
+      =\sum_{i=0}^n\pi_i P_i(1-2t).
+\end{equation}
+Here $P_i$ is the Legendre polynomial normalized at $1$. For $0\le t\le1$, $0\le F(t)\le1$. In particular $f_j\lesssim\sqrt{1+j}$ by taking $t=j/n$ and using the binomial mass at the mean. We claim
+\begin{equation}\label{noatom}
+  \limsup_{\tau\downarrow0}\limsup_{k\to\infty}
+       \left(\sum_{i^2\le \tau n}\pi_i-f_1\right)\le0 .
+\end{equation}
+Fix $D>0$, put $h=\lfloor n/D\rfloor$, and integrate \eqref{leg} against $(h+1)(1-t)^h\,dt$ on $[0,1]$. Write $I_D$ for this integral. On the right the multipliers are
+\begin{equation}\label{beta}
+ B_{h,i}=(h+1)\int_0^1 P_i(1-2t)(1-t)^h\,dt
+ =\prod_{u=0}^{i-1}\frac{h-u}{h+2+u},
+\end{equation}
+interpreted as zero when $i>h$. This follows by integrating the Rodrigues formula $P_i(1-2t)=(d/dt)^i[t^i(1-t)^i]/i!$ by parts. They are all nonnegative. For $i\le h$, summing the deficits of the factors gives $1-B_{h,i}\le i(i+1)/(h+2)$. On $i^2\le\tau n$ they are at least $1-O(D\tau)-o(1)$. On the left the coefficient of $f_j$ is
+\begin{equation}\label{betaleft}
+ a_j=\frac{h+1}{n+h+1}\prod_{u=0}^{j-1}\frac{n-u}{n+h-u}.
+\end{equation}
+These form a probability distribution. For fixed $D$ they have a geometric majorant summable even after multiplication by $\sqrt{1+j}$, since each factor is at most $n/(n+h)$. Therefore by \eqref{evenfixed} and the bounds following \eqref{profile}, with $z=D/(1+D)$,
+\[
+ \limsup_{k\to\infty}(I_D-f_1)\le (1-z)\sum_{j\ge0} c_j z^j
+ \le (1-z)(1+z)\sum_{v\ge0}4^{-v}\binom{2v}v z^{2v}
+ =\frac{1+z}{\sqrt{1+2D}} .
+\]
+First let $\tau$ decrease to zero and then let $D$ grow. This proves \eqref{noatom}.
+
+\subsection{The averaging law and parity}
+For \eqref{avg}, Aquila chooses the even integer $s$ nearest $b n k^{-1/3}$, puts $N=n+s$, and randomizes $\ell$ between the floor and ceiling of $kN/n$ to give that mean. Conditionally on $\ell$, let $J$ count the original $n$ positions in a uniform $\ell$-subset of $N$ positions. Then
+\begin{equation}\label{law}
+ \Pr(J=j\mid\ell)=\frac{\binom nj\binom s{\ell-j}}{\binom N\ell},
+ \qquad
+ \E(f_J\mid\ell)=\sum_i\pi_i R_i(N,\ell),
+\end{equation}
+where $R_i$ is the coefficient at index $\ell$ in the Bernstein expansion of degree $N$ of $P_i(1-2t)$. This follows by multiplying the first polynomial in \eqref{leg} by $(t+(1-t))^s$.
+
+For either value of $\ell$, the probabilities are unimodal by consecutive ratios. Their maximum is $O_b(k^{-1/3})$. Indeed put $t=\ell/N$. Factor the masses into the two binomial probabilities with parameters $(n,t)$ and $(s,t)$ divided by the probability at the mean for $(N,t)$. Since $t\le1/2$, $nt\asymp k$, $st\asymp b k^{2/3}$ and $Nt\asymp k$, the bound follows from the binomial mode formula and Stirling's bounds. The alternating sum of a unimodal probability mass is bounded in modulus by twice its maximum. This proves the asserted asymptotic parity balance.
+
+For clarity we isolate the estimates used from \cite[Lemma 5.1 and proof of Lemma 6.1]{aquila}. The contribution to \eqref{law} of $i^2>N$ is bounded in modulus by
+$O(\ell^{-1/4}(1-n/N)^{-3/4})$, hence by $O(b^{-3/4})$ in the limit. For $i^2\le N$ one has $R_i\le1$ by (5.5) there. Moreover if $\tau n<i^2\le N$ then uniformly for fixed $\tau>0$ we have $R_i=o(1)$. Indeed $\sigma=\sqrt{t(1-t)}$ satisfies $i/N\le\sigma/2$ eventually, $i\sigma\gtrsim\sqrt{\tau k}$, and the exponent $B_i$ in (5.4) of that work is at most $i^2/N\le1$. Thus the bound $O((1+i\sigma)^{-1/2}e^{B_i})$ tends to zero. The remaining contribution is at most the sum in \eqref{noatom}. Sending $\tau$ down to zero proves \eqref{avg0}.

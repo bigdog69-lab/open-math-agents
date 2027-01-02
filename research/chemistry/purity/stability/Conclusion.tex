@@ -1,0 +1,81 @@
+\section{Completing the high-order bound}\label{sec:end}
+
+We retain $j,\xi,T,m$ and the induction hypothesis from Section~\ref{sec:family}. All constants here are independent of $j\le J_0$.
+
+\vb{Odd degree.}
+For degree $a=2j-1$ apply \eqref{odd} to the vector $\xi$. Taking inner products and using the induction bounds on both sides of each residual product gives
+\begin{equation}\label{oddstep}
+ \|W(v)\xi\|^2\le
+ \sum_t\|W(\partial_t v)\xi\|^2+k^{-1/3} T^2\|v\|^2.
+\end{equation}
+Indeed the residual bound relative to $T^2$ is at most
+$2\sum_{h\ge2}(16J_0)^h T_{2j-1-h}^2/T^2$ over the valid indices. The first ratio $T_{2j-3}/T$ is $L^{15}/\sqrt n$, and subsequent pairs of drops cost $L^{10}/\sqrt n$. Thus the sum is $O(L^{C}/n)$ for an absolute exponent $C$. With \eqref{slices}, the right side of \eqref{oddstep} is at most $(2j-1+k^{-1/3})T^2\|v\|^2$, proving the odd case.
+
+For even degree $a\in\{2j-2,2j\}$ we now also have
+\begin{equation}\label{swapscalar}
+ |\inn{\xi}{[W(u),W(v)^*]\xi}|
+ \le k^{-1/3}T_a^2\|u\|\|v\|,\qquad \deg u=\deg v=a.
+\end{equation}
+Use \eqref{ratios} and Cauchy--Schwarz on the residual products, which have strictly smaller degrees. At degree $2j$ this uses precisely the odd case just proved.
+
+\vb{Even degree.}
+Take a unit coefficient $v$ realizing the operator norm $F_0$ of the linear map $u\mapsto W(u)\xi$ on degree $2j$. Suppose $F_0>T_{2j}$. We first show that
+\begin{equation}\label{paircoeff}
+        \sup_{\|z\|=1,\ \deg z=2}\|\partial_z v\|
+                           \le k^{-1/650}.
+\end{equation}
+For any such $z$ and any unit $u$ of degree $2j-2$, the singular vector equation gives
+\[
+  F_0^2|\inn{v}{zu}|=|\inn{W(v)\xi}{W(uz)\xi}|
+                       \le F_0\|W(uz)\xi\|.
+\]
+In replacing $W(uz)$ by $W(u)W(z)$ the one- and two-contraction costs from Section~\ref{sec:fields} give an error on $\xi$ bounded by
+\[
+  C J_0^2 (T_{2j-3}T_1+T_{2j-4})
+       \le C J_0^2 L^{20} T/\sqrt n .
+\]
+The products here are lower degree letters after division by their scales, so the word bound applies. By \eqref{cont} the main term has norm at most
+\[
+ T\left(\|W(z)\xi\|+T_2\exp(-L^{70})\right).
+\]
+Lemma~\ref{smallq} and $F_0>T\sqrt n/L^{10}$ give \eqref{paircoeff} by taking the supremum over $u$.
+
+Let $a$ now index an orthonormal coordinate basis of two-forms of $V_0$ and define
+\[
+ H_*=\sum_a (\partial_a v)(\partial_a v)^*,\qquad
+ B(v)=\sum_a\|W(\partial_a v)\xi\|^2 .
+\]
+The first matrix is the product of the column map with its adjoint. Its operator norm is bounded by $k^{-2/650}$ by \eqref{paircoeff}, allowing for conjugate coordinates. Its trace is $\binom{2j}2$ by \eqref{slices}. The sum defining $B(v)$ depends only on this matrix, since it is the trace against the Gram operator of the linear map $u\mapsto W(u)\xi$. Lemma~\ref{family} gives
+\begin{equation}\label{Bbound}
+       B(v)\lesssim T^2(k^{-2/650}+J_0^2/m)\lesssim T^2 L^{-52}.
+\end{equation}
+The same estimate holds for $v^\sharp$ because its two-label deletions are, up to signs and a permutation, the sharps of those of $v$. Apply \eqref{swapscalar} at degree $2j-2$ and sum using \eqref{slices}. The extra error is at most $\binom{2j}2 k^{-1/3} T^2$.
+
+It remains to turn \eqref{Bbound} into an upper bound for $F_0$. By \eqref{Eulerfield}, Cauchy--Schwarz and \eqref{oddstep},
+\begin{align*}
+ \|W(Pv)\xi\|^2
+ &\le 2n\sum_i\|W(\partial_{e_i}v)\xi\|^2 \\
+ &\le 2n\left(2 B(v)+2j k^{-1/3}T^2\right)
+ \lesssim n T^2 L^{-52}.
+\end{align*}
+For the first line, the row of creators has squared norm at most $2n$ on the relevant outputs because $n+6mJ_0^2+2J_0<2n$. For the second, each unordered pair of labels is deleted at most twice. The same inequality holds for $v^\sharp$.
+
+Add the real parts of the two inner products
+\[
+ \inn{W(v)\xi}{W(Pv)\xi},\qquad
+ \inn{W(v^\sharp)\xi}{W(Pv^\sharp)\xi}.
+\]
+The second equals, in real part, $\inn{W(v)\xi}{W((2j-P)v)\xi}$ up to an error at most $2j k^{-1/3}T_{2j}^2$, by \eqref{Eulerfield} and \eqref{swapscalar}. Thus the sum is at least $j F_0^2$ for large $k$. On the other hand $\|W(v^\sharp)\xi\|\le F_0$ by the choice of $v$. Our last two estimates bound the sum by $C F_0\sqrt n\,T L^{-26}$. This contradicts $F_0>T_{2j}=T\sqrt n/L^{10}$, proving Proposition~\ref{high}. \hfill$\square$
+
+\subsection{Contradiction at the intermediate order}
+A matrix $D=(D_{I,J})$ on $\bigwedge^j H$ maps isometrically in Hilbert--Schmidt norm to the degree-$2j$ coefficient
+\[
+ \sum_{I,J}D_{I,J}\, e_{i_1}\cdots e_{i_j} f_{j_j}\cdots f_{j_1},
+ \quad I=(i_1<\dots<i_j),\quad J=(j_1<\dots<j_j).
+\]
+Its normal product has expectation $\tr(D\Gamma_j)$ on $\psi$. Consequently $\|\Gamma_j\|_2\le T_{2j}$ for $j\le J_0$ by duality and Proposition~\ref{high}, since $\psi\in\mathcal A_j$. This implies
+\[
+       f_j\le \frac{(n/L^{20})^j}{\binom nj}
+            \le (j/L^{20})^j .
+\]
+The last inequality follows by multiplying $(n-h)/(j-h)\ge n/j$ for $0\le h<j$. At $j\asymp L^3$ the right side is at most $\exp(-c' L^3\log L)$ for some $c'>0$, contradicting Lemma~\ref{mid}. This excludes the sequence \eqref{max} and proves Proposition~\ref{additive}. \hfill$\square$

@@ -1,0 +1,88 @@
+\documentclass[11pt,letterpaper]{article}
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,amsthm,booktabs,microtype,enumitem,xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[margin=1.03in,headheight=15pt,headsep=16pt,footskip=28pt]{geometry}
+\definecolor{ink}{HTML}{162E40}
+\definecolor{ocean}{HTML}{185776}
+\definecolor{lake}{HTML}{066E69}
+\definecolor{sky}{HTML}{DCECEF}
+\definecolor{mist}{HTML}{EFF6F6}
+\definecolor{sand}{HTML}{FDF1DC}
+\definecolor{rust}{HTML}{A64516}
+\definecolor{slate}{HTML}{4A6472}
+\usepackage[colorlinks=true,linkcolor=ocean,citecolor=lake,urlcolor=ocean,
+  pdftitle={A uniform purity bound for large fermion systems},
+  pdfauthor={bigdog69-lab with OpenAI Codex}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ocean}Fermions\enspace / \enspace Uniform purity}
+\fancyhead[R]{\small\sffamily\color{lake}\nouppercase{\rightmark}}
+\fancyfoot[L]{\small\sffamily\color{slate}Research manuscript\enspace / \enspace For independent review}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\enspace #1}}
+\renewcommand{\subsectionmark}[1]{}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2.2pt plus .8pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\vb}[1]{\vspace{3pt}\par\noindent{\sffamily\bfseries\color{lake}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{10pt}%
+\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par\smallskip}
+\newtheoremstyle{body}{7pt}{5pt}{\normalfont}{}{\sffamily\bfseries\color{ocean}}{.}{.55em}{}
+\theoremstyle{body}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\B}{\binom}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\inn}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ga}{\gamma}
+\newcommand{\s}{\sigma}
+\newcommand{\xe}{\mathrm e}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\vr}{\operatorname{Var}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\del}{\partial}
+\newcommand{\wt}{\widetilde}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\cut}{\mathcal A}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\half}{\tfrac12}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\isom}{\mathcal D}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\prd}[2]{\langle #1,#2\rangle}
+\newcommand{\bk}[1]{\bigl(#1\bigr)}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\begin{document}
+\color{ink}
+\input{Intro}
+\input{Mechanism}
+\input{Transfers}
+\input{Localization}
+\input{Concentration}
+\input{Dilution}
+\input{Correlations}
+\input{Fields}
+\input{Families}
+\input{Conclusion}
+\input{Sharp}
+\input{Sources}
+\end{document}

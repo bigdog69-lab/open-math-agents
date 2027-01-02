@@ -1,0 +1,68 @@
+\section{Spectral localization at a maximum}\label{sec:concentration}
+
+We prove Proposition~\ref{conc}. First recall the following form of the separated-spectra estimate. Suppose $X,Y$ are self-adjoint. Let $\Pi,\Pi'$ be their respective spectral projections on two intervals, one lying wholly above the other with gap $g>0$. For a map $S$ to matrices as in Lemma~\ref{inter},
+\begin{equation}\label{gap}
+  \|\Pi' S\Pi\|_{2\to4}\le g^{-m}\|\mathcal D_{Y,X}^m S\|_{2\to4}.
+\end{equation}
+Indeed when the output interval is higher, integrate
+$e^{-uY}\Pi'(\mathcal D_{Y,X}S)\Pi e^{uX}$ over $u\ge0$.
+Its norm is at most $e^{-gu}\|\mathcal D_{Y,X}S\|_{2\to4}$, and the integral is $\Pi'S\Pi$ by differentiation. Iteration gives the formula. In the other ordering change the signs of both operators. The same proof works for ordinary Hilbert space maps. The notation $\Pi' S\Pi$ means project the input before applying $S$ and project the rows of its output.
+
+Take
+\[
+ g=k^{-9/20},\qquad m=\lceil L^{120}\rceil,\qquad
+ \sigma=\exp(-L^{115}).
+\]
+By Lemma~\ref{inter} a gap $g$ costs at most $\sigma$ in \eqref{gap}, for $X=T_n/n$, $Y=T_r/r$ and $S=A_r$ throughout $k/2\le r\le3k/2$, since $r,n-r\ge k/2$ and $\min(r,n-r)\le 3k/2$. Indeed the logarithm of the bound is at most $-mL/20+O(m\log m+L)$. The same holds for the column projection with the transposed observable. Here a column projection acts by right multiplication on the matrix.
+
+\vb{The correction at one particle.}
+Let $G$ be any positive one-body matrix of trace $n$ and put $R=\widehat G/n$ on the $n$-particle space. This is a convex combination of single mode occupation projectors with weights given by the eigenvalues of $G$ divided by $n$. In particular $\|R\|\le1$. For the same $X$,
+\begin{equation}\label{correction}
+ \|\ad_X^m(R)\|\le (Cm)^{Cm} n^{-m/2}.
+\end{equation}
+For $N_E$, commutation with a single creator or remover gives a single operator with the orbital projected onto $E$, up to a sign. For $Q_w$ use the word bound in the proof of \eqref{delta}. Starting with two single operators, each commutator with $Q_w$ introduces at most one more pair and a bounded number of single operators. Each pair costs $O(\sqrt n)$, each commutator supplies $1/n$, and the total absolute coefficient weight is at most $(Cm)^{Cm}$. This proves \eqref{correction}. Thus blocks of $R$ between two input intervals separated by $g$ have norm at most $\sigma$.
+
+\vb{Splitting the maximum.}
+Extend $f_r$ to arbitrary inputs by quartic homogeneity and put $F_*(x)=f_k(x)-f_1(x)$. By \eqref{max} we have $F_*(\psi)=M$ and $F_*(x)\le M\|x\|^4$. For a threshold $u$ let
+\[
+ z=\Id_{\{X\ge u\}}\psi,\qquad y=\psi-z,\quad
+ p=p(u)=\|z\|,\quad q=\|\Id_{\{u-3g\le X<u\}}\psi\|.
+\]
+We claim
+\begin{equation}\label{splitmax}
+ F_*(\psi)-F_*(y)-F_*(z)\ \lesssim\ M(pq+\sigma).
+\end{equation}
+
+For $f_k$ expand the trace defining the fourth power into words of length four using $A_k(y)$ and $A_k(z)$, with alternating adjoints. Every mixed word has at least one adjacent $y,z$ pair in cyclic order. Its two matrices share a row or column index. In this occurrence of $y$ the band $[u-3g,u)$ contributes at most $C M p q$ by \eqref{nearmax} and Schatten H\"older. For its part below $u-3g$, split the shared index by the spectral projection at $u-g$ for the row or transposed column test. The part below this level costs at most $\sigma$ in fourth norm on the $z$ side by \eqref{gap}. The part above or at it costs at most $\sigma$ on the low side. All other factors have fourth norms $O(M^{1/4})$. Thus this contribution is $O(M^{3/4}\sigma)=O(M\sigma)$ since $M\ge\delta$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.74cm,font=\small\sffamily,>=Stealth]
+\draw[slate,->] (0,0)--(12,0);
+\draw[lake,line width=2pt] (0,.32)--(4,.32);
+\draw[rust,line width=2pt] (4,.32)--(8.5,.32);
+\draw[ocean,line width=2pt] (8.5,.32)--(11.6,.32);
+\foreach \x/\txt in {4/{u-3g},7/{u-g},8.5/u}{
+\draw[slate] (\x,0)--(\x,-.14);\node[below] at (\x,-.14){$\txt$};}
+\draw[slate,dashed] (7,0)--(7,1.25);
+\node[above,text=lake] at (2,.4){low part of $y$};
+\node[above,text=rust] at (5.5,.4){band of norm $q$};
+\node[above,text=ocean] at (10.05,.4){$z$ of norm $p$};
+\end{tikzpicture}
+\end{center}
+
+For the correction put $\ga_x=D_1(x)D_1(x)^*$ and $G=\ga_y+\ga_z$, of trace $n$. Expanding the square of $\ga_\psi$ and using $\tr(\ga_y\ga_z)\ge0$ and $\tr[(\ga_\psi-G)^2]\ge0$ gives
+\[
+ f_1(\psi)-f_1(y)-f_1(z)\ge
+ \frac{2}{n}\tr(G(\ga_\psi-G))=4\re\inn{z}{R y}.
+\]
+The equality follows from the one-body action on a split at one particle. The band in $y$ costs at most $pq$ in the inner product, and the low part at most $\sigma$ by \eqref{correction} and \eqref{gap}. This proves \eqref{splitmax}. Both estimates hold for lower tails as well, by reversing the signs of the input and output observables.
+
+\vb{Iteration.}
+The left side of \eqref{splitmax} is at least
+$M(1-(1-p^2)^2-p^4)=2M p^2(1-p^2)$.
+If $p^2\le1/2$ it follows that $p^2\le C(pq+\sigma)$, hence $p^2\le C'(q^2+\sigma)$ by absorbing half the left side. Since $q^2=p(u-3g)^2-p(u)^2$, we obtain
+\begin{equation}\label{boot}
+ p(u)^2\le \lambda p(u-3g)^2+C'\sigma,\qquad
+ \lambda=\frac{C'}{1+C'}<1 .
+\end{equation}
+Choose a median $u_0$ of the spectral law of $X$ on $\psi$. The norm strictly above it is at most $1/\sqrt2$, and similarly below it. Starting at $u_0+g$ and increasing the threshold by $3g$ each time, iterate \eqref{boot}. After $\lceil L^{104}\rceil$ steps in each direction the two tail norms are at most $\exp(-L^{102})$. The distance from the median is $O(g L^{104})=o(k^{-2/5})$. Since $0\le X\le I$, its mean $\mu$ differs from the median by $o(k^{-2/5})$. This proves \eqref{ctail}. Apply \eqref{gap} again to the central part of $\psi$, allowing an extra $g$ in radius for the output. Its row and column parts outside the enlarged intervals have fourth norm at most $2\sigma$ each. The discarded input costs $O(M^{1/4}\exp(-L^{100}))$. On the retained intervals the two observables differ from $\mu$ by $O(k^{-2/5})$, proving \eqref{crow}. \hfill$\square$

@@ -1,0 +1,162 @@
+\section{Quadratic observables and the fourth norm}\label{sec:split}
+For a linear map $S$ from $n$-forms to matrices and self-adjoint $X,Y$ on the input and row spaces respectively, define
+\[
+ (\mathcal D_{Y,X}S)(x)=Y S(x)-S(Xx).
+\]
+Products and powers of this operation act on maps. The distinction between the ordinary norm on the input and the fourth norm on the output matters in the next lemma.
+
+\begin{lemma}\label{inter}
+Let $1\le r<n$, $m\ge1$ with $20m\le\min(r,n-r)$, and take $T$ from \eqref{tests}. With $X=T_n/n$ and $Y=T_r/r$ we have, for an absolute $C$,
+\begin{equation}\label{adbound}
+ \|\mathcal D_{Y,X}^{\,m} A_r\|_{2\to4}
+ \le C\, \min(r,n-r)^{1/8}(Cm)^{Cm} r^{-m/2}.
+\end{equation}
+Here $2\to4$ means the norm from the Hilbert space to the fourth Schatten class. The estimate holds on columns after transposition with $r$ replaced by $n-r$.
+\end{lemma}
+
+In the applications $m$ can grow like any fixed power of $\log k$. The factor $\min(r,n-r)^{1/8}$ is incurred just once. The proof below deals with both small and large sampling fractions. It gives a reason why the normalization in \eqref{crow} works even for a two-form.
+
+\subsection{Splitting all degrees at once}
+Write $\F(H)=\bigoplus_j\bigwedge^j H$ and $\Lambda(P)$ for the exterior action of a linear map, including the identity on scalars. Identify $\F(H_L\oplus H_R)$ with coefficient matrices by putting all the left coordinates first. Let
+\[
+ t=r/n,\qquad p=t^{1/4},\quad q=(1-t)^{1/4},\qquad
+ P_0 z=(pz,qz),\qquad D=\Lambda(P_0).
+\]
+The $(r,n-r)$ block of $Dx$ is $p^r q^{n-r} D_r(x)$. A fixed total degree gives a matrix with disjoint rows and columns for its different blocks. Also
+\begin{equation}\label{mass}
+ \left[\B nr p^{4r}q^{4(n-r)}\right]^{-1/4}
+   \lesssim \min(r,n-r)^{1/8}.
+\end{equation}
+This follows from Stirling's bounds or from the binomial mode and Chebyshev's inequality.
+
+For a homogeneous $x$ we have $\|Dx\|_4\le\|x\|$, even with nonnegative coordinate weights $p_i,q_i$ satisfying $p_i^4+q_i^4=1$. We recall the rotation argument, related to \cite[Sections 2--3]{zhao}. On
+\[
+ W=H_{L_1}\oplus H_{R_1}\oplus H_{L_2}\oplus H_{R_2}
+\]
+let $S$ fix the left slots, send $R_1$ to $R_2$ and send $R_2$ to $-R_1$. For any homogeneous matrix vector $y$ one has
+\begin{equation}\label{rotation}
+ \|y\|_4^4=\inn{y^{(1)}y^{(2)}}{\Lambda(S)y^{(1)}y^{(2)}}.
+\end{equation}
+Indeed surviving terms have equal right degrees $s$ in the two copies. Moving the right blocks across each other gives $(-1)^{s^2}$, canceled by $(-1)^s$ from the sign in $S$. The crossings of the intermediate left block contribute an even number of signs. The remaining sum is the trace of the square of the row Gram matrix.
+
+Take $P=P_0\oplus P_0$ from $V=H_1\oplus H_2$ to $W$. For $y=Dx$ the right side of \eqref{rotation} becomes the expectation of $\Lambda(U)$ on $\xi=x^{(1)}x^{(2)}$, with
+\[
+ U=P^*SP,\qquad
+ U_i=\begin{pmatrix}p_i^2&-q_i^2\\q_i^2&p_i^2\end{pmatrix}.
+\]
+This proves the bound by unitarity. Complex phases on $p_i,q_i$ can also be removed by left and right unitaries.
+
+\vb{The number test.}
+Use a basis adapted to $E$ and consider
+$\exp(zN_{E,L}) D\exp(-t z N_E)$ for $|z|=1/\sqrt r$.
+On $E$ the two weights become $p e^{(1-t)z}$ and $q e^{-tz}$. The sum of their fourth powers in modulus is
+\[
+ t e^{4(1-t)\re z}+(1-t)e^{-4t\re z}
+ \le \exp(Ct(1-t)|z|^2)
+\]
+by Taylor's formula. Extracting the fourth root of this sum on each occupied input coordinate of $E$ costs at most $e^C$ on $n$-forms since $nt=r$. The remaining weights are normalized. Cauchy's inequality thus bounds the $m$th derivative at zero in norm $2\to4$ by $e^C m! r^{m/2}$. Projecting onto the required block, dividing by $r^m$ and using \eqref{mass} proves \eqref{adbound} for $N_E$.
+
+\subsection{A bound for pairs on two copies}\label{sec:cross}
+Here are details for the two-form test. In $V$ call $B=\sum b_{ij} e_i^{(1)}e_j^{(2)}$ a cross term. Write $a_B=L_B^*$, and assume $\sum |b_{ij}|^2\le2$. For homogeneous unit $x,y$ on the two copies,
+\begin{equation}\label{cross}
+ \|a_B^j(x^{(1)}y^{(2)})\|\le e\, j!\qquad (j\ge0).
+\end{equation}
+By separate unitaries make the matrix diagonal with nonnegative entries $s_i$. The divided power removes the same $j$-set $I$ from both factors with weight $s_I=\prod_{i\in I}s_i$ and an overall sign. Cauchy--Schwarz bounds its squared norm by the geometric mean of
+\[
+ \sum_{|I|=|J|=j}s_I s_J
+  \big|\inn{\iota_I x}{\iota_J x}\big|^2
+\]
+and the corresponding expression for $y$. Here $\iota_I$ removes a basis wedge. The displayed sum is a single block in the fourth power of the split norm with left weights $\sqrt{s_i}$ and right weights one. Normalizing as above costs at most $\prod_i(1+s_i^2)\le e^2$ in the fourth power. This proves \eqref{cross}.
+
+We record two consequences of the anticommutation relations that will keep all estimates independent of the number of orbitals. We give details because taking absolute values of individual coordinate entries of a two-form could lose that independence.
+
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=5pt]
+\item A product of at most $u$ operators chosen from $L_B,a_B$ applied to a product of homogeneous unit vectors has norm at most $(Cu)^{Cu}$ for $u\ge1$.
+\item If $U$ is any unitary on $V$, $\xi=x^{(1)}y^{(2)}$ as above, and $R$ is a word of length $\le u$ in the creators and removers for $B$ and $\Lambda(U)B$ and in single creators and removers of unit vectors, then
+\begin{equation}\label{twist}
+ |\inn{\xi}{R\Lambda(U)\xi}|\le(Cu)^{Cu}.
+\end{equation}
+\end{enumerate}
+
+To verify these assertions, two creations of pairs commute, as do two removals. Commuting a pair removal past a pair creation adds a scalar and a one-body operator whose one-particle trace norm is bounded by an absolute constant. In fact with skew coefficient matrices $D_1,D_2$ of the two forms, the positive-degree term is, up to sign, the additive action of a product of those matrices, one adjointed. Its trace norm on the one-particle space is bounded by the product of their Hilbert--Schmidt norms. A singular value expansion thus expresses this error as linear combinations of products of two unit single operators and scalars with bounded total absolute weight. Commuting a pair past a single operator adds at most one single operator of bounded weight.
+
+For (i), square the norm and in the resulting expectation move the pair creations to the left and removals to the right, with singles in the middle. The outermost factors are bounded by \eqref{cross}. For (ii), instead move all $B$ operators to the left and all rotated ones to the right. Apply (i) on both sides after undoing $U$ on the right. In either sorting procedure, a term without a commutator error takes at most $4u^2$ adjacent exchanges. Every error consumes at least one pair and does not increase the length. Expanding at the first error and restarting therefore costs at most $(Cu)^{Cu}$ in total absolute weight. This proves both assertions.
+
+\subsection{The defect of pair creation}
+Revert to constant weights and put $\alpha=p^2$, $\beta=q^2$. Fix a unit two-form $w$ on $H$ and use $L_w$ on either side of the split, with a subscript $L$ for a left action. For maps $F$ on Fock space define
+\[
+ \mathcal Z F=L_{w,L}F-\alpha F L_w .
+\]
+The crucial estimate is
+\begin{equation}\label{Zpow}
+ \|(\mathcal Z^j D)x\|_4\le (Cj)^{Cj}\|x\|,\qquad j\ge1,
+\end{equation}
+uniformly on each homogeneous input space. For $j=0$ use the rotation bound. In particular the right side of \eqref{Zpow} has no growth with the input degree.
+
+\begin{proof}[Proof of \eqref{Zpow}]
+Put $\omega=w_L-\alpha \Lambda(P_0)w$. Since $D$ respects wedge multiplication and two-forms commute, $(\mathcal Z^j D)x=\omega^j D x$. Use \eqref{rotation} for this homogeneous vector and take $\|x\|=1$. Write $\omega_i$ for its two-form in output copy $i$ and $\xi=x^{(1)}x^{(2)}$. The fourth power on the left of \eqref{Zpow} is
+\begin{equation}\label{insert}
+ \inn{\xi}{\Lambda(P)^*
+  \iota_{\omega_2}^{\,j}\iota_{\omega_1}^{\,j}
+  L_{\Lambda(S)\omega_1}^{\,j} L_{\Lambda(S)\omega_2}^{\,j}
+  \Lambda(SP)\xi}.
+\end{equation}
+
+\vb{Cross terms after projection.}
+Define $w_1,w_2$ on the input copies, and define $B$ by polarizing the two inclusions, so for $w=\sum_{a<b} w_{ab}e_a e_b$,
+\[
+ B=\sum_{a<b}w_{ab}(e_a^{(1)}e_b^{(2)}+e_a^{(2)}e_b^{(1)}).
+\]
+It has squared norm two. We claim
+\begin{align}
+ \Lambda(P^*S)\omega_i
+ &=(-1)^i\,\frac\beta2(B+\Lambda(U)B), \label{project}\\
+ \Lambda(P^*S^*)\omega_i
+ &=(-1)^{i+1}\,\frac\beta2(B+\Lambda(U^*)B).\nonumber
+\end{align}
+For $i=1$, the first left side is $\alpha(w_1-\Lambda(U)w_1)$.
+Using the columns $(\alpha,\beta)$ and $(-\beta,\alpha)$ of $U$ gives
+\[
+ \Lambda(U)w_1=\alpha^2w_1+\beta^2w_2+\alpha\beta B,\qquad
+ \Lambda(U)B=2\alpha\beta(w_2-w_1)+(\alpha^2-\beta^2)B.
+\]
+This proves the first formula since $\alpha^2+\beta^2=1$. The other column gives the opposite sign. Replacing the rotation by its inverse reverses the sign of the off-diagonal entries, proving the second formula.
+
+\vb{Normal ordering in \eqref{insert}.}
+Move all creators to the left of all removers inside the two exterior maps, keeping the uncontracted factors in their respective orders. We describe the size of the expansion explicitly. A term selects a partial matching of removal slots with creation slots. There are at most $(8j+1)^{8j}$ choices. This follows by assigning to each slot either a partner or no partner. The formula follows by successively using the anticommutation relations in a fixed order. Each edge contracts its two slots by the one-particle inner product, with the permutation sign. For a two-form $v$ one can use $\frac12\sum D_{ab} e_a e_b$ with $D$ skew and $\|D\|_2=\sqrt2\|v\|$.
+
+Regard the two slots of each original two-form as belonging to one vertex. Every connected component of the resulting multigraph is an isolated vertex, a path, or a cycle. A cycle contributes the trace of a product of coefficient matrices, allowing transposes and conjugates. Its absolute value is bounded by the product of their Hilbert--Schmidt norms. A path with at least two vertices has two free ends. Its coefficient is a matrix product with trace norm bounded by the same product, by using the Hilbert--Schmidt inequality on the first and last matrices and operator bounds in between. In particular, by a singular value expansion the two ends can be represented by unit single operators with total absolute coefficient cost at most that product, whether the ends are both creations, both removals, or one of each. These statements follow also by summing internal indices successively along a path and identifying the endpoints for a cycle. Every initial two-form has norm $O(1)$, since $\|P_0\|\le 2^{1/4}$. Thus the total weight so far is at most $(Cj)^{Cj}$, leaving the isolated pairs intact.
+
+In each normally ordered term use
+\[
+ \Lambda(P)^* L_v \iota_u\Lambda(SP)
+ =L_{\Lambda(P^*)v}\Lambda(U)\iota_{\Lambda((SP)^*)u}.
+\]
+This identity follows from multiplicativity and adjunction and applies to products of the remaining vectors. Projection changes the single-vector norms by at most an absolute factor each. For the isolated two-forms use \eqref{project}. Move $\Lambda(U)$ to the far right. All remaining pairs are now creations or removals of $B$ or $\Lambda(U)B$. Expansion costs at most another $C^{4j}$. Equation \eqref{twist} bounds each resulting expectation by $(Cj)^{Cj}$. This proves \eqref{Zpow}.
+\end{proof}
+
+\subsection{From creation to the occupation operator}
+Write $a=\iota_w$, $Q=L_w a$ and $J_w=[a,L_w]$. Let
+\[
+ \delta F=Q_L F-\alpha^2 FQ .
+\]
+The identity $a_L D=\alpha D a$ follows by removing two left coordinates. Consequently
+\begin{align}
+ \delta D&=\alpha(\mathcal Z D)a,\label{delta}\\
+ [\delta,\mathcal Z]F&=L_{w,L}J_{w,L} F-\alpha^3 F L_w J_w .\nonumber
+\end{align}
+The second formula uses $[Q,L_w]=L_w J_w$.
+
+We detail the bookkeeping in applying \eqref{delta} repeatedly. A word is a product of single creation or removal operators of unit vectors and the two pair operators $L_w,a$. In terms
+\[
+             F\,(\mathcal Z^j D)\,G
+\]
+let $F$ be such a word on the left slots only and $G$ a word on the input. Attach a factor $\alpha$ to every pair letter on the input, included in $G$. The expansion of $\delta^m D$ is a sum of these terms with $j\le m$, at most $m$ pair letters in total, $O(m)$ letters altogether and total absolute coefficient weight at most $(Cm)^{Cm}$.
+
+To see this, pass $\delta$ through the two words by the product rule, with commutators $[Q_L,F]$ and $\alpha^2[Q,G]$. Commuting $Q$ with a single operator adds at most one pair and a single operator, by contraction of $w$ with a vector. Commuting it with a pair gives a pair times $J_w$ in one of the two orders, up to sign. By \eqref{comm}, $J_w$ is a sum of scalars and products of two unit singles with bounded total weight. The $\alpha^2$ on the input more than covers the factor for a new pair. Next pass $\delta$ through $\mathcal Z^j$ by the commutator identity in \eqref{delta}, ending with $\delta D$. A commutator term can have outer $\mathcal Z$ operations still to apply to its new words. Pass each through by the product rule with $L_{w,L}$ and $\alpha L_w$. A nonzero such commutator consumes a $\mathcal Z$, creates no pair letters and increases word length by at most one. All leftover scalar powers of $\alpha$ are nonnegative. Over an expansion path at most $m$ of these extra commutators can occur, since only $\delta D$ creates a $\mathcal Z$. At each operation there are $O((m+1)^2)$ choices of positions, with bounded total coefficient cost at a chosen position. This proves the claim, grouping the no-commutator passages into a single operation.
+
+After projection to the degree-$r$ row block, all left degrees encountered differ from $r$ by at most $O(m)$, and the input degrees from $n$ by $O(m)$. A left pair letter costs $O(\sqrt r)$ by the pair bound following \eqref{tests}. A right pair letter with its factor costs $O(\alpha\sqrt n)=O(\sqrt r)$. Single letters have norm at most one. Each word on a homogeneous input has a definite degree shift. For the middle map we can therefore use \eqref{Zpow} and then take a row block, a contraction in fourth norm. The left word acts by matrix multiplication on that block. We have proved
+\[
+       \|(\delta^m D)_{r,n-r}\|_{2\to4}\le(Cm)^{Cm} r^{m/2}.
+\]
+Since $\alpha^2=t$, division by $r^m$ and \eqref{mass} give \eqref{adbound}. The column assertion follows by exchanging the two parts, which transposes the split up to a global sign. This completes the proof of Lemma~\ref{inter}.

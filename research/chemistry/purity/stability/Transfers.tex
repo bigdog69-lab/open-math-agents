@@ -1,0 +1,98 @@
+\section{Propagating a large value to nearby cuts}\label{sec:propagate}
+We now deduce structural restrictions on the maximizing sequence from Proposition~\ref{conc}. Unless otherwise noted, all estimates here are uniform on
+\[
+ |r-k|\le D_0 k^{1/3}+4
+\]
+for each fixed $D_0$. We use $a=n-r$, so $a\gtrsim n$, and put $\epsilon=k^{-2/5}$, $\eta=k^{-1/100}$.
+
+\subsection{Many particles in a subspace}
+\begin{lemma}\label{dense}
+Eventually, for every subspace $E$ of dimension $h\le n k^{1/5}$, one has
+$\inn{\psi}{N_E\psi}<n\eta$. Consequently $f_1\le\eta+k^{-1/5}$.
+\end{lemma}
+
+\begin{proof}
+Suppose to the contrary that on a subsequence there are such subspaces with $\mu\ge\eta$. Use a basis adapted to $E$. Identify matrices with vectors on the ordinary tensor product with the conjugate space. Let
+\[
+ C_E=\sum_{i\in E}a_i\otimes\overline{a_i},\qquad
+ h_r=r(n+1-r),\qquad B_r=C_E/\sqrt{h_r}
+\]
+where $i\in E$ indexes the basis of $E$ and $B_r$ acts from bidegree $(r,r)$ to $(r-1,r-1)$. From the anticommutation relations,
+\[
+ [C_E,C_E^*]=hI-N_E\otimes I-I\otimes\overline{N_E}.
+\]
+Indeed the contributions from distinct modes commute. The diagonal contributions are the product of the two vacancy projectors minus the product of the two occupation projectors. Thus
+\begin{equation}\label{onedown}
+ \|B_{r+1}^*v_r\|_2^2\le
+   \frac{h_r}{h_{r+1}}\|B_r v_r\|_2^2 + \frac h{h_{r+1}} f_r.
+\end{equation}
+
+Inserting a common index in the two rows of $\Gamma_{r+1}$ counts occupied column indices of $D_r$, giving the exact formula
+\[
+ B_{r+1}v_{r+1}=A_r(\psi)\frac{N_{E,a}^{\mathsf T}}a A_r(\psi)^* .
+\]
+Here $N_{E,a}$ denotes $N_E$ on degree $a$. In detail, moving the inserted index past an $r$-row contributes the same sign twice, and for column $J$ of $D_r$ there are $|J\cap E|$ choices. The denominator is $\sqrt{h_{r+1}\binom n{r+1}}=a\sqrt{\binom nr}$. By \eqref{crow} and Schatten Hölder we obtain
+\begin{equation}\label{drift}
+ B_{r+1}v_{r+1}=\mu v_r+e_r,\qquad \|e_r\|_2\lesssim\epsilon\sqrt M .
+\end{equation}
+
+A direct estimate on the error in the second difference would lose too much. We keep the linear term as a difference of two adjacent errors. Set
+\[
+ g_r=2\re\inn{e_r}{v_r}/\mu,\qquad s_r=f_{r+1}-f_r-g_r .
+\]
+In $0\le\|B_{r+1}^*v_r-\mu v_{r+1}\|_2^2$ bound the first squared norm by \eqref{onedown} and expand the remaining inner products by \eqref{drift}. Since $h_r/h_{r+1}=1+O(1/k)$ and $\|B_r v_r\|_2^2=O(\mu^2M)$, division by $\mu^2$ gives
+\[
+ s_r-s_{r-1}\ge -O\left(\frac1k+\frac h{kn\mu^2}+
+             \frac{\epsilon^2}{\mu^2}\right)M=-o(k^{-2/3})M .
+\]
+In particular the cross terms before moving them to the left are $g_{r-1}-g_r$. We have $|g_r|\lesssim(\epsilon/\eta)M=o(k^{-1/3})M$. By \eqref{nearmax} $s_{k-1}\ge-o(k^{-1/3})M$ and $s_k\le o(k^{-1/3})M$. Propagating the first inequality forward and the second backward over $O(k^{1/3})$ steps, and summing once more, gives
+\begin{equation}\label{plateau}
+ f_r\ge f_k-o(M)=(1-o(1))f_k\qquad(|r-k|\le D_0 k^{1/3}).
+\end{equation}
+For fixed $b,D_0$ with $4b/D_0^2<1$, \eqref{plateau} and Chebyshev's inequality give
+\[
+ \E f_J-f_1\ge(1-4b/D_0^2)(1-o(1))(f_1+\delta)-f_1 .
+\]
+Using $f_1\le1$, let $k\to\infty$, then $D_0\to\infty$ and finally $b\to\infty$. This contradicts \eqref{avg0}.
+
+Finally take the space spanned by eigenvectors of $\ga$ with occupation at least $k^{-1/5}$. Its dimension is at most $n k^{1/5}$. In $\tr\ga^2$ bound these eigenvalues by one times themselves and all others by $k^{-1/5}$ times themselves. This gives the stated estimate on $f_1$.
+\end{proof}
+
+\subsection{A large occupation of a pair}
+\begin{lemma}\label{pair}
+Eventually $\|\iota_w\psi\|^2<n\eta$ for every unit two-form $w$.
+\end{lemma}
+
+\begin{proof}
+Suppose that on a subsequence $\mu=\|\iota_w\psi\|^2/n\ge\eta$. With $D_r=D_r(\psi)$ we have
+\begin{equation}\label{pairmove}
+ \iota_w D_{r+2}= D_r L_{\overline w}.
+\end{equation}
+Both sides are the split of $\iota_w\psi$ into sizes $r$ and $a-2$. The two slots cross $r$ slots without a sign. The complex conjugation on the right accounts for transposition.
+
+For a matrix $A$ and an operator $B$ on its row space,
+$\|BA\|_4^2=\|A^* B^* B A\|_2$. Using \eqref{crow} for $T=Q_w$ gives
+\[
+ \frac{\|\iota_w A_{r+2}(\psi)\|_4^2}{r+2}
+    =\mu\sqrt{f_{r+2}}+O(\epsilon\sqrt M).
+\]
+For the right side of \eqref{pairmove} we use
+$L_{\bar w}L_{\bar w}^*=Q_w^{\mathsf T}$ on the column sector of degree $a$. Thus
+\[
+ \frac{\|A_r(\psi)L_{\bar w}\|_4^2}a
+     =\mu\sqrt{f_r}+O(\epsilon\sqrt M).
+\]
+The ratio of the two discarded normalizations is
+\[
+ \frac{(r+2)\sqrt{\binom n{r+2}}}{a\sqrt{\binom nr}}
+ =\sqrt{\frac{(r+2)(a-1)}{(r+1)a}}=1+O(1/k).
+\]
+Consequently
+\[
+ |\sqrt{f_{r+2}}-\sqrt{f_r}|\lesssim(\epsilon/\eta+1/k)\sqrt M .
+\]
+Summation gives \eqref{plateau} on the indices $r\equiv k\pmod 2$ in the window. This time we use Lemma~\ref{dense} and \eqref{avg0}. As shown in Section~\ref{sec:dilute}, for each fixed $b$ the law in \eqref{avg} places probability $1/2+o(1)$ on this parity. Hence $\liminf\E f_J\ge \delta(1/2-4b/D_0^2)$ for every fixed $D_0$. Letting $D_0\to\infty$ and then $b\to\infty$ gives the contradiction.
+\end{proof}
+
+\vb{The remaining case.}
+All one-body concentrations in Lemma~\ref{dense} and all pair occupations in Lemma~\ref{pair} must therefore be small at a maximum. In Sections~\ref{sec:orders}--\ref{sec:end} we show that under these two conclusions and the tails \eqref{ctail}, the maximum itself would be too small. We first establish the two inputs used in this section.

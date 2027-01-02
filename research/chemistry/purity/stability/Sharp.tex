@@ -1,0 +1,149 @@
+\section{Relative errors and sharpness}\label{sec:sharp}
+By Proposition~\ref{additive} and \eqref{evenfixed}, along any sequence $n\to\infty$,
+\begin{equation}\label{coarse}
+                  f_r\le f_1+c_k Z+o(1),\qquad k=\min(r,n-r).
+\end{equation}
+Indeed one can pass to a subsequence where $k$ is fixed or tends to infinity. This proves \eqref{goal} when $Z$ stays away from zero. It also gives $\sup f_r\le1+o(1)$ uniformly over all pure states and cuts, including the endpoints. In the rest of the proof of the lower bound we work on sequences with $0<Z\to0$. We will get $1-f_r\ge(1-o(1))Z$ there, even for fixed cuts.
+
+\subsection{Fixed cuts and few excitations}
+We need some details about the excitation counts in the proof of \cite[Section 7]{aquila}. Use a basis of natural orbitals in decreasing order of occupation and let $E$ span the first $n$. Let $V$ count the particles outside $E$ in a measurement of $\psi$, with probabilities $p_u=\Pr(V=u)$. Write $s=V/n$. There are equally many holes inside $E$. If $\nu_i$ are the occupations, then
+\[
+ \E s=\frac1n\sum_{i>n}\nu_i
+       =\frac1n\sum_{i\le n}(1-\nu_i)\le Z.
+\]
+For the inequality use $\nu_i\ge\nu_n$ inside and $1-\nu_i\ge1-\nu_n$ outside in $\sum_i\nu_i(1-\nu_i)$.
+
+On two copies use the transfer operator $\mathcal T=\sum_i a_i^*\otimes a_i$ on the ordinary tensor product. Put $\Phi=\psi\otimes\psi$ and use divided powers $\mathcal T^{[h]}=\mathcal T^h/h!$. From \cite[(4.2)--(4.5)]{aquila},
+\begin{equation}\label{mom}
+ B_h=\frac{\|\mathcal T^{[h]}\Phi\|^2}{\binom nh}
+ =\sum_{l=0}^h(-1)^l\binom hl f_l,
+ \qquad
+ f_j=\sum_{h=0}^j(-1)^h\binom jh B_h.
+\end{equation}
+This notation with one index denotes a transfer moment, distinct from the beta multipliers $B_{h,i}$. The first equality with the alternating sum follows also by expanding \eqref{leg} in powers of $t$ and comparing with the transfer expansion. The second is binomial inversion. In particular $B_0=1$ and $B_1=Z$.
+
+\begin{lemma}\label{few}
+For each fixed $h\ge2$, along $Z\to0$ with $n\to\infty$,
+\[
+                          B_h=2\,\E s^h+o(Z).
+\]
+\end{lemma}
+\begin{proof}
+Write $\mathcal T=\mathcal T_p+\mathcal T_{\mathrm{in}}$ for the parts on $E^\perp$ and $E$ respectively. The latter transfers holes in the opposite direction. The two operators commute. Their divided-power terms in $\mathcal T^{[h]}$ are
+\[
+ S_{ab}=\mathcal T_p^{[a]}(\mathcal T_{\mathrm{in}})^{[b]},\quad a+b=h .
+\]
+For fixed $a,b$ applied to input sectors of outside counts $(u,v)$, the output outside counts are $(u+a,v-a)$. Thus the squared norm sums with weights $p_u p_v$ on the normalized sector inputs $\psi_u\otimes\psi_v$.
+
+We use \cite[(7.4) and (7.5)]{aquila}. In those formulas the transformed states have $2u$ and $2v$ particles, including the holes. For $x=u/n$, $y=v/n$ they give
+\begin{align}
+ \frac{\|S_{ab}(\psi_u\otimes\psi_v)\|^2}{\binom nh}
+  &=\frac{\binom va\binom ub}{\binom nh}+E_{ab}(u,v),\label{momsector}\\
+ |E_{ab}(u,v)|&\lesssim_h
+ \sum_{\substack{0\le l\le a,\ 0\le m\le b\\l+m>0}}
+ y^{a-l}x^{b-m}(xy)^{(l+m)/2}.\nonumber
+\end{align}
+Use $0^0=1$. To check the bound, the zero-order term uses the vacuum block, of value one. The other terms have factors $\binom{v-l}{a-l}\binom{u-m}{b-m}$ and a trace of two reduced blocks of order $l+m$. The latter is at most $C_h\sqrt{\binom{2u}{l+m}\binom{2v}{l+m}}$ by Hilbert--Schmidt Cauchy--Schwarz and the binomial mass bound following \eqref{leg}. Infeasible terms vanish. This proves the asserted scaling.
+
+In the average over the independent counts, $l+m\ge2$ costs $O_h(Z^2)$ since $xy$ has mean at most $Z^2$. For $l+m=1$, at least one further power of $x$ or $y$ is present since $h\ge2$. Thus the cost is $O_h(Z^{3/2})$, using $\E s^{3/2}\le Z$ and $\E\sqrt s\le\sqrt Z$. When $a,b>0$ the leading term also costs $O_h(Z^2)$. Each of the two pure terms, $(a,b)=(h,0)$ and $(0,h)$, has normalized squared norm $\E s^h+o(Z)$, since $\binom vh/\binom nh=y^h+O_h(y/n)$. By Cauchy--Schwarz all terms involving a mixed transfer cost $o(Z)$ in the final squared norm.
+
+We check the cross term of the two pure transfers. An output from $(u,v)$ for $S_{h0}$ can coincide only with one from $(u+h,v-h)$ for $S_{0h}$. Bound the inner products by products of sector norms, with each norm divided by $\sqrt{\binom nh}$ and weighted by the input amplitudes $\sqrt{p_up_v}$. In these two lists we may replace the normalized sector norms by $\sqrt{\binom vh/\binom nh}$ and $\sqrt{\binom{u+h}h/\binom nh}$, respectively. Indeed the squared $\ell^2$ error of each weighted list is $o(Z)$ by \eqref{momsector} and $|\sqrt A-\sqrt B|^2\le|A-B|$. The list norms are $O(\sqrt Z)$, so the error in the bound on the cross term is $o(Z)$. The remaining bound is at most
+\[
+ C_h\left(\sum_{v\ge h}(v/n)^{h/2}\sqrt{p_v p_{v-h}}\right)^2
+ \le C_h\,Z(Z+h/n)=o(Z).
+\]
+Here the two sums are identical after shifting $u$ by $h$. In Cauchy--Schwarz the squared factors use $(v/n)p_v$ and $(v/n)^{h-1}p_{v-h}$. This proves the lemma.
+\end{proof}
+
+For fixed $j\ge1$, \eqref{mom} and Lemma~\ref{few} now give
+\[
+ f_j=1-jZ+2\E\big[(1-s)^j-1+js\big]+o(Z).
+\]
+The expression in brackets is $O_j(s^2)$ and bounded above by $(j-1)s$. We show
+\[
+                     2\,\E[s\,\Id_{\{s>\sqrt Z\}}]\le Z+o(Z).
+\]
+For each mode let $e_i$ be the probability of a hole inside $E$ or an occupation outside, as appropriate. Thus $\sum_i e_i=2n\E s$ and $\sum_i e_i^2/n=2\E s-Z$. Split $e_i=e_i^-+e_i^+$ according to $s\le\sqrt Z$ and its complement. Markov gives $e_i^+\le\sqrt Z$. Therefore
+\[
+  2n\E s-nZ=\sum_i e_i^2
+  \le \sum_i e_i^-+\sqrt Z\sum_i e_i
+  \le 2n\,\E[s\,\Id_{\{s\le\sqrt Z\}}]+2n Z^{3/2}.
+\]
+This proves the claim. On $s\le\sqrt Z$ the quadratic bound costs $O_j(Z^{3/2})$. On the complementary event use the linear bound. We have proved
+\begin{equation}\label{smallfixed}
+                    1-f_j\ge (1-o(1))Z\quad(j\ge1\text{ fixed}).
+\end{equation}
+
+\subsection{Growing cuts and few excitations}
+Take $k\to\infty$, $n\ge2k$ and $Z\to0$ as above. Recall the integral $I_D$ from Section~\ref{sec:dilute}. For each fixed $D>0$ we claim
+\begin{equation}\label{bridge}
+                         f_k\le I_D+o(Z).
+\end{equation}
+Write $R_i=R_i(n,k)$ for the coefficient in \eqref{law} at the original degree, so $f_k=\sum_i\pi_i R_i$, and put $\lambda_i=i(i+1)$. The linear coefficient in \eqref{leg} gives $\sum_i\pi_i\lambda_i/n=Z$.
+
+First we bound the high indices $i^2>n$. We use the signed estimate at the end of \cite[Section 7]{aquila}, before discarding the low-index gain. We give the details of this use. With the cutoff $\epsilon_0=10^{-8}$ of that section put
+\[
+ y=\Id_{\{V>\epsilon_0 n\}}\psi,\qquad q=\|y\|^2\le Z/\epsilon_0,\qquad
+ \Xi=\chi\otimes\chi,\qquad \Lambda=\Phi-q\Xi
+\]
+where $\chi=y/\sqrt q$ for $q>0$ and any unit $n$-form otherwise. Here the projection refers to the outside count observable defining $V$. In the transfer expansion $\pi_i=\|\Pi_i\Phi\|^2$ for the spectral projections of $\mathcal T^*\mathcal T$ on $\lambda_i$. Write $A_i=n\int_0^{i/n}\operatorname{arctanh}(u)\,du$ as in \cite[Section 5]{aquila}. The estimates (7.10), (7.3) and (5.8) there give on $i^2>n$
+\begin{align*}
+ |R_i|&\lesssim k^{-1/4}(1+A_i)^{3/4}e^{A_i},\\
+ \sum_{i^2>n}(1+A_i)^6e^{A_i}\|\Pi_i\Lambda\|^2&\lesssim Z,\qquad
+ \sum_{i^2>n}(1+A_i)^{-4}e^{A_i}\|\Pi_i\Xi\|^2\lesssim1 .
+\end{align*}
+Expanding $\pi_i$ and using weighted Cauchy--Schwarz, the $\Lambda$ and cross contributions to the high sum are $O(k^{-1/4}(Z+q\sqrt Z))$. The remaining signed sum is
+\[
+ q^2\sum_{i^2>n}R_i\|\Pi_i\Xi\|^2
+ \le q^2(f_k(\chi)+O(1))=O(Z^2)
+\]
+by boundedness of $R_i$ for $i^2\le n$ and \eqref{coarse}. This is where we use the additive result on another pure state. In total the high sum is bounded above by $o(Z)$.
+
+For $i^2\le n$, use \cite[(4.7) and (5.5)]{aquila} to get
+\[
+ 1-R_i\ge\frac{1-P_i(1-2k/n)}4
+       \ge\frac{k\lambda_i/n}{256(1+k\lambda_i/n)} .
+\]
+Since $1-B_{h,i}\le \lambda_i/(h+2)$ for $h=\lfloor n/D\rfloor$ and $i\le h$, this gives $R_i\le B_{h,i}$ when $\lambda_i/n\le\tau$, for sufficiently small fixed $\tau>0$ depending on $D$ and then sufficiently large $k$. On the remaining low indices $R_i=o(1)$ uniformly by the estimate used at the end of Section~\ref{sec:dilute}, and their mass is at most $Z/\tau$. Thus the low sum is at most $\sum_i\pi_i B_{h,i}+o(Z)$ by nonnegativity of all $B_{h,i}$. This proves \eqref{bridge}.
+
+Since $I_D\le1$ by \eqref{leg}, we have $f_k\le1+o(Z)$ for growing cuts. Together with \eqref{smallfixed} and complementation this implies
+\[
+                         \min_{0\le j\le n}\frac{1-f_j}Z\ge-o(1).
+\]
+Indeed a subsequence of any minimizing cuts has smaller sides fixed or tending to infinity. Now in $(1-I_D)/Z$ retain the terms of \eqref{betaleft} at $1\le j\le m$ for any fixed $m$, dropping the rest at cost at most $o(1)$. Each retained normalized deficit is at least $1-o(1)$ by \eqref{smallfixed}. Thus by \eqref{bridge}
+\[
+ \liminf\frac{1-f_k}Z
+   \ge\frac1{1+D}\sum_{j=1}^m\left(\frac D{1+D}\right)^j .
+\]
+Sending $m$ and then $D$ to infinity proves the desired lower bound of one. Together with \eqref{coarse} this proves \eqref{goal}.
+
+\subsection{Examples attaining the constants}
+The normalized sum of two determinants on disjoint sets of $n$ modes has $f_r=1/2$ at every proper nonempty cut. The two row and two column supports in the split are disjoint. Thus the ratio is exactly one. This suffices when the smaller side tends to infinity.
+
+For fixed smaller side $j$ take $t\in[0,1)$ attaining \eqref{profile}, using $t=0$ when $j=1$. Let $m$ be an integer with $m/n\to t$ and $n-m=2p$ even. Wedge a filled determinant on $m$ modes with the uniform pairing state on $2q$ other modes,
+\[
+ \Psi_{p,q}=\binom qp^{-1/2}
+       \sum_{\substack{S\subset\{1,\dots,q\}\\|S|=p}}
+        \prod_{i\in S}e_{2i-1}e_{2i},\qquad q/p\to\infty .
+\]
+On this second space each occupation is $p/q$ and the one-body matrix is diagonal. A move of one particle cannot turn one union of complete pairs into another. Thus the full $f_1$ tends to $t$. For any fixed $v\ge0$,
+\[
+ \|\iota_{\Psi_{v,q}}\Psi_{p,q}\|^2
+ =\binom pv\,\frac{\binom{q-p+v}v}{\binom qv}.
+\]
+Indeed there are $\binom{q-p+v}v$ choices of the removed pairs for each fixed set of $p-v$ remaining pairs, all with positive sign. The displayed value is a Rayleigh quotient of the $2v$-particle matrix. Squaring and dividing by $\binom{2p}{2v}$ gives a lower bound for $f_{2v}(\Psi_{p,q})$ tending to $4^{-v}\binom{2v}v$.
+
+Splitting the full state by the number of paired-space slots gives orthogonal row and column blocks, with each block a tensor product up to a sign. The determinant factor has scaled purity one. Thus the full $j$-particle scaled purity is
+\[
+ \sum_{l=0}^j
+ \frac{\binom m{j-l}\binom{2p}l}{\binom nj} f_l(\Psi_{p,q}).
+\]
+Dropping the odd terms gives a limiting lower bound $H_j(t)$. By the maximizing choice of $t$ and \eqref{evenfixed} the limit is exactly $H_j(t)$. Hence the ratio tends to $1-c_j$. The examples work along every sequence of particle numbers. The fixed and growing cases together give the uniform sharpness statement by subsequences, completing the proof of Theorem~\ref{main}. \hfill$\square$
+
+\panel{\textbf{A finite example at cut three.}
+One must allow a correction even at some odd cuts. With $m=1$, $p=3$, $q=32$, we have $n=7$ and $d=65$. The state above has $f_1=25/112$. The term $l=2$ alone, using the Rayleigh quotient $45/16$, gives
+\[
+ f_3\ge\frac{(45/16)^2}{\binom73}=\frac{405}{1792}
+ >\frac{400}{1792}=f_1 .
+\]
+This example concerns the comparison to $f_1$. It is consistent with Slater maximality.}

@@ -1,0 +1,106 @@
+\section{Field estimates on vectors near the maximizer}\label{sec:fields}
+
+\subsection{Coefficient algebra}
+Use an auxiliary coefficient space $V_0$ with $2d$ orthonormal labels $e_i,f_i$. The label $e_i$ represents $a_i^*$, and $f_i$ represents $a_i$. In this section $f_i$ as a label is always inside a word or an index set of labels. The symbol $W(v)$ for $v\in\bigwedge^a V_0$ denotes linear extension of normal ordering. Write the creation labels first, with the exterior sign, and use the product in that order, with all the removal labels at the end. For example $W(e_i f_j)=a_i^*a_j$. Reversing a word, conjugating its scalar and exchanging $e_i$ with $f_i$ gives $v^\sharp$ with $W(v^\sharp)=W(v)^*$. For coefficient forms write $\partial_u$ for the adjoint of multiplication by $u$ in the coefficient algebra. It is antilinear in $u$.
+
+For a list $I=(t_1,\dots,t_h)$ of distinct labels in increasing order put
+$\partial_I=\partial_{t_h}\cdots\partial_{t_1}$. Let $I^*$ exchange the two kinds of labels \emph{in that same order}, without sorting. Denote by $P$ the linear operator counting creation labels in a monomial. We will use
+\begin{align}
+ \sum_{|I|=h}\|\partial_I v\|^2&=\binom ah\|v\|^2,\label{slices}\\
+ W(Pv)&=\sum_i a_i^* W(\partial_{e_i}v),\qquad
+ P(v^\sharp)=((a-P)v)^\sharp .\label{Eulerfield}
+\end{align}
+These follow by counting subsets and possible leading creation labels, respectively.
+
+\vb{Two product formulas.}
+We spell out the signs in the zero-reference-occupation case of the algebra in \cite[Section 5]{zhao}. For coefficient degrees $a,b$ of $v,u$ respectively, the full exchange formula is
+\begin{equation}\label{exchange}
+ W(v)W(u)=
+ \sum_{h\ge0}(-1)^{(a-h)b+\binom h2}
+ \sum_{|I|=h} W(\partial_{I^*}u) W(\partial_I v).
+\end{equation}
+For the link to normal ordering define $s_h=(-1)^{h(a-h)+\binom h2}$. Then
+\begin{align}
+ W(v)W(u)&=\sum_{h\ge0}s_h\!
+ \sum_{\substack{|I|=h\\I\subset\{f_i\}}}
+ W((\partial_I v)(\partial_{I^*}u)),\label{forward}\\
+ W(vu)&=\sum_{h\ge0}(-1)^h s_h\!
+ \sum_{\substack{|I|=h\\ I\subset\{f_i\}}}
+ W(\partial_I v)W(\partial_{I^*}u).\label{inverse}
+\end{align}
+Products of coefficients inside a single $W$ are exterior products.
+
+To see these identities use two normal monomials. Interchange the lists by the anticommutation relations, retaining a chosen set of contractions. The partners in the other list are unique. Moving both contracted sublists to the front in matching order gives the two deletion signs. Moving the first sublist to the end of the first list adds $h(a-h)$ transpositions, and pairing the two adjacent sublists adds $\binom h2$. For full exchange the remaining lists must still cross each other in $(a-h)(b-h)$ transpositions, giving \eqref{exchange}. For normal ordering only a removal in the first and a creation in the second can contract. The remaining normal permutation is included in $W$ of the exterior product, giving \eqref{forward}. Inserting \eqref{forward} on the right of \eqref{inverse}, a final matching of size $h$ carries a sign independent of the partition into two stages, apart from $(-1)^l$ for the size $l$ of the first stage. Indeed interleaving the two deletion lists introduces the same sign in both factors, and
+$s_l(a)s_{h-l}(a-l)=s_h(a)$, displaying the degree dependence of $s_h$. Thus each nonempty matching cancels by the binomial identity.
+
+\vb{Norm costs and odd degree.}
+The cost of a sum $\sum_\nu W(x_\nu)W(y_\nu)$ means $\sum_\nu\|x_\nu\|\|y_\nu\|$. In \eqref{exchange} and \eqref{inverse}, terms of index $h$ have cost at most $\sqrt{\binom ah\binom bh}\|v\|\|u\|$ by \eqref{slices} and Cauchy--Schwarz. Dropping $h=0$ therefore expands the graded commutator and the error of replacing $W(vu)$ by $W(v)W(u)$, respectively, at cost at most $D^h\|v\|\|u\|$ for each $h\ge1$ when $a,b\le D$. We will freely use larger bounds.
+
+Using $\partial_{I^*}(v^\sharp)=(-1)^{ha-h(h+1)/2}(\partial_I v)^\sharp$ in \eqref{exchange} gives
+\[
+ W(v)W(v)^*=\sum_{h=0}^a(-1)^{a-h}
+   \sum_{|I|=h}W(\partial_I v)^*W(\partial_I v).
+\]
+In particular for odd $a$,
+\begin{equation}\label{odd}
+ W(v)^*W(v)+W(v)W(v)^*
+  =\sum_t W(\partial_t v)^*W(\partial_t v)+R ,
+\end{equation}
+where $t$ runs over all $2d$ labels. The remainder $R$ has degrees $(a-h,a-h)$ with $h\ge2$ and cost bounded by $\binom ah\|v\|^2$ at each $h$.
+
+\begin{lemma}[A crude bound]\label{crude}
+On inputs with particle numbers at most $2n$, for $1\le a\le 2\lceil L^4\rceil$,
+\[
+     \|W(v)\|\le (Ca)^{Ca} n^{\lfloor a/2\rfloor/2}\|v\|.
+\]
+\end{lemma}
+\begin{proof}
+Here the norm restricts the domain. This is a version of \cite[Section 6.1]{goel} with order dependence retained. We prove it by induction on $a$, allowing input degrees up to $3n-a(a+1)$ so that adjoints can be used in the previous degrees. Degree zero is immediate and degree one follows from the anticommutation relations. In odd degree use \eqref{odd}. On the right the single deletions cost at most $a$ times the squared preceding bound for a unit coefficient. The terms with $h\ge2$ cost at most $2(8a)^h$ times the squared bound at $a-h$, by taking the inner product on the given vector and moving the first factor to the other side. Each adjoint is another normal product. Taking square roots gives the claim for a sufficiently large absolute $C$, since the factor $(Ca)^{Ch}$ available for a loss of $h$ dominates these costs.
+
+In even degree split the coefficient by the exact number of creation labels. For a component with at least one creation, \eqref{Eulerfield} and Cauchy--Schwarz give a factor at most $\sqrt{3n}\sqrt a$ times the preceding bound. Indeed $\sum_i a_i^*a_i$ equals the number operator on the output space and \eqref{slices} applies. For a component consisting only of removals, test against an output vector in its possible degrees and apply this creation argument to the adjoint. The degree margin to the preceding step is $2a$, which suffices. The extra factor from summing over at most $a+1$ components is absorbed by increasing $C$. This proves the lemma.
+\end{proof}
+
+\subsection{Vectors generated by short operator products}
+We use the scales
+\[
+ J_0=\lceil L^4\rceil,\quad m_0=\lceil L^{60}\rceil,\quad
+ T_{2j}=(\sqrt n/L^{10})^j,\qquad T_{2j-1}=L^5 T_{2j-2}\quad(j\ge1).
+\]
+In particular $T_0=1$. Call $W(v)/T_a$ a letter for $\|v\|\le1$, $0\le a\le2J_0$. Adjoint letters are allowed automatically. An average of words means a linear combination of products of these letters with total absolute scalar weight at most one, allowing the identity. By Lemma~\ref{crude} each letter costs at most $\exp(C J_0\log L)$ on the degree ranges used here.
+
+For $1\le j\le J_0$, let $\mathcal A_j$ consist of the unit vectors $V\psi/\|V\psi\|$ for averages of words of length at most $3m_0(J_0-j)$ and
+\[
+ \|V\psi\|\ge\theta^{J_0-j},\qquad \theta=\exp(-L^{75}).
+\]
+They include $\psi$ and are nested, decreasing with $j$. Particle numbers stay within $6m_0 J_0^2=o(n)$ of $n$, since a letter moves at most $2J_0$ particles. If $j\ge2$, $\xi\in\mathcal A_j$ and $V$ is an average of words of length at most $3m_0$ with $\|V\xi\|\ge\theta$, its normalized output belongs to $\mathcal A_{j-1}$. This follows by concatenation, including for averages.
+
+\begin{lemma}[Small quadratic tests]\label{smallq}
+Uniformly in $\xi\in\mathcal A_1$ and $z\in\bigwedge^2 V_0$ we have
+\[
+                 \|W(z)\xi\|\le \sqrt n\,k^{-1/500}\|z\|
+\]
+for all sufficiently large $k$ in the maximizing sequence.
+\end{lemma}
+\begin{proof}
+We first transfer the concentration tails to these vectors. On Fock space let $X=T/n$ with $T$ as in \eqref{tests}. We claim for $b=\lceil L^{90}\rceil$ and every average $V$ as above of length at most $3m_0J_0$,
+\begin{equation}\label{commV}
+ \|\ad_X^b(V)|_{\wedge^n H}\|
+ \le \exp(C L^{66})(C b J_0 m_0)^{Cb} n^{-b/2}.
+\end{equation}
+
+For $T=N_E$, commuting it through $W(v)$ applies the one-body action to each label with the corresponding sign and transpose. The norm cost on degree $a$ is at most $a$. For $T=Q_w$ use
+\[
+ [Q_w,W(v)]=L_w[\iota_w,W(v)]+[L_w,W(v)]\iota_w .
+\]
+Each inner commutator with a quadratic operator is a sum of normal products of degree $a$ or $a-2$ of coefficient norm cost at most $C(a+1)^2\|v\|$. Indeed in the forward expansion \eqref{forward} the exterior terms cancel. One contraction acts on a single label by a matrix of bounded operator norm, summed over positions. Two contractions remove a two-form of bounded norm, so \eqref{slices} applies. Equivalently these estimates follow by acting on the exterior coefficient and then restoring normal order. There is at most one additional pair operator, of norm $O(\sqrt n)$ on the degree window. Further commutators on these pair operators can be expanded using \eqref{comm} and the single-letter rules of Section~\ref{sec:split}, introducing at most one more pair each time.
+
+In detail, keep the original divisor $T_a$ when a normal degree drops. By Lemma~\ref{crude} its remaining operator, divided by this same $T_a$, costs at most $\exp(CJ_0\log L)$ times its coefficient norm, since the exponent of $n$ has not increased. All degrees stay below $2n$ even after $b$ commutations. Over the original word the product of these bounds is at most $\exp(C L^{66})$. The product rule chooses among at most $3m_0J_0+O(b)$ factors each time. Factoring in $1/n$ per commutator proves \eqref{commV}.
+
+Apply \eqref{gap} for the ordinary Hilbert space norm between $X\le\mu+k^{-2/5}$ at the input and $X>\mu+2k^{-2/5}$ at the output. The gap factor is $k^{2b/5}$, so \eqref{commV} gives a bound at most $\exp(-L^{88})$. The complementary input costs at most $\exp(C L^{66}-L^{100})$ by \eqref{ctail}. Dividing by the normalization, at least $\theta^{J_0}$, we obtain
+\begin{equation}\label{transport}
+ \|\Id_{\{X>\mu+2k^{-2/5}\}}\xi\|\le\exp(-L^{84}) .
+\end{equation}
+These estimates are uniform in the individual test, without any summation over the space of tests.
+
+For $T=Q_w$, Lemma~\ref{pair} and \eqref{transport} give $\|\iota_w\xi\|\lesssim\sqrt{n\eta}$, and \eqref{comm} gives the same for $L_w$. We used the bound $\|T\|\le2n$ on the occupied sectors. For a Hermitian one-body $H_0$ of Hilbert--Schmidt norm at most one, choose $E$ spanned by the eigenvectors whose eigenvalues have modulus at least $k^{-1/10}/\sqrt n$. Then $\dim E\le n k^{1/5}$. The contribution to $\widehat H_0$ from all other modes costs at most $2\sqrt n\, k^{-1/10}$. On each occupation configuration the contribution from $E$ is bounded by $\sqrt{N_E}$ by Cauchy--Schwarz on the occupied eigenvalues. Lemma~\ref{dense} and \eqref{transport} thus give $\|\widehat H_0\xi\|\lesssim\sqrt{n\eta}$. General one-body matrices split into Hermitian parts. Finally $W(z)$ has just the three blocks of two creations, two removals and a one-body term. Since $\eta^{1/2}=k^{-1/200}$, the fixed constants are absorbed in the asserted estimate.
+\end{proof}

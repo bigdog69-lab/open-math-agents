@@ -1,0 +1,3 @@
+18 weighted split tests, both rotations, defects and projections. PASS
+39 cuts, compressed counts, pair identities and derivatives where defined. PASS
+81 rational many-copy comparisons on the same states. PASS
